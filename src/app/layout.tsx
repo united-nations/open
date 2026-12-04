@@ -4,6 +4,8 @@ import { Roboto } from "next/font/google";
 import { AnimatedCornerLogo } from "@/components/AnimatedCornerLogo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PrototypeBar } from "@/components/prototype/PrototypeBar";
+import { SourceOverlay } from "@/components/look/SourceOverlay";
 // Note: @undp/data-viz styles are bundled with the components
 import "./globals.css";
 
@@ -17,13 +19,13 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL("https://open.un.org"),
   title: {
-    default: "UN Transparency Portal",
-    template: "%s | UN Transparency Portal",
+    default: "Open UN · resources and expenditure of the UN",
+    template: "%s | Open UN",
   },
   description:
-    "The Transparency Portal at open.un.org provides access to financial information from across the UN System and the UN Secretariat. Explore contributions, organizations, locations, goals, budgets, field missions, and trust funds.",
+    "Open UN (open.un.org) provides access to financial information from across the UN System and the UN Secretariat. Explore contributions, organizations, locations, goals, budgets, field missions, and trust funds.",
   openGraph: {
-    title: "UN Transparency Portal",
+    title: "Open UN",
     description:
       "Access financial information from across the UN System and the UN Secretariat.",
     type: "website",
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "UN Transparency Portal",
+    title: "Open UN",
     description:
       "Access financial information from across the UN System and the UN Secretariat.",
   },
@@ -54,10 +56,12 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <AnimatedCornerLogo />
         <SiteHeader />
+        <PrototypeBar />
         <main id="main-content" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <SiteFooter />
+        <SourceOverlay />
         <GoogleAnalytics gaId="G-XYZ" />
       </body>
     </html>

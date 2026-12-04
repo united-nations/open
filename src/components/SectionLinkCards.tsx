@@ -7,7 +7,7 @@ export const LINK_DESCRIPTIONS: Record<string, string> = {
   "/system/contributors": "Who funds the UN System, and how.",
   [SYSTEM_ASSESSMENTS_PATH]:
     "Assessments payable, payments received and outstanding balances.",
-  "/system/locations": "Where funds are spent, by country and region.",
+  "/system/locations": "Expenditure by country and region.",
   "/system/functions": "Expenditure across the four UN System functions.",
   "/system/goals": "Expenditure across the 17 Sustainable Development Goals.",
   "/system/pooled-funds":

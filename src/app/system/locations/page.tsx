@@ -9,7 +9,7 @@ import { PageHeading } from "@/components/PageHeading";
 export const metadata: Metadata = {
   title: "UN System Locations",
   description:
-    "Explore where UN System funds are spent geographically, and where staff are based by country of duty station.",
+    "Explore UN System expenditure by country and region, and where staff are based by country of duty station.",
 };
 
 export default function SystemLocationsPage() {
@@ -18,7 +18,7 @@ export default function SystemLocationsPage() {
       <PageHeading
         sources={<SystemPageSources personnel uninfo />}
         id="countries"
-        title="Where are funds spent and staff based?"
+        title="Where is the expenditure, and where are staff based?"
         description="Explore UN expenditure across countries, regions and global programmes. See where staff are based and how expenditure is divided among different areas of work."
       />
       <PageBody>

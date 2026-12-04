@@ -9,6 +9,10 @@ import { PersonnelWorkforceTrendsChart } from "@/components/PersonnelWorkforceTr
 import { CebMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
+import { OrganizationsByType } from "@/components/system-orgs/OrganizationsByType";
+import { VersionSwitch } from "@/components/prototype/VersionSwitch";
+import { systemOrganizationsVersions } from "@/components/prototype/registry";
+import { systemOrganizations } from "@/lib/system-orgs";
 
 export const metadata: Metadata = {
   title: "UN System Organizations",
@@ -17,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function SystemOrganizationsPage() {
-  return (
+  const current = (
     <>
       <PageHeading
         sources={<SystemPageSources personnel />}
@@ -75,5 +79,14 @@ export default function SystemOrganizationsPage() {
       <CebMethodologyLink personnel />
       <RelatedDataPages page="/system/organizations" />
     </>
+  );
+  return (
+    <VersionSwitch
+      set={systemOrganizationsVersions}
+      views={{
+        current,
+        "by-type": <OrganizationsByType data={systemOrganizations()} />,
+      }}
+    />
   );
 }

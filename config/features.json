@@ -46,6 +46,8 @@
     "/secretariat/programme-budget": "programmeBudget",
     "/secretariat/peacekeeping-budget": "peacekeepingBudget",
     "/secretariat/trust-funds": "trustFunds",
-    "/secretariat/peacekeeping-budget/peace-operations": "peaceOperations"
+    "/secretariat/peacekeeping-budget/peace-operations": "peaceOperations",
+    "/programme": "portal",
+    "/profiles": "portal"
   }
 }

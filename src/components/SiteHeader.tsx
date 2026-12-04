@@ -53,10 +53,13 @@ export function SiteHeader() {
         Skip to main content
       </a>
       <UiSiteHeader
-        brand="United Nations"
-        descriptor="Transparency Portal"
+        // One name, "Open UN" (owner decision). The shared header hides the
+        // brand half on phones and keeps the descriptor, so the name is the
+        // descriptor and the brand half stays empty.
+        brand=""
+        descriptor="Open UN"
         href={withBase("/")}
-        homeLabel="UN Transparency Portal — home"
+        homeLabel="Open UN home"
         navItems={(FEATURES.portal ? navItems : []).map((item) => ({
           ...item,
           href: withBase(item.href),

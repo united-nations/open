@@ -289,6 +289,27 @@ svg[data-map-legend-circle] circle {
   background: linear-gradient(to left, #fff, transparent);
 }
 
+/* New prototype versions only (pages inside [data-look]); the current
+   pages keep their tab rows as they are. The nested tab row scrolls away
+   with the page, so only the site header and one tab row stick; on a phone
+   a wider fade at the edge shows that more tabs follow. */
+html:has([data-look]) .section-subnav-nested {
+  position: relative;
+  top: auto;
+}
+@media (max-width: 767px) {
+  html:has([data-look]) .section-subnav[data-more-before]::before,
+  html:has([data-look]) .section-subnav[data-more-after]::after {
+    width: 3rem;
+  }
+  html:has([data-look]) .section-subnav[data-more-before]::before {
+    background: linear-gradient(to right, #fff 25%, rgb(255 255 255 / 0));
+  }
+  html:has([data-look]) .section-subnav[data-more-after]::after {
+    background: linear-gradient(to left, #fff 25%, rgb(255 255 255 / 0));
+  }
+}
+
 @media (max-height: 500px) {
   .section-subnav-nested {
     position: relative;
