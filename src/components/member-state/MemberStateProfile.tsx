@@ -12,7 +12,7 @@ import {
   longMoney,
   withBasePath,
 } from "@/components/look";
-import { Src } from "@/components/look/SourceOverlay";
+import { Src, srcAttrs } from "@/components/look/SourceOverlay";
 import { MemberStatePicker } from "@/components/home/MemberStatePicker";
 import { FUNDING, FUNDING_ORDER } from "@/components/system-orgs/model";
 import { formatBudget } from "@/lib/entities";
@@ -268,7 +268,9 @@ function Bars({
     <ul className="grid gap-2.5">
       {rows.map((row) => (
         <li key={row.key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 text-sm">
-          <span className="truncate">{row.label}</span>
+          <span className="truncate" {...srcAttrs("data", `public/data/${file}`, "Row label (organization, mission, fund or type)")}>
+            {row.label}
+          </span>
           <Src kind="data" from={`public/data/${file}: ${field}`} className="tabular-nums">
             {formatBudget(row.value)}
             {row.extra}
@@ -402,7 +404,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
                 boxShadow: `inset 0 3px 0 ${STATUS[year.status].color}`,
               }}
             >
-              <span className="font-semibold tabular-nums">{year.year}</span>
+              <span className="font-semibold tabular-nums" {...srcAttrs("data", "public/data/regular-budget-contributors-<year>.json: meta.year")}>{year.year}</span>
               <Src kind="data" from="public/data/regular-budget-contributors-<year>.json: payment_status">
                 {STATUS[year.status].short}
               </Src>
@@ -412,7 +414,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[36rem] text-left text-sm tabular-nums">
             <caption className="sr-only">Regular budget assessment and payment, by year</caption>
-            <thead className="text-xs text-muted-foreground">
+            <thead className="text-xs text-muted-foreground" {...srcAttrs("agent", "Copy of the Member State profile")}>
               <tr>
                 <th className="py-2 pr-4 font-medium">Year</th>
                 <th className="py-2 pr-4 font-medium">Rate</th>
@@ -424,8 +426,8 @@ function ProfileBody({ profile }: { profile: Profile }) {
             <tbody>
               {[...rb.years].reverse().map((year) => (
                 <tr key={year.year} className="border-t border-[#e8e4dc]">
-                  <td className="py-2 pr-4 font-semibold">{year.year}</td>
-                  <td className="py-2 pr-4">{year.rate}%</td>
+                  <td className="py-2 pr-4 font-semibold" {...srcAttrs("data", `public/data/regular-budget-contributors-${year.year}.json: meta.year`)}>{year.year}</td>
+                  <td className="py-2 pr-4" {...srcAttrs("data", `public/data/regular-budget-contributors-${year.year}.json: assessment_rate`)}>{year.rate}%</td>
                   <td className="py-2 pr-4">
                     <Src kind="data" from={`public/data/regular-budget-contributors-${year.year}.json: assessment_amount`}>
                       {formatBudget(year.assessment)}
@@ -476,7 +478,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
         >
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
-              <h3 className="mb-3 text-sm font-semibold">By mission</h3>
+              <h3 className="mb-3 text-sm font-semibold" {...srcAttrs("agent", "Copy of the Member State profile")}>By mission</h3>
               <Bars
                 file={pko.file}
                 field="missions[].net_assessment"
@@ -492,7 +494,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
               />
             </div>
             <div>
-              <h3 className="mb-3 text-sm font-semibold">Year by year (net)</h3>
+              <h3 className="mb-3 text-sm font-semibold" {...srcAttrs("agent", "Copy of the Member State profile")}>Year by year (net)</h3>
               <Bars
                 file="peacekeeping-contributors-<year>.json"
                 field="net_assessment"
@@ -529,7 +531,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
         >
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
-              <h3 className="mb-3 text-sm font-semibold">By type of contribution</h3>
+              <h3 className="mb-3 text-sm font-semibold" {...srcAttrs("agent", "Copy of the Member State profile")}>By type of contribution</h3>
               <Bars
                 file={rev.file}
                 field="contributions[org][type], summed by type"
@@ -541,7 +543,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
               />
               {rev.history.length > 1 && (
                 <>
-                  <h3 className="mt-8 mb-3 text-sm font-semibold">Year by year</h3>
+                  <h3 className="mt-8 mb-3 text-sm font-semibold" {...srcAttrs("agent", "Copy of the Member State profile")}>Year by year</h3>
                   <ol className="flex h-24 items-end gap-1" aria-label="Revenue from this Member State, year by year">
                     {rev.history.map((row) => {
                       const max = Math.max(...rev.history.map((item) => item.total));
@@ -564,7 +566,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
               )}
             </div>
             <div>
-              <h3 className="mb-3 text-sm font-semibold">By organization</h3>
+              <h3 className="mb-3 text-sm font-semibold" {...srcAttrs("agent", "Copy of the Member State profile")}>By organization</h3>
               <Bars
                 file={rev.file}
                 field="contributions[org], all types"
@@ -612,7 +614,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[34rem] text-left text-sm tabular-nums">
               <caption className="sr-only">Assessments voted and received by organization</caption>
-              <thead className="text-xs text-muted-foreground">
+              <thead className="text-xs text-muted-foreground" {...srcAttrs("agent", "Copy of the Member State profile")}>
                 <tr>
                   <th className="py-2 pr-4 font-medium">Organization</th>
                   <th className="py-2 pr-4 text-right font-medium">Assessed</th>
@@ -624,7 +626,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
               <tbody>
                 {profile.cebAssessments.rows.map((row) => (
                   <tr key={row.code} className="border-t border-[#e8e4dc]">
-                    <td className="py-2 pr-4">{row.name}</td>
+                    <td className="py-2 pr-4" {...srcAttrs("data", "public/data/entities.json: entity_long (by CEB code)")}>{row.name}</td>
                     <td className="py-2 pr-4 text-right">
                       <Src kind="data" from={`public/data/${profile.cebAssessments!.file}: rows[][1] assessed`}>
                         {formatBudget(row.assessed)}
@@ -635,7 +637,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
                         {formatBudget(row.received)}
                       </Src>
                     </td>
-                    <td className="py-2 pr-4 text-right">{pct(row.received, row.assessed)}</td>
+                    <td className="py-2 pr-4 text-right" {...srcAttrs("data", "received / assessed (computed, same row)")}>{pct(row.received, row.assessed)}</td>
                     <td className="py-2 text-right">
                       <Src kind="data" from={`public/data/${profile.cebAssessments!.file}: rows[][3] received prior years`}>
                         {formatBudget(row.receivedPrior)}
@@ -669,7 +671,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
         >
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
-              <h3 className="mb-3 text-sm font-semibold">By office</h3>
+              <h3 className="mb-3 text-sm font-semibold" {...srcAttrs("agent", "Copy of the Member State profile")}>By office</h3>
               <Bars
                 file={profile.trustFunds.file}
                 field="destinations[].flows[].amount_usd, by entity_code"
@@ -688,7 +690,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
               />
             </div>
             <div>
-              <h3 className="mb-3 text-sm font-semibold">By type of flow</h3>
+              <h3 className="mb-3 text-sm font-semibold" {...srcAttrs("agent", "Copy of the Member State profile")}>By type of flow</h3>
               <Bars
                 file={profile.trustFunds.file}
                 field="flows[].amount_usd, by label"
@@ -780,7 +782,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
       )}
 
       <section className="mt-16 rounded-2xl bg-[#f7f5f1] p-6 text-sm leading-relaxed text-muted-foreground">
-        <h2 className="mb-2 font-semibold text-foreground">About these figures</h2>
+        <h2 className="mb-2 font-semibold text-foreground" {...srcAttrs("agent", "Copy of the Member State profile")}>About these figures</h2>
         <Src kind="agent" from="Copy of the Member State profile" note="Match: src/data/member-states.json (scripts/prepare-member-states.mjs)">
           Each block is its own dataset, with its own year and basis: assessments are
           what is owed, CEB revenue is what organizations report as received,

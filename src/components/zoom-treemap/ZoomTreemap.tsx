@@ -233,7 +233,11 @@ export function ZoomTreemap({
     } else if (event.key === "Home") target = cells[0];
     else if (event.key === "End") target = cells[cells.length - 1];
     else if (event.key === "Escape" || event.key === "Backspace") {
-      if (focusPath.length) {
+      if (selected !== focus) {
+        // A selected leaf: clear the selection first, stay on this level.
+        event.preventDefault();
+        go(focusPath, cell.node.key);
+      } else if (focusPath.length) {
         event.preventDefault();
         up();
       }
