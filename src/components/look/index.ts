@@ -11,7 +11,7 @@ export {
   type PriorityArea,
 } from "./area";
 export { goalColors, goalShortNames, inkOn } from "./goals";
-export { countLabel, formatValue, withBasePath } from "./format";
+export { countLabel, formatValue, splitMoney, withBasePath } from "./format";
 export {
   ActionPill,
   BigNumber,
