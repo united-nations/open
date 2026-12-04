@@ -10,7 +10,7 @@ const host = (href: string) => new URL(href).hostname.replace(/^www\./, "");
  * results. */
 export function AcrossSites() {
   return (
-    <section aria-labelledby="home-sites" className="mt-20 sm:mt-28">
+    <section aria-labelledby="home-sites" className="mt-16 sm:mt-20">
       <Eyebrow>Across the sites</Eyebrow>
       <SectionTitle id="home-sites" className="mt-2" light=" three ways">
         The same work,

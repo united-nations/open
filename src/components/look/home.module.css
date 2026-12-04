@@ -403,15 +403,14 @@
 /* Open UN: the Goal squares also carry the expenditure of the Goal. */
 .goalAmount {
   margin-top: 0.125rem;
-  font-size: 0.6875rem;
-  line-height: 1;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.1;
+  font-weight: 300;
   font-variant-numeric: tabular-nums lining-nums;
-  opacity: 0.9;
 }
 @media (min-width: 640px) {
   .goalAmount {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 }
 

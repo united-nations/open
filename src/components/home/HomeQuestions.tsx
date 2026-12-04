@@ -60,7 +60,9 @@ export function HomeQuestions({ data }: { data: HomeData }) {
       accent: navy,
     },
     {
-      href: "/secretariat/programme-budget/",
+      // The current page opens on regular-budget expenditure of the latest
+      // year: the same figure as this card.
+      href: "/secretariat/programme-budget/?view=current",
       title: "How is the regular budget used?",
       text: `${formatBudget(programmeBudget.regular)} regular budget expenditure in ${programmeBudget.year}, by section, office and subprogramme`,
       icon: Landmark,
@@ -82,7 +84,7 @@ export function HomeQuestions({ data }: { data: HomeData }) {
     },
   ];
   return (
-    <section aria-labelledby="home-questions" className="mt-20 sm:mt-28">
+    <section aria-labelledby="home-questions" className="mt-16 sm:mt-20">
       <SectionTitle id="home-questions" light=" a question">
         Start with
       </SectionTitle>

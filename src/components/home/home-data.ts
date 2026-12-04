@@ -47,17 +47,27 @@ export function homeData() {
     for (const [type, amount] of Object.entries(row.by_type))
       byType.set(type, (byType.get(type) ?? 0) + amount);
 
+  // Member States: the Secretariat's list of Member States (the regular
+  // budget assessment list of the same year), each found by exact name
+  // among the named contributors in CEB revenue (the rule of the
+  // Contributor profile). CEB revenue from a Member State holds assessed
+  // and voluntary contributions and other revenue.
   const donorsYear = manifest.donors.default;
   const donors = read<Record<string, ContributorData>>(
     `donors-${donorsYear}.json`,
   );
-  const memberStates = Object.values(donors).filter(
-    (donor) =>
-      donor.status === "member" &&
+  const memberList = read<{ contributors: { name: string }[] }>(
+    `regular-budget-contributors-${donorsYear}.json`,
+  ).contributors.map((row) => row.name);
+  const memberStates = memberList.filter((name) => {
+    const donor = donors[name];
+    return (
+      donor?.record_kind === "reported_named" &&
       sum(
         Object.values(donor.contributions).flatMap((row) => Object.values(row)),
-      ) > 0,
-  ).length;
+      ) > 0
+    );
+  }).length;
 
   const functionData = read<FunctionExpenses>("function-expenses.json");
   const functionYear = functionData.data.find((row) => row.year === systemYear);
@@ -123,7 +133,11 @@ export function homeData() {
           amount,
         })),
       },
-      memberStates: { year: donorsYear, count: memberStates },
+      memberStates: {
+        year: donorsYear,
+        count: memberStates,
+        of: memberList.length,
+      },
       goals: {
         year: goalsYear,
         rows: Array.from({ length: 17 }, (_, index) => ({
