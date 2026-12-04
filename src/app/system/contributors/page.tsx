@@ -8,6 +8,10 @@ import { CebMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
 import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
+import { ContributorProfile } from "@/components/contributor-profile/ContributorProfile";
+import { VersionSwitch } from "@/components/prototype/VersionSwitch";
+import { systemContributorsVersions } from "@/components/prototype/registry";
+import { contributorProfileData } from "@/lib/contributor-profile";
 
 export const metadata: Metadata = {
   title: "UN System Contributors",
@@ -16,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function SystemContributorsPage() {
-  return (
+  const current = (
     <>
       <PageHeading
         sources={<SystemPageSources />}
@@ -39,5 +43,14 @@ export default function SystemContributorsPage() {
       <CebMethodologyLink />
       <RelatedDataPages page="/system/contributors" />
     </>
+  );
+  return (
+    <VersionSwitch
+      set={systemContributorsVersions}
+      views={{
+        current,
+        profile: <ContributorProfile data={contributorProfileData()} />,
+      }}
+    />
   );
 }
