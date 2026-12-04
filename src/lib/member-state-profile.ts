@@ -327,7 +327,10 @@ export function memberStateProfiles() {
       const code = destination.entity_code ?? "Not mapped";
       const item = tfEntities.get(code) ?? {
         code,
-        name: destination.entity_name ?? "Fund not mapped to an entity",
+        name:
+          code === "OTHER" || !destination.entity_name
+            ? "Other funds (not mapped to one office)"
+            : destination.entity_name,
         amount: 0,
         funds: new Set<string>(),
       };

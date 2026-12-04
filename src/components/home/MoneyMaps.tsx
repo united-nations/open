@@ -50,6 +50,7 @@ export function SecretariatMap({ ppb }: { ppb: PpbZoomData }) {
           year={ppb.year}
           file={`public/data/${ppb.file}`}
           document={ppb.document}
+          rootTitle="All priority areas"
           onOpen={(child) => setPath([...pathOf(trail), child.key])}
           mapHref={(data) =>
             data.ppbPath

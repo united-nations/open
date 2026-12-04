@@ -171,10 +171,13 @@ export function ZoomTreemap({
   /** Where focus goes after the next render: a cell key. */
   const pendingFocus = useRef<string | null>(null);
   useEffect(() => {
+    // The path comes back through the URL a render later: wait until the
+    // cell exists.
     const key = pendingFocus.current;
-    if (!key) return;
+    const button = key ? buttons.current.get(key) : undefined;
+    if (!button) return;
     pendingFocus.current = null;
-    buttons.current.get(key)?.focus({ preventScroll: true });
+    button.focus({ preventScroll: true });
   });
 
   const go = (next: string[], focusCell?: string) => {

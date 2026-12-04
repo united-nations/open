@@ -6,7 +6,10 @@ import { selectVersion, type VersionSet } from "./registry";
 
 /** Renders the version that `?view=` selects. The static HTML holds the
  * default version (the Suspense fallback); in the browser the chosen one
- * replaces it. All versions are rendered on the server and passed in. */
+ * replaces it. All versions are rendered on the server and passed in. The
+ * fallback has its own boundary: a default version that reads the URL
+ * (useSearchParams) renders in the browser only, and the static export
+ * does not fail. */
 export function VersionSwitch({
   set,
   views,
@@ -15,7 +18,7 @@ export function VersionSwitch({
   views: Record<string, ReactNode>;
 }) {
   return (
-    <Suspense fallback={views[set.defaultId]}>
+    <Suspense fallback={<Suspense>{views[set.defaultId]}</Suspense>}>
       <Selected set={set} views={views} />
     </Suspense>
   );

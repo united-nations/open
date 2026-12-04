@@ -34,7 +34,10 @@ export function PpbPanel({
   document,
   onOpen,
   mapHref,
+  rootTitle = "All offices and sections",
 }: {
+  /** Title of the panel at the top level. */
+  rootTitle?: string;
   trail: ZTrail;
   year: number;
   /** Dataset file name (Sources overlay). */
@@ -76,7 +79,7 @@ export function PpbPanel({
       </p>
       <h3 className={styles.title}>
         <Src kind="data" from={`${file}: nodes[].label (entity.name for offices)`}>
-          {isRoot ? "All offices and sections" : node.label}
+          {isRoot ? rootTitle : node.label}
         </Src>
       </h3>
       {data.officeCode && data.kind === "office" && (
