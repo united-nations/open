@@ -33,6 +33,16 @@ export type MemberStateProfile = {
   name: string;
   iso2: string;
   iso3: string;
+  /** Year (or fiscal year) of each dataset, also when this State has no
+   * row in it (for the "no row" text). */
+  datasets: {
+    peacekeeping: string;
+    cebRevenue: number;
+    cebAssessments: number;
+    trustFunds: number;
+    mptf: number;
+    country: number;
+  };
   regularBudget: {
     file: string;
     years: {
@@ -123,6 +133,23 @@ const TREND_FIELDS = [
   "other",
   "unresolved",
 ] as const;
+
+/** Names for trust-fund destinations whose source name is only the code. */
+const TF_NAMES: Record<string, string> = {
+  AMISOM: "African Union Mission in Somalia",
+  HSU: "Human Security Unit",
+  JPO: "Junior Professional Officers Programme",
+  MICT: "International Residual Mechanism for Criminal Tribunals",
+  OPGA: "Office of the President of the General Assembly",
+  "OSESG-GL": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
+  "OSESG-Myanmar": "Office of the Special Envoy of the Secretary-General on Myanmar",
+  "OSESG-Yemen": "Office of the Special Envoy of the Secretary-General for Yemen",
+  UNAKRT: "United Nations Assistance to the Khmer Rouge Trials",
+  UNAMID: "African Union-United Nations Hybrid Operation in Darfur",
+  UNITAD: "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da'esh/ISIL",
+  UNITAMS: "United Nations Integrated Transition Assistance Mission in Sudan",
+  UNMAS: "United Nations Mine Action Service",
+};
 
 let cache: Map<string, MemberStateProfile> | null = null;
 
@@ -334,7 +361,9 @@ export function memberStateProfiles() {
         name:
           code === "OTHER" || !destination.entity_name
             ? "Other funds (not mapped to one office)"
-            : destination.entity_name,
+            : destination.entity_name === code && TF_NAMES[code]
+              ? TF_NAMES[code]
+              : destination.entity_name,
         amount: 0,
         funds: new Set<string>(),
       };
@@ -370,6 +399,14 @@ export function memberStateProfiles() {
       name: state.name,
       iso2: state.iso2,
       iso3: state.iso3,
+      datasets: {
+        peacekeeping: pkoLatest.meta.fiscal_year,
+        cebRevenue: donorsYear,
+        cebAssessments: cebYear,
+        trustFunds: tfYear,
+        mptf: mptfYear,
+        country: countryYear,
+      },
       regularBudget: {
         file: "regular-budget-contributors-<year>.json, regular-budget-outstanding-<year>.json",
         years: rbYearsOf,

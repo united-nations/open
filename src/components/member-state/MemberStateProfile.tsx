@@ -182,7 +182,7 @@ function Chooser({ states, unknown }: { states: Entry[]; unknown: string | null 
 }
 
 function ShareBar({ name }: { name: string }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   return (
     <div className="flex flex-wrap gap-2 print:hidden">
       <button
@@ -191,15 +191,28 @@ function ShareBar({ name }: { name: string }) {
         onClick={() => {
           const url = new URL(window.location.href);
           url.searchParams.delete("sources");
-          void navigator.clipboard.writeText(url.toString()).then(() => {
-            setCopied(true);
-            window.setTimeout(() => setCopied(false), 2000);
-          });
+          navigator.clipboard.writeText(url.toString()).then(
+            () => {
+              setCopied("yes");
+              window.setTimeout(() => setCopied(null), 4000);
+            },
+            (reason: Error) => {
+              setCopied("failed");
+              console.error("Copy the link:", reason);
+            },
+          );
         }}
       >
-        {copied ? <Check aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}
-        {copied ? "Link copied" : `Copy the link to ${name}`}
+        {copied === "yes" ? <Check aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}
+        {copied === "yes" ? "Link copied" : `Copy the link to ${name}`}
       </button>
+      <span role="status" aria-live="polite" className={copied ? "self-center text-sm" : "sr-only"}>
+        {copied === "yes"
+          ? "The link is on your clipboard."
+          : copied === "failed"
+            ? "The browser did not let us copy. Copy the address from the address bar."
+            : ""}
+      </span>
       <button
         type="button"
         className="inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium shadow-[inset_0_0_0_1px_#d9d4cc] hover:bg-[#f7f5f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
@@ -264,7 +277,9 @@ function Bars({
   max?: number;
 }) {
   const max = givenMax ?? Math.max(1, ...rows.map((row) => Math.abs(row.value)));
+  const negative = rows.filter((row) => row.value < 0).length;
   return (
+    <>
     <ul className="grid gap-2.5">
       {rows.map((row) => (
         <li key={row.key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 text-sm">
@@ -284,6 +299,16 @@ function Bars({
         </li>
       ))}
     </ul>
+    {negative > 0 && (
+      <p className="mt-2 text-xs text-muted-foreground">
+        <Src kind="agent" from="Copy of the Member State profile">
+          {negative === 1 ? "One amount is" : `${negative} amounts are`} below
+          zero in the source: a refund or a correction of an earlier year. No
+          bar is drawn for {negative === 1 ? "it" : "them"}.
+        </Src>
+      </p>
+    )}
+    </>
   );
 }
 
@@ -292,15 +317,23 @@ function Figure({
   label,
   from,
   href,
+  dataset,
 }: {
   value: ReactNode;
   label: ReactNode;
   from: string;
   href: string;
+  /** Dataset and year, under the label. */
+  dataset: string;
 }) {
   return (
     <div className="flex flex-col gap-1 border-t border-[#d9d4cc] pt-4">
-      <dd className="order-1 text-[clamp(1.75rem,1.3rem+1.2vw,2.5rem)] leading-none font-light tracking-tight tabular-nums">
+      <p className="order-3 text-xs text-muted-foreground">
+        <Src kind="agent" from="Copy of the Member State profile">
+          {dataset}
+        </Src>
+      </p>
+      <dd className="order-1 text-[clamp(1.5rem,1.2rem+0.9vw,2.125rem)] leading-none font-light tracking-tight tabular-nums">
         <Src kind="data" from={from}>
           {value}
         </Src>
@@ -321,12 +354,16 @@ function ProfileBody({ profile }: { profile: Profile }) {
   const rev = profile.cebRevenue;
   const recipient = profile.recipient;
   const rbFile = `regular-budget-contributors-${rbNow.year}.json`;
+  const ceba = profile.cebAssessments;
+  const pkoRevenue = rev?.byOrg.find((row) => row.code === "Peacekeeping Operations");
+  const pkoCeb = ceba?.rows.find((row) => row.code === "Peacekeeping Operations");
   return (
     <>
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-muted-foreground">
           <Src kind="agent" from="Copy of the Member State profile">
-            Four figures from four reports. Select one to see its block.
+            Seven figures from seven datasets, each with its own year and
+            basis. They are not added. Select one to see its block.
           </Src>
         </p>
         <ShareBar name={profile.name} />
@@ -336,41 +373,98 @@ function ProfileBody({ profile }: { profile: Profile }) {
           value={longMoney(formatBudget(rbNow.assessment))}
           from={`public/data/${rbFile}: assessment_amount`}
           href="#ms-rb"
+          dataset={`UN Secretariat regular budget, ${rbNow.year}`}
           label={
             <>
-              regular budget assessment {rbNow.year} · {rbNow.rate}% of the
-              budget, {rankText(rbNow.rank)} ·{" "}
+              assessment · {rbNow.rate}% of the budget, {rankText(rbNow.rank)} ·{" "}
               <b style={{ color: STATUS[rbNow.status].color }}>
                 {STATUS[rbNow.status].label.toLowerCase()}
               </b>
             </>
           }
         />
-        {pko && (
-          <Figure
-            value={longMoney(formatBudget(pko.net))}
-            from={`public/data/${pko.file}: net_assessment`}
-            href="#ms-pko"
-            label={`peacekeeping assessment ${pko.fiscalYear} (net), ${rankText(pko.rank)}`}
-          />
-        )}
-        {rev && (
-          <Figure
-            value={longMoney(formatBudget(rev.total))}
-            from={`public/data/${rev.file}: sum of contributions`}
-            href="#ms-ceb"
-            label={`revenue of ${rev.byOrg.length} UN System organizations from ${profile.name} in ${rev.year}, as they report it to CEB`}
-          />
-        )}
-        {recipient && (
-          <Figure
-            value={longMoney(formatBudget(recipient.total))}
-            from={`public/data/${recipient.file}: total`}
-            href="#ms-country"
-            label={`expenditure of UN System organizations in ${profile.name} in ${recipient.year}`}
-          />
-        )}
+        <Figure
+          value={pko ? longMoney(formatBudget(pko.net)) : "None"}
+          from={pko ? `public/data/${pko.file}: net_assessment` : "no row in the dataset"}
+          href="#ms-pko"
+          dataset={`Peacekeeping assessments, ${profile.datasets.peacekeeping} (1 July to 30 June)`}
+          label={pko ? `net assessment, ${rankText(pko.rank)}` : "no peacekeeping assessment"}
+        />
+        <Figure
+          value={rev ? longMoney(formatBudget(rev.total)) : "None"}
+          from={rev ? `public/data/${rev.file}: sum of contributions` : "no row in the dataset"}
+          href="#ms-ceb"
+          dataset={`CEB revenue by contributor, ${profile.datasets.cebRevenue}`}
+          label={
+            rev
+              ? `revenue of ${rev.byOrg.length} UN System organizations from ${profile.name}`
+              : "no revenue reported"
+          }
+        />
+        <Figure
+          value={
+            ceba
+              ? longMoney(formatBudget(ceba.rows.reduce((sum, row) => sum + row.assessed, 0)))
+              : "None"
+          }
+          from={ceba ? `public/data/${ceba.file}: sum of rows[][1] assessed` : "no row in the dataset"}
+          href="#ms-ceb-assessed"
+          dataset={`CEB assessments voted and received, ${profile.datasets.cebAssessments}`}
+          label={
+            ceba
+              ? `assessed by ${ceba.rows.length} organizations; received for the year: ${formatBudget(
+                  ceba.rows.reduce((sum, row) => sum + row.received, 0),
+                )}${ceba.rows.some((row) => row.sourceError) ? " (with rows that have a source error)" : ""}`
+              : "no assessments listed"
+          }
+        />
+        <Figure
+          value={profile.trustFunds ? longMoney(formatBudget(profile.trustFunds.total)) : "None"}
+          from={profile.trustFunds ? `public/data/${profile.trustFunds.file}: amount_usd` : "no row in the dataset"}
+          href="#ms-tf"
+          dataset={`Secretariat trust funds, ${profile.datasets.trustFunds}`}
+          label={profile.trustFunds ? "to trust funds of the UN Secretariat (gross flows)" : "no trust-fund contributions"}
+        />
+        <Figure
+          value={profile.mptf ? longMoney(formatBudget(profile.mptf.deposits)) : "None"}
+          from={profile.mptf ? `public/data/${profile.mptf.file}: deposit` : "no row in the dataset"}
+          href="#ms-mptf"
+          dataset={`Multi-Partner Trust Fund Office (MPTF Office), ${profile.datasets.mptf}`}
+          label={
+            profile.mptf
+              ? `deposited in ${profile.mptf.funds.length} pooled ${profile.mptf.funds.length === 1 ? "fund" : "funds"}`
+              : "no deposits"
+          }
+        />
+        <Figure
+          value={recipient ? longMoney(formatBudget(recipient.total)) : "None"}
+          from={recipient ? `public/data/${recipient.file}: total` : "no row in the dataset"}
+          href="#ms-country"
+          dataset={`CEB expenditure by country, ${profile.datasets.country}`}
+          label={
+            recipient
+              ? `expenditure of UN System organizations in ${profile.name}`
+              : "no expenditure reported in the country"
+          }
+        />
       </dl>
+      {pko && (pkoRevenue || pkoCeb) && (
+        <p className="mt-6 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+          <Src kind="agent" from="Copy of the Member State profile" note="Values: peacekeeping net_assessment; donors Peacekeeping Operations; ceb-assessments Peacekeeping Operations row">
+            Peacekeeping shows in three blocks with three figures:{" "}
+            {formatBudget(pko.net)} is the net assessment for{" "}
+            {pko.period} (gross minus the staff assessment credit)
+            {pkoRevenue
+              ? `; ${formatBudget(pkoRevenue.total)} is the revenue that CEB reports for calendar year ${rev!.year}, gross`
+              : ""}
+            {pkoCeb
+              ? `; ${formatBudget(pkoCeb.assessed)} assessed and ${formatBudget(pkoCeb.received)} received are the CEB figures for calendar year ${ceba!.year}`
+              : ""}
+            . The periods and the bases are different, so the figures are
+            different. Do not add them.
+          </Src>
+        </p>
+      )}
 
       <Block
         id="ms-rb"
@@ -509,7 +603,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
           </div>
         </Block>
       ) : (
-        <Missing id="ms-pko" what="peacekeeping assessments" file="peacekeeping-contributors-<latest>.json" name={profile.name} />
+        <Missing id="ms-pko" title="No peacekeeping assessment" file="peacekeeping-contributors-<latest>.json" text={`${profile.name} has no peacekeeping assessment for ${profile.datasets.peacekeeping}.`} />
       )}
 
       {rev ? (
@@ -589,7 +683,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
           </div>
         </Block>
       ) : (
-        <Missing id="ms-ceb" what="revenue reported to CEB" file="donors-<latest>.json" name={profile.name} />
+        <Missing id="ms-ceb" title="No revenue reported to CEB" file="donors-<latest>.json" text={`No UN System organization reports revenue from ${profile.name} to CEB for ${profile.datasets.cebRevenue}.`} />
       )}
 
       {profile.cebAssessments ? (
@@ -672,7 +766,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
           )}
         </Block>
       ) : (
-        <Missing id="ms-ceb-assessed" what="CEB assessments" file="ceb-assessments-<latest>.json" name={profile.name} />
+        <Missing id="ms-ceb-assessed" title="No CEB assessments" file="ceb-assessments-<latest>.json" text={`CEB lists no assessments of ${profile.name} for ${profile.datasets.cebAssessments}.`} />
       )}
 
       {profile.trustFunds ? (
@@ -701,7 +795,15 @@ function ProfileBody({ profile }: { profile: Profile }) {
                   key: row.code,
                   label: (
                     <>
-                      <b>{row.code}</b> {row.name}{" "}
+                      {row.code === "OTHER" || row.code === "Not mapped" ? (
+                        row.name
+                      ) : row.name === row.code ? (
+                        <b>{row.code}</b>
+                      ) : (
+                        <>
+                          <b>{row.code}</b> {row.name}
+                        </>
+                      )}{" "}
                       <span className="text-muted-foreground">
                         · {row.funds} {row.funds === 1 ? "fund" : "funds"}
                       </span>
@@ -727,7 +829,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
           </div>
         </Block>
       ) : (
-        <Missing id="ms-tf" what="Secretariat trust funds" file="trust-fund-contributors-<latest>.json" name={profile.name} />
+        <Missing id="ms-tf" title="No Secretariat trust funds" file="trust-fund-contributors-<latest>.json" text={`${profile.name} made no contributions to trust funds of the UN Secretariat in ${profile.datasets.trustFunds}.`} />
       )}
 
       {profile.mptf ? (
@@ -761,10 +863,10 @@ function ProfileBody({ profile }: { profile: Profile }) {
           />
         </Block>
       ) : (
-        <Missing id="ms-mptf" what="deposits with the Multi-Partner Trust Fund Office (MPTF Office)" file="pooled-funds-<latest>.json" name={profile.name} />
+        <Missing id="ms-mptf" title="No deposits with the Multi-Partner Trust Fund Office" file="pooled-funds-<latest>.json" text={`${profile.name} made no deposits to Multi-Partner Trust Fund Office (MPTF Office) funds in ${profile.datasets.mptf}.`} />
       )}
 
-      {recipient && (
+      {recipient ? (
         <Block
           id="ms-country"
           eyebrow={`UN System · expenditure in the country · ${recipient.year}`}
@@ -776,7 +878,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
               Expenditure that UN System organizations report to CEB by
               country. {recipient.programmeCountry
                 ? `${profile.name} has a UN country team with a Cooperation Framework (UNINFO).`
-                : `${profile.name} has no UNINFO country profile; this expenditure is mostly offices and work for other countries.`}{" "}
+                : `${profile.name} has no UNINFO country profile of its own.`}{" "}
               The other side of the money: not to be added to or set off
               against the blocks above.
             </Src>
@@ -801,6 +903,8 @@ function ProfileBody({ profile }: { profile: Profile }) {
             </Link>
           </p>
         </Block>
+      ) : (
+        <Missing id="ms-country" title="No expenditure in the country" file="country-expenses-<latest>.json" text={`No UN System organization reports expenditure in ${profile.name} to CEB for ${profile.datasets.country}.`} />
       )}
 
       <section className="mt-16 rounded-2xl bg-[#f7f5f1] p-6 text-sm leading-relaxed text-muted-foreground">
@@ -818,15 +922,15 @@ function ProfileBody({ profile }: { profile: Profile }) {
   );
 }
 
-function Missing({ id, what, file, name }: { id: string; what: string; file: string; name: string }) {
+function Missing({ id, title, text, file }: { id: string; title: string; text: string; file: string }) {
   return (
     <section aria-labelledby={id} className="mt-14 border-t border-[#e8e4dc] pt-8 sm:mt-16">
       <h2 id={id} className="text-lg font-semibold">
-        No {what}
+        {title}
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        <Src kind="agent" from="Copy of the Member State profile">
-          The dataset public/data/{file} has no row for {name}.
+        <Src kind="agent" from="Copy of the Member State profile" note={`No row in public/data/${file}`}>
+          {text}
         </Src>
       </p>
     </section>
