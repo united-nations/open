@@ -41,11 +41,12 @@ export type ZoomTreemapProps = {
 
 /** Key of the cell that holds the smallest children ("N smaller"). */
 const SMALLER = "__smaller";
-/** A cell below this size gets no text; two or more such cells are put
- * together in one "N smaller" cell that opens a list. */
-const TINY = { width: 44, height: 28 };
+/** A cell at or below this size gets no text (the label thresholds
+ * below); two or more such cells are put together in one "N smaller" cell
+ * that opens a list. */
+const TINY = { width: 72, height: 40 };
 const isTiny = (box: Box) =>
-  box.width < TINY.width || box.height < TINY.height;
+  box.width <= TINY.width || box.height <= TINY.height;
 
 /** "section", "office", "Goal" from the level of a node ("Section 24",
  * "Office · section 24", "Subprogramme 3"); plural with a final s. */
@@ -405,7 +406,7 @@ export function ZoomTreemap({
               const w = cell.width;
               const h = cell.height;
               const big = w > 140 && h > 72;
-              const mid = !big && w > 72 && h > 40;
+              const mid = !big && w > TINY.width && h > TINY.height;
               const ink = inkFor(node.color);
               const isGroup = node.key === SMALLER;
               const isSelected =

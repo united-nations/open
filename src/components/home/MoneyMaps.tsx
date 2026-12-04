@@ -164,7 +164,9 @@ export function SystemMap({ system }: { system: MoneyMapSystem }) {
         height="clamp(20rem, 52vh, 32rem)"
         source={{ from: `${dataFile}: amounts by organization` }}
         cellNote={(node) =>
-          node.children?.length ? `${node.children.length} organizations` : null
+          node.children?.length
+            ? `${node.children.length} ${node.children.length === 1 ? "organization" : "organizations"}`
+            : null
         }
         renderPanel={(trail) => (
           <SystemPanel
