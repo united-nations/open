@@ -2,6 +2,7 @@ import { FEATURES } from "@/lib/featureFlags";
 import type { Metadata } from "next";
 import { HomeCurrent } from "@/components/home/HomeCurrent";
 import { HomeHeadline } from "@/components/home/HomeHeadline";
+import { HomeMoney } from "@/components/home/HomeMoney";
 import { homeData } from "@/components/home/home-data";
 import { VersionSwitch } from "@/components/prototype/VersionSwitch";
 import { homeVersions } from "@/components/prototype/registry";
@@ -22,7 +23,7 @@ export default function HomePage() {
       views={{
         current: <HomeCurrent />,
         headline: <HomeHeadline data={data} />,
-        money: <HomeHeadline data={data} />,
+        money: <HomeMoney data={data} />,
       }}
     />
   );
