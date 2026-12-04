@@ -59,10 +59,49 @@ export const programmeBudgetVersions = {
   defaultId: "by-area",
 } as const satisfies VersionSet;
 
+export const systemOrganizationsVersions = {
+  options: [
+    {
+      id: "current",
+      label: "Current",
+      description:
+        "The page as it is today: financing and staff treemaps, trends and the financial flows diagram.",
+    },
+    {
+      id: "by-type",
+      label: "By type of organization",
+      description:
+        "The organizations grouped as on UN Results and the Mandate Registry, each a card with expenditure, trend, financing and staff, and a side panel.",
+    },
+  ],
+  defaultId: "by-type",
+} as const satisfies VersionSet;
+
+export const systemContributorsVersions = {
+  options: [
+    {
+      id: "current",
+      label: "Current",
+      description:
+        "The page as it is today: all contributors as a treemap, with filters by financing type and organization.",
+    },
+    {
+      id: "profile",
+      label: "Contributor profile",
+      description:
+        "Pick one contributor: what it gave in a year and to whom, by financing type, over time, and for Member States the regular-budget assessment.",
+    },
+  ],
+  defaultId: "current",
+} as const satisfies VersionSet;
+
 /** The version sets by page (pathname without trailing slash). */
 export const versionSets: Record<string, VersionSet> = {
   "/": homeVersions,
   "/secretariat/programme-budget": programmeBudgetVersions,
+  "/system": systemOrganizationsVersions,
+  "/system/organizations": systemOrganizationsVersions,
+  "/system/contributors": systemContributorsVersions,
 };
 
 /** The versions of a page; none in the `public` profile (the teaser). */

@@ -29,3 +29,16 @@ export function mandatesOfficeUrl(code: string) {
 export function mandatesLocationUrl(query: string) {
   return `${SISTER_SITES.mandates}/secretariat?${query}`;
 }
+
+/** UN Results, its Organizations page with one organization open (CEB code,
+ * results/src/components/system-orgs: `?org=`). */
+export function resultsOrganizationUrl(code: string) {
+  return `${SISTER_SITES.results}/system/organizations/?org=${encodeURIComponent(code)}`;
+}
+
+/** Mandate Registry, the Organization directory with one organization open.
+ * `?org=` exists only in the Mandates prototype so far (production shows
+ * the current /system/contacts page and ignores it). */
+export function mandatesOrganizationUrl(code: string) {
+  return `${SISTER_SITES.mandates}/system/contacts?org=${encodeURIComponent(code)}`;
+}
