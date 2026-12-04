@@ -1,0 +1,84 @@
+/* Prototype versions of the redesign, chosen with `?view=<id>` (the Results
+ * pattern, results/src/components/variants/registry.tsx, as in the Mandates
+ * prototype). The current page stays reachable as "Current"; the default is
+ * the recommended new version. Pages read `?view` on the client: the site
+ * is a static export. */
+
+import { FEATURES } from "@/lib/featureFlags";
+
+export type VersionOption = {
+  id: string;
+  label: string;
+  /** One sentence on the idea; the tooltip of the switch. */
+  description: string;
+};
+
+export type VersionSet = {
+  options: readonly VersionOption[];
+  defaultId: string;
+};
+
+export const homeVersions = {
+  options: [
+    {
+      id: "current",
+      label: "Current",
+      description: "The home page as it is today: a directory of the pages.",
+    },
+    {
+      id: "headline",
+      label: "Headline",
+      description:
+        "One sentence and the big figures, the nine priority areas and the 17 Goals as ways in, then common questions.",
+    },
+    {
+      id: "money",
+      label: "Follow the money",
+      description:
+        "One flow from revenue to organizations to what the money is used for, each stage opening its page.",
+    },
+  ],
+  defaultId: "headline",
+} as const satisfies VersionSet;
+
+export const programmeBudgetVersions = {
+  options: [
+    {
+      id: "current",
+      label: "Current",
+      description:
+        "The page as it is today: measures, funding sources and the treemap of parts, sections and entities.",
+    },
+    {
+      id: "by-area",
+      label: "By priority area",
+      description:
+        "The nine priority areas, then sections and offices, then subprogrammes, each with its expenditure and links to its mandates and results.",
+    },
+  ],
+  defaultId: "by-area",
+} as const satisfies VersionSet;
+
+/** The version sets by page (pathname without trailing slash). */
+export const versionSets: Record<string, VersionSet> = {
+  "/": homeVersions,
+  "/secretariat/programme-budget": programmeBudgetVersions,
+};
+
+/** The versions of a page; none in the `public` profile (the teaser). */
+export function versionSetFor(pathname: string | null) {
+  const path = (pathname ?? "/").replace(/(.)\/$/, "$1");
+  const set = FEATURES.portal ? versionSets[path] : undefined;
+  return { path, set };
+}
+
+/** The version a `?view=` value selects; the default for unknown values. */
+export function selectVersion(set: VersionSet, view: string | null) {
+  return set.options.find((option) => option.id === view)?.id ?? set.defaultId;
+}
+
+/** The URL of one version: `?view=` is dropped for the default version. */
+export function versionHref(set: VersionSet, path: string, id: string) {
+  const base = path === "/" ? "/" : `${path}/`;
+  return id === set.defaultId ? base : `${base}?view=${id}`;
+}

@@ -4,6 +4,7 @@ import { Roboto } from "next/font/google";
 import { AnimatedCornerLogo } from "@/components/AnimatedCornerLogo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PrototypeBar } from "@/components/prototype/PrototypeBar";
 // Note: @undp/data-viz styles are bundled with the components
 import "./globals.css";
 
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <AnimatedCornerLogo />
         <SiteHeader />
+        <PrototypeBar />
         <main id="main-content" tabIndex={-1} className="flex-1">
           {children}
         </main>
