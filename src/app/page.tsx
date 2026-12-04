@@ -16,7 +16,7 @@ import { homeVersions } from "@/components/prototype/registry";
 export const metadata: Metadata = {
   description: FEATURES.portal
     ? "Access financial information from across the UN System and the UN Secretariat. Explore contributions, organizations, locations, goals, and Secretariat budgets."
-    : "A new UN Transparency Portal launches in December 2026. Download datasets from the previous portal while we prepare the new experience.",
+    : "A new Open UN launches in December 2026. Download datasets from the previous portal while we prepare the new experience.",
 };
 
 export default function HomePage() {
