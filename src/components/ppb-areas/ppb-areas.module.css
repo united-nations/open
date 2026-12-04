@@ -26,6 +26,84 @@
   border-radius: 2px;
 }
 
+/* Eyebrow and year control on one line. */
+.introTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.year {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.year select {
+  appearance: none;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 0 2rem 0 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.year select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.year svg {
+  position: absolute;
+  inset-inline-end: 0.625rem;
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+  color: var(--foreground);
+}
+/* The scope of the total, in one short paragraph under the title. */
+.scope {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+.scope strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+/* The three funding sources, each defined in one line. */
+.sources {
+  display: grid;
+  border-top: 1px solid var(--border);
+}
+.sources > div {
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.sources dt {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.sources dt span {
+  font-weight: 400;
+}
+.sources dd {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
 /* The whole budget as one bar of areas; each part links to its area. */
 .split {
   display: flex;
@@ -84,7 +162,11 @@
 
 /* One area. */
 .area {
-  scroll-margin-top: 6rem;
+  /* Under the sticky site header and the sticky section tabs (the nested
+     tab row does not stick on the new versions, see globals.css). */
+  scroll-margin-top: calc(
+    var(--site-header-height, 65px) + var(--section-nav-height, 47px) + 1rem
+  );
 }
 .areaHead {
   display: grid;
@@ -101,12 +183,26 @@
   text-wrap: balance;
 }
 .areaAmount {
-  font-size: 1.75rem;
+  font-size: 2rem;
   line-height: 1;
   font-weight: 300;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums lining-nums;
   text-align: right;
+}
+.areaFullName {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.areaNote {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
 }
 .areaShare {
   grid-column: 1 / -1;
@@ -227,7 +323,35 @@ button.row:focus-visible {
   outline-offset: 2px;
 }
 
+/* "Show all N offices" under the five largest. */
+.more {
+  margin: 0.5rem 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.more:hover {
+  text-decoration-thickness: 2px;
+}
+.more:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+/* An office or line without expenditure in the year. */
+.none {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
 /* Panel body. */
+.panelNone {
+  font-size: var(--type-sub);
+  font-weight: 600;
+}
 .panelFigure {
   font-size: var(--type-figure);
   line-height: 1;
@@ -248,33 +372,6 @@ button.row:focus-visible {
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
   font-size: 0.9375rem;
-}
-.facets {
-  display: grid;
-  gap: 0.75rem;
-}
-.facets > div {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
-  border-radius: var(--radius-tile);
-  background: white;
-  box-shadow: var(--shadow-card);
-}
-.facets dt {
-  font-size: 0.75rem;
-  line-height: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-}
-.facets dd {
-  display: grid;
-  gap: 0.25rem;
-  font-size: 0.9375rem;
-  line-height: 1.5rem;
 }
 .note {
   font-size: 0.8125rem;

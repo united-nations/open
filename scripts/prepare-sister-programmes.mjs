@@ -11,8 +11,9 @@
 // public/data/budget-ppb-expenditure-2025.json, and writes
 // src/data/sister-programmes-2027.json with the digest of each source.
 // Keys are Open UN budget node ids. Matching is exact (same section, same
-// office, same subprogramme number and title); anything not matched
-// exactly once gets no link, never a guessed one.
+// office, same subprogramme number and title, after removing a footnote
+// letter that a twin row proves); anything not matched exactly once gets
+// no link, never a guessed one.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -182,6 +183,28 @@ const sectionOf = (node) =>
   ancestry(node).find((item) => item.tier === "section");
 const ownerOf = (node) => ancestry(node).find((item) => item.entity)?.entity;
 
+// Footnote letters. The source tables print footnote markers as a trailing
+// letter ("…emergency responsea"). Only a twin proves one: another
+// subprogramme of the same office with the same number whose title is this
+// title without its last letter (OCHA prints its regular-budget and
+// extrabudgetary rows separately, one of them with the marker). Titles
+// without such a twin are kept as printed.
+const ownerNode = (node) => ancestry(node).find((item) => item.entity);
+const cleanTitle = (node) => {
+  if (!/[a-z]$/.test(node.label)) return node.label;
+  const owner = ownerNode(node);
+  const twin = open.nodes.find(
+    (item) =>
+      item !== node &&
+      item.kind === "subprogramme" &&
+      !item.entity &&
+      item.code === node.code &&
+      ownerNode(item) === owner &&
+      item.label === node.label.slice(0, -1),
+  );
+  return twin ? twin.label : node.label;
+};
+
 const snapshot = {
   edition: results.edition,
   sources: {
@@ -237,7 +260,7 @@ for (const node of open.nodes.filter(
   const section = sectionOf(node)?.code;
   const owner = ownerOf(node);
   const number = Number(node.code);
-  const title = normalize(stripProgramme(node.label));
+  const title = normalize(stripProgramme(cleanTitle(node)));
   const entry = {};
   const result = owner ? resultsEntity(owner) : undefined;
   const programme = result?.subprogrammes.filter(

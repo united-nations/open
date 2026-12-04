@@ -45,7 +45,7 @@ export default async function ProgrammeBudgetPage() {
       set={programmeBudgetVersions}
       views={{
         current,
-        "by-area": <ProgrammeBudgetByArea data={programmeBudgetAreas()} />,
+        "by-area": <ProgrammeBudgetByArea page={programmeBudgetAreas()} />,
       }}
     />
   );

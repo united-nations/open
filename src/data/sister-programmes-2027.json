@@ -16,7 +16,7 @@
       "sha256": "d55341e8c6a6486e8e96e817831da7e15e0df2ede71efb9952e70e5983392d54"
     }
   },
-  "preparedAt": "2026-12-04T07:36:45.951Z",
+  "preparedAt": "2026-12-04T08:10:24.736Z",
   "countDefinition": "Mandates: distinct documents cited at the registry budget location, including its subtree. Counts of different locations may overlap and must not be added.",
   "offices": {
     "section-25": {
@@ -1721,7 +1721,16 @@
         "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+4.+Humanitarian+emergency+information+and+advocacy"
       }
     },
-    "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea": {},
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-2"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+2.+Coordination+of+humanitarian+action+and+emergency+response"
+      }
+    },
     "section-27~office-for-the-coordination-of-humanitarian-affairs~emergency-support-services": {
       "results": {
         "entityId": "ocha",
@@ -3450,12 +3459,6 @@
         "office": "RCNYO"
       },
       {
-        "node": "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea",
-        "office": "OCHA",
-        "title": "Coordination of humanitarian action and emergency responsea",
-        "reason": "no exact subprogramme"
-      },
-      {
         "node": "section-14~section-wide-allocations~executive-direction-and-management~office-of-the-executive-director",
         "office": "UNEP",
         "title": "Office of the Executive Director",
@@ -3577,12 +3580,6 @@
       }
     ],
     "mandates": [
-      {
-        "node": "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea",
-        "office": "OCHA",
-        "title": "Coordination of humanitarian action and emergency responsea",
-        "reason": "no exact registry scope"
-      },
       {
         "node": "section-14~section-wide-allocations~executive-direction-and-management~office-of-the-executive-director",
         "office": "UNEP",
@@ -3722,7 +3719,7 @@
     "officesWithResults": 125,
     "officesWithMandates": 137,
     "subprogrammes": 192,
-    "subprogrammesWithResults": 171,
-    "subprogrammesWithMandates": 169
+    "subprogrammesWithResults": 172,
+    "subprogrammesWithMandates": 170
   }
 }

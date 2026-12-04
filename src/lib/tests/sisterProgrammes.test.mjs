@@ -35,3 +35,14 @@ test("sister-site links are complete and exact", () => {
     values.filter((entry) => entry.results).length,
   );
 });
+
+test("a footnote letter proven by a twin row does not block a match", () => {
+  // OCHA prints subprogramme 2 twice; the extrabudgetary row carries the
+  // footnote marker "a" ("…emergency responsea").
+  const entry =
+    snapshot.subprogrammes[
+      "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea"
+    ];
+  assert.equal(entry.results?.programmeId, "27-sp-2");
+  assert(entry.mandates);
+});
