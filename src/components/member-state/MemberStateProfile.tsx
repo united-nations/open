@@ -117,8 +117,8 @@ export function MemberStateProfile({ states }: { states: Entry[] }) {
           <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
             <Src kind="agent" from="Copy of the Member State profile">
               What it is assessed and whether it paid on time, what it gives to
-              each organization of the UN System and to trust funds, and what
-              the UN System spends in the country. Each block comes from its
+              each organization of the UN System and to trust funds, and the
+              expenditure of the UN System in the country. Each block comes from its
               own report and year; the blocks are not added together.
             </Src>
           </p>
@@ -769,7 +769,7 @@ function ProfileBody({ profile }: { profile: Profile }) {
           id="ms-country"
           eyebrow={`UN System · expenditure in the country · ${recipient.year}`}
           title={longMoney(formatBudget(recipient.total))}
-          light={` spent in ${profile.name}`}
+          light={` expenditure in ${profile.name}`}
           file={recipient.file}
           source={
             <Src kind="agent" from="Copy of the Member State profile" note={`public/data/${recipient.file}: total, entities; uninfo-countries-index.json`}>

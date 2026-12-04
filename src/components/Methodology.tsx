@@ -216,7 +216,7 @@ export function UninfoMethodology() {
   return (
     <p>
       Country and goal sidebars use <PageSourceLink source="uninfo" /> data on
-      resources required, available and spent for UN Cooperation Framework
+      resources required, resources available and expenditure for UN Cooperation Framework
       activities in programme countries. We group reported figures by country,
       organization and goal. Shared workspace totals are labelled;
       country-by-goal breakdowns use records with a verified country and annual
@@ -764,7 +764,7 @@ function PeaceOperationsMethodologyNotes() {
       peacekeeping budget. The map uses the annual-report compilation described
       in the Overview, showing political and peacekeeping missions with
       approximate geographic positions. Mission grouping follows the portal’s
-      field-placement convention, including residual spending for historical
+      field-placement convention, including residual expenditure for historical
       missions. Non-field sanctions panels and envoys are grouped with
       Secretariat entities.
     </p>

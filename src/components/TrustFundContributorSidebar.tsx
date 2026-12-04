@@ -402,7 +402,7 @@ export function TrustFundContributorSidebar({
                                 href={`/secretariat/trust-funds/#trust-fund=${encodeURIComponent(group.entity_id)}`}
                               >
                                 {isUnitemized
-                                  ? "Open spending details"
+                                  ? "Open expenditure details"
                                   : "Open office details"}
                               </Link>
                             </li>

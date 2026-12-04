@@ -729,7 +729,7 @@ export function EntitySidebar({
                 (entity.entity === "WMO" || entity.entity === "IOM") && (
                   <p className="mt-2 text-sm text-gray-600">
                     {entity.entity === "WMO"
-                      ? "WMO’s Non-SDG amount closely matches its final regular budget. Its spending basis is unconfirmed."
+                      ? "WMO’s Non-SDG amount closely matches its final regular budget. The basis of its expenditure is not confirmed."
                       : `IOM’s reported SDG and Non-SDG amounts together exceed its organization expenditure by ${formatBudget(106_300_000)}.`}{" "}
                     <Link
                       href="/about/#ceb-presentation"

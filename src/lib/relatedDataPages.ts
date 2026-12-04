@@ -66,7 +66,7 @@ const relatedPages: Record<string, readonly RelatedGroup[]> = {
   ],
   [peaceOperations]: [
     {
-      heading: "Mission budgets and wider Secretariat spending",
+      heading: "Mission budgets and wider Secretariat expenditure",
       links: [peacekeeping, programme, overview],
     },
   ],

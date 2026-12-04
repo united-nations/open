@@ -12,7 +12,7 @@ import { SecretariatOverview } from "@/components/SecretariatOverview";
 export const metadata: Metadata = {
   title: "UN Secretariat Financials",
   description:
-    "Explore which UN Secretariat entities spend funds toward which priority areas.",
+    "Explore the expenditure of UN Secretariat entities by priority area.",
 };
 
 export default async function SecretariatPage() {

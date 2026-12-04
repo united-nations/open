@@ -146,8 +146,9 @@ export function HomeMap({
           <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-muted-foreground">
             <Src kind="agent" from="Copy of the Map of the money home">
               What it is assessed and whether it paid on time, what it gives to
-              each organization and to trust funds, and what the UN System
-              spends in the country. Each figure keeps its own report and year.
+              each organization and to trust funds, and the expenditure of the
+              UN System in the country. Each figure keeps its own report and
+              year.
             </Src>
           </p>
         </div>
