@@ -4,14 +4,16 @@ One page per Secretariat entity and per subprogramme of the programme
 budget, the same on UN Results, the Mandate Registry and Open UN. It shows
 three facets from three datasets, side by side and never added together:
 
-| Facet     | Dataset                                                                                                         | Year label                                                   |
-| --------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Mandates  | documents cited in the proposed programme budget 2027 (Mandate Registry database, `origin_document = PPB 2027`) | "cited in the programme budget 2027"                         |
-| Resources | Open UN programme budget data, the same budget node in two files                                                | "2027 proposed regular budget"; "2025 expenditure" by source |
-| Results   | UN Results: results (2025 achieved, 2027 planned) and deliverables of the programme budget 2027                 | "results in the programme budget 2027"                       |
+| Facet     | Dataset                                                                                                         | Year label                                                                                                                                                                     |
+| --------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mandates  | documents cited in the proposed programme budget 2027 (Mandate Registry database, `origin_document = PPB 2027`) | "cited in the programme budget 2027"                                                                                                                                           |
+| Resources | Open UN programme budget data, the same budget node in two files                                                | two equal figures: "2025 expenditure, all funding sources" (Open UN's node total) and "2027 proposed regular budget"; the 2025 funding sources with Open UN's zoom-panel names |
+| Results   | UN Results: results (2025 achieved, 2027 planned) and deliverables of the programme budget 2027                 | "results in the programme budget 2027"                                                                                                                                         |
 
 The host's own facet comes first and open; the other two are short
-summaries with an "Open on <site>" link. A facet with no match says "No match
+summaries with an "Open on <site>" link. Every facet lists its examples on
+the page: up to 5 newest cited documents (symbol, title, body, year) and up
+to 4 results (status and title). A facet with no match says "No match
 in <site> data" and has no link. The entity page is the same component and
 lists the entity's subprogrammes.
 
@@ -28,6 +30,21 @@ lists the entity's subprogrammes.
 
 These five component files import nothing from the host site. Keep the
 copies identical on the three sites until they move into `@un-eosg/ui`.
+
+## Props
+
+- `host`, `links`, `meta`, `record`, `entity`, `subprogrammes` as before.
+- `home`: the href of the site's home, the first breadcrumb (Site ›
+  Priority area › Entity › Subprogramme; `links.area` may link the area).
+- `asset`: adds the base path to a public file (the photos).
+- `children`: a slot under the host's facet for live content of the host
+  (Mandates puts its full list of cited documents there).
+
+Photos: only entities in `programmePhotos` (programme-backbone.ts) show
+one, because those photos show the entity's own work (UN-Habitat, OHCHR,
+OCHA, ODA, UNODC). Every other page has no photo. The files are under
+`public/images/priority-areas/` on all three sites; each photo shows its
+credit and carries a `repo` source mark.
 
 ## How the snapshot is built
 
