@@ -1,0 +1,156 @@
+/* The docked panel of the zoomable treemaps (warm surface, area dot). */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b665e;
+}
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 3px;
+  background: var(--panel-color);
+}
+.title {
+  margin-top: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #1a1a1a;
+}
+.meta {
+  color: #6b665e;
+}
+.figure {
+  margin-top: 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #1a1a1a;
+}
+.figureNote {
+  color: #6b665e;
+}
+.block {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--data-track, #e8e4dc);
+  padding-top: 1rem;
+}
+.blockTitle {
+  margin-bottom: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b665e;
+}
+.bars {
+  display: grid;
+  gap: 0.625rem;
+}
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+}
+.barLabel > :last-child {
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  display: block;
+  height: 6px;
+  margin-top: 0.25rem;
+  border-radius: 3px;
+  background: var(--data-track, #e8e4dc);
+}
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--panel-color);
+}
+.list {
+  display: grid;
+  gap: 0.125rem;
+}
+.listButton {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-radius: 8px;
+  padding: 0.3125rem 0.5rem;
+  text-align: left;
+}
+.listButton:hover {
+  background: var(--surface-warm-strong, #f3efe8);
+}
+.listButton:focus-visible {
+  outline: 2px solid var(--focus, #009edb);
+  outline-offset: 1px;
+}
+.swatch {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+}
+.listLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.listValue {
+  font-variant-numeric: tabular-nums;
+  color: #3b3936;
+}
+.small {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #6b665e;
+}
+.small a,
+.sources a {
+  color: var(--link, #00699b);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sources {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+}
+.sources li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+.muted {
+  color: #6b665e;
+}
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--link, #00699b);
+  font-weight: 500;
+}
+.inlineLink:hover {
+  text-decoration: underline;
+}

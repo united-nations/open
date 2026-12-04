@@ -21,6 +21,12 @@ export type VersionSet = {
 export const homeVersions = {
   options: [
     {
+      id: "map",
+      label: "Map of the money",
+      description:
+        "Two maps where each box is as large as its money: the Secretariat programme budget by priority area and the UN System chart by expenditure, Goal or function; select a box to zoom in.",
+    },
+    {
       id: "current",
       label: "Current",
       description: "The home page as it is today: a directory of the pages.",
@@ -38,7 +44,7 @@ export const homeVersions = {
         "One flow from revenue to organizations to what the money is used for, each stage opening its page.",
     },
   ],
-  defaultId: "headline",
+  defaultId: "map",
 } as const satisfies VersionSet;
 
 export const programmeBudgetVersions = {
@@ -54,6 +60,12 @@ export const programmeBudgetVersions = {
       label: "By priority area",
       description:
         "The nine priority areas, then sections and offices, then subprogrammes, each with its expenditure and links to its mandates and results.",
+    },
+    {
+      id: "zoom",
+      label: "Zoomable map",
+      description:
+        "One treemap to zoom into: part, section, office, subprogramme, with a panel for each level and links to mandates and results.",
     },
   ],
   defaultId: "by-area",

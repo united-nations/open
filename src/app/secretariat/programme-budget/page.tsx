@@ -11,6 +11,9 @@ import { ProgrammeBudgetByArea } from "@/components/ppb-areas/ProgrammeBudgetByA
 import { VersionSwitch } from "@/components/prototype/VersionSwitch";
 import { programmeBudgetVersions } from "@/components/prototype/registry";
 import { programmeBudgetAreas } from "@/lib/ppb-areas";
+import { ProgrammeBudgetZoom } from "@/components/zoom-treemap/ProgrammeBudgetZoom";
+import { ppbZoomData } from "@/lib/ppb-zoom";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "UN Programme Budget",
@@ -46,6 +49,11 @@ export default async function ProgrammeBudgetPage() {
       views={{
         current,
         "by-area": <ProgrammeBudgetByArea page={programmeBudgetAreas()} />,
+        zoom: (
+          <Suspense>
+            <ProgrammeBudgetZoom data={ppbZoomData()} />
+          </Suspense>
+        ),
       }}
     />
   );
