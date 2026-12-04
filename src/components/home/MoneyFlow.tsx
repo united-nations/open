@@ -3,23 +3,27 @@
 import { useEffect, useMemo, useState } from "react";
 import { PillToggle } from "@/components/look/PillToggle";
 import { SystemFlowDiagram } from "@/components/SystemFlowDiagram";
-import { useNearViewport } from "@/hooks/useNearViewport";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import {
   FINANCING_INSTRUMENT_ORDER,
   getFinancingInstrumentColor,
-  getFinancingInstrumentLabel,
 } from "@/lib/financingInstruments";
 import { UN_FUNCTIONS, type FunctionExpenses } from "@/lib/functions";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { SDG_COLORS, SDG_SHORT_TITLES } from "@/lib/sdgs";
-import { getSystemGroupingStyle } from "@/lib/systemGroupings";
+import {
+  functionLabel,
+  groupColor,
+  groupLabel,
+  revenueTypeLabel,
+} from "@/lib/money-labels";
 import {
   buildSystemFlows,
   type SpendingDimension,
   type SystemFlowInput,
 } from "@/lib/systemFlows";
 import type { Entity } from "@/types";
+import styles from "@/components/look/home.module.css";
 
 type Right = Extract<SpendingDimension, "function" | "goal" | "region">;
 
@@ -35,7 +39,16 @@ const rightOptions: { value: Right; label: string }[] = [
  * choice only: what the right column shows. The data loads when the
  * diagram comes near the screen. */
 export function MoneyFlow({ year }: { year: number }) {
-  const { ref, ready, activate } = useNearViewport<HTMLDivElement>();
+  // The diagram needs 640px or more; on phones the three steps above the
+  // band show the same figures, and nothing loads here.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 640px)");
+    const update = () => setReady((done) => done || wide.matches);
+    update();
+    wide.addEventListener("change", update);
+    return () => wide.removeEventListener("change", update);
+  }, []);
   const [input, setInput] = useState<SystemFlowInput | null>(null);
   const [right, setRight] = useState<Right>("function");
   useEffect(() => {
@@ -66,7 +79,7 @@ export function MoneyFlow({ year }: { year: number }) {
               {
                 category,
                 label: entity.entity_long || entity.entity,
-                color: getSystemGroupingStyle(category).hexColor || "#6b7280",
+                color: groupColor(category),
               },
             ];
           }),
@@ -94,14 +107,14 @@ export function MoneyFlow({ year }: { year: number }) {
               (instrument) => instrument === key,
             );
             return {
-              label: getFinancingInstrumentLabel(key),
+              label: revenueTypeLabel(key),
               order: index < 0 ? FINANCING_INSTRUMENT_ORDER.length : index,
               color: getFinancingInstrumentColor(key),
             };
           }
           const fn = UN_FUNCTIONS.find((item) => item.key === key);
           return {
-            label: fn?.label || key,
+            label: fn ? functionLabel(fn.key) : key,
             fullLabel:
               right === "goal" && SDG_SHORT_TITLES[Number(key)]
                 ? `SDG ${key}: ${SDG_SHORT_TITLES[Number(key)]}`
@@ -117,8 +130,25 @@ export function MoneyFlow({ year }: { year: number }) {
       ),
     [input, right],
   );
+  // Organization groups with the names of the Organizations page.
+  const labelled = useMemo(
+    () =>
+      graph && {
+        ...graph,
+        nodes: graph.nodes.map((node) =>
+          node.column === 1 && !node.id.endsWith(":remaining")
+            ? {
+                ...node,
+                label: groupLabel(node.label),
+                fullLabel: groupLabel(node.label),
+              }
+            : node,
+        ),
+      },
+    [graph],
+  );
   return (
-    <div ref={ref}>
+    <div className={styles.flow}>
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-sm text-muted-foreground">Right column:</span>
         <PillToggle
@@ -129,18 +159,9 @@ export function MoneyFlow({ year }: { year: number }) {
         />
       </div>
       <div className="mt-4 min-h-96">
-        {!ready ? (
-          <button
-            type="button"
-            onClick={activate}
-            data-deferred-chart-trigger=""
-            className="min-h-11 rounded-full border px-4 text-sm font-medium"
-          >
-            Load the flow
-          </button>
-        ) : graph ? (
+        {labelled ? (
           <SystemFlowDiagram
-            graph={graph}
+            graph={labelled}
             columnControls={[
               "Revenue by type",
               "Organizations by group",

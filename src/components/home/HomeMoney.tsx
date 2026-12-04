@@ -5,16 +5,21 @@ import {
   Eyebrow,
   LookScope,
   SectionTitle,
+  longMoney,
   splitMoney,
 } from "@/components/look";
 import { formatBudget } from "@/lib/entities";
 import {
   FINANCING_INSTRUMENT_ORDER,
   getFinancingInstrumentColor,
-  getFinancingInstrumentLabel,
 } from "@/lib/financingInstruments";
 import { UN_FUNCTIONS } from "@/lib/functions";
-import { getSystemGroupingStyle } from "@/lib/systemGroupings";
+import {
+  functionLabel,
+  groupColor,
+  groupLabel,
+  revenueTypeLabel,
+} from "@/lib/money-labels";
 import styles from "@/components/look/home.module.css";
 import { AcrossSites } from "./AcrossSites";
 import type { AmountRow, HomeData } from "./home-data";
@@ -32,7 +37,7 @@ export function HomeMoney({ data }: { data: HomeData }) {
   const revenue: Row[] = system.revenue.byType
     .map((row) => ({
       ...row,
-      label: getFinancingInstrumentLabel(row.key),
+      label: revenueTypeLabel(row.key),
       color: getFinancingInstrumentColor(row.key),
     }))
     .sort(
@@ -41,12 +46,11 @@ export function HomeMoney({ data }: { data: HomeData }) {
         FINANCING_INSTRUMENT_ORDER.indexOf(b.key as never),
     );
   const groups: Row[] = system.byGroup.map((row) => {
-    const style = getSystemGroupingStyle(row.key);
-    return { ...row, label: style.label, color: style.hexColor ?? "#6b7280" };
+    return { ...row, label: groupLabel(row.key), color: groupColor(row.key) };
   });
   const functions: Row[] = UN_FUNCTIONS.flatMap((fn) => {
     const row = system.functions.find((item) => item.key === fn.key);
-    return row ? [{ ...row, label: fn.label, color: fn.color }] : [];
+    return row ? [{ ...row, label: functionLabel(fn.key), color: fn.color }] : [];
   });
   return (
     <LookScope className="mx-auto max-w-6xl px-6 pt-10 pb-16 md:px-12 md:pt-14 lg:px-16">
@@ -111,9 +115,12 @@ export function HomeMoney({ data }: { data: HomeData }) {
         .
       </p>
 
+      <p className="mt-8 text-sm leading-relaxed text-muted-foreground sm:hidden">
+        On a wider screen, the three steps are also shown as one flow diagram.
+      </p>
       <section
         aria-labelledby="money-flow"
-        className={`${styles.band} mt-16 px-4 py-6 sm:px-8 sm:py-8`}
+        className={`${styles.band} mt-16 hidden px-4 py-6 sm:block sm:px-8 sm:py-8 xl:-mx-8`}
       >
         <SectionTitle id="money-flow" light=" in one picture">
           The whole flow
@@ -132,7 +139,7 @@ export function HomeMoney({ data }: { data: HomeData }) {
           className="mt-2"
           light={` in ${data.secretariat.year}, office by office`}
         >
-          {formatBudget(data.secretariat.expenditure)}
+          {longMoney(formatBudget(data.secretariat.expenditure))}
         </SectionTitle>
         <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
           The Secretariat is inside the flow above, in two CEB lines. Its own

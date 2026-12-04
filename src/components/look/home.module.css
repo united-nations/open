@@ -531,3 +531,10 @@ a.resource:hover .resourceArrow {
     transform: none;
   }
 }
+
+/* Follow the money: the flow diagram sits on the warm band without its own
+   frame (the shared Sankey draws a bordered box). */
+.flow :global(.rounded.border.border-border) {
+  border: 0;
+  border-radius: 0;
+}
