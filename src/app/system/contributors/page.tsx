@@ -12,6 +12,9 @@ import { ContributorProfile } from "@/components/contributor-profile/Contributor
 import { VersionSwitch } from "@/components/prototype/VersionSwitch";
 import { systemContributorsVersions } from "@/components/prototype/registry";
 import { contributorProfileData } from "@/lib/contributor-profile";
+import { MemberStateProfile } from "@/components/member-state/MemberStateProfile";
+import { memberStates } from "@/lib/member-state-profile";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "UN System Contributors",
@@ -49,7 +52,14 @@ export default function SystemContributorsPage() {
       set={systemContributorsVersions}
       views={{
         current,
-        profile: <ContributorProfile data={contributorProfileData()} />,
+        profile: (
+          <Suspense>
+            <MemberStateProfile
+              states={memberStates.map(({ name, iso3 }) => ({ name, iso3 }))}
+            />
+          </Suspense>
+        ),
+        contributor: <ContributorProfile data={contributorProfileData()} />,
       }}
     />
   );

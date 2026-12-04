@@ -223,7 +223,7 @@ function PanelBody({
             {point.contributors.map(([donor, amount]) => (
               <li key={donor}>
                 <Link
-                  href={`/system/contributors/?view=profile&c=${encodeURIComponent(donor)}${year === defaultYear ? "" : `&year=${year}`}`}
+                  href={`/system/contributors/?view=contributor&c=${encodeURIComponent(donor)}${year === defaultYear ? "" : `&year=${year}`}`}
                 >
                   {donor}
                 </Link>

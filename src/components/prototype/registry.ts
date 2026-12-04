@@ -99,9 +99,15 @@ export const systemContributorsVersions = {
     },
     {
       id: "profile",
+      label: "Member State profile",
+      description:
+        "Pick one of the 193 Member States: regular budget and honour roll, peacekeeping, CEB revenue and assessments, trust funds, MPTF Office deposits and expenditure in the country, each from its own dataset.",
+    },
+    {
+      id: "contributor",
       label: "Contributor profile",
       description:
-        "Pick one contributor: what it gave in a year and to whom, by financing type, over time, and for Member States the regular-budget assessment.",
+        "Pick any contributor in the CEB data (also non-State ones): what it gave in a year and to whom, by financing type, over time.",
     },
   ],
   defaultId: "current",
