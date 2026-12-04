@@ -1,17 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow, SectionTitle, longMoney } from "@/components/look";
 import { PillToggle } from "@/components/look/PillToggle";
 import { Src } from "@/components/look/SourceOverlay";
-import {
-  SYSTEM_BANDS,
-  SystemMiniMap,
-  type SystemTypeId,
-} from "@/components/minimap";
 import { PpbPanel } from "@/components/zoom-treemap/PpbPanel";
 import { useAtPath } from "@/components/zoom-treemap/ProgrammeBudgetZoom";
 import { pathOf, type ZNode, type ZTrail } from "@/components/zoom-treemap/types";
@@ -39,11 +34,16 @@ export function SecretariatMap({ ppb }: { ppb: PpbZoomData }) {
         from: `public/data/${ppb.file}: nodes[].amount`,
         note: "Areas: sums of their offices; office areas from src/data/sister-programmes-2027.json (UN Results).",
       }}
-      cellNote={(node) =>
-        node.children?.length
-          ? `${node.children.length} ${(node.data as { kind?: string })?.kind === "area" ? "offices" : "lines"}`
-          : null
-      }
+      cellNote={(node) => {
+        if (!node.children?.length) return null;
+        if ((node.data as { kind?: string })?.kind !== "area")
+          return `${node.children.length} ${node.children.length === 1 ? "line" : "lines"}`;
+        const offices = node.children.filter(
+          (child) => (child.data as { special?: string })?.special !== "offset",
+        ).length;
+        const offset = node.children.length - offices;
+        return `${offices} ${offices === 1 ? "office" : "offices"}${offset ? " + staff assessment" : ""}`;
+      }}
       renderPanel={(trail) => (
         <PpbPanel
           trail={trail}
@@ -73,9 +73,11 @@ const LENSES: { value: Lens; label: string; title: string }[] = [
   { value: "functions", label: "Functions", title: "by function" },
 ];
 
-/** The UN System map of the home: the system chart as a mini-map sized by
- * CEB expenditure (Chart), or the same expenditure by Goal or by function.
- * `?sys=` holds the lens, `?sysat=` the place in the map. */
+/** The UN System map of the home: one CEB expenditure in three lenses,
+ * all three the same treemap in the same frame with the same heading
+ * total. Chart: nested by the types of the system chart; Goals; Functions.
+ * What a lens cannot draw is named in one line under it. `?sys=` holds the
+ * lens, `?sysat=` the place in the map. */
 export function SystemMap({ system }: { system: MoneyMapSystem }) {
   const params = useSearchParams();
   const raw = params.get("sys");
@@ -95,17 +97,16 @@ export function SystemMap({ system }: { system: MoneyMapSystem }) {
         ? system.goalTree
         : system.functionTree;
   const title = LENSES.find((item) => item.value === lens)!.title;
-  const amounts = useMemo(
-    () => new Map(system.types.map((type) => [type.id, type])),
-    [system.types],
-  );
-  const showMiniMap = lens === "chart" && path.length === 0;
   const dataFile =
     lens === "goals"
       ? `public/data/sdg-expenses-${system.goalsYear}.json`
       : lens === "functions"
         ? "public/data/function-expenses.json"
         : `public/data/entity-spending-${system.year}.json`;
+  const drawnDiff = tree.value - system.total;
+  const unsizedTypes = system.types.filter((type) => type.amount === null);
+  const unsizedCount = system.types.reduce((sum, type) => sum + type.unsized.length, 0);
+  const negatives = system.notDrawn.negative.length;
 
   return (
     <>
@@ -122,19 +123,15 @@ export function SystemMap({ system }: { system: MoneyMapSystem }) {
             light={
               <Src kind="agent" from="Copy of the Map of the money home">
                 {" "}
-                in {lens === "goals" ? system.goalsYear : system.year}, {title}
+                in {system.year}, {title}
               </Src>
             }
           >
             <Src
               kind="data"
-              from={
-                lens === "chart"
-                  ? `public/data/entity-spending-${system.year}.json: sum of amount`
-                  : `${dataFile}: sum of the cells drawn`
-              }
+              from={`public/data/entity-spending-${system.year}.json: sum of amount (the same heading in all three lenses)`}
             >
-              {longMoney(formatBudget(lens === "chart" ? system.total : tree.value))}
+              {longMoney(formatBudget(system.total))}
             </Src>
           </SectionTitle>
         </div>
@@ -148,89 +145,126 @@ export function SystemMap({ system }: { system: MoneyMapSystem }) {
       <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-muted-foreground">
         <Src kind="agent" from="Copy of the Map of the money home">
           {lens === "chart"
-            ? `The ${system.chartEntities} entities of the UN System chart (systemchart.un.org) in its types; one dot per entity. A block grows with the expenditure that its organizations report to the UN System Chief Executives Board for Coordination (CEB) for ${system.year}; ${system.organizations} organizations report.`
+            ? `The expenditure that the organizations report to the UN System Chief Executives Board for Coordination (CEB) for ${system.year}, in the types of the UN System chart (systemchart.un.org). Each box is as large as its expenditure.`
             : lens === "goals"
               ? `The same CEB expenditure, as the organizations link it to the 17 Sustainable Development Goals in ${system.goalsYear}.`
               : `The same CEB expenditure in ${system.year}, by the four functions of the CEB classification.`}
         </Src>
       </p>
 
-      {showMiniMap ? (
-        <div className="mt-6">
-          <SystemMiniMap
-            data={system.miniMap}
-            bandLabels={{
-              organizations: SYSTEM_BANDS.organizations.label,
-              "secretariat-organs": SYSTEM_BANDS["secretariat-organs"].label,
-            }}
-            sizeOf={(group) => amounts.get(group.id as SystemTypeId)?.amount ?? null}
-            figureOf={(group) => {
-              const amount = amounts.get(group.id as SystemTypeId)?.amount;
-              return amount == null ? "Not sized" : formatBudget(amount);
-            }}
-            noteOf={(group) => `${group.count} on the chart`}
-            figureSource={`public/data/entity-spending-${system.year}.json: amount, summed by chart type (src/lib/money-map.ts)`}
-            onSelect={(group) => {
-              if (system.typeTree.children?.some((child) => child.key === group.id))
-                setPath([group.id]);
-              else
-                document
-                  .getElementById("map-not-sized")
-                  ?.setAttribute("open", "");
-            }}
-            legend={
-              <Src kind="agent" from="Copy of the Map of the money home">
-                One dot per entity of the chart; dark = member of the CEB.
-                Select a block to see its organizations. A hatched block has
-                no expenditure of its own in the CEB data. Small blocks keep a
-                minimum width.
-              </Src>
-            }
+      <ZoomTreemap
+        key={lens}
+        className="mt-6"
+        root={tree}
+        path={path}
+        onPathChange={setPath}
+        label={`UN System expenditure ${title}`}
+        rootLabel={lens === "chart" ? "All types" : lens === "goals" ? "All Goals" : "All functions"}
+        format={formatBudget}
+        height="clamp(20rem, 52vh, 32rem)"
+        source={{ from: `${dataFile}: amounts by organization` }}
+        cellNote={(node) =>
+          node.children?.length ? `${node.children.length} organizations` : null
+        }
+        renderPanel={(trail) => (
+          <SystemPanel
+            trail={trail}
+            system={system}
+            lens={lens}
+            dataFile={dataFile}
+            onOpen={(child) => setPath([...pathOf(trail), child.key])}
           />
-          <NotSized system={system} />
+        )}
+      />
+
+      {lens === "chart" && path.length === 0 && (
+        <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <ul className="flex flex-wrap gap-2" aria-label="Not sized: outside the scale of the map">
+            {unsizedTypes.map((type) => {
+              const label = system.miniMap.groups.find((group) => group.id === type.id)?.label ?? type.id;
+              return (
+                <li key={type.id}>
+                  <button
+                    type="button"
+                    className={hatchStrip}
+                    onClick={() =>
+                      document.getElementById("map-not-sized")?.setAttribute("open", "")
+                    }
+                  >
+                    <Src kind="data" from="src/lib/money-map.ts: chart types without a CEB line">
+                      <b>{label}</b> · {type.unsized.length} on the chart · not sized
+                    </Src>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-xs text-muted-foreground">
+            <Src kind="agent" from="Copy of the Map of the money home">
+              Hatched: outside the scale, no CEB expenditure line of its own.
+            </Src>
+          </p>
         </div>
-      ) : (
-        <ZoomTreemap
-          key={lens}
-          className="mt-6"
-          root={tree}
-          path={path}
-          onPathChange={setPath}
-          label={`UN System expenditure ${title}`}
-          rootLabel={lens === "chart" ? "All types" : lens === "goals" ? "All Goals" : "All functions"}
-          format={formatBudget}
-          height="clamp(20rem, 52vh, 32rem)"
-          source={{ from: `${dataFile}: amounts by organization` }}
-          cellNote={(node) =>
-            node.children?.length ? `${node.children.length} organizations` : null
-          }
-          renderPanel={(trail) => (
-            <SystemPanel
-              trail={trail}
-              system={system}
-              lens={lens}
-              dataFile={dataFile}
-              onOpen={(child) => setPath([...pathOf(trail), child.key])}
-            />
-          )}
-        />
       )}
-      {lens === "goals" && (
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-          <Src
-            kind="data"
-            from={`public/data/sdg-expenses-${system.goalsYear}.json: sdg_not_specified.total, negative entities`}
-          >
-            Not drawn: “Goal not specified”, a net amount of{" "}
-            {formatBudget(system.notDrawn.goalNotSpecified)}, and{" "}
-            {system.notDrawn.negative.length} negative amounts of single
-            organizations under a Goal. A map cannot draw amounts below zero.
-          </Src>
-        </p>
-      )}
+
+      <ul className="mt-4 grid max-w-4xl gap-1 text-xs leading-relaxed text-muted-foreground">
+        {lens === "chart" && (
+          <li>
+            <Src kind="data" from="src/lib/money-map.ts: lineCounts">
+              {system.organizations} organizations report to CEB:{" "}
+              {system.lineCounts.sizedOnChart} of the {system.chartEntities}{" "}
+              entities of the chart have a line of their own,{" "}
+              {system.lineCounts.aggregate} lines (“UN Secretariat”,
+              “Peacekeeping Operations”) hold many entities of the chart, and{" "}
+              {system.lineCounts.offChart.length} organizations are not on the
+              chart ({system.lineCounts.offChart.join(", ")}). {unsizedCount}{" "}
+              entities of the chart are not sized.
+            </Src>
+          </li>
+        )}
+        {lens === "goals" && (
+          <li>
+            <Src
+              kind="data"
+              from={`public/data/sdg-expenses-${system.goalsYear}.json: sdg_not_specified.total, negative entities`}
+            >
+              The map draws {formatBudget(tree.value)},{" "}
+              {formatBudget(Math.abs(drawnDiff))}{" "}
+              {drawnDiff >= 0 ? "more" : "less"} than the total: “Goal not
+              specified” is a net amount of{" "}
+              {formatBudget(system.notDrawn.goalNotSpecified)}, in the total but
+              not drawn.{" "}
+              {negatives === 0
+                ? ""
+                : negatives === 1
+                  ? "One negative amount of one organization under a Goal is not drawn either. "
+                  : `${negatives} negative amounts of single organizations under a Goal are not drawn either. `}
+              A map cannot draw amounts below zero.
+            </Src>
+          </li>
+        )}
+        {lens === "functions" && (
+          <li>
+            <Src kind="data" from="public/data/function-expenses.json: functions.peace; entity-spending: Peacekeeping Operations">
+              {Math.abs(drawnDiff) < 5e5
+                ? "The map draws the same total. "
+                : `The map draws ${formatBudget(tree.value)}, a difference of ${formatBudget(Math.abs(drawnDiff))} to the total. `}
+              Peace operations is {formatBudget(system.peace.functions)} here
+              and {formatBudget(system.peace.chart)} in the Chart lens: the
+              function also holds the special political missions (inside the
+              line “UN Secretariat”) and the peace work of other organizations;
+              the chart type holds only the line “Peacekeeping Operations”.
+            </Src>
+          </li>
+        )}
+      </ul>
+      {lens === "chart" && <NotSized system={system} />}
     </>
   );
 }
+
+const hatchStrip =
+  "rounded-lg px-3 py-2 text-left text-xs text-[#3b3936] shadow-[inset_0_0_0_1px_#d9d4cc] [background:repeating-linear-gradient(135deg,#f7f5f1_0_6px,#e8e4dc_6px_9px)] hover:shadow-[inset_0_0_0_1px_#8a857d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]";
 
 /** The chart entities without an own CEB amount, type by type. */
 function NotSized({ system }: { system: MoneyMapSystem }) {
@@ -325,6 +359,16 @@ function SystemPanel({
           <Src kind="agent" from="src/lib/money-map.ts">
             {node.note}
           </Src>
+        </p>
+      )}
+      {lens === "chart" && (node.key === "UN Secretariat" || node.key === "secretariat") && (
+        <p className="mt-3">
+          <a href="#map-secretariat" className={panel.inlineLink}>
+            <Src kind="agent" from="Copy of this panel">
+              The UN Secretariat in the programme budget map
+            </Src>
+            <ArrowRight aria-hidden className="size-3.5" />
+          </a>
         </p>
       )}
       {node.href && (

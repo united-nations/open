@@ -117,6 +117,16 @@ export function ProgrammeBudgetZoom({ data }: { data: PpbZoomData }) {
               </Src>
             </li>
           ))}
+        <li className="inline-flex items-center gap-1.5">
+          <span
+            aria-hidden
+            className="inline-block size-2.5 rounded-[3px] [background:repeating-linear-gradient(135deg,#8a857d_0_2px,#e8e4dc_2px_4px)]"
+          />
+          <Src kind="agent" from="src/lib/ppb-zoom.ts: SPECIAL_SECTIONS">
+            Hatched = separately administered (UNHCR, UNRWA) or offset by
+            income (staff assessment)
+          </Src>
+        </li>
       </ul>
       <ZoomTreemap
         className="mt-6"
@@ -124,7 +134,7 @@ export function ProgrammeBudgetZoom({ data }: { data: PpbZoomData }) {
         path={path}
         onPathChange={setPath}
         label={`Programme budget expenditure ${data.year}`}
-        rootLabel={`All parts · ${data.year}`}
+        rootLabel={`All parts of the budget · ${data.year}`}
         format={formatBudget}
         height="clamp(24rem, 66vh, 42rem)"
         source={{
@@ -152,7 +162,7 @@ export function ProgrammeBudgetZoom({ data }: { data: PpbZoomData }) {
           Escape to go up. The address of the page keeps the place in the map,
           so you can share it.
           {data.gap
-            ? ` The offices add up to ${formatBudget(data.structure.value)}; the printed total is ${formatBudget(data.printedTotal)} (a difference of ${formatBudget(Math.abs(data.gap.amount))} in the source, sections ${data.gap.sections.slice(0, 4).join(", ")}).`
+            ? ` The offices add up to ${formatBudget(data.structure.value)}; the total printed in ${data.document.symbol} is ${formatBudget(data.printedTotal)}. The difference of ${formatBudget(Math.abs(data.gap.amount))} is in the source itself, in ${data.gap.sections.length === 1 ? "section" : "sections"} ${data.gap.sections.slice(0, 4).join(", ")}${data.gap.sections.length > 4 ? " and others" : ""}.`
             : ""}{" "}
           Priority areas of the offices come from UN Results; the budget itself
           does not split expenditure by priority area.

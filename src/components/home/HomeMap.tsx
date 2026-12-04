@@ -108,6 +108,25 @@ export function HomeMap({
         <Suspense>
           <SecretariatMap ppb={ppb} />
         </Suspense>
+        <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
+          <Src
+            kind="data"
+            from={`public/data/${ppb.file}: sections ${ppb.separate.map((item) => item.section).join(", ")}; entity-spending-${system.year}.json: UN Secretariat`}
+            note="Rule: src/lib/ppb-zoom.ts SPECIAL_SECTIONS"
+          >
+            Hatched boxes are in the budget total but are not like the rest.{" "}
+            {ppb.separate
+              .map((item) => `${item.code || item.label} (${formatBudget(item.amount)}, section ${item.section})`)
+              .join(" and ")}{" "}
+            are separately administered: the Secretary-General presents their
+            budgets, but CEB reports them as organizations of their own. So
+            the CEB line “UN Secretariat” in the UN System map below is
+            {system.secretariatLine !== null ? ` ${formatBudget(system.secretariatLine)}` : " smaller"}.
+            Staff assessment is offset by income; it is not a programme. The
+            two maps are two reports: do not add them or compare them one to
+            one.
+          </Src>
+        </p>
       </section>
 
       <section

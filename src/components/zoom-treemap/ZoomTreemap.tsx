@@ -39,6 +39,47 @@ export type ZoomTreemapProps = {
   className?: string;
 };
 
+/** Key of the cell that holds the smallest children ("N smaller"). */
+const SMALLER = "__smaller";
+/** A cell below this size gets no text; two or more such cells are put
+ * together in one "N smaller" cell that opens a list. */
+const TINY = { width: 44, height: 28 };
+const isTiny = (box: Box) =>
+  box.width < TINY.width || box.height < TINY.height;
+
+/** "section", "office", "Goal" from the level of a node ("Section 24",
+ * "Office · section 24", "Subprogramme 3"); plural with a final s. */
+function levelNoun(nodes: ZNode[], count: number) {
+  const names = new Set(
+    nodes.map((node) =>
+      (node.level ?? "")
+        .split("·")[0]
+        .replace(/\s+([0-9]+|[IVXL]+)$/, "")
+        .trim(),
+    ),
+  );
+  if (names.size !== 1) return count === 1 ? "item" : "items";
+  const [name] = [...names];
+  if (!name) return count === 1 ? "item" : "items";
+  const noun = name.startsWith("Goal") ? name : name.toLowerCase();
+  return count === 1 ? noun : `${noun}s`;
+}
+
+/** Lighter or darker version of a hex colour (amount -1..1). */
+function shade(hex: string, amount: number) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+  const target = amount > 0 ? 255 : 0;
+  const k = Math.abs(amount);
+  const channel = (i: number) => {
+    const value = parseInt(hex.slice(i, i + 2), 16);
+    return Math.round(value + (target - value) * k)
+      .toString(16)
+      .padStart(2, "0");
+  };
+  return `#${channel(1)}${channel(3)}${channel(5)}`;
+}
+const SHADES = [0, 0.18, -0.18, 0.34, -0.3];
+
 type Cell = Box & { node: ZNode };
 
 /** Assumed size before the first measurement (static HTML): wide. */
@@ -96,17 +137,59 @@ export function ZoomTreemap({
   }, []);
 
   const layout = useCallback(
-    (node: ZNode): Cell[] =>
-      squarify(
-        [...(node.children ?? [])]
-          .filter((child) => child.value > 0)
-          .sort((a, b) => b.value - a.value)
-          .map((child) => ({ value: child.value, data: child })),
-        { x: 0, y: 0, width: size.width, height: size.height },
-      ).map(({ data, ...box }) => ({ ...box, node: data })),
+    (node: ZNode): { cells: Cell[]; smaller: ZNode[] } => {
+      const box = { x: 0, y: 0, width: size.width, height: size.height };
+      const sorted = [...(node.children ?? [])]
+        .filter((child) => child.value > 0)
+        .sort((a, b) => b.value - a.value);
+      // Neighbours of the same colour get lighter and darker shades.
+      const seen = new Map<string, number>();
+      const shaded = sorted.map((child) => {
+        if (!child.color) return child;
+        const n = seen.get(child.color) ?? 0;
+        seen.set(child.color, n + 1);
+        return n === 0
+          ? child
+          : { ...child, color: shade(child.color, SHADES[n % SHADES.length]) };
+      });
+      const place = (items: ZNode[]) =>
+        squarify(
+          items.map((child) => ({ value: child.value, data: child })),
+          box,
+        ).map(({ data, ...rest }) => ({ ...rest, node: data }));
+      let cells = place(shaded);
+      let keep = shaded.length;
+      const tiny = cells.filter(isTiny).length;
+      // Two or more unreadable cells: put the smallest together, more of
+      // them until the group cell and all others are readable.
+      if (tiny >= 2) {
+        keep = shaded.length - tiny;
+        while (keep >= 1) {
+          const rest = shaded.slice(keep);
+          cells = place([
+            ...shaded.slice(0, keep),
+            {
+              key: SMALLER,
+              label: `${rest.length} smaller`,
+              value: rest.reduce((sum, item) => sum + item.value, 0),
+              color: "#8a857d",
+            },
+          ]);
+          const group = cells.find((cell) => cell.node.key === SMALLER)!;
+          const others = cells.filter(
+            (cell) => cell.node.key !== SMALLER && isTiny(cell),
+          ).length;
+          if (!isTiny(group) && others === 0) break;
+          if (keep === 1) break;
+          keep = Math.max(1, keep - Math.max(1, others));
+        }
+      }
+      return { cells, smaller: shaded.slice(keep) };
+    },
     [size],
   );
-  const cells = useMemo(() => layout(focus), [layout, focus]);
+  const { cells, smaller } = useMemo(() => layout(focus), [layout, focus]);
+  const [smallOpen, setSmallOpen] = useState(false);
 
   // ---------------------------------------------------------------- zoom
   const previous = useRef<{ path: string[]; cells: Cell[] } | null>(null);
@@ -185,6 +268,11 @@ export function ZoomTreemap({
     onPathChange(next);
   };
   const open = (node: ZNode) => {
+    if (node.key === SMALLER) {
+      setSmallOpen((value) => !value);
+      return;
+    }
+    setSmallOpen(false);
     const next = [...focusPath, node.key];
     if (node.children?.length) {
       const first = [...node.children].sort((a, b) => b.value - a.value)[0];
@@ -196,6 +284,7 @@ export function ZoomTreemap({
     }
   };
   const up = () => {
+    setSmallOpen(false);
     if (!focusPath.length) return;
     const back = focusPath[focusPath.length - 1];
     setActive(back);
@@ -233,7 +322,10 @@ export function ZoomTreemap({
     } else if (event.key === "Home") target = cells[0];
     else if (event.key === "End") target = cells[cells.length - 1];
     else if (event.key === "Escape" || event.key === "Backspace") {
-      if (selected !== focus) {
+      if (smallOpen) {
+        event.preventDefault();
+        setSmallOpen(false);
+      } else if (selected !== focus) {
         // A selected leaf: clear the selection first, stay on this level.
         event.preventDefault();
         go(focusPath, cell.node.key);
@@ -251,8 +343,8 @@ export function ZoomTreemap({
   };
 
   const children = focus.children?.length ?? 0;
-  const drawn = cells.length;
-  const announce = `${focus.label}: ${format(focus.value)}, ${children} ${children === 1 ? "part" : "parts"}${drawn < children ? `, ${children - drawn} too small to draw` : ""}.`;
+  const announce = `${focus.label}: ${format(focus.value)}, ${children} ${levelNoun(focus.children ?? [], children)}${smaller.length ? `, the ${smaller.length} smallest in one box` : ""}.`;
+  const list = [...(focus.children ?? [])].sort((a, b) => b.value - a.value);
 
   return (
     <div className={cn(styles.root, className)}>
@@ -312,11 +404,17 @@ export function ZoomTreemap({
               const { node } = cell;
               const w = cell.width;
               const h = cell.height;
-              const big = w > 120 && h > 64;
-              const mid = !big && w > 56 && h > 30;
+              const big = w > 140 && h > 72;
+              const mid = !big && w > 72 && h > 40;
               const ink = inkFor(node.color);
-              const isSelected = selected === node;
-              const note = big ? cellNote?.(node) : null;
+              const isGroup = node.key === SMALLER;
+              const isSelected =
+                selected.key === node.key && trail.length === focusDepth + 2;
+              const note = big && !isGroup ? cellNote?.(node) : null;
+              const visible = big || isGroup ? node.label : (node.short ?? node.label);
+              const name = visible === node.label || /^\d+$/.test(visible)
+                ? node.label
+                : `${visible} · ${node.label}`;
               return (
                 <li
                   key={node.key}
@@ -338,9 +436,16 @@ export function ZoomTreemap({
                     className={styles.cell}
                     data-selected={isSelected ? "" : undefined}
                     data-parent={node.children?.length ? "" : undefined}
-                    style={{ background: node.color ?? "#3b3936", color: ink }}
-                    aria-label={`${node.label}: ${format(node.value)}${node.children?.length ? `, ${node.children.length} inside; open` : ""}`}
-                    title={`${node.label}: ${format(node.value)}`}
+                    data-hatched={node.hatched ? "" : undefined}
+                    data-group={isGroup ? "" : undefined}
+                    aria-expanded={isGroup ? smallOpen : undefined}
+                    style={{ ["--cell" as string]: node.color ?? "#3b3936", color: ink }}
+                    aria-label={
+                      isGroup
+                        ? `${node.label}: ${format(node.value)} together; show the list`
+                        : `${name}: ${format(node.value)}${node.hatched && node.note ? ` (${node.note})` : ""}${node.children?.length ? `, ${node.children.length} inside; open` : ""}`
+                    }
+                    title={`${node.label}: ${format(node.value)}${node.hatched && node.note ? `\n${node.note}` : ""}`}
                     onFocus={() => setActive(node.key)}
                     onKeyDown={(event) => onKeyDown(event, cell)}
                     onClick={() => open(node)}
@@ -355,7 +460,7 @@ export function ZoomTreemap({
                           className={styles.cellLabel}
                           data-small={mid ? "" : undefined}
                         >
-                          {big ? node.label : (node.short ?? node.label)}
+                          {visible}
                         </span>
                         {note && <span className={styles.cellNote}>{note}</span>}
                       </span>
@@ -365,7 +470,46 @@ export function ZoomTreemap({
               );
             })}
           </ul>
+          {smallOpen && smaller.length > 0 && (
+            <div className={styles.smaller} role="group" aria-label={`The ${smaller.length} smallest`}>
+              <p className={styles.smallerTitle}>
+                {smaller.length} smaller · {format(smaller.reduce((sum, node) => sum + node.value, 0))}
+                <button type="button" className={styles.smallerClose} onClick={() => setSmallOpen(false)}>
+                  Close
+                </button>
+              </p>
+              <ul>
+                {smaller.map((node) => (
+                  <li key={node.key}>
+                    <button type="button" className={styles.smallerItem} onClick={() => open(node)}>
+                      <span aria-hidden className={styles.swatch} data-hatched={node.hatched ? "" : undefined} style={{ ["--cell" as string]: node.color ?? "#3b3936" }} />
+                      <span className={styles.smallerLabel}>{node.label}</span>
+                      <span className={styles.smallerValue}>{format(node.value)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
+        <ol className={styles.phoneList} aria-label={`${focusDepth === 0 ? rootLabel : focus.label}: all, largest first`}>
+          {list.map((node) => (
+            <li key={node.key}>
+              <button
+                type="button"
+                className={styles.phoneItem}
+                data-selected={selected.key === node.key && trail.length === focusDepth + 2 ? "" : undefined}
+                onClick={() => open(node)}
+              >
+                <span aria-hidden className={styles.swatch} data-hatched={node.hatched ? "" : undefined} style={{ ["--cell" as string]: node.color ?? "#3b3936" }} />
+                <span className={styles.phoneLabel}>{node.label}</span>
+                <span className={styles.phoneValue}>
+                  {node.value > 0 ? format(node.value) : "not drawn"}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
         {renderPanel && (
           <aside className={styles.panel} aria-label="Details">
             {renderPanel(trail)}

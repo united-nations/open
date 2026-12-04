@@ -48,10 +48,36 @@ export type PpbNodeData = {
   lineKind?: BudgetLine["kind"];
   /** `?at=` path of this node in the budget-structure map. */
   ppbPath?: string;
+  /** Section 25, 26 (separately administered) or 36 (offset by income). */
+  special?: "separate" | "offset";
   /** Programme page query (`entity`, `sp`; `sp` absent for an entity),
    * only when the shared snapshot has the record (matched by Open node id
    * or entity code). */
   programme?: { entity: string; sp?: string };
+};
+
+/** Sections whose money is in the budget total but not like the rest:
+ * drawn hatched, with this note. UNHCR (25) and UNRWA (26) are separately
+ * administered and report to CEB as their own organizations; staff
+ * assessment (36) is offset by income (the Tax Equalization Fund), it is
+ * not a programme. */
+export const SPECIAL_SECTIONS: Record<string, { kind: "separate" | "offset"; note: string }> = {
+  "25": {
+    kind: "separate",
+    note: "Separately administered (UNHCR); CEB reports it as its own organization.",
+  },
+  "26": {
+    kind: "separate",
+    note: "Separately administered (UNRWA); CEB reports it as its own organization.",
+  },
+  "36": {
+    kind: "offset",
+    note: "Staff assessment: offset by income, not a programme.",
+  },
+};
+const special = (sectionCode: string | undefined) => {
+  const item = sectionCode ? SPECIAL_SECTIONS[sectionCode] : undefined;
+  return item ? { hatched: true, note: item.note } : {};
 };
 
 const slug = (text: string) =>
@@ -221,6 +247,7 @@ export function ppbZoomData() {
             value: office.amount,
             color: colorOf(officeArea),
             level: `Section ${code}`,
+            ...special(code),
             children: lineNodes(office, officeArea, sectionPath, code),
             data: {
               kind: "office",
@@ -252,6 +279,7 @@ export function ppbZoomData() {
             value: office.amount,
             color: colorOf(officeArea),
             level: "Office",
+            ...special(code),
             children: lineNodes(office, officeArea, officePath, code),
             data: {
               kind: "office",
@@ -275,6 +303,7 @@ export function ppbZoomData() {
           value: children.reduce((sum, node) => sum + node.value, 0),
           color: colorOf(area),
           level: `Section ${code}`,
+          ...special(code),
           children,
           data: {
             kind: "section",
@@ -288,8 +317,12 @@ export function ppbZoomData() {
       const partArea = mainArea(
         sectionCodes.flatMap((code) => sections.get(code)!),
       );
+      const partSpecial = sectionCodes.every((code) => SPECIAL_SECTIONS[code]?.kind === "offset")
+        ? special(sectionCodes[0])
+        : {};
       return {
         key: partCode,
+        ...partSpecial,
         label: part.label,
         short: `Part ${partCode}`,
         value: sectionNodes.reduce((sum, node) => sum + node.value, 0),
@@ -347,6 +380,7 @@ export function ppbZoomData() {
             value: office.amount,
             color: area.color,
             level: `Office · section ${office.section.code}`,
+            ...special(office.section.code),
             children: lines,
             data: {
               kind: "office",
@@ -360,6 +394,9 @@ export function ppbZoomData() {
               part: partOfSection.get(office.section.code),
               ppbPath: officePath.join("/"),
               ...entityPage(office.code),
+              ...(SPECIAL_SECTIONS[office.section.code]
+                ? { special: SPECIAL_SECTIONS[office.section.code].kind }
+                : {}),
             } satisfies PpbNodeData,
           };
         }),
@@ -368,9 +405,25 @@ export function ppbZoomData() {
   };
   byArea.value = byArea.children!.reduce((sum, node) => sum + node.value, 0);
 
+  const separate = Object.entries(SPECIAL_SECTIONS)
+    .filter(([, item]) => item.kind === "separate")
+    .map(([code]) => {
+      const list = sections.get(code);
+      if (!list) throw new Error(`Section ${code} is not in the programme budget`);
+      return {
+        section: code,
+        label: list[0].office.section.label,
+        code: list.map(({ office }) => office.code).filter(Boolean).join(", "),
+        amount: list.reduce((sum, { office }) => sum + office.amount, 0),
+      };
+    });
+
   return {
     year: budget.year,
     edition: budget.edition,
+    /** Sections 25 and 26 (UNHCR, UNRWA): in the total, separately
+     * administered. */
+    separate,
     document: budget.document,
     /** The printed total of the source (may differ from the sum of the
      * offices by `gap`). */

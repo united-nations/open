@@ -112,6 +112,14 @@ export function PpbPanel({
         </Src>
       </p>
 
+      {node.note && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          <Src kind="agent" from="src/lib/ppb-zoom.ts: SPECIAL_SECTIONS">
+            {node.note}
+          </Src>
+        </p>
+      )}
+
       {fundingTotal > 0 && (
         <section className={styles.block} aria-label="By funding source">
           <h4 className={styles.blockTitle}>By funding source</h4>

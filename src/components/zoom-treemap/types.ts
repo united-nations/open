@@ -17,6 +17,9 @@ export type ZNode = {
   href?: string;
   /** One line shown in the panel. */
   note?: string;
+  /** Drawn hatched: money that is in the total but is not like the rest
+   * (separately administered, offset by income). `note` says why. */
+  hatched?: boolean;
   children?: ZNode[];
   /** Data for the panel of the page that uses the treemap. */
   data?: Record<string, unknown>;

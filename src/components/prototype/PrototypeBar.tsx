@@ -51,12 +51,12 @@ export function PrototypeBar() {
       aria-label="Prototype versions"
       className="bg-[#1b1a17] text-white shadow-[inset_0_-1px_0_rgb(255_255_255/0.08)]"
     >
-      {/* On a phone the versions scroll sideways; the fade at the right
-          edge shows that more follow. */}
-      <div className="mx-auto flex max-w-6xl items-center gap-1.5 overflow-x-auto px-6 py-2 [scrollbar-width:none] max-md:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] max-md:pe-12 md:px-12 lg:px-16 [&::-webkit-scrollbar]:hidden">
-        <p className="me-2 flex shrink-0 items-center gap-1.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-white/55 uppercase">
+      {/* On a phone the versions wrap to a second line: every version and
+          the Sources toggle stay visible (no cut-off labels). */}
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-1.5 px-4 py-2 sm:px-6 md:px-12 lg:px-16">
+        <p className="me-1 flex shrink-0 items-center gap-1.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-white/55 uppercase">
           <FlaskConical aria-hidden className="size-3.5" />
-          Prototype
+          <span className="max-sm:sr-only">Prototype</span>
         </p>
         {set && (
           <Suspense

@@ -139,7 +139,9 @@ export function moneyMapSystem() {
             level: line.aggregate ? "CEB line (many entities)" : "Organization",
             href: `/system/organizations/#entity=${encodeURIComponent(line.code)}`,
             note: line.aggregate
-              ? `One CEB line for many entities of the chart.`
+              ? line.code === "UN Secretariat"
+                ? "One CEB line for many entities of the chart. UNHCR and UNRWA report to CEB on their own lines, so this line is smaller than the programme budget map."
+                : "One CEB line for many entities of the chart."
               : line.onChart
                 ? undefined
                 : "Reports to CEB; not shown on systemchart.un.org.",
@@ -186,7 +188,7 @@ export function moneyMapSystem() {
     return {
       key: String(number),
       label: `${label}: ${goalShortNames[number]}`,
-      short: String(number),
+      short: `${number} · ${goalShortNames[number]}`,
       value: row.total,
       color: goalColors[number],
       level: "Goal",
@@ -247,10 +249,30 @@ export function moneyMapSystem() {
     children: functionNodes,
   };
 
+  // ------------------------------------------------ the counts and the
+  // differences between the lenses (one line each on the home)
+  const sizedOnChart = onChart.filter((row) => cebCodes.has(row.entity)).length;
+  const aggregateLines = lines.filter((line) => line.aggregate).length;
+  const offChartLines = lines.filter((line) => !line.aggregate && !line.onChart);
+  if (sizedOnChart + aggregateLines + offChartLines.length !== lines.length)
+    throw new Error("CEB lines: on chart + aggregate + off chart != all lines");
+  const peaceType = types.find((type) => type.id === "peace-operations")?.amount ?? 0;
+  const peaceFunction = functionYear.functions.peace ?? null;
+  if (peaceFunction === null)
+    throw new Error(`No function "peace" in function-expenses ${year}`);
+
   return {
     year,
     goalsYear,
     total,
+    lineCounts: {
+      sizedOnChart,
+      aggregate: aggregateLines,
+      offChart: offChartLines.map((line) => line.code),
+    },
+    peace: { chart: peaceType, functions: peaceFunction },
+    secretariatLine:
+      lines.find((line) => line.code === "UN Secretariat")?.amount ?? null,
     organizations: spending.length,
     chartEntities: onChart.length,
     miniMap,
