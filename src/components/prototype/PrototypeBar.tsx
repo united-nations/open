@@ -59,25 +59,32 @@ function VersionLinks({
   path: string;
   active: string;
 }) {
+  // Accessible name: the short label only; the one-sentence idea is the
+  // accessible description (aria-describedby) and the tooltip.
   return set.options.map((option) => {
     const selected = option.id === active;
+    const descriptionId = `version-${option.id}-description`;
     return (
-      <Link
-        key={option.id}
-        href={versionHref(set, path, option.id)}
-        scroll={false}
-        title={option.description}
-        aria-current={selected ? "page" : undefined}
-        className={cn(
-          "inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue",
-          selected
-            ? "bg-white font-semibold text-[#1b1a17] shadow-sm"
-            : "text-white/80 ring-1 ring-white/15 ring-inset hover:bg-white/10 hover:text-white",
-        )}
-      >
-        {option.label}
-        {selected && <span className="sr-only">. {option.description}</span>}
-      </Link>
+      <span key={option.id} className="contents">
+        <Link
+          href={versionHref(set, path, option.id)}
+          scroll={false}
+          title={option.description}
+          aria-describedby={descriptionId}
+          aria-current={selected ? "page" : undefined}
+          className={cn(
+            "inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue",
+            selected
+              ? "bg-white font-semibold text-[#1b1a17] shadow-sm"
+              : "text-white/80 ring-1 ring-white/15 ring-inset hover:bg-white/10 hover:text-white",
+          )}
+        >
+          {option.label}
+        </Link>
+        <span id={descriptionId} hidden>
+          {option.description}
+        </span>
+      </span>
     );
   });
 }
