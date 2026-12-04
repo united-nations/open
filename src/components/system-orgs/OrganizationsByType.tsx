@@ -8,6 +8,7 @@ import {
   DisplayTitle,
   Eyebrow,
   LookScope,
+  SectionTitle,
   goalColors,
   splitMoney,
 } from "@/components/look";
@@ -248,10 +249,13 @@ export function OrganizationsByType({ data }: { data: SystemOrganizations }) {
                   <Icon strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 id={`group-${group.key}`} className={styles.groupTitle}>
+                  <SectionTitle id={`group-${group.key}`}>
                     {group.name}
-                    <span className={styles.groupCount}> · {all.length}</span>
-                  </h2>
+                  </SectionTitle>
+                  <p className={styles.groupStats}>
+                    {all.length}{" "}
+                    {all.length === 1 ? "organization" : "organizations"}
+                  </p>
                   <p className={styles.groupText}>{group.description}</p>
                   {group.key === "UN Secretariat" && overview != null && (
                     <p className={styles.groupNote}>
@@ -353,8 +357,9 @@ function FundingOverview({
   return (
     <section aria-labelledby="funding-title" className={styles.funding}>
       <h2 id="funding-title" className={styles.fundingTitle}>
-        Where the money comes from<span> · revenue {year}</span>
+        Where the money comes from
       </h2>
+      <p className={styles.groupStats}>Revenue {year}</p>
       <StackBar
         className={styles.fundingBar}
         parts={FUNDING_ORDER.map((key, index) => ({

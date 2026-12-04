@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ChevronDown, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import {
   DisplayTitle,
   Eyebrow,
   LookScope,
+  SectionTitle,
   splitMoney,
 } from "@/components/look";
 import {
@@ -171,11 +172,17 @@ export function ContributorProfile({ data }: { data: ContributorProfileData }) {
           </label>
         </div>
         {entry && loaded && record ? (
-          <DisplayTitle as="h1" className="mt-3" lead={entry.name}>
-            {" "}
-            gave {formatBig(total)} to {rows.length} UN System{" "}
-            {rows.length === 1 ? "organization" : "organizations"} in {year}
-          </DisplayTitle>
+          <>
+            <DisplayTitle as="h1" className="mt-3" lead={`${entry.name}:`}>
+              {" "}
+              {formatBig(total)} in {year}
+            </DisplayTitle>
+            <p className={styles.headlineNote}>
+              Contributions and other revenue from {entry.name}, as reported by{" "}
+              {rows.length} UN System{" "}
+              {rows.length === 1 ? "organization" : "organizations"}.
+            </p>
+          </>
         ) : entry ? (
           <DisplayTitle as="h1" className="mt-3" lead={entry.name}>
             {" "}
@@ -186,6 +193,12 @@ export function ContributorProfile({ data }: { data: ContributorProfileData }) {
             {" "}
             for the UN System, and for what?
           </DisplayTitle>
+        )}
+        {name && !entry && (
+          <p className={styles.unknown} role="status">
+            “{name}” is not a named contributor in the CEB data. Choose a
+            contributor below.
+          </p>
         )}
         <Picker data={data} current={entry} />
       </header>
@@ -221,9 +234,9 @@ export function ContributorProfile({ data }: { data: ContributorProfileData }) {
       {entry && record && (
         <>
           <section aria-labelledby="types-title" className={styles.band}>
-            <h2 id="types-title" className={styles.h2}>
-              How it gave<span> · {year}</span>
-            </h2>
+            <Heading id="types-title" stats={`${year}`}>
+              By type of contribution
+            </Heading>
             <ul className={styles.types}>
               {TYPES.map((type, index) =>
                 byType[index] === 0 ? null : (
@@ -308,6 +321,25 @@ export function ContributorProfile({ data }: { data: ContributorProfileData }) {
         </ul>
       </section>
     </LookScope>
+  );
+}
+
+/** A section title (the look SectionTitle) with its figures on a line of
+ * their own, so a count never wraps alone under the title. */
+function Heading({
+  id,
+  stats,
+  children,
+}: {
+  id: string;
+  stats?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={styles.heading}>
+      <SectionTitle id={id}>{children}</SectionTitle>
+      {stats && <p className={styles.stats}>{stats}</p>}
+    </div>
   );
 }
 
@@ -418,10 +450,9 @@ function QuickPicks({ data }: { data: ContributorProfileData }) {
     <div className={styles.quick}>
       {groups.map(([title, items]) => (
         <section key={title} aria-labelledby={`quick-${title}`}>
-          <h2 id={`quick-${title}`} className={styles.h2}>
+          <Heading id={`quick-${title}`} stats={`Largest in ${data.defaultYear}`}>
             {title}
-            <span> · largest in {data.defaultYear}</span>
-          </h2>
+          </Heading>
           <ol className={styles.quickList}>
             {items.slice(0, 10).map((item) => (
               <li key={item.name}>
@@ -460,9 +491,9 @@ function ToWhom({
   const yearQuery = year === defaultYear ? "" : `?year=${year}`;
   return (
     <section aria-labelledby="whom-title" className={styles.section}>
-      <h2 id="whom-title" className={styles.h2}>
-        To whom<span> · {year}, largest first</span>
-      </h2>
+      <Heading id="whom-title" stats={`${year} · largest first`}>
+        To which organizations
+      </Heading>
       <ol className={styles.orgRows}>
         {shown.map((row) => (
           <li key={row.code}>
@@ -513,7 +544,7 @@ function ToWhom({
           className={styles.more}
           onClick={() => setAll(true)}
         >
-          Show all {rows.length} organizations
+          Show all {rows.length} organizations <ArrowRight aria-hidden />
         </button>
       )}
       <p className={styles.note}>
@@ -545,13 +576,12 @@ function OverTime({
   const max = Math.max(...years.map((item) => sumOf(byYear.get(item))), 1);
   return (
     <section aria-labelledby="time-title" className={styles.section}>
-      <h2 id="time-title" className={styles.h2}>
+      <Heading
+        id="time-title"
+        stats={`${years[0]} to ${years[years.length - 1]}`}
+      >
         Over time
-        <span>
-          {" "}
-          · {years[0]}–{years[years.length - 1]}
-        </span>
-      </h2>
+      </Heading>
       <ul className={styles.columns} aria-label="Contributions by year">
         {years.map((item) => {
           const point = byYear.get(item);
@@ -587,7 +617,9 @@ function OverTime({
                     })}
                 </span>
                 <span className={styles.columnYear}>
-                  {String(item).slice(2)}
+                  {item === years[0] || item === years[years.length - 1]
+                    ? item
+                    : String(item).slice(2)}
                 </span>
               </button>
             </li>
@@ -615,9 +647,7 @@ function RegularBudget({
   return (
     <section aria-labelledby="rb-title" className={styles.rb}>
       <p className={styles.rbKicker}>Another dataset: UN Secretariat</p>
-      <h2 id="rb-title" className={styles.h2}>
-        The regular budget of the UN Secretariat
-      </h2>
+      <Heading id="rb-title">The regular budget of the UN Secretariat</Heading>
       <p className={styles.rbText}>
         Every Member State must pay a share of the Secretariat’s regular budget,
         set by the scale of assessments. The honour roll lists the Member States
