@@ -7,6 +7,10 @@ import { PageHeading } from "@/components/PageHeading";
 import { ProgrammeBudgetTrends } from "@/components/ProgrammeBudgetTrends";
 import { programmeBudgetTrendRows } from "@/lib/staticTrendData";
 import { RegularBudgetView } from "@/components/RegularBudgetView";
+import { ProgrammeBudgetByArea } from "@/components/ppb-areas/ProgrammeBudgetByArea";
+import { VersionSwitch } from "@/components/prototype/VersionSwitch";
+import { programmeBudgetVersions } from "@/components/prototype/registry";
+import { programmeBudgetAreas } from "@/lib/ppb-areas";
 
 export const metadata: Metadata = {
   title: "UN Programme Budget",
@@ -16,7 +20,7 @@ export const metadata: Metadata = {
 
 export default async function ProgrammeBudgetPage() {
   const trends = await programmeBudgetTrendRows();
-  return (
+  const current = (
     <>
       <PageHeading
         sources={
@@ -35,5 +39,14 @@ export default async function ProgrammeBudgetPage() {
       <SecretariatMethodologyLink page="programme-budget" />
       <RelatedDataPages page="/secretariat/programme-budget" />
     </>
+  );
+  return (
+    <VersionSwitch
+      set={programmeBudgetVersions}
+      views={{
+        current,
+        "by-area": <ProgrammeBudgetByArea data={programmeBudgetAreas()} />,
+      }}
+    />
   );
 }

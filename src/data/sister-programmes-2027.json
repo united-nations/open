@@ -1,0 +1,3728 @@
+{
+  "edition": 2027,
+  "sources": {
+    "results": {
+      "repository": "https://github.com/united-nations/results",
+      "file": "data/ppb-2027.json",
+      "sha256": "ed9d2c67f82537d06788252ccca515482b765fed2c55412ea826d522a4b7aca6"
+    },
+    "mandates": {
+      "url": "https://mandates.un.org/api/v1/programmes",
+      "budgetVersion": "ppb2027",
+      "sha256": "6d882ea5920c30ef55d28adc0ca043c004f45464e56cfcd914e9406a3a4d8b1f"
+    },
+    "open": {
+      "file": "public/data/budget-ppb-expenditure-2025.json",
+      "sha256": "d55341e8c6a6486e8e96e817831da7e15e0df2ede71efb9952e70e5983392d54"
+    }
+  },
+  "preparedAt": "2026-12-04T07:36:45.951Z",
+  "countDefinition": "Mandates: distinct documents cited at the registry budget location, including its subtree. Counts of different locations may overlap and must not be added.",
+  "offices": {
+    "section-25": {
+      "code": "UNHCR",
+      "results": {
+        "entityId": "unhcr"
+      },
+      "priority": "Effective coordination of humanitarian assistance efforts",
+      "mandates": {
+        "count": 20,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=25&entity=UNHCR"
+      },
+      "mandatesOffice": "UNHCR"
+    },
+    "section-25~section-wide-allocations": {
+      "code": "UNHCR",
+      "results": {
+        "entityId": "unhcr"
+      },
+      "priority": "Effective coordination of humanitarian assistance efforts",
+      "mandates": {
+        "count": 20,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=25&entity=UNHCR"
+      },
+      "mandatesOffice": "UNHCR"
+    },
+    "section-26": {
+      "code": "UNRWA",
+      "results": {
+        "entityId": "unrwa"
+      },
+      "priority": "Effective coordination of humanitarian assistance efforts",
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=26&entity=UNRWA"
+      },
+      "mandatesOffice": "UNRWA"
+    },
+    "section-26~section-wide-allocations": {
+      "code": "UNRWA",
+      "results": {
+        "entityId": "unrwa"
+      },
+      "priority": "Effective coordination of humanitarian assistance efforts",
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=26&entity=UNRWA"
+      },
+      "mandatesOffice": "UNRWA"
+    },
+    "section-24~office-of-the-united-nations-high-commissioner-for-human-rig": {
+      "code": "OHCHR",
+      "results": {
+        "entityId": "ohchr"
+      },
+      "priority": "Promotion and protection of human rights",
+      "mandates": {
+        "count": 433,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=OHCHR"
+      },
+      "mandatesOffice": "OHCHR"
+    },
+    "section-24~independent-institution-on-missing-persons-in-the-syrian-ara": {
+      "code": "IIMP",
+      "results": {
+        "entityId": "iimp-syria"
+      },
+      "priority": "Promotion and protection of human rights",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=IIMP"
+      },
+      "mandatesOffice": "IIMP"
+    },
+    "section-24~committee-on-missing-persons-in-cyprus": {
+      "code": "CMP",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=CMP"
+      },
+      "mandatesOffice": "CMP"
+    },
+    "section-24~independent-investigative-mechanism-for-afghanistan": {
+      "code": "IIMA",
+      "results": {
+        "entityId": "iima"
+      },
+      "priority": null,
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=IIMA"
+      },
+      "mandatesOffice": "IIMA"
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs": {
+      "code": "OCHA",
+      "results": {
+        "entityId": "ocha"
+      },
+      "priority": "Effective coordination of humanitarian assistance efforts",
+      "mandates": {
+        "count": 56,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA"
+      },
+      "mandatesOffice": "OCHA"
+    },
+    "section-27~united-nations-office-for-disaster-risk-reduction": {
+      "code": "UNDRR",
+      "results": {
+        "entityId": "undrr"
+      },
+      "priority": "Effective coordination of humanitarian assistance efforts",
+      "mandates": {
+        "count": 25,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=UNDRR"
+      },
+      "mandatesOffice": "UNDRR"
+    },
+    "section-14": {
+      "code": "UNEP",
+      "results": {
+        "entityId": "unep"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 151,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP"
+      },
+      "mandatesOffice": "UNEP"
+    },
+    "section-14~section-wide-allocations": {
+      "code": "UNEP",
+      "results": {
+        "entityId": "unep"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 151,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP"
+      },
+      "mandatesOffice": "UNEP"
+    },
+    "section-17": {
+      "code": "UN Women",
+      "results": {
+        "entityId": "un-women"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 84,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=17&entity=UN+Women"
+      },
+      "mandatesOffice": "UN Women"
+    },
+    "section-17~section-wide-allocations": {
+      "code": "UN Women",
+      "results": {
+        "entityId": "un-women"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 84,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=17&entity=UN+Women"
+      },
+      "mandatesOffice": "UN Women"
+    },
+    "section-16": {
+      "code": "UNODC",
+      "results": {
+        "entityId": "unodc"
+      },
+      "priority": "Drug control, crime prevention and combating terrorism",
+      "mandates": {
+        "count": 377,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC"
+      },
+      "mandatesOffice": "UNODC"
+    },
+    "section-16~section-wide-allocations": {
+      "code": "UNODC",
+      "results": {
+        "entityId": "unodc"
+      },
+      "priority": "Drug control, crime prevention and combating terrorism",
+      "mandates": {
+        "count": 377,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC"
+      },
+      "mandatesOffice": "UNODC"
+    },
+    "section-15": {
+      "code": "UN-Habitat",
+      "results": {
+        "entityId": "un-habitat"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 73,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=15&entity=UN-Habitat"
+      },
+      "mandatesOffice": "UN-Habitat"
+    },
+    "section-15~section-wide-allocations": {
+      "code": "UN-Habitat",
+      "results": {
+        "entityId": "un-habitat"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 73,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=15&entity=UN-Habitat"
+      },
+      "mandatesOffice": "UN-Habitat"
+    },
+    "section-9": {
+      "code": "DESA",
+      "results": {
+        "entityId": "desa"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 291,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA"
+      },
+      "mandatesOffice": "DESA"
+    },
+    "section-9~section-wide-allocations": {
+      "code": "DESA",
+      "results": {
+        "entityId": "desa"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 291,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA"
+      },
+      "mandatesOffice": "DESA"
+    },
+    "section-12": {
+      "code": "UNCTAD",
+      "results": {
+        "entityId": "unctad"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 74,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=12&entity=UNCTAD"
+      },
+      "mandatesOffice": "UNCTAD"
+    },
+    "section-12~section-wide-allocations": {
+      "code": "UNCTAD",
+      "results": {
+        "entityId": "unctad"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 74,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=12&entity=UNCTAD"
+      },
+      "mandatesOffice": "UNCTAD"
+    },
+    "section-13": {
+      "code": "ITC",
+      "results": {
+        "entityId": "itc"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 45,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=13&entity=ITC"
+      },
+      "mandatesOffice": "ITC"
+    },
+    "section-13~international-trade-centre": {
+      "code": "ITC",
+      "results": {
+        "entityId": "itc"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 45,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=13&entity=ITC"
+      },
+      "mandatesOffice": "ITC"
+    },
+    "section-10": {
+      "code": "UN-OHRLLS",
+      "results": {
+        "entityId": "un-ohrlls"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=10&entity=UN-OHRLLS"
+      },
+      "mandatesOffice": "UN-OHRLLS"
+    },
+    "section-10~section-wide-allocations": {
+      "code": "UN-OHRLLS",
+      "results": {
+        "entityId": "un-ohrlls"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=10&entity=UN-OHRLLS"
+      },
+      "mandatesOffice": "UN-OHRLLS"
+    },
+    "section-11": {
+      "code": "OSAA",
+      "results": {
+        "entityId": "osaa"
+      },
+      "priority": "Development of Africa",
+      "mandates": {
+        "count": 23,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=11&entity=OSAA"
+      },
+      "mandatesOffice": "OSAA"
+    },
+    "section-11~section-wide-allocations": {
+      "code": "OSAA",
+      "results": {
+        "entityId": "osaa"
+      },
+      "priority": "Development of Africa",
+      "mandates": {
+        "count": 23,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=11&entity=OSAA"
+      },
+      "mandatesOffice": "OSAA"
+    },
+    "section-3~united-nations-office-to-the-african-union": {
+      "code": "UNOAU",
+      "results": {
+        "entityId": "unoau"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 17,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=UNOAU"
+      },
+      "mandatesOffice": "UNOAU"
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs": {
+      "code": "DPPA",
+      "results": {
+        "entityId": "dppa"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 217,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA"
+      },
+      "mandatesOffice": "DPPA"
+    },
+    "section-3~office-of-counter-terrorism": {
+      "code": "OCT",
+      "results": {
+        "entityId": "oct"
+      },
+      "priority": "Drug control, crime prevention and combating terrorism",
+      "mandates": {
+        "count": 23,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=OCT"
+      },
+      "mandatesOffice": "OCT"
+    },
+    "section-3~united-nations-register-of-damage-caused-by-the-construction": {
+      "code": "UNRoD",
+      "results": {
+        "entityId": "unrod"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=UNRoD"
+      },
+      "mandatesOffice": "UNRoD"
+    },
+    "section-3~office-of-the-united-nations-special-coordinator-for-the-mid": {
+      "code": "UNSCO",
+      "results": {
+        "entityId": "unsco"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=UNSCO"
+      },
+      "mandatesOffice": "UNSCO"
+    },
+    "section-3~special-political-missions~cluster-i~mission-of-the-secretary-general-s-good-offices-in-cyprus": {
+      "code": "OSASG-Cyprus",
+      "results": {
+        "entityId": "gom-cyprus"
+      },
+      "priority": "Maintenance of international peace and security"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-general-on-th": {
+      "code": "SASG-PGENOCIDE",
+      "results": {
+        "entityId": "sasg-pgenocide"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=OSASG-Genocide"
+      }
+    },
+    "section-3~special-political-missions~cluster-i~personal-envoy-of-the-secretary-general-for-western-sahara": {
+      "code": "PESG-WS",
+      "results": {
+        "entityId": "pesg-ws"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=PESG-WS"
+      },
+      "mandatesOffice": "PESG-WS"
+    },
+    "section-3~special-political-missions~cluster-i~support-for-the-implementation-of-security-council-resolutio": {
+      "code": "OSESG-SCRES1559",
+      "results": {
+        "entityId": "osesg-scres1559"
+      },
+      "priority": "Maintenance of international peace and security"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-united-nations-representative-to-the-geneva-in": {
+      "code": "UNRGID",
+      "results": {
+        "entityId": "unrgid"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=UNRGID"
+      },
+      "mandatesOffice": "UNRGID"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-syr": {
+      "code": "OSESG-SYRIA",
+      "results": {
+        "entityId": "ojsrs"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=OSESG-SYRIA"
+      },
+      "mandatesOffice": "OSESG-SYRIA"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the": {
+      "code": "SESG-Horn of Africa",
+      "results": {
+        "entityId": "osesg-horn"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=SESG-Horn+of+Africa"
+      },
+      "mandatesOffice": "SESG-Horn of Africa"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the-2": {
+      "code": "SESG-GL",
+      "results": {
+        "entityId": "osesg-gl"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=SESG-GL"
+      },
+      "mandatesOffice": "SESG-GL"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-yem": {
+      "code": "OSESGY",
+      "results": {
+        "entityId": "osesg-yemen"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 14,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=OSESGY"
+      },
+      "mandatesOffice": "OSESGY"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-on-myan": {
+      "code": "SESG-MYR",
+      "results": {
+        "entityId": "osesg-myanmar"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=SESG-MYR"
+      },
+      "mandatesOffice": "SESG-MYR"
+    },
+    "section-3~special-political-missions~cluster-i~office-of-the-personal-envoy-of-the-secretary-general-for-th": {
+      "code": "PESG-Sudan",
+      "results": {
+        "entityId": "pesg-sudan"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=PESG-Sudan"
+      },
+      "mandatesOffice": "PESG-Sudan"
+    },
+    "section-3~special-political-missions~cluster-i~senior-representative-for-the-implementation-of-security-cou": {
+      "code": null,
+      "results": {
+        "entityId": "senior-representative-for-the-implementation-of-security-council-resolution-2792-2025"
+      },
+      "priority": null,
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.2%29&entity=SR-RES2792"
+      }
+    },
+    "section-3~special-political-missions~cluster-ii~group-of-experts-on-the-democratic-republic-of-the-congo": {
+      "code": "GoE-DRC",
+      "results": {
+        "entityId": "goe-drc"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=GoE-DRC"
+      },
+      "mandatesOffice": "GoE-DRC"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-sudan": {
+      "code": "PoE-Sudan",
+      "results": {
+        "entityId": "poe-sudan"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-Sudan"
+      },
+      "mandatesOffice": "PoE-Sudan"
+    },
+    "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-established-pursua": {
+      "code": "SC-RES1718",
+      "results": {
+        "entityId": "poe-dprk"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=SC-RES1718"
+      },
+      "mandatesOffice": "SC-RES1718"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-on-libya": {
+      "code": "PoE-Libya",
+      "results": {
+        "entityId": "poe-libya"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-Libya"
+      },
+      "mandatesOffice": "PoE-Libya"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-pursuant-to-resolution-2745-2024": {
+      "code": "PoE-RES2745",
+      "results": {
+        "entityId": "poe-car"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-RES2745"
+      },
+      "mandatesOffice": "PoE-RES2745"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-on-yemen": {
+      "code": "PoE-Yemen",
+      "results": {
+        "entityId": "poe-yemen"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-Yemen"
+      },
+      "mandatesOffice": "PoE-Yemen"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-on-south-sudan": {
+      "code": "PoE-S.Sudan",
+      "results": {
+        "entityId": "poe-s-sudan"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-S.Sudan"
+      },
+      "mandatesOffice": "PoE-S.Sudan"
+    },
+    "section-3~special-political-missions~cluster-ii~analytical-support-and-sanctions-monitoring-team-pursuant-to": {
+      "code": "ASMT",
+      "results": {
+        "entityId": "asm-aqmt"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=ASMT"
+      },
+      "mandatesOffice": "ASMT"
+    },
+    "section-3~special-political-missions~cluster-ii~office-of-the-ombudsperson-established-pursuant-to-security-": {
+      "code": "OMBUD-RES1904",
+      "results": {
+        "entityId": "ombud-res1904"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=OMBUD-RES1904"
+      },
+      "mandatesOffice": "OMBUD-RES1904"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-pursuant-to-resolution-2713-2023": {
+      "code": "PoE-RES2713",
+      "results": {
+        "entityId": "poe-somalia"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-RES2713"
+      },
+      "mandatesOffice": "PoE-RES2713"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-on-haiti": {
+      "code": "PoE-Haiti",
+      "results": {
+        "entityId": "poe-haiti"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-Haiti"
+      },
+      "mandatesOffice": "PoE-Haiti"
+    },
+    "section-3~special-political-missions~cluster-ii~office-of-the-focal-point-for-delisting": {
+      "code": "FP-Delisting",
+      "results": {
+        "entityId": "focal-point"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=FP-Delisting"
+      },
+      "mandatesOffice": "FP-Delisting"
+    },
+    "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-islamic-republic-of-iran": {
+      "code": "POE-IRAN",
+      "results": {
+        "entityId": "poe-iran"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=PoE-Iran"
+      }
+    },
+    "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-established-pursua-2": {
+      "code": "SC-RES1540",
+      "results": {
+        "entityId": "sc-res1540"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=SC-RES1540"
+      },
+      "mandatesOffice": "SC-RES1540"
+    },
+    "section-3~special-political-missions~cluster-ii~counter-terrorism-committee-executive-directorate": {
+      "code": "CTED",
+      "results": {
+        "entityId": "cted"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.3%29&entity=CTED"
+      },
+      "mandatesOffice": "CTED"
+    },
+    "section-3~special-political-missions~cluster-iii~unowas": {
+      "code": "UNOWAS",
+      "results": {
+        "entityId": "unowas"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=UNOWAS"
+      },
+      "mandatesOffice": "UNOWAS"
+    },
+    "section-3~special-political-missions~cluster-iii~united-nations-regional-centre-for-preventive-diplomacy-for-": {
+      "code": "UNRCCA",
+      "results": {
+        "entityId": "unrcca"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=UNRCCA"
+      },
+      "mandatesOffice": "UNRCCA"
+    },
+    "section-3~special-political-missions~cluster-iii~united-nations-support-for-the-cameroon-nigeria-mixed-commis": {
+      "code": "CNMC",
+      "results": {
+        "entityId": "cnmc"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=CNMC"
+      },
+      "mandatesOffice": "CNMC"
+    },
+    "section-3~special-political-missions~cluster-iii~office-of-the-united-nations-special-coordinator-for-lebanon": {
+      "code": "UNSCOL",
+      "results": {
+        "entityId": "unscol"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=UNSCOL"
+      },
+      "mandatesOffice": "UNSCOL"
+    },
+    "section-3~special-political-missions~cluster-iii~unoca": {
+      "code": "UNOCA",
+      "results": {
+        "entityId": "unoca"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=UNOCA"
+      },
+      "mandatesOffice": "UNOCA"
+    },
+    "section-3~special-political-missions~cluster-iii~unsmil": {
+      "code": "UNSMIL",
+      "results": {
+        "entityId": "unsmil"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=UNSMIL"
+      },
+      "mandatesOffice": "UNSMIL"
+    },
+    "section-3~special-political-missions~cluster-iii~united-nations-verification-mission-in-colombia": {
+      "code": "UNVMC",
+      "results": {
+        "entityId": "unvmc"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=UNVMC"
+      },
+      "mandatesOffice": "UNVMC"
+    },
+    "section-3~special-political-missions~cluster-iii~binuh": {
+      "code": "BINUH",
+      "results": {
+        "entityId": "binuh"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=BINUH"
+      },
+      "mandatesOffice": "BINUH"
+    },
+    "section-3~special-political-missions~cluster-iii~unama": {
+      "code": "UNAMA",
+      "results": {
+        "entityId": "unama"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3+%28Add.4%29&entity=UNAMA"
+      },
+      "mandatesOffice": "UNAMA"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~mission-for-the-implementation-of-security-council-resolutio": {
+      "code": "SC-RES2231"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~untmis": {
+      "code": "UNTMIS"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~unmha": {
+      "code": "UNMHA"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~unami": {
+      "code": "UNAMI"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~office-of-the-special-envoy-of-the-secretary-general-for-bur": {
+      "code": "OSESG-BDI"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~uniogbis": {
+      "code": "UNIOGBIS"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~panel-of-experts-on-mali": {
+      "code": "POE-MALI"
+    },
+    "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~unitad": {
+      "code": "UNITAD"
+    },
+    "section-5~department-of-peace-operations": {
+      "code": "DPO",
+      "results": {
+        "entityId": "dpo"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 31,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=5&entity=DPO"
+      },
+      "mandatesOffice": "DPO"
+    },
+    "section-5~united-nations-military-observer-group-in-india-and-pakistan": {
+      "code": "UNMOGIP",
+      "results": {
+        "entityId": "unmogip"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=5&entity=UNMOGIP"
+      },
+      "mandatesOffice": "UNMOGIP"
+    },
+    "section-5~united-nations-truce-supervision-organization": {
+      "code": "UNTSO",
+      "results": {
+        "entityId": "untso"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=5&entity=UNTSO"
+      },
+      "mandatesOffice": "UNTSO"
+    },
+    "section-4": {
+      "code": "ODA",
+      "results": {
+        "entityId": "oda"
+      },
+      "priority": "Disarmament",
+      "mandates": {
+        "count": 82,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA"
+      },
+      "mandatesOffice": "ODA"
+    },
+    "section-4~section-wide-allocations": {
+      "code": "ODA",
+      "results": {
+        "entityId": "oda"
+      },
+      "priority": "Disarmament",
+      "mandates": {
+        "count": 82,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA"
+      },
+      "mandatesOffice": "ODA"
+    },
+    "section-6": {
+      "code": "OOSA",
+      "results": {
+        "entityId": "oosa"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 38,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=6&entity=OOSA"
+      },
+      "mandatesOffice": "OOSA"
+    },
+    "section-6~section-wide-allocations": {
+      "code": "OOSA",
+      "results": {
+        "entityId": "oosa"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 38,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=6&entity=OOSA"
+      },
+      "mandatesOffice": "OOSA"
+    },
+    "section-29B": {
+      "code": "DOS",
+      "results": {
+        "entityId": "dos"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 19,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29B&entity=DOS"
+      },
+      "mandatesOffice": "DOS"
+    },
+    "section-29B~section-wide-allocations": {
+      "code": "DOS",
+      "results": {
+        "entityId": "dos"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 19,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29B&entity=DOS"
+      },
+      "mandatesOffice": "DOS"
+    },
+    "section-29A": {
+      "code": "DMSPC",
+      "results": {
+        "entityId": "dmspc"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 47,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29A&entity=DMSPC"
+      },
+      "mandatesOffice": "DMSPC"
+    },
+    "section-29A~section-wide-allocations": {
+      "code": "DMSPC",
+      "results": {
+        "entityId": "dmspc"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 47,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29A&entity=DMSPC"
+      },
+      "mandatesOffice": "DMSPC"
+    },
+    "section-29E": {
+      "code": "UNOG",
+      "results": {
+        "entityId": "unog"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 24,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29E&entity=UNOG"
+      },
+      "mandatesOffice": "UNOG"
+    },
+    "section-29E~section-wide-allocations": {
+      "code": "UNOG",
+      "results": {
+        "entityId": "unog"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 24,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29E&entity=UNOG"
+      },
+      "mandatesOffice": "UNOG"
+    },
+    "section-29C": {
+      "code": "OICT",
+      "results": {
+        "entityId": "oict"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29C&entity=OICT"
+      },
+      "mandatesOffice": "OICT"
+    },
+    "section-29C~section-wide-allocations": {
+      "code": "OICT",
+      "results": {
+        "entityId": "oict"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29C&entity=OICT"
+      },
+      "mandatesOffice": "OICT"
+    },
+    "section-29D": {
+      "code": "UNON",
+      "results": {
+        "entityId": "unon"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 23,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29D&entity=UNON"
+      },
+      "mandatesOffice": "UNON"
+    },
+    "section-29D~section-wide-allocations": {
+      "code": "UNON",
+      "results": {
+        "entityId": "unon"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 23,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29D&entity=UNON"
+      },
+      "mandatesOffice": "UNON"
+    },
+    "section-29F": {
+      "code": "UNOV",
+      "results": {
+        "entityId": "unov"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 23,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29F&entity=UNOV"
+      },
+      "mandatesOffice": "UNOV"
+    },
+    "section-29F~section-wide-allocations": {
+      "code": "UNOV",
+      "results": {
+        "entityId": "unov"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 23,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29F&entity=UNOV"
+      },
+      "mandatesOffice": "UNOV"
+    },
+    "section-2": {
+      "code": "DGACM",
+      "results": {
+        "entityId": "dgacm"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 52,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM"
+      },
+      "mandatesOffice": "DGACM"
+    },
+    "section-2~section-wide-allocations": {
+      "code": "DGACM",
+      "results": {
+        "entityId": "dgacm"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 52,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM"
+      },
+      "mandatesOffice": "DGACM"
+    },
+    "section-1~board-of-auditors-including-its-secretariat": {
+      "code": "Board of Auditors",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Board+of+Auditors+%28including+its+secretariat%29"
+      }
+    },
+    "section-1~ethics-office": {
+      "code": "UNEO",
+      "results": {
+        "entityId": "eo"
+      },
+      "priority": "Effective functioning of the organization"
+    },
+    "section-1~executive-office-of-the-secretary-general": {
+      "code": "EOSG",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=EOSG"
+      },
+      "mandatesOffice": "EOSG"
+    },
+    "section-1~general-assembly": {
+      "code": "GA",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=General+Assembly"
+      }
+    },
+    "section-1~office-for-digital-and-emerging-technologies": {
+      "code": "ODET",
+      "results": {
+        "entityId": "odet"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=ODET"
+      },
+      "mandatesOffice": "ODET"
+    },
+    "section-1~office-of-administration-of-justice": {
+      "code": "OAJ",
+      "results": {
+        "entityId": "oaj"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 13,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=OAJ"
+      },
+      "mandatesOffice": "OAJ"
+    },
+    "section-1~office-of-the-director-general-united-nations-office-at-gene": {
+      "code": "UNOG ODG",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Office+of+the+Director-General%2C+United+Nations+Office+at+Geneva"
+      }
+    },
+    "section-1~office-of-the-director-general-united-nations-office-at-nair": {
+      "code": "UNON ODG",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Office+of+the+Director-General%2C+United+Nations+Office+at+Nairobi"
+      }
+    },
+    "section-1~office-of-the-special-representative-of-the-secretary-genera": {
+      "code": "OSRSG-CAAC",
+      "results": {
+        "entityId": "osrsg-caac"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 19,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=SRSG-CAAC"
+      }
+    },
+    "section-1~office-of-the-special-representative-of-the-secretary-genera-2": {
+      "code": "OSRSG-SVC",
+      "results": {
+        "entityId": "osrsg-svc"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=SRSG-SVC"
+      }
+    },
+    "section-1~office-of-the-special-representative-of-the-secretary-genera-3": {
+      "code": "OSRSG-VAC",
+      "results": {
+        "entityId": "osrsg-vac"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 12,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=SRSG-VAC"
+      }
+    },
+    "section-1~office-of-the-united-nations-ombudsman-and-mediation-service": {
+      "code": "UNOMS",
+      "results": {
+        "entityId": "ombud"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=UNOMS"
+      },
+      "mandatesOffice": "UNOMS"
+    },
+    "section-1~office-of-the-united-nations-special-coordinator-on-improvin": {
+      "code": "OSC-SEA",
+      "results": {
+        "entityId": "osc-sea"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 20,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=OSC-SEA"
+      },
+      "mandatesOffice": "OSC-SEA"
+    },
+    "section-1~office-of-the-victims-rights-advocate": {
+      "code": "VRA",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Office+of+the+Victims%E2%80%99+Rights+Advocate"
+      }
+    },
+    "section-1~secretariat-of-the-united-nations-staff-pension-committee-in": {
+      "code": "UNSPC secretariat",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Secretariat+of+the+United+Nations+Staff+Pension+Committee+%28including+reimbursement+from+the+United+Nations+for+services+provided+by+the+United+Nations+Joint+Staff+Pension+Fund%29"
+      }
+    },
+    "section-1~united-nations-alliance-of-civilizations": {
+      "code": "UNAOC",
+      "results": {
+        "entityId": "unaoc"
+      },
+      "priority": "Maintenance of international peace and security",
+      "mandates": {
+        "count": 12,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=UNAOC"
+      },
+      "mandatesOffice": "UNAOC"
+    },
+    "section-1~united-nations-sustainable-development-group-system-wide-eva": {
+      "code": "SWEO",
+      "results": {
+        "entityId": "sweo"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 19,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=UNSDG-SWEO"
+      }
+    },
+    "section-1~united-nations-youth-office": {
+      "code": "UN Youth",
+      "results": {
+        "entityId": "unyo"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=UN+Youth"
+      },
+      "mandatesOffice": "UN Youth"
+    },
+    "section-1~advisory-committee-on-administrative-and-budgetary-questions": {
+      "code": "ACABQ",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Advisory+Committee+on+Administrative+and+Budgetary+Questions+%28including+its+secretariat%29"
+      }
+    },
+    "section-1~committee-for-programme-and-coordination": {
+      "code": "CPC",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Committee+for+Programme+and+Coordination"
+      }
+    },
+    "section-1~committee-on-contributions": {
+      "code": "CoC",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Committee+on+Contributions"
+      }
+    },
+    "section-1~independent-audit-advisory-committee": {
+      "code": "IAAC",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Independent+Audit+Advisory+Committee"
+      }
+    },
+    "section-1~investigation-into-the-conditions-and-circumstances-resultin": {
+      "code": "Hammarskjöld investigation",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Hammarskj%C3%B6ld+investigation"
+      },
+      "mandatesOffice": "Hammarskjöld investigation"
+    },
+    "section-1~office-of-data-protection-and-privacy": {
+      "code": "ODPP",
+      "results": {
+        "entityId": "odpp"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=ODPP"
+      },
+      "mandatesOffice": "ODPP"
+    },
+    "section-1~office-of-the-director-general-united-nations-office-at-vien": {
+      "code": "UNOV ODG",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=Office+of+the+Director-General%2C+United+Nations+Office+at+Vienna"
+      }
+    },
+    "section-1~resident-coordinator-system": {
+      "code": "RCS",
+      "results": {
+        "entityId": "rcs"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=1&entity=RC+system"
+      }
+    },
+    "section-18~economic-commission-for-africa": {
+      "code": "ECA",
+      "results": {
+        "entityId": "eca"
+      },
+      "priority": "Development of Africa",
+      "mandates": {
+        "count": 165,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA"
+      },
+      "mandatesOffice": "ECA"
+    },
+    "section-18~regional-commissions-new-york-office": {
+      "code": "RCNYO",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=RCNYO"
+      },
+      "mandatesOffice": "RCNYO"
+    },
+    "section-19": {
+      "code": "ESCAP",
+      "results": {
+        "entityId": "escap"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 254,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP"
+      },
+      "mandatesOffice": "ESCAP"
+    },
+    "section-19~section-wide-allocations": {
+      "code": "ESCAP",
+      "results": {
+        "entityId": "escap"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 254,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP"
+      },
+      "mandatesOffice": "ESCAP"
+    },
+    "section-21": {
+      "code": "ECLAC",
+      "results": {
+        "entityId": "eclac"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 234,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC"
+      },
+      "mandatesOffice": "ECLAC"
+    },
+    "section-21~section-wide-allocations": {
+      "code": "ECLAC",
+      "results": {
+        "entityId": "eclac"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 234,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC"
+      },
+      "mandatesOffice": "ECLAC"
+    },
+    "section-20": {
+      "code": "ECE",
+      "results": {
+        "entityId": "ece"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 182,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE"
+      },
+      "mandatesOffice": "ECE"
+    },
+    "section-20~section-wide-allocations": {
+      "code": "ECE",
+      "results": {
+        "entityId": "ece"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 182,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE"
+      },
+      "mandatesOffice": "ECE"
+    },
+    "section-22": {
+      "code": "ESCWA",
+      "results": {
+        "entityId": "escwa"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 123,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA"
+      },
+      "mandatesOffice": "ESCWA"
+    },
+    "section-22~section-wide-allocations": {
+      "code": "ESCWA",
+      "results": {
+        "entityId": "escwa"
+      },
+      "priority": "Promotion of sustained economic growth and sustainable development",
+      "mandates": {
+        "count": 123,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA"
+      },
+      "mandatesOffice": "ESCWA"
+    },
+    "section-34": {
+      "code": "DSS",
+      "results": {
+        "entityId": "dss"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=34&entity=DSS"
+      },
+      "mandatesOffice": "DSS"
+    },
+    "section-34~section-wide-allocations": {
+      "code": "DSS",
+      "results": {
+        "entityId": "dss"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=34&entity=DSS"
+      },
+      "mandatesOffice": "DSS"
+    },
+    "section-31~international-civil-service-commission": {
+      "code": "ICSC",
+      "results": {
+        "entityId": "icsc"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=31&entity=ICSC"
+      },
+      "mandatesOffice": "ICSC"
+    },
+    "section-31~joint-inspection-unit": {
+      "code": "JIU",
+      "results": {
+        "entityId": "jiu"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=31&entity=JIU"
+      },
+      "mandatesOffice": "JIU"
+    },
+    "section-31~united-nations-system-chief-executives-board-for-coordinatio": {
+      "code": "CEB",
+      "results": {
+        "entityId": "ceb"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=31&entity=CEB"
+      },
+      "mandatesOffice": "CEB"
+    },
+    "section-8~office-of-legal-affairs": {
+      "code": "OLA",
+      "results": {
+        "entityId": "ola"
+      },
+      "priority": "Promotion of international justice and law",
+      "mandates": {
+        "count": 98,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=OLA"
+      },
+      "mandatesOffice": "OLA"
+    },
+    "section-8~independent-investigative-mechanism-for-myanmar": {
+      "code": "IIMM",
+      "results": {
+        "entityId": "iimm"
+      },
+      "priority": "Promotion of international justice and law",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=IIMM"
+      },
+      "mandatesOffice": "IIMM"
+    },
+    "section-8~international-impartial-and-independent-mechanism-to-assist-": {
+      "code": "IIIM",
+      "results": {
+        "entityId": "iiim"
+      },
+      "priority": "Promotion of international justice and law",
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=IIIM"
+      },
+      "mandatesOffice": "IIIM"
+    },
+    "section-7": {
+      "code": "ICJ",
+      "results": {
+        "entityId": "icj"
+      },
+      "priority": "Promotion of international justice and law",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=7&entity=ICJ"
+      },
+      "mandatesOffice": "ICJ"
+    },
+    "section-7~section-wide-allocations": {
+      "code": "ICJ",
+      "results": {
+        "entityId": "icj"
+      },
+      "priority": "Promotion of international justice and law",
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=7&entity=ICJ"
+      },
+      "mandatesOffice": "ICJ"
+    },
+    "section-28": {
+      "code": "DGC",
+      "results": {
+        "entityId": "dgc"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 21,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=28&entity=DGC"
+      },
+      "mandatesOffice": "DGC"
+    },
+    "section-28~section-wide-allocations": {
+      "code": "DGC",
+      "results": {
+        "entityId": "dgc"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 21,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=28&entity=DGC"
+      },
+      "mandatesOffice": "DGC"
+    },
+    "section-30": {
+      "code": "OIOS",
+      "results": {
+        "entityId": "oios"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 14,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=30&entity=OIOS"
+      },
+      "mandatesOffice": "OIOS"
+    },
+    "section-30~section-wide-allocations": {
+      "code": "OIOS",
+      "results": {
+        "entityId": "oios"
+      },
+      "priority": "Effective functioning of the organization",
+      "mandates": {
+        "count": 14,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=30&entity=OIOS"
+      },
+      "mandatesOffice": "OIOS"
+    }
+  },
+  "subprogrammes": {
+    "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~advisory-services-technical-cooperation-and-field-activities": {
+      "results": {
+        "entityId": "ohchr",
+        "programmeId": "24-sp-3"
+      },
+      "mandates": {
+        "count": 79,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=OHCHR&subprogramme=Subprogramme+3.+Advisory+services%2C+technical+cooperation+and+field+activities"
+      }
+    },
+    "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~human-rights-mainstreaming-right-to-development-and-research": {
+      "results": {
+        "entityId": "ohchr",
+        "programmeId": "24-sp-1"
+      },
+      "mandates": {
+        "count": 108,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=OHCHR&subprogramme=Subprogramme+1.+Human+rights+mainstreaming%2C+right+to+development%2C+and+research+and+analysis"
+      }
+    },
+    "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~supporting-the-human-rights-council-its-subsidiary-bodies-an": {
+      "results": {
+        "entityId": "ohchr",
+        "programmeId": "24-sp-4"
+      },
+      "mandates": {
+        "count": 56,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=OHCHR&subprogramme=Subprogramme+4.+Supporting+the+Human+Rights+Council%2C+its+subsidiary+bodies+and+mechanisms"
+      }
+    },
+    "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~supporting-human-rights-treaty-bodies": {
+      "results": {
+        "entityId": "ohchr",
+        "programmeId": "24-sp-2"
+      },
+      "mandates": {
+        "count": 28,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=24&entity=OHCHR&subprogramme=Subprogramme+2.+Supporting+human+rights+treaty+bodies"
+      }
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~policy-and-analysis": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-1"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+1.+Policy+and+analysis"
+      }
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~policy-and-analysis": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-1"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+1.+Policy+and+analysis"
+      }
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-response": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-2"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+2.+Coordination+of+humanitarian+action+and+emergency+response"
+      }
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~emergency-support-services": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-3"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+3.+Emergency+support+services"
+      }
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~humanitarian-emergency-information-and-advocacy": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-4"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+4.+Humanitarian+emergency+information+and+advocacy"
+      }
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea": {},
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~emergency-support-services": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-3"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+3.+Emergency+support+services"
+      }
+    },
+    "section-27~office-for-the-coordination-of-humanitarian-affairs~humanitarian-emergency-information-and-advocacy": {
+      "results": {
+        "entityId": "ocha",
+        "programmeId": "27-sp-4"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=27&entity=OCHA&subprogramme=Subprogramme+4.+Humanitarian+emergency+information+and+advocacy"
+      }
+    },
+    "section-14~section-wide-allocations~executive-direction-and-management~office-of-the-executive-director": {},
+    "section-14~section-wide-allocations~executive-direction-and-management~united-nations-scientific-committee-on-the-effects-of-atomic": {},
+    "section-14~section-wide-allocations~programme-of-work~climate-action": {
+      "results": {
+        "entityId": "unep",
+        "programmeId": "14-sp-1"
+      },
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP&subprogramme=Subprogramme+1.+Climate+action"
+      }
+    },
+    "section-14~section-wide-allocations~programme-of-work~digital-transformations-in-supporting-environmental-action": {
+      "results": {
+        "entityId": "unep",
+        "programmeId": "14-sp-2"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP&subprogramme=Subprogramme+2.+Digital+transformations+in+supporting+environmental+action"
+      }
+    },
+    "section-14~section-wide-allocations~programme-of-work~nature-action": {
+      "results": {
+        "entityId": "unep",
+        "programmeId": "14-sp-3"
+      },
+      "mandates": {
+        "count": 22,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP&subprogramme=Subprogramme+3.+Nature+action"
+      }
+    },
+    "section-14~section-wide-allocations~programme-of-work~environmental-law-and-governance": {
+      "results": {
+        "entityId": "unep",
+        "programmeId": "14-sp-4"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP&subprogramme=Subprogramme+4.+Environmental+law+and+governance"
+      }
+    },
+    "section-14~section-wide-allocations~programme-of-work~chemicals-and-pollution-action": {
+      "results": {
+        "entityId": "unep",
+        "programmeId": "14-sp-5"
+      },
+      "mandates": {
+        "count": 16,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP&subprogramme=Subprogramme+5.+Chemicals+and+pollution+action"
+      }
+    },
+    "section-14~section-wide-allocations~programme-of-work~finance-and-economic-transformations": {
+      "results": {
+        "entityId": "unep",
+        "programmeId": "14-sp-6"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP&subprogramme=Subprogramme+6.+Finance+and+economic+transformations"
+      }
+    },
+    "section-14~section-wide-allocations~programme-of-work~science-policy": {
+      "results": {
+        "entityId": "unep",
+        "programmeId": "14-sp-7"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=14&entity=UNEP&subprogramme=Subprogramme+7.+Science-policy"
+      }
+    },
+    "section-17~section-wide-allocations~programme-of-work~intergovernmental-support-coordination-and-strategic-partner": {
+      "results": {
+        "entityId": "un-women",
+        "programmeId": "17-sp-1"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=17&entity=UN+Women&subprogramme=Subprogramme+1.+Intergovernmental+support%2C+coordination+and+strategic+partnerships"
+      }
+    },
+    "section-17~section-wide-allocations~programme-of-work~policy-and-programme-activities": {
+      "results": {
+        "entityId": "un-women",
+        "programmeId": "17-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=17&entity=UN+Women&subprogramme=Subprogramme+2.+Policy+and+programme+activities"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~countering-transnational-organized-crime": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-1"
+      },
+      "mandates": {
+        "count": 61,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+1.+Countering+transnational+organized+crime"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~a-comprehensive-and-balanced-approach-to-counter-the-world-d": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-2"
+      },
+      "mandates": {
+        "count": 28,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+2.+A+comprehensive+and+balanced+approach+to+counter+the+world+drug+problem"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~countering-corruption": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-3"
+      },
+      "mandates": {
+        "count": 47,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+3.+Countering+corruption"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~terrorism-prevention": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-4"
+      },
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+4.+Terrorism+prevention"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~justice": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-5"
+      },
+      "mandates": {
+        "count": 77,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+5.+Justice"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~research-trend-analysis-and-forensics": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-6"
+      },
+      "mandates": {
+        "count": 19,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+6.+Research%2C+trend+analysis+and+forensics"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~policy-support": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-7"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+7.+Policy+support"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~technical-cooperation-and-field-support": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-8"
+      },
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+8.+Technical+cooperation+and+field+support"
+      }
+    },
+    "section-16~section-wide-allocations~programme-of-work~provision-of-secretariat-services-and-substantive-support-to": {
+      "results": {
+        "entityId": "unodc",
+        "programmeId": "16-sp-9"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=16&entity=UNODC&subprogramme=Subprogramme+9.+Provision+of+secretariat+services+and+substantive+support+to+the+United+Nations+intergovernmental+bodies%2C+the+International+Narcotics+Control+Board+and+the+United+Nations+Congress+on+Crime+Prevention+and+Criminal+Justice"
+      }
+    },
+    "section-15~section-wide-allocations~2020-2025-programmatic-structure~reduced-spatial-inequality-and-poverty-in-communities-across": {},
+    "section-15~section-wide-allocations~2020-2025-programmatic-structure~enhanced-shared-prosperity-of-cities-and-regions": {},
+    "section-15~section-wide-allocations~2020-2025-programmatic-structure~strengthened-climate-action-and-improved-urban-environment": {
+      "results": {
+        "entityId": "un-habitat",
+        "programmeId": "15-sp-3-strengthened-climate-action-and-improved-urban-environment"
+      }
+    },
+    "section-15~section-wide-allocations~2020-2025-programmatic-structure~effective-urban-crisis-prevention-and-response": {
+      "results": {
+        "entityId": "un-habitat",
+        "programmeId": "15-sp-4-effective-urban-crisis-prevention-and-response"
+      }
+    },
+    "section-15~section-wide-allocations~2026-2029-programmatic-structure~housing-land-basic-services-and-urban-environment": {
+      "results": {
+        "entityId": "un-habitat",
+        "programmeId": "15-sp-1"
+      },
+      "mandates": {
+        "count": 13,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=15&entity=UN-Habitat&subprogramme=Subprogramme+1.+Housing%2C+land%2C+basic+services+and+urban+environment"
+      }
+    },
+    "section-15~section-wide-allocations~2026-2029-programmatic-structure~planning-finance-policy-localization-and-governance": {
+      "results": {
+        "entityId": "un-habitat",
+        "programmeId": "15-sp-2"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=15&entity=UN-Habitat&subprogramme=Subprogramme+2.+Planning%2C+finance+policy%2C+localization+and+governance"
+      }
+    },
+    "section-15~section-wide-allocations~2026-2029-programmatic-structure~knowledge-data-digitalization-and-capacity-development": {
+      "results": {
+        "entityId": "un-habitat",
+        "programmeId": "15-sp-3"
+      },
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=15&entity=UN-Habitat&subprogramme=Subprogramme+3.+Knowledge%2C+data%2C+digitalization+and+capacity+development"
+      }
+    },
+    "section-15~section-wide-allocations~2026-2029-programmatic-structure~partnerships-coalitions-advocacy-and-communication": {
+      "results": {
+        "entityId": "un-habitat",
+        "programmeId": "15-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=15&entity=UN-Habitat&subprogramme=Subprogramme+4.+Partnerships%2C+coalitions%2C+advocacy+and+communication"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~intergovernmental-support-and-coordination-for-sustainable-d": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-1"
+      },
+      "mandates": {
+        "count": 21,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+1.+Intergovernmental+support+and+coordination+for+sustainable+development"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~inclusive-social-development": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-2"
+      },
+      "mandates": {
+        "count": 59,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+2.+Inclusive+social+development"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~sustainable-development": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-3"
+      },
+      "mandates": {
+        "count": 27,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+3.+Sustainable+development"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~statistics": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-4"
+      },
+      "mandates": {
+        "count": 21,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+4.+Statistics"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~population": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-5"
+      },
+      "mandates": {
+        "count": 30,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+5.+Population"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~economic-analysis-and-policy": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-6"
+      },
+      "mandates": {
+        "count": 24,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+6.+Economic+analysis+and+policy"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~institutions-and-digital-transformation": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-7"
+      },
+      "mandates": {
+        "count": 22,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+7.+Institutions+and+digital+transformation"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~sustainable-forest-management": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-8"
+      },
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+8.+Sustainable+forest+management"
+      }
+    },
+    "section-9~section-wide-allocations~programme-of-work~financing-for-sustainable-development": {
+      "results": {
+        "entityId": "desa",
+        "programmeId": "9-sp-9"
+      },
+      "mandates": {
+        "count": 22,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=9&entity=DESA&subprogramme=Subprogramme+9.+Financing+for+sustainable+development"
+      }
+    },
+    "section-12~section-wide-allocations~programme-of-work~globalization-interdependence-and-development": {
+      "results": {
+        "entityId": "unctad",
+        "programmeId": "12-sp-1"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=12&entity=UNCTAD&subprogramme=Subprogramme+1.+Globalization%2C+interdependence+and+development"
+      }
+    },
+    "section-12~section-wide-allocations~programme-of-work~investment-and-enterprise": {
+      "results": {
+        "entityId": "unctad",
+        "programmeId": "12-sp-2"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=12&entity=UNCTAD&subprogramme=Subprogramme+2.+Investment+and+enterprise"
+      }
+    },
+    "section-12~section-wide-allocations~programme-of-work~international-trade-and-commodities": {
+      "results": {
+        "entityId": "unctad",
+        "programmeId": "12-sp-3"
+      },
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=12&entity=UNCTAD&subprogramme=Subprogramme+3.+International+trade+and+commodities"
+      }
+    },
+    "section-12~section-wide-allocations~programme-of-work~technology-and-logistics": {
+      "results": {
+        "entityId": "unctad",
+        "programmeId": "12-sp-4"
+      },
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=12&entity=UNCTAD&subprogramme=Subprogramme+4.+Technology+and+logistics"
+      }
+    },
+    "section-12~section-wide-allocations~programme-of-work~africa-least-developed-countries-and-special-programmes": {
+      "results": {
+        "entityId": "unctad",
+        "programmeId": "12-sp-5"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=12&entity=UNCTAD&subprogramme=Subprogramme+5.+Africa%2C+least+developed+countries+and+special+programmes"
+      }
+    },
+    "section-10~section-wide-allocations~programme-of-work~least-developed-countries": {
+      "results": {
+        "entityId": "un-ohrlls",
+        "programmeId": "10-sp-1"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=10&entity=UN-OHRLLS&subprogramme=Subprogramme+1.+Least+developed+countries"
+      }
+    },
+    "section-10~section-wide-allocations~programme-of-work~landlocked-developing-countries": {
+      "results": {
+        "entityId": "un-ohrlls",
+        "programmeId": "10-sp-2"
+      },
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=10&entity=UN-OHRLLS&subprogramme=Subprogramme+2.+Landlocked+developing+countries"
+      }
+    },
+    "section-10~section-wide-allocations~programme-of-work~small-island-developing-states": {
+      "results": {
+        "entityId": "un-ohrlls",
+        "programmeId": "10-sp-3"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=10&entity=UN-OHRLLS&subprogramme=Subprogramme+3.+Small+island+developing+States"
+      }
+    },
+    "section-10~section-wide-allocations~programme-of-work~advocacy-outreach-and-analysis": {
+      "results": {
+        "entityId": "un-ohrlls",
+        "programmeId": "10-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=10&entity=UN-OHRLLS&subprogramme=Subprogramme+4.+Advocacy%2C+outreach+and+analysis"
+      }
+    },
+    "section-11~section-wide-allocations~programme-of-work~data-and-knowledge-management-for-evidence-based-policies-an": {
+      "results": {
+        "entityId": "osaa",
+        "programmeId": "11-sp-1"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=11&entity=OSAA&subprogramme=Subprogramme+1.+Data+and+knowledge+management+for+evidence-based+policies+and+advocacy+in+support+of+Agenda+2063"
+      }
+    },
+    "section-11~section-wide-allocations~programme-of-work~regional-coordination-of-united-nations-support-for-the-inte": {
+      "results": {
+        "entityId": "osaa",
+        "programmeId": "11-sp-2"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=11&entity=OSAA&subprogramme=Subprogramme+2.+Regional+coordination+of+United+Nations+support+for+the+integrated+implementation+of+the+2030+Agenda+for+Sustainable+Development+and+Agenda+2063"
+      }
+    },
+    "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-support-of-ag": {
+      "results": {
+        "entityId": "osaa",
+        "programmeId": "11-sp-3"
+      },
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=11&entity=OSAA&subprogramme=Subprogramme+3.+Public+information+and+awareness+activities+in+support+of+Agenda+2063"
+      }
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~prevention-management-and-resolution-of-conflicts": {
+      "results": {
+        "entityId": "dppa",
+        "programmeId": "3-sp-1"
+      },
+      "mandates": {
+        "count": 122,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA&subprogramme=Subprogramme+1.+Prevention%2C+management+and+resolution+of+conflicts"
+      }
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~electoral-assistance": {
+      "results": {
+        "entityId": "dppa",
+        "programmeId": "3-sp-2"
+      },
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA&subprogramme=Subprogramme+2.+Electoral+assistance"
+      }
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~security-council-affairs": {
+      "results": {
+        "entityId": "dppa",
+        "programmeId": "3-sp-3"
+      },
+      "mandates": {
+        "count": 26,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA&subprogramme=Subprogramme+3.+Security+Council+affairs"
+      }
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~decolonization": {
+      "results": {
+        "entityId": "dppa",
+        "programmeId": "3-sp-4"
+      },
+      "mandates": {
+        "count": 26,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA&subprogramme=Subprogramme+4.+Decolonization"
+      }
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~question-of-palestine": {
+      "results": {
+        "entityId": "dppa",
+        "programmeId": "3-sp-5"
+      },
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA&subprogramme=Subprogramme+5.+Question+of+Palestine"
+      }
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-and-peace-support-office": {
+      "results": {
+        "entityId": "dppa",
+        "programmeId": "3-sp-6"
+      },
+      "mandates": {
+        "count": 14,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA&subprogramme=Subprogramme+6.+Peacebuilding+and+Peace+Support+Office"
+      }
+    },
+    "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~cooperation-between-the-united-nations-and-the-league-of-ara": {
+      "results": {
+        "entityId": "dppa",
+        "programmeId": "3-sp-7"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=3&entity=DPPA&subprogramme=Subprogramme+7.+Cooperation+between+the+United+Nations+and+the+League+of+Arab+States"
+      }
+    },
+    "section-5~department-of-peace-operations~programme-of-work~rule-of-law-and-security-institutions": {
+      "results": {
+        "entityId": "dpo",
+        "programmeId": "5-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=5&entity=DPO&subprogramme=Subprogramme+3.+Rule+of+law+and+security+institutions"
+      }
+    },
+    "section-5~department-of-peace-operations~programme-of-work~military": {
+      "results": {
+        "entityId": "dpo",
+        "programmeId": "5-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=5&entity=DPO&subprogramme=Subprogramme+2.+Military"
+      }
+    },
+    "section-5~department-of-peace-operations~programme-of-work~policy-evaluation-and-training": {
+      "results": {
+        "entityId": "dpo",
+        "programmeId": "5-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=5&entity=DPO&subprogramme=Subprogramme+4.+Policy%2C+evaluation+and+training"
+      }
+    },
+    "section-5~department-of-peace-operations~programme-of-work~operations": {
+      "results": {
+        "entityId": "dpo",
+        "programmeId": "5-sp-1"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=5&entity=DPO&subprogramme=Subprogramme+1.+Operations"
+      }
+    },
+    "section-4~section-wide-allocations~multilateral-negotiations-and-deliberations-on-disarmament-a": {
+      "results": {
+        "entityId": "oda",
+        "programmeId": "4-sp-1"
+      },
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA&subprogramme=Subprogramme+1.+Multilateral+negotiations+and+deliberations+on+disarmament+and+arms+limitation"
+      }
+    },
+    "section-4~section-wide-allocations~programme-of-work~multilateral-negotiations-and-deliberations-on-disarmament-a": {
+      "results": {
+        "entityId": "oda",
+        "programmeId": "4-sp-1"
+      },
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA&subprogramme=Subprogramme+1.+Multilateral+negotiations+and+deliberations+on+disarmament+and+arms+limitation"
+      }
+    },
+    "section-4~section-wide-allocations~programme-of-work~weapons-of-mass-destruction": {
+      "results": {
+        "entityId": "oda",
+        "programmeId": "4-sp-2"
+      },
+      "mandates": {
+        "count": 26,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA&subprogramme=Subprogramme+2.+Weapons+of+mass+destruction"
+      }
+    },
+    "section-4~section-wide-allocations~programme-of-work~conventional-arms": {
+      "results": {
+        "entityId": "oda",
+        "programmeId": "4-sp-3"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA&subprogramme=Subprogramme+3.+Conventional+arms"
+      }
+    },
+    "section-4~section-wide-allocations~programme-of-work~regional-disarmament-capacity-building-and-outreach-formerly": {},
+    "section-4~section-wide-allocations~programme-of-work~regional-disarmament-to-be-discontinued-in-2027": {},
+    "section-4~section-wide-allocations~weapons-of-mass-destruction": {
+      "results": {
+        "entityId": "oda",
+        "programmeId": "4-sp-2"
+      },
+      "mandates": {
+        "count": 26,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA&subprogramme=Subprogramme+2.+Weapons+of+mass+destruction"
+      }
+    },
+    "section-4~section-wide-allocations~conventional-arms": {
+      "results": {
+        "entityId": "oda",
+        "programmeId": "4-sp-3"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=4&entity=ODA&subprogramme=Subprogramme+3.+Conventional+arms"
+      }
+    },
+    "section-4~section-wide-allocations~regional-disarmament-capacity-building-and-outreach-formerly": {},
+    "section-4~section-wide-allocations~regional-disarmament-to-be-discontinued-in-2027": {},
+    "section-29B~section-wide-allocations~administration-new-york": {
+      "results": {
+        "entityId": "dos",
+        "programmeId": "29b-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29B&entity=DOS&subprogramme=Subprogramme+4.+Administration%2C+New+York"
+      }
+    },
+    "section-29B~section-wide-allocations~subprogramme-2-supply-chain-management": {
+      "results": {
+        "entityId": "dos",
+        "programmeId": "29b-sp-2"
+      },
+      "mandates": {
+        "count": 8,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29B&entity=DOS&subprogramme=Subprogramme+2.+Supply+chain+management"
+      }
+    },
+    "section-29B~section-wide-allocations~subprogramme-1-support-operations": {
+      "results": {
+        "entityId": "dos",
+        "programmeId": "29b-sp-1"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29B&entity=DOS&subprogramme=Subprogramme+1.+Support+operations"
+      }
+    },
+    "section-29B~section-wide-allocations~special-activities": {
+      "results": {
+        "entityId": "dos",
+        "programmeId": "29b-sp-3"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29B&entity=DOS&subprogramme=Subprogramme+3.+Special+activities"
+      }
+    },
+    "section-29A~section-wide-allocations~subprogramme-2-programme-planning-finance-and-budget": {
+      "results": {
+        "entityId": "dmspc",
+        "programmeId": "29a-sp-2"
+      },
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29A&entity=DMSPC&subprogramme=Subprogramme+2.+Programme+planning%2C+finance+and+budget"
+      }
+    },
+    "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service": {
+      "results": {
+        "entityId": "dmspc",
+        "programmeId": "29a-sp-1"
+      },
+      "mandates": {
+        "count": 10,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29A&entity=DMSPC&subprogramme=Subprogramme+1.+Enterprise+resource+planning+solution%2C+services+to+the+Fifth+Committee+of+the+General+Assembly+and+to+the+Committee+for+Programme+and+Coordination%2C+and+management+advisory+services"
+      }
+    },
+    "section-29A~section-wide-allocations~subprogramme-3-human-resources": {
+      "results": {
+        "entityId": "dmspc",
+        "programmeId": "29a-sp-3"
+      },
+      "mandates": {
+        "count": 13,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29A&entity=DMSPC&subprogramme=Subprogramme+3.+Human+resources"
+      }
+    },
+    "section-29A~section-wide-allocations~business-transformation-and-accountability": {
+      "results": {
+        "entityId": "dmspc",
+        "programmeId": "29a-sp-4"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29A&entity=DMSPC&subprogramme=Subprogramme+4.+Business+transformation+and+accountability"
+      }
+    },
+    "section-29A~section-wide-allocations~addressing-racism-in-the-workplace": {
+      "results": {
+        "entityId": "dmspc",
+        "programmeId": "29a-sp-5"
+      },
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29A&entity=DMSPC&subprogramme=Subprogramme+5.+Addressing+racism+in+the+workplace"
+      }
+    },
+    "section-29E~section-wide-allocations~programme-of-work~programme-planning-finance-and-budget": {
+      "results": {
+        "entityId": "unog",
+        "programmeId": "29e-sp-1"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29E&entity=UNOG&subprogramme=Subprogramme+1.+Programme+planning%2C+finance+and+budget"
+      }
+    },
+    "section-29E~section-wide-allocations~programme-of-work~human-resources-management": {
+      "results": {
+        "entityId": "unog",
+        "programmeId": "29e-sp-2"
+      },
+      "mandates": {
+        "count": 10,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29E&entity=UNOG&subprogramme=Subprogramme+2.+Human+resources+management"
+      }
+    },
+    "section-29E~section-wide-allocations~programme-of-work~support-services": {
+      "results": {
+        "entityId": "unog",
+        "programmeId": "29e-sp-3"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29E&entity=UNOG&subprogramme=Subprogramme+3.+Support+services"
+      }
+    },
+    "section-29E~section-wide-allocations~programme-of-work~information-and-communications-technology-operations": {
+      "results": {
+        "entityId": "unog",
+        "programmeId": "29e-sp-4"
+      },
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29E&entity=UNOG&subprogramme=Subprogramme+4.+Information+and+communications+technology+operations"
+      }
+    },
+    "section-29E~section-wide-allocations~programme-of-work~library-services": {
+      "results": {
+        "entityId": "unog",
+        "programmeId": "29e-sp-5"
+      },
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29E&entity=UNOG&subprogramme=Subprogramme+5.+Library+services"
+      }
+    },
+    "section-29C~section-wide-allocations~programme-of-work~operations-support": {
+      "results": {
+        "entityId": "oict",
+        "programmeId": "29c-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29C&entity=OICT&subprogramme=Subprogramme+2.+Operations+support"
+      }
+    },
+    "section-29C~section-wide-allocations~programme-of-work~enterprise-solutions": {
+      "results": {
+        "entityId": "oict",
+        "programmeId": "29c-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29C&entity=OICT&subprogramme=Subprogramme+3.+Enterprise+solutions"
+      }
+    },
+    "section-29C~section-wide-allocations~programme-of-work~strategy-and-technology-innovation": {
+      "results": {
+        "entityId": "oict",
+        "programmeId": "29c-sp-1"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29C&entity=OICT&subprogramme=Subprogramme+1.+Strategy+and+technology+innovation"
+      }
+    },
+    "section-29D~section-wide-allocations~programme-of-work~programme-planning-finance-and-budget": {
+      "results": {
+        "entityId": "unon",
+        "programmeId": "29d-sp-1"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29D&entity=UNON&subprogramme=Subprogramme+1.+Programme+planning%2C+finance+and+budget"
+      }
+    },
+    "section-29D~section-wide-allocations~programme-of-work~human-resources-management": {
+      "results": {
+        "entityId": "unon",
+        "programmeId": "29d-sp-2"
+      },
+      "mandates": {
+        "count": 10,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29D&entity=UNON&subprogramme=Subprogramme+2.+Human+resources+management"
+      }
+    },
+    "section-29D~section-wide-allocations~programme-of-work~support-services": {
+      "results": {
+        "entityId": "unon",
+        "programmeId": "29d-sp-3"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29D&entity=UNON&subprogramme=Subprogramme+3.+Support+services"
+      }
+    },
+    "section-29D~section-wide-allocations~programme-of-work~information-and-communications-technology-operations": {
+      "results": {
+        "entityId": "unon",
+        "programmeId": "29d-sp-4"
+      },
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29D&entity=UNON&subprogramme=Subprogramme+4.+Information+and+communications+technology+operations"
+      }
+    },
+    "section-29F~section-wide-allocations~programme-of-work~programme-planning-finance-and-budget": {
+      "results": {
+        "entityId": "unov",
+        "programmeId": "29f-sp-1"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29F&entity=UNOV&subprogramme=Subprogramme+1.+Programme+planning%2C+finance+and+budget"
+      }
+    },
+    "section-29F~section-wide-allocations~programme-of-work~human-resources-management": {
+      "results": {
+        "entityId": "unov",
+        "programmeId": "29f-sp-2"
+      },
+      "mandates": {
+        "count": 10,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29F&entity=UNOV&subprogramme=Subprogramme+2.+Human+resources+management"
+      }
+    },
+    "section-29F~section-wide-allocations~programme-of-work~support-services": {
+      "results": {
+        "entityId": "unov",
+        "programmeId": "29f-sp-3"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29F&entity=UNOV&subprogramme=Subprogramme+3.+Support+services"
+      }
+    },
+    "section-29F~section-wide-allocations~programme-of-work~information-and-communications-technology-operations": {
+      "results": {
+        "entityId": "unov",
+        "programmeId": "29f-sp-4"
+      },
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=29F&entity=UNOV&subprogramme=Subprogramme+4.+Information+and+communications+technology+operations"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-new-york~general-assembly-and-economic-and-social-council-affairs": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-1"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+1.+General+Assembly+and+Economic+and+Social+Council+affairs"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-new-york~planning-and-coordination-of-conference-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+2.+Planning+and+coordination+of+conference+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-new-york~documentation-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+3.+Documentation+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-new-york~meetings-and-publishing-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+4.+Meetings+and+publishing+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-geneva~planning-and-coordination-of-conference-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+2.+Planning+and+coordination+of+conference+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-geneva~documentation-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+3.+Documentation+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-geneva~meetings-and-publishing-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+4.+Meetings+and+publishing+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+2.+Planning+and+coordination+of+conference+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-vienna~documentation-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+3.+Documentation+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+4.+Meetings+and+publishing+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-nairobi~planning-and-coordination-of-conference-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+2.+Planning+and+coordination+of+conference+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-nairobi~documentation-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+3.+Documentation+services"
+      }
+    },
+    "section-2~section-wide-allocations~conference-management-nairobi~meetings-and-publishing-services": {
+      "results": {
+        "entityId": "dgacm",
+        "programmeId": "2-sp-4"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=2&entity=DGACM&subprogramme=Subprogramme+4.+Meetings+and+publishing+services"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~macroeconomic-policy-finance-and-governance": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-1"
+      },
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+1.+Macroeconomic+policy%2C+finance+and+governance"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~regional-integration-and-trade": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-2"
+      },
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+2.+Regional+integration+and+trade"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~technology-innovation-connectivity-and-infrastructure": {},
+    "section-18~economic-commission-for-africa~programme-of-work~technology-innovation-connectivity-and-infrastructure-develo": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-3"
+      },
+      "mandates": {
+        "count": 10,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+3.+Technology%2C+innovation%2C+connectivity+and+infrastructure+development"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~data-and-statistics": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-4"
+      },
+      "mandates": {
+        "count": 12,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+4.+Data+and+statistics"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~climate-change-food-security-and-natural-resources": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-5"
+      },
+      "mandates": {
+        "count": 17,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+5.+Climate+change%2C+food+security+and+natural+resources"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~economic-empowerment-of-women-and-youth": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-6"
+      },
+      "mandates": {
+        "count": 12,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+6.+Economic+empowerment+of+women+and+youth"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-development": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-7"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+7.+Subregional+activities+for+development"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~economic-development-and-planning": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-8"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+8.+Economic+development+and+planning"
+      }
+    },
+    "section-18~economic-commission-for-africa~programme-of-work~poverty-and-socioeconomic-policy": {
+      "results": {
+        "entityId": "eca",
+        "programmeId": "18-sp-9"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=18&entity=ECA&subprogramme=Subprogramme+9.+Poverty+and+socioeconomic+policy"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~macroeconomic-policy-poverty-reduction-and-financing-for-dev": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-1"
+      },
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+1.+Macroeconomic+policy%2C+poverty+reduction+and+financing+for+development"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~trade-investment-and-innovation": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-2"
+      },
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+2.+Trade%2C+investment+and+innovation"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~transport": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-3"
+      },
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+3.+Transport"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~environment-and-development-and-disaster-risk-reduction-and-": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-4"
+      },
+      "mandates": {
+        "count": 28,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+4.+Environment+and+development+and+disaster+risk+reduction+and+management"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~information-and-communications-technology-and-space-applicat": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-5"
+      },
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+5.+Information+and+communications+technology+and+space+applications"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~social-development": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-6"
+      },
+      "mandates": {
+        "count": 47,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+6.+Social+development"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~statistics": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-7"
+      },
+      "mandates": {
+        "count": 18,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+7.+Statistics"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~subregional-activities-for-development": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-8"
+      },
+      "mandates": {
+        "count": 5,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+8.+Subregional+activities+for+development"
+      }
+    },
+    "section-19~section-wide-allocations~programme-of-work~energy": {
+      "results": {
+        "entityId": "escap",
+        "programmeId": "19-sp-9"
+      },
+      "mandates": {
+        "count": 10,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=19&entity=ESCAP&subprogramme=Subprogramme+9.+Energy"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~international-trade-integration-and-infrastructure": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-1"
+      },
+      "mandates": {
+        "count": 4,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+1.+International+trade%2C+integration+and+infrastructure"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~production-and-innovation": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-2"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+2.+Production+and+innovation"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~macroeconomic-policies-and-growth": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-3"
+      },
+      "mandates": {
+        "count": 9,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+3.+Macroeconomic+policies+and+growth"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~social-development-and-equality": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-4"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+4.+Social+development+and+equality"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~gender-equality-and-women-s-autonomy": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-5"
+      },
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+5.+Gender+equality+and+women%E2%80%99s+autonomy"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~population-and-development": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-6"
+      },
+      "mandates": {
+        "count": 12,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+6.+Population+and+development"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~sustainable-development-and-human-settlements": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-7"
+      },
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+7.+Sustainable+development+and+human+settlements"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~natural-resources": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-8"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+8.+Natural+resources"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~planning-and-public-management-for-development": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-9"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+9.+Planning+and+public+management+for+development"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~statistics": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-10"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+10.+Statistics"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-central-america-cuba-the-dominican": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-11"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+11.+Subregional+activities+in+Central+America%2C+Cuba%2C+the+Dominican+Republic%2C+Haiti+and+Mexico"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-the-caribbean": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-12"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+12.+Subregional+activities+in+the+Caribbean"
+      }
+    },
+    "section-21~section-wide-allocations~programme-of-work~support-for-regional-and-subregional-integration-and-coopera": {
+      "results": {
+        "entityId": "eclac",
+        "programmeId": "21-sp-13"
+      },
+      "mandates": {
+        "count": 2,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=21&entity=ECLAC&subprogramme=Subprogramme+13.+Support+for+regional+and+subregional+integration+and+cooperation+processes+and+organizations"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~environment": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-1"
+      },
+      "mandates": {
+        "count": 27,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+1.+Environment"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~transport": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-2"
+      },
+      "mandates": {
+        "count": 24,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+2.+Transport"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~statistics": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-3"
+      },
+      "mandates": {
+        "count": 19,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+3.+Statistics"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~economic-cooperation-and-integration": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-4"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+4.+Economic+cooperation+and+integration"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~sustainable-energy": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-5"
+      },
+      "mandates": {
+        "count": 13,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+5.+Sustainable+energy"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~trade": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-6"
+      },
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+6.+Trade"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~forests-and-the-forest-industry": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-7"
+      },
+      "mandates": {
+        "count": 14,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+7.+Forests+and+the+forest+industry"
+      }
+    },
+    "section-20~section-wide-allocations~programme-of-work~housing-land-management-and-population": {
+      "results": {
+        "entityId": "ece",
+        "programmeId": "20-sp-8"
+      },
+      "mandates": {
+        "count": 16,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=20&entity=ECE&subprogramme=Subprogramme+8.+Housing%2C+land+management+and+population"
+      }
+    },
+    "section-22~section-wide-allocations~programme-of-work~climate-change-and-natural-resource-sustainability": {
+      "results": {
+        "entityId": "escwa",
+        "programmeId": "22-sp-1"
+      },
+      "mandates": {
+        "count": 15,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA&subprogramme=Subprogramme+1.+Climate+change+and+natural+resource+sustainability"
+      }
+    },
+    "section-22~section-wide-allocations~programme-of-work~gender-justice-population-and-inclusive-development": {
+      "results": {
+        "entityId": "escwa",
+        "programmeId": "22-sp-2"
+      },
+      "mandates": {
+        "count": 26,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA&subprogramme=Subprogramme+2.+Gender+justice%2C+population+and+inclusive+development"
+      }
+    },
+    "section-22~section-wide-allocations~programme-of-work~shared-economic-prosperity": {
+      "results": {
+        "entityId": "escwa",
+        "programmeId": "22-sp-3"
+      },
+      "mandates": {
+        "count": 12,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA&subprogramme=Subprogramme+3.+Shared+economic+prosperity"
+      }
+    },
+    "section-22~section-wide-allocations~programme-of-work~statistics-the-information-society-and-technology": {
+      "results": {
+        "entityId": "escwa",
+        "programmeId": "22-sp-4"
+      },
+      "mandates": {
+        "count": 20,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA&subprogramme=Subprogramme+4.+Statistics%2C+the+information+society+and+technology"
+      }
+    },
+    "section-22~section-wide-allocations~programme-of-work~2030-agenda-and-sdg-coordination": {
+      "results": {
+        "entityId": "escwa",
+        "programmeId": "22-sp-5"
+      },
+      "mandates": {
+        "count": 6,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA&subprogramme=Subprogramme+5.+2030+Agenda+and+SDG+coordination"
+      }
+    },
+    "section-22~section-wide-allocations~programme-of-work~governance-and-conflict-prevention": {
+      "results": {
+        "entityId": "escwa",
+        "programmeId": "22-sp-6"
+      },
+      "mandates": {
+        "count": 7,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=22&entity=ESCWA&subprogramme=Subprogramme+6.+Governance+and+conflict+prevention"
+      }
+    },
+    "section-23~section-programme-allocations~sectoral-advisory-services~economic-and-social-affairs": {},
+    "section-23~section-programme-allocations~sectoral-advisory-services~trade-and-development": {},
+    "section-23~section-programme-allocations~sectoral-advisory-services~human-settlements": {},
+    "section-23~section-programme-allocations~sectoral-advisory-services~international-drug-control-crime-and-terrorism-prevention-an": {},
+    "section-23~section-programme-allocations~sectoral-advisory-services~human-rights": {},
+    "section-23~section-programme-allocations~sectoral-advisory-services~humanitarian-assistance": {},
+    "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-africa": {},
+    "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-asia-and-the-pacific": {},
+    "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-development-in-europe": {},
+    "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-latin-america-and-the-car": {},
+    "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-western-asia": {},
+    "section-34~section-wide-allocations~programme-of-work~field-operations": {
+      "results": {
+        "entityId": "dss",
+        "programmeId": "34-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=34&entity=DSS&subprogramme=Subprogramme+2.+Field+operations"
+      }
+    },
+    "section-34~section-wide-allocations~programme-of-work~security-and-safety-services": {
+      "results": {
+        "entityId": "dss",
+        "programmeId": "34-sp-1"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=34&entity=DSS&subprogramme=Subprogramme+1.+Security+and+safety+services"
+      }
+    },
+    "section-34~section-wide-allocations~programme-of-work~specialized-services": {
+      "results": {
+        "entityId": "dss",
+        "programmeId": "34-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=34&entity=DSS&subprogramme=Subprogramme+3.+Specialized+services"
+      }
+    },
+    "section-8~office-of-legal-affairs~programme-of-work~law-of-the-sea-and-ocean-affairs": {
+      "results": {
+        "entityId": "ola",
+        "programmeId": "8-sp-4"
+      },
+      "mandates": {
+        "count": 44,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=OLA&subprogramme=Subprogramme+4.+Law+of+the+sea+and+ocean+affairs"
+      }
+    },
+    "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-organs-and": {
+      "results": {
+        "entityId": "ola",
+        "programmeId": "8-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=OLA&subprogramme=Subprogramme+2.+General+legal+services+provided+to+United+Nations+organs+and+programmes"
+      }
+    },
+    "section-8~office-of-legal-affairs~programme-of-work~progressive-harmonization-modernization-and-unification-of-t": {
+      "results": {
+        "entityId": "ola",
+        "programmeId": "8-sp-5"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=OLA&subprogramme=Subprogramme+5.+Progressive+harmonization%2C+modernization+and+unification+of+the+law+of+international+trade"
+      }
+    },
+    "section-8~office-of-legal-affairs~programme-of-work~custody-registration-and-publication-of-treaties": {
+      "results": {
+        "entityId": "ola",
+        "programmeId": "8-sp-6"
+      },
+      "mandates": {
+        "count": 11,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=OLA&subprogramme=Subprogramme+6.+Custody%2C+registration+and+publication+of+treaties"
+      }
+    },
+    "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-system-as-": {
+      "results": {
+        "entityId": "ola",
+        "programmeId": "8-sp-1"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=OLA&subprogramme=Subprogramme+1.+Provision+of+legal+services+to+the+United+Nations+system+as+a+whole"
+      }
+    },
+    "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-international-la": {
+      "results": {
+        "entityId": "ola",
+        "programmeId": "8-sp-3"
+      },
+      "mandates": {
+        "count": 18,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=8&entity=OLA&subprogramme=Subprogramme+3.+Progressive+development+and+codification+of+international+law"
+      }
+    },
+    "section-28~section-wide-allocations~programme-of-work~campaigns-and-country-operations-services": {
+      "results": {
+        "entityId": "dgc",
+        "programmeId": "28-sp-1"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=28&entity=DGC&subprogramme=Subprogramme+1.+Campaigns+and+country+operations+services"
+      }
+    },
+    "section-28~section-wide-allocations~programme-of-work~news-services": {
+      "results": {
+        "entityId": "dgc",
+        "programmeId": "28-sp-2"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=28&entity=DGC&subprogramme=Subprogramme+2.+News+services"
+      }
+    },
+    "section-28~section-wide-allocations~programme-of-work~outreach-and-knowledge-services": {
+      "results": {
+        "entityId": "dgc",
+        "programmeId": "28-sp-3"
+      },
+      "mandates": {
+        "count": 0,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=28&entity=DGC&subprogramme=Subprogramme+3.+Outreach+and+knowledge+services"
+      }
+    },
+    "section-30~section-wide-allocations~programme-of-work~internal-audit": {
+      "results": {
+        "entityId": "oios",
+        "programmeId": "30-sp-1"
+      },
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=30&entity=OIOS&subprogramme=Subprogramme+1.+Internal+audit"
+      }
+    },
+    "section-30~section-wide-allocations~programme-of-work~investigations": {
+      "results": {
+        "entityId": "oios",
+        "programmeId": "30-sp-3"
+      },
+      "mandates": {
+        "count": 3,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=30&entity=OIOS&subprogramme=Subprogramme+3.+Investigations"
+      }
+    },
+    "section-30~section-wide-allocations~programme-of-work~inspection-and-evaluation": {
+      "results": {
+        "entityId": "oios",
+        "programmeId": "30-sp-2"
+      },
+      "mandates": {
+        "count": 1,
+        "query": "ppb_version=ppb2027&budget_document=ppb&cited=1&group=0&section=30&entity=OIOS&subprogramme=Subprogramme+2.+Inspection+and+evaluation"
+      }
+    }
+  },
+  "unmatched": {
+    "results": [
+      {
+        "node": "section-24~committee-on-missing-persons-in-cyprus",
+        "office": "CMP"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~mission-for-the-implementation-of-security-council-resolutio",
+        "office": "SC-RES2231"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~untmis",
+        "office": "UNTMIS"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~unmha",
+        "office": "UNMHA"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~unami",
+        "office": "UNAMI"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~office-of-the-special-envoy-of-the-secretary-general-for-bur",
+        "office": "OSESG-BDI"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~uniogbis",
+        "office": "UNIOGBIS"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~panel-of-experts-on-mali",
+        "office": "POE-MALI"
+      },
+      {
+        "node": "section-3~special-political-missions~discontinuing-and-discontinued-missionsa~unitad",
+        "office": "UNITAD"
+      },
+      {
+        "node": "section-1~board-of-auditors-including-its-secretariat",
+        "office": "Board of Auditors"
+      },
+      {
+        "node": "section-1~executive-office-of-the-secretary-general",
+        "office": "EOSG"
+      },
+      {
+        "node": "section-1~general-assembly",
+        "office": "GA"
+      },
+      {
+        "node": "section-1~office-of-the-director-general-united-nations-office-at-gene",
+        "office": "UNOG ODG"
+      },
+      {
+        "node": "section-1~office-of-the-director-general-united-nations-office-at-nair",
+        "office": "UNON ODG"
+      },
+      {
+        "node": "section-1~office-of-the-victims-rights-advocate",
+        "office": "VRA"
+      },
+      {
+        "node": "section-1~secretariat-of-the-united-nations-staff-pension-committee-in",
+        "office": "UNSPC secretariat"
+      },
+      {
+        "node": "section-1~advisory-committee-on-administrative-and-budgetary-questions",
+        "office": "ACABQ"
+      },
+      {
+        "node": "section-1~committee-for-programme-and-coordination",
+        "office": "CPC"
+      },
+      {
+        "node": "section-1~committee-on-contributions",
+        "office": "CoC"
+      },
+      {
+        "node": "section-1~independent-audit-advisory-committee",
+        "office": "IAAC"
+      },
+      {
+        "node": "section-1~investigation-into-the-conditions-and-circumstances-resultin",
+        "office": "Hammarskjöld investigation"
+      },
+      {
+        "node": "section-1~office-of-the-director-general-united-nations-office-at-vien",
+        "office": "UNOV ODG"
+      },
+      {
+        "node": "section-18~regional-commissions-new-york-office",
+        "office": "RCNYO"
+      },
+      {
+        "node": "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea",
+        "office": "OCHA",
+        "title": "Coordination of humanitarian action and emergency responsea",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-14~section-wide-allocations~executive-direction-and-management~office-of-the-executive-director",
+        "office": "UNEP",
+        "title": "Office of the Executive Director",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-14~section-wide-allocations~executive-direction-and-management~united-nations-scientific-committee-on-the-effects-of-atomic",
+        "office": "UNEP",
+        "title": "United Nations Scientific Committee on the Effects of Atomic Radiation",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-15~section-wide-allocations~2020-2025-programmatic-structure~reduced-spatial-inequality-and-poverty-in-communities-across",
+        "office": "UN-Habitat",
+        "title": "Reduced spatial inequality and poverty in communities across the urban-rural continuum",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-15~section-wide-allocations~2020-2025-programmatic-structure~enhanced-shared-prosperity-of-cities-and-regions",
+        "office": "UN-Habitat",
+        "title": "Enhanced shared prosperity of cities and regions",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-4~section-wide-allocations~programme-of-work~regional-disarmament-capacity-building-and-outreach-formerly",
+        "office": "ODA",
+        "title": "Regional disarmament, capacity-building and outreach (formerly Information and outreach)",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-4~section-wide-allocations~programme-of-work~regional-disarmament-to-be-discontinued-in-2027",
+        "office": "ODA",
+        "title": "Regional disarmament (to be discontinued in 2027)",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-4~section-wide-allocations~regional-disarmament-capacity-building-and-outreach-formerly",
+        "office": "ODA",
+        "title": "Regional disarmament, capacity-building and outreach (formerly Information and outreach)",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-4~section-wide-allocations~regional-disarmament-to-be-discontinued-in-2027",
+        "office": "ODA",
+        "title": "Regional disarmament (to be discontinued in 2027)",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-18~economic-commission-for-africa~programme-of-work~technology-innovation-connectivity-and-infrastructure",
+        "office": "ECA",
+        "title": "Technology, innovation, connectivity and infrastructure",
+        "reason": "no exact subprogramme"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~economic-and-social-affairs",
+        "office": null,
+        "title": "Economic and social affairs",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~trade-and-development",
+        "office": null,
+        "title": "Trade and development",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~human-settlements",
+        "office": null,
+        "title": "Human settlements",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~international-drug-control-crime-and-terrorism-prevention-an",
+        "office": null,
+        "title": "International drug control, crime and terrorism prevention and criminal justice",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~human-rights",
+        "office": null,
+        "title": "Human rights",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~humanitarian-assistance",
+        "office": null,
+        "title": "Humanitarian assistance",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-africa",
+        "office": null,
+        "title": "Economic and social development in Africa",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-asia-and-the-pacific",
+        "office": null,
+        "title": "Economic and social development in Asia and the Pacific",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-development-in-europe",
+        "office": null,
+        "title": "Economic development in Europe",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-latin-america-and-the-car",
+        "office": null,
+        "title": "Economic and social development in Latin America and the Caribbean",
+        "reason": "no Results office"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-western-asia",
+        "office": null,
+        "title": "Economic and social development in Western Asia",
+        "reason": "no Results office"
+      }
+    ],
+    "mandates": [
+      {
+        "node": "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea",
+        "office": "OCHA",
+        "title": "Coordination of humanitarian action and emergency responsea",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-14~section-wide-allocations~executive-direction-and-management~office-of-the-executive-director",
+        "office": "UNEP",
+        "title": "Office of the Executive Director",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-14~section-wide-allocations~executive-direction-and-management~united-nations-scientific-committee-on-the-effects-of-atomic",
+        "office": "UNEP",
+        "title": "United Nations Scientific Committee on the Effects of Atomic Radiation",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-15~section-wide-allocations~2020-2025-programmatic-structure~reduced-spatial-inequality-and-poverty-in-communities-across",
+        "office": "UN-Habitat",
+        "title": "Reduced spatial inequality and poverty in communities across the urban-rural continuum",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-15~section-wide-allocations~2020-2025-programmatic-structure~enhanced-shared-prosperity-of-cities-and-regions",
+        "office": "UN-Habitat",
+        "title": "Enhanced shared prosperity of cities and regions",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-15~section-wide-allocations~2020-2025-programmatic-structure~strengthened-climate-action-and-improved-urban-environment",
+        "office": "UN-Habitat",
+        "title": "Strengthened climate action and improved urban environment",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-15~section-wide-allocations~2020-2025-programmatic-structure~effective-urban-crisis-prevention-and-response",
+        "office": "UN-Habitat",
+        "title": "Effective urban crisis prevention and response",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-4~section-wide-allocations~programme-of-work~regional-disarmament-capacity-building-and-outreach-formerly",
+        "office": "ODA",
+        "title": "Regional disarmament, capacity-building and outreach (formerly Information and outreach)",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-4~section-wide-allocations~programme-of-work~regional-disarmament-to-be-discontinued-in-2027",
+        "office": "ODA",
+        "title": "Regional disarmament (to be discontinued in 2027)",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-4~section-wide-allocations~regional-disarmament-capacity-building-and-outreach-formerly",
+        "office": "ODA",
+        "title": "Regional disarmament, capacity-building and outreach (formerly Information and outreach)",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-4~section-wide-allocations~regional-disarmament-to-be-discontinued-in-2027",
+        "office": "ODA",
+        "title": "Regional disarmament (to be discontinued in 2027)",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-18~economic-commission-for-africa~programme-of-work~technology-innovation-connectivity-and-infrastructure",
+        "office": "ECA",
+        "title": "Technology, innovation, connectivity and infrastructure",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~economic-and-social-affairs",
+        "office": null,
+        "title": "Economic and social affairs",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~trade-and-development",
+        "office": null,
+        "title": "Trade and development",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~human-settlements",
+        "office": null,
+        "title": "Human settlements",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~international-drug-control-crime-and-terrorism-prevention-an",
+        "office": null,
+        "title": "International drug control, crime and terrorism prevention and criminal justice",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~human-rights",
+        "office": null,
+        "title": "Human rights",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~sectoral-advisory-services~humanitarian-assistance",
+        "office": null,
+        "title": "Humanitarian assistance",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-africa",
+        "office": null,
+        "title": "Economic and social development in Africa",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-asia-and-the-pacific",
+        "office": null,
+        "title": "Economic and social development in Asia and the Pacific",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-development-in-europe",
+        "office": null,
+        "title": "Economic development in Europe",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-latin-america-and-the-car",
+        "office": null,
+        "title": "Economic and social development in Latin America and the Caribbean",
+        "reason": "no exact registry scope"
+      },
+      {
+        "node": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-western-asia",
+        "office": null,
+        "title": "Economic and social development in Western Asia",
+        "reason": "no exact registry scope"
+      }
+    ]
+  },
+  "summary": {
+    "offices": 148,
+    "officesWithResults": 125,
+    "officesWithMandates": 137,
+    "subprogrammes": 192,
+    "subprogrammesWithResults": 171,
+    "subprogrammesWithMandates": 169
+  }
+}
