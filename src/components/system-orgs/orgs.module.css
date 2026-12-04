@@ -109,7 +109,7 @@
   color: var(--muted-foreground);
 }
 .figures dd {
-  font-size: 2rem;
+  font-size: var(--type-figure);
   line-height: 1;
   font-weight: 300;
   letter-spacing: -0.02em;
@@ -187,7 +187,7 @@
   grid-column: 2;
 }
 .fundingFigure {
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 300;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -336,7 +336,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  font-size: 1.75rem;
+  font-size: 2rem;
   line-height: 1;
   font-weight: 300;
   letter-spacing: -0.02em;
@@ -457,7 +457,7 @@
 }
 .cardAmount {
   display: block;
-  font-size: 2.25rem;
+  font-size: 2rem;
   line-height: 1;
   font-weight: 300;
   color: var(--data-navy);
@@ -561,7 +561,7 @@
 }
 .panelStats dd {
   order: 1;
-  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+  font-size: 2rem;
   line-height: 1;
   font-weight: 300;
   letter-spacing: -0.02em;
@@ -808,45 +808,19 @@
   font-size: 0.6875rem;
   color: var(--muted-foreground);
 }
-.sites {
-  display: grid;
-  gap: 0.5rem;
+.panelLink {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
-.siteLink {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-radius: 0.75rem;
-  background: white;
-  padding: 0.875rem 1rem;
-  transition: box-shadow 150ms ease-out;
+.panelLink:hover {
+  text-decoration-thickness: 2px;
 }
-.siteLink:hover {
-  box-shadow: var(--shadow-card);
-}
-.siteLink:focus-visible {
+.panelLink:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-}
-.siteLink > svg {
-  flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
-  color: var(--link);
-}
-.siteName {
-  display: block;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--link);
-}
-.siteText {
-  display: block;
-  margin-top: 0.125rem;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--muted-foreground);
+  border-radius: 2px;
 }
 @media (max-width: 30rem) {
   .panelStats {

@@ -1,28 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import { Eyebrow, SectionTitle } from "@/components/look";
-import { SISTER_SITES } from "@/lib/sister-sites";
+import { Eyebrow, SectionTitle, sisterSites } from "@/components/look";
 import styles from "@/components/look/home.module.css";
 
-const sites = [
-  {
-    name: "UN Mandate Registry",
-    question: "What is the UN asked to do, and by whom?",
-    text: "The resolutions and decisions behind each programme of the Secretariat.",
-    href: `${SISTER_SITES.mandates}/`,
-  },
-  {
-    name: "UN Transparency Portal",
-    question: "What resources does it have, and where do they go?",
-    text: "Revenue, expenditure and staff of the UN System and the budgets of the Secretariat.",
-    href: null,
-  },
-  {
-    name: "UN Results",
-    question: "What does it do, and what does it achieve?",
-    text: "The results and deliverables of each programme, year by year.",
-    href: `${SISTER_SITES.results}/`,
-  },
-] as const;
 
 const host = (href: string) => new URL(href).hostname.replace(/^www\./, "");
 
@@ -41,7 +20,7 @@ export function AcrossSites() {
         its results. The three sites link to each other at that level.
       </p>
       <ul className="mt-6 grid gap-3 md:grid-cols-3">
-        {sites.map((site) => {
+        {sisterSites.map((site) => {
           const body = (
             <>
               <span className="flex items-start justify-between gap-3">

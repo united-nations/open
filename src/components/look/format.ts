@@ -37,3 +37,11 @@ export function splitMoney(formatted: string) {
     ? { value: match[1], unit: scaleWords[match[2]] }
     : { value: formatted, unit: "" };
 }
+
+/** "$64.4 billion": money in display figures, titles and sentences that
+ * stand alone. Lists, rows and bars keep the short "$64.4B". Takes
+ * formatBudget output. */
+export function longMoney(formatted: string) {
+  const { value, unit } = splitMoney(formatted);
+  return unit ? `${value} ${unit}` : value;
+}

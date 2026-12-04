@@ -2,11 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { goalColors, goalShortNames, inkOn } from "@/components/look";
+import {
+  FacetLink,
+  Facets,
+  goalColors,
+  goalShortNames,
+  inkOn,
+} from "@/components/look";
 import { SidePanel } from "@/components/look/SidePanel";
 import {
-  mandatesOrganizationUrl,
+  mandatesSystemDirectoryUrl,
   resultsOrganizationUrl,
 } from "@/lib/sister-sites";
 import type { OrgYear, SystemOrg } from "@/lib/system-orgs";
@@ -328,97 +333,58 @@ function PanelBody({
         )}
       </section>
 
-      <section aria-labelledby="panel-sites">
-        <h3 id="panel-sites" className={styles.panelHeading}>
-          Across the sites
-        </h3>
-        <ul className={styles.sites}>
-          {org.links.results && (
-            <SiteLink
-              href={resultsOrganizationUrl(org.code)}
-              site="UN Results"
-              text="Expenditure by Goal and function, plans and results"
-            />
-          )}
-          {org.links.mandates && (
-            <SiteLink
-              href={mandatesOrganizationUrl(org.code)}
-              site="Mandate Registry"
-              text="Governing bodies, founding texts and contacts"
-            />
-          )}
-          <li>
+      <Facets
+        id="panel-sites"
+        facets={{
+          mandates: org.links.mandates ? (
+            <FacetLink href={mandatesSystemDirectoryUrl}>
+              UN System directory on the Mandate Registry
+            </FacetLink>
+          ) : null,
+          open: (
             <Link
               href={`/system/organizations/?view=current${year === defaultYear ? "" : `&year=${year}`}#entity=${encodeURIComponent(org.code)}`}
-              className={styles.siteLink}
+              className={styles.panelLink}
             >
-              <span>
-                <span className={styles.siteName}>Open UN</span>
-                <span className={styles.siteText}>
-                  Every figure: revenue by contributor, expenditure by country
-                  and function, staff categories
-                </span>
-              </span>
-              <ArrowRight aria-hidden />
+              Every figure in the detailed view
             </Link>
-          </li>
-          {org.website && (
-            <SiteLink
-              href={org.website}
-              site="Website"
-              text={host(org.website)}
-            />
-          )}
-        </ul>
-        {(!org.links.results || !org.links.mandates) && (
-          <p className={styles.panelSmall}>
-            {!org.links.results && !org.links.mandates
-              ? "UN Results and the Mandate Registry have"
-              : !org.links.results
-                ? "UN Results has"
-                : "The Mandate Registry has"}{" "}
-            no entry with the same code
-            {org.code === "UNODC" && !org.links.results
-              ? " (UN Results counts UNODC in its UN Secretariat card)"
-              : ""}
-            .
-          </p>
-        )}
-      </section>
+          ),
+          results: org.links.results ? (
+            <FacetLink href={resultsOrganizationUrl(org.code)}>
+              Expenditure by Goal, plans and results
+            </FacetLink>
+          ) : null,
+        }}
+        note={
+          !org.links.results || !org.links.mandates
+            ? `${
+                !org.links.results && !org.links.mandates
+                  ? "UN Results and the Mandate Registry have"
+                  : !org.links.results
+                    ? "UN Results has"
+                    : "The Mandate Registry has"
+              } no entry with the same code${
+                org.code === "UNODC" && !org.links.results
+                  ? " (UN Results counts UNODC in its UN Secretariat card)"
+                  : ""
+              }.`
+            : undefined
+        }
+      />
+      {org.website && (
+        <p className={styles.panelSmall}>
+          Website:{" "}
+          <a href={org.website} className={styles.panelLink}>
+            {host(org.website)}
+          </a>
+        </p>
+      )}
 
       <p className={styles.panelSource}>
         Revenue, expenditure and Goals: CEB financial statistics; staff: CEB
         human resources statistics. US dollars, not adjusted for inflation.
       </p>
     </div>
-  );
-}
-
-function SiteLink({
-  href,
-  site,
-  text,
-}: {
-  href: string;
-  site: string;
-  text: string;
-}) {
-  return (
-    <li>
-      <a
-        href={href}
-        target="_blank"
-        rel="noreferrer"
-        className={styles.siteLink}
-      >
-        <span>
-          <span className={styles.siteName}>{site}</span>
-          <span className={styles.siteText}>{text}</span>
-        </span>
-        <ArrowUpRight aria-hidden />
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
-    </li>
   );
 }
 
