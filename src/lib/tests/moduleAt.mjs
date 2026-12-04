@@ -12,6 +12,7 @@ function moduleUrl(filename) {
         module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022,
       } }).outputText;
   source = source.replace(/from ["']([^"']+)["']/g, (_match, specifier) => {
+    if (specifier.startsWith("node:")) return "from " + JSON.stringify(specifier);
     let dependency = specifier.startsWith("@/") ? path.resolve("src", specifier.slice(2))
       : specifier.startsWith(".") ? path.resolve(path.dirname(absolute), specifier)
       : require.resolve(specifier);

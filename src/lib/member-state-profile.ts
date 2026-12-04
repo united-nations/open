@@ -81,6 +81,8 @@ export type MemberStateProfile = {
       assessed: number;
       received: number;
       receivedPrior: number;
+      /** A known error of the source (data/ceb-assessments-source-errors.json). */
+      sourceError: string | null;
     }[];
     source: Source;
   } | null;
@@ -244,8 +246,10 @@ export function memberStateProfiles() {
   const cebYear = latest("cebAssessments");
   const ceb = read<{
     source: string;
+    sha256: string;
     contributors: { name: string; rows: [string, number, number, number][] }[];
   }>(`ceb-assessments-${cebYear}.json`);
+  const cebErrors = checkCebAssessments(ceb, cebYear, donors);
 
   // E: Secretariat trust funds (financial statements).
   const tfYear = latest("trustFundContributors");
@@ -445,6 +449,7 @@ export function memberStateProfiles() {
                 assessed,
                 received,
                 receivedPrior: prior,
+                sourceError: cebErrors.get(`${state.name}|${code}`) ?? null,
               }))
               .sort((a, b) => b.assessed - a.assessed),
             source: { label: "CEB assessments voted and received", url: ceb.source },
@@ -497,4 +502,96 @@ export function memberStateProfiles() {
   }
   cache = out;
   return out;
+}
+
+type CebAssessmentsFile = {
+  sha256: string;
+  contributors: { name: string; rows: [string, number, number, number][] }[];
+};
+type SourceErrorList = {
+  workbookSha256: string;
+  rows: {
+    year: number;
+    contributor: string;
+    code: string;
+    sheetRow: number;
+    check: "received" | "assessed";
+    reason: string;
+  }[];
+};
+
+/** Build-time checks of the CEB assessments of the Member States. Two
+ * rules: (1) received for the year <= 1.5 x assessed; (2) the assessment of
+ * one organization <= the State's total "Assessed" revenue that CEB reports
+ * in donors-<year>.json. A failing row stops the build, unless the reviewed
+ * list data/ceb-assessments-source-errors.json names it (a known error of
+ * the source workbook). A listed row that no longer fails also stops the
+ * build, so the list cannot go stale. Nothing is clamped or dropped: the
+ * listed rows are shown with their note. Returns "name|code" -> note. */
+export function checkCebAssessments(
+  ceb: CebAssessmentsFile,
+  year: number,
+  donors: Record<string, ContributorData>,
+): Map<string, string> {
+  const list = JSON.parse(
+    readFileSync(
+      path.join(process.cwd(), "data", "ceb-assessments-source-errors.json"),
+      "utf8",
+    ),
+  ) as SourceErrorList;
+  const known = list.rows.filter((row) => row.year === year);
+  if (known.length && list.workbookSha256 !== ceb.sha256)
+    throw new Error(
+      `CEB assessments ${year}: the workbook changed (sha256 ${ceb.sha256}); review data/ceb-assessments-source-errors.json again`,
+    );
+  const isMember = new Set(memberStates.map((state) => state.name));
+  const failures: string[] = [];
+  const found = new Map<string, string>();
+  for (const contributor of ceb.contributors) {
+    if (!isMember.has(contributor.name)) continue;
+    const donor = donors[contributor.name];
+    const assessedRevenue =
+      donor?.record_kind === "reported_named"
+        ? Object.values(donor.contributions).reduce(
+            (sum, types) => sum + (types.Assessed ?? 0),
+            0,
+          )
+        : null;
+    for (const [code, assessed, received] of contributor.rows) {
+      const failed: ("received" | "assessed")[] = [];
+      if (received > 1.5 * assessed) failed.push("received");
+      if (assessedRevenue !== null && assessed > assessedRevenue)
+        failed.push("assessed");
+      for (const check of failed) {
+        const entry = known.find(
+          (row) =>
+            row.contributor === contributor.name &&
+            row.code === code &&
+            row.check === check,
+        );
+        if (!entry) {
+          failures.push(
+            check === "received"
+              ? `${contributor.name} / ${code}: received ${received} > 1.5 x assessed ${assessed}`
+              : `${contributor.name} / ${code}: assessed ${assessed} > all assessed revenue ${assessedRevenue} in donors-${year}.json`,
+          );
+          continue;
+        }
+        found.set(
+          `${contributor.name}|${code}`,
+          `Not plausible in the source (CEB workbook, sheet “Data”, row ${entry.sheetRow}): ${entry.reason}`,
+        );
+      }
+    }
+  }
+  for (const row of known)
+    if (!found.has(`${row.contributor}|${row.code}`))
+      failures.push(
+        `${row.contributor} / ${row.code}: listed as a source error but passes the checks now; remove it from data/ceb-assessments-source-errors.json`,
+      );
+  if (failures.length)
+    throw new Error(
+      `CEB assessments ${year} fail the build checks:\n${failures.join("\n")}`,
+    );
+  return found;
 }

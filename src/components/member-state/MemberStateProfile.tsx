@@ -637,7 +637,15 @@ function ProfileBody({ profile }: { profile: Profile }) {
                         {formatBudget(row.received)}
                       </Src>
                     </td>
-                    <td className="py-2 pr-4 text-right" {...srcAttrs("data", "received / assessed (computed, same row)")}>{pct(row.received, row.assessed)}</td>
+                    <td className="py-2 pr-4 text-right" {...srcAttrs("data", "received / assessed (computed, same row)")}>
+                      {row.sourceError ? (
+                        <span className="text-[#710a03]" title={row.sourceError}>
+                          Source error*
+                        </span>
+                      ) : (
+                        pct(row.received, row.assessed)
+                      )}
+                    </td>
                     <td className="py-2 text-right">
                       <Src kind="data" from={`public/data/${profile.cebAssessments!.file}: rows[][3] received prior years`}>
                         {formatBudget(row.receivedPrior)}
@@ -648,6 +656,20 @@ function ProfileBody({ profile }: { profile: Profile }) {
               </tbody>
             </table>
           </div>
+          {profile.cebAssessments.rows.some((row) => row.sourceError) && (
+            <ul className="mt-4 grid gap-1 text-xs leading-relaxed text-[#710a03]">
+              {profile.cebAssessments.rows
+                .filter((row) => row.sourceError)
+                .map((row) => (
+                  <li key={row.code}>
+                    <Src kind="data" from="data/ceb-assessments-source-errors.json (checked at build time)">
+                      * {row.name}: {row.sourceError} The figures are shown as
+                      published, with no share.
+                    </Src>
+                  </li>
+                ))}
+            </ul>
+          )}
         </Block>
       ) : (
         <Missing id="ms-ceb-assessed" what="CEB assessments" file="ceb-assessments-<latest>.json" name={profile.name} />
