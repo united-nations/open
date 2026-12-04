@@ -5,6 +5,7 @@ import { AnimatedCornerLogo } from "@/components/AnimatedCornerLogo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PrototypeBar } from "@/components/prototype/PrototypeBar";
+import { SourceOverlay } from "@/components/look/SourceOverlay";
 // Note: @undp/data-viz styles are bundled with the components
 import "./globals.css";
 
@@ -60,6 +61,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <SourceOverlay />
         <GoogleAnalytics gaId="G-XYZ" />
       </body>
     </html>

@@ -18,7 +18,7 @@ export const sisterSites = [
   {
     id: "open",
     facet: "Resources",
-    name: "UN Transparency Portal",
+    name: "Open UN",
     short: "Open UN",
     question: "What resources does it have, and where do they go?",
     text: "Revenue, expenditure and staff of the UN System and the budgets of the Secretariat.",

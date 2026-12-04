@@ -55,7 +55,7 @@ export function HomeMoney({ data }: { data: HomeData }) {
   return (
     <LookScope className="mx-auto max-w-6xl px-6 pt-10 pb-16 md:px-12 md:pt-14 lg:px-16">
       <section aria-labelledby="money-title">
-        <Eyebrow>United Nations · Transparency Portal</Eyebrow>
+        <Eyebrow>United Nations · Open UN</Eyebrow>
         <DisplayTitle
           as="h1"
           id="money-title"

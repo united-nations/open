@@ -43,7 +43,7 @@ function Hero({ data }: { data: HomeData }) {
   const { system, secretariat } = data;
   return (
     <section aria-labelledby="home-title">
-      <Eyebrow>United Nations · Transparency Portal</Eyebrow>
+      <Eyebrow>United Nations · Open UN</Eyebrow>
       <DisplayTitle
         as="h1"
         id="home-title"
