@@ -10,16 +10,16 @@ import type { PublicFaqId } from "../src/lib/noteIds";
 export const PAGES = {
   home: {
     path: "/",
-    faq: [],
+    faq: ["total-un-cost", "secretariat-three-totals", "assessment-scale"],
   },
   "system-organizations": {
     path: "/system/organizations",
     faq: [
       "total-un-cost",
       "secretariat-two-tiles",
+      "secretariat-three-totals",
       "unep-habitat-unodc-itc",
       "world-bank-imf-excluded",
-      "secretariat-three-totals",
     ],
   },
   "system-contributors": {
@@ -28,19 +28,19 @@ export const PAGES = {
   },
   "system-assessments": {
     path: "/system/contributors/assessments",
-    faq: ["outstanding-over-100", "funding-terms", "country-total"],
+    faq: ["ceb-outstanding-assessments", "funding-terms", "country-total"],
   },
   "system-locations": {
     path: "/system/locations",
-    faq: [],
+    faq: ["location-country-figure", "location-totals"],
   },
   "system-functions": {
     path: "/system/functions",
-    faq: ["overhead-and-staff"],
+    faq: ["functions-and-overhead"],
   },
   "system-goals": {
     path: "/system/goals",
-    faq: [],
+    faq: ["goals-not-specified"],
   },
   "system-pooled-funds": {
     path: "/system/pooled-funds",
@@ -50,10 +50,8 @@ export const PAGES = {
     path: "/secretariat",
     faq: [
       "secretariat-three-totals",
-      "chart-source-labels",
-      "extrabudgetary-four-figures",
       "unep-habitat-unodc-itc",
-      "unhcr-unrwa-unwomen",
+      "extrabudgetary-four-figures",
     ],
   },
   "secretariat-programme-budget": {
@@ -69,9 +67,9 @@ export const PAGES = {
   "secretariat-programme-budget-contributors": {
     path: "/secretariat/programme-budget/contributors",
     faq: [
+      "assessment-scale",
       "who-pays-not-paid",
       "outstanding-over-100",
-      "programme-vs-regular-budget",
       "country-total",
     ],
   },
@@ -81,18 +79,17 @@ export const PAGES = {
   },
   "secretariat-peacekeeping-contributors": {
     path: "/secretariat/peacekeeping-budget/contributors",
-    faq: ["who-pays-not-paid", "country-total"],
+    faq: ["assessment-scale", "country-total"],
   },
   "secretariat-peace-operations": {
     path: "/secretariat/peacekeeping-budget/peace-operations",
-    faq: ["un-dpo", "secretariat-three-totals"],
+    faq: ["un-dpo"],
   },
   "secretariat-trust-funds": {
     path: "/secretariat/trust-funds",
     faq: [
       "extrabudgetary-four-figures",
       "funding-terms",
-      "unep-habitat-unodc-itc",
       "pooled-funds-not-additive",
     ],
   },

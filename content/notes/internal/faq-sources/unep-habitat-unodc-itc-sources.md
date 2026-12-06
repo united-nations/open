@@ -8,15 +8,12 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Sources and checks behind the public answer `unep-habitat-unodc-itc` (round 2 review, 6 December 2026):
+Sources and checks behind the public answer `unep-habitat-unodc-itc` (round 3 review, 6 December 2026):
 
-- ST/SGB/2015/3, section 3.2 lists as major organizational units of the Secretariat: 'Secretariat of the United Nations Conference on Trade and Development; Secretariat of the United Nations Environment Programme; Secretariat of the United Nations Human Settlements Programme; Office on Drugs and Crime'. ITC is not listed. https://digitallibrary.un.org/record/798635
-- Separate bulletins: ST/SGB/2006/13 (UNEP secretariat), ST/SGB/2002/14 (UN-Habitat secretariat), ST/SGB/2004/6 (UNODC), ST/SGB/1998/1 (UNCTAD secretariat). https://policy.un.org/en/human-resources/duties-obligations-and-privileges-staff/organizational-structure-un-secretariat
-- GA resolution 2997 (XXVII), 1972: Governing Council (now UN Environment Assembly), a small secretariat in the UN, voluntary Environment Fund; costs of servicing the Governing Council and the small secretariat borne by the UN regular budget. https://digitallibrary.un.org/record/191561
-- A/79/5 (Vol. I), chapter IV, paragraph 3: separate financial statements for UNEP, UN-Habitat, UNODC and ITC (and UNU, UNITAR). Cited in docs/research/data-sources-overview/secretariat-separate-xb-funds.md.
-- A/79/5 (Vol. III), ITC, note 1: joint UN/WTO governance, regular budget financed equally by the UN and WTO, separate reporting. GA resolution 59/276 section 1 endorsed equal sharing; ITC set up by GA resolution 2297 (XXII) as a joint subsidiary organ.
-- Funds: UNODC (Fund of UNDCP; Crime Prevention and Criminal Justice Fund, A/79/5/Add.10); UN-Habitat Foundation and technical cooperation (A/79/5/Add.9); UNEP Environment Fund (A/79/5/Add.7). Convention accounts in UNEP can receive assessed contributions, so the answer says 'mostly voluntary'.
-- Staff as Secretariat staff: CEB HR counts UNEP, UNODC and UN-Habitat inside the UN Secretariat (About, personnel section); UN careers site describes them as Secretariat offices.
-- UNCTAD: not a separate CEB entity (entity-spending-2024.json has no UNCTAD); not in the A/79/5 (Vol. I) list of separate statements.
-- Expenses: entity-spending-2024.json UNEP 808.1m, UNODC 472.4m, UN-Habitat 188.3m, ITC 172.3m. Overview UNODC XB 448m and grant 25m: round-1 figures.
-- Removed: staff sentence (staff data is full-profile only from round 2).
+- ST/SGB/2015/3, section 3.2: 'Secretariat of the United Nations Conference on Trade and Development; Secretariat of the United Nations Environment Programme; Secretariat of the United Nations Human Settlements Programme; Office on Drugs and Crime'. ITC not listed.
+- A/79/5 (Vol. I), chapter IV, para. 3: separate financial statements for ITC, UNU, UNITAR, UNODC, UNEP, UN-Habitat. Read 6 Dec 2026.
+- A/79/5 (Vol. III), para. 3: 'ITC is the joint technical cooperation agency of the United Nations and the World Trade Organization'; 'subject to the Financial Regulations and Rules and the Staff Regulations and Staff Rules of the United Nations'. Para. 4: regular budget 'jointly and equally financed by the United Nations and WTO'. A/80/6 (Sect. 13), para. 13.31: UN share disbursed as a grant.
+- UN Environment Assembly: GA resolution 67/251 (2013). UN-Habitat Assembly: GA resolution 73/239.
+- UNEP: A/80/5/Add.7, statement II total expenses 832,075; segment 'Regular budget' expenses 24,011; para. 159: regular-budget allocations 'are reported under volume I, a related entity, but are also included in these statements for completeness'. 832,075 - 24,011 = 808,064 = CEB UNEP 808.1m.
+- UNODC: A/80/5/Add.10 note 1 para. 7, funded primarily by voluntary contributions to the Fund of UNDCP and the CPCJ Fund (facts reviewer). Regular-budget part is section 16, spent directly (not a grant); the word 'grant' is removed for UNODC.
+- UNCTAD: not a separate CEB entity; not in the A/79/5 (Vol. I) list of separate statements.

@@ -8,8 +8,9 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Sources and checks behind the public answer `pooled-funds-not-additive` (round 2 review, 6 December 2026):
+Sources and checks behind the public answer `pooled-funds-not-additive` (round 3 review, 6 December 2026):
 
-- MPTF Office is a UNDP office: https://mptf.undp.org/. Unconsolidated transfers: data/mptf/README.md; content/notes/system/mptf-not-additive.md.
-- Peacebuilding Fund in Secretariat trust funds and outside the CEB UN line: data/secretariat-funding-arrangements.json; round-1 bridge (multi-partner trust funds left out of the accounts).
-- CERF and country-based pooled funds reported by OCHA: https://pfdata.unocha.org/
+- MPTF Office is a UNDP office: https://mptf.undp.org/. Unconsolidated transfers: data/mptf/README.md.
+- A/81/408 (CEB, budgetary and financial situation, 2026), table 3, note (h): CEB 'United Nations total expenses excluded expenses pertaining to the multi-partner trust fund operations consolidated to the volume I financial statements'.
+- Peacebuilding Fund as a Secretariat fund: data/secretariat-funding-arrangements.json ('MPTF - Peacebuilding Fund').
+- CERF and country-based pooled funds: https://pfdata.unocha.org/

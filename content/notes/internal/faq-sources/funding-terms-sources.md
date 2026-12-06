@@ -8,7 +8,7 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Sources and checks behind the public answer `funding-terms` (round 2 review, 6 December 2026):
+Sources and checks behind the public answer `funding-terms` (round 3 review, 6 December 2026):
 
-- CEB revenue categories: assessed contributions; voluntary contributions core (un-earmarked); voluntary contributions non-core (earmarked); other revenue. https://unsceb.org/financial-statistics and the CEB data standards. https://unsceb.org/data-standards-united-nations-system-wide-reporting-financial-data
-- Extrabudgetary: A/80/6 (Introduction).
+- CEB Data Standards for UN System-wide Reporting of Financial Data (https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf), Standard IV: 'Assessed contributions: Fixed amount contributions calculated based on agreed formula that UN Member States undertake to pay'; core (B02) and earmarked categories.
+- The extrabudgetary bullet moved to extrabudgetary-four-figures (it is a Secretariat-page term).

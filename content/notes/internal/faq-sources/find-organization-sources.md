@@ -8,6 +8,6 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Sources and checks behind the public answer `find-organization` (round 2 review, 6 December 2026):
+Sources and checks behind the public answer `find-organization` (round 3 review, 6 December 2026):
 
-- Site behaviour: header search (OmniSearch), chart search fields, hash deep links (src/hooks/useDeepLink.ts).
+- Site behaviour: header search (OmniSearch), 'Search entities' in EntitiesTreemap.tsx, hash deep links.

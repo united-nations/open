@@ -8,7 +8,8 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Sources and checks behind the public answer `data-currency` (round 2 review, 6 December 2026):
+Sources and checks behind the public answer `data-currency` (round 3 review, 6 December 2026):
 
-- public/data/ceb-source.json retrievedAt; manifest.json; content/notes/system/ceb-coverage-by-year.md; budget/overview-2025-apportionments.md; budget/ppb-provisional.md.
-- Honour roll date 10 November 2026: honour roll page.
+- public/data/ceb-source.json retrievedAt; ITC absent in entity-spending-2025.json.
+- A/80/6 (Sect. 17) and (Sect. 25), table footnote a: 'the expenditures presented in this table and in subsequent tables are not final and may be subject to adjustments' ('not final' replaces 'provisional').
+- Honour roll 10 November 2026: honour roll page. Balances 30 September 2026: Committee on Contributions presentation.

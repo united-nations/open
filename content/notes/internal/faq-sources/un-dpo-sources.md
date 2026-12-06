@@ -8,9 +8,9 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Sources and checks behind the public answer `un-dpo` (round 2 review, 6 December 2026):
+Sources and checks behind the public answer `un-dpo` (round 3 review, 6 December 2026):
 
-- entity-spending-2024.json Peacekeeping Operations 7,341.1m (CEB UN-DPO, year July 2023 to June 2024).
-- Peacekeeping expenditure 2023/24 6.19bn: public/data/budget-pko-expenditure-2024.json (round 1).
-- Difference items: internal note pk-accrual-vs-budget-2024. The mission name was removed (no country-specific facts).
-- UNTSO and UNMOGIP financed from the regular budget (section 5): content/notes/budget/untso-unmogip.md.
+- A/79/5 (Vol. II), statement II: total expenses 7,341,051 (thousands), 2023/24; statement V note: actual amount on comparable basis 6,187,549. Statement II line 'Credits to Member States' 399,388.
+- Difference items: data/secretariat-ceb-bridge-2024.json step pko-accounting (credits 399.4; donated premises and other in-kind 321.9; write-offs and loss allowances 236.8), citing A/79/5 (Vol. II) statement II, note 4, paras. 169 and 220.
+- CEB Data Standards for UN System-wide Reporting of Financial Data (https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf), Appendix 1, entity 41: 'DPO Department of Peace Operations (formerly DPKO)'.
+- A/79/5 (Vol. I), chapter IV, para. 3: UNMOGIP and UNTSO, 'funded through the regular budget, are consolidated as part of these financial statements'. Mission names removed (no country names).

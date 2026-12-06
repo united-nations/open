@@ -14,7 +14,7 @@ sources:
 uses: [ceb-definition, un-dpo-definition, arwo-scope, regular-budget-definition]
 owner: open-data
 last_checked: 2026-12-06
-status: current
+status: retired
 ---
 - **Accounts:** revenue and expenses from audited financial statements, as published by the UN System Chief Executives Board for Coordination (CEB). Use them to compare organizations. CEB shows UN peacekeeping as a separate line, “UN-DPO”, which this site calls “Peacekeeping Operations”.
 - **Expenditure:** what the Secretariat used in a year, from the data compiled for the Secretary-General’s annual report. It uses budget figures for the regular budget and peacekeeping, and financial-statement figures for extrabudgetary money.

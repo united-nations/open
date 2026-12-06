@@ -27,8 +27,8 @@ export function figureSpecs(data: HomeData): FigureSpec[] {
       label: (
         <>
           expenditure of {data.system.organizations} UN System organizations in{" "}
-          {data.system.year}, the UN Secretariat with its peacekeeping
-          operations counted as one
+          {data.system.year}, with the UN Secretariat reported by CEB in two
+          parts
         </>
       ),
       href: `/system/organizations/?year=${data.system.year}`,

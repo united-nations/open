@@ -8,8 +8,8 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Sources and checks behind the public answer `budget-stages` (round 2 review, 6 December 2026):
+Sources and checks behind the public answer `budget-stages` (round 3 review, 6 December 2026):
 
-- Editions: content/notes/budget/ppb-editions.md; public/data/budget-ppb-*.json meta.sourceDocument (A/78/6, A/79/6, A/80/6).
-- Review by ACABQ and the Fifth Committee before GA approval: standard budget process (Fifth Committee pages for PPB 2027 list A/81/6 and A/81/7). https://www.un.org/en/ga/fifth/81/ppb2027.shtml
-- Peacekeeping July–June year and performance reports: content/notes/budget/fiscal-year-july-june.md.
+- A/80/6 (Sect. 13), table 13.4 columns '2024 expenditure', '2025 approved', '2026 estimate' (read 6 Dec 2026) confirm the pattern; public/data/budget-ppb-*.json meta.sourceDocument.
+- Fifth Committee page lists A/81/6 with the ACABQ report A/81/7: https://www.un.org/en/ga/fifth/81/ppb2027.shtml
+- Peacekeeping years and performance reports: content/notes/budget/fiscal-year-july-june.md.

@@ -25,7 +25,7 @@ export const CHARTS = {
     title: "Organizations",
     dataset: "ceb-finance",
     basis:
-      "Accounting expenses and revenue from audited statements, by calendar year.",
+      "Expenditure and revenue from audited financial statements, by calendar year.",
     covers:
       "Organizations that report to CEB. Not the World Bank Group or the IMF.",
     notes: ["system-chart-grouping", "ceb-gross-totals", "nominal-usd"],
@@ -34,7 +34,7 @@ export const CHARTS = {
     title: "Organization trends",
     dataset: "ceb-finance",
     basis:
-      "Accounting expenses and revenue from audited statements, by calendar year.",
+      "Expenditure and revenue from audited financial statements, by calendar year.",
     covers: "Organizations that report to CEB.",
     notes: ["ceb-coverage-by-year", "gaps-are-not-zero", "nominal-usd"],
   },
@@ -49,21 +49,22 @@ export const CHARTS = {
   "functions-chart": {
     title: "Functions",
     dataset: "ceb-finance",
-    basis: "Accounting expenses by function, by calendar year.",
+    basis: "Expenditure from audited statements by function, by calendar year.",
     covers: "Organizations that report to CEB.",
     notes: ["functions-2018-classification", "ceb-gross-totals", "nominal-usd"],
   },
   "locations-map": {
     title: "Locations",
     dataset: "ceb-finance",
-    basis: "Accounting expenses by country and region, by calendar year.",
+    basis:
+      "Expenditure from audited statements by country and region, by calendar year.",
     covers: "Organizations that report to CEB.",
     notes: ["location-totals-not-allocated", "map-boundaries", "nominal-usd"],
   },
   "goals-treemap": {
     title: "Goals",
     dataset: "ceb-finance",
-    basis: "Expenses by Sustainable Development Goal, by calendar year.",
+    basis: "Expenditure by Sustainable Development Goal, by calendar year.",
     covers: "Organizations that report to CEB.",
     notes: ["sdg-snapshots-not-comparable", "nominal-usd"],
   },
@@ -136,7 +137,7 @@ export const CHARTS = {
     title: "Extrabudgetary",
     dataset: "trust-funds",
     basis:
-      "Expenses from audited accounts of each trust fund, by calendar year.",
+      "Expenditure from the audited accounts of each trust fund, by calendar year.",
     covers: "Trust funds of the UN Secretariat.",
     notes: [
       "trust-fund-schedules-scope",
