@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, functionsAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeading } from "@/components/ContentHeading";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { useCallback, useState } from "react";
@@ -97,7 +100,15 @@ export function FunctionsChart() {
           {
             key: "total",
             label: "Total expenditure",
-            value: formatBudget(row.total),
+            value: (
+              <SrcAggregate
+                id={partsId("ceb-functions", row.year)}
+                from={cebFrom("function-expenses", row.year, `data[year=${row.year}].total`)}
+                build={() => functionsAggregate(row)}
+              >
+                {formatBudget(row.total)}
+              </SrcAggregate>
+            ),
           },
         ]}
         formatValue={formatBudget}

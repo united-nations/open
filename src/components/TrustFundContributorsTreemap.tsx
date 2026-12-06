@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
@@ -299,9 +302,31 @@ export function TrustFundContributorsTreemap({
                       </div>
                     }
                   >
-                    <span tabIndex={0} className="cursor-help">
-                      {currency(visibleTotal)}
-                    </span>
+                    <SrcAggregate
+                      id={partsId(
+                        "contributor-rows",
+                        "trust-funds",
+                        data.meta.year,
+                        query,
+                        hiddenGroups.join("+"),
+                      )}
+                      from={`trust-fund-contributors-${data.meta.year}.json · contributors[].flows[].amount_usd (sum)`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `Trust fund contributions ${data.meta.year}, as shown`,
+                          visibleTotal,
+                          signedTiles.map(({ contributor, flow }) => ({
+                            label: `${contributor.name} · ${flow.label}`,
+                            amount: flow.amount_usd,
+                            references: flow.supportingSources ?? [],
+                          })),
+                        )
+                      }
+                    >
+                      <span tabIndex={0} className="cursor-help">
+                        {currency(visibleTotal)}
+                      </span>
+                    </SrcAggregate>
                   </Tooltip>
                 ) : (
                   "Not available"

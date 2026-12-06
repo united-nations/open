@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
@@ -261,7 +264,32 @@ export function PeacekeepingContributorsTreemap() {
                       </div>
                     }
                   >
-                    <span tabIndex={0}>{currency(visibleTotal)}</span>
+                    <SrcAggregate
+                      id={partsId(
+                        "contributor-rows",
+                        "peacekeeping",
+                        current.meta.cycle_year,
+                        query,
+                      )}
+                      from={`peacekeeping-contributors-${current.meta.cycle_year}.json · contributors[].net_assessment (sum)`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `Peacekeeping net assessments ${current.meta.fiscal_year}, as shown`,
+                          visibleTotal,
+                          signedContributors.map((contributor) => ({
+                            label: contributor.name,
+                            amount: contributor.net_assessment,
+                            references: peacekeepingContributorSources(
+                              contributor.missions,
+                              current.meta,
+                              contributor.name,
+                            ),
+                          })),
+                        )
+                      }
+                    >
+                      <span tabIndex={0}>{currency(visibleTotal)}</span>
+                    </SrcAggregate>
                   </Tooltip>
                 ),
               },
