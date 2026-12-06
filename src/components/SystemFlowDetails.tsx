@@ -8,7 +8,7 @@ import {
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget } from "@/lib/entities";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { navigateToSidebar, replaceUrlKeepingPanel } from "@/hooks/useDeepLink";
 import type { FlowNode } from "@/lib/systemFlowLayout";
 import type { getFlowDetails } from "@/lib/systemFlowDetails";
 type Details = NonNullable<ReturnType<typeof getFlowDetails>>;
@@ -66,11 +66,7 @@ function DetailLink({
           event.preventDefault();
           const url = new URL(window.location.href);
           url.searchParams.set("year", String(year));
-          window.history.replaceState(
-            null,
-            "",
-            url.pathname + url.search + url.hash,
-          );
+          replaceUrlKeepingPanel(url.pathname + url.search + url.hash);
           navigateToSidebar(kind, value);
         }
       }}

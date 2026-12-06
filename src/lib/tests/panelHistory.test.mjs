@@ -4,6 +4,7 @@ import { moduleAt } from "./moduleAt.mjs";
 
 const {
   closeHistoryAction,
+  decodePanelValue,
   isPanelHash,
   nextHistoryAction,
   panelHash,
@@ -30,12 +31,25 @@ test("the same hash does nothing", () => {
   assert.equal(nextHistoryAction("#entity=WFP", "#entity=WFP"), "none");
 });
 
-test("closing goes Back only from an entry the page pushed", () => {
-  assert.equal(closeHistoryAction("#entity=WFP", true), "back");
+test("only a user close of a pushed panel goes Back", () => {
+  assert.equal(closeHistoryAction("#entity=WFP", true, true), "back");
   // Opened from a shared link: there is no entry of ours to go back to.
-  assert.equal(closeHistoryAction("#entity=WFP", false), "replace");
-  assert.equal(closeHistoryAction("", true), "none");
-  assert.equal(closeHistoryAction("#faq-totals", true), "none");
+  assert.equal(closeHistoryAction("#entity=WFP", false, true), "replace");
+  // Programmatic close (year change, view toggle): replace at once.
+  assert.equal(closeHistoryAction("#entity=WFP", true, false), "replace");
+  assert.equal(closeHistoryAction("", true, true), "none");
+  assert.equal(closeHistoryAction("#faq-totals", true, true), "none");
+});
+
+test("a malformed hash value is no selection and is reported", (t) => {
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal(panelHashValue("#donor=100%", "donor"), null);
+  assert.equal(decodePanelValue("%E0%A4%A"), null);
+  assert.equal(errors.mock.callCount(), 2);
+  // Reported once per value, even when renders read it again.
+  assert.equal(panelHashValue("#donor=100%", "donor"), null);
+  assert.equal(errors.mock.callCount(), 2);
+  assert.equal(decodePanelValue("100%25"), "100%");
 });
 
 test("one open-switch-close cycle leaves the history as it was", () => {
@@ -48,7 +62,7 @@ test("one open-switch-close cycle leaves the history as it was", () => {
     if (action === "replace") stack[stack.length - 1] = { ...current(), hash };
   };
   const close = () => {
-    const action = closeHistoryAction(current().hash, current().pushed);
+    const action = closeHistoryAction(current().hash, current().pushed, true);
     if (action === "back") stack.pop();
     if (action === "replace")
       stack[stack.length - 1] = { hash: "", pushed: false };

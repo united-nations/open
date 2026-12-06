@@ -9,6 +9,7 @@ import {
 } from "react";
 import {
   closeHistoryAction,
+  decodePanelValue,
   nextHistoryAction,
   PANEL_HISTORY_KEY,
   panelHash,
@@ -66,12 +67,35 @@ export function replaceToSidebar(type: string, value: string | number) {
   writePanelHash(type, value);
 }
 
+/** True while the user acts inside a detail panel (see markPanelUserAction). */
+let userActionInPanel = false;
+let userActionReset: ReturnType<typeof setTimeout> | null = null;
+
 /**
- * Close the sidebar hash. If this page pushed the entry, go Back, so the
- * closed panel leaves no extra history entry; otherwise replace the hash.
+ * Mark the current task as a user action on a panel (close button, Escape,
+ * swipe). DetailDrawer calls this; a close in the same task then goes Back.
  */
-export function clearSidebarHash() {
-  const action = closeHistoryAction(window.location.hash, pushedByPanel());
+export function markPanelUserAction() {
+  userActionInPanel = true;
+  if (userActionReset) clearTimeout(userActionReset);
+  userActionReset = setTimeout(() => {
+    userActionInPanel = false;
+    userActionReset = null;
+  }, 0);
+}
+
+/**
+ * Close the sidebar hash. When the user closes a panel that this page pushed,
+ * go Back, so the closed panel leaves no extra history entry. Every other
+ * close (year change, view toggle, invalid link; or `mode: "replace"`)
+ * replaces the hash at once, so a synchronous hashchange after it is safe.
+ */
+export function clearSidebarHash(mode: "auto" | "replace" = "auto") {
+  const action = closeHistoryAction(
+    window.location.hash,
+    pushedByPanel(),
+    mode === "auto" && userActionInPanel,
+  );
   if (action === "back") {
     window.history.back();
   } else if (action === "replace") {
@@ -82,6 +106,18 @@ export function clearSidebarHash() {
     );
     window.dispatchEvent(new Event(PANEL_HASH_EVENT));
   }
+}
+
+/**
+ * Replace the URL (for example `?year=`) and keep the panel entry marker, so
+ * Back still closes a panel this page opened.
+ */
+export function replaceUrlKeepingPanel(url: string | URL) {
+  window.history.replaceState(
+    pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
+    "",
+    url,
+  );
 }
 
 function subscribeToPanelHash(onChange: () => void) {
@@ -132,8 +168,10 @@ export function useDeepLink<T = string>({
     const hash = window.location.hash;
     const prefix = `#${hashPrefix}=`;
 
-    if (hash.startsWith(prefix)) {
-      const rawValue = decodeURIComponent(hash.replace(prefix, ""));
+    const rawValue = hash.startsWith(prefix)
+      ? decodePanelValue(hash.slice(prefix.length))
+      : null;
+    if (rawValue !== null) {
       const value = transform
         ? transform(rawValue)
         : (rawValue as unknown as T);

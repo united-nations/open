@@ -4,9 +4,10 @@
  * - Opening a panel pushes one history entry, so Back closes the panel.
  * - Selecting another item while a panel is open replaces that entry, so Back
  *   still closes the panel instead of stepping through every tile.
- * - Closing a panel that this page opened goes Back, so the closed panel does
- *   not leave an extra entry behind. A panel that came from a shared link (no
- *   entry of ours) closes by replacing the hash.
+ * - When the user closes a panel that this page opened, go Back, so the
+ *   closed panel does not leave an extra entry behind. Programmatic closes
+ *   (year change, view toggle, invalid link) and panels that came from a
+ *   shared link (no entry of ours) close by replacing the hash.
  */
 
 /** Key in `history.state` that marks an entry pushed for a panel. */
@@ -37,14 +38,34 @@ export function nextHistoryAction(
 export function closeHistoryAction(
   currentHash: string,
   pushedByPanel: boolean,
+  userClose: boolean,
 ): PanelCloseAction {
   if (!isPanelHash(currentHash)) return "none";
-  return pushedByPanel ? "back" : "replace";
+  return pushedByPanel && userClose ? "back" : "replace";
 }
+
+/**
+ * Decode a hash value. A malformed value (such as `100%`) is logged and
+ * treated as no selection, so a bad link cannot break the page.
+ */
+export function decodePanelValue(raw: string): string | null {
+  try {
+    return decodeURIComponent(raw);
+  } catch (error) {
+    if (!(error instanceof URIError)) throw error;
+    // Renders read the hash often; report each bad value once.
+    if (!reportedMalformed.has(raw)) {
+      reportedMalformed.add(raw);
+      console.error(`Ignoring malformed panel link value "${raw}":`, error);
+    }
+    return null;
+  }
+}
+const reportedMalformed = new Set<string>();
 
 /** Read the panel value for `prefix` from a hash, or null. */
 export function panelHashValue(hash: string, prefix: string): string | null {
   const start = `#${prefix}=`;
   if (!hash.startsWith(start)) return null;
-  return decodeURIComponent(hash.slice(start.length));
+  return decodePanelValue(hash.slice(start.length));
 }
