@@ -44,14 +44,11 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  deepLinkHref,
-  targetLabel,
-  targetRoute,
-  type LinkTarget,
-} from "@/lib/deepLinks";
+import { deepLinkHref, targetLabel, type LinkTarget } from "@/lib/deepLinks";
+import { isDrawerEnabled, isNoteEnabled } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
 import {
+  enabledRecords,
   prepare,
   search,
   toLinkTarget,
@@ -87,16 +84,15 @@ interface Hit {
   targets: { target: LinkTarget; label: string }[];
 }
 
+const GATES = {
+  route: isRouteEnabled,
+  drawer: isDrawerEnabled,
+  note: isNoteEnabled,
+};
+
 /** The index with the targets this build profile enables. */
 function usableIndex(index: SearchIndex): PreparedRecord[] {
-  const records: SearchRecord[] = [];
-  for (const record of index.records) {
-    const targets = record.targets.filter((target) =>
-      isRouteEnabled(targetRoute(toLinkTarget(target))),
-    );
-    if (targets.length) records.push({ ...record, targets });
-  }
-  return prepare(records);
+  return prepare(enabledRecords(index.records, GATES));
 }
 
 function hitOf(record: SearchRecord): Hit {

@@ -51,11 +51,61 @@ assert.ok(
   !fs.existsSync("out/system/personnel/index.html"),
   "Personnel route removed",
 );
-assert.match(organizations, /Workforce trends/);
-assert.match(
-  fs.readFileSync("out/about/index.html", "utf8"),
-  /id="personnel-methodology"/,
+// Staff data (CEB Human Resources Statistics) is full-variant only.
+const about = fs.readFileSync("out/about/index.html", "utf8");
+const locations = fs.readFileSync("out/system/locations/index.html", "utf8");
+const staff = FEATURES.staff;
+assert.equal(/Workforce trends/.test(organizations), staff, "Workforce chart");
+assert.equal(/id="personnel-methodology"/.test(about), staff, "HR method");
+for (const [name, html] of [
+  ["organizations", organizations],
+  ["locations", locations],
+  ["about", about],
+]) {
+  assert.equal(
+    /Human Resources Statistics/.test(html),
+    staff,
+    `${variant}: staff source named on ${name}`,
+  );
+}
+assert.equal(
+  /data-organization-measure|data-location-measure/.test(
+    organizations + locations,
+  ),
+  staff,
+  `${variant}: Financing/Staff and Expenditure/Staff switches`,
 );
+const dataFiles = fs.readdirSync("out/data");
+assert.equal(
+  dataFiles.some((file) => file.startsWith("personnel-")),
+  staff,
+  `${variant}: personnel data files`,
+);
+assert.equal(
+  dataFiles.includes("regular-budget-vintage-estimate.json"),
+  FEATURES.regularBudgetOutstandingEstimate,
+  `${variant}: outstanding-by-assessment-year estimate file`,
+);
+const searchIndex = JSON.parse(
+  fs.readFileSync("out/data/search-index.json", "utf8"),
+);
+const targets = searchIndex.records.flatMap((record) => record.targets);
+assert.ok(targets.length > 0, "Search index has targets");
+assert.equal(
+  targets.some((target) => target[0] === "personnel"),
+  staff,
+  `${variant}: personnel search targets`,
+);
+for (const [note, feature] of Object.entries(profiles.notes)) {
+  assert.equal(
+    searchIndex.records.some((record) => record.id === `faq:${note}`),
+    FEATURES[feature],
+    `${variant}: FAQ ${note} in search`,
+  );
+  const faq = fs.readFileSync("out/about/faq/index.html", "utf8");
+  if (!FEATURES[feature])
+    assert.ok(!faq.includes(`id="faq-${note}"`), `${variant}: FAQ ${note}`);
+}
 const pages = [];
 function collect(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
