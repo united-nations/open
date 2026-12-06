@@ -31,8 +31,10 @@ export interface AmountRecord {
   year?: number;
   reference?: string;
   note?: string;
-  /** Set by the overview export once it labels estimates (stream S1). */
+  /** Set by the overview export for a reviewed converted amount. */
   amountBasis?: string;
+  /** The document that prints the amount, set with amountBasis. */
+  basisSource?: string;
 }
 
 /** A programme budget document symbol, e.g. "A/79/6" or "A/79/6 (Sect. 13)". */
@@ -53,13 +55,14 @@ function isEarlierEdition(reference: string, year: number | undefined) {
  * True for an amount that the overview takes from a budget document in Swiss
  * francs, converted at the budget exchange rate. Today this is ITC's 2024
  * extrabudgetary amount: the 2024 expenditure in A/80/6 (Sect. 13), table
- * 13.4 (SwF 102,991.9 thousand at SwF 0.8220 = $1). The data still names the
- * basis "budget_estimate" and the source "A/79/6"; both are wrong (A/79/6
- * has a 2024 estimate of SwF 91,959.0 thousand). Data fix: open question.
+ * 13.4 (SwF 102,991.9 thousand at SwF 0.8220 = $1). The export labels it
+ * amountBasis "converted_expenditure" with that source
+ * (python/secretariat_ledger.py). Without a label, an ITC extrabudgetary
+ * record that cites an earlier budget edition counts too.
  */
-export function isBudgetEstimate(record: AmountRecord): boolean {
+export function isConvertedAmount(record: AmountRecord): boolean {
   if (record.amountBasis !== undefined)
-    return record.amountBasis === "budget_estimate";
+    return record.amountBasis === "converted_expenditure";
   return (
     record.code === "ITC" &&
     record.funding_source === "extrabudgetary" &&
@@ -68,18 +71,22 @@ export function isBudgetEstimate(record: AmountRecord): boolean {
   );
 }
 
-/** The budget-estimate part of one entity's records, or null if none. */
-export function budgetEstimate(
+/** The converted part of one entity's records and its source, or null if none. */
+export function convertedAmount(
   records: readonly AmountRecord[],
   code: string,
 ): { amount: number; reference: string } | null {
   const estimates = records.filter(
-    (record) => record.code === code && isBudgetEstimate(record),
+    (record) => record.code === code && isConvertedAmount(record),
   );
   if (!estimates.length) return null;
   return {
     amount: estimates.reduce((sum, record) => sum + record.amount, 0),
-    reference: [...new Set(estimates.map((record) => record.reference ?? ""))]
+    reference: [
+      ...new Set(
+        estimates.map((record) => record.basisSource ?? record.reference ?? ""),
+      ),
+    ]
       .filter(Boolean)
       .join(", "),
   };

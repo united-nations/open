@@ -30,7 +30,7 @@ import {
   priorityAreaColor,
 } from "@/lib/secretariatGroupings";
 import {
-  budgetEstimate,
+  convertedAmount,
   cebPerimeterLine,
   type AmountRecord,
 } from "@/lib/secretariatPerimeter";
@@ -312,7 +312,7 @@ export function SecretariatEntitySidebar({
       ? `Peacekeeping fiscal year ${fiscalYearFromEnd(displayed.year).label} (July to June).`
       : undefined;
   const estimate = activeFundingSources.includes("extrabudgetary")
-    ? budgetEstimate(displayed.records, displayed.entity.code)
+    ? convertedAmount(displayed.records, displayed.entity.code)
     : null;
 
   const notice: FinancialDetailPanelNotice | undefined = yearError

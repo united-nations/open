@@ -6,7 +6,7 @@ import { moduleAt } from "./moduleAt.mjs";
 const { budgetBreakdown } = await moduleAt(
   "src/lib/secretariatBudgetBreakdown.ts",
 );
-const { budgetEstimate, cebPerimeterLine, isBudgetEstimate } = await moduleAt(
+const { convertedAmount, cebPerimeterLine, isConvertedAmount } = await moduleAt(
   "src/lib/secretariatPerimeter.ts",
 );
 
@@ -94,13 +94,13 @@ test("perimeter line and ITC budget estimate", () => {
   assert.match(cebPerimeterLine("MICT"), /separate organization/);
   assert.equal(cebPerimeterLine("OCHA"), undefined);
   const records = json("secretariat-overview-2024.json").records;
-  const estimate = budgetEstimate(records, "ITC");
+  const estimate = convertedAmount(records, "ITC");
   assert.ok(Math.abs(estimate.amount / 1e6 - 125.3) < 0.1);
-  assert.equal(estimate.reference, "A/79/6");
-  assert.equal(budgetEstimate(records, "UNEP"), null);
+  assert.equal(estimate.reference, "A/80/6 (Sect. 13), table 13.4");
+  assert.equal(convertedAmount(records, "UNEP"), null);
   // The expenditure edition for a year is not an estimate.
   assert.equal(
-    isBudgetEstimate({
+    isConvertedAmount({
       code: "ITC",
       funding_source: "extrabudgetary",
       amount: 1,
@@ -111,11 +111,11 @@ test("perimeter line and ITC budget estimate", () => {
   );
   // An explicit export label wins.
   assert.equal(
-    isBudgetEstimate({
+    isConvertedAmount({
       code: "ITC",
       funding_source: "extrabudgetary",
       amount: 1,
-      amountBasis: "budget_estimate",
+      amountBasis: "converted_expenditure",
     }),
     true,
   );

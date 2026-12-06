@@ -30,7 +30,7 @@ import {
   type BudgetFundingSource,
 } from "@/lib/budgetGroupings";
 import { priorityAreaColor } from "@/lib/secretariatGroupings";
-import { budgetEstimate, cebPerimeterLine } from "@/lib/secretariatPerimeter";
+import { convertedAmount, cebPerimeterLine } from "@/lib/secretariatPerimeter";
 import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { yearFromSearch } from "@/lib/yearParam";
@@ -172,7 +172,7 @@ export function SecretariatOverview() {
   const estimates = useMemo(() => {
     const byCode = new Map<string, { amount: number; reference: string }>();
     for (const entity of current?.entities ?? []) {
-      const estimate = budgetEstimate(current?.records ?? [], entity.code);
+      const estimate = convertedAmount(current?.records ?? [], entity.code);
       if (estimate) byCode.set(entity.code, estimate);
     }
     return byCode;

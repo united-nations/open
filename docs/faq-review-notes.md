@@ -292,7 +292,7 @@ The four entities add $1.55bn in the overview: UNEP $808m, UNODC $448m, UN-Habit
 **Review sources and checks.**
 
 - Round-1 figures, unchanged: internal notes reconciliation-2024-xb; budget-ppb-expenditure-2024.json whole node extrabudgetary 9,237,895,282 (A/80/6); UNHCR 4,941.3 + UNRWA 699.8 + UN-Women 627.3 = 6,268.4m (facts reviewer).
-- ITC $125.3m: A/80/6 (Sect. 13), table 13.4 (2), '2024 expenditure 102 991.9' (thousands of SwF); para. 13.33 rate SwF 0.8220 = $1.00; 102,991.9 / 0.822 = 125,294. A/79/6 (Sect. 13) gives a 2024 estimate of 91,959.0, so the data label 'budget_estimate'/'A/79/6' is wrong (data not changed).
+- ITC $125.3m: A/80/6 (Sect. 13), table 13.4 (2), '2024 expenditure 102 991.9' (thousands of SwF); para. 13.33 rate SwF 0.8220 = $1.00; 102,991.9 / 0.822 = 125,294. A/79/6 (Sect. 13) gives a 2024 estimate of 91,959.0, so the old data label 'budget_estimate'/'A/79/6' was wrong; the export now labels it 'converted_expenditure' with source 'A/80/6 (Sect. 13), table 13.4'.
 - Definition: the site's own definition (outside the regular and peacekeeping budgets). A/80/6 (Introduction) does not define the term; claim removed.
 
 ### What do “proposed”, “approved” and “expenditure” mean in the budget figures?

@@ -431,9 +431,10 @@ export interface SecretariatOverviewCell {
   priority_area: string;
   funding_source: SecretariatFundingSource;
   amount: number;
-  /** Set for an amount converted from a budget document (see isBudgetEstimate). */
-  amountBasis?: "budget_estimate";
-  /** Document that prints the estimate, for example "A/79/6". */
+  /** Set for expenditure that a budget document prints in Swiss francs,
+   * converted at the budget rate (see isConvertedAmount). */
+  amountBasis?: "converted_expenditure";
+  /** Document that prints the amount, e.g. "A/80/6 (Sect. 13), table 13.4". */
   basisSource?: string;
 }
 
