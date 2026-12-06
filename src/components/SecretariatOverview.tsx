@@ -34,6 +34,8 @@ import { budgetEstimate, cebPerimeterLine } from "@/lib/secretariatPerimeter";
 import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { yearFromSearch } from "@/lib/yearParam";
+import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import type {
   Entity,
   SecretariatGroup,
@@ -46,6 +48,28 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 function sumCells(cells: SecretariatOverviewCell[]) {
   return cells.reduce((sum, cell) => sum + cell.amount, 0);
+}
+
+const OVERVIEW_LAYOUT = {
+  rowOrder: "input",
+  orderedBands: true,
+  minBandHeight: 28,
+  rowGap: 3,
+} as const;
+
+/** Sum of the positive tiles of a row: its drawn area. */
+function drawnValue(
+  row: GroupedTreemapRow<string, SecretariatGroup, OverviewTile, never>,
+) {
+  return (row.subgroups ?? []).reduce(
+    (sum, subgroup) =>
+      sum +
+      subgroup.leaves.reduce(
+        (leafSum, leaf) => leafSum + (leaf.value > 0 ? leaf.value : 0),
+        0,
+      ),
+    0,
+  );
 }
 
 interface OverviewTile {
@@ -89,6 +113,8 @@ export function SecretariatOverview() {
       ? years.default
       : (yearFromSearch(window.location.search, years.years) ?? years.default),
   );
+  // ?group= zooms the chart into one priority area.
+  const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
   const [data, setData] = useState<SecretariatOverviewData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -96,6 +122,9 @@ export function SecretariatOverview() {
     ...BUDGET_FUNDING_SOURCES,
   ]);
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  // An entity split across priority areas has one tile per area: outline
+  // the tile that was used.
+  const [selectedTileId, setSelectedTileId] = useState<string | null>(null);
   const [pending, setPending] = useDeepLink({
     hashPrefix: "secretariat-entity",
     onNavigateAway: () => setSelectedCode(null),
@@ -247,7 +276,10 @@ export function SecretariatOverview() {
             : undefined,
         value: tile.value,
         data: tile,
-        onActivate: () => openEntity(tile.entity),
+        onActivate: () => {
+          setSelectedTileId(tile.id);
+          openEntity(tile.entity);
+        },
       });
       const base = {
         key: name,
@@ -283,6 +315,10 @@ export function SecretariatOverview() {
     }
     return builtRows;
   }, [current, openEntity, tiles]);
+  const selectedTileKey =
+    tiles.find(
+      (tile) => tile.id === selectedTileId && tile.entity.code === selectedCode,
+    )?.id ?? tiles.find((tile) => tile.entity.code === selectedCode)?.id;
   const entityCodeByLabel = useMemo(
     () =>
       new Map(
@@ -337,12 +373,25 @@ export function SecretariatOverview() {
             <ChartAbout chart="secretariat-overview" year={year} />
           </>
         }
-        rows={rows.map((row) => ({
-          ...row,
-          value: signedAmounts
-            .filter((item) => item.group === row.key)
-            .reduce((sum, item) => sum + item.amount, 0),
-        }))}
+        rows={rows
+          .map((row) => ({
+            ...row,
+            value: signedAmounts
+              .filter((item) => item.group === row.key)
+              .reduce((sum, item) => sum + item.amount, 0),
+          }))
+          // Largest area first; the small areas share the last strip.
+          .sort(
+            (a, b) =>
+              drawnValue(b) - drawnValue(a) || a.key.localeCompare(b.key),
+          )}
+        // Group labels sit above the tiles, as on the other treemaps. The
+        // small priority areas keep their own labels side by side.
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+        layout={OVERVIEW_LAYOUT}
+        zoomPath={zoomPath}
+        onZoomPathChange={onZoomPathChange}
+        selectedId={selectedEntity ? selectedTileKey : null}
         search={{
           value: query,
           onChange: setQuery,
