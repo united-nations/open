@@ -8,7 +8,7 @@ question: "Who pays the most, and which countries have not paid?"
 datasets: [rb-assessments, rb-honour-roll, ceb-finance]
 charts: [rb-contributors, contributors-treemap, ceb-assessments]
 aliases: [largest contributors, United States, China, Japan, honour roll, not paid, arrears]
-short: "For the 2026 regular budget, the largest assessments are the United States, China and Japan. “Not listed as paid in full” does not mean that a country paid nothing."
+short: "The United States, China and Japan have the largest 2026 regular-budget assessments, and a country not listed as paid in full can still have paid part."
 see:
   - { label: "Regular-budget contributors", href: "/secretariat/programme-budget/contributors/" }
   - { label: "Contributors", href: "/system/contributors/" }

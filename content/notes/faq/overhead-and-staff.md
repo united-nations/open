@@ -8,7 +8,7 @@ question: "How much goes to overhead and salaries, and how many people work for 
 datasets: [ceb-finance, ceb-hr]
 charts: [functions-chart, personnel]
 aliases: [overhead, salaries, staff, headcount, functions]
-short: "The portal has no overhead measure, and CEB does not publish one. It shows expenses by function. CEB counted 131,557 staff at 31 December 2024."
+short: "The portal has no overhead measure, but it shows expenses by function and a count of 131,557 staff at 31 December 2024."
 see:
   - { label: "Functions", href: "/system/functions/" }
   - { label: "Staff in the Organizations page", href: "/system/organizations/" }

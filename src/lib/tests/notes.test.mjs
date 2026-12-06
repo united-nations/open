@@ -16,6 +16,7 @@ import { CHART_IDS } from "../../../content/charts.ts";
 import { PAGES } from "../../../content/pages.ts";
 import { EMBED_IDS } from "../../../content/embeds.ts";
 import { moduleAt } from "./moduleAt.mjs";
+import { noteTexts, outputText } from "../../../scripts/notes-text.mjs";
 
 const LISTS = { datasets: DATASET_IDS, charts: CHART_IDS, embeds: EMBED_IDS };
 const { notes, files } = buildNotes();
@@ -146,9 +147,9 @@ test("3. no leak: generated public files hold no internal id or text", () => {
   for (const item of internal) {
     for (const bundle of bundles) {
       assert.ok(!bundle.includes(`"${item.id}"`), `${item.id} in bundle`);
-      assert.ok(!bundle.includes(item.short.slice(0, 40)), `${item.id} text`);
-      for (const line of item.body.split("\n").filter((l) => l.length > 30))
-        assert.ok(!bundle.includes(line.slice(0, 40)), `${item.id} body`);
+      const text = outputText(bundle);
+      for (const needle of noteTexts(item))
+        assert.ok(!text.includes(needle), `${item.id} text: ${needle}`);
     }
     assert.ok(!publicTypes.includes(`"${item.id}"`), `${item.id} public type`);
   }
@@ -191,6 +192,95 @@ test("5. every dataset and chart value is in the fixed lists", () => {
       ),
     /unknown dataset/,
   );
+});
+
+test("leak checks compare full texts, not prefixes", () => {
+  const item = {
+    short: "A **secret** residual of $44.1m.",
+    body: "- First open item, still unexplained.\n- Second item.",
+    more: "",
+  };
+  const texts = noteTexts(item);
+  assert.ok(texts.includes("A secret residual of $44.1m."));
+  assert.ok(texts.includes("First open item, still unexplained."));
+  assert.ok(
+    outputText("<p>A <strong>secret</strong> residual of $44.1m.</p>").includes(
+      texts[0],
+    ),
+  );
+  assert.ok(
+    outputText('[\\"A secret residual of $44.1m.\\"]').includes(texts[0]),
+  );
+});
+
+// Internal or retired terms. Public text uses plain names instead.
+const DENIED = [
+  /\bARWO\b/,
+  /\bE06\b/,
+  /\bXB\b/,
+  /\bPPB\b/,
+  /\bPlanned\b/,
+  /\bAdministered\b/,
+  /\bspending\b/i,
+];
+// Write these out in public answers.
+const WRITE_OUT = [
+  /\bITC\b/,
+  /\bIRMCT\b/,
+  /\bMINUSMA\b/,
+  /\bUNTSO\b/,
+  /\bUNMOGIP\b/,
+  /\baccrual\b/i,
+  /support account/i,
+  /service centres?/i,
+];
+
+function publicText(item) {
+  return [
+    item.question ?? "",
+    item.term ?? "",
+    item.short,
+    item.body,
+    item.more,
+    ...item.aliases,
+    ...item.see.map((link) => link.label),
+  ].join("\n");
+}
+
+test("deny list: no internal terms in public notes or content/*.ts", () => {
+  const texts = [
+    ...published.map((item) => [item.file, publicText(item)]),
+    ...fs
+      .readdirSync("content")
+      .filter((name) => name.endsWith(".ts"))
+      .map((name) => [
+        `content/${name}`,
+        fs.readFileSync(`content/${name}`, "utf8"),
+      ]),
+  ];
+  for (const [file, text] of texts)
+    for (const pattern of DENIED) assert.doesNotMatch(text, pattern, file);
+  for (const item of published)
+    for (const pattern of WRITE_OUT)
+      assert.doesNotMatch(publicText(item), pattern, item.file);
+  assert.doesNotMatch(
+    fs.readFileSync("content/charts.ts", "utf8"),
+    WRITE_OUT[0],
+  );
+});
+
+// The reviewer's wording for this answer has three sentences.
+const MULTI_SENTENCE_SHORTS = new Set(["secretariat-three-totals"]);
+
+test("FAQ shorts: one plain sentence without abbreviations", () => {
+  for (const item of published.filter((n) => n.kind === "faq")) {
+    const abbreviations = (item.short.match(/\b[A-Z][A-Z-]+\b/g) ?? []).filter(
+      (word) => word !== "UN",
+    );
+    assert.deepEqual(abbreviations, [], `${item.id}: ${item.short}`);
+    if (!MULTI_SENTENCE_SHORTS.has(item.id))
+      assert.doesNotMatch(item.short, /[.!?]\s+\S/, `${item.id}: one sentence`);
+  }
 });
 
 test("6. warnings: stale notes and long literals in components", () => {

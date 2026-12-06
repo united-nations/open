@@ -3,7 +3,6 @@
 
 /** Current public notes. */
 export type PublicNoteId =
-  | "abbreviations"
   | "arwo-scope"
   | "balance-ratio"
   | "budget-stages"
@@ -13,6 +12,7 @@ export type PublicNoteId =
   | "ceb-definition"
   | "ceb-gross-totals"
   | "ceb-revenue-not-cash"
+  | "chart-source-labels"
   | "cite-and-trust"
   | "country-total"
   | "data-currency"
@@ -20,6 +20,7 @@ export type PublicNoteId =
   | "download-data"
   | "extrabudgetary-definition"
   | "extrabudgetary-four-figures"
+  | "extraction-notice"
   | "find-organization"
   | "fiscal-year-july-june"
   | "functions-2018-classification"
@@ -61,8 +62,8 @@ export type PublicNoteId =
 
 /** Current public FAQs. */
 export type PublicFaqId =
-  | "abbreviations"
   | "budget-stages"
+  | "chart-source-labels"
   | "cite-and-trust"
   | "country-total"
   | "data-currency"

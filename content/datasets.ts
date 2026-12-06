@@ -88,7 +88,7 @@ export const DATASETS = {
   },
   "xb-separate": {
     label: "Entity reports",
-    name: "Financial reports of UNEP, UNODC, UN-Habitat and ITC",
+    name: "Financial reports of UNEP, UNODC, UN-Habitat and the International Trade Centre",
     href: "https://www.un.org/en/ga/fifth/81/ppb2027.shtml",
     method: "/about/#secretariat-trust-funds",
   },

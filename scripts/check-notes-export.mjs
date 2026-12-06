@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { buildNotes } from "./build-notes.mjs";
+import { noteTexts, outputText } from "./notes-text.mjs";
 import { PAGES } from "../content/pages.ts";
 
 const variant = process.env.SITE_VARIANT ?? "public";
@@ -25,13 +26,15 @@ const output = files("out").filter(
   (file) => !file.startsWith(path.join("out", "data") + path.sep),
 );
 const leaks = [];
+const needles = internal.map((note) => [note, noteTexts(note)]);
 for (const file of output) {
-  const text = fs.readFileSync(file, "utf8");
-  for (const note of internal) {
-    if (text.includes(`"${note.id}"`) || text.includes(`faq-${note.id}`))
+  const raw = fs.readFileSync(file, "utf8");
+  const text = outputText(raw);
+  for (const [note, texts] of needles) {
+    if (raw.includes(`"${note.id}"`) || raw.includes(`faq-${note.id}`))
       leaks.push(`${file}: id ${note.id}`);
-    if (text.includes(note.short.slice(0, 40)))
-      leaks.push(`${file}: text of ${note.id}`);
+    for (const needle of texts)
+      if (text.includes(needle)) leaks.push(`${file}: text of ${note.id}`);
   }
 }
 assert.deepEqual(leaks, [], "internal notes in out/");

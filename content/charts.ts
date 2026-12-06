@@ -92,7 +92,8 @@ export const CHARTS = {
     title: "Secretariat overview",
     dataset: "arwo",
     basis: "Budget expenditure and financial-statement figures, combined.",
-    covers: "The Secretariat with UNEP, UNODC, UN-Habitat, ITC and IRMCT.",
+    covers:
+      "The Secretariat with UNEP, UNODC, UN-Habitat, the International Trade Centre and the Residual Mechanism for Criminal Tribunals.",
     notes: [
       "overview-2025-apportionments",
       "itc-estimate",
@@ -121,7 +122,7 @@ export const CHARTS = {
     title: "Peacekeeping budget",
     dataset: "pk-budget",
     basis: "Budget documents: proposed, approved and expenditure.",
-    covers: "Peacekeeping missions, support offices and the support account.",
+    covers: "Peacekeeping missions and their central support costs.",
     notes: ["fiscal-year-july-june", "untso-unmogip", "nominal-usd"],
   },
   "peacekeeping-contributors": {

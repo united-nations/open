@@ -8,7 +8,7 @@ question: "How much does the whole UN cost? Why is there no single number?"
 datasets: [ceb-finance]
 charts: [entities-treemap, functions-chart]
 aliases: [total, whole UN, system total, double counting, 66 billion]
-short: "In 2024, the organizations that report to CEB had total expenses of $66.0bn. This is a gross figure; money passed between UN organizations is counted twice."
+short: "In 2024, the UN system organizations that report their finances together had total expenses of $66.0bn, a gross figure that counts money passed between them twice."
 see:
   - { label: "Organizations", href: "/system/organizations/" }
 uses: [ceb-gross-totals, ceb-coverage-by-year, world-bank-imf-excluded]
@@ -16,9 +16,9 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-In 2024, the UN system organizations that report to CEB had total expenses of **$66.0bn** (48 reporting entities; the Secretariat reports as two). This is the nearest thing to one total. For 2025 the total is $64.4bn, but ITC did not report for 2025.
+In 2024, the UN system organizations that report to CEB had total expenses of **$66.0bn** (48 reporting entities; the Secretariat reports as two). This is the nearest thing to one total. For 2025 the total is $64.4bn, but the International Trade Centre did not report for 2025.
 
-It is a gross figure: money that one UN organization gives to another is counted twice. For example, the Secretariat’s Central Emergency Response Fund gives grants to WFP, UNICEF and other agencies, which then spend the money again. The World Bank Group and the IMF are not included.
+It is a gross figure: money that one UN organization gives to another is counted twice. For example, the Secretariat’s Central Emergency Response Fund gives grants to WFP, UNICEF and other agencies, which then use the money again. The World Bank Group and the IMF are not included.
 
 <!-- more -->
 
