@@ -1,0 +1,11 @@
+---
+id: ceb-coverage-by-year
+kind: limitation
+audience: public
+datasets: [ceb-finance]
+aliases: [missing organization, ITC 2025]
+short: "Not every organization reports every year. For example, ITC did not report for 2025, so 2024 is the latest complete year."
+owner: open-data
+last_checked: 2026-12-06
+status: current
+---
