@@ -19,6 +19,8 @@ import {
 } from "@/components/SidebarStackedTrend";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
+import { SecretariatBudgetBreakdown } from "@/components/SecretariatBudgetBreakdown";
+import { Src } from "@/components/sources/Sourced";
 import { loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
@@ -27,6 +29,12 @@ import {
   PRIORITY_AREA_DISPLAY_ORDER,
   priorityAreaColor,
 } from "@/lib/secretariatGroupings";
+import {
+  budgetEstimate,
+  cebPerimeterLine,
+  peacekeepingYearLabel,
+  type AmountRecord,
+} from "@/lib/secretariatPerimeter";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type {
   SecretariatFundingSource,
@@ -46,6 +54,10 @@ interface SecretariatEntitySidebarProps {
   source: SecretariatOverviewData["meta"]["source"];
   selectedPriority: string | null;
   selectionScope?: string;
+  /** The funding sources in `entity` (the treemap pills). */
+  activeFundingSources?: readonly SecretariatFundingSource[];
+  /** The year's overview records of this entity: they say where amounts come from. */
+  records?: readonly AmountRecord[];
   showFundingBreakdown?: boolean;
   onClose: () => void;
 }
@@ -54,6 +66,7 @@ interface DisplayedEntity {
   entity: SecretariatOverviewEntity;
   year: number;
   source: SecretariatOverviewData["meta"]["source"];
+  records: readonly AmountRecord[];
 }
 
 function amountRows(
@@ -84,6 +97,8 @@ export function SecretariatEntitySidebar({
   source,
   selectedPriority,
   selectionScope,
+  activeFundingSources = FUNDING_SOURCES,
+  records = [],
   showFundingBreakdown = true,
   onClose,
 }: SecretariatEntitySidebarProps) {
@@ -91,6 +106,7 @@ export function SecretariatEntitySidebar({
     entity,
     year,
     source,
+    records,
   });
   const [requestedYear, setRequestedYear] = useState<number | null>(null);
   const [yearError, setYearError] = useState<string | null>(null);
@@ -147,6 +163,7 @@ export function SecretariatEntitySidebar({
           entity: match,
           year: requestedYear,
           source: data.meta.source,
+          records: data.records.filter((record) => record.code === match.code),
         });
         setYearError(null);
       })
@@ -279,7 +296,7 @@ export function SecretariatEntitySidebar({
             : !hasTrend
               ? "No multi-year funding-source trend is available."
               : trendIncomplete
-                ? "Some years are unavailable; gaps do not represent zero spending."
+                ? "Some years are unavailable; gaps do not represent zero expenditure."
                 : "Funding-source trend is ready."}
         </p>
       </div>
@@ -288,6 +305,15 @@ export function SecretariatEntitySidebar({
       ? undefined
       : `The published total and funding-source rows differ by ${formatBudget(Math.abs(breakdownDifference))}; the total is shown as published.`,
   };
+
+  const perimeter = cebPerimeterLine(displayed.entity.code);
+  const fiscalYear =
+    displayed.entity.group === "pko"
+      ? `Peacekeeping fiscal year ${peacekeepingYearLabel(displayed.year)} (July to June).`
+      : undefined;
+  const estimate = activeFundingSources.includes("extrabudgetary")
+    ? budgetEstimate(displayed.records, displayed.entity.code)
+    : null;
 
   const notice: FinancialDetailPanelNotice | undefined = yearError
     ? {
@@ -365,6 +391,28 @@ export function SecretariatEntitySidebar({
         notice={notice}
         className="bg-white sm:w-full"
       >
+        {(perimeter || estimate || fiscalYear) && (
+          <ul className="mt-4 space-y-1 text-sm text-gray-600">
+            {fiscalYear && <li>{fiscalYear}</li>}
+            {perimeter && <li>{perimeter}</li>}
+            {estimate && (
+              <li>
+                <span className="font-medium text-gray-800">
+                  Budget estimate:
+                </span>{" "}
+                the extrabudgetary amount,{" "}
+                <Src
+                  kind="data"
+                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · ${estimate.reference}`}
+                >
+                  {formatBudget(estimate.amount)}
+                </Src>
+                , comes from the budget document {estimate.reference}. It is not
+                reported expenditure.
+              </li>
+            )}
+          </ul>
+        )}
         <FinancialPanelSection heading="Priority areas">
           <div className="space-y-3">
             {priorities.map(([label, amount]) => (
@@ -386,6 +434,12 @@ export function SecretariatEntitySidebar({
             ))}
           </div>
         </FinancialPanelSection>
+        <SecretariatBudgetBreakdown
+          code={displayed.entity.code}
+          year={displayed.year}
+          fundingSources={activeFundingSources}
+          expenditureTotal={displayed.entity.total}
+        />
       </FinancialDetailPanel>
     </DetailDrawer>
   );

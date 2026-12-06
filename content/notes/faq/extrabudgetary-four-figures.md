@@ -19,10 +19,10 @@ status: current
 ---
 Each page uses a different source and scope. For 2024:
 
-- **$3.2bn** (UN System pages, voluntary revenue of the UN Secretariat): money that the Secretariat recorded as received in the year.
-- **$3.4bn** (Extrabudgetary page): the expenses of the Secretariat’s trust funds ($3.36bn), from the audited schedules of individual trust funds.
-- **$4.9bn** (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre ($4.91bn).
-- **$9.2bn** (Programme budget page): the budget document’s figure. It includes $6.27bn for UNHCR, UNRWA and UN-Women.
+- **Accounts, $3.2bn** (UN System pages, voluntary revenue of the UN Secretariat): money that the Secretariat recorded as received in the year. It is revenue, not expenses.
+- **Trust fund accounts, $3.4bn** (Extrabudgetary page): the expenses of the Secretariat’s trust funds ($3.36bn), from the audited schedules of individual trust funds.
+- **Expenditure, $4.9bn** (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre ($4.91bn).
+- **Budget report, $9.2bn** (Programme budget page): the budget document’s figure. It includes $6.27bn for UNHCR, UNRWA and UN-Women, and it leaves out CERF and the pooled funds. With “Entities with separate budgets” set to Exclude, it is $2.97bn.
 
 <!-- more -->
 

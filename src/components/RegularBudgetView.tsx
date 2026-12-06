@@ -1,9 +1,11 @@
 "use client";
 import manifest from "../../public/data/manifest.json";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { BudgetTreemap } from "@/components/BudgetTreemap";
+import { ChartAbout } from "@/components/notes/ChartAbout";
 import {
   FundingSourcePills,
   toggleFundingSource,
@@ -14,7 +16,18 @@ import {
   type BudgetFundingSource,
   type PpbGrouping,
 } from "@/lib/budgetGroupings";
+import {
+  SEPARATE_BUDGET_SECTIONS,
+  separateFromSearch,
+  withSeparate,
+  type SeparateBudgets,
+} from "@/lib/separateBudgets";
+import { yearFromSearch } from "@/lib/yearParam";
 import type { BudgetMetricKey } from "@/types";
+
+const SEPARATE_NAMES = Object.values(SEPARATE_BUDGET_SECTIONS).join(", ");
+// The toggle label names them in this order.
+const SEPARATE_LABEL = `Entities with separate budgets (${["UNHCR", "UNRWA", "UN-Women"].join(", ")})`;
 
 const METRICS: Array<{
   key: BudgetMetricKey;
@@ -70,6 +83,45 @@ export function RegularBudgetView() {
   const [metric, setMetric] = useState<BudgetMetricKey>("expenditure");
   const [year, setYear] = useState(manifest.budgetPpb.default);
   const [grouping, setGrouping] = useState<PpbGrouping>("section");
+  const [separate, setSeparate] = useState<SeparateBudgets>("include");
+
+  // ?year= and ?separate= from the URL. A layout effect runs before the
+  // browser paints, so the page does not show the default state first. The
+  // static HTML has the defaults, so reading during render would not hydrate.
+  useLayoutEffect(() => {
+    const search = window.location.search;
+    const linkedYear = yearFromSearch(search, METRIC_YEARS.expenditure);
+    const linkedSeparate = separateFromSearch(search);
+    const nextYear = linkedYear ?? manifest.budgetPpb.default;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one URL read before paint
+    if (linkedYear !== undefined) setYear(linkedYear);
+    if (linkedSeparate === "exclude") {
+      setSeparate("exclude");
+      // The choice shows only with extrabudgetary money, so turn it on.
+      if (fundingSourcesForYear(nextYear).includes("extrabudgetary"))
+        setActive((current) =>
+          current.includes("extrabudgetary")
+            ? current
+            : [...current, "extrabudgetary"],
+        );
+    }
+  }, []);
+
+  // The choice matters only where the chart shows extrabudgetary expenditure.
+  const showSeparate =
+    metric === "expenditure" && active.includes("extrabudgetary");
+  const excludeSeparate = showSeparate && separate === "exclude";
+
+  // The URL shows what the chart shows: no key while the toggle is hidden.
+  useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    const next = withSeparate(
+      `${pathname}${search}${hash}`,
+      excludeSeparate ? "exclude" : "include",
+    );
+    if (next !== `${pathname}${search}${hash}`)
+      window.history.replaceState(window.history.state, "", next);
+  }, [excludeSeparate]);
 
   const selectYear = (nextYear: number) => {
     setYear(nextYear);
@@ -146,6 +198,32 @@ export function RegularBudgetView() {
             setActive((current) => toggleFundingSource(current, source))
           }
         />
+        {showSeparate && (
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-gray-600" aria-hidden="true">
+              {SEPARATE_LABEL}
+            </span>
+            <BinaryToggle
+              variant="segmented"
+              label={SEPARATE_LABEL}
+              options={[
+                { value: "include", label: "Include" },
+                { value: "exclude", label: "Exclude" },
+              ]}
+              value={separate}
+              onValueChange={(value) =>
+                setSeparate(value === "exclude" ? "exclude" : "include")
+              }
+            />
+          </div>
+        )}
+        <ChartAbout chart="programme-budget" year={year}>
+          {showSeparate
+            ? excludeSeparate
+              ? `Leaves out the extrabudgetary expenditure of ${SEPARATE_NAMES}. Their regular-budget grants stay.`
+              : `Includes the extrabudgetary expenditure of ${SEPARATE_NAMES}. Each of them also has its own budget and accounts.`
+            : undefined}
+        </ChartAbout>
       </div>
 
       <BudgetTreemap
@@ -166,6 +244,7 @@ export function RegularBudgetView() {
         headlineFundingSource="regular_budget"
         ppbGrouping={grouping}
         onPpbGroupingChange={setGrouping}
+        excludeSeparateBudgets={excludeSeparate}
       />
     </div>
   );
