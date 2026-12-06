@@ -21,6 +21,10 @@ import {
   outstandingMetricRows,
   type AssessmentFiles,
 } from "@/components/RegularBudgetOutstandingTrendsChart";
+import {
+  EstimateChip,
+  RegularBudgetVintageChart,
+} from "@/components/RegularBudgetVintageChart";
 import { useRegularBudgetOutstanding } from "@/hooks/useRegularBudgetOutstanding";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { loadYearData } from "@/lib/data";
@@ -484,6 +488,17 @@ export function RegularBudgetOutstandingView({
               Select Member States to view the trend.
             </div>
           )}
+        </div>
+        <div className="min-w-0 space-y-3" data-outstanding-vintage-panel>
+          <ChartHeading as="h3">
+            <span className="inline-flex flex-wrap items-baseline gap-2">
+              Outstanding by assessment year
+              <EstimateChip />
+            </span>
+          </ChartHeading>
+          <RegularBudgetVintageChart
+            names={selected.has("all") ? [] : selectedCountries}
+          />
         </div>
       </div>
     </section>

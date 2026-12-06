@@ -172,12 +172,11 @@ def build() -> dict:
                 by_year[row["year"]][vintage] += amount
             for vintage, amount in (row["settled"] or {}).items():
                 settled_by_year[row["year"]][vintage] += amount
-        if any(row["outstanding"] for row in rows):
-            contributors.append({"name": name, "snapshots": [
-                {"year": row["year"], "outstanding": row["outstanding"],
-                 "by_vintage": nonzero(row["by_vintage"]),
-                 "settled_since_previous": nonzero(row["settled"])}
-                for row in rows]})
+        contributors.append({"name": name, "snapshots": [
+            {"year": row["year"], "outstanding": row["outstanding"],
+             "by_vintage": nonzero(row["by_vintage"]),
+             "settled_since_previous": nonzero(row["settled"])}
+            for row in rows]})
 
     snapshots = []
     for year in SNAPSHOT_YEARS:
