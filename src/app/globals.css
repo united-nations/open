@@ -296,9 +296,23 @@ svg[data-map-legend-circle] circle {
   }
 }
 
-html:has([data-detail-drawer]) {
+/* A modal drawer locks page scroll. The side panel does not. */
+html:has([data-detail-drawer-layout="modal"]) {
   overflow: hidden;
   scrollbar-gutter: auto;
+}
+
+/* Side detail panel (DetailDrawer layout "responsive", >= 1024px): the panel
+   is fixed at the inline end and the page narrows beside it, so the selected
+   tile stays visible. Charts measure their containers again. */
+:root {
+  --detail-panel-width: clamp(420px, 32vw, 520px);
+}
+
+@media (min-width: 1024px) {
+  html[data-detail-panel="side"] body {
+    padding-inline-end: var(--detail-panel-width);
+  }
 }
 
 @media (any-pointer: coarse) {
