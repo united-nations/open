@@ -101,7 +101,11 @@ assert.equal(
   staff,
   `${variant}: personnel search targets`,
 );
+const noteBundle = JSON.parse(
+  fs.readFileSync("src/lib/notes/generated/notes.json", "utf8"),
+);
 for (const [note, feature] of Object.entries(profiles.notes)) {
+  if (noteBundle[note]?.kind !== "faq") continue;
   assert.equal(
     searchIndex.records.some((record) => record.id === `faq:${note}`),
     FEATURES[feature],
