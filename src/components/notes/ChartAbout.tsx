@@ -12,6 +12,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { isRouteEnabled } from "@/lib/navigation";
+import { FIGURE_TERMS, FIGURE_TERMS_FAQ, figureTerm } from "@/lib/figureTerms";
 import { chartQuestions, noteShort } from "@/lib/notes/shorts";
 
 export type { ChartId } from "../../../content/charts";
@@ -31,8 +32,13 @@ export interface ChartAboutProps {
 
 /**
  * The one "About this chart" control next to a chart (round-1 plan C1): a
- * chip "Accounts · 2024 ⓘ" that opens the basis, the coverage, up to three
- * notes, related questions, and the method and source links.
+ * chip "Expenditure · 2024 ⓘ".
+ *
+ * For the three Secretariat figures (Accounts, Expenditure, Budget report) a
+ * short definition shows beside the chip, and the popover leads with that
+ * definition and a small table of the three, with a link to the FAQ item on
+ * why they differ (round-2 S3). Notes and related questions are folded away,
+ * so the first view is a few lines, not a page.
  */
 export function ChartAbout({
   chart,
@@ -42,80 +48,138 @@ export function ChartAbout({
 }: ChartAboutProps) {
   const entry = CHARTS[chart];
   const dataset = DATASETS[entry.dataset];
-  const questions = chartQuestions(chart);
+  const term = figureTerm(entry.dataset);
   const showFaq = isRouteEnabled("/about/faq");
   const showMethod = isRouteEnabled("/about");
+  const questions = chartQuestions(chart).filter(
+    (question) => !(term && question.id === FIGURE_TERMS_FAQ),
+  );
+  const more = entry.notes.length + (showFaq ? questions.length : 0);
   return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Chip
-          density="dense"
-          className={className}
-          aria-label={`About this chart: ${dataset.label}${year === undefined ? "" : ` ${year}`}`}
-          data-chart-about={chart}
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+      <Popover>
+        <PopoverTrigger asChild>
+          <Chip
+            density="dense"
+            className={className}
+            aria-label={`About this chart: ${dataset.label}${year === undefined ? "" : ` ${year}`}`}
+            data-chart-about={chart}
+          >
+            <span>
+              {dataset.label}
+              {year !== undefined && ` · ${year}`}
+            </span>
+            <Info className="size-3.5 self-center" aria-hidden="true" />
+          </Chip>
+        </PopoverTrigger>
+        <PopoverContent
+          align="start"
+          className="w-96 max-w-[calc(100vw-2rem)] space-y-3 text-sm leading-relaxed text-gray-700"
         >
-          <span>
-            {dataset.label}
-            {year !== undefined && ` · ${year}`}
-          </span>
-          <Info className="size-3.5 self-center" aria-hidden="true" />
-        </Chip>
-      </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        className="w-80 max-w-[calc(100vw-2rem)] space-y-3 text-sm leading-relaxed text-gray-700"
-      >
-        <p className="font-medium text-gray-900">About this chart</p>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-          <dt className="text-gray-500">Basis</dt>
-          <dd>{entry.basis}</dd>
-          <dt className="text-gray-500">Covers</dt>
-          <dd>{entry.covers}</dd>
-        </dl>
-        {(entry.notes.length > 0 || children) && (
-          <ul className="list-disc space-y-1 pl-4">
-            {children && <li>{children}</li>}
-            {entry.notes.map((id) => (
-              <li key={id}>{noteShort(id)}</li>
-            ))}
-          </ul>
-        )}
-        {showFaq && questions.length > 0 && (
-          <div>
-            <p className="text-gray-500">Related questions</p>
-            <ul className="mt-1 space-y-1">
-              {questions.map((question) => (
-                <li key={question.id}>
-                  <Link
-                    href={`/about/faq/#faq-${question.id}`}
-                    className="text-un-blue-text underline underline-offset-2"
-                  >
-                    {question.question}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <p className="flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-200 pt-2">
-          {showMethod && (
-            <Link
-              href={dataset.method}
+          <p>
+            <span className="font-medium text-gray-900">
+              {term ? term.label : "About this chart"}:
+            </span>{" "}
+            {term ? `${term.definition}.` : entry.basis}
+          </p>
+          <p className="text-gray-600">Covers: {entry.covers}</p>
+          {children && <p>{children}</p>}
+          {term && (
+            <table className="w-full border-collapse text-xs">
+              <caption className="pb-1 text-start text-gray-500">
+                The three Secretariat figures
+              </caption>
+              <tbody>
+                {FIGURE_TERMS.map((row) => {
+                  const current = row.dataset === term.dataset;
+                  return (
+                    <tr
+                      key={row.dataset}
+                      className={`border-t border-gray-200 align-top ${current ? "bg-gray-50" : ""}`}
+                      aria-current={current ? "true" : undefined}
+                    >
+                      <th
+                        scope="row"
+                        className={`py-1 pe-2 text-start whitespace-nowrap ${current ? "font-semibold text-gray-900" : "font-medium text-gray-700"}`}
+                      >
+                        {row.label}
+                        {current && (
+                          <span className="block font-normal text-gray-500">
+                            this chart
+                          </span>
+                        )}
+                      </th>
+                      <td className="py-1">
+                        {row.counts}
+                        <span className="block text-gray-500">
+                          {row.source}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+          {term && showFaq && (
+            <p>
+              <Link
+                href={`/about/faq/#faq-${FIGURE_TERMS_FAQ}`}
+                className="text-un-blue-text underline underline-offset-2"
+              >
+                Why are there three figures?
+              </Link>
+            </p>
+          )}
+          {more > 0 && (
+            <details className="group">
+              <summary className="cursor-pointer text-gray-500 select-none">
+                More about this chart
+              </summary>
+              {entry.notes.length > 0 && (
+                <ul className="mt-2 list-disc space-y-1 pl-4">
+                  {entry.notes.map((id) => (
+                    <li key={id}>{noteShort(id)}</li>
+                  ))}
+                </ul>
+              )}
+              {showFaq && questions.length > 0 && (
+                <ul className="mt-2 space-y-1">
+                  {questions.map((question) => (
+                    <li key={question.id}>
+                      <Link
+                        href={`/about/faq/#faq-${question.id}`}
+                        className="text-un-blue-text underline underline-offset-2"
+                      >
+                        {question.question}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </details>
+          )}
+          <p className="flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-200 pt-2">
+            {showMethod && (
+              <Link
+                href={dataset.method}
+                className="text-un-blue-text underline underline-offset-2"
+              >
+                Method
+              </Link>
+            )}
+            <a
+              href={dataset.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-un-blue-text underline underline-offset-2"
             >
-              Method
-            </Link>
-          )}
-          <a
-            href={dataset.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-un-blue-text underline underline-offset-2"
-          >
-            Source: {dataset.name}
-          </a>
-        </p>
-      </PopoverContent>
-    </Popover>
+              Source: {dataset.name}
+            </a>
+          </p>
+        </PopoverContent>
+      </Popover>
+      {term && <span className="text-xs text-gray-600">{term.definition}</span>}
+    </span>
   );
 }
