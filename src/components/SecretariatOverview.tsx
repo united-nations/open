@@ -17,6 +17,7 @@ import {
   toggleFundingSource,
 } from "@/components/FundingSourcePills";
 import { SecretariatEntitySidebar } from "@/components/SecretariatEntitySidebar";
+import { ChartAbout } from "@/components/notes/ChartAbout";
 import { YearSlider } from "@/components/YearSlider";
 import {
   clearSidebarHash,
@@ -29,6 +30,7 @@ import {
   type BudgetFundingSource,
 } from "@/lib/budgetGroupings";
 import { priorityAreaColor } from "@/lib/secretariatGroupings";
+import { budgetEstimate, cebPerimeterLine } from "@/lib/secretariatPerimeter";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type {
   Entity,
@@ -129,6 +131,14 @@ export function SecretariatOverview() {
   }, [current, pending, setPending]);
 
   const fundingSet = useMemo(() => new Set(activeFunding), [activeFunding]);
+  const estimates = useMemo(() => {
+    const byCode = new Map<string, { amount: number; reference: string }>();
+    for (const entity of current?.entities ?? []) {
+      const estimate = budgetEstimate(current?.records ?? [], entity.code);
+      if (estimate) byCode.set(entity.code, estimate);
+    }
+    return byCode;
+  }, [current]);
   const openEntity = useCallback((entity: SecretariatOverviewEntity) => {
     setSelectedCode(entity.code);
     replaceToSidebar("secretariat-entity", entity.code);
@@ -305,15 +315,18 @@ export function SecretariatOverview() {
           />
         }
         filterControls={
-          <FundingSourcePills
-            neutral
-            selected={activeFunding}
-            onToggle={(source) =>
-              setActiveFunding((currentSources) =>
-                toggleFundingSource(currentSources, source),
-              )
-            }
-          />
+          <>
+            <FundingSourcePills
+              neutral
+              selected={activeFunding}
+              onToggle={(source) =>
+                setActiveFunding((currentSources) =>
+                  toggleFundingSource(currentSources, source),
+                )
+              }
+            />
+            <ChartAbout chart="secretariat-overview" year={year} />
+          </>
         }
         rows={rows.map((row) => ({
           ...row,
@@ -352,7 +365,9 @@ export function SecretariatOverview() {
                 )}
                 from={`secretariat-overview-${current?.meta.year}.json · records[].amount (sum, filters applied)`}
                 build={() => {
-                  const codes = new Set(signedAmounts.map((item) => item.label));
+                  const codes = new Set(
+                    signedAmounts.map((item) => item.label),
+                  );
                   return secretariatAggregate(
                     `Secretariat expenditure ${current?.meta.year}, as shown`,
                     (current?.records ?? []).filter(
@@ -393,6 +408,23 @@ export function SecretariatOverview() {
                   ? segment.value / leaf.value
                   : undefined,
             }))}
+            notes={(() => {
+              const code = leaf.data?.entity.code ?? "";
+              const perimeter = cebPerimeterLine(code);
+              const estimate =
+                fundingSet.has("extrabudgetary") && estimates.get(code);
+              return perimeter || estimate ? (
+                <>
+                  {perimeter && <p>{perimeter}</p>}
+                  {estimate && (
+                    <p>
+                      Extrabudgetary: budget estimate from {estimate.reference},
+                      not reported expenditure.
+                    </p>
+                  )}
+                </>
+              ) : undefined;
+            })()}
             actionHint="Click to explore details"
           />
         )}
@@ -423,6 +455,10 @@ export function SecretariatOverview() {
               : undefined
           }
           year={year}
+          activeFundingSources={activeFunding}
+          records={current.records.filter(
+            (record) => record.code === selectedEntity.code,
+          )}
           source={current.meta.source}
           selectedPriority={null}
           onClose={() => {
