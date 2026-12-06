@@ -2,6 +2,7 @@ import {
   SiteFooter as UiSiteFooter,
   type FooterLabels,
 } from "@un-eosg/ui/components/site-footer";
+import { isRouteEnabled } from "@/lib/navigation";
 
 const LABELS: FooterLabels = {
   home: "United Nations",
@@ -18,11 +19,22 @@ const LABELS: FooterLabels = {
   },
 };
 
+// The UN-wide "FAQ" link stays; "Questions" is the portal's own FAQ.
+const EXTRA_LINKS = isRouteEnabled("/about/faq")
+  ? [
+      {
+        label: "Questions",
+        href: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/about/faq/`,
+      },
+    ]
+  : [];
+
 export function SiteFooter() {
   return (
     <UiSiteFooter
       locale="en"
       labels={LABELS}
+      extraLinks={EXTRA_LINKS}
       containerClassName="max-w-6xl px-6 md:px-12 lg:px-16"
     />
   );
