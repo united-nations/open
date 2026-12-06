@@ -567,7 +567,7 @@ export function ContributorsTreemap() {
                   ? "Unavailable"
                   : (
                       <SrcAggregate
-                        id={partsId(
+                        partsId={partsId(
                           "ceb-contributors",
                           "treemap",
                           selectedYear,

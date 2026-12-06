@@ -1,5 +1,7 @@
-// Every marked aggregate family: its parts sum to its total, over all data
-// files. A new mismatch fails here, and the overlay shows it in red.
+// Every marked aggregate family: its parts sum to a total that the source
+// states independently (export field, document figure, published total),
+// over all data files. Totals that code derives from the same parts cannot
+// fail and are not tested; the overlay labels them "derived".
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -34,8 +36,11 @@ const yearOf = (file) => Number(file.match(/(\d{4})\.json$/)[1]);
 const tested = new Set();
 function expectSums(family, id, aggregate, failures) {
   tested.add(family);
-  const { ok, difference } = checkParts(aggregate);
-  if (!ok) failures.push(`${id}: ${aggregate.parts.length} parts, difference ${difference}`);
+  const check = checkParts(aggregate);
+  if (check.status === "derived")
+    failures.push(`${id}: no stated total to check against`);
+  else if (check.status !== "ok")
+    failures.push(`${id}: ${aggregate.parts.length} parts, difference ${check.difference}`);
 }
 
 // Children plus the stated eliminations and rounding do not reach these
@@ -65,7 +70,7 @@ test("budget-node: operands, else children, sum to each node", () => {
       if (!aggregate.parts.length) continue; // a leaf with evidence only
       const id = `${file} ${node.id}`;
       if (KNOWN_BUDGET_DIFFERENCES.has(id)) {
-        assert.equal(checkParts(aggregate).ok, false, `${id} now sums; drop it from the list`);
+        assert.equal(checkParts(aggregate).status, "mismatch", `${id} now sums; drop it from the list`);
         known.add(id);
         continue;
       }
@@ -83,6 +88,7 @@ test("budget-node: operands, else children, sum to each node", () => {
           account.code,
           account.amount,
           account.breakdown.map((row) => ({ ...row, references: [row.source] })),
+          { value: account.amount, from: "account amount" },
         ),
         failures,
       );
@@ -156,14 +162,16 @@ test("budget-calculation: complete operand sets sum to the node amount", async (
 
 test("contributor-rows: contributor rows sum to each file's stated total", () => {
   const failures = [];
-  const rows = (file, total, list) =>
+  // The shown total is the sum of rows; the file's meta states it apart.
+  const rows = (file, stated, list) =>
     expectSums(
       "contributor-rows",
       file,
       budgetRowsAggregate(
         file,
-        total,
+        list.reduce((sum, [, amount]) => sum + amount, 0),
         list.map(([label, amount]) => ({ label, amount, references: [] })),
+        { value: stated, from: "meta" },
       ),
       failures,
     );
@@ -194,17 +202,6 @@ test("ceb-entities: revenue by financing instrument sums to the total", () => {
       expectSums("ceb-entities", `${file} ${entity}`, ceb.entityRevenueAggregate(entity, yearOf(file), record), failures);
     }
   }
-  for (const file of files(/^entity-spending-\d{4}\.json$/)) {
-    const rows = json(file);
-    const total = rows.reduce((sum, row) => sum + row.amount, 0);
-    expectSums(
-      "ceb-entities",
-      file,
-      ceb.cebAggregate("entity-spending", yearOf(file), "all", total,
-        rows.map((row) => [row.entity, row.amount, `[entity=${row.entity}].amount`])),
-      failures,
-    );
-  }
   assert.deepEqual(failures, []);
 });
 
@@ -216,6 +213,45 @@ test("ceb-countries: each country total is the sum of its organizations", () => 
   assert.deepEqual(failures, []);
 });
 
+test("ceb-countries: geographic-expenses country rows sum to the country-expenses total", () => {
+  const failures = [];
+  let compared = 0;
+  for (const file of files(/^geographic-expenses-\d{4}\.json$/)) {
+    const year = yearOf(file);
+    const countriesFile = `country-expenses-${year}.json`;
+    if (!fs.existsSync(path.join(DATA, countriesFile))) continue;
+    const totals = new Map(json(countriesFile).map((row) => [row.iso3, row.total]));
+    for (const row of json(file)) {
+      if (row.level !== "country") continue;
+      const stated = totals.get(row.iso3);
+      if (stated === undefined) {
+        failures.push(`${file} ${row.iso3}: not in ${countriesFile}`);
+        continue;
+      }
+      compared++;
+      expectSums(
+        "ceb-countries",
+        `${file} ${row.iso3}`,
+        ceb.cebAggregate(
+          "geographic-expenses",
+          year,
+          row.name,
+          stated,
+          Object.entries(row.entities).map(([entity, amount]) => [
+            entity,
+            amount,
+            `[iso3=${row.iso3}].entities[${JSON.stringify(entity)}]`,
+          ]),
+          { stated: { value: stated, from: `${countriesFile} [iso3=${row.iso3}].total` } },
+        ),
+        failures,
+      );
+    }
+  }
+  assert.ok(compared > 1000, `only ${compared} rows compared`);
+  assert.deepEqual(failures, []);
+});
+
 test("ceb-sdgs: each goal total is the sum of its organizations", () => {
   const failures = [];
   for (const file of files(/^sdg-expenses-\d{4}\.json$/))
@@ -224,17 +260,34 @@ test("ceb-sdgs: each goal total is the sum of its organizations", () => {
   assert.deepEqual(failures, []);
 });
 
-test("ceb-contributors: organization × instrument rows sum to the contributor total", async () => {
-  const { getTotalContributions } = await moduleAt("src/lib/contributors.ts");
+test("ceb-contributors: all contributors of an organization sum to its revenue total", () => {
   const failures = [];
-  for (const file of files(/^donors-\d{4}\.json$/))
+  for (const file of files(/^donors-\d{4}\.json$/)) {
+    const year = yearOf(file);
+    const revenueFile = `entity-revenue-${year}.json`;
+    if (!fs.existsSync(path.join(DATA, revenueFile))) continue;
+    const rows = {};
     for (const [name, donor] of Object.entries(json(file)))
+      for (const [entity, types] of Object.entries(donor.contributions))
+        for (const [type, amount] of Object.entries(types))
+          (rows[entity] ??= []).push([
+            `${name} · ${type}`,
+            amount,
+            `[${JSON.stringify(name)}].contributions[${JSON.stringify(entity)}]`,
+            ceb.donorFiles(donor),
+          ]);
+    for (const [entity, record] of Object.entries(json(revenueFile))) {
+      const parts = rows[entity] ?? [];
       expectSums(
         "ceb-contributors",
-        `${file} ${name}`,
-        ceb.contributorAggregate(yearOf(file), name, donor.contributions, getTotalContributions(donor.contributions)),
+        `${file} ${entity}`,
+        ceb.cebAggregate("donors", year, entity, record.total, parts, {
+          stated: { value: record.total, from: `${revenueFile} [${entity}].total` },
+        }),
         failures,
       );
+    }
+  }
   assert.deepEqual(failures, []);
 });
 
@@ -262,7 +315,11 @@ test("pooled-funds: funds sum to each yearly total", async () => {
       const funds = Object.entries(data.funds)
         .filter(([, fund]) => fund[metric] != null)
         .map(([id, fund]) => ({ id, amount: fund[metric] }));
-      const aggregate = pooledFundsAggregate(data.year, metric, data.snapshotAt, funds, total);
+      const sum = funds.reduce((acc, fund) => acc + fund.amount, 0);
+      const aggregate = pooledFundsAggregate(data.year, metric, data.snapshotAt, funds, sum, {
+        value: total,
+        from: `totals.${metric}`,
+      });
       expectSums("pooled-funds", `${file} ${metric}`, aggregate, failures);
     }
   }
@@ -276,7 +333,10 @@ test("secretariat-records: records sum to the overview total", async () => {
   const failures = [];
   for (const file of files(/^secretariat-overview-\d{4}\.json$/)) {
     const data = json(file);
-    const aggregate = secretariatAggregate(file, data.records, data.meta.total);
+    const aggregate = secretariatAggregate(file, data.records, data.meta.total, {
+      value: data.meta.total,
+      from: "meta.total",
+    });
     for (const part of aggregate.parts)
       assert.match(part.from, /^data\/\S+\.csv row \d+ · /, `${file} ${part.label}`);
     expectSums("secretariat-records", file, aggregate, failures);
@@ -289,6 +349,10 @@ test("secretariat-records: records sum to the overview total", async () => {
           entity.code,
           data.records.filter((record) => record.code === entity.code),
           entity.cells.reduce((sum, cell) => sum + cell.amount, 0),
+          {
+            value: entity.cells.reduce((sum, cell) => sum + cell.amount, 0),
+            from: "entities[].cells",
+          },
         ),
         failures,
       );
@@ -297,26 +361,15 @@ test("secretariat-records: records sum to the overview total", async () => {
   assert.deepEqual(failures, []);
 });
 
-test("series: chart tooltip rows sum to the shown total", async () => {
-  const { seriesAggregate } = await moduleAt("src/lib/sources/seriesSrc.ts");
-  const failures = [];
-  for (const point of json("entity-trends.json").entities.UNDP ?? []) {
-    expectSums(
-      "series",
-      `entity-trends.json UNDP ${point.year}`,
-      seriesAggregate(`UNDP ${point.year}`, [
-        { name: "Revenue", value: point.revenue },
-        { name: "Expenses", value: point.expenses },
-      ], "entity-trends.json"),
-      failures,
-    );
-  }
-  assert.deepEqual(failures, []);
-});
-
 test("every aggregate family has a data test, and every marked id uses one", () => {
   // Runs last: node --test runs tests in file order.
-  assert.deepEqual([...tested].sort(), [...PARTS_FAMILIES].sort());
+  // Families whose totals no source states (chart tooltip sums) are
+  // "derived" in the overlay and have nothing to test against.
+  const DERIVED_ONLY = ["series"];
+  assert.deepEqual(
+    [...tested, ...DERIVED_ONLY].sort(),
+    [...PARTS_FAMILIES].sort(),
+  );
   const used = new Set();
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

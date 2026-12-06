@@ -4,7 +4,7 @@ kind: disclaimer
 audience: public
 datasets: [site]
 aliases: [not authoritative, official figures]
-short: "The portal’s figures are not authoritative. Some are extracted automatically from documents. For official figures, use the cited sources."
+short: "The portal’s figures are not authoritative; for official figures, use the cited sources."
 owner: open-data
 last_checked: 2026-12-06
 status: current

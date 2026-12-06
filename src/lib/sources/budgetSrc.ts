@@ -1,25 +1,26 @@
 /**
  * Sources overlay adapter for Open's document citations (BudgetNodeSource).
  * Signed operands become parts; references without an operand stay evidence.
+ * Everything here runs only inside an aggregate builder, that is, only in
+ * the overlay with ?sources=1.
  */
 import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import { sourcePages, sourcePageUrl } from "@/lib/sourceReferences";
-import { srcAttrs, type SrcAttrs } from "@/lib/sources/attrs";
-import {
-  partsAttrs,
-  type Aggregate,
-  type SourcePart,
-  type SourceReference,
+import type {
+  Aggregate,
+  SourcePart,
+  SourceReference,
+  StatedTotal,
 } from "@/lib/sources/parts";
 import type { BudgetMetricKey, BudgetNode, BudgetNodeSource } from "@/types";
 
-/** "A/81/6 (Sect. 1) p. 12 · (2) Other assessed · Subtotal, 2 · 2025 expenditure" */
+/** "A/81/6 (Sect. 1) PDF p. 12 · (2) Other assessed · Subtotal, 2 · 2025 expenditure" */
 export function budgetSourceFrom(source: BudgetNodeSource): string {
   const pages = sourcePages(source);
   return [
     pages.length
-      ? `${source.symbol} p. ${pages.join(", ")}`
-      : `${source.symbol} (no page)`,
+      ? `${source.symbol} PDF p. ${pages.join(", ")}`
+      : `${source.symbol} (no PDF page)`,
     source.tableTitle,
     source.rowLabel,
     source.columnHeader,
@@ -40,7 +41,7 @@ function budgetSourceLabel(source: BudgetNodeSource): string {
   );
 }
 
-/** Short one-line source for the element that shows a budget figure. */
+/** Short one-line source for a list of citations. */
 export function budgetReferencesFrom(
   references: readonly BudgetNodeSource[],
 ): string {
@@ -59,32 +60,54 @@ function toReference(source: BudgetNodeSource): SourceReference {
   };
 }
 
-/**
- * Parts of a figure that SourceCalculation shows: one part per operand in
- * `currency`. Without operands, the aggregate has no parts and fails the check.
- */
+/** Operands as parts (CHF at the node's budget rate when `chf` is given). */
+function operandParts(
+  references: readonly BudgetNodeSource[],
+  currency: "USD" | "CHF",
+  chf?: BudgetNode["chf"],
+) {
+  const parts: SourcePart[] = [];
+  const evidence: SourceReference[] = [];
+  for (const source of references) {
+    const operand = source.operand;
+    if (operand?.currency === currency) {
+      parts.push({ ...toReference(source), value: operand.amount });
+    } else if (operand?.currency === "CHF" && currency === "USD" && chf?.amount) {
+      parts.push({
+        ...toReference(source),
+        value: operand.amount * (chf.usdEquivalent / chf.amount),
+        note: `CHF ${operand.amount.toLocaleString("en-US")} at CHF ${chf.chfPerUsd} per USD (${chf.rateSource.symbol})`,
+      });
+    } else evidence.push(toReference(source));
+  }
+  return { parts, evidence };
+}
+
+/** A figure with operands is checked against the exported amount; one without is only cited. */
+function stated(
+  parts: readonly SourcePart[],
+  value: number,
+  from: string,
+): StatedTotal | undefined {
+  return parts.length ? { value, from } : undefined;
+}
+
+/** SourceCalculation: the exported amount and its cited operands in `currency`. */
 export function budgetCalculationAggregate(
   references: readonly BudgetNodeSource[],
   amount: number,
   label: string,
   currency: "USD" | "CHF" = "USD",
 ): Aggregate {
-  const parts: SourcePart[] = [];
-  const evidence: SourceReference[] = [];
-  for (const source of references) {
-    if (source.operand?.currency === currency) {
-      parts.push({
-        ...toReference(source),
-        value: source.operand.amount,
-      });
-    } else evidence.push(toReference(source));
-  }
+  const { parts, evidence } = operandParts(references, currency);
   return {
     label,
     total: amount,
     unit: currency,
     parts,
     references: evidence,
+    from: budgetReferencesFrom(references),
+    stated: stated(parts, amount, "amount in the budget export"),
   };
 }
 
@@ -97,9 +120,10 @@ export function budgetNodeAmount(
 }
 
 /**
- * A budget node as an aggregate of its cited operands. CHF operands become
- * budget-rate USD equivalents with the node's own published conversion.
- * Without operands, the node's children (if given) are the parts.
+ * A budget node as an aggregate of its cited operands, checked against the
+ * node's exported amount. CHF operands become budget-rate USD equivalents.
+ * Without operands, the node's children (if given), plus any eliminations
+ * and rounding the export states, are the parts.
  */
 export function budgetNodeAggregate(
   node: BudgetNode,
@@ -110,21 +134,8 @@ export function budgetNodeAggregate(
   if (total == null) {
     throw new Error(`Budget node ${node.id} has no ${metric} amount`);
   }
-  const parts: SourcePart[] = [];
-  const references: SourceReference[] = [];
-  for (const source of collectBudgetNodeSources(node, metric)) {
-    const operand = source.operand;
-    if (operand?.currency === "USD") {
-      parts.push({ ...toReference(source), value: operand.amount });
-    } else if (operand?.currency === "CHF" && node.chf?.amount) {
-      const rate = node.chf.usdEquivalent / node.chf.amount;
-      parts.push({
-        ...toReference(source),
-        value: operand.amount * rate,
-        note: `CHF ${operand.amount.toLocaleString("en-US")} at CHF ${node.chf.chfPerUsd} per USD (${node.chf.rateSource.symbol})`,
-      });
-    } else references.push(toReference(source));
-  }
+  const references = collectBudgetNodeSources(node, metric);
+  const { parts, evidence } = operandParts(references, "USD", node.chf);
   let note = node.note ?? undefined;
   if (!parts.length && children.length) {
     for (const child of children) {
@@ -167,14 +178,16 @@ export function budgetNodeAggregate(
     total,
     unit: "USD",
     parts,
-    references,
+    references: evidence,
     note,
+    from: budgetReferencesFrom(references),
+    stated: stated(parts, total, `node ${node.id} amount in the budget export`),
   };
 }
 
 /**
- * One funding-source figure of a budget node (BudgetSidebar): its cited
- * operands, with the node's CHF amount as a budget-rate USD part.
+ * One funding-source figure of a budget node: its cited operands, with the
+ * node's CHF amount as a budget-rate USD part, against the exported value.
  */
 export function budgetFundingAggregate(
   node: BudgetNode,
@@ -182,46 +195,26 @@ export function budgetFundingAggregate(
   references: readonly BudgetNodeSource[],
   amount: number,
 ): Aggregate {
-  const parts: SourcePart[] = [];
-  const evidence: SourceReference[] = [];
-  for (const source of references) {
-    const operand = source.operand;
-    if (operand?.currency === "USD") {
-      parts.push({ ...toReference(source), value: operand.amount });
-    } else if (operand?.currency === "CHF" && node.chf?.amount) {
-      parts.push({
-        ...toReference(source),
-        value: operand.amount * (node.chf.usdEquivalent / node.chf.amount),
-        note: `CHF ${operand.amount.toLocaleString("en-US")} at CHF ${node.chf.chfPerUsd} per USD (${node.chf.rateSource.symbol})`,
-      });
-    } else evidence.push(toReference(source));
-  }
+  const { parts, evidence } = operandParts(references, "USD", node.chf);
   return {
     label: `${node.code ? `${node.code} · ` : ""}${node.label} · ${funding}`,
     total: amount,
     unit: "USD",
     parts,
     references: evidence,
+    from: budgetReferencesFrom(references),
+    stated: stated(
+      parts,
+      amount,
+      `node ${node.id} values.${funding} in the budget export`,
+    ),
   };
 }
 
 /**
- * Attributes for a shown budget figure: an aggregate when it has parts
- * (operands, or children), else a plain citation of its references.
+ * A shown total as the sum of listed rows, each with its own citations.
+ * Pass `statedTotal` only when a source states the total independently.
  */
-export function budgetFigureAttrs(
-  id: string,
-  references: readonly BudgetNodeSource[],
-  hasChildren: boolean,
-  build: () => Aggregate,
-): SrcAttrs {
-  const from = budgetReferencesFrom(references);
-  return hasChildren || references.some((source) => source.operand)
-    ? partsAttrs(id, from, build)
-    : srcAttrs("data", from);
-}
-
-/** A shown total as the sum of listed rows, each with its own citations. */
 export function budgetRowsAggregate(
   label: string,
   total: number,
@@ -230,6 +223,7 @@ export function budgetRowsAggregate(
     amount: number;
     references: readonly BudgetNodeSource[];
   }[],
+  statedTotal?: StatedTotal,
 ): Aggregate {
   return {
     label,
@@ -244,5 +238,6 @@ export function budgetRowsAggregate(
         url: first ? budgetSourceUrl(first) : undefined,
       };
     }),
+    stated: statedTotal,
   };
 }

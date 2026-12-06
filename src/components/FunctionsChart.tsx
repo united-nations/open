@@ -102,7 +102,7 @@ export function FunctionsChart() {
             label: "Total expenditure",
             value: (
               <SrcAggregate
-                id={partsId("ceb-functions", row.year)}
+                partsId={partsId("ceb-functions", row.year)}
                 from={cebFrom("function-expenses", row.year, `data[year=${row.year}].total`)}
                 build={() => functionsAggregate(row)}
               >

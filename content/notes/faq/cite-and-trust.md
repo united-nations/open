@@ -7,7 +7,7 @@ rank: 1
 question: "The portal says its figures are “not authoritative”. Can I use and cite them?"
 datasets: [site]
 aliases: [cite, citation, not authoritative, reuse, official]
-short: "Yes. Every figure comes from a public UN source, which each page names. Cite the original document and say that you found it through the UN Transparency Portal."
+short: "Yes: cite the original document, which each page names, and say that you found it through the UN Transparency Portal."
 uses: [disclaimer, how-to-cite]
 owner: open-data
 last_checked: 2026-12-06

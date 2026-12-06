@@ -8,7 +8,7 @@ question: "What is the difference between the “UN System” and the “UN Secr
 datasets: [ceb-finance, ppb]
 charts: [entities-treemap]
 aliases: [UN System, UN Secretariat, the UN, UN budget]
-short: "The UN System is the family of UN organizations, such as UNICEF, WFP and WHO. The UN Secretariat is one of them. News about “the UN budget” usually means its regular budget."
+short: "The UN System is the family of UN organizations, and the UN Secretariat is one of them; news about “the UN budget” usually means the Secretariat’s regular budget."
 see:
   - { label: "UN System", href: "/system/" }
   - { label: "UN Secretariat", href: "/secretariat/" }

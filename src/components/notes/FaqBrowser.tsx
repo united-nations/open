@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { SectionHeading } from "@/components/ContentHeading";
 import { FaqItem } from "@/components/notes/FaqItem";
 import { faqMatches } from "@/lib/notes/filter";
@@ -26,6 +26,20 @@ export function FaqBrowser({
     [groups, query],
   );
   const count = visible.reduce((sum, group) => sum + group.faqs.length, 0);
+
+  // A #faq-<id> link to a question that the filter hides clears the filter;
+  // the item then mounts and opens itself from the hash.
+  useEffect(() => {
+    const showHashTarget = () => {
+      const id = window.location.hash.replace(/^#faq-/, "");
+      const faq = groups
+        .flatMap((group) => group.faqs)
+        .find((f) => f.id === id);
+      if (faq) setQuery((current) => (faqMatches(faq, current) ? current : ""));
+    };
+    window.addEventListener("hashchange", showHashTarget);
+    return () => window.removeEventListener("hashchange", showHashTarget);
+  }, [groups]);
   return (
     <div>
       <label

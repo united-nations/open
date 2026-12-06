@@ -198,7 +198,7 @@ export function CountrySidebar({
                       ? "Unavailable"
                       : (
                           <SrcAggregate
-                            id={partsId(
+                            partsId={partsId(
                               "ceb-countries",
                               yearCountry.iso3,
                               selectedYear,

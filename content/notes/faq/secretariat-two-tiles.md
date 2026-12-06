@@ -8,7 +8,7 @@ question: "Why is the UN Secretariat shown as two tiles, and where are its depar
 datasets: [ceb-finance, arwo]
 charts: [entities-treemap]
 aliases: [UN Secretariat, Peacekeeping Operations, UN-DPO, departments, special political missions]
-short: "CEB reports the Secretariat as two lines, “UN Secretariat” (with special political missions) and “Peacekeeping Operations”. The Secretariat pages show its departments and missions."
+short: "The shared UN financial statistics report the Secretariat as two lines, and the Secretariat pages show its departments, offices and missions."
 see:
   - { label: "Secretariat overview", href: "/secretariat/" }
 uses: [un-dpo-definition, system-chart-grouping]

@@ -382,7 +382,7 @@ export function PeacekeepingMissionSidebar({
                     }
                   >
                     <SrcAggregate
-                      id={partsId(
+                      partsId={partsId(
                         "budget-node",
                         "pko",
                         metric,
@@ -413,6 +413,12 @@ export function PeacekeepingMissionSidebar({
                                       },
                                     ],
                               ),
+                          {
+                            value: total,
+                            from: account
+                              ? `budget-pko-${metric} · peacekeepingSupplement.accounts[code=${code}].amount`
+                              : `budget-pko-${metric} · mission node amount (costClass total)`,
+                          },
                         )
                       }
                     >

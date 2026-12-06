@@ -6,12 +6,11 @@ import {
   sourcePageUrl,
 } from "@/lib/sourceReferences";
 import type { BudgetNodeSource } from "@/types";
-import { srcAttrs } from "@/lib/sources/attrs";
 import {
   budgetCalculationAggregate,
   budgetSourceFrom,
 } from "@/lib/sources/budgetSrc";
-import { hashKey, partsAttrs, partsId } from "@/lib/sources/parts";
+import { lazySrcAttrs, partsAttrs, partsId } from "@/lib/sources/parts";
 
 export function SourceCalculation({
   references,
@@ -41,16 +40,9 @@ export function SourceCalculation({
       "budget-calculation",
       currency,
       amount,
-      hashKey(
-        JSON.stringify(
-          references.map((source) => [
-            source.sourceCellId ?? source.url,
-            source.operand?.amount,
-          ]),
-        ),
-      ),
+      references.length,
+      references[0]?.sourceCellId ?? references[0]?.url,
     ),
-    `Sum of ${references.length} cited operands`,
     () =>
       budgetCalculationAggregate(
         references,
@@ -66,7 +58,7 @@ export function SourceCalculation({
         <li
           key={index}
           className="grid grid-cols-[1fr_auto] gap-x-3"
-          {...srcAttrs("data", budgetSourceFrom(source))}
+          {...lazySrcAttrs("data", () => budgetSourceFrom(source))}
         >
           <span>
             {source.label}

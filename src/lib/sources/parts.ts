@@ -7,7 +7,12 @@
  * Server-safe: on the server, registerParts() does nothing. Register from the
  * client component that renders the number.
  */
-import { srcAttrs, type SrcAttrs } from "@/lib/sources/attrs";
+import {
+  sourcesOn,
+  srcAttrs,
+  type SrcAttrs,
+  type SrcKind,
+} from "@/lib/sources/attrs";
 
 export type PartsUnit = "USD" | "CHF" | "people" | "count";
 
@@ -28,23 +33,36 @@ export interface SourceReference {
   url?: string;
 }
 
+/** A total stated by a source independently of the parts, to check them against. */
+export interface StatedTotal {
+  value: number;
+  /** Where it is stated: export field, document row, published total. */
+  from: string;
+}
+
 export interface Aggregate {
   /** What the total is, for example "Expenditure 2024, all organizations". */
   label: string;
+  /** The value the page shows. */
   total: number;
   unit: PartsUnit;
   parts: SourcePart[];
-  /** Where the total comes from, if it is stated as such in a source. */
+  /** Where the total comes from (one line). */
   from?: string;
   note?: string;
   references?: SourceReference[];
-  /** Allowed absolute difference between the sum of parts and the total. */
+  /**
+   * The independent total the parts must sum to. Without it, the shown total
+   * is derived from the parts by code and the overlay says so (no check).
+   */
+  stated?: StatedTotal;
+  /** Allowed absolute difference between the sum of parts and the stated total. */
   tolerance?: number;
 }
 
 /**
- * Families of marked aggregates. Each family has a data test
- * (src/lib/tests/sourceParts.test.mjs) that its parts sum to its total.
+ * Families of marked aggregates. Each family with stated totals has a data
+ * test (src/lib/tests/sourceParts.test.mjs) against those totals.
  */
 export const PARTS_FAMILIES = [
   "budget-node",
@@ -70,71 +88,117 @@ export function partsId(
   return [family, ...keys.map((key) => String(key ?? "-"))].join(":");
 }
 
-/** Short stable key (FNV-1a) for ids built from long content. */
-export function hashKey(value: string): string {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < value.length; index++) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return (hash >>> 0).toString(36);
-}
-
 export const DEFAULT_TOLERANCE = 0.005;
 
 /** For exports whose values and total are each rounded to cents. */
 export function centsTolerance(parts: number): number {
   return DEFAULT_TOLERANCE * (parts + 1) + 1e-6;
 }
+
+/**
+ * True only in the browser with ?sources=1. Everything that costs work
+ * (registration, citation strings, source lists) waits for it.
+ */
+export function sourcesEnabled(): boolean {
+  return (
+    typeof window !== "undefined" && sourcesOn(window.location.search)
+  );
+}
+
 const MAX_ENTRIES = 5000;
 const registry = new Map<string, () => Aggregate>();
+const listeners = new Set<() => void>();
+let version = 0;
+let notifying = false;
 
-/** Stores a builder; it runs only when the overlay reads the id. */
+/** Overlay subscription: called (batched) after builders change. */
+export function subscribeParts(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function partsVersion(): number {
+  return version;
+}
+
+/**
+ * Stores a builder; it runs only when the overlay reads the id. A no-op
+ * unless sourcesEnabled(): visitors pay nothing.
+ */
 export function registerParts(id: string, build: () => Aggregate): void {
-  if (typeof window === "undefined") return;
+  if (!sourcesEnabled()) return;
   registry.delete(id);
   registry.set(id, build);
   if (registry.size > MAX_ENTRIES) {
     registry.delete(registry.keys().next().value!);
   }
+  version++;
+  if (notifying) return;
+  notifying = true;
+  queueMicrotask(() => {
+    notifying = false;
+    listeners.forEach((listener) => listener());
+  });
+}
+
+export function hasParts(id: string): boolean {
+  return registry.has(id);
 }
 
 export function readParts(id: string): Aggregate | undefined {
   return registry.get(id)?.();
 }
 
-export function checkParts(aggregate: Aggregate) {
+export type PartsCheck =
+  | { status: "derived"; sum: number }
+  | { status: "ok" | "mismatch"; sum: number; difference: number };
+
+/**
+ * Compares the sum of the parts with the stated total. Without a stated
+ * total the check cannot fail, so it reports "derived" instead of a pass.
+ */
+export function checkParts(aggregate: Aggregate): PartsCheck {
   const sum = aggregate.parts.reduce((total, part) => total + part.value, 0);
-  const difference = sum - aggregate.total;
+  if (!aggregate.stated) return { status: "derived", sum };
+  const difference = sum - aggregate.stated.value;
   const tolerance = aggregate.tolerance ?? DEFAULT_TOLERANCE;
-  return {
-    sum,
-    difference,
-    ok:
-      Math.abs(difference) <= tolerance &&
-      (aggregate.parts.length > 0 || aggregate.total === 0),
-  };
+  const ok =
+    Math.abs(difference) <= tolerance &&
+    (aggregate.parts.length > 0 || aggregate.stated.value === 0);
+  return { status: ok ? "ok" : "mismatch", sum, difference };
 }
 
-/** Throws when the parts do not sum to the total. */
+/** Throws when the parts do not sum to the stated total, or none is stated. */
 export function assertParts(id: string, aggregate: Aggregate): void {
-  const { sum, difference, ok } = checkParts(aggregate);
-  if (!ok) {
+  const check = checkParts(aggregate);
+  if (check.status !== "ok") {
     throw new Error(
-      `Parts of ${id} (${aggregate.label}) sum to ${sum}, total is ${aggregate.total} (difference ${difference}, ${aggregate.parts.length} parts)`,
+      check.status === "derived"
+        ? `Parts of ${id} (${aggregate.label}) have no stated total to check`
+        : `Parts of ${id} (${aggregate.label}) sum to ${check.sum}, stated total is ${aggregate.stated!.value} (difference ${check.difference}, ${aggregate.parts.length} parts)`,
     );
   }
 }
 
 /**
  * Registers the parts and returns the attributes for the element that shows
- * the total. `from` is the one-line source of the total.
+ * the total. Cheap and the same in every case (no hydration difference);
+ * the builder and its citation strings run only in the overlay.
  */
-export function partsAttrs(
-  id: string,
-  from: string,
-  build: () => Aggregate,
-): SrcAttrs {
+export function partsAttrs(id: string, build: () => Aggregate): SrcAttrs {
   registerParts(id, build);
-  return { ...srcAttrs("data", from), "data-src-parts": id };
+  return { "data-src-kind": "data", "data-src-parts": id };
+}
+
+/**
+ * srcAttrs whose citation string is built only with ?sources=1. Use it only
+ * for elements that are not in the server HTML (tooltips, opened panels),
+ * or the attributes would differ at hydration.
+ */
+export function lazySrcAttrs(
+  kind: SrcKind,
+  from: () => string,
+  note?: () => string | undefined,
+): SrcAttrs | Record<string, never> {
+  return sourcesEnabled() ? srcAttrs(kind, from(), note?.()) : {};
 }

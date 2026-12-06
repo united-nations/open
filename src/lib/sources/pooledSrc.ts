@@ -2,7 +2,7 @@
  * Sources overlay adapter for the pooled funds snapshot of the MPTF Office
  * Gateway (pooled-funds-<year>.json): a total as the sum of its funds.
  */
-import type { Aggregate } from "@/lib/sources/parts";
+import type { Aggregate, StatedTotal } from "@/lib/sources/parts";
 
 export const MPTF_SOURCE = "https://mptf.undp.org";
 
@@ -12,6 +12,7 @@ export function pooledFundsAggregate(
   snapshotAt: string,
   funds: readonly { id: string; name?: string; amount: number }[],
   total: number,
+  stated?: StatedTotal,
 ): Aggregate {
   return {
     label: `Pooled funds ${metric} ${year}`,
@@ -24,5 +25,6 @@ export function pooledFundsAggregate(
       url: MPTF_SOURCE,
     })),
     from: `MPTF Office Gateway snapshot ${snapshotAt}`,
+    stated,
   };
 }

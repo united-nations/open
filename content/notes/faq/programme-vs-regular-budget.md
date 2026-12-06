@@ -7,8 +7,8 @@ rank: 1
 question: "Is the “programme budget” the same as the “regular budget”?"
 datasets: [ppb, rb-assessments]
 charts: [programme-budget, rb-contributors]
-aliases: [programme budget, regular budget, PPB]
-short: "Yes. The regular budget is the budget that all Member States pay through assessments. The programme budget is the document that presents it by programme."
+aliases: [programme budget, regular budget, budget document]
+short: "Yes: the regular budget is what all Member States pay through assessments, and the programme budget is the document that presents it."
 see:
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }
 uses: [regular-budget-definition]

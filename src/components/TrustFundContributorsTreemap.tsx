@@ -303,7 +303,7 @@ export function TrustFundContributorsTreemap({
                     }
                   >
                     <SrcAggregate
-                      id={partsId(
+                      partsId={partsId(
                         "contributor-rows",
                         "trust-funds",
                         data.meta.year,
@@ -320,6 +320,12 @@ export function TrustFundContributorsTreemap({
                             amount: flow.amount_usd,
                             references: flow.supportingSources ?? [],
                           })),
+                          !query.trim() && !hiddenGroups.length
+                            ? {
+                                value: data.meta.contributor_total_usd,
+                                from: `trust-fund-contributors-${data.meta.year}.json · meta.contributor_total_usd`,
+                              }
+                            : undefined,
                         )
                       }
                     >

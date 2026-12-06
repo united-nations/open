@@ -12,10 +12,9 @@ import { ExpandableText } from "@/components/ExpandableText";
 
 import { Fragment, useEffect, useId, useMemo, useState } from "react";
 import {
-  budgetFigureAttrs,
   budgetNodeAggregate,
 } from "@/lib/sources/budgetSrc";
-import { partsId } from "@/lib/sources/parts";
+import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -35,10 +34,7 @@ import {
 import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { useContributorSidebarYear } from "@/hooks/useContributorSidebarYear";
-import {
-  collectBudgetHierarchySources,
-  collectBudgetNodeSources,
-} from "@/lib/budgetSourceCollection";
+import { collectBudgetHierarchySources } from "@/lib/budgetSourceCollection";
 import { sourcePageUrl } from "@/lib/sourceReferences";
 import {
   findTrustFundYearNode,
@@ -642,10 +638,8 @@ export function TrustFundSidebar({
                     <span
                       tabIndex={0}
                       className="cursor-help underline decoration-dotted underline-offset-4"
-                      {...budgetFigureAttrs(
+                      {...partsAttrs(
                         partsId("budget-node", "trust-funds", node.id, node.amount),
-                        collectBudgetNodeSources(node),
-                        (childrenByParent[node.id]?.length ?? 0) > 0,
                         () =>
                           budgetNodeAggregate(
                             node,

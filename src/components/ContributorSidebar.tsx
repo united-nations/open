@@ -343,7 +343,7 @@ export function ContributorSidebar({
                   label="Contributions"
                   value={
                     <SrcAggregate
-                      id={partsId(
+                      partsId={partsId(
                         "ceb-contributors",
                         displayContributor.name,
                         selectedYear,
@@ -356,7 +356,7 @@ export function ContributorSidebar({
                       build={() =>
                         contributorAggregate(
                           selectedYear,
-                          displayContributor.name,
+                          displayContributor,
                           displayContributor.contributions,
                           totalContributions,
                         )

@@ -169,6 +169,7 @@ function PageMethodologyLink({
           data-extraction-disclaimer={extracted ? "" : undefined}
         >
           {sources && `${sources} `}
+          {extracted && `${getNote("extraction-notice").short} `}
           {getNote("disclaimer").short}
         </p>
       )}
@@ -224,7 +225,7 @@ export function CebMethodologyLink({
     ...(uninfo && SHOW_UNINFO ? ["UNINFO"] : []),
   ]);
   const sources = extractedOutstanding
-    ? "Assessments and payments come from CEB Financial Statistics. Outstanding balances were extracted automatically from CEB’s financial-situation reports."
+    ? "Assessments and payments come from CEB Financial Statistics; outstanding balances come from CEB’s financial-situation reports."
     : `This page uses data from ${datasets}.`;
   const block = (page: PageId) => (
     <PageMethodologyLink

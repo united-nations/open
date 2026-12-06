@@ -382,7 +382,7 @@ export function CountryMap({
                       );
                       return (
                         <SrcAggregate
-                          id={partsId(
+                          partsId={partsId(
                             "ceb-countries",
                             "map",
                             selectedYear,

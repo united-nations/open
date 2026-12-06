@@ -334,7 +334,7 @@ export function RegularBudgetContributorsTreemap() {
                     }
                   >
                     <SrcAggregate
-                      id={partsId(
+                      partsId={partsId(
                         "contributor-rows",
                         "regular-budget",
                         data.meta.year,
@@ -351,6 +351,12 @@ export function RegularBudgetContributorsTreemap() {
                             amount: item.assessment_amount,
                             references: regularBudgetAssessmentSources(item, data),
                           })),
+                          !searchQuery.trim() && !hiddenGroups.length
+                            ? {
+                                value: data.meta.assessment_total,
+                                from: `regular-budget-contributors-${data.meta.year}.json · meta.assessment_total`,
+                              }
+                            : undefined,
                         )
                       }
                     >
