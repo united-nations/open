@@ -102,11 +102,3 @@ export const DEFAULT_SCOPE_CAUSE =
 export function scopeCause(code: string): string {
   return SCOPE_CAUSES[code] ?? DEFAULT_SCOPE_CAUSE;
 }
-
-/**
- * Peacekeeping years run from July to June. The overview and CEB label the
- * year that ends on 30 June with its calendar year: 2024 is 2023/24.
- */
-export function peacekeepingYearLabel(year: number): string {
-  return `${year - 1}/${String(year % 100).padStart(2, "0")}`;
-}

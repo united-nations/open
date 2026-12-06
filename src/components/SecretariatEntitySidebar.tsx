@@ -32,9 +32,9 @@ import {
 import {
   budgetEstimate,
   cebPerimeterLine,
-  peacekeepingYearLabel,
   type AmountRecord,
 } from "@/lib/secretariatPerimeter";
+import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type {
   SecretariatFundingSource,
@@ -309,7 +309,7 @@ export function SecretariatEntitySidebar({
   const perimeter = cebPerimeterLine(displayed.entity.code);
   const fiscalYear =
     displayed.entity.group === "pko"
-      ? `Peacekeeping fiscal year ${peacekeepingYearLabel(displayed.year)} (July to June).`
+      ? `Peacekeeping fiscal year ${fiscalYearFromEnd(displayed.year).label} (July to June).`
       : undefined;
   const estimate = activeFundingSources.includes("extrabudgetary")
     ? budgetEstimate(displayed.records, displayed.entity.code)

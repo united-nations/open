@@ -2,6 +2,7 @@
 
 import bridge from "../../data/secretariat-ceb-bridge-2024.json";
 import { Src } from "@/components/sources/Sourced";
+import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 
 const BRIDGE_FILE = "data/secretariat-ceb-bridge-2024.json";
 
@@ -140,7 +141,7 @@ export default function SecretariatFigureBridge() {
         <p className="text-gray-600">
           From the Accounts (CEB) to Expenditure (Secretariat overview). {unit}.
           The bridge is for {year} only, the latest year with all inputs.
-          Peacekeeping is the fiscal year 2023/24.
+          Peacekeeping is the fiscal year {fiscalYearFromEnd(year).label}.
         </p>
       </div>
 

@@ -9,7 +9,8 @@ import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
 import { isRouteEnabled } from "@/lib/navigation";
 import { SEPARATE_BUDGET_SECTIONS } from "@/lib/separateBudgets";
-import { peacekeepingYearLabel, scopeCause } from "@/lib/secretariatPerimeter";
+import { fiscalYearFromEnd } from "@/lib/fiscalYears";
+import { scopeCause } from "@/lib/secretariatPerimeter";
 import { linkWithYear } from "@/lib/yearParam";
 import {
   budgetBreakdown,
@@ -33,7 +34,7 @@ const FAQ_HREF = "/about/faq/#faq-secretariat-three-totals";
 
 const REASONS: Record<string, ((year: number) => string) | null> = {
   peacekeeping: (year) =>
-    `Peacekeeping budgets cover this entity (fiscal year ${peacekeepingYearLabel(year)}). The programme budget does not show it.`,
+    `Peacekeeping budgets cover this entity (fiscal year ${fiscalYearFromEnd(year).label}). The programme budget does not show it.`,
   "no-unit": () =>
     "The programme budget does not show this entity as a budget unit.",
   unallocated: null,

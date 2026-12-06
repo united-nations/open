@@ -30,11 +30,8 @@ import {
   type BudgetFundingSource,
 } from "@/lib/budgetGroupings";
 import { priorityAreaColor } from "@/lib/secretariatGroupings";
-import {
-  budgetEstimate,
-  cebPerimeterLine,
-  peacekeepingYearLabel,
-} from "@/lib/secretariatPerimeter";
+import { budgetEstimate, cebPerimeterLine } from "@/lib/secretariatPerimeter";
+import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { yearFromSearch } from "@/lib/yearParam";
 import type {
@@ -433,7 +430,7 @@ export function SecretariatOverview() {
               const perimeter =
                 cebPerimeterLine(code) ??
                 (leaf.data?.entity.group === "pko"
-                  ? `Peacekeeping fiscal year ${peacekeepingYearLabel(year)}.`
+                  ? `Peacekeeping fiscal year ${fiscalYearFromEnd(year).label}.`
                   : undefined);
               const estimate =
                 fundingSet.has("extrabudgetary") && estimates.get(code);
