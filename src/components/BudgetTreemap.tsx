@@ -108,6 +108,7 @@ import {
   type PpbGrouping,
   type PkoLens,
 } from "@/lib/budgetGroupings";
+import { withoutSeparateBudgets } from "@/lib/separateBudgets";
 import {
   BAND_PALETTE,
   budgetPartStyles,
@@ -756,6 +757,8 @@ interface BudgetTreemapProps {
   ppbGrouping?: PpbGrouping;
   /** Changes the Programme Budget leaf display without changing its section hierarchy. */
   onPpbGroupingChange?: (grouping: PpbGrouping) => void;
+  /** Programme budget: leave out the XB of the entities with separate budgets (s.17, 25, 26). */
+  excludeSeparateBudgets?: boolean;
 }
 
 export function BudgetTreemap({
@@ -772,6 +775,7 @@ export function BudgetTreemap({
   trustFundLevel = "entity",
   ppbGrouping = "section",
   onPpbGroupingChange,
+  excludeSeparateBudgets = false,
 }: BudgetTreemapProps) {
   const yearRanges = useYearRanges();
   const isAudited = dataset.startsWith("budget-audited-");
@@ -797,9 +801,23 @@ export function BudgetTreemap({
   const [internalYear, setInternalYear] = useState<number>(range.default);
   const year = selectedYear ?? internalYear;
   const years = availableYears ?? range.years;
-  const [data, setData] = useState<BudgetData | null>(null);
+  const [loadedData, setData] = useState<BudgetData | null>(null);
   // The year before, for the change figures beside the band names.
-  const [previous, setPrevious] = useState<BudgetData | null>(null);
+  const [loadedPrevious, setPrevious] = useState<BudgetData | null>(null);
+  const data = useMemo(
+    () =>
+      loadedData && excludeSeparateBudgets && isAlignedPpb
+        ? withoutSeparateBudgets(loadedData)
+        : loadedData,
+    [excludeSeparateBudgets, isAlignedPpb, loadedData],
+  );
+  const previous = useMemo(
+    () =>
+      loadedPrevious && excludeSeparateBudgets && isAlignedPpb
+        ? withoutSeparateBudgets(loadedPrevious)
+        : loadedPrevious,
+    [excludeSeparateBudgets, isAlignedPpb, loadedPrevious],
+  );
   const [lens, setLens] = useState<PkoLens>("mission");
   const [hovered, setHovered] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -2119,17 +2137,27 @@ export function BudgetTreemap({
                   tabIndex={0}
                   className="cursor-help"
                   {...partsAttrs(
-                    partsId("budget-node", "trust-fund-view", year, searchQuery, total),
+                    partsId(
+                      "budget-node",
+                      "trust-fund-view",
+                      year,
+                      searchQuery,
+                      total,
+                    ),
                     "Sum of the fund expenses in this view",
                     () =>
                       budgetRowsAggregate(
                         `Trust fund expenditure ${year}`,
                         total,
-                        accountingNodes.filter(matchesAccountingNode).map((node) => ({
-                          label: node.code ? `${node.code} · ${node.label}` : node.label,
-                          amount: node.amount,
-                          references: collectBudgetNodeSources(node),
-                        })),
+                        accountingNodes
+                          .filter(matchesAccountingNode)
+                          .map((node) => ({
+                            label: node.code
+                              ? `${node.code} · ${node.label}`
+                              : node.label,
+                            amount: node.amount,
+                            references: collectBudgetNodeSources(node),
+                          })),
                       ),
                   )}
                 >
@@ -2292,10 +2320,18 @@ export function BudgetTreemap({
                 ? {}
                 : !query && root
                   ? budgetFigureAttrs(
-                      partsId("budget-calculation", "ppb-view", metric, year, source, amount),
+                      partsId(
+                        "budget-calculation",
+                        "ppb-view",
+                        metric,
+                        year,
+                        source,
+                        amount,
+                      ),
                       evidence,
                       false,
-                      () => budgetFundingAggregate(root, source, evidence, amount),
+                      () =>
+                        budgetFundingAggregate(root, source, evidence, amount),
                     )
                   : srcAttrs(
                       "data",

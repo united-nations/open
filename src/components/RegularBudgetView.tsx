@@ -1,9 +1,11 @@
 "use client";
 import manifest from "../../public/data/manifest.json";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { BudgetTreemap } from "@/components/BudgetTreemap";
+import { ChartAbout } from "@/components/notes/ChartAbout";
 import {
   FundingSourcePills,
   toggleFundingSource,
@@ -14,7 +16,15 @@ import {
   type BudgetFundingSource,
   type PpbGrouping,
 } from "@/lib/budgetGroupings";
+import {
+  SEPARATE_BUDGET_SECTIONS,
+  separateFromSearch,
+  withSeparate,
+  type SeparateBudgets,
+} from "@/lib/separateBudgets";
 import type { BudgetMetricKey } from "@/types";
+
+const SEPARATE_NAMES = Object.values(SEPARATE_BUDGET_SECTIONS).join(", ");
 
 const METRICS: Array<{
   key: BudgetMetricKey;
@@ -70,6 +80,28 @@ export function RegularBudgetView() {
   const [metric, setMetric] = useState<BudgetMetricKey>("expenditure");
   const [year, setYear] = useState(manifest.budgetPpb.default);
   const [grouping, setGrouping] = useState<PpbGrouping>("section");
+  const [separate, setSeparate] = useState<SeparateBudgets>("include");
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() =>
+      setSeparate(separateFromSearch(window.location.search)),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const chooseSeparate = (value: SeparateBudgets) => {
+    setSeparate(value);
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState(
+      window.history.state,
+      "",
+      withSeparate(`${pathname}${search}${hash}`, value),
+    );
+  };
+  // The choice matters only where the chart shows extrabudgetary expenditure.
+  const showSeparate =
+    metric === "expenditure" && active.includes("extrabudgetary");
+  const excludeSeparate = showSeparate && separate === "exclude";
 
   const selectYear = (nextYear: number) => {
     setYear(nextYear);
@@ -146,6 +178,32 @@ export function RegularBudgetView() {
             setActive((current) => toggleFundingSource(current, source))
           }
         />
+        {showSeparate && (
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-gray-600" aria-hidden="true">
+              Entities with separate budgets
+            </span>
+            <BinaryToggle
+              variant="segmented"
+              label="Entities with separate budgets"
+              options={[
+                { value: "include", label: "Include" },
+                { value: "exclude", label: "Exclude" },
+              ]}
+              value={separate}
+              onValueChange={(value) =>
+                chooseSeparate(value === "exclude" ? "exclude" : "include")
+              }
+            />
+          </div>
+        )}
+        <ChartAbout chart="programme-budget" year={year}>
+          {showSeparate
+            ? excludeSeparate
+              ? `Leaves out the extrabudgetary expenditure of ${SEPARATE_NAMES}. Their regular-budget grants stay.`
+              : `Includes the extrabudgetary expenditure of ${SEPARATE_NAMES}. Each of them also has its own budget and accounts.`
+            : undefined}
+        </ChartAbout>
       </div>
 
       <BudgetTreemap
@@ -166,6 +224,7 @@ export function RegularBudgetView() {
         headlineFundingSource="regular_budget"
         ppbGrouping={grouping}
         onPpbGroupingChange={setGrouping}
+        excludeSeparateBudgets={excludeSeparate}
       />
     </div>
   );
