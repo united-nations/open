@@ -119,33 +119,33 @@ export function SecretariatFlows() {
                     pending && current
                       ? `Total expenditure · ${current.meta.year}`
                       : "Total expenditure",
-                  value: current
-                    ? (
-                        <SrcAggregate
-                          partsId={partsId(
-                            "secretariat-records",
-                            "flows",
-                            current.meta.year,
-                          )}
-                          from={`secretariat-overview-${current.meta.year}.json · records[].amount (sum) · ${current.meta.source.label}`}
-                          build={() =>
-                            secretariatAggregate(
-                              `Secretariat expenditure ${current.meta.year}`,
-                              current.records,
-                              total,
-                              {
-                                value: current.meta.total,
-                                from: `secretariat-overview-${current.meta.year}.json · meta.total`,
-                              },
-                            )
-                          }
-                        >
-                          {formatBudget(total)}
-                        </SrcAggregate>
-                      )
-                    : error
-                      ? "Unavailable"
-                      : "Loading…",
+                  value: current ? (
+                    <SrcAggregate
+                      partsId={partsId(
+                        "secretariat-records",
+                        "flows",
+                        current.meta.year,
+                      )}
+                      from={`secretariat-overview-${current.meta.year}.json · records[].amount (sum) · ${current.meta.source.label}`}
+                      build={() =>
+                        secretariatAggregate(
+                          `Secretariat expenditure ${current.meta.year}`,
+                          current.records,
+                          total,
+                          {
+                            value: current.meta.total,
+                            from: `secretariat-overview-${current.meta.year}.json · meta.total`,
+                          },
+                        )
+                      }
+                    >
+                      {formatBudget(total)}
+                    </SrcAggregate>
+                  ) : error ? (
+                    "Unavailable"
+                  ) : (
+                    "Loading…"
+                  ),
                 },
               ]}
             />

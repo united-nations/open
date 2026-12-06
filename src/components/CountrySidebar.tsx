@@ -192,29 +192,27 @@ export function CountrySidebar({
               <FinancialPanelTotalRow
                 label="Total expenditure"
                 value={
-                  loadingYear
-                    ? "Loading…"
-                    : yearError || yearCountry === null
-                      ? "Unavailable"
-                      : (
-                          <SrcAggregate
-                            partsId={partsId(
-                              "ceb-countries",
-                              yearCountry.iso3,
-                              selectedYear,
-                            )}
-                            from={cebFrom(
-                              "country-expenses",
-                              selectedYear,
-                              `[iso3=${yearCountry.iso3}].total`,
-                            )}
-                            build={() =>
-                              countryAggregate(selectedYear, yearCountry)
-                            }
-                          >
-                            {formatBudget(yearCountry.total)}
-                          </SrcAggregate>
-                        )
+                  loadingYear ? (
+                    "Loading…"
+                  ) : yearError || yearCountry === null ? (
+                    "Unavailable"
+                  ) : (
+                    <SrcAggregate
+                      partsId={partsId(
+                        "ceb-countries",
+                        yearCountry.iso3,
+                        selectedYear,
+                      )}
+                      from={cebFrom(
+                        "country-expenses",
+                        selectedYear,
+                        `[iso3=${yearCountry.iso3}].total`,
+                      )}
+                      build={() => countryAggregate(selectedYear, yearCountry)}
+                    >
+                      {formatBudget(yearCountry.total)}
+                    </SrcAggregate>
+                  )
                 }
               />
               <FinancialPanelTotalRow

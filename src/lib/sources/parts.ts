@@ -100,9 +100,7 @@ export function centsTolerance(parts: number): number {
  * (registration, citation strings, source lists) waits for it.
  */
 export function sourcesEnabled(): boolean {
-  return (
-    typeof window !== "undefined" && sourcesOn(window.location.search)
-  );
+  return typeof window !== "undefined" && sourcesOn(window.location.search);
 }
 
 const MAX_ENTRIES = 5000;

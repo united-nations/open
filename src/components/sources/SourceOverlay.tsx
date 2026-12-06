@@ -89,8 +89,7 @@ function pointerlessAt(x: number, y: number): Element | null {
   for (const wrapper of document.querySelectorAll(POINTERLESS)) {
     for (const el of wrapper.querySelectorAll("[data-src-kind]")) {
       const r = el.getBoundingClientRect();
-      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)
-        return el;
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return el;
     }
   }
   return null;
@@ -114,7 +113,8 @@ export function formatPartsValue(value: number, unit: PartsUnit) {
   const number = value.toLocaleString("en-US", {
     maximumFractionDigits: money ? 2 : 0,
   });
-  if (!money) return UNIT_NAMES[unit] ? `${number} ${UNIT_NAMES[unit]}` : number;
+  if (!money)
+    return UNIT_NAMES[unit] ? `${number} ${UNIT_NAMES[unit]}` : number;
   return `${unit} ${number}`;
 }
 
@@ -149,7 +149,8 @@ function CheckLine({ aggregate }: { aggregate: Aggregate }) {
   return check.status === "ok" ? (
     <div className="ok">
       Parts sum to the stated total{" "}
-      {formatPartsValue(aggregate.stated!.value, unit)} ({aggregate.stated!.from})
+      {formatPartsValue(aggregate.stated!.value, unit)} (
+      {aggregate.stated!.from})
     </div>
   ) : (
     <div className="bad">
@@ -261,11 +262,14 @@ function CardBody({ el }: { el: Element }) {
     }
     const check = checkParts(aggregate);
     if (check.status === "mismatch") {
-      console.error(`Sources overlay: parts of ${id} do not sum to the stated total`, {
-        stated: aggregate.stated,
-        sum: check.sum,
-        difference: check.difference,
-      });
+      console.error(
+        `Sources overlay: parts of ${id} do not sum to the stated total`,
+        {
+          stated: aggregate.stated,
+          sum: check.sum,
+          difference: check.difference,
+        },
+      );
     }
   }
   const from = el.getAttribute("data-src-from");

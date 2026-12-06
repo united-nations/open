@@ -30,7 +30,8 @@ const files = (pattern) =>
     .readdirSync(DATA)
     .filter((file) => pattern.test(file))
     .sort();
-const json = (file) => JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
+const json = (file) =>
+  JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
 const yearOf = (file) => Number(file.match(/(\d{4})\.json$/)[1]);
 
 const tested = new Set();
@@ -40,7 +41,9 @@ function expectSums(family, id, aggregate, failures) {
   if (check.status === "derived")
     failures.push(`${id}: no stated total to check against`);
   else if (check.status !== "ok")
-    failures.push(`${id}: ${aggregate.parts.length} parts, difference ${check.difference}`);
+    failures.push(
+      `${id}: ${aggregate.parts.length} parts, difference ${check.difference}`,
+    );
 }
 
 // Children plus the stated eliminations and rounding do not reach these
@@ -54,7 +57,9 @@ const KNOWN_BUDGET_DIFFERENCES = new Set([
 test("budget-node: operands, else children, sum to each node", () => {
   const failures = [];
   const known = new Set();
-  for (const file of files(/^budget-(ppb|pko|audited|trust-funds)-.*\d{4}\.json$/)) {
+  for (const file of files(
+    /^budget-(ppb|pko|audited|trust-funds)-.*\d{4}\.json$/,
+  )) {
     const nodes = json(file).nodes;
     const children = {};
     for (const node of nodes)
@@ -70,7 +75,11 @@ test("budget-node: operands, else children, sum to each node", () => {
       if (!aggregate.parts.length) continue; // a leaf with evidence only
       const id = `${file} ${node.id}`;
       if (KNOWN_BUDGET_DIFFERENCES.has(id)) {
-        assert.equal(checkParts(aggregate).status, "mismatch", `${id} now sums; drop it from the list`);
+        assert.equal(
+          checkParts(aggregate).status,
+          "mismatch",
+          `${id} now sums; drop it from the list`,
+        );
         known.add(id);
         continue;
       }
@@ -87,7 +96,10 @@ test("budget-node: operands, else children, sum to each node", () => {
         budgetRowsAggregate(
           account.code,
           account.amount,
-          account.breakdown.map((row) => ({ ...row, references: [row.source] })),
+          account.breakdown.map((row) => ({
+            ...row,
+            references: [row.source],
+          })),
           { value: account.amount, from: "account amount" },
         ),
         failures,
@@ -103,7 +115,8 @@ test("budget-calculation: complete operand sets sum to the node amount", async (
   for (const file of files(/^budget-ppb-\d{4}\.json$/)) {
     for (const node of json(file).nodes) {
       const references = collectBudgetNodeSources(node, "expenditure");
-      if (!references.every((source) => source.operand?.currency === "USD")) continue;
+      if (!references.every((source) => source.operand?.currency === "USD"))
+        continue;
       expectSums(
         "budget-calculation",
         `${file} ${node.id}`,
@@ -113,8 +126,12 @@ test("budget-calculation: complete operand sets sum to the node amount", async (
     }
   }
   // BudgetTreemap header: the root's funding-source totals and their evidence.
-  const { budgetTrendSources } = await moduleAt("src/lib/budgetTrendSources.ts");
-  for (const file of files(/^budget-ppb-(approved-|proposed-|expenditure-)?\d{4}\.json$/)) {
+  const { budgetTrendSources } = await moduleAt(
+    "src/lib/budgetTrendSources.ts",
+  );
+  for (const file of files(
+    /^budget-ppb-(approved-|proposed-|expenditure-)?\d{4}\.json$/,
+  )) {
     const metric = /approved/.test(file)
       ? "approved"
       : /proposed/.test(file)
@@ -134,7 +151,9 @@ test("budget-calculation: complete operand sets sum to the node amount", async (
     }
   }
   // BudgetSidebar: each funding-source figure and its operands.
-  for (const file of files(/^budget-(ppb|pko|audited|trust-funds)-.*\d{4}\.json$/)) {
+  for (const file of files(
+    /^budget-(ppb|pko|audited|trust-funds)-.*\d{4}\.json$/,
+  )) {
     const metric = /approved/.test(file)
       ? "approved"
       : /proposed/.test(file)
@@ -177,18 +196,28 @@ test("contributor-rows: contributor rows sum to each file's stated total", () =>
     );
   for (const file of files(/^regular-budget-contributors-\d{4}\.json$/)) {
     const data = json(file);
-    rows(file, data.meta.assessment_total, data.contributors.map((c) => [c.name, c.assessment_amount]));
+    rows(
+      file,
+      data.meta.assessment_total,
+      data.contributors.map((c) => [c.name, c.assessment_amount]),
+    );
   }
   for (const file of files(/^peacekeeping-contributors-\d{4}\.json$/)) {
     const data = json(file);
-    rows(file, data.meta.total_net_assessment, data.contributors.map((c) => [c.name, c.net_assessment]));
+    rows(
+      file,
+      data.meta.total_net_assessment,
+      data.contributors.map((c) => [c.name, c.net_assessment]),
+    );
   }
   for (const file of files(/^trust-fund-contributors-\d{4}\.json$/)) {
     const data = json(file);
     rows(
       file,
       data.meta.contributor_total_usd,
-      data.contributors.flatMap((c) => c.flows.map((flow) => [c.name, flow.amount_usd])),
+      data.contributors.flatMap((c) =>
+        c.flows.map((flow) => [c.name, flow.amount_usd]),
+      ),
     );
   }
   assert.deepEqual(failures, []);
@@ -199,7 +228,12 @@ test("ceb-entities: revenue by financing instrument sums to the total", () => {
   for (const file of files(/^entity-revenue-\d{4}\.json$/)) {
     for (const [entity, record] of Object.entries(json(file))) {
       if (!record.by_type) continue;
-      expectSums("ceb-entities", `${file} ${entity}`, ceb.entityRevenueAggregate(entity, yearOf(file), record), failures);
+      expectSums(
+        "ceb-entities",
+        `${file} ${entity}`,
+        ceb.entityRevenueAggregate(entity, yearOf(file), record),
+        failures,
+      );
     }
   }
   assert.deepEqual(failures, []);
@@ -209,7 +243,12 @@ test("ceb-countries: each country total is the sum of its organizations", () => 
   const failures = [];
   for (const file of files(/^country-expenses-\d{4}\.json$/))
     for (const country of json(file))
-      expectSums("ceb-countries", `${file} ${country.iso3}`, ceb.countryAggregate(yearOf(file), country), failures);
+      expectSums(
+        "ceb-countries",
+        `${file} ${country.iso3}`,
+        ceb.countryAggregate(yearOf(file), country),
+        failures,
+      );
   assert.deepEqual(failures, []);
 });
 
@@ -220,7 +259,9 @@ test("ceb-countries: geographic-expenses country rows sum to the country-expense
     const year = yearOf(file);
     const countriesFile = `country-expenses-${year}.json`;
     if (!fs.existsSync(path.join(DATA, countriesFile))) continue;
-    const totals = new Map(json(countriesFile).map((row) => [row.iso3, row.total]));
+    const totals = new Map(
+      json(countriesFile).map((row) => [row.iso3, row.total]),
+    );
     for (const row of json(file)) {
       if (row.level !== "country") continue;
       const stated = totals.get(row.iso3);
@@ -242,7 +283,12 @@ test("ceb-countries: geographic-expenses country rows sum to the country-expense
             amount,
             `[iso3=${row.iso3}].entities[${JSON.stringify(entity)}]`,
           ]),
-          { stated: { value: stated, from: `${countriesFile} [iso3=${row.iso3}].total` } },
+          {
+            stated: {
+              value: stated,
+              from: `${countriesFile} [iso3=${row.iso3}].total`,
+            },
+          },
         ),
         failures,
       );
@@ -256,7 +302,12 @@ test("ceb-sdgs: each goal total is the sum of its organizations", () => {
   const failures = [];
   for (const file of files(/^sdg-expenses-\d{4}\.json$/))
     for (const [goal, data] of Object.entries(json(file)))
-      expectSums("ceb-sdgs", `${file} ${goal}`, ceb.sdgAggregate(yearOf(file), goal, data), failures);
+      expectSums(
+        "ceb-sdgs",
+        `${file} ${goal}`,
+        ceb.sdgAggregate(yearOf(file), goal, data),
+        failures,
+      );
   assert.deepEqual(failures, []);
 });
 
@@ -282,7 +333,10 @@ test("ceb-contributors: all contributors of an organization sum to its revenue t
         "ceb-contributors",
         `${file} ${entity}`,
         ceb.cebAggregate("donors", year, entity, record.total, parts, {
-          stated: { value: record.total, from: `${revenueFile} [${entity}].total` },
+          stated: {
+            value: record.total,
+            from: `${revenueFile} [${entity}].total`,
+          },
         }),
         failures,
       );
@@ -294,19 +348,31 @@ test("ceb-contributors: all contributors of an organization sum to its revenue t
 test("ceb-functions: functions sum to the year total", () => {
   const failures = [];
   for (const record of json("function-expenses.json").data)
-    expectSums("ceb-functions", `function-expenses.json ${record.year}`, ceb.functionsAggregate(record), failures);
+    expectSums(
+      "ceb-functions",
+      `function-expenses.json ${record.year}`,
+      ceb.functionsAggregate(record),
+      failures,
+    );
   assert.deepEqual(failures, []);
 });
 
 test("ceb-personnel: organizations sum to the staff total", () => {
   const failures = [];
   for (const file of files(/^personnel-\d{4}\.json$/))
-    expectSums("ceb-personnel", file, ceb.personnelAggregate(json(file)), failures);
+    expectSums(
+      "ceb-personnel",
+      file,
+      ceb.personnelAggregate(json(file)),
+      failures,
+    );
   assert.deepEqual(failures, []);
 });
 
 test("pooled-funds: funds sum to each yearly total", async () => {
-  const { pooledFundsAggregate } = await moduleAt("src/lib/sources/pooledSrc.ts");
+  const { pooledFundsAggregate } = await moduleAt(
+    "src/lib/sources/pooledSrc.ts",
+  );
   const failures = [];
   for (const file of files(/^pooled-funds-\d{4}\.json$/)) {
     const data = json(file);
@@ -316,10 +382,17 @@ test("pooled-funds: funds sum to each yearly total", async () => {
         .filter(([, fund]) => fund[metric] != null)
         .map(([id, fund]) => ({ id, amount: fund[metric] }));
       const sum = funds.reduce((acc, fund) => acc + fund.amount, 0);
-      const aggregate = pooledFundsAggregate(data.year, metric, data.snapshotAt, funds, sum, {
-        value: total,
-        from: `totals.${metric}`,
-      });
+      const aggregate = pooledFundsAggregate(
+        data.year,
+        metric,
+        data.snapshotAt,
+        funds,
+        sum,
+        {
+          value: total,
+          from: `totals.${metric}`,
+        },
+      );
       expectSums("pooled-funds", `${file} ${metric}`, aggregate, failures);
     }
   }
@@ -333,12 +406,21 @@ test("secretariat-records: records sum to the overview total", async () => {
   const failures = [];
   for (const file of files(/^secretariat-overview-\d{4}\.json$/)) {
     const data = json(file);
-    const aggregate = secretariatAggregate(file, data.records, data.meta.total, {
-      value: data.meta.total,
-      from: "meta.total",
-    });
+    const aggregate = secretariatAggregate(
+      file,
+      data.records,
+      data.meta.total,
+      {
+        value: data.meta.total,
+        from: "meta.total",
+      },
+    );
     for (const part of aggregate.parts)
-      assert.match(part.from, /^data\/\S+\.csv row \d+ · /, `${file} ${part.label}`);
+      assert.match(
+        part.from,
+        /^data\/\S+\.csv row \d+ · /,
+        `${file} ${part.label}`,
+      );
     expectSums("secretariat-records", file, aggregate, failures);
     // SecretariatOverview header: an entity's records sum to its cells.
     for (const entity of data.entities) {
@@ -376,7 +458,9 @@ test("every aggregate family has a data test, and every marked id uses one", () 
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
       else if (/\.tsx?$/.test(entry.name)) {
-        for (const match of fs.readFileSync(full, "utf8").matchAll(/partsId\(\s*"([^"]+)"/g))
+        for (const match of fs
+          .readFileSync(full, "utf8")
+          .matchAll(/partsId\(\s*"([^"]+)"/g))
           used.add(match[1]);
       }
     }

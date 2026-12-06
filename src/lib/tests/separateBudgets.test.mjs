@@ -9,7 +9,9 @@ const {
   withSeparate,
   withoutSeparateBudgets,
 } = await moduleAt("src/lib/separateBudgets.ts");
-const { budgetFundingAggregate } = await moduleAt("src/lib/sources/budgetSrc.ts");
+const { budgetFundingAggregate } = await moduleAt(
+  "src/lib/sources/budgetSrc.ts",
+);
 const { checkParts } = await moduleAt("src/lib/sources/parts.ts");
 
 const read = (year) =>
@@ -67,7 +69,10 @@ test("every parent still adds up, and the root XB citations sum to the root XB",
     const byParent = new Map();
     for (const node of without.nodes)
       if (node.parentId)
-        byParent.set(node.parentId, [...(byParent.get(node.parentId) ?? []), node]);
+        byParent.set(node.parentId, [
+          ...(byParent.get(node.parentId) ?? []),
+          node,
+        ]);
     for (const node of without.nodes) {
       if (!["whole", "part"].includes(node.tier)) continue;
       const children = byParent.get(node.id) ?? [];
@@ -85,7 +90,12 @@ test("every parent still adds up, and the root XB citations sum to the root XB",
     const top = root(without);
     const evidence = top.metricSources?.expenditure?.extrabudgetary ?? [];
     if (!evidence.length) continue;
-    const aggregate = budgetFundingAggregate(top, "extrabudgetary", evidence, xb(top));
+    const aggregate = budgetFundingAggregate(
+      top,
+      "extrabudgetary",
+      evidence,
+      xb(top),
+    );
     const check = checkParts(aggregate);
     assert.equal(check.status, "ok", `${year}: ${JSON.stringify(check)}`);
   }
@@ -96,7 +106,10 @@ test("URL key: default writes nothing, other keys stay", () => {
   assert.equal(separateFromSearch("?separate=exclude&view=x"), "exclude");
   assert.equal(separateFromSearch("?separate=other"), "include");
   assert.equal(
-    withSeparate("/secretariat/programme-budget/?year=2024#regular-budget=x", "exclude"),
+    withSeparate(
+      "/secretariat/programme-budget/?year=2024#regular-budget=x",
+      "exclude",
+    ),
     "/secretariat/programme-budget/?year=2024&separate=exclude#regular-budget=x",
   );
   assert.equal(

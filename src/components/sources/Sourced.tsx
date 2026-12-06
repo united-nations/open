@@ -29,7 +29,11 @@ export function Src({
   as?: ElementType;
   children?: ReactNode;
 }) {
-  return createElement(as, { ...rest, ...srcAttrs(kind, from, note) }, children);
+  return createElement(
+    as,
+    { ...rest, ...srcAttrs(kind, from, note) },
+    children,
+  );
 }
 
 /**

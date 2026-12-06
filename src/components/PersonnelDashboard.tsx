@@ -157,19 +157,21 @@ export function PersonnelDashboard({
                     key: "staff",
                     label: `Staff at 31 December ${year}`,
                     value:
-                      total === null
-                        ? error
-                          ? "Unavailable"
-                          : "Loading…"
-                        : (
-                            <SrcAggregate
-                              partsId={partsId("ceb-personnel", year)}
-                              from={`CEB HR organization.csv → personnel-${year}.json · total`}
-                              build={() => personnelAggregate(data!)}
-                            >
-                              {formatPeople(total)}
-                            </SrcAggregate>
-                          ),
+                      total === null ? (
+                        error ? (
+                          "Unavailable"
+                        ) : (
+                          "Loading…"
+                        )
+                      ) : (
+                        <SrcAggregate
+                          partsId={partsId("ceb-personnel", year)}
+                          from={`CEB HR organization.csv → personnel-${year}.json · total`}
+                          build={() => personnelAggregate(data!)}
+                        >
+                          {formatPeople(total)}
+                        </SrcAggregate>
+                      ),
                   },
                 ]}
               />

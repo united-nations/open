@@ -473,22 +473,22 @@ export function EntitySidebar({
             <FinancialPanelTotalRow
               label="Total expenditure"
               value={
-                loadingYear
-                  ? "Loading…"
-                  : yearError || didNotReport || yearSpending === null
-                    ? "Unavailable"
-                    : (
-                        <Src
-                          kind="data"
-                          from={cebFrom(
-                            "entity-spending",
-                            selectedYear,
-                            `[entity=${entity.entity}].amount`,
-                          )}
-                        >
-                          {formatBudget(yearSpending)}
-                        </Src>
-                      )
+                loadingYear ? (
+                  "Loading…"
+                ) : yearError || didNotReport || yearSpending === null ? (
+                  "Unavailable"
+                ) : (
+                  <Src
+                    kind="data"
+                    from={cebFrom(
+                      "entity-spending",
+                      selectedYear,
+                      `[entity=${entity.entity}].amount`,
+                    )}
+                  >
+                    {formatBudget(yearSpending)}
+                  </Src>
+                )
               }
             />
             {!loadingYear &&
@@ -505,7 +505,12 @@ export function EntitySidebar({
                 value={
                   yearRevenue ? (
                     <SrcAggregate
-                      partsId={partsId("ceb-entities", "revenue", entity.entity, selectedYear)}
+                      partsId={partsId(
+                        "ceb-entities",
+                        "revenue",
+                        entity.entity,
+                        selectedYear,
+                      )}
                       from={cebFrom(
                         "entity-revenue",
                         selectedYear,

@@ -20,8 +20,14 @@ const {
   assertParts,
 } = await moduleAt("src/lib/sources/parts.ts");
 const { budgetNodeAggregate } = await moduleAt("src/lib/sources/budgetSrc.ts");
-const { CEB_FILES, CEB_EXPORTS, CEB_DATA_URL, cebAggregate, cebPart, donorFiles } =
-  await moduleAt("src/lib/sources/cebSrc.ts");
+const {
+  CEB_FILES,
+  CEB_EXPORTS,
+  CEB_DATA_URL,
+  cebAggregate,
+  cebPart,
+  donorFiles,
+} = await moduleAt("src/lib/sources/cebSrc.ts");
 
 const json = (file) =>
   JSON.parse(fs.readFileSync(`public/data/${file}`, "utf8"));
@@ -53,7 +59,10 @@ test("withSources keeps the other query keys and the hash", () => {
     withSources("/system?year=2024#x", true),
     "/system?year=2024&sources=1#x",
   );
-  assert.equal(withSources("/system?sources=1&view=a", false), "/system?view=a");
+  assert.equal(
+    withSources("/system?sources=1&view=a", false),
+    "/system?view=a",
+  );
 });
 
 test("partsId is stable; without ?sources=1 nothing registers or builds", () => {
@@ -100,10 +109,13 @@ test("with ?sources=1 parts register, notify the overlay and build on read", asy
     assert.equal(notified, 1); // batched
     assert.equal(readParts("series:z").label, "z2"); // latest builder wins
     assert.equal(built, 1);
-    assert.deepEqual(lazySrcAttrs("quote", () => "A/1 PDF p. 2"), {
-      "data-src-kind": "quote",
-      "data-src-from": "A/1 PDF p. 2",
-    });
+    assert.deepEqual(
+      lazySrcAttrs("quote", () => "A/1 PDF p. 2"),
+      {
+        "data-src-kind": "quote",
+        "data-src-from": "A/1 PDF p. 2",
+      },
+    );
     unsubscribe();
   } finally {
     delete globalThis.window;
@@ -120,9 +132,15 @@ test("markers pass all props and the ref through (Radix asChild triggers)", asyn
     "@/lib/sources/parts": await moduleAt("src/lib/sources/parts.ts"),
   };
   const source = ts
-    .transpileModule(fs.readFileSync("src/components/sources/Sourced.tsx", "utf8"), {
-      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-    })
+    .transpileModule(
+      fs.readFileSync("src/components/sources/Sourced.tsx", "utf8"),
+      {
+        compilerOptions: {
+          module: ts.ModuleKind.ESNext,
+          target: ts.ScriptTarget.ES2022,
+        },
+      },
+    )
     .outputText.replace(
       /import\s*\{([^}]*)\}\s*from\s*"([^"]+)";/g,
       (_match, names, specifier) =>
@@ -151,7 +169,13 @@ test("markers pass all props and the ref through (Radix asChild triggers)", asyn
   assert.equal(aggregate.props["data-state"], "closed");
   assert.equal(aggregate.props["data-src-parts"], "series:p");
   assert.equal("partsId" in aggregate.props, false);
-  const plain = Src({ kind: "data", from: "f", as: "div", ref, onClick: onPointerEnter });
+  const plain = Src({
+    kind: "data",
+    from: "f",
+    as: "div",
+    ref,
+    onClick: onPointerEnter,
+  });
   assert.equal(plain.type, "div");
   assert.equal(plain.props.ref, ref);
   assert.equal(plain.props.onClick, onPointerEnter);
@@ -162,31 +186,52 @@ test("checkParts: ok or mismatch against a stated total, else derived", () => {
   const part = (value) => ({ label: "p", value, from: "f" });
   const stated = (value) => ({ value, from: "meta.total" });
   const base = { label: "t", total: 3, unit: "USD" };
-  assert.equal(checkParts({ ...base, parts: [part(1), part(2)] }).status, "derived");
   assert.equal(
-    checkParts({ ...base, parts: [part(1), part(2)], stated: stated(3) }).status,
+    checkParts({ ...base, parts: [part(1), part(2)] }).status,
+    "derived",
+  );
+  assert.equal(
+    checkParts({ ...base, parts: [part(1), part(2)], stated: stated(3) })
+      .status,
     "ok",
   );
   const bad = checkParts({ ...base, parts: [part(1)], stated: stated(3) });
   assert.equal(bad.status, "mismatch");
   assert.equal(bad.difference, -2);
-  assert.equal(checkParts({ ...base, parts: [], stated: stated(1) }).status, "mismatch");
+  assert.equal(
+    checkParts({ ...base, parts: [], stated: stated(1) }).status,
+    "mismatch",
+  );
   assert.throws(
     () => assertParts("x", { ...base, parts: [part(1)], stated: stated(3) }),
     /difference -2/,
   );
-  assert.throws(() => assertParts("x", { ...base, parts: [part(3)] }), /no stated total/);
+  assert.throws(
+    () => assertParts("x", { ...base, parts: [part(3)] }),
+    /no stated total/,
+  );
 });
 
 test("kinds match Results and Mandates", () => {
-  assert.deepEqual(Object.keys(SRC_KINDS).sort(), ["agent", "ai", "data", "quote", "repo"]);
+  assert.deepEqual(Object.keys(SRC_KINDS).sort(), [
+    "agent",
+    "ai",
+    "data",
+    "quote",
+    "repo",
+  ]);
   assert.equal(SRC_KINDS.ai.color, "#b8135a");
   assert.equal(SRC_KINDS.agent.color, "#6b3fb5");
-  assert.equal(SRC_KINDS.repo.meaning, "Text that already existed in the repository");
+  assert.equal(
+    SRC_KINDS.repo.meaning,
+    "Text that already existed in the repository",
+  );
 });
 
 test("root parts of budget-ppb-2025.json sum to its value", () => {
-  const root = json("budget-ppb-2025.json").nodes.find((node) => !node.parentId);
+  const root = json("budget-ppb-2025.json").nodes.find(
+    (node) => !node.parentId,
+  );
   const aggregate = budgetNodeAggregate(root, "expenditure");
   assert.equal(aggregate.total, root.amount);
   assert.ok(aggregate.parts.length > 50);
@@ -209,16 +254,25 @@ test("each CEB part cites its own file, listed in ceb-source.json", () => {
   for (const [name, { files, part }] of Object.entries(CEB_EXPORTS)) {
     for (const file of files) assert.ok(listed.has(file), file);
     if (!part) {
-      assert.throws(() => cebPart(name, 2024, "x", "a", 1), /name the CEB file/);
+      assert.throws(
+        () => cebPart(name, 2024, "x", "a", 1),
+        /name the CEB file/,
+      );
       continue;
     }
     const aggregate = cebAggregate(name, 2024, name, 3, [
       ["a", 1, "a"],
       ["b", 2, "b", ["revenue_contrib_type.csv"]],
     ]);
-    assert.match(aggregate.parts[0].from, new RegExp(`^CEB ${part.replace(".", "\\.")} → .+\\.json · a$`));
+    assert.match(
+      aggregate.parts[0].from,
+      new RegExp(`^CEB ${part.replace(".", "\\.")} → .+\\.json · a$`),
+    );
     assert.equal(aggregate.parts[0].url, CEB_DATA_URL + part);
-    assert.equal(aggregate.parts[1].url, CEB_DATA_URL + "revenue_contrib_type.csv");
+    assert.equal(
+      aggregate.parts[1].url,
+      CEB_DATA_URL + "revenue_contrib_type.csv",
+    );
   }
   // Entity revenue cites the fused donor files as well as revenue.csv.
   assert.deepEqual([...CEB_EXPORTS["entity-revenue"].files].sort(), [
@@ -227,9 +281,10 @@ test("each CEB part cites its own file, listed in ceb-source.json", () => {
     "revenue_government_donors.csv",
     "revenue_non_gov_donors.csv",
   ]);
-  assert.deepEqual(donorFiles({ category: "Government", record_kind: "reported_named" }), [
-    "revenue_government_donors.csv",
-  ]);
+  assert.deepEqual(
+    donorFiles({ category: "Government", record_kind: "reported_named" }),
+    ["revenue_government_donors.csv"],
+  );
   assert.deepEqual(donorFiles({ record_kind: "calculated_balance" }), [
     "revenue_contrib_type.csv",
     "revenue.csv",

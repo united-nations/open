@@ -72,7 +72,11 @@ function operandParts(
     const operand = source.operand;
     if (operand?.currency === currency) {
       parts.push({ ...toReference(source), value: operand.amount });
-    } else if (operand?.currency === "CHF" && currency === "USD" && chf?.amount) {
+    } else if (
+      operand?.currency === "CHF" &&
+      currency === "USD" &&
+      chf?.amount
+    ) {
       parts.push({
         ...toReference(source),
         value: operand.amount * (chf.usdEquivalent / chf.amount),

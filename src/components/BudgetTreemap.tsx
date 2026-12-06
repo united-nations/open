@@ -2135,7 +2135,13 @@ export function BudgetTreemap({
                   tabIndex={0}
                   className="cursor-help"
                   {...partsAttrs(
-                    partsId("budget-node", "trust-fund-view", year, searchQuery, total),
+                    partsId(
+                      "budget-node",
+                      "trust-fund-view",
+                      year,
+                      searchQuery,
+                      total,
+                    ),
                     () =>
                       budgetRowsAggregate(
                         `Trust fund expenditure ${year}`,
@@ -2311,11 +2317,27 @@ export function BudgetTreemap({
                 ? {}
                 : !query && root
                   ? partsAttrs(
-                      partsId("budget-calculation", "ppb-view", metric, year, source, amount),
-                      () => budgetFundingAggregate(root, source, evidence, amount),
+                      partsId(
+                        "budget-calculation",
+                        "ppb-view",
+                        metric,
+                        year,
+                        source,
+                        amount,
+                      ),
+                      () =>
+                        budgetFundingAggregate(root, source, evidence, amount),
                     )
                   : partsAttrs(
-                      partsId("budget-calculation", "ppb-matching", metric, year, source, query, amount),
+                      partsId(
+                        "budget-calculation",
+                        "ppb-matching",
+                        metric,
+                        year,
+                        source,
+                        query,
+                        amount,
+                      ),
                       () => ({
                         ...budgetCalculationAggregate(
                           evidence,

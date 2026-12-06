@@ -279,8 +279,16 @@ export function SystemFlows() {
                           );
                           return (
                             <SrcAggregate
-                              partsId={partsId("ceb-entities", "flows-revenue", loaded.year)}
-                              from={cebFrom("entity-revenue", loaded.year, "[*].total (sum)")}
+                              partsId={partsId(
+                                "ceb-entities",
+                                "flows-revenue",
+                                loaded.year,
+                              )}
+                              from={cebFrom(
+                                "entity-revenue",
+                                loaded.year,
+                                "[*].total (sum)",
+                              )}
                               build={() =>
                                 cebAggregate(
                                   "entity-revenue",
@@ -316,7 +324,11 @@ export function SystemFlows() {
                           );
                           return (
                             <SrcAggregate
-                              partsId={partsId("ceb-entities", "flows-spending", loaded.year)}
+                              partsId={partsId(
+                                "ceb-entities",
+                                "flows-spending",
+                                loaded.year,
+                              )}
                               from={cebFrom(
                                 "system-flow-spending",
                                 loaded.year,

@@ -566,49 +566,49 @@ export function ContributorsTreemap() {
                   : revenueCoverage(selectedYear)?.controls === false
                     ? "Partial reported revenue"
                     : "Total revenue",
-                value: organizationUnavailable
-                  ? "Unavailable"
-                  : (
-                      <SrcAggregate
-                        partsId={partsId(
-                          "ceb-contributors",
-                          "treemap",
-                          selectedYear,
-                          searchQuery,
-                          visibleContributors.length,
-                        )}
-                        from={cebFrom(
-                          "donors",
-                          selectedYear,
-                          "[contributor].contributions (sum, filters applied)",
-                        )}
-                        build={() =>
-                          cebAggregate(
-                            "donors",
-                            selectedYear,
-                            `Revenue ${selectedYear} by contributor, as shown`,
-                            visibleContributors.reduce(
-                              (sum, item) =>
-                                sum + getTotalContributions(item.contributions),
-                              0,
-                            ),
-                            visibleContributors.map((item) => [
-                              item.name,
-                              getTotalContributions(item.contributions),
-                              `[${JSON.stringify(item.name)}].contributions (filtered)`,
-                            ]),
-                          )
-                        }
-                      >
-                        {formatBudget(
-                          visibleContributors.reduce(
-                            (sum, item) =>
-                              sum + getTotalContributions(item.contributions),
-                            0,
-                          ),
-                        )}
-                      </SrcAggregate>
-                    ),
+                value: organizationUnavailable ? (
+                  "Unavailable"
+                ) : (
+                  <SrcAggregate
+                    partsId={partsId(
+                      "ceb-contributors",
+                      "treemap",
+                      selectedYear,
+                      searchQuery,
+                      visibleContributors.length,
+                    )}
+                    from={cebFrom(
+                      "donors",
+                      selectedYear,
+                      "[contributor].contributions (sum, filters applied)",
+                    )}
+                    build={() =>
+                      cebAggregate(
+                        "donors",
+                        selectedYear,
+                        `Revenue ${selectedYear} by contributor, as shown`,
+                        visibleContributors.reduce(
+                          (sum, item) =>
+                            sum + getTotalContributions(item.contributions),
+                          0,
+                        ),
+                        visibleContributors.map((item) => [
+                          item.name,
+                          getTotalContributions(item.contributions),
+                          `[${JSON.stringify(item.name)}].contributions (filtered)`,
+                        ]),
+                      )
+                    }
+                  >
+                    {formatBudget(
+                      visibleContributors.reduce(
+                        (sum, item) =>
+                          sum + getTotalContributions(item.contributions),
+                        0,
+                      ),
+                    )}
+                  </SrcAggregate>
+                ),
               },
             ]}
             totalLabel={

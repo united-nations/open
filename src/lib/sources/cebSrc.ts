@@ -122,8 +122,10 @@ export function cebPart(
   value: number,
   files?: readonly CebFile[],
 ): SourcePart {
-  const own = files ?? (CEB_EXPORTS[name].part ? [CEB_EXPORTS[name].part] : null);
-  if (!own) throw new Error(`cebPart(${name}): name the CEB file of "${label}"`);
+  const own =
+    files ?? (CEB_EXPORTS[name].part ? [CEB_EXPORTS[name].part] : null);
+  if (!own)
+    throw new Error(`cebPart(${name}): name the CEB file of "${label}"`);
   return {
     label,
     value,
@@ -226,11 +228,7 @@ export function countryAggregate(
     {
       stated: {
         value: country.total,
-        from: cebFrom(
-          "country-expenses",
-          year,
-          `[iso3=${country.iso3}].total`,
-        ),
+        from: cebFrom("country-expenses", year, `[iso3=${country.iso3}].total`),
       },
     },
   );

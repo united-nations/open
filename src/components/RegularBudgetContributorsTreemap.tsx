@@ -350,7 +350,10 @@ export function RegularBudgetContributorsTreemap() {
                           matchingAssessments.map((item) => ({
                             label: item.name,
                             amount: item.assessment_amount,
-                            references: regularBudgetAssessmentSources(item, data),
+                            references: regularBudgetAssessmentSources(
+                              item,
+                              data,
+                            ),
                           })),
                           !searchQuery.trim() && !hiddenGroups.length
                             ? {
