@@ -1,8 +1,8 @@
 /**
  * The fixed list of datasets that notes and charts refer to.
  *
- * `label` is the short source name on a chart's "About" chip. Round-1 plan C4
- * fixes three of them: Accounts (CEB), Spending (Overview), Budget report
+ * `label` is the short source name on a chart's "About" chip. Three are
+ * fixed: Accounts (CEB), Expenditure (Secretariat overview) and Budget report
  * (programme budget). Change a label here, nowhere else.
  *
  * `method` is the anchor of the dataset's methodology section on About.
@@ -39,7 +39,7 @@ export const DATASETS = {
     method: "/about/#uninfo-methodology",
   },
   arwo: {
-    label: "Spending",
+    label: "Expenditure",
     name: "Secretariat annual report data",
     href: "https://www.un.org/en/annualreport",
     method: "/about/#secretariat-overview",
