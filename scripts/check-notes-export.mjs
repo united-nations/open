@@ -75,11 +75,8 @@ for (const [page, entry] of Object.entries(PAGES)) {
   const file = path.join("out", entry.path, "index.html");
   if (!fs.existsSync(file)) continue; // route disabled in this variant
   const html = fs.readFileSync(file, "utf8");
-  if (!html.includes("data-page-faq")) {
-    // Pages without the shared footer (Pooled funds) get it in round 2.
-    console.warn(`${page}: no page FAQ block`);
-    continue;
-  }
+  // Every enabled data page has the shared footer.
+  assert.ok(html.includes("data-page-faq"), `${page}: page footer`);
   for (const id of entry.faq)
     assert.equal(
       html.includes(`id="faq-${id}"`),

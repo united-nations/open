@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeading } from "@/components/PageHeading";
 import { PageBody } from "@/components/PageBody";
+import { PooledFundsMethodologyLink } from "@/components/Methodology";
 import { PooledFundsOverview } from "@/components/PooledFundsOverview";
 import { RelatedDataPages } from "@/components/RelatedDataPages";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -52,7 +52,6 @@ export default async function PooledFundsPage() {
       <PageBody>
         <PooledFundsOverview />
       </PageBody>
-      <RelatedDataPages page="/system/pooled-funds" />
       <PageBody className="pt-0">
         <p className="text-sm text-gray-600">
           For humanitarian pooled funding, explore OCHA’s{" "}
@@ -60,16 +59,11 @@ export default async function PooledFundsPage() {
             CERF and Country-based Pooled Funds Data Hub
           </a>
           . Coverage and reporting periods differ from the MPTF Office
-          portfolio. See the{" "}
-          <Link
-            href="/about/#pooled-funds-methodology"
-            className="underline underline-offset-2"
-          >
-            pooled funds methodology
-          </Link>
-          .
+          portfolio.
         </p>
       </PageBody>
+      <PooledFundsMethodologyLink />
+      <RelatedDataPages page="/system/pooled-funds" />
     </>
   );
 }

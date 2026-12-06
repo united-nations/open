@@ -372,6 +372,17 @@ export function SecretariatMethodologyLink({
   );
 }
 
+/** The Pooled funds page footer: MPTF Office data, not CEB or Secretariat. */
+export function PooledFundsMethodologyLink() {
+  return (
+    <PageMethodologyLink
+      href="/about/#pooled-funds-methodology"
+      faq={PAGES["system-pooled-funds"].faq}
+      sources="This page uses data from the MPTF Office Gateway."
+    />
+  );
+}
+
 function SourceLink({
   href,
   children,
