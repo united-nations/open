@@ -8,7 +8,7 @@ import { faqGroups } from "@/lib/notes/public";
 export const metadata: Metadata = {
   title: "Questions and answers",
   description:
-    "Answers to common questions about the figures on the UN Transparency Portal: which number to use, who is counted, money terms, payments and how to use the data.",
+    "Answers to common questions about the figures on Open UN: which number to use, who is counted, money terms, payments and how to use the data.",
 };
 
 export default function FaqPage() {

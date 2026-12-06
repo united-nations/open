@@ -1,107 +1,96 @@
 import type { PublicFaqId } from "../src/lib/noteIds";
 
 /**
- * Questions shown at the bottom of each data page, in order: first the
- * question that can make a visitor mistrust the site ("which number is
- * right?"), then scope, then terms, then data currency. Three to five each.
+ * Questions shown at the bottom of each page: only the questions that relate
+ * to that page, at most five, in order of importance for the page. A page can
+ * have none. General questions (about the site, the data in general and how
+ * to use it) are not on data pages: they are only on About, which lists every
+ * question by topic.
  */
 export const PAGES = {
   home: {
     path: "/",
-    faq: ["system-vs-secretariat", "total-un-cost", "find-organization"],
+    faq: ["total-un-cost", "secretariat-three-totals", "assessment-scale"],
   },
   "system-organizations": {
     path: "/system/organizations",
     faq: [
-      "secretariat-three-totals",
       "total-un-cost",
       "secretariat-two-tiles",
+      "secretariat-three-totals",
       "unep-habitat-unodc-itc",
       "world-bank-imf-excluded",
     ],
   },
   "system-contributors": {
     path: "/system/contributors",
-    faq: [
-      "country-total",
-      "funding-terms",
-      "who-pays-not-paid",
-      "data-currency",
-    ],
+    faq: ["country-total", "funding-terms"],
   },
   "system-assessments": {
     path: "/system/contributors/assessments",
-    faq: [
-      "who-pays-not-paid",
-      "outstanding-over-100",
-      "country-total",
-      "funding-terms",
-    ],
+    faq: ["ceb-outstanding-assessments", "funding-terms", "country-total"],
   },
   "system-locations": {
     path: "/system/locations",
-    faq: ["total-un-cost", "data-currency", "download-data"],
+    faq: ["location-country-figure", "location-totals"],
   },
   "system-functions": {
     path: "/system/functions",
-    faq: ["overhead-and-staff", "total-un-cost", "data-currency"],
+    faq: ["functions-and-overhead"],
   },
   "system-goals": {
     path: "/system/goals",
-    faq: ["total-un-cost", "data-currency", "download-data"],
+    faq: ["goals-not-specified"],
   },
   "system-pooled-funds": {
     path: "/system/pooled-funds",
-    faq: ["pooled-funds-not-additive", "total-un-cost", "data-currency"],
+    faq: ["pooled-funds-not-additive"],
   },
   "secretariat-overview": {
     path: "/secretariat",
     faq: [
       "secretariat-three-totals",
-      "extrabudgetary-four-figures",
       "unep-habitat-unodc-itc",
-      "unhcr-unrwa-unwomen",
-      "data-currency",
+      "extrabudgetary-four-figures",
     ],
   },
   "secretariat-programme-budget": {
     path: "/secretariat/programme-budget",
     faq: [
-      "secretariat-three-totals",
       "programme-vs-regular-budget",
-      "unhcr-unrwa-unwomen",
       "budget-stages",
+      "unhcr-unrwa-unwomen",
       "extrabudgetary-four-figures",
+      "secretariat-three-totals",
     ],
   },
   "secretariat-programme-budget-contributors": {
     path: "/secretariat/programme-budget/contributors",
     faq: [
+      "assessment-scale",
       "who-pays-not-paid",
       "outstanding-over-100",
-      "programme-vs-regular-budget",
       "country-total",
     ],
   },
   "secretariat-peacekeeping-budget": {
     path: "/secretariat/peacekeeping-budget",
-    faq: ["un-dpo", "budget-stages", "data-currency"],
+    faq: ["un-dpo", "budget-stages"],
   },
   "secretariat-peacekeeping-contributors": {
     path: "/secretariat/peacekeeping-budget/contributors",
-    faq: ["country-total", "who-pays-not-paid", "un-dpo"],
+    faq: ["assessment-scale", "country-total"],
   },
   "secretariat-peace-operations": {
     path: "/secretariat/peacekeeping-budget/peace-operations",
-    faq: ["un-dpo", "secretariat-three-totals", "data-currency"],
+    faq: ["un-dpo"],
   },
   "secretariat-trust-funds": {
     path: "/secretariat/trust-funds",
     faq: [
       "extrabudgetary-four-figures",
-      "pooled-funds-not-additive",
-      "unep-habitat-unodc-itc",
       "funding-terms",
+      "pooled-funds-not-additive",
     ],
   },
   "secretariat-trust-fund-contributors": {
@@ -119,9 +108,21 @@ export const PAGE_IDS = Object.keys(PAGES) as PageId[];
 
 /** Groups of the central FAQ, in order. */
 export const FAQ_GROUP_TITLES = {
-  "which-number": "Which number?",
-  "who-is-counted": "Who is counted?",
-  "money-terms": "Money terms",
-  payments: "Payments and debts",
+  "who-is-counted": "Organizations and scope",
+  "which-number": "Totals and figures",
+  "money-terms": "Budget and funding terms",
+  payments: "Contributions and payments",
   "using-data": "Using the data",
 } as const;
+
+/**
+ * Questions that relate to no single data page. They are only on About
+ * (and the central question page); tests keep them off data pages.
+ */
+export const GENERAL_FAQ = [
+  "system-vs-secretariat",
+  "data-currency",
+  "find-organization",
+  "download-data",
+  "cite-and-trust",
+] as const satisfies readonly PublicFaqId[];

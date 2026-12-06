@@ -5,23 +5,11 @@ import { CebMethodologyLink } from "@/components/Methodology";
 import { HomeSearchField } from "@/components/search/SearchTriggers";
 import { VersionLinks } from "@/components/versions/VersionSwitch";
 import { isRouteEnabled } from "@/lib/navigation";
-import type { PublicFaqId } from "@/lib/noteIds";
-import { getFaq } from "@/lib/notes/public";
 import { cn } from "@/lib/utils";
 import { homeSections } from "./HomeCurrent";
 import { HeadlineFigure, TwoTotalsNote, figureSpecs } from "./HomeFigures";
 import type { HomeData } from "./home-data";
 import styles from "./home.module.css";
-
-/** Six common questions, each answered on the central FAQ page. */
-const QUESTIONS: readonly PublicFaqId[] = [
-  "system-vs-secretariat",
-  "total-un-cost",
-  "who-pays-not-paid",
-  "programme-vs-regular-budget",
-  "extrabudgetary-four-figures",
-  "find-organization",
-];
 
 function HomeEntry({
   href,
@@ -63,15 +51,14 @@ function HomeEntry({
 /**
  * Option D (`?view=editorial`): the editorial home in the family look of
  * UN Results. Eyebrow and display title; two sourced figures (never
- * added); two ways in; search; the small charts of the data pages; six
- * common questions. No stories in round 1.
+ * added); two ways in; search; the small charts of the data pages in two
+ * separate groups, UN System and UN Secretariat; one small link to the
+ * questions and answers on About. No stories in round 1.
  */
 export function HomeEditorial({ data }: { data: HomeData }) {
   const [system, secretariat] = figureSpecs(data);
-  const cards = homeSections().flatMap((section) =>
-    section.links.map((link) => ({ ...link, scope: section.title })),
-  );
-  const showFaq = isRouteEnabled("/about/faq");
+  const sections = homeSections();
+  const showFaq = isRouteEnabled("/about");
   return (
     <>
       <div
@@ -82,7 +69,7 @@ export function HomeEditorial({ data }: { data: HomeData }) {
       >
         <VersionLinks className="mb-8" />
         <section aria-labelledby="home-title">
-          <p className={styles.eyebrow}>United Nations · Transparency Portal</p>
+          <p className={styles.eyebrow}>United Nations · Open UN</p>
           <h1 id="home-title" className={cn(styles.display, "mt-4 max-w-4xl")}>
             <strong>Where the UN’s money comes from,</strong> and where it goes
           </h1>
@@ -128,37 +115,39 @@ export function HomeEditorial({ data }: { data: HomeData }) {
           <h2 id="home-data" className={styles.section}>
             Explore<span className={styles.light}> the data</span>
           </h2>
-          <div className="mt-6">
-            <HomeChartCards links={cards} layout="related" />
+          <div className="mt-8 space-y-12">
+            {sections.map((section) => (
+              <section
+                key={section.href}
+                aria-labelledby={`home-data-${section.href.slice(1)}`}
+              >
+                <h3
+                  id={`home-data-${section.href.slice(1)}`}
+                  className="text-xl font-semibold text-gray-900"
+                >
+                  <Link href={section.href} className="hover:underline">
+                    {section.title}
+                  </Link>
+                </h3>
+                <p className="mt-1 mb-4 max-w-3xl text-sm leading-6 text-gray-700">
+                  {section.description}
+                </p>
+                <HomeChartCards links={section.links} layout="related" />
+              </section>
+            ))}
           </div>
         </section>
 
         {showFaq && (
-          <section
-            aria-labelledby="home-questions"
-            className={cn(styles.band, "mt-16 px-5 py-8 sm:mt-20 sm:px-10")}
-          >
-            <h2 id="home-questions" className={styles.section}>
-              Start with<span className={styles.light}> a question</span>
-            </h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-              {QUESTIONS.map((id) => (
-                <li key={id}>
-                  <Link
-                    href={`/about/faq/#faq-${id}`}
-                    className={styles.question}
-                  >
-                    <span className="text-base leading-snug font-semibold [text-wrap:pretty]">
-                      {getFaq(id).question}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-sm text-un-blue-text">
-                      Answer <ArrowRight aria-hidden className="size-3.5" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <p className="mt-12 text-sm text-gray-700">
+            <Link
+              href="/about/#questions"
+              className="inline-flex items-center gap-1 font-medium text-un-blue-text underline underline-offset-2"
+            >
+              Questions and answers about the figures
+              <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
+          </p>
         )}
       </div>
       <CebMethodologyLink showDisclaimer={false} />

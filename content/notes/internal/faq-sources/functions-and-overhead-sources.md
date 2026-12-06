@@ -1,0 +1,15 @@
+---
+id: functions-and-overhead-sources
+kind: method
+audience: internal
+datasets: [ceb-finance]
+short: "Review sources for the question functions-and-overhead. Internal; never shown."
+owner: open-data
+last_checked: 2026-12-06
+status: current
+---
+Sources and checks behind the public answer `functions-and-overhead` (round 3 review, 6 December 2026):
+
+- public/data/function-expenses.json, 2024: humanitarian 27.23bn, development 21.27bn, peace 8.75bn, global 8.79bn; total 66.04bn.
+- CEB Data Standards for UN System-wide Reporting of Financial Data (https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf), Standard II: four functions; definition of Global Agenda and Specialized Assistance ('address global and regional challenges without a direct link to development and humanitarian assistance, and peace operations, or ...'); 'Requirement to separately disclose the cost of enabling functions'; 'The mandatory reporting of Enabling Functions was introduced as of the 2024 data collection exercise (for reporting on 2023 data)'; 'Enabling functions exclude activities of country offices'.
+- https://unsceb.org/statistics/expenses-by-enabling-functions (HTTP 200, 6 Dec 2026). Renamed from overhead-and-staff in round 3; staff removed in round 2.

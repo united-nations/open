@@ -398,17 +398,18 @@ export function SecretariatEntitySidebar({
             {estimate && (
               <li>
                 <span className="font-medium text-gray-800">
-                  Budget estimate:
+                  Converted amount:
                 </span>{" "}
                 the extrabudgetary amount,{" "}
                 <Src
                   kind="data"
-                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · ${estimate.reference}`}
+                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · A/80/6 (Sect. 13) table 13.4`}
                 >
                   {formatBudget(estimate.amount)}
                 </Src>
-                , comes from the budget document {estimate.reference}. It is not
-                reported expenditure.
+                , is the expenditure that the budget document reports in Swiss
+                francs, converted at the budget exchange rate. The
+                organization’s own report in US dollars can differ.
               </li>
             )}
           </ul>

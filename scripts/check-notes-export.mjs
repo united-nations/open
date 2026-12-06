@@ -56,12 +56,20 @@ const faqs = all.filter(
     note.audience === "public" &&
     note.status === "current",
 );
-for (const faq of faqs)
+const aboutHtml = fs.readFileSync("out/about/index.html", "utf8");
+assert.ok(aboutHtml.includes('id="questions"'), "About has #questions");
+for (const faq of faqs) {
   assert.equal(
     faqHtml.includes(`id="faq-${faq.id}"`),
     enabled(faq.id),
     `anchor faq-${faq.id}`,
   );
+  assert.equal(
+    aboutHtml.includes(`id="faq-${faq.id}"`),
+    enabled(faq.id),
+    `About: faq-${faq.id}`,
+  );
+}
 
 for (const [page, entry] of Object.entries(PAGES)) {
   const file = path.join("out", entry.path, "index.html");
@@ -78,6 +86,10 @@ for (const [page, entry] of Object.entries(PAGES)) {
       enabled(id),
       `${page}: faq-${id}`,
     );
+  // Only the questions that relate to the page.
+  for (const faq of faqs)
+    if (!entry.faq.includes(faq.id))
+      assert.ok(!html.includes(`id="faq-${faq.id}"`), `${page}: faq-${faq.id}`);
 }
 console.log(
   `Notes export checks passed (${variant}: ${faqs.length} FAQs, ${output.length} files).`,

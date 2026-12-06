@@ -18,13 +18,13 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL("https://open.un.org"),
   title: {
-    default: "UN Transparency Portal",
-    template: "%s | UN Transparency Portal",
+    default: "Open UN · resources and expenditure of the UN",
+    template: "%s | Open UN",
   },
   description:
-    "The Transparency Portal at open.un.org provides access to financial information from across the UN System and the UN Secretariat. Explore contributions, organizations, locations, goals, budgets, field missions, and trust funds.",
+    "Open UN (open.un.org) provides access to financial information from across the UN System and the UN Secretariat. Explore contributions, organizations, locations, goals, budgets, field missions, and trust funds.",
   openGraph: {
-    title: "UN Transparency Portal",
+    title: "Open UN",
     description:
       "Access financial information from across the UN System and the UN Secretariat.",
     type: "website",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "UN Transparency Portal",
+    title: "Open UN",
     description:
       "Access financial information from across the UN System and the UN Secretariat.",
   },

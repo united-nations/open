@@ -4,26 +4,29 @@ kind: faq
 audience: public
 group: which-number
 rank: 3
-question: "Why is extrabudgetary money $3.2bn, $3.4bn, $4.9bn or $9.2bn, depending on the page?"
+question: "Why do the extrabudgetary totals of the Secretariat differ between pages?"
 datasets: [ceb-finance, trust-funds, arwo, ppb]
 charts: [secretariat-overview, programme-budget, trust-funds]
-aliases: [extrabudgetary, voluntary, trust funds, which number]
-short: "Each page uses a different source and scope: money received, trust-fund expenses, the overview with four more entities, or the budget document."
+aliases: [extrabudgetary, voluntary, trust funds, which number, Trust fund accounts]
+short: "Each page measures the Secretariat’s money outside its assessed budgets at a different step: revenue, trust-fund expenditure, the overview with more entities, or the budget document."
 see:
   - { label: "Extrabudgetary", href: "/secretariat/trust-funds/" }
   - { label: "Secretariat overview", href: "/secretariat/" }
+sources:
+  - { label: "CEB Financial Statistics", url: "https://unsceb.org/financial-statistics" }
+  - { label: "A/80/6, proposed programme budget for 2026 (2024 expenditure)", url: "https://documents.un.org/api/symbol/access?s=A/80/6(Introduction)&l=en&t=pdf" }
 uses: [extrabudgetary-definition, ceb-revenue-not-cash, trust-fund-schedules-scope, itc-estimate]
 owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Each page uses a different source and scope. For 2024:
+Each page measures extrabudgetary money (the Secretariat’s money outside its regular and peacekeeping budgets, mostly voluntary) at a different step. For 2024:
 
-- **Accounts, $3.2bn** (UN System pages, voluntary revenue of the UN Secretariat): money that the Secretariat recorded as received in the year. It is revenue, not expenses.
-- **Trust fund accounts, $3.4bn** (Extrabudgetary page): the expenses of the Secretariat’s trust funds ($3.36bn), from the audited schedules of individual trust funds.
-- **Expenditure, $4.9bn** (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre ($4.91bn).
-- **Budget report, $9.2bn** (Programme budget page): the budget document’s figure. It includes $6.27bn for UNHCR, UNRWA and UN-Women, and it leaves out CERF and the pooled funds. With the switch “Leave out the extrabudgetary expenditure of UNHCR, UNRWA and UN-Women” on, it is $2.97bn.
+- **Accounts, $3.2bn** (UN System pages): revenue that the Secretariat recorded in the year.
+- **Trust fund accounts, $3.4bn** (Extrabudgetary page): expenditure of the Secretariat’s trust funds, from their audited schedules.
+- **Expenditure, $4.9bn** (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre.
+- **Budget report, $9.2bn** (Programme budget page): the budget document’s figure, which also includes $6.27bn for UNHCR, UNRWA and UN-Women.
 
 <!-- more -->
 
-The four separate entities add $1.55bn in the overview: UNEP $808m, UNODC $448m, UN-Habitat $173m and the International Trade Centre $125m. The International Trade Centre amount is a budget estimate, not reported expenditure.
+The four entities add $1.55bn in the overview: UNEP $808m, UNODC $448m, UN-Habitat $173m and the International Trade Centre $125m. The International Trade Centre amount is its 2024 expenditure as the budget document reports it in Swiss francs, converted at the budget exchange rate. The budget document’s figure does not include the Central Emergency Response Fund and the pooled funds.

@@ -13,7 +13,7 @@ import {
 import { loadNotes } from "../notes/loader.mts";
 import { DATASET_IDS } from "../../../content/datasets.ts";
 import { CHART_IDS } from "../../../content/charts.ts";
-import { PAGES } from "../../../content/pages.ts";
+import { GENERAL_FAQ, PAGES } from "../../../content/pages.ts";
 import { EMBED_IDS } from "../../../content/embeds.ts";
 import { moduleAt } from "./moduleAt.mjs";
 import { noteTexts, outputText } from "../../../scripts/notes-text.mjs";
@@ -174,10 +174,26 @@ test("4. every FAQ has a question and a place; every definition has a term", () 
   for (const item of all.filter((n) => n.kind === "definition"))
     assert.ok(item.term, item.file);
   for (const [page, entry] of Object.entries(PAGES)) {
-    assert.ok(entry.faq.length >= 3 && entry.faq.length <= 5, page);
+    assert.ok(entry.faq.length <= 5, page);
     const file = path.join("src/app", entry.path, "page.tsx");
     assert.ok(fs.existsSync(file), `${page}: no route ${entry.path}`);
   }
+});
+
+test("page questions relate to the page; general questions are only on About", () => {
+  const faqs = published.filter((n) => n.kind === "faq");
+  for (const id of GENERAL_FAQ)
+    assert.equal(notes.get(id)?.kind, "faq", `general question ${id}`);
+  for (const [page, entry] of Object.entries(PAGES))
+    for (const id of entry.faq)
+      assert.ok(!GENERAL_FAQ.includes(id), `${page} lists general ${id}`);
+  // Every public question has a place: a page or the general list (About
+  // lists all of them in any case).
+  const placed = new Set([
+    ...GENERAL_FAQ,
+    ...Object.values(PAGES).flatMap((entry) => entry.faq),
+  ]);
+  for (const faq of faqs) assert.ok(placed.has(faq.id), `${faq.id} unplaced`);
 });
 
 test("5. every dataset and chart value is in the fixed lists", () => {

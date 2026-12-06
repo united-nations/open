@@ -61,7 +61,7 @@ import { OPEN_SEARCH_EVENT, takeOpenRequest } from "./events";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const PER_GROUP = 5;
-const EXAMPLES = ["Germany", "WFP", "DPPA", "Section 3", "UNIFIL", "SDG 4"];
+const EXAMPLES = ["Brazil", "WFP", "DPPA", "Section 3", "UNIFIL", "SDG 4"];
 
 const ICONS: Record<SearchType, LucideIcon> = {
   memberState: Flag,
@@ -361,7 +361,7 @@ export function OmniSearch() {
             {index.status === "ready" && query.trim() && (
               <CommandEmpty className="px-4 py-6 text-sm">
                 No results for “{query.trim()}”. Try a country, an organization
-                or a budget section, for example Germany, WFP or Section 3.
+                or a budget section, for example Brazil, WFP or Section 3.
               </CommandEmpty>
             )}
             {visible.map((group) => (

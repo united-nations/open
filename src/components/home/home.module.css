@@ -95,8 +95,7 @@
 .entry[data-primary]:hover {
   background: var(--data-ink);
 }
-.entry:focus-visible,
-.question:focus-visible {
+.entry:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -110,35 +109,8 @@
   transform: translateX(2px);
 }
 
-.band {
-  border-radius: var(--radius-band);
-  background: var(--surface-warm);
-}
-
-.question {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
-  border-radius: var(--radius-card);
-  padding: 1.25rem;
-  background: white;
-  box-shadow: var(--shadow-card);
-  transition:
-    transform var(--duration) var(--ease-out),
-    box-shadow var(--duration) var(--ease-out);
-}
-.question:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
-}
 @media (prefers-reduced-motion: reduce) {
-  .question,
   .entry svg {
     transition: none;
-  }
-  .question:hover {
-    transform: none;
   }
 }

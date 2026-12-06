@@ -9,6 +9,7 @@ import {
 } from "@/components/Methodology";
 import { SectionHeading } from "@/components/ContentHeading";
 import { ExpandableCard } from "@/components/ExpandableCard";
+import { FaqBrowser } from "@/components/notes/FaqBrowser";
 import { StaffExpandableCard } from "@/components/StaffOnly";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageHeading";
@@ -21,24 +22,39 @@ import {
   SHOW_UNINFO,
 } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
+import { faqGroups } from "@/lib/notes/public";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sources, methodology and data disclaimer for the UN Transparency Portal.",
+    "Sources, methodology, questions and answers, and the data disclaimer for Open UN.",
 };
 
 export default function AboutPage() {
   return (
     <PageBody className="pt-8 md:pt-10">
       <div className="max-w-prose">
-        <PageTitle className="mb-2">About this portal</PageTitle>
+        <PageTitle className="mb-2">About Open UN</PageTitle>
         <p className="mb-12 max-w-3xl leading-relaxed text-gray-700">
-          The UN Transparency Portal brings together financial
-          {SHOW_STAFF && " and staffing"} information about the UN System and
-          the UN Secretariat. The sources and preparation of each dataset are
-          described below.
+          Open UN brings together financial{SHOW_STAFF && " and staffing"}{" "}
+          information about the UN System and the UN Secretariat. Below are
+          answers to common questions, the sources and preparation of each
+          dataset, and the disclaimer.
         </p>
+        <section
+          id="questions"
+          className="mb-12 scroll-mt-20"
+          aria-labelledby="questions-title"
+        >
+          <SectionHeading id="questions-title" anchor="questions">
+            Questions and answers
+          </SectionHeading>
+          <p className="mt-2 mb-4 text-sm leading-relaxed text-gray-600">
+            Short explanations of the figures, grouped by topic. Each data page
+            shows the questions that relate to it.
+          </p>
+          <FaqBrowser groups={faqGroups()} nested />
+        </section>
         <section
           id="ceb-methodology"
           className="scroll-mt-20 space-y-3 text-sm leading-relaxed text-gray-600"
@@ -432,8 +448,8 @@ export default function AboutPage() {
             </p>
             <p>
               When reusing data, cite the original source and follow its terms
-              of use. Acknowledge the UN Transparency Portal when reusing its
-              charts or calculations.
+              of use. Acknowledge Open UN when reusing its charts or
+              calculations.
             </p>
             <p>
               Geographic names, designations and boundaries are shown for

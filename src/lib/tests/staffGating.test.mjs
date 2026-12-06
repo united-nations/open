@@ -99,8 +99,11 @@ test("the full search index keeps the staff drawer and FAQ", () => {
   const full = inVariant("full", SEARCH);
   assert.equal(full.staff, true);
   assert.ok(full.drawers.includes("personnel"));
-  assert.ok(full.faqs.includes("faq:overhead-and-staff"));
-  assert.ok(full.faqPage.includes("overhead-and-staff"));
+  // No FAQ answer carries staff data since round 3 (overhead-and-staff
+  // became functions-and-overhead, without staff); the full FAQ page is
+  // the same as preview's plus nothing gated.
+  const preview = inVariant("preview", SEARCH);
+  assert.deepEqual(full.faqPage, preview.faqPage);
 });
 
 test("no preview page source names the HR dataset outside gated code", () => {
