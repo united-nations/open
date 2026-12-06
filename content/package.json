@@ -1,0 +1,4 @@
+{
+  "//": "Node runs these TypeScript files directly (type stripping) in scripts/build-notes.mjs and the notes tests.",
+  "type": "module"
+}
