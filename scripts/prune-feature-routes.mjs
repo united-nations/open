@@ -14,6 +14,7 @@ const builtVariant = JSON.parse(
 if (variant !== builtVariant)
   throw new Error(`Export was built as ${builtVariant}, not ${variant}`);
 const out = path.resolve("out");
+const removedData = new Set();
 const feature = (name) => {
   if (typeof config[variant][name] !== "boolean")
     throw new Error(`Unknown feature: ${name}`);
@@ -51,7 +52,10 @@ for (const [name, patterns] of Object.entries(config.dataFiles)) {
       .filter((entry) => file.test(entry));
     if (!matches.length)
       throw new Error(`No file matches ${pattern} (${name})`);
-    for (const entry of matches) fs.rmSync(path.join(directory, entry));
+    for (const entry of matches) {
+      fs.rmSync(path.join(directory, entry));
+      removedData.add(`public/${path.dirname(pattern)}/${entry}`);
+    }
     console.log(`Excluded ${matches.length} × ${pattern} (${variant}).`);
   }
 }
@@ -72,7 +76,14 @@ const records = enabledRecords(index.records, {
   drawer: isDrawerEnabled,
   note: isNoteEnabled,
 });
-fs.writeFileSync(indexFile, JSON.stringify({ ...index, records }) + "\n");
+// The build inputs list names the removed files too; drop them.
+const inputs = Object.fromEntries(
+  Object.entries(index.inputs).filter(([file]) => !removedData.has(file)),
+);
+fs.writeFileSync(
+  indexFile,
+  JSON.stringify({ ...index, inputs, records }) + "\n",
+);
 console.log(
   `Search index: ${records.length} of ${index.records.length} records (${variant}).`,
 );

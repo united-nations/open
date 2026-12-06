@@ -92,6 +92,11 @@ const searchIndex = JSON.parse(
 const targets = searchIndex.records.flatMap((record) => record.targets);
 assert.ok(targets.length > 0, "Search index has targets");
 assert.equal(
+  /personnel/i.test(JSON.stringify(searchIndex)),
+  staff,
+  `${variant}: "personnel" anywhere in the search index`,
+);
+assert.equal(
   targets.some((target) => target[0] === "personnel"),
   staff,
   `${variant}: personnel search targets`,
@@ -168,7 +173,6 @@ for (const route of ["locations", "goals"]) {
     `${variant}: ${route} source disclosure`,
   );
 }
-const locations = fs.readFileSync("out/system/locations/index.html", "utf8");
 assert.equal(
   locations.includes('id="function-geography"'),
   true,

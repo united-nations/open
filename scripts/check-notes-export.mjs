@@ -7,8 +7,12 @@ import path from "node:path";
 import { buildNotes } from "./build-notes.mjs";
 import { noteTexts, outputText } from "./notes-text.mjs";
 import { PAGES } from "../content/pages.ts";
+import profiles from "../config/features.json" with { type: "json" };
 
 const variant = process.env.SITE_VARIANT ?? "public";
+// A note gated by a feature (e.g. staff) is absent where the feature is off.
+const enabled = (id) =>
+  profiles.notes[id] === undefined || profiles[variant][profiles.notes[id]];
 const { notes } = buildNotes();
 const all = [...notes.values()];
 const internal = all.filter((note) => note.audience === "internal");
@@ -53,7 +57,11 @@ const faqs = all.filter(
     note.status === "current",
 );
 for (const faq of faqs)
-  assert.ok(faqHtml.includes(`id="faq-${faq.id}"`), `anchor faq-${faq.id}`);
+  assert.equal(
+    faqHtml.includes(`id="faq-${faq.id}"`),
+    enabled(faq.id),
+    `anchor faq-${faq.id}`,
+  );
 
 for (const [page, entry] of Object.entries(PAGES)) {
   const file = path.join("out", entry.path, "index.html");
@@ -65,7 +73,11 @@ for (const [page, entry] of Object.entries(PAGES)) {
     continue;
   }
   for (const id of entry.faq)
-    assert.ok(html.includes(`id="faq-${id}"`), `${page}: faq-${id}`);
+    assert.equal(
+      html.includes(`id="faq-${id}"`),
+      enabled(id),
+      `${page}: faq-${id}`,
+    );
 }
 console.log(
   `Notes export checks passed (${variant}: ${faqs.length} FAQs, ${output.length} files).`,
