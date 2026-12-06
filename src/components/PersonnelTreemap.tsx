@@ -7,13 +7,17 @@ import {
   type GroupedTreemapRow,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import {
   createUncategorizedEntity,
   normalizeEntityForDisplay,
 } from "@/lib/entities";
 import { getSystemGroupingStyle } from "@/lib/systemGroupings";
 import { formatPeople, type PersonnelData } from "@/lib/personnel";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
 import type { Entity } from "@/types";
 
 type PersonnelTile = {
@@ -40,6 +44,7 @@ export function PersonnelTreemap({
   controls?: React.ReactNode;
 }) {
   const [query, setQuery] = useState("");
+  const personnelLink = usePanelHashValue("personnel");
   const organizations = data.organizations;
   const available = organizations.length > 0;
   const entityFor = (code: string) =>
@@ -126,6 +131,14 @@ export function PersonnelTreemap({
     .filter(matches)
     .reduce((sum, item) => sum + item.count, 0);
   const secretariat = organizations.find((item) => item.sourceOrg === "UN");
+  // The panel lives in PersonnelDashboard; the URL says which tile is open.
+  const [linkKind, linkKey] = personnelLink?.split("@")[0].split("|") ?? [];
+  const selectedId =
+    linkKind === "org"
+      ? linkKey
+      : linkKind === "entity"
+        ? `UN:${linkKey}`
+        : null;
   return (
     <section
       aria-label="Staff by organization"
@@ -138,6 +151,8 @@ export function PersonnelTreemap({
         rows={rows}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         layout={{ rowGap: 0, subgroupGap: 0, leafGap: 0 }}
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+        selectedId={selectedId}
         totalLabel="Staff"
         showLeafValues
         formatValue={formatPeople}

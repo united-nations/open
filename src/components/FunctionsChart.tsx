@@ -1,6 +1,9 @@
 "use client";
 import { ChartHeading } from "@/components/ContentHeading";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
@@ -17,7 +20,11 @@ import { SidebarControls } from "@/components/SidebarControls";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useDeepLink, clearSidebarHash } from "@/hooks/useDeepLink";
+import {
+  useDeepLink,
+  clearSidebarHash,
+  navigateToSidebar,
+} from "@/hooks/useDeepLink";
 import {
   UN_FUNCTIONS,
   FUNCTION_SERIES,
@@ -27,15 +34,18 @@ import {
 import { formatBudget } from "@/lib/entities";
 
 export function FunctionsChart() {
-  const router = useRouter();
   const { data, error } = useFunctionExpenses();
   const [year, setYear] = useState<number | null>(null);
+  // The tile that opened the function panel; a shared link selects no tile.
+  const [openedFrom, setOpenedFrom] = useState<string | null>(null);
   const [pending, setSelected] = useDeepLink({
     hashPrefix: "function",
     onNavigateAway: (): void => setSelected(null),
   });
   const selected =
     UN_FUNCTIONS.find((item) => item.key === pending)?.key ?? null;
+  const selectedLeaf =
+    selected && openedFrom?.startsWith(`${selected}:`) ? openedFrom : null;
   const close = useCallback(() => {
     setSelected(null);
     clearSidebarHash();
@@ -78,10 +88,12 @@ export function FunctionsChart() {
               label: entity,
               value: amounts[item.key] ?? 0,
               color: item.color,
-              onActivate: () =>
-                router.push(
-                  `/system/organizations/?year=${row.year}#entity=${encodeURIComponent(entity)}`,
-                ),
+              // The function panel lists every entity, with links to each
+              // organization; the tile stays selected beside it.
+              onActivate: () => {
+                setOpenedFrom(`${item.key}:${entity}`);
+                navigateToSidebar("function", item.key);
+              },
             }))
             .filter((leaf) => leaf.value > 0)
             .sort(
@@ -90,6 +102,8 @@ export function FunctionsChart() {
         })).filter((group) => group.leaves.length > 0)}
         showRowLabels
         showLeafValues
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+        selectedId={selectedLeaf}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         plotStyle={{ marginTop: 10 }}
         totalLabel="Total expenditure"

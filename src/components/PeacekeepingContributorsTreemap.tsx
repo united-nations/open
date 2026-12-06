@@ -220,6 +220,7 @@ export function PeacekeepingContributorsTreemap() {
             }
             controls={undefined}
             showRowLabels={false}
+            selectedId={selectedName}
             rows={rows.map((row) => ({ ...row, value: visibleTotal }))}
             search={{
               value: query,

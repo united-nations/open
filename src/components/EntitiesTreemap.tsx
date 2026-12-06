@@ -3,7 +3,10 @@ import { orderFundingTooltipRows } from "@/lib/financingInstruments";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { FinancingInstrumentLabel } from "./FinancingInstrumentLabel";
 
 import {
@@ -573,6 +576,8 @@ export function EntitiesTreemap({
         ]}
         totalLabel="Total"
         showLeafValues
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+        selectedId={active && selectedEntity ? selectedEntity.entity : null}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         formatValue={formatBudget}
         formatAccessibleValue={accessibleBudget}

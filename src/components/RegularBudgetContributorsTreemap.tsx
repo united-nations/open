@@ -1,4 +1,5 @@
 "use client";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import { SectionHeading } from "@/components/ContentHeading";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -344,6 +345,8 @@ export function RegularBudgetContributorsTreemap() {
               leafGap: 2,
             }}
             plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={activeName}
             formatValue={(value) => formatCurrency(value)}
             formatAccessibleValue={(value) => formatCurrency(value)}
             showLeafValues
