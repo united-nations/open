@@ -84,13 +84,6 @@ export function PersonnelDashboard({
     setDetail(next);
     replaceToSidebar("personnel", detailHash(next, year));
   };
-  const restoreFocus = () => {
-    const target = opener.current;
-    if (target?.isConnected && !target.closest("[inert]"))
-      target.focus({ preventScroll: true });
-    else dashboard.current?.focus({ preventScroll: true });
-    opener.current = null;
-  };
   const changeYear = (next: number) => {
     if (next === year) return;
     setPreviousData(data ?? previousData);
@@ -256,7 +249,7 @@ export function PersonnelDashboard({
               years={years.years}
               onYearChange={changeYear}
               onClose={close}
-              onRestoreFocus={restoreFocus}
+              restoreFocusRef={opener}
               onOpenSecretariat={() =>
                 open({
                   kind: "org",

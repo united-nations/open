@@ -201,13 +201,7 @@ export function LocationStaffMap({
           years={years}
           onYearChange={changeYear}
           onClose={close}
-          onRestoreFocus={() => {
-            const target = opener.current?.isConnected
-              ? opener.current
-              : container.current?.querySelector<HTMLElement>("button");
-            target?.focus({ preventScroll: true });
-            opener.current = null;
-          }}
+          restoreFocusRef={opener}
         />
       )}
     </div>

@@ -2,6 +2,7 @@
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
@@ -181,7 +182,9 @@ export function TrustFundContributorsTreemap({
             data: contributor.name,
             leaves: [
               {
-                key: `${key}:${contributor.name}`,
+                // One contributor can have tiles in several groups; the same
+                // leaf key marks all of them as selected.
+                key: contributor.name,
                 label: contributor.name,
                 value: flow.amount_usd,
                 color: GROUP_STYLES[key].color,
@@ -342,6 +345,8 @@ export function TrustFundContributorsTreemap({
             totalLabel="Total"
             showLeafValues
             plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={selected ? selectedName : null}
             formatValue={(value) => currency(value)}
             formatAccessibleValue={(value) => currency(value)}
             renderTooltip={(context) => (

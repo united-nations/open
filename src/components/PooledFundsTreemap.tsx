@@ -7,10 +7,15 @@ import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
 import { YearSlider } from "@/components/YearSlider";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import {
   formatPooledAmount,
   pooledFundColor,
+  parsePooledFundHash,
   POOLED_FUND_METRICS,
 } from "@/lib/pooledFunds";
 import type {
@@ -40,6 +45,8 @@ export function PooledFundsTreemap({
   onYear: (year: number) => void;
   onFund: (id: string) => void;
 }) {
+  // The panel lives in PooledFundsOverview; the URL says which fund is open.
+  const fundLink = usePanelHashValue("fund");
   const definition = POOLED_FUND_METRICS[metric];
   const types = [
     ...new Set(
@@ -102,6 +109,8 @@ export function PooledFundsTreemap({
       showRowLabels
       showLeafValues
       plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+      rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+      selectedId={fundLink ? parsePooledFundHash(fundLink).id : null}
       totalLabel={definition.totalLabel}
       summaries={[
         {

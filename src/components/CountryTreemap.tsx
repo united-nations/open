@@ -1,5 +1,8 @@
 "use client";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
@@ -9,6 +12,7 @@ import {
   type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { formatBudget } from "@/lib/entities";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
 import { geographicStyle, geographicSubregion } from "@/lib/geographicExpenses";
 import { getRegionStyle } from "@/lib/regionGroupings";
 
@@ -174,6 +178,8 @@ export function CountryTreemap({
           })),
       } satisfies GroupedTreemapRow<string, string, CountryExpense, never>;
     });
+  // The panel lives in CountryMap; the URL says which country is open.
+  const selectedIso3 = usePanelHashValue("country");
   const visibleTotal = data
     .filter((country) => matchesCountry(country, searchQuery))
     .reduce((sum, country) => sum + country.total, 0);
@@ -216,6 +222,8 @@ export function CountryTreemap({
       }}
       plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
       formatValue={formatBudget}
+      rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+      selectedId={selectedIso3}
       formatAccessibleValue={formatAccessibleBudget}
       renderTooltip={(context) => <CountryTooltip context={context} />}
       emptyContent={

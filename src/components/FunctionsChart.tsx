@@ -3,7 +3,10 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, functionsAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeading } from "@/components/ContentHeading";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
@@ -93,6 +96,7 @@ export function FunctionsChart() {
         })).filter((group) => group.leaves.length > 0)}
         showRowLabels
         showLeafValues
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         plotStyle={{ marginTop: 10 }}
         totalLabel="Total expenditure"

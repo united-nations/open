@@ -12,12 +12,16 @@ import {
   mapBubbleLegendClassName,
 } from "@/components/FinancialBubbleMap";
 import { RankedDetailList } from "@/components/RankedDetailList";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { ChartSearchInput } from "@/components/ui/chart-search-input";
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { formatPeople, type PersonnelData } from "@/lib/personnel";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
 
 const staffColor = "#009edb";
 const referenceCount = 1000;
@@ -53,6 +57,10 @@ export function PersonnelMap({
   onOpen: (iso3: string) => void;
 }) {
   const mapHeight = useViewportMapHeight(650);
+  // The panel lives in LocationStaffMap; the URL says which country is open.
+  const [linkKind, linkKey] =
+    usePanelHashValue("personnel")?.split("@")[0].split("|") ?? [];
+  const selectedIso3 = linkKind === "duty" ? linkKey : null;
   const emptyHeight = view === "chart" ? SYSTEM_TREEMAP_HEIGHT_CLASS : "h-80";
   const countries = useMemo(() => {
     const grouped = new Map<
@@ -233,6 +241,8 @@ export function PersonnelMap({
             })}
             totalLabel="Staff"
             plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={selectedIso3}
             showLeafValues
             formatValue={formatPeople}
             formatAccessibleValue={(value) => `${formatPeople(value)} staff`}

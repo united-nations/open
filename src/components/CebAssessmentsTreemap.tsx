@@ -9,7 +9,7 @@ import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { YearSlider } from "@/components/YearSlider";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { navigateToSidebar, usePanelHashValue } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS,
@@ -77,6 +77,15 @@ export function CebAssessmentsTreemap() {
       organizationView ? "entity" : CEB_ASSESSMENTS_HASH,
       `${id}@${year}`,
     );
+  // The panels live in CebAssessmentSidebars; the URL says which is open.
+  const link = usePanelHashValue(
+    organizationView ? "entity" : CEB_ASSESSMENTS_HASH,
+  );
+  const linkAt = link?.lastIndexOf("@") ?? -1;
+  const selectedId =
+    link && linkAt > 0 && link.slice(linkAt + 1) === String(year)
+      ? link.slice(0, linkAt)
+      : null;
   const hasArea = (group: (typeof matches)[number]) =>
     (group.assessed.value ?? 0) > 0 ||
     (showPrior && (group.prior.value ?? 0) > 0);
@@ -240,6 +249,7 @@ export function CebAssessmentsTreemap() {
           }))}
         layout={{ leafGap: 1.5 }}
         showRowLabels={false}
+        selectedId={selectedId}
         // Reverse decorative fills only; keep tooltips in measure order. The
         // fractional assessment outline follows the fill up from the bottom.
         plotClassName={`${SYSTEM_TREEMAP_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}

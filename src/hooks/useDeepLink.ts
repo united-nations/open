@@ -1,6 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import {
+  closeHistoryAction,
+  decodePanelValue,
+  nextHistoryAction,
+  PANEL_HISTORY_KEY,
+  panelHash,
+  panelHashValue,
+} from "@/lib/panelHistory";
 
 interface UseDeepLinkOptions<T> {
   /** The hash prefix to match (e.g., "donor", "entity", "country", "sdg") */
@@ -11,31 +25,121 @@ interface UseDeepLinkOptions<T> {
   onNavigateAway?: () => void;
 }
 
-/** Navigate to a sidebar by updating the URL hash (adds history entry) */
-export function navigateToSidebar(type: string, value: string | number) {
-  window.history.pushState(
-    null,
-    "",
-    `#${type}=${encodeURIComponent(String(value))}`,
+/** Fired after this module changes the panel hash without a hashchange event. */
+const PANEL_HASH_EVENT = "open:panel-hash";
+
+function pushedByPanel() {
+  const state: unknown = window.history.state;
+  return (
+    typeof state === "object" &&
+    state !== null &&
+    (state as Record<string, unknown>)[PANEL_HISTORY_KEY] === true
   );
+}
+
+/**
+ * Write a panel hash with the shared policy: push when a panel opens, replace
+ * when another item is selected while it is open.
+ */
+function writePanelHash(type: string, value: string | number) {
+  const hash = panelHash(type, value);
+  const action = nextHistoryAction(window.location.hash, hash);
+  if (action === "push") {
+    window.history.pushState({ [PANEL_HISTORY_KEY]: true }, "", hash);
+  } else if (action === "replace") {
+    window.history.replaceState(
+      pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
+      "",
+      hash,
+    );
+  }
+  window.dispatchEvent(new Event(PANEL_HASH_EVENT));
+}
+
+/** Open a sidebar and notify hash listeners (they open the panel). */
+export function navigateToSidebar(type: string, value: string | number) {
+  writePanelHash(type, value);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
-/** Update URL to sidebar without adding history entry (for initial opens from charts) */
+/** Open a sidebar whose state the caller already set (no hashchange event). */
 export function replaceToSidebar(type: string, value: string | number) {
+  writePanelHash(type, value);
+}
+
+/** True while the user acts inside a detail panel (see markPanelUserAction). */
+let userActionInPanel = false;
+let userActionReset: ReturnType<typeof setTimeout> | null = null;
+
+/**
+ * Mark the current task as a user action on a panel (close button, Escape,
+ * swipe). DetailDrawer calls this; a close in the same task then goes Back.
+ */
+export function markPanelUserAction() {
+  userActionInPanel = true;
+  if (userActionReset) clearTimeout(userActionReset);
+  userActionReset = setTimeout(() => {
+    userActionInPanel = false;
+    userActionReset = null;
+  }, 0);
+}
+
+/**
+ * Close the sidebar hash. When the user closes a panel that this page pushed,
+ * go Back, so the closed panel leaves no extra history entry. Every other
+ * close (year change, view toggle, invalid link; or `mode: "replace"`)
+ * replaces the hash at once, so a synchronous hashchange after it is safe.
+ */
+export function clearSidebarHash(mode: "auto" | "replace" = "auto") {
+  const action = closeHistoryAction(
+    window.location.hash,
+    pushedByPanel(),
+    mode === "auto" && userActionInPanel,
+  );
+  if (action === "back") {
+    window.history.back();
+  } else if (action === "replace") {
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+    window.dispatchEvent(new Event(PANEL_HASH_EVENT));
+  }
+}
+
+/**
+ * Replace the URL (for example `?year=`) and keep the panel entry marker, so
+ * Back still closes a panel this page opened.
+ */
+export function replaceUrlKeepingPanel(url: string | URL) {
   window.history.replaceState(
-    null,
+    pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
     "",
-    `#${type}=${encodeURIComponent(String(value))}`,
+    url,
   );
 }
 
-/** Clear the sidebar hash from URL without adding history entry */
-export function clearSidebarHash() {
-  window.history.replaceState(
-    null,
-    "",
-    window.location.pathname + window.location.search,
+function subscribeToPanelHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(PANEL_HASH_EVENT, onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(PANEL_HASH_EVENT, onChange);
+  };
+}
+
+/**
+ * The raw value of the open panel for `hashPrefix`, or null. Charts use it to
+ * mark the selected tile; it follows every open, switch, close and Back.
+ */
+export function usePanelHashValue(hashPrefix: string): string | null {
+  return useSyncExternalStore(
+    subscribeToPanelHash,
+    () => panelHashValue(window.location.hash, hashPrefix),
+    () => null,
   );
 }
 
@@ -64,8 +168,10 @@ export function useDeepLink<T = string>({
     const hash = window.location.hash;
     const prefix = `#${hashPrefix}=`;
 
-    if (hash.startsWith(prefix)) {
-      const rawValue = decodeURIComponent(hash.replace(prefix, ""));
+    const rawValue = hash.startsWith(prefix)
+      ? decodePanelValue(hash.slice(prefix.length))
+      : null;
+    if (rawValue !== null) {
       const value = transform
         ? transform(rawValue)
         : (rawValue as unknown as T);

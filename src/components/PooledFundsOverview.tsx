@@ -7,6 +7,7 @@ import {
   useDeepLink,
   clearSidebarHash,
   navigateToSidebar,
+  replaceUrlKeepingPanel,
 } from "@/hooks/useDeepLink";
 import { parsePooledFundHash, POOLED_FUND_METRICS } from "@/lib/pooledFunds";
 import { YearSlider } from "@/components/YearSlider";
@@ -51,7 +52,7 @@ export function PooledFundsOverview() {
     setYear(value);
     const url = new URL(window.location.href);
     url.searchParams.set("year", String(value));
-    window.history.replaceState(null, "", url);
+    replaceUrlKeepingPanel(url);
   };
   return (
     <>

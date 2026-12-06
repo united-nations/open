@@ -3,7 +3,10 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
@@ -618,6 +621,12 @@ export function ContributorsTreemap() {
             }
             plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
             showLeafValues
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={
+              selectedContributor && !assessmentId
+                ? `${selectedContributor.name}:${selectedContributor.category}`
+                : null
+            }
             formatValue={formatBudget}
             formatAccessibleValue={formatBudget}
             renderTooltip={(context) => (
