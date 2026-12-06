@@ -1,0 +1,144 @@
+/* Option D (editorial home) in the look of UN Results: tokens and type from
+   results/src/components/look/tokens.css and home.module.css, scoped to
+   .scope so the rest of the site keeps its styles. */
+
+.scope {
+  --link: var(--color-un-blue-text, #00699b);
+  --focus: var(--color-un-blue, #009edb);
+  --data-ink: #3b3936;
+  --surface-warm: #f7f5f1;
+  --surface-warm-strong: #f3efe8;
+  --type-display-hero: clamp(2.5rem, 1.2rem + 4vw, 4rem);
+  --type-section: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
+  --type-figure: clamp(2.25rem, 1.6rem + 1.8vw, 3rem);
+  --radius-card: 16px;
+  --radius-band: 24px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px -6px rgb(0 0 0 / 0.1);
+  --shadow-lift:
+    0 2px 4px rgb(0 0 0 / 0.06), 0 14px 32px -12px rgb(0 0 0 / 0.22);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration: 250ms;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.display {
+  font-size: var(--type-display-hero);
+  line-height: 1.04;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.display strong {
+  font-weight: 700;
+}
+
+.section {
+  font-size: var(--type-section);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.section .light {
+  font-weight: 300;
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--foreground);
+  text-wrap: pretty;
+}
+
+.figure {
+  font-size: min(var(--type-figure), 8vw);
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+
+.figureLabel {
+  font-size: 0.8125rem;
+  line-height: 1.375;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-warm);
+  color: var(--foreground);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.entry:hover {
+  background: var(--surface-warm-strong);
+}
+.entry[data-primary] {
+  background: #1a1a1a;
+  color: white;
+}
+.entry[data-primary]:hover {
+  background: var(--data-ink);
+}
+.entry:focus-visible,
+.question:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.entry svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.entry:hover svg {
+  transform: translateX(2px);
+}
+
+.band {
+  border-radius: var(--radius-band);
+  background: var(--surface-warm);
+}
+
+.question {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  background: white;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+.question:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+@media (prefers-reduced-motion: reduce) {
+  .question,
+  .entry svg {
+    transition: none;
+  }
+  .question:hover {
+    transform: none;
+  }
+}
