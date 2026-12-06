@@ -62,6 +62,26 @@ class SecretariatPpbCrosswalkTests(unittest.TestCase):
         finally:
             self.script.NO_UNIT["OTHER"] = original
 
+    def test_unresolved_manual_target_stops_the_build(self):
+        original = self.script.MANUAL_UNITS["BOA"]
+        self.script.MANUAL_UNITS["BOA"] = ("No such unit", None)
+        try:
+            with self.assertRaises(SystemExit) as raised:
+                self.script.build_year(2024)
+            self.assertIn("does not resolve", str(raised.exception))
+        finally:
+            self.script.MANUAL_UNITS["BOA"] = original
+
+    def test_no_unit_entry_with_a_unit_stops_the_build(self):
+        original = self.script.NO_UNIT["UNAOC"]
+        self.script.NO_UNIT["UNAOC"] = ("no-unit", None)
+        try:
+            with self.assertRaises(SystemExit) as raised:
+                self.script.build_year(2024)
+            self.assertIn("UNAOC", str(raised.exception))
+        finally:
+            self.script.NO_UNIT["UNAOC"] = original
+
     def test_known_matches_2024(self):
         entities = self.committed["years"]["2024"]["entities"]
         self.assertEqual(entities["UNEP"], {"match": "unit", "unit": "section-14~section-wide-allocations", "section": "14", "basis": "acronym"})
@@ -69,6 +89,8 @@ class SecretariatPpbCrosswalkTests(unittest.TestCase):
         self.assertEqual(entities["UNAMA"]["match"], "shared")
         self.assertEqual(entities["MINUSCA"], {"match": "none", "reason": "peacekeeping"})
         self.assertEqual(entities["DCO"]["unit"], "section-1~resident-coordinator-system")
+        self.assertEqual(entities["UNAOC"]["unit"], "section-1~united-nations-alliance-of-civilizations")
+        self.assertEqual(self.committed["years"]["2023"]["entities"]["UNAOC"], {"match": "none", "reason": "no-unit"})
 
 
 if __name__ == "__main__":

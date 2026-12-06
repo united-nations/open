@@ -9,16 +9,18 @@ panel can show the budget-report breakdown of that entity.
 
 Rules, in order:
 
-1. ``MANUAL_UNITS``: a reviewed match to a budget-unit acronym or id.
+1. ``MANUAL_UNITS``: a reviewed match to a budget-unit acronym or id, per year.
 2. The overview code equals the acronym of exactly one budget unit
    (letters and digits only, case-insensitive).
 3. ``SHARED_UNITS``: a reviewed unit that also covers other entities.
-4. ``NO_UNIT``: reviewed entities that have no budget unit of their own.
+4. ``NO_UNIT``: reviewed entities that have no budget unit of their own, per year.
 5. Overview group ``spm``: the budget report shows special political missions
    together, in the "Special political missions" unit of section 3.
 6. Overview group ``pko``: peacekeeping budgets, not the programme budget.
 
 Anything else stops the script: add the entity to one of the lists above.
+A manual target that does not resolve, a NO_UNIT entry that has a unit in a
+listed year, and a NO_UNIT entry that no year uses also stop the script.
 A budget unit that two entities match also stops the script.
 
 Run: ``uv run python python/32-build_secretariat_ppb_crosswalk.py``
@@ -35,30 +37,32 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public" / "data"
 OUTPUT = DATA / "secretariat-ppb-crosswalk.json"
 
-# Overview code -> budget-unit acronym (or "id:<budget unit id>"). Each one was
-# checked by name and, for 2024, by the regular-budget amount.
-MANUAL_UNITS: dict[str, str] = {
-    "BOA": "Board of Auditors",
-    "CMP-CYPRUS": "CMP",
-    "DCO": "RCS",  # Resident coordinator system; RB 13.4m in both (2024)
-    "DHIP": "Hammarskjöld investigation",
-    "EO": "UNEO",
-    "IIMP-SYRIA": "IIMP",
-    "OMBUD": "UNOMS",
-    "UNYO": "UN Youth",
-    "CONS": "id:section-33~section-special-purpose-allocations",
-    "DEV-ACCT": "id:section-35~section-special-purpose-allocations",
-    "STA": "id:section-36~section-special-purpose-allocations",
-    "Special Expenses": "id:section-32~section-special-purpose-allocations",
+# Overview code -> (budget-unit acronym or "id:<budget unit id>", years).
+# `years` None: every year the entity is in the overview. In each listed year
+# the target must resolve, or the script stops. Each match was checked by name
+# and, for 2024, by the regular-budget amount.
+MANUAL_UNITS: dict[str, tuple[str, tuple[int, ...] | None]] = {
+    "BOA": ("Board of Auditors", None),
+    "CMP-CYPRUS": ("CMP", None),
+    "DCO": ("RCS", None),  # Resident coordinator system; RB 13.4m in both (2024)
+    "DHIP": ("Hammarskjöld investigation", None),
+    "EO": ("UNEO", None),
+    "IIMP-SYRIA": ("IIMP", None),
+    "OMBUD": ("UNOMS", None),
+    "UNYO": ("UN Youth", None),
+    "CONS": ("id:section-33~section-special-purpose-allocations", None),
+    "DEV-ACCT": ("id:section-35~section-special-purpose-allocations", None),
+    "STA": ("id:section-36~section-special-purpose-allocations", None),
+    "Special Expenses": ("id:section-32~section-special-purpose-allocations", None),
     # PPB 2021 (2019 expenditure) prints each special political mission as a
-    # budget unit, with other acronyms.
-    "ASM-AQMT": "ASMT",
-    "OJSRS": "OSESG-SYRIA",
-    "OSESG-FG": "OSESG-BDI",  # the overview names it the Envoy for Burundi
-    "OSESG-GL": "SESG-GL",
-    "OSESG-Horn": "SESG-Horn of Africa",
-    "OSESG-Myanmar": "SESG-MYR",
-    "OSESG-Yemen": "OSESGY",
+    # budget unit, with other acronyms. Later editions group them (rule 5).
+    "ASM-AQMT": ("ASMT", (2019,)),
+    "OJSRS": ("OSESG-SYRIA", (2019,)),
+    "OSESG-FG": ("OSESG-BDI", (2019,)),  # the overview names it the Envoy for Burundi
+    "OSESG-GL": ("SESG-GL", (2019,)),
+    "OSESG-Horn": ("SESG-Horn of Africa", (2019,)),
+    "OSESG-Myanmar": ("SESG-MYR", (2019,)),
+    "OSESG-Yemen": ("OSESGY", (2019,)),
 }
 
 # Overview code -> budget unit that also covers other entities. Used only when
@@ -69,36 +73,45 @@ SHARED_UNITS: dict[str, str] = {
 }
 
 # Reviewed: the budget report has no budget unit for these entities.
-NO_UNIT: dict[str, str] = {
+# Code -> (reason, years); years None: every year the entity is in the
+# overview. In a listed year, an acronym match stops the script, and an entry
+# that no year uses stops it too.
+_ALL = None
+NO_UNIT: dict[str, tuple[str, tuple[int, ...] | None]] = {
     # Extrabudgetary entities and programmes inside other sections.
-    "HSU": "no-unit",
-    "JPO": "no-unit",
-    "OPGA": "no-unit",
-    "OSCS": "no-unit",
-    "OSLA": "no-unit",
-    "ODET": "no-unit",
-    "OSRSG Migration": "no-unit",
-    "SWEO": "no-unit",
-    "UNGC": "no-unit",
-    "UNIDIR": "no-unit",
-    "UNMAS": "no-unit",
-    "UNAOC": "no-unit",
-    "UNOP": "no-unit",
-    "UNRISD": "no-unit",
-    "UNJSPB": "no-unit",
+    "HSU": ("no-unit", _ALL),
+    "JPO": ("no-unit", _ALL),
+    "ODET": ("no-unit", (2019, 2020, 2021, 2022, 2023)),  # own unit from 2024
+    "OPGA": ("no-unit", _ALL),
+    "OSCS": ("no-unit", _ALL),
+    "OSLA": ("no-unit", _ALL),
+    "OSRSG Migration": ("no-unit", _ALL),
+    "SWEO": ("no-unit", (2019, 2020, 2021, 2022, 2024)),
+    "UNAOC": ("no-unit", (2019, 2020, 2021, 2022, 2023)),  # own unit from 2024
+    "UNGC": ("no-unit", _ALL),
+    "UNIDIR": ("no-unit", _ALL),
+    "UNJSPB": ("no-unit", (2022, 2023, 2024, 2025)),  # own unit to 2021
+    "UNMAS": ("no-unit", _ALL),
+    "UNOP": ("no-unit", _ALL),
+    "UNRISD": ("no-unit", _ALL),
     # Tribunals and mechanisms with their own budgets.
-    "ECCC": "no-unit",
-    "MICT": "no-unit",
-    "RSCSL": "no-unit",
-    "STL": "no-unit",
-    "UNAKRT": "no-unit",
+    "ECCC": ("no-unit", _ALL),
+    "MICT": ("no-unit", _ALL),
+    "RSCSL": ("no-unit", _ALL),
+    "STL": ("no-unit", _ALL),
+    "UNAKRT": ("no-unit", _ALL),
     # Lines that are not entities.
-    "MPTF-CVD": "unallocated",
-    "MPTF-HTI": "unallocated",
-    "MPTF-PBF": "unallocated",
-    "OTHER": "unallocated",
-    "SPM": "unallocated",
+    "MPTF-CVD": ("unallocated", _ALL),
+    "MPTF-HTI": ("unallocated", _ALL),
+    "MPTF-PBF": ("unallocated", _ALL),
+    "OTHER": ("unallocated", _ALL),
+    "SPM": ("unallocated", _ALL),
 }
+
+
+def applies(years: tuple[int, ...] | None, year: int) -> bool:
+    return years is None or year in years
+
 
 SPM_UNIT = "section-3~special-political-missions"
 
@@ -120,7 +133,9 @@ def section_of(unit_id: str) -> str:
     return unit_id.split("~", 1)[0].removeprefix("section-")
 
 
-def build_year(year: int) -> dict:
+def build_year(year: int, used_no_unit: set[str] | None = None) -> dict:
+    if used_no_unit is None:
+        used_no_unit = set()
     overview = json.loads((DATA / f"secretariat-overview-{year}.json").read_text())
     ppb = json.loads((DATA / f"budget-ppb-expenditure-{year}.json").read_text())
     units = {n["id"]: n for n in ppb["nodes"] if n["tier"] == "budget_unit"}
@@ -144,30 +159,40 @@ def build_year(year: int) -> dict:
         code = entity["code"]
         unit = None
         basis = None
-        if code in MANUAL_UNITS:
-            unit = resolve(MANUAL_UNITS[code])
+        manual = MANUAL_UNITS.get(code)
+        if manual and applies(manual[1], year):
+            unit = resolve(manual[0])
             basis = "manual"
+            if unit is None:
+                problems.append(f"{code}: MANUAL_UNITS target {manual[0]!r} does not resolve")
+                continue
         if unit is None:
             unit = resolve(code)
             basis = "acronym"
+        no_unit = NO_UNIT.get(code)
+        no_unit_here = no_unit is not None and applies(no_unit[1], year)
         if unit is not None:
+            if no_unit_here:
+                problems.append(f"{code}: in NO_UNIT for {year}, but matches budget unit {unit}")
+                continue
             entities[code] = {"match": "unit", "unit": unit, "section": section_of(unit), "basis": basis}
         elif SHARED_UNITS.get(code) in units:
             shared = SHARED_UNITS[code]
             entities[code] = {"match": "shared", "unit": shared, "section": section_of(shared)}
-        elif code in NO_UNIT:
-            entities[code] = {"match": "none", "reason": NO_UNIT[code]}
+        elif no_unit_here:
+            entities[code] = {"match": "none", "reason": no_unit[0]}
+            used_no_unit.add(code)
         elif entity["group"] == "spm" and SPM_UNIT in units:
             entities[code] = {"match": "shared", "unit": SPM_UNIT, "section": "3"}
         elif entity["group"] == "pko":
             entities[code] = {"match": "none", "reason": "peacekeeping"}
         else:
-            problems.append(f"{code} ({entity['name']}, group {entity['group']})")
+            problems.append(f"{code} ({entity['name']}, group {entity['group']}): no rule")
     if problems:
         raise SystemExit(
-            f"{year}: no crosswalk rule for {len(problems)} overview entities:\n  "
+            f"{year}: crosswalk problems for {len(problems)} overview entities:\n  "
             + "\n  ".join(problems)
-            + "\nAdd each to MANUAL_UNITS or NO_UNIT."
+            + "\nFix MANUAL_UNITS or NO_UNIT."
         )
 
     used: dict[str, str] = {}
@@ -187,6 +212,11 @@ def build_year(year: int) -> dict:
 
 
 def build() -> dict:
+    used_no_unit: set[str] = set()
+    built = {str(year): build_year(year, used_no_unit) for year in years()}
+    unused = sorted(NO_UNIT.keys() - used_no_unit)
+    if unused:
+        raise SystemExit(f"NO_UNIT entries that no year uses: {unused}")
     return {
         "meta": {
             "description": (
@@ -201,7 +231,7 @@ def build() -> dict:
                 "unallocated": "Not an entity.",
             },
         },
-        "years": {str(year): build_year(year) for year in years()},
+        "years": built,
     }
 
 
