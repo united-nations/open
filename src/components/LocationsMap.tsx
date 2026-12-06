@@ -31,7 +31,9 @@ export function LocationsMap() {
   const [expenditureYear, setExpenditureYear] = useState(
     yearRanges.geographicExpenses.default,
   );
-  const [staffYear, setStaffYear] = useState(yearRanges.personnel.default);
+  const [staffYear, setStaffYear] = useState(
+    yearRanges.personnel?.default ?? 0,
+  );
 
   useEffect(() => {
     let active = true;

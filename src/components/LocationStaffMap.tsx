@@ -53,7 +53,10 @@ export function LocationStaffMap({
   organization: string;
   onOrganizationChange: (value: string) => void;
 }) {
-  const { years } = useYearRanges().personnel;
+  const personnelYears = useYearRanges().personnel;
+  if (!personnelYears)
+    throw new Error("Staff years are missing: the staff flag is off");
+  const { years } = personnelYears;
   const [retry, setRetry] = useState(0);
   const [detail, setDetail] = useState<{
     selection: PersonnelDetail;

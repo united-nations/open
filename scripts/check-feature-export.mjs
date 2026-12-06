@@ -96,6 +96,25 @@ for (const [name, keys] of Object.entries(profiles.manifestKeys))
       FEATURES[name],
       `${variant}: manifest key ${key}`,
     );
+// No browser chunk carries the dropped manifest entries (next.config.ts).
+const chunkDir = "out/_next/static/chunks";
+const chunks = fs
+  .readdirSync(chunkDir, { recursive: true })
+  .filter((file) => String(file).endsWith(".js"))
+  .map((file) => fs.readFileSync(path.join(chunkDir, String(file)), "utf8"));
+assert.ok(
+  chunks.some((chunk) => /budgetPpb\\?"?:\{\\?"?years/.test(chunk)),
+  "Chunks carry the manifest (pattern check)",
+);
+for (const [name, keys] of Object.entries(profiles.manifestKeys))
+  for (const key of keys)
+    assert.equal(
+      chunks.some((chunk) =>
+        new RegExp(`${key}\\\\?"?:\\{\\\\?"?years`).test(chunk),
+      ),
+      FEATURES[name],
+      `${variant}: manifest ${key} years in browser chunks`,
+    );
 const searchIndex = JSON.parse(
   fs.readFileSync("out/data/search-index.json", "utf8"),
 );

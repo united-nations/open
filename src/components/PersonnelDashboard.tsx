@@ -35,6 +35,7 @@ export function PersonnelDashboard({
   overviewControl?: React.ReactNode;
 }) {
   const years = useYearRanges().personnel;
+  if (!years) throw new Error("Staff years are missing: the staff flag is off");
   const [year, setYear] = useState(years.default);
   const [retry, setRetry] = useState(0);
   const [detail, setDetail] = useState<PersonnelDetail | null>(null);

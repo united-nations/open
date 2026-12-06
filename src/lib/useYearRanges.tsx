@@ -12,7 +12,8 @@ interface YearRange {
 
 interface YearRanges {
   pooledFunds: YearRange;
-  personnel: YearRange;
+  /** Absent where the staff flag is off: next.config.ts drops it at build. */
+  personnel?: YearRange;
   donors: YearRange;
   cebAssessments: YearRange;
   cebAssessmentOutstanding: YearRange;
