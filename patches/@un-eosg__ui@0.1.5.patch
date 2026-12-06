@@ -31,7 +31,7 @@ index 2b2fb47858ab3bec4f0986038fe8c2343b33752e..71524b7ad5d3dce5a64ff306cf5bd5fb
          {yearControl}
          {search}
 diff --git a/components/detail-drawer.tsx b/components/detail-drawer.tsx
-index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13ab147f06 100644
+index d7baedec05e78b483cc1c5bde951f2859d568107..093d208c28e6db8e2e95b1b7979ccd73b41b9a7b 100644
 --- a/components/detail-drawer.tsx
 +++ b/components/detail-drawer.tsx
 @@ -2,7 +2,14 @@
@@ -50,7 +50,7 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13
  import { cn } from "../lib/utils";
  
  type DetailDrawerProps = Pick<
-@@ -14,31 +21,109 @@ type DetailDrawerProps = Pick<
+@@ -14,35 +21,158 @@ type DetailDrawerProps = Pick<
    ref?: Ref<HTMLDivElement>;
    swipeToClose?: boolean;
    restoreFocusRef?: RefObject<HTMLElement | null>;
@@ -62,11 +62,43 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13
 +   */
 +  layout?: "modal" | "responsive";
 +  sideQuery?: string;
++  /** Side mode: text of the skip control that returns focus to the chart. */
++  returnFocusLabel?: string;
  };
  
 -/** Modal behavior shared by the financial detail panels. */
 +const DEFAULT_SIDE_QUERY = "(min-width: 1024px)";
 +let openSidePanels = 0;
++// When one side panel replaces another (a remount on a tile switch), focus
++// stays where the user is instead of jumping into the new panel.
++let lastSidePanelUnmount = -Infinity;
++
++function isEditable(target: EventTarget | null) {
++  return (
++    target instanceof HTMLElement &&
++    (target.isContentEditable ||
++      target.closest("input, textarea, select, [contenteditable='true']") !==
++        null)
++  );
++}
++
++function useMediaQuery(query: string, enabled: boolean) {
++  const [matches, setMatches] = useState(
++    () =>
++      enabled &&
++      typeof window !== "undefined" &&
++      window.matchMedia(query).matches,
++  );
++  useEffect(() => {
++    if (!enabled) return;
++    const list = window.matchMedia(query);
++    const update = () => setMatches(list.matches);
++    update();
++    list.addEventListener("change", update);
++    return () => list.removeEventListener("change", update);
++  }, [enabled, query]);
++  return enabled && matches;
++}
 +
 +function useSidePanelPush(active: boolean) {
 +  useEffect(() => {
@@ -76,6 +108,7 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13
 +    root.dataset.detailPanel = "side";
 +    return () => {
 +      openSidePanels -= 1;
++      lastSidePanelUnmount = performance.now();
 +      if (openSidePanels === 0) delete root.dataset.detailPanel;
 +    };
 +  }, [active]);
@@ -90,17 +123,16 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13
    restoreFocusRef,
 +  layout = "modal",
 +  sideQuery = DEFAULT_SIDE_QUERY,
++  returnFocusLabel = "Back to chart",
++  children,
    ...content
  }: DetailDrawerProps) {
    const origin = useRef<Element | null>(null);
++  // Side mode: the user moved focus outside the panel after it opened.
++  const movedOutside = useRef(false);
    const touchStart = useRef<{ x: number; y: number } | null>(null);
-+  // Fixed for the panel's lifetime: switching Radix modes remounts content.
-+  const [side] = useState(
-+    () =>
-+      layout === "responsive" &&
-+      typeof window !== "undefined" &&
-+      window.matchMedia(sideQuery).matches,
-+  );
++  // Follows resize and rotation. Switching modes remounts the panel content.
++  const side = useMediaQuery(sideQuery, layout === "responsive");
 +  useSidePanelPush(side);
 +  const panel = useRef<HTMLDivElement | null>(null);
 +  useEffect(() => {
@@ -109,8 +141,10 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13
 +    // Focus returns to the last control used outside the panel.
 +    const track = (event: FocusEvent) => {
 +      const target = event.target;
-+      if (target instanceof Element && !panel.current?.contains(target))
++      if (target instanceof Element && !panel.current?.contains(target)) {
 +        origin.current = target;
++        movedOutside.current = true;
++      }
 +    };
 +    document.addEventListener("focusin", track);
 +    return () => document.removeEventListener("focusin", track);
@@ -165,8 +199,23 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13
 +              }
                aria-labelledby={titleId}
                aria-describedby={undefined}
++              onEscapeKeyDown={(event) => {
++                // Escape in a text field clears or leaves the field, not the panel.
++                if (isEditable(event.target)) event.preventDefault();
++              }}
                onOpenAutoFocus={(event) => {
-@@ -53,7 +138,9 @@ export function DetailDrawer({
+                 origin.current = document.activeElement;
++                if (
++                  side &&
++                  performance.now() - lastSidePanelUnmount < 100
++                ) {
++                  event.preventDefault();
++                  return;
++                }
+                 const panel = event.target;
+                 if (panel instanceof HTMLElement) {
+                   event.preventDefault();
+@@ -53,10 +183,16 @@ export function DetailDrawer({
                  event.preventDefault();
                  // Radix restores focus asynchronously. A different panel may already be open.
                  if (
@@ -176,15 +225,49 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..3f7119e5c97f3857bd030bbcf0b83f13
 +                  )
                  )
                    return;
-                 const previous = restoreFocusRef?.current ?? origin.current;
-@@ -111,6 +198,7 @@ export function DetailDrawer({
+-                const previous = restoreFocusRef?.current ?? origin.current;
++                // Side mode: the last tile used wins over the first opener.
++                const previous =
++                  side && movedOutside.current
++                    ? origin.current
++                    : (restoreFocusRef?.current ?? origin.current);
+                 if (
+                   (previous instanceof HTMLElement ||
+                     previous instanceof SVGElement) &&
+@@ -111,8 +247,32 @@ export function DetailDrawer({
                className={cn(
                  "fixed inset-y-0 end-0 z-50 h-dvh max-h-full w-full overscroll-contain bg-background shadow-2xl outline-none",
                  className,
 +                side && "border-s border-border shadow-lg",
++              )}
++            >
++              {side && (
++                <button
++                  type="button"
++                  className="sr-only rounded-md bg-un-white px-3 py-2 text-sm font-medium text-un-blue-text underline ring-2 ring-un-blue focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-10"
++                  onClick={() => {
++                    const target = origin.current;
++                    if (
++                      (target instanceof HTMLElement ||
++                        target instanceof SVGElement) &&
++                      target.isConnected
++                    )
++                      target.focus({ preventScroll: true });
++                    else
++                      document
++                        .getElementById("main-content")
++                        ?.focus({ preventScroll: true });
++                  }}
++                >
++                  {returnFocusLabel}
++                </button>
                )}
-             />
+-            />
++              {children}
++            </Dialog.Content>
            </Dialog.Portal>
+         </Dialog.Root>
+       )}
 diff --git a/components/detail-panel-controls.tsx b/components/detail-panel-controls.tsx
 index 5733e471627d084f5c5dca821d73e7be826380cb..de78b7b994b6dabadfa641e24a6fc9a802170236 100644
 --- a/components/detail-panel-controls.tsx
@@ -355,7 +438,7 @@ index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda
                    {row.label}
                  </span>
 diff --git a/components/grouped-treemap.tsx b/components/grouped-treemap.tsx
-index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f644e8cf19b 100644
+index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..6c8f69ff9000a699528bc8f4d3d7a1fe2d59aac4 100644
 --- a/components/grouped-treemap.tsx
 +++ b/components/grouped-treemap.tsx
 @@ -12,6 +12,8 @@ import {
@@ -430,7 +513,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
    labelColor?: string;
    /** Published group total when it differs from the sum of displayed leaves. */
    value?: number;
-@@ -166,14 +186,34 @@ export interface GroupedTreemapProps<
+@@ -166,14 +186,35 @@ export interface GroupedTreemapProps<
    /** Optional compact control rendered beside search in the plot toolbar. */
    searchAccessory?: React.ReactNode;
    yearControl?: React.ReactNode;
@@ -460,13 +543,14 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
    showRowLabels?: boolean;
 +  /**
 +   * Key of the leaf whose details are open. That tile gets an outline and
-+   * `aria-pressed`; the other tiles are dimmed. `null` means no selection.
++   * `aria-current`; the fills of the other tiles are dimmed. `null` means
++   * no selection.
 +   */
 +  selectedId?: string | null;
    summaries?: readonly GroupedTreemapSummary[];
    /** Label for the automatically derived total used when summaries are absent. */
    totalLabel: React.ReactNode;
-@@ -212,11 +252,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
+@@ -212,11 +253,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
  }
  
  function useElementSize<T extends HTMLElement>() {
@@ -479,7 +563,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
      if (!element) return;
      const update = (width: number, height: number) => {
        setSize((current) =>
-@@ -232,9 +271,9 @@ function useElementSize<T extends HTMLElement>() {
+@@ -232,9 +272,9 @@ function useElementSize<T extends HTMLElement>() {
      });
      observer.observe(element);
      return () => observer.disconnect();
@@ -491,7 +575,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
  }
  
  function rectStyle(rect: TreemapRect): React.CSSProperties {
-@@ -283,9 +322,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
+@@ -283,9 +323,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
            ),
          }))
          .filter((subgroup) =>
@@ -505,7 +589,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
          );
        return { ...row, subgroups };
      })
-@@ -340,12 +380,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
+@@ -340,12 +381,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
            label,
            color: index === 0 ? context.row.color : undefined,
          }))}
@@ -520,7 +604,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
            color: segment.color,
            share:
              segment.value >= 0 && context.leaf.value > 0
-@@ -375,12 +415,19 @@ export function GroupedTreemap<
+@@ -375,12 +416,19 @@ export function GroupedTreemap<
    search,
    searchAccessory,
    yearControl,
@@ -540,7 +624,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
    summaries,
    totalLabel,
    sources,
-@@ -398,6 +445,8 @@ export function GroupedTreemap<
+@@ -398,6 +446,8 @@ export function GroupedTreemap<
    leafValueMinHeight,
  }: GroupedTreemapProps<TRow, TSubgroup, TLeaf, TSegment>) {
    const componentId = React.useId();
@@ -549,7 +633,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
    const [containerRef, size] = useElementSize<HTMLDivElement>();
    const [activeTooltip, setActiveTooltip] = React.useState<{
      key: string;
-@@ -456,43 +505,34 @@ export function GroupedTreemap<
+@@ -456,43 +506,34 @@ export function GroupedTreemap<
        ),
      [normalized],
    );
@@ -618,16 +702,22 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
  
    const showTooltip = React.useCallback(
      (
-@@ -503,7 +543,7 @@ export function GroupedTreemap<
-       key: string,
+@@ -504,6 +545,14 @@ export function GroupedTreemap<
        context: GroupedTreemapTooltipContext<TRow, TSubgroup, TLeaf, TSegment>,
      ) => {
--      if (interactiveTooltip) return;
-+      if (interactiveTooltip || lastPointerType.current === "touch") return;
+       if (interactiveTooltip) return;
++      // A tap on an activatable tile opens its details, not a hover preview.
++      // Tiles without an action keep their tap-to-show tooltip (onPointerUp).
++      if (
++        context.leaf.onActivate &&
++        lastPointerType.current === "touch" &&
++        event.type !== "pointerup"
++      )
++        return;
        setActiveTooltip({
          key,
          target: event.currentTarget.getBoundingClientRect(),
-@@ -517,6 +557,43 @@ export function GroupedTreemap<
+@@ -517,6 +566,43 @@ export function GroupedTreemap<
      [formatValue, renderTooltip, interactiveTooltip],
    );
  
@@ -671,7 +761,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
    return (
      <ChartFrame
        className={className}
-@@ -524,10 +601,14 @@ export function GroupedTreemap<
+@@ -524,10 +610,14 @@ export function GroupedTreemap<
        header={
          !hideHeader && (
            <>
@@ -686,7 +776,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                    {controls}
                    {searchAccessory}
                  </>
-@@ -545,7 +626,7 @@ export function GroupedTreemap<
+@@ -545,7 +635,7 @@ export function GroupedTreemap<
                      }
                      showClear
                      onClear={() => search.onChange("")}
@@ -695,7 +785,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                    />
                  ) : undefined
                }
-@@ -555,6 +636,10 @@ export function GroupedTreemap<
+@@ -555,6 +645,10 @@ export function GroupedTreemap<
          )
        }
      >
@@ -706,7 +796,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
        <div
          ref={containerRef}
          className={cn(
-@@ -572,64 +657,106 @@ export function GroupedTreemap<
+@@ -572,64 +666,113 @@ export function GroupedTreemap<
          {geometry.length === 0 && size.width > 0
            ? emptyContent
            : geometry.map((rowLayout) => {
@@ -757,8 +847,15 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                  >
 -                  {showRowLabels && (
 +                  {showRowLabels && banded && rowLayout.band && (
-+                    <div
+                     <div
+-                      className={cn(
+-                        "pointer-events-none absolute start-0 top-0 z-20 bg-white/90 px-1.5 py-1 text-sm font-bold motion-safe:transition-[inset-inline-start,top] motion-safe:duration-500 motion-safe:ease-in-out",
+-                        rowLabelSpace > 0
+-                          ? "flex w-full items-center"
+-                          : "max-w-[60%] truncate shadow-sm",
+-                      )}
 +                      data-treemap-row-band=""
++                      title={`${members ? `${rowLabel}: ${members.map((member) => member.label).join(", ")}` : rowLabel} ${rowTotalLabel}`}
 +                      className="absolute z-20 flex items-center gap-1.5 overflow-hidden bg-un-white text-sm motion-safe:transition-[inset-inline-start,top,width] motion-safe:duration-500 motion-safe:ease-in-out"
 +                      style={{
 +                        insetInlineStart: rowLayout.band.x,
@@ -775,6 +872,12 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
 +                      />
 +                      <span className="min-w-0 truncate font-semibold text-un-black">
 +                        {rowLabel}
++                        {members && (
++                          <span className="sr-only">
++                            {": "}
++                            {members.map((member) => member.label).join(", ")}
++                          </span>
++                        )}
 +                      </span>
 +                      <span className="shrink-0 text-shuttle-gray tabular-nums">
 +                        {rowTotalLabel}
@@ -782,13 +885,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
 +                    </div>
 +                  )}
 +                  {showRowLabels && !banded && ownRow && (
-                     <div
--                      className={cn(
--                        "pointer-events-none absolute start-0 top-0 z-20 bg-white/90 px-1.5 py-1 text-sm font-bold motion-safe:transition-[inset-inline-start,top] motion-safe:duration-500 motion-safe:ease-in-out",
--                        rowLabelSpace > 0
--                          ? "flex w-full items-center"
--                          : "max-w-[60%] truncate shadow-sm",
--                      )}
++                    <div
 +                      className="pointer-events-none absolute start-0 top-0 z-20 max-w-[60%] truncate bg-white/90 px-1.5 py-1 text-sm font-bold shadow-sm motion-safe:transition-[inset-inline-start,top] motion-safe:duration-500 motion-safe:ease-in-out"
                        style={{
                          insetInlineStart: rowLayout.rect.x,
@@ -848,7 +945,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                      const subgroupLabelVisibility =
                        subgroup.labelVisibility ?? "tooltip-only";
                      const showSubgroupLabel =
-@@ -638,7 +765,7 @@ export function GroupedTreemap<
+@@ -638,7 +781,7 @@ export function GroupedTreemap<
                          subgroupLayout.rect.width >= 130 &&
                          subgroupLayout.rect.height >= 72);
                      return (
@@ -857,7 +954,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                          {showSubgroupLabel && !subgroup.implicit && (
                            <div
                              className="pointer-events-none absolute start-0 top-0 z-20 max-w-[60%] truncate bg-white/90 px-1.5 py-1 text-xs font-bold shadow-sm"
-@@ -650,7 +777,7 @@ export function GroupedTreemap<
+@@ -650,7 +793,7 @@ export function GroupedTreemap<
                            >
                              {subgroup.label}{" "}
                              <span className="font-normal tabular-nums">
@@ -866,7 +963,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                                  subgroup.leaves.reduce(
                                    (sum, leaf) => sum + leaf.value,
                                    0,
-@@ -686,12 +813,12 @@ export function GroupedTreemap<
+@@ -686,12 +829,12 @@ export function GroupedTreemap<
                            const accessibleSegments = visibleSegments
                              .map(
                                (segment) =>
@@ -881,7 +978,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                              accessibleSegments || null,
                              leaf.accessibleDescription?.trim() || null,
                            ]
-@@ -701,6 +828,9 @@ export function GroupedTreemap<
+@@ -701,6 +844,9 @@ export function GroupedTreemap<
                              )
                              .join(" ");
                            const Element = leaf.onActivate ? "button" : "div";
@@ -891,7 +988,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                            const descriptionId = `${componentId}-${encodeURIComponent(row.key)}-${encodeURIComponent(subgroup.key)}-${encodeURIComponent(leaf.key)}`;
                            const canShowLabel =
                              leafLayout.rect.width >
-@@ -711,6 +841,7 @@ export function GroupedTreemap<
+@@ -711,6 +857,7 @@ export function GroupedTreemap<
                            // one bottom-aligned line for that tile's name and value.
                            // 72px accommodates the heading, two text lines and padding.
                            const compactLeadingLabel =
@@ -899,15 +996,11 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                              rowLayout.rect.height < 72 &&
                              Math.abs(leafLayout.rect.x - rowLayout.rect.x) <
                                1 &&
-@@ -733,11 +864,29 @@ export function GroupedTreemap<
+@@ -733,11 +880,25 @@ export function GroupedTreemap<
                                tabIndex={leaf.onActivate ? undefined : 0}
                                aria-label={leaf.label}
                                aria-describedby={descriptionId}
-+                              aria-pressed={
-+                                leaf.onActivate && selectedId !== undefined
-+                                  ? selected
-+                                  : undefined
-+                              }
++                              aria-current={selected ? "true" : undefined}
 +                              data-selected={selected ? "" : undefined}
                                onClick={
                                  leaf.onActivate
@@ -930,7 +1023,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                                onMouseEnter={(event) =>
                                  showTooltip(event, leafLayout.key, context)
                                }
-@@ -778,10 +927,12 @@ export function GroupedTreemap<
+@@ -778,10 +939,15 @@ export function GroupedTreemap<
                                    "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset",
                                  leaf.onActivate &&
                                    treemapTileInteractionClassName,
@@ -938,12 +1031,24 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                                )}
                                style={{
                                  ...rectStyle(leafLayout.rect),
-                                 color: leaf.textColor,
-+                                opacity: dimmed ? 0.55 : undefined,
+-                                color: leaf.textColor,
++                                // Dim the fill only. Dark text on the lighter fill
++                                // keeps the label readable (>= 4.5:1).
++                                color: dimmed
++                                  ? "var(--color-un-black)"
++                                  : leaf.textColor,
                                }}
                              >
                                <span
-@@ -815,15 +966,17 @@ export function GroupedTreemap<
+@@ -796,6 +962,7 @@ export function GroupedTreemap<
+                                     leaf.color ??
+                                     row.color ??
+                                     "var(--color-un-blue)",
++                                  opacity: dimmed ? 0.55 : undefined,
+                                 }}
+                               >
+                                 {segmentDenominator > 0 &&
+@@ -815,15 +982,17 @@ export function GroupedTreemap<
                                  className={cn(
                                    "pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]",
                                    leaf.onActivate &&
@@ -968,7 +1073,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                                />
                                {canShowLabel && (
                                  <span
-@@ -850,7 +1003,7 @@ export function GroupedTreemap<
+@@ -850,7 +1019,7 @@ export function GroupedTreemap<
                                              : "truncate",
                                          )}
                                        >
@@ -977,7 +1082,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                                        </span>
                                      ) : null}
                                    </span>
-@@ -861,6 +1014,12 @@ export function GroupedTreemap<
+@@ -861,6 +1030,12 @@ export function GroupedTreemap<
                                    contrastingFocus={leaf.paleFill}
                                  />
                                )}
@@ -990,7 +1095,15 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..89a81fdc5f2b370201e1adbf68406f64
                                <span id={descriptionId} className="sr-only">
                                  {description}
                                </span>
-@@ -902,6 +1061,7 @@ export function GroupedTreemap<
+@@ -870,6 +1045,7 @@ export function GroupedTreemap<
+                             <SharedTooltip
+                               key={leafLayout.key}
+                               interactive
++                              touch={leaf.onActivate ? "activates" : "toggles"}
+                               width={380}
+                               content={
+                                 renderTooltip ? (
+@@ -902,6 +1078,7 @@ export function GroupedTreemap<
                );
              })}
        </div>
@@ -1944,10 +2057,47 @@ index d1772aa4e2a99a0656d7d085057a5a06ddeac9a2..dde3c121a3872dcce8bdf97c09ffb9f0
                  >
                    <Menu aria-hidden className="size-6" />
 diff --git a/components/tooltip.tsx b/components/tooltip.tsx
-index cfdbec6e0ef976a5fd78d1b73b6b4deb5b0b2013..20d2b8a75b1bce9d0d13bc6aa7232364fded29cb 100644
+index cfdbec6e0ef976a5fd78d1b73b6b4deb5b0b2013..1ea0cb03972ff111eb6b5142fe8686d4615df933 100644
 --- a/components/tooltip.tsx
 +++ b/components/tooltip.tsx
-@@ -67,6 +67,8 @@ function InteractiveTooltip({
+@@ -13,6 +13,12 @@ export interface TooltipProps {
+   width?: number;
+   disabled?: boolean;
+   interactive?: boolean;
++  /**
++   * Interactive only. "activates": a tap on the trigger runs its own action
++   * (such as opening details), so touch never opens the tooltip. "toggles"
++   * (default): a tap opens or closes the tooltip.
++   */
++  touch?: "toggles" | "activates";
+ }
+ 
+ /** Shared explanation tooltip with the portal's Radix positioning and appearance. */
+@@ -22,11 +28,12 @@ export function Tooltip({
+   width = 250,
+   disabled = false,
+   interactive = false,
++  touch = "toggles",
+ }: TooltipProps) {
+   if (disabled) return children;
+   if (interactive)
+     return (
+-      <InteractiveTooltip content={content} width={width}>
++      <InteractiveTooltip content={content} width={width} touch={touch}>
+         {children}
+       </InteractiveTooltip>
+     );
+@@ -62,11 +69,17 @@ function InteractiveTooltip({
+   children,
+   content,
+   width,
+-}: Pick<TooltipProps, "children" | "content"> & { width: number }) {
++  touch,
++}: Pick<TooltipProps, "children" | "content"> & {
++  width: number;
++  touch: "toggles" | "activates";
++}) {
+   const [open, setOpen] = React.useState(false);
    const trigger = React.useRef<HTMLElement | null>(null);
    const panel = React.useRef<HTMLDivElement>(null);
    const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1956,7 +2106,7 @@ index cfdbec6e0ef976a5fd78d1b73b6b4deb5b0b2013..20d2b8a75b1bce9d0d13bc6aa7232364
    const id = React.useId();
    const cancelClose = React.useCallback(() => {
      if (timer.current) clearTimeout(timer.current);
-@@ -89,8 +91,23 @@ function InteractiveTooltip({
+@@ -89,8 +102,28 @@ function InteractiveTooltip({
            id: child.props.id ?? id,
            "aria-haspopup": "dialog",
            "aria-expanded": open,
@@ -1970,9 +2120,14 @@ index cfdbec6e0ef976a5fd78d1b73b6b4deb5b0b2013..20d2b8a75b1bce9d0d13bc6aa7232364
 +          },
 +          onClick: (event) => {
 +            child.props.onClick?.(event);
-+            // Activation opens details; the preview must not stay on top.
 +            cancelClose();
-+            setOpen(false);
++            if (lastPointerType.current === "touch" && touch === "toggles") {
++              trigger.current = event.currentTarget;
++              setOpen((current) => !current);
++              return;
++            }
++            // Activation opens details; the preview must not stay on top.
++            if (touch === "activates") setOpen(false);
 +          },
            onMouseEnter: (event) => {
              child.props.onMouseEnter?.(event);
@@ -1980,7 +2135,7 @@ index cfdbec6e0ef976a5fd78d1b73b6b4deb5b0b2013..20d2b8a75b1bce9d0d13bc6aa7232364
              trigger.current = event.currentTarget;
              cancelClose();
              setOpen(true);
-@@ -101,6 +118,7 @@ function InteractiveTooltip({
+@@ -101,6 +134,7 @@ function InteractiveTooltip({
            },
            onFocus: (event) => {
              child.props.onFocus?.(event);
@@ -1988,7 +2143,7 @@ index cfdbec6e0ef976a5fd78d1b73b6b4deb5b0b2013..20d2b8a75b1bce9d0d13bc6aa7232364
              trigger.current = event.currentTarget;
              cancelClose();
              setOpen(true);
-@@ -111,6 +129,7 @@ function InteractiveTooltip({
+@@ -111,6 +145,7 @@ function InteractiveTooltip({
            },
            onKeyDown: (event) => {
              child.props.onKeyDown?.(event);
