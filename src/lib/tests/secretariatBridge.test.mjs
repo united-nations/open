@@ -17,8 +17,8 @@ test("the steps lead from the Accounts to Expenditure, both ways", () => {
   near(bridge.start.amount + sum(bridge.steps), bridge.end.amount, 0.1, "CEB + steps");
   // Round-1 plan check: from Expenditure back to the Accounts.
   near(bridge.end.amount - sum(bridge.steps), 14942, 0.1, "Overview − steps");
-  // Each part is rounded on its own.
-  near(sum(bridge.start.parts), bridge.start.amount, 0.11, "CEB parts");
+  // Parts have two decimals; the total is shown with one.
+  near(sum(bridge.start.parts), bridge.start.amount, 0.05, "CEB parts");
 });
 
 test("the end points equal the portal data", () => {
@@ -35,7 +35,6 @@ test("every step cites a source; only the remainder is unexplained", () => {
   for (const step of bridge.steps) {
     assert.ok(step.sources.length > 0, step.id);
     for (const source of step.sources) assert.match(source.url, /^https:\/\//);
-    if (step.parts) near(sum(step.parts), step.amount, 0.05, `${step.id} parts`);
   }
   const unexplained = bridge.steps.filter((step) => !step.explained);
   assert.deepEqual(unexplained.map((step) => step.id), ["not-explained"]);
@@ -60,6 +59,23 @@ test("extrabudgetary figures equal the portal data", () => {
     0.05,
     "PPB XB",
   );
+  const funds = json("public/data/budget-trust-funds-2024.json").nodes.find(
+    (node) => node.id === "trust-funds",
+  );
+  near(funds.amount / 1e6, rows["Trust fund accounts"], 0.05, "trust funds");
+  const budget = bridge.extrabudgetary.rows.find((row) => row.label === "Budget report");
+  // UNHCR, UNRWA and UN-Women: sections 25, 26, 17.
+  const separate = ppb.nodes
+    .filter((node) => node.tier === "section" && ["17", "25", "26"].includes(node.code))
+    .reduce((total, node) => total + node.metricValues.expenditure.extrabudgetary, 0);
+  near((root.metricValues.expenditure.extrabudgetary - separate) / 1e6, budget.exclude, 0.05, "PPB XB, Exclude");
+});
+
+test("the unexplained parts and their gross", () => {
+  const step = bridge.steps.find((item) => item.id === "not-explained");
+  near(sum(step.parts), step.amount, 0.05, "net");
+  near(step.parts.reduce((total, part) => total + Math.abs(part.amount), 0), 89.9, 0.05, "gross");
+  assert.ok(!JSON.stringify(step).match(/rounding/i), "the 0.5 is a difference, not rounding");
 });
 
 test("no internal or banned words in the visible text", () => {
