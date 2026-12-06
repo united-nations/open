@@ -4,6 +4,7 @@ import { ChevronDown, Link as LinkIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EMBEDS } from "@/components/notes/embeds";
+import { faqIdFromHash } from "@/lib/notes/faqAliases";
 import { isRouteEnabled } from "@/lib/navigation";
 import type { PublicFaq } from "@/lib/notes/public";
 
@@ -20,8 +21,9 @@ export function faqAnchor(id: string) {
 
 /**
  * One question: a heading with a disclosure button (WAI-ARIA disclosure
- * pattern). Closed by default; `#faq-<id>` in the URL opens it and scrolls
- * to it. The answer is in the static HTML, also when closed (`hidden`).
+ * pattern). Closed by default; `#faq-<id>` in the URL (or an old id from
+ * FAQ_ALIASES) opens it and scrolls to it. The answer is in the static
+ * HTML, also when closed (`hidden`).
  */
 export function FaqItem({
   faq,
@@ -38,14 +40,18 @@ export function FaqItem({
 
   useEffect(() => {
     const openOnHash = () => {
-      if (window.location.hash !== `#${anchor}`) return;
+      const { hash } = window.location;
+      if (faqIdFromHash(hash) !== faq.id) return;
+      // An old id (FAQ_ALIASES): show the current anchor in the address.
+      if (hash !== `#${anchor}`)
+        window.history.replaceState(window.history.state, "", `#${anchor}`);
       setOpen(true);
       ref.current?.scrollIntoView({ block: "start" });
     };
     openOnHash();
     window.addEventListener("hashchange", openOnHash);
     return () => window.removeEventListener("hashchange", openOnHash);
-  }, [anchor]);
+  }, [anchor, faq.id]);
 
   const copyLink = async () => {
     const url = new URL(

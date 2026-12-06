@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { SectionHeading, SubsectionHeading } from "@/components/ContentHeading";
 import { FaqItem } from "@/components/notes/FaqItem";
+import { faqIdFromHash } from "@/lib/notes/faqAliases";
 import { faqMatches } from "@/lib/notes/filter";
 import type { FaqGroup, PublicFaq } from "@/lib/notes/public";
 
@@ -35,7 +36,7 @@ export function FaqBrowser({
   // the item then mounts and opens itself from the hash.
   useEffect(() => {
     const showHashTarget = () => {
-      const id = window.location.hash.replace(/^#faq-/, "");
+      const id = faqIdFromHash(window.location.hash);
       const faq = groups
         .flatMap((group) => group.faqs)
         .find((f) => f.id === id);
