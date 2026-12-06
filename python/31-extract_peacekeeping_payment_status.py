@@ -103,7 +103,8 @@ def to_number(token: str) -> float | None:
     return float(token.strip("()").replace(",", ""))
 
 
-def rows_of(page: pymupdf.Page, tolerance: float = 3.0) -> list[list[tuple[float, str]]]:
+def positioned_rows(page: pymupdf.Page, tolerance: float = 3.0
+                    ) -> list[tuple[float, list[tuple[float, str]]]]:
     """Words grouped into visual rows (by vertical centre), each left to right.
 
     Several decks store slides as portrait pages rotated by 90 degrees; word
@@ -121,7 +122,35 @@ def rows_of(page: pymupdf.Page, tolerance: float = 3.0) -> list[list[tuple[float
             rows[-1][1].append(((x0 + x1) / 2, text))
         else:
             rows.append((centre, [((x0 + x1) / 2, text)]))
-    return [sorted(items) for _, items in rows]
+    return [(y, sorted(items)) for y, items in rows]
+
+
+def rows_of(page: pymupdf.Page) -> list[list[tuple[float, str]]]:
+    return [items for _, items in positioned_rows(page)]
+
+
+def footnote_texts(text: str) -> dict[str, str]:
+    """Footnotes printed on a slide, by marker ("*", "**")."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    notes: dict[str, str] = {}
+    for i, line in enumerate(lines):
+        match = re.match(r"^(\*+)\s*([A-Za-z$].*)$", line)
+        if not match:
+            continue
+        body = [match[2]]
+        for following in lines[i + 1:]:
+            if not following[:1].islower():
+                break
+            body.append(following)
+        if match[1] in notes:
+            raise ValueError(f"Two footnotes with marker {match[1]!r}")
+        notes[match[1]] = " ".join(body)
+    return notes
+
+
+def strip_marker(label: str) -> tuple[str, str]:
+    match = re.match(r"^(.*?)\s*(\*+)$", label)
+    return (match[1], match[2]) if match else (label, "")
 
 
 def split_row(row: list[tuple[float, str]]) -> tuple[str, list[tuple[float, float | None]]]:
@@ -183,47 +212,72 @@ def fully_paid(document: pymupdf.Document, aliases: dict[str, str]) -> dict:
 
 
 def debtor_table(document: pymupdf.Document, aliases: dict[str, str]) -> dict:
-    index, _ = find_page(document, r"Chart \d+ ?[-–] Unpaid Peacekeeping Assessments \(US\$ millions\)")
-    rows = [merge_dates(row) for row in rows_of(document[index])]
-    header = next(r for r in rows if sum(bool(DATE.match(t)) for _, t in r) == 2)
+    index, text = find_page(document, r"Chart \d+ ?[-–] Unpaid Peacekeeping Assessments \(US\$ millions\)")
+    rows = [(y, merge_dates(row)) for y, row in positioned_rows(document[index])]
+    headers = [k for k, (_, row) in enumerate(rows) if sum(bool(DATE.match(t)) for _, t in row) == 2]
+    if len(headers) != 1:
+        raise ValueError(f"Debtor table on page {index + 1}: expected one header row with two "
+                         f"dates (dd-Mon-yy), found {len(headers)}")
+    start = headers[0]
+    header_y, header = rows[start]
     columns = sorted((x, short_iso(t)) for x, t in header if DATE.match(t))
-    # Slide chrome (navigation, titles) sits right of the table on some decks.
-    right = columns[-1][0] + 60
-    rows = [[(x, t) for x, t in row if x <= right] for row in rows]
-    header = [(x, t) for x, t in header if x <= right]
     if columns[0][1] > columns[1][1]:
         columns.reverse()  # 2025 prints the current snapshot first
-    start = rows.index(header) + 1
+    # Footnote markers sit just right of a value or a column date; slide chrome
+    # (navigation, titles) sits further right on some decks.
+    marker_zone, right = max(c[0] for c in columns) + 100, max(c[0] for c in columns) + 60
+    markers = [(y, x, t) for y, row in rows for x, t in row if re.fullmatch(r"\*+", t) and x <= marker_zone]
+    rows = [(y, [(x, t) for x, t in row if x <= right and not re.fullmatch(r"\*+", t)]) for y, row in rows]
+    anchors = [(header_y, None)] + [(y, k) for k, (y, row) in enumerate(rows) if k > start and split_row(row)[1]]
+    row_markers: dict[int, str] = {}
+    column_markers: dict[str, str] = {}
+    for y, x, marker in markers:
+        _, target = min(anchors, key=lambda anchor: abs(anchor[0] - y))
+        if target is None:
+            column_markers[min(columns, key=lambda c: abs(c[0] - x))[1]] = marker
+        else:
+            row_markers[target] = marker
     items = []
-    for row in rows[start:]:
+    for k, (_, row) in enumerate(rows[start + 1:], start + 1):
         label, values = split_row(row)
         if label.startswith("*") or (not label and not values):
-            continue  # footnote
-        items.append((label, values))
+            continue  # footnote text
+        label, marker = strip_marker(label)
+        items.append((label, values, marker or row_markers.get(k, "")))
     merged, i = [], 0
     while i < len(items):
-        label, values = items[i]
-        following = items[i + 1] if i + 1 < len(items) else ("", [])
+        label, values, marker = items[i]
+        following = items[i + 1] if i + 1 < len(items) else ("", [], "")
+        both = marker or following[2]
         if values and not label and following[0] and not following[1]:
-            merged.append((following[0], values))  # values printed above the label
+            merged.append((following[0], values, both))  # values printed above the label
             i += 2
         elif label and not values and following[1] and not following[0]:
-            merged.append((label, following[1]))  # values printed below the label
+            merged.append((label, following[1], both))  # values printed below the label
             i += 2
         elif label and not values and following[1] and normalize(f"{label} {following[0]}") in aliases:
-            merged.append((f"{label} {following[0]}", following[1]))  # wrapped name
+            merged.append((f"{label} {following[0]}", following[1], both))  # wrapped name
             i += 2
-        elif (label and not values and merged
-              and normalize(f"{merged[-1][0]} {label}".rstrip("*")) in aliases):
-            merged[-1] = (f"{merged[-1][0]} {label}", merged[-1][1])  # wrapped name, second line
+        elif label and not values and merged and normalize(f"{merged[-1][0]} {label}") in aliases:
+            previous = merged[-1]
+            merged[-1] = (f"{previous[0]} {label}", previous[1], previous[2] or marker)  # wrapped name
             i += 1
         else:
-            merged.append((label, values))
+            merged.append((label, values, marker))
             i += 1
+    notes = footnote_texts(text)
+
+    def note(marker: str) -> dict:
+        if not marker:
+            return {}
+        if marker not in notes:
+            raise ValueError(f"Debtor table on page {index + 1}: no footnote text for {marker!r}")
+        return {"footnote": notes[marker]}
+
     named, other, total = [], None, None
-    for label, values in merged:
+    for label, values, marker in merged:
         if not values:
-            if normalize(label.rstrip("*")) in aliases:
+            if normalize(label) in aliases:
                 raise ValueError(f"Debtor {label!r} has no values")
             continue  # slide text, not a row
         if len(values) != 2:
@@ -231,8 +285,8 @@ def debtor_table(document: pymupdf.Document, aliases: dict[str, str]) -> dict:
         by_x = {min(columns, key=lambda c: abs(c[0] - x))[1]: v for x, v in values}
         if len(by_x) != 2:
             raise ValueError(f"Debtor row {label!r} does not align with the columns")
-        record = {"previous": by_x[columns[0][1]], "current": by_x[columns[1][1]]}
-        key = normalize(label.rstrip("*"))
+        record = {"previous": by_x[columns[0][1]], "current": by_x[columns[1][1]], **note(marker)}
+        key = normalize(label)
         if key == "other member states":
             other = record
         elif key == "total":
@@ -246,8 +300,11 @@ def debtor_table(document: pymupdf.Document, aliases: dict[str, str]) -> dict:
         listed = sum(row[column] or 0 for row in named) + other[column]
         if abs(listed - total[column]) > DEBTOR_TOLERANCE:
             raise ValueError(f"Debtor table {column}: {listed} != total {total[column]}")
+    column_notes = {("current" if date == columns[1][1] else "previous"): note(marker)["footnote"]
+                    for date, marker in column_markers.items()}
     return {"page": index + 1, "unit": "USD millions", "rounding": "1 million",
             "previous_as_of": columns[0][1], "as_of": columns[1][1],
+            **({"column_footnotes": column_notes} if column_notes else {}),
             "named": named, "other_member_states": other, "total": total}
 
 
@@ -281,6 +338,8 @@ def mission_table(document: pymupdf.Document) -> dict:
             return "total"
         return "current_period"
 
+    notes = footnote_texts(text)
+    used: set[str] = set()
     missions, subtotal, closed, total = [], None, None, None
     for row in rows[header_rows + 1:]:
         label, values = split_row(row)
@@ -296,7 +355,7 @@ def mission_table(document: pymupdf.Document) -> dict:
             record[key] = record[key] or 0.0
         if abs(record["prior_periods"] + record["current_period"] - record["total"]) > MISSION_ROW_TOLERANCE:
             raise ValueError(f"Mission row {label!r} does not add up: {record}")
-        clean = label.rstrip("*").strip()
+        clean, marker = strip_marker(label)
         if clean.lower() == "subtotal":
             subtotal = record
         elif clean.lower() == "closed missions":
@@ -305,7 +364,15 @@ def mission_table(document: pymupdf.Document) -> dict:
             total = record
             break
         elif re.fullmatch(r"[A-Z]{4,8}", clean):
-            missions.append({"mission": clean, "closing": label.endswith("*"), **record})
+            mission = {"mission": clean, "closing": False, **record}
+            if marker:
+                if marker not in notes:
+                    raise ValueError(f"Mission {clean}: no footnote text for {marker!r}")
+                used.add(marker)
+                # The decks use "*" for "Closing Mission" (2022 UNAMID, 2025 MINUSMA).
+                mission["footnote"] = notes[marker]
+                mission["closing"] = normalize(notes[marker]) == "closing mission"
+            missions.append(mission)
         else:
             raise ValueError(f"Unexpected mission row {label!r}")
     if not (missions and subtotal and closed and total):
@@ -317,6 +384,8 @@ def mission_table(document: pymupdf.Document) -> dict:
             raise ValueError(f"Subtotal + closed missions != total ({key})")
     return {"page": index + 1, "unit": "USD millions", "rounding": "0.1 million",
             "current_period_label": current_label[-1] if current_label else None,
+            **({"table_footnotes": [notes[k] for k in sorted(set(notes) - used)]}
+               if set(notes) - used else {}),
             "active_missions": missions, "subtotal": subtotal,
             "closed_missions": closed, "total": total}
 

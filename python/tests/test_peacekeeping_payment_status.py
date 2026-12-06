@@ -25,6 +25,36 @@ class HelperTest(unittest.TestCase):
         self.assertEqual(status.to_number("2,664.0"), 2664.0)
 
 
+class FootnoteTest(unittest.TestCase):
+    def test_footnotes_by_marker_with_continuation_lines(self):
+        text = "Japan*\n306\n*Payment of $271.6m received\nafter 30 September\n**Partial payment\nTotal"
+        self.assertEqual(status.footnote_texts(text), {
+            "*": "Payment of $271.6m received after 30 September",
+            "**": "Partial payment"})
+        self.assertEqual(status.strip_marker("MINUSMA*"), ("MINUSMA", "*"))
+        self.assertEqual(status.strip_marker("Brazil"), ("Brazil", ""))
+
+    def test_marked_rows_carry_their_footnote(self):
+        files = {y: json.loads((ROOT / f"public/data/peacekeeping-payment-status-{y}.json").read_text())
+                 for y in status.SOURCES}
+        japan = next(r for r in files[2022]["unpaid_by_member_state"]["named"] if r["name"] == "Japan")
+        self.assertIn("received after 30 September 2022", japan["footnote"])
+        for year, mission in ((2022, "UNAMID"), (2025, "MINUSMA")):
+            row = next(m for m in files[year]["unpaid_by_operation"]["active_missions"] if m["mission"] == mission)
+            self.assertEqual((row["footnote"], row["closing"]), ("Closing Mission", True))
+
+
+class ReExtractTest(unittest.TestCase):
+    def test_cached_decks_reproduce_the_committed_files(self):
+        missing = [name for name in status.SOURCES.values() if not (status.RAW / name).exists()]
+        if missing:
+            self.skipTest(f"PDF cache absent in {status.RAW} ({len(missing)} decks); "
+                          "run python/31 once to download them")
+        for year in status.SOURCES:
+            committed = json.loads((ROOT / f"public/data/peacekeeping-payment-status-{year}.json").read_text())
+            self.assertEqual(status.extract(year), committed, year)
+
+
 class PublishedFilesTest(unittest.TestCase):
     def files(self):
         paths = sorted((ROOT / "public/data").glob("peacekeeping-payment-status-*.json"))

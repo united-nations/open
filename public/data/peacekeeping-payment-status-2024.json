@@ -85,11 +85,15 @@
     "rounding": "1 million",
     "previous_as_of": "2023-09-30",
     "as_of": "2024-09-30",
+    "column_footnotes": {
+      "current": "Peacekeeping assessments at September 2024 were lower when compared to the same period in 2023 as assessments could not be issued for mandate periods beginning on 1 January due to the absence of a new scale for the forthcoming triennial."
+    },
     "named": [
       {
         "name": "United States of America",
         "previous": 1494.0,
-        "current": 883.0
+        "current": 883.0,
+        "footnote": "Partial payment received subsequent to 30 September 2024"
       },
       {
         "name": "China",

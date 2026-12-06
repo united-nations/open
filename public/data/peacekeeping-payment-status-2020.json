@@ -115,6 +115,9 @@
     "unit": "USD millions",
     "rounding": "0.1 million",
     "current_period_label": "2020",
+    "table_footnotes": [
+      "Including unpaid assessments within 30-day period for UNIFIL (305M)"
+    ],
     "active_missions": [
       {
         "mission": "UNDOF",

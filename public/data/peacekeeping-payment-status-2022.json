@@ -83,7 +83,8 @@
       {
         "name": "Japan",
         "previous": null,
-        "current": 306.0
+        "current": 306.0,
+        "footnote": "Payment of $271.6m received after 30 September 2022"
       },
       {
         "name": "Brazil",
@@ -168,7 +169,8 @@
         "closing": true,
         "prior_periods": 118.7,
         "current_period": 13.5,
-        "total": 132.2
+        "total": 132.2,
+        "footnote": "Closing Mission"
       },
       {
         "mission": "UNISFA",
