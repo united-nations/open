@@ -49,12 +49,14 @@ export interface Aggregate {
 export const PARTS_FAMILIES = [
   "budget-node",
   "budget-calculation",
+  "contributor-rows",
   "ceb-entities",
   "ceb-contributors",
   "ceb-countries",
   "ceb-sdgs",
   "ceb-functions",
   "ceb-personnel",
+  "pooled-funds",
   "secretariat-records",
   "series",
 ] as const;

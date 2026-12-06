@@ -154,6 +154,38 @@ test("budget-calculation: complete operand sets sum to the node amount", async (
   assert.deepEqual(failures, []);
 });
 
+test("contributor-rows: contributor rows sum to each file's stated total", () => {
+  const failures = [];
+  const rows = (file, total, list) =>
+    expectSums(
+      "contributor-rows",
+      file,
+      budgetRowsAggregate(
+        file,
+        total,
+        list.map(([label, amount]) => ({ label, amount, references: [] })),
+      ),
+      failures,
+    );
+  for (const file of files(/^regular-budget-contributors-\d{4}\.json$/)) {
+    const data = json(file);
+    rows(file, data.meta.assessment_total, data.contributors.map((c) => [c.name, c.assessment_amount]));
+  }
+  for (const file of files(/^peacekeeping-contributors-\d{4}\.json$/)) {
+    const data = json(file);
+    rows(file, data.meta.total_net_assessment, data.contributors.map((c) => [c.name, c.net_assessment]));
+  }
+  for (const file of files(/^trust-fund-contributors-\d{4}\.json$/)) {
+    const data = json(file);
+    rows(
+      file,
+      data.meta.contributor_total_usd,
+      data.contributors.flatMap((c) => c.flows.map((flow) => [c.name, flow.amount_usd])),
+    );
+  }
+  assert.deepEqual(failures, []);
+});
+
 test("ceb-entities: revenue by financing instrument sums to the total", () => {
   const failures = [];
   for (const file of files(/^entity-revenue-\d{4}\.json$/)) {
@@ -220,6 +252,23 @@ test("ceb-personnel: organizations sum to the staff total", () => {
   assert.deepEqual(failures, []);
 });
 
+test("pooled-funds: funds sum to each yearly total", async () => {
+  const { pooledFundsAggregate } = await moduleAt("src/lib/sources/pooledSrc.ts");
+  const failures = [];
+  for (const file of files(/^pooled-funds-\d{4}\.json$/)) {
+    const data = json(file);
+    for (const [metric, total] of Object.entries(data.totals)) {
+      if (total === null) continue;
+      const funds = Object.entries(data.funds)
+        .filter(([, fund]) => fund[metric] != null)
+        .map(([id, fund]) => ({ id, amount: fund[metric] }));
+      const aggregate = pooledFundsAggregate(data.year, metric, data.snapshotAt, funds, total);
+      expectSums("pooled-funds", `${file} ${metric}`, aggregate, failures);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
 test("secretariat-records: records sum to the overview total", async () => {
   const { secretariatAggregate } = await moduleAt(
     "src/lib/sources/secretariatSrc.ts",
@@ -231,6 +280,19 @@ test("secretariat-records: records sum to the overview total", async () => {
     for (const part of aggregate.parts)
       assert.match(part.from, /^data\/\S+\.csv row \d+ · /, `${file} ${part.label}`);
     expectSums("secretariat-records", file, aggregate, failures);
+    // SecretariatOverview header: an entity's records sum to its cells.
+    for (const entity of data.entities) {
+      expectSums(
+        "secretariat-records",
+        `${file} ${entity.code}`,
+        secretariatAggregate(
+          entity.code,
+          data.records.filter((record) => record.code === entity.code),
+          entity.cells.reduce((sum, cell) => sum + cell.amount, 0),
+        ),
+        failures,
+      );
+    }
   }
   assert.deepEqual(failures, []);
 });
