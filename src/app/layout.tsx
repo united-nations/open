@@ -4,6 +4,7 @@ import { Roboto } from "next/font/google";
 import { AnimatedCornerLogo } from "@/components/AnimatedCornerLogo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SourceOverlayLoader } from "@/components/sources/SourceOverlayLoader";
 // Note: @undp/data-viz styles are bundled with the components
 import "./globals.css";
 
@@ -58,6 +59,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <SourceOverlayLoader />
         <GoogleAnalytics gaId="G-XYZ" />
       </body>
     </html>
