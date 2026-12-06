@@ -117,3 +117,35 @@ test("URL key: default writes nothing, other keys stay", () => {
     "/p/?sources=1",
   );
 });
+
+test("excluded, each entity keeps what the Secretariat overview shows", () => {
+  // The overview (Annual Report on the Work of the Organization) has only the
+  // regular-budget grant of these three entities, no extrabudgetary rows.
+  const codes = { 17: "UN Women", 25: "UNHCR", 26: "UNRWA" };
+  for (const year of [2023, 2024, 2025]) {
+    const overviewFile = `public/data/secretariat-overview-${year}.json`;
+    if (!fs.existsSync(overviewFile)) continue;
+    const overview = JSON.parse(fs.readFileSync(overviewFile, "utf8"));
+    const without = withoutSeparateBudgets(read(year));
+    for (const [code, entity] of Object.entries(codes)) {
+      const rows = overview.records.filter((row) => row.code === entity);
+      assert.ok(rows.length, `${year} ${entity} in the overview`);
+      assert.deepEqual(
+        [...new Set(rows.map((row) => row.funding_source))],
+        ["regular_budget"],
+        `${year} ${entity}: overview has regular budget only`,
+      );
+      const overviewAmount = rows.reduce((sum, row) => sum + row.amount, 0);
+      const section = without.nodes.find(
+        (node) => node.tier === "section" && node.code === code,
+      );
+      assert.equal(xb(section), 0, `${year} section ${code} has no XB left`);
+      assert.ok(section.amount > 0, `${year} section ${code} keeps its grant`);
+      // The budget report rounds to hundreds of dollars.
+      assert.ok(
+        Math.abs(section.amount - overviewAmount) < 1000,
+        `${year} ${entity}: ${section.amount} vs overview ${overviewAmount}`,
+      );
+    }
+  }
+});

@@ -1,8 +1,7 @@
 "use client";
 import manifest from "../../public/data/manifest.json";
 
-import { useEffect, useLayoutEffect, useState } from "react";
-import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
+import { useEffect, useId, useLayoutEffect, useState } from "react";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { BudgetTreemap } from "@/components/BudgetTreemap";
 import { ChartAbout } from "@/components/notes/ChartAbout";
@@ -10,6 +9,7 @@ import {
   FundingSourcePills,
   toggleFundingSource,
 } from "@/components/FundingSourcePills";
+import { Switch } from "@/components/ui/switch";
 import { YearSlider } from "@/components/YearSlider";
 import {
   BUDGET_FUNDING_SOURCES,
@@ -26,8 +26,10 @@ import { yearFromSearch } from "@/lib/yearParam";
 import type { BudgetMetricKey } from "@/types";
 
 const SEPARATE_NAMES = Object.values(SEPARATE_BUDGET_SECTIONS).join(", ");
-// The toggle label names them in this order.
-const SEPARATE_LABEL = `Entities with separate budgets (${["UNHCR", "UNRWA", "UN-Women"].join(", ")})`;
+// The switch removes only their extrabudgetary expenditure, never the
+// regular-budget grant: the same scope as the Secretariat overview.
+const SEPARATE_LABEL =
+  "Leave out the extrabudgetary expenditure of UNHCR, UNRWA and UN-Women";
 
 const METRICS: Array<{
   key: BudgetMetricKey;
@@ -82,8 +84,9 @@ export function RegularBudgetView() {
   ]);
   const [metric, setMetric] = useState<BudgetMetricKey>("expenditure");
   const [year, setYear] = useState(manifest.budgetPpb.default);
-  const [grouping, setGrouping] = useState<PpbGrouping>("section");
+  const [grouping, setGrouping] = useState<PpbGrouping>("entity");
   const [separate, setSeparate] = useState<SeparateBudgets>("include");
+  const separateId = useId();
 
   // ?year= and ?separate= from the URL. A layout effect runs before the
   // browser paints, so the page does not show the default state first. The
@@ -200,27 +203,25 @@ export function RegularBudgetView() {
         />
         {showSeparate && (
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-600" aria-hidden="true">
-              {SEPARATE_LABEL}
-            </span>
-            <BinaryToggle
-              variant="segmented"
-              label={SEPARATE_LABEL}
-              options={[
-                { value: "include", label: "Include" },
-                { value: "exclude", label: "Exclude" },
-              ]}
-              value={separate}
-              onValueChange={(value) =>
-                setSeparate(value === "exclude" ? "exclude" : "include")
+            <Switch
+              id={separateId}
+              checked={separate === "exclude"}
+              onCheckedChange={(checked) =>
+                setSeparate(checked ? "exclude" : "include")
               }
             />
+            <label
+              htmlFor={separateId}
+              className="cursor-pointer text-sm text-gray-700"
+            >
+              {SEPARATE_LABEL}
+            </label>
           </div>
         )}
         <ChartAbout chart="programme-budget" year={year}>
           {showSeparate
             ? excludeSeparate
-              ? `Leaves out the extrabudgetary expenditure of ${SEPARATE_NAMES}. Their regular-budget grants stay.`
+              ? `Leaves out the extrabudgetary expenditure of ${SEPARATE_NAMES}; their own budgets and accounts cover it. Their regular-budget grants stay, as in the Secretariat overview.`
               : `Includes the extrabudgetary expenditure of ${SEPARATE_NAMES}. Each of them also has its own budget and accounts.`
             : undefined}
         </ChartAbout>
