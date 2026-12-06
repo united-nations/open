@@ -20,6 +20,14 @@ test("staff is a full-only feature; its gates name real things", async () => {
     assert.ok(id in notes, `note ${id} (run pnpm notes after a rename)`);
     assert.ok(feature in profiles.full, feature);
   }
+  const manifest = JSON.parse(
+    fs.readFileSync("public/data/manifest.json", "utf8"),
+  );
+  for (const [feature, keys] of Object.entries(profiles.manifestKeys)) {
+    assert.ok(feature in profiles.full, feature);
+    // The source manifest stays complete; the export step removes the keys.
+    for (const key of keys) assert.ok(key in manifest, `manifest ${key}`);
+  }
   for (const [feature, patterns] of Object.entries(profiles.dataFiles)) {
     assert.ok(feature in profiles.full, feature);
     for (const pattern of patterns) {

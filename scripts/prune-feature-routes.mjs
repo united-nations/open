@@ -60,6 +60,24 @@ for (const [name, patterns] of Object.entries(config.dataFiles)) {
   }
 }
 
+// The exported manifest lists no years of a disabled dataset (e.g. staff).
+// The source manifest in public/data stays complete for the full profile.
+const manifestFile = path.join(out, "data/manifest.json");
+const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+let manifestChanged = false;
+for (const [name, keys] of Object.entries(config.manifestKeys)) {
+  if (feature(name)) continue;
+  for (const key of keys) {
+    if (!(key in manifest))
+      throw new Error(`manifest.json has no key ${key} (${name})`);
+    delete manifest[key];
+    manifestChanged = true;
+    console.log(`Excluded manifest key ${key} (${variant}).`);
+  }
+}
+if (manifestChanged)
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
+
 // The search index has every target of the full profile. Keep only the
 // targets this profile shows, so a disabled drawer (staff) or FAQ item is
 // not in the exported file at all.

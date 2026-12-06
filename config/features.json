@@ -67,5 +67,8 @@
     "regularBudgetOutstandingEstimate": [
       "data/regular-budget-vintage-estimate.json"
     ]
+  },
+  "manifestKeys": {
+    "staff": ["personnel"]
   }
 }

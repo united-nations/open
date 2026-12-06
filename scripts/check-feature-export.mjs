@@ -86,6 +86,16 @@ assert.equal(
   FEATURES.regularBudgetOutstandingEstimate,
   `${variant}: outstanding-by-assessment-year estimate file`,
 );
+const exportedManifest = JSON.parse(
+  fs.readFileSync("out/data/manifest.json", "utf8"),
+);
+for (const [name, keys] of Object.entries(profiles.manifestKeys))
+  for (const key of keys)
+    assert.equal(
+      key in exportedManifest,
+      FEATURES[name],
+      `${variant}: manifest key ${key}`,
+    );
 const searchIndex = JSON.parse(
   fs.readFileSync("out/data/search-index.json", "utf8"),
 );
