@@ -44,15 +44,20 @@ export const CEB_EXPORTS = {
   ],
   "sdg-expenses": ["expenses_sdgs.csv"],
   "function-expenses": ["expenses_sub_agency.csv"],
+  "system-flow-spending": [
+    "expenses_sub_agency.csv",
+    "expenses_by_country_region_sub_agency.csv",
+    "expenses_sdgs.csv",
+  ],
 } as const satisfies Record<string, readonly CebFile[]>;
 export type CebExport = keyof typeof CEB_EXPORTS;
 
 export const CEB_DATA_URL = "https://unsceb.org/assets/data/FS/";
 
 export function cebExportFile(name: CebExport, year?: number): string {
-  return name === "function-expenses"
-    ? "function-expenses.json"
-    : `${name}-${year}.json`;
+  if (name === "function-expenses") return "function-expenses.json";
+  if (name === "system-flow-spending") return `system-flow-spending/${year}.json`;
+  return `${name}-${year}.json`;
 }
 
 /** "CEB expenses_sub_agency.csv → entity-spending-2024.json · [entity=UNDP].amount" */
@@ -208,4 +213,26 @@ export function functionsAggregate(record: {
         ] as const,
     ),
   );
+}
+
+export const CEB_HR_URL = "https://unsceb.org/assets/data/HR/organization.csv";
+
+/** Staff on 31 December (personnel-<year>.json) as the sum of organizations. */
+export function personnelAggregate(data: {
+  year: number;
+  total: number;
+  organizations: readonly { org: string; total: number }[];
+}): Aggregate {
+  return {
+    label: `Staff at 31 December ${data.year}`,
+    total: data.total,
+    unit: "people",
+    parts: data.organizations.map((organization) => ({
+      label: organization.org,
+      value: organization.total,
+      from: `CEB HR organization.csv → personnel-${data.year}.json · organizations[org=${organization.org}].total`,
+      url: CEB_HR_URL,
+    })),
+    from: `CEB HR organization.csv → personnel-${data.year}.json · total`,
+  };
 }

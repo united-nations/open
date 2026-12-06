@@ -92,7 +92,7 @@ test("budget-node: operands, else children, sum to each node", () => {
   assert.deepEqual([...known].sort(), [...KNOWN_BUDGET_DIFFERENCES].sort());
 });
 
-test("budget-calculation: complete operand sets sum to the node amount", () => {
+test("budget-calculation: complete operand sets sum to the node amount", async () => {
   const failures = [];
   for (const file of files(/^budget-ppb-\d{4}\.json$/)) {
     for (const node of json(file).nodes) {
@@ -102,6 +102,27 @@ test("budget-calculation: complete operand sets sum to the node amount", () => {
         "budget-calculation",
         `${file} ${node.id}`,
         budgetCalculationAggregate(references, node.amount, node.label),
+        failures,
+      );
+    }
+  }
+  // BudgetTreemap header: the root's funding-source totals and their evidence.
+  const { budgetTrendSources } = await moduleAt("src/lib/budgetTrendSources.ts");
+  for (const file of files(/^budget-ppb-(approved-|proposed-|expenditure-)?\d{4}\.json$/)) {
+    const metric = /approved/.test(file)
+      ? "approved"
+      : /proposed/.test(file)
+        ? "proposed"
+        : "expenditure";
+    const nodes = json(file).nodes;
+    const root = nodes.find((node) => node.parentId === null);
+    for (const [funding, amount] of budgetFundingEntries(root)) {
+      const evidence = budgetTrendSources(nodes, root, metric, [funding]);
+      if (!evidence.some((source) => source.operand)) continue;
+      expectSums(
+        "budget-calculation",
+        `${file} root ${funding}`,
+        budgetFundingAggregate(root, funding, evidence, amount),
         failures,
       );
     }
@@ -189,6 +210,28 @@ test("ceb-functions: functions sum to the year total", () => {
   const failures = [];
   for (const record of json("function-expenses.json").data)
     expectSums("ceb-functions", `function-expenses.json ${record.year}`, ceb.functionsAggregate(record), failures);
+  assert.deepEqual(failures, []);
+});
+
+test("ceb-personnel: organizations sum to the staff total", () => {
+  const failures = [];
+  for (const file of files(/^personnel-\d{4}\.json$/))
+    expectSums("ceb-personnel", file, ceb.personnelAggregate(json(file)), failures);
+  assert.deepEqual(failures, []);
+});
+
+test("secretariat-records: records sum to the overview total", async () => {
+  const { secretariatAggregate } = await moduleAt(
+    "src/lib/sources/secretariatSrc.ts",
+  );
+  const failures = [];
+  for (const file of files(/^secretariat-overview-\d{4}\.json$/)) {
+    const data = json(file);
+    const aggregate = secretariatAggregate(file, data.records, data.meta.total);
+    for (const part of aggregate.parts)
+      assert.match(part.from, /^data\/\S+\.csv row \d+ · /, `${file} ${part.label}`);
+    expectSums("secretariat-records", file, aggregate, failures);
+  }
   assert.deepEqual(failures, []);
 });
 

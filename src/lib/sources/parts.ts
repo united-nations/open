@@ -54,6 +54,8 @@ export const PARTS_FAMILIES = [
   "ceb-countries",
   "ceb-sdgs",
   "ceb-functions",
+  "ceb-personnel",
+  "secretariat-records",
   "series",
 ] as const;
 export type PartsFamily = (typeof PARTS_FAMILIES)[number];
