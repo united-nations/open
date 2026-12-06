@@ -31,7 +31,7 @@ export function figureSpecs(data: HomeData): FigureSpec[] {
           operations counted as one
         </>
       ),
-      href: "/system/organizations/",
+      href: `/system/organizations/?year=${data.system.year}`,
       chart: "entities-treemap",
       chipYear: data.system.year,
     },
@@ -45,7 +45,7 @@ export function figureSpecs(data: HomeData): FigureSpec[] {
           funding sources
         </>
       ),
-      href: "/secretariat/",
+      href: `/secretariat/?year=${data.secretariat.year}`,
       chart: "secretariat-overview",
       chipYear: data.secretariat.year,
     },
@@ -90,7 +90,7 @@ export function HeadlineFigure({
         {spec.label}
       </dt>
       <dd className="order-1">
-        {isRouteEnabled(spec.href) ? (
+        {isRouteEnabled(spec.href.split("?")[0]) ? (
           <Link
             href={spec.href}
             className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue"

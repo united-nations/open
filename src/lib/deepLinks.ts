@@ -67,13 +67,13 @@ export const DRAWERS = {
   secretariatEntity: {
     route: "/secretariat",
     hash: "secretariat-entity",
-    yearParam: false,
+    yearParam: true,
     label: "Secretariat expenditure",
   },
   budget: {
     route: "/secretariat/programme-budget",
     hash: "regular-budget",
-    yearParam: false,
+    yearParam: true,
     label: "Programme budget",
   },
   regularBudgetContributor: {

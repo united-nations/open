@@ -226,8 +226,12 @@ test("deepLinkHref keeps the trailing slash and puts ?year= only where read", ()
     deepLinkHref({ page: "/about/faq", anchor: "faq-total-un-cost" }),
     "/about/faq/#faq-total-un-cost",
   );
+  assert.equal(
+    deepLinkHref({ drawer: "secretariatEntity", value: "DPO", year: 2024 }),
+    "/secretariat/?year=2024#secretariat-entity=DPO",
+  );
   assert.throws(() =>
-    deepLinkHref({ drawer: "budget", value: "section-3", year: 2025 }),
+    deepLinkHref({ drawer: "trustFund", value: "x", year: 2025 }),
   );
 });
 
