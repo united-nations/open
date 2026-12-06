@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -562,12 +565,46 @@ export function ContributorsTreemap() {
                     : "Total revenue",
                 value: organizationUnavailable
                   ? "Unavailable"
-                  : formatBudget(
-                      visibleContributors.reduce(
-                        (sum, item) =>
-                          sum + getTotalContributions(item.contributions),
-                        0,
-                      ),
+                  : (
+                      <SrcAggregate
+                        id={partsId(
+                          "ceb-contributors",
+                          "treemap",
+                          selectedYear,
+                          searchQuery,
+                          visibleContributors.length,
+                        )}
+                        from={cebFrom(
+                          "donors",
+                          selectedYear,
+                          "[contributor].contributions (sum, filters applied)",
+                        )}
+                        build={() =>
+                          cebAggregate(
+                            "donors",
+                            selectedYear,
+                            `Revenue ${selectedYear} by contributor, as shown`,
+                            visibleContributors.reduce(
+                              (sum, item) =>
+                                sum + getTotalContributions(item.contributions),
+                              0,
+                            ),
+                            visibleContributors.map((item) => [
+                              item.name,
+                              getTotalContributions(item.contributions),
+                              `[${JSON.stringify(item.name)}].contributions (filtered)`,
+                            ]),
+                          )
+                        }
+                      >
+                        {formatBudget(
+                          visibleContributors.reduce(
+                            (sum, item) =>
+                              sum + getTotalContributions(item.contributions),
+                            0,
+                          ),
+                        )}
+                      </SrcAggregate>
                     ),
               },
             ]}

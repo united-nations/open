@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { secretariatAggregate } from "@/lib/sources/secretariatSrc";
 import { orderFundingTooltipRows } from "@/lib/financingInstruments";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
@@ -338,8 +341,33 @@ export function SecretariatOverview() {
           {
             key: "net",
             label: query ? "Matching total" : "Total",
-            value: formatBudget(
-              signedAmounts.reduce((sum, item) => sum + item.amount, 0),
+            value: (
+              <SrcAggregate
+                id={partsId(
+                  "secretariat-records",
+                  "overview",
+                  current?.meta.year,
+                  query,
+                  activeFunding.join("+"),
+                )}
+                from={`secretariat-overview-${current?.meta.year}.json · records[].amount (sum, filters applied)`}
+                build={() => {
+                  const codes = new Set(signedAmounts.map((item) => item.label));
+                  return secretariatAggregate(
+                    `Secretariat expenditure ${current?.meta.year}, as shown`,
+                    (current?.records ?? []).filter(
+                      (record) =>
+                        codes.has(record.code) &&
+                        fundingSet.has(record.funding_source),
+                    ),
+                    signedAmounts.reduce((sum, item) => sum + item.amount, 0),
+                  );
+                }}
+              >
+                {formatBudget(
+                  signedAmounts.reduce((sum, item) => sum + item.amount, 0),
+                )}
+              </SrcAggregate>
             ),
           },
         ]}

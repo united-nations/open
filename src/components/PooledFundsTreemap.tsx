@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { pooledFundsAggregate } from "@/lib/sources/pooledSrc";
 
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -104,7 +107,29 @@ export function PooledFundsTreemap({
         {
           key: "total",
           label: definition.totalLabel,
-          value: formatPooledAmount(reported.length ? signedTotal : null),
+          value: reported.length ? (
+            <SrcAggregate
+              id={partsId("pooled-funds", annual.year, metric, typology, search)}
+              from={`MPTF Office Gateway snapshot ${annual.snapshotAt} → pooled-funds-${annual.year}.json · funds[].${metric} (sum)`}
+              build={() =>
+                pooledFundsAggregate(
+                  annual.year,
+                  metric,
+                  annual.snapshotAt,
+                  reported.map((fund) => ({
+                    id: fund.id,
+                    name: fund.name,
+                    amount: fund[metric] ?? 0,
+                  })),
+                  signedTotal,
+                )
+              }
+            >
+              {formatPooledAmount(signedTotal)}
+            </SrcAggregate>
+          ) : (
+            formatPooledAmount(null)
+          ),
         },
       ]}
       formatValue={formatPooledAmount}
