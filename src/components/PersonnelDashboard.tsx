@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { personnelAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { YearSlider } from "@/components/YearSlider";
 import { PersonnelTreemap } from "@/components/PersonnelTreemap";
@@ -165,7 +168,15 @@ export function PersonnelDashboard({
                         ? error
                           ? "Unavailable"
                           : "Loading…"
-                        : formatPeople(total),
+                        : (
+                            <SrcAggregate
+                              id={partsId("ceb-personnel", year)}
+                              from={`CEB HR organization.csv → personnel-${year}.json · total`}
+                              build={() => personnelAggregate(data!)}
+                            >
+                              {formatPeople(total)}
+                            </SrcAggregate>
+                          ),
                   },
                 ]}
               />

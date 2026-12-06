@@ -1,4 +1,12 @@
 "use client";
+import { srcAttrs } from "@/lib/sources/attrs";
+import {
+  budgetFigureAttrs,
+  budgetFundingAggregate,
+  budgetReferencesFrom,
+  budgetRowsAggregate,
+} from "@/lib/sources/budgetSrc";
+import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { SHOW_ADDITIONAL_TRUST_FUNDS } from "@/lib/featureFlags";
 import {
@@ -2107,7 +2115,24 @@ export function BudgetTreemap({
                   </div>
                 }
               >
-                <span tabIndex={0} className="cursor-help">
+                <span
+                  tabIndex={0}
+                  className="cursor-help"
+                  {...partsAttrs(
+                    partsId("budget-node", "trust-fund-view", year, searchQuery, total),
+                    "Sum of the fund expenses in this view",
+                    () =>
+                      budgetRowsAggregate(
+                        `Trust fund expenditure ${year}`,
+                        total,
+                        accountingNodes.filter(matchesAccountingNode).map((node) => ({
+                          label: node.code ? `${node.code} · ${node.label}` : node.label,
+                          amount: node.amount,
+                          references: collectBudgetNodeSources(node),
+                        })),
+                      ),
+                  )}
+                >
                   {formatBudget(total)}
                 </span>
               </Tooltip>
@@ -2260,7 +2285,23 @@ export function BudgetTreemap({
               </div>
             }
           >
-            <span tabIndex={0} className="cursor-help">
+            <span
+              tabIndex={0}
+              className="cursor-help"
+              {...(!evidence.length
+                ? {}
+                : !query && root
+                  ? budgetFigureAttrs(
+                      partsId("budget-calculation", "ppb-view", metric, year, source, amount),
+                      evidence,
+                      false,
+                      () => budgetFundingAggregate(root, source, evidence, amount),
+                    )
+                  : srcAttrs(
+                      "data",
+                      `${budgetReferencesFrom(evidence)} (sum of the matching rows)`,
+                    ))}
+            >
               {value}
             </span>
           </Tooltip>

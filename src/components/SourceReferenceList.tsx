@@ -7,6 +7,11 @@ import {
   sourceDownloads,
   uniqueSourceReferences,
 } from "@/lib/sourceReferences";
+import { srcAttrs } from "@/lib/sources/attrs";
+import {
+  budgetReferencesFrom,
+  budgetSourceFrom,
+} from "@/lib/sources/budgetSrc";
 
 /** Shared citation table; callers place it inside their source disclosure. */
 export function SourceReferenceList({
@@ -53,7 +58,11 @@ export function SourceReferenceList({
           {unique.map((source, index) => {
             const pages = sourcePages(source);
             return (
-              <tr key={index} className="border-b border-gray-200 align-top">
+              <tr
+                key={index}
+                className="border-b border-gray-200 align-top"
+                {...srcAttrs("quote", budgetSourceFrom(source))}
+              >
                 <th
                   scope="row"
                   className="py-3 pe-3 text-start font-normal break-words"
@@ -160,7 +169,11 @@ function GroupedReferences({
         const source = rows[0];
         const pages = sourcePages(source);
         return (
-          <div key={key} className="border-b border-gray-200 pb-3">
+          <div
+            key={key}
+            className="border-b border-gray-200 pb-3"
+            {...srcAttrs("quote", budgetReferencesFrom(rows))}
+          >
             <p className="font-medium break-words">
               {source.symbol || "Source document"}
             </p>
@@ -201,7 +214,11 @@ function GroupedReferences({
               </summary>
               <ul className="mt-2 space-y-3">
                 {rows.map((row, index) => (
-                  <li key={index} className="break-words">
+                  <li
+                    key={index}
+                    className="break-words"
+                    {...srcAttrs("quote", budgetSourceFrom(row))}
+                  >
                     <p className="font-medium">
                       {row.budgetItem || row.label || "Budget figure"}
                     </p>

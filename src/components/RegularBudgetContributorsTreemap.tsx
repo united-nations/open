@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { SectionHeading } from "@/components/ContentHeading";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -330,9 +333,31 @@ export function RegularBudgetContributorsTreemap() {
                       />
                     }
                   >
-                    <span tabIndex={0} className="cursor-help">
-                      {formatCurrency(matchingTotal)}
-                    </span>
+                    <SrcAggregate
+                      id={partsId(
+                        "contributor-rows",
+                        "regular-budget",
+                        data.meta.year,
+                        searchQuery,
+                        hiddenGroups.join("+"),
+                      )}
+                      from={`regular-budget-contributors-${data.meta.year}.json · contributors[].assessment_amount (sum)`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `Regular budget assessments ${data.meta.year}, as shown`,
+                          matchingTotal,
+                          matchingAssessments.map((item) => ({
+                            label: item.name,
+                            amount: item.assessment_amount,
+                            references: regularBudgetAssessmentSources(item, data),
+                          })),
+                        )
+                      }
+                    >
+                      <span tabIndex={0} className="cursor-help">
+                        {formatCurrency(matchingTotal)}
+                      </span>
+                    </SrcAggregate>
                   </Tooltip>
                 ),
               },
