@@ -153,21 +153,25 @@ function PageMethodologyLink({
   faq,
   sources,
   extracted = false,
+  showDisclaimer = true,
 }: {
   href: string;
   faq: readonly PublicFaqId[];
   sources?: string;
   extracted?: boolean;
+  showDisclaimer?: boolean;
 }) {
   return (
     <PageFaq ids={faq}>
-      <p
-        className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-600"
-        data-extraction-disclaimer={extracted ? "" : undefined}
-      >
-        {sources && `${sources} `}
-        {getNote("disclaimer").short}
-      </p>
+      {showDisclaimer && (
+        <p
+          className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-600"
+          data-extraction-disclaimer={extracted ? "" : undefined}
+        >
+          {sources && `${sources} `}
+          {getNote("disclaimer").short}
+        </p>
+      )}
       <Link
         href={href}
         className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-un-blue-text underline underline-offset-2"
@@ -228,6 +232,7 @@ export function CebMethodologyLink({
       faq={PAGES[page].faq}
       sources={sources}
       extracted={extractedOutstanding}
+      showDisclaimer={showDisclaimer}
     />
   );
   const pages = cebPages({

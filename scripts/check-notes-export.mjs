@@ -1,0 +1,69 @@
+// After a build: the central FAQ has an anchor for each public FAQ, data
+// pages show their page FAQ, and no internal note id or text is in out/.
+//   SITE_VARIANT=full node scripts/check-notes-export.mjs
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { buildNotes } from "./build-notes.mjs";
+import { PAGES } from "../content/pages.ts";
+
+const variant = process.env.SITE_VARIANT ?? "public";
+const { notes } = buildNotes();
+const all = [...notes.values()];
+const internal = all.filter((note) => note.audience === "internal");
+
+function files(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) return files(full);
+    return /\.(html|js|txt|json)$/.test(entry.name) ? [full] : [];
+  });
+}
+
+// Data files in out/data come from public/data, not from the registry.
+const output = files("out").filter(
+  (file) => !file.startsWith(path.join("out", "data") + path.sep),
+);
+const leaks = [];
+for (const file of output) {
+  const text = fs.readFileSync(file, "utf8");
+  for (const note of internal) {
+    if (text.includes(`"${note.id}"`) || text.includes(`faq-${note.id}`))
+      leaks.push(`${file}: id ${note.id}`);
+    if (text.includes(note.short.slice(0, 40)))
+      leaks.push(`${file}: text of ${note.id}`);
+  }
+}
+assert.deepEqual(leaks, [], "internal notes in out/");
+
+if (variant === "public") {
+  assert.ok(!fs.existsSync("out/about"), "public has no About or FAQ");
+  console.log(`Notes export checks passed (public, ${output.length} files).`);
+  process.exit(0);
+}
+
+const faqHtml = fs.readFileSync("out/about/faq/index.html", "utf8");
+const faqs = all.filter(
+  (note) =>
+    note.kind === "faq" &&
+    note.audience === "public" &&
+    note.status === "current",
+);
+for (const faq of faqs)
+  assert.ok(faqHtml.includes(`id="faq-${faq.id}"`), `anchor faq-${faq.id}`);
+
+for (const [page, entry] of Object.entries(PAGES)) {
+  const file = path.join("out", entry.path, "index.html");
+  if (!fs.existsSync(file)) continue; // route disabled in this variant
+  const html = fs.readFileSync(file, "utf8");
+  if (!html.includes("data-page-faq")) {
+    // Pages without the shared footer (Pooled funds) get it in round 2.
+    console.warn(`${page}: no page FAQ block`);
+    continue;
+  }
+  for (const id of entry.faq)
+    assert.ok(html.includes(`id="faq-${id}"`), `${page}: faq-${id}`);
+}
+console.log(
+  `Notes export checks passed (${variant}: ${faqs.length} FAQs, ${output.length} files).`,
+);

@@ -13,6 +13,7 @@ see:
   - { label: "UN Secretariat in the Organizations chart", href: "/system/organizations/#entity=UN%20Secretariat" }
   - { label: "Secretariat overview", href: "/secretariat/" }
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }
+embed: secretariat-bridge
 uses: [arwo-scope, ceb-accrual-basis, regular-budget-definition, un-dpo-definition]
 owner: open-data
 last_checked: 2026-12-06

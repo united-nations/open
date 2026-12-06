@@ -748,6 +748,7 @@
         "href": "/secretariat/programme-budget/"
       }
     ],
+    "embed": "secretariat-bridge",
     "datasets": ["ceb-finance", "arwo", "ppb"],
     "charts": ["entities-treemap", "secretariat-overview", "programme-budget"]
   },
