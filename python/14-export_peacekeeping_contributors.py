@@ -1021,6 +1021,7 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
             "fiscal_year": CYCLES[cycle_year].replace("1 July ", "").replace(
                 " to 30 June ", "/"
             ),
+            "fiscal_year_end": cycle_year + 1,
             "period": CYCLES[cycle_year],
             "currency": "USD",
             "measure": "net_assessment",

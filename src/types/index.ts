@@ -277,6 +277,8 @@ export interface PeacekeepingContributorsData {
     title: string;
     cycle_year: number;
     fiscal_year: string;
+    /** Calendar year in which the July-June cycle ends (see lib/fiscalYears). */
+    fiscal_year_end: number;
     period: string;
     currency: "USD";
     measure: "net_assessment";
@@ -828,6 +830,8 @@ export interface BudgetMeta {
   year: number;
   /** How the year is written: "2023", or "2024/25" for peacekeeping. */
   fiscalYear: string;
+  /** PKO only: calendar year in which the July-June cycle ends (see lib/fiscalYears). */
+  fiscalYearEnd?: number;
   currency: string;
   currencyNote?: string;
   publishedUsdTotal?: number;

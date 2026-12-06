@@ -334,6 +334,7 @@ def build_peacekeeping(year: int, frame: pd.DataFrame) -> dict:
             "measure": "expenditure",
             "year": year,
             "fiscalYear": period_label,
+            "fiscalYearEnd": year,
             "currency": "USD",
             "total": nodes[0]["amount"],
             "fundingSources": list(SOURCE_KEYS.values()),

@@ -1287,6 +1287,7 @@ def build_pko(cycle: dict, view: dict) -> dict:
             "measure": view["lens"]["measure"],
             "year": int(fiscal_year.split("/")[0]),
             "fiscalYear": fiscal_year,
+            "fiscalYearEnd": int(fiscal_year.split("/")[0]) + 1,
             "currency": view["lens"]["currency"],
             "total": root["amount"],
             "costClasses": COST_CLASS_LABELS,

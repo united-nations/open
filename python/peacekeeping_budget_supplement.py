@@ -139,6 +139,7 @@ def build_approved_summary(year: int, view: dict, documents: dict) -> dict:
             "stream": "pko", "title": "Peacekeeping operations",
             "label": f"Peacekeeping appropriation {fiscal_year} (USD)",
             "cycle": year, "measure": "appropriation", "year": year, "fiscalYear": fiscal_year,
+            "fiscalYearEnd": year + 1,
             "currency": "USD", "total": total,
             "source": {"repo": "United Nations", "release": control["symbol"], "url": control["url"]},
         },
