@@ -17,7 +17,14 @@ import {
   type GroupedTreemapRow,
   type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from "react";
+import { yearFromSearch } from "@/lib/yearParam";
 import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
 import type { ReactNode } from "react";
 import { EntitySidebar } from "@/components/EntitySidebar";
@@ -158,6 +165,15 @@ export function EntitiesTreemap({
   const currentYears = Array.from(
     new Set([...spendingYears, ...revenueYears]),
   ).sort((a, b) => a - b);
+
+  // ?year= (the home figure links with ?year=2024). A layout effect runs
+  // before the browser paints, so the page does not show the default year
+  // first. The static HTML has the default, so reading during render would
+  // not hydrate.
+  useLayoutEffect(() => {
+    const linkedYear = yearFromSearch(window.location.search, spendingYears);
+    if (linkedYear !== undefined) setCurrentYear(linkedYear);
+  }, [spendingYears]);
 
   useEffect(() => {
     fetch(`${basePath}/data/entities.json`)
@@ -563,52 +579,46 @@ export function EntitiesTreemap({
           {
             key: "net",
             label: searchQuery ? "Matching total" : "Total",
-            value: !dataAvailable
-              ? "Unavailable"
-              : loadError
-                ? "Unavailable"
-                : !dataReady
-                  ? "Loading…"
-                  : (
-                      <SrcAggregate
-                        partsId={partsId(
-                          "ceb-entities",
-                          showRevenue ? "revenue" : "spending",
-                          currentYear,
-                          searchQuery,
-                        )}
-                        from={cebFrom(
-                          showRevenue ? "entity-revenue" : "entity-spending",
-                          currentYear,
-                          showRevenue ? "[*].total (sum)" : "[*].amount (sum)",
-                        )}
-                        build={() =>
-                          cebAggregate(
-                            showRevenue ? "entity-revenue" : "entity-spending",
-                            currentYear,
-                            `${showRevenue ? "Revenue" : "Expenditure"} ${currentYear}, organizations shown`,
-                            signedEntries.reduce(
-                              (sum, [, amount]) => sum + amount,
-                              0,
-                            ),
-                            signedEntries.map(([code, amount]) => [
-                              code,
-                              amount,
-                              showRevenue
-                                ? `[${JSON.stringify(code)}].total`
-                                : `[entity=${code}].amount`,
-                            ]),
-                          )
-                        }
-                      >
-                        {formatBudget(
-                          signedEntries.reduce(
-                            (sum, [, amount]) => sum + amount,
-                            0,
-                          ),
-                        )}
-                      </SrcAggregate>
-                    ),
+            value: !dataAvailable ? (
+              "Unavailable"
+            ) : loadError ? (
+              "Unavailable"
+            ) : !dataReady ? (
+              "Loading…"
+            ) : (
+              <SrcAggregate
+                partsId={partsId(
+                  "ceb-entities",
+                  showRevenue ? "revenue" : "spending",
+                  currentYear,
+                  searchQuery,
+                )}
+                from={cebFrom(
+                  showRevenue ? "entity-revenue" : "entity-spending",
+                  currentYear,
+                  showRevenue ? "[*].total (sum)" : "[*].amount (sum)",
+                )}
+                build={() =>
+                  cebAggregate(
+                    showRevenue ? "entity-revenue" : "entity-spending",
+                    currentYear,
+                    `${showRevenue ? "Revenue" : "Expenditure"} ${currentYear}, organizations shown`,
+                    signedEntries.reduce((sum, [, amount]) => sum + amount, 0),
+                    signedEntries.map(([code, amount]) => [
+                      code,
+                      amount,
+                      showRevenue
+                        ? `[${JSON.stringify(code)}].total`
+                        : `[entity=${code}].amount`,
+                    ]),
+                  )
+                }
+              >
+                {formatBudget(
+                  signedEntries.reduce((sum, [, amount]) => sum + amount, 0),
+                )}
+              </SrcAggregate>
+            ),
           },
         ]}
         totalLabel="Total"
