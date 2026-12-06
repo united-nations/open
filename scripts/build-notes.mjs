@@ -17,7 +17,7 @@ import { marked } from "marked";
 import { loadNotes } from "../src/lib/notes/loader.mts";
 import { DATASET_IDS } from "../content/datasets.ts";
 import { CHARTS, CHART_IDS } from "../content/charts.ts";
-import { PAGES } from "../content/pages.ts";
+import { GENERAL_FAQ, PAGES } from "../content/pages.ts";
 import { EMBED_IDS } from "../content/embeds.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,7 +27,7 @@ export const OUTPUTS = {
   shorts: "src/lib/notes/generated/shorts.json",
 };
 export const CHART_NOTES_MAX = 3;
-export const PAGE_FAQ_MIN = 3;
+export const PAGE_FAQ_MIN = 0;
 export const PAGE_FAQ_MAX = 5;
 
 function fail(message) {
@@ -71,6 +71,9 @@ export function buildNotes(root = ROOT) {
   for (const [page, entry] of Object.entries(PAGES)) {
     if (entry.faq.length < PAGE_FAQ_MIN || entry.faq.length > PAGE_FAQ_MAX)
       fail(`page ${page} needs ${PAGE_FAQ_MIN}–${PAGE_FAQ_MAX} questions`);
+    for (const id of entry.faq)
+      if (GENERAL_FAQ.includes(id))
+        fail(`page ${page} lists the general question "${id}"; it is only on About`);
     if (new Set(entry.faq).size !== entry.faq.length)
       fail(`page ${page} lists a question twice`);
     for (const id of entry.faq) {

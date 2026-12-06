@@ -1,6 +1,4 @@
 import { formatBudget } from "@un-eosg/ui/format-budget";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { Fragment } from "react";
 import {
   SHOW_ADDITIONAL_TRUST_FUNDS,
@@ -144,9 +142,9 @@ export function CebMethodology() {
 }
 
 /**
- * The page footer: "Questions about this data" (three to five FAQs from
- * content/pages.ts), one sources line, the one disclaimer sentence, and the
- * link to the page's methodology on About.
+ * The page footer (see PageFaq): the questions that relate to this page
+ * (content/pages.ts), the sources line and the disclaimer sentence in a
+ * box, and the links to the page's methodology and to all questions.
  */
 function PageMethodologyLink({
   href,
@@ -162,26 +160,22 @@ function PageMethodologyLink({
   showDisclaimer?: boolean;
 }) {
   return (
-    <PageFaq ids={faq}>
-      {showDisclaimer && (
-        <p
-          className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-600"
-          data-extraction-disclaimer={extracted ? "" : undefined}
-        >
-          {sources && `${sources} `}
-          {extracted && `${getNote("extraction-notice").short} `}
-          {getNote("disclaimer").short}
-        </p>
-      )}
-      <Link
-        href={href}
-        className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-un-blue-text underline underline-offset-2"
-        data-methodology-link
-      >
-        Sources and methodology
-        <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-      </Link>
-    </PageFaq>
+    <PageFaq
+      ids={faq}
+      methodologyHref={href}
+      notice={
+        showDisclaimer && (
+          <p
+            className="text-sm leading-relaxed text-gray-600"
+            data-extraction-disclaimer={extracted ? "" : undefined}
+          >
+            {sources && `${sources} `}
+            {extracted && `${getNote("extraction-notice").short} `}
+            {getNote("disclaimer").short}
+          </p>
+        )
+      }
+    />
   );
 }
 
