@@ -8,7 +8,7 @@ question: "What do assessed, core, earmarked and extrabudgetary mean?"
 datasets: [ceb-finance, arwo, trust-funds]
 charts: [contributors-treemap, secretariat-overview, trust-funds]
 aliases: [assessed, voluntary, core, un-earmarked, earmarked, non-core, extrabudgetary]
-short: "Assessed money is what members must pay. Voluntary money is core (for any work) or earmarked (for a set purpose). Extrabudgetary is the Secretariat term for money outside its assessed budgets."
+short: "Assessed money is what members must pay, voluntary money is core or earmarked, and extrabudgetary is the Secretariat term for money outside its assessed budgets."
 uses: [ceb-assessments-vs-revenue, extrabudgetary-definition]
 owner: open-data
 last_checked: 2026-12-06

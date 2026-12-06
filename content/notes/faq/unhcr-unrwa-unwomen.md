@@ -8,7 +8,7 @@ question: "Are UNHCR, UNRWA and UN-Women counted twice?"
 datasets: [ceb-finance, ppb, arwo]
 charts: [entities-treemap, programme-budget, secretariat-overview]
 aliases: [UNHCR, UNRWA, UN-Women, UN Women, double counting, sections 17 25 26]
-short: "No page adds them twice. On UN System pages they are separate organizations. On the Programme budget page they are budget sections, because the regular budget gives each a grant."
+short: "No page adds them twice: on the UN System pages they are separate organizations, and on the Programme budget page they are budget sections that receive a regular-budget grant."
 see:
   - { label: "UNHCR in the Organizations chart", href: "/system/organizations/#entity=UNHCR" }
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }

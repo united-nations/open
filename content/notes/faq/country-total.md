@@ -8,7 +8,7 @@ question: "How much does my country pay to the UN in total?"
 datasets: [ceb-finance, rb-assessments, pk-assessments]
 charts: [contributors-treemap, rb-contributors, peacekeeping-contributors]
 aliases: [country total, my country, government contributions, Member State]
-short: "The nearest total is on the Contributors page: revenue from your government across all organizations that report to CEB. It already includes assessments, so do not add other pages."
+short: "The nearest total is the revenue from your government on the Contributors page, which already includes assessments, so do not add other pages to it."
 see:
   - { label: "Contributors", href: "/system/contributors/" }
 uses: [ceb-revenue-not-cash, ceb-assessments-vs-revenue]

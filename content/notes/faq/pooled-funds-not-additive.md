@@ -8,7 +8,7 @@ question: "Are pooled funds already inside the organizations’ figures? Why “
 datasets: [mptf, trust-funds, ceb-finance]
 charts: [pooled-funds, trust-funds]
 aliases: [pooled funds, MPTF, Multi-Partner Trust Fund Office, CERF, double counting, Peacebuilding Fund]
-short: "Mostly, yes. Pooled funds pass money to UN organizations, which report it again in their own figures. If you add the two, you count the money twice."
+short: "Mostly yes, because pooled funds pass money to UN organizations that report it again, so adding the two counts the money twice."
 see:
   - { label: "Pooled funds", href: "/system/pooled-funds/" }
   - { label: "Extrabudgetary", href: "/secretariat/trust-funds/" }

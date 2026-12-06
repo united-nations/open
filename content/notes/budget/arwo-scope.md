@@ -5,8 +5,8 @@ term: "Secretariat overview"
 audience: public
 datasets: [arwo]
 charts: [secretariat-overview]
-aliases: [annual report, ARWO, overview]
-short: "The Secretariat overview uses the data compiled for the Secretary-General’s annual report. It adds UNEP, UNODC, UN-Habitat, ITC and IRMCT to the Secretariat."
+aliases: [annual report, overview]
+short: "The Secretariat overview uses the annual-report data and adds UNEP, UNODC, UN-Habitat, the International Trade Centre and the Residual Mechanism for Criminal Tribunals."
 owner: open-data
 last_checked: 2026-12-06
 status: current
