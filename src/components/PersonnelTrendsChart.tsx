@@ -102,6 +102,7 @@ export function PersonnelTrendsPlot({
                   <FinancialChartTooltip
                     formatValue={formatPeople}
                     unitLabel="Staff at 31 December"
+                    partsUnit="people"
                   />
                 }
               />

@@ -80,6 +80,9 @@ interface EntitySidebarProps {
 
 import { SHOW_ENTITY_IMPACTS, SHOW_POOLED_FUNDS } from "@/lib/featureFlags";
 import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSection";
+import { Src, SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, entityRevenueAggregate } from "@/lib/sources/cebSrc";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -474,7 +477,18 @@ export function EntitySidebar({
                   ? "Loading…"
                   : yearError || didNotReport || yearSpending === null
                     ? "Unavailable"
-                    : formatBudget(yearSpending)
+                    : (
+                        <Src
+                          kind="data"
+                          from={cebFrom(
+                            "entity-spending",
+                            selectedYear,
+                            `[entity=${entity.entity}].amount`,
+                          )}
+                        >
+                          {formatBudget(yearSpending)}
+                        </Src>
+                      )
               }
             />
             {!loadingYear &&
@@ -488,7 +502,29 @@ export function EntitySidebar({
             <div className="mt-3">
               <FinancialPanelTotalRow
                 label="Total revenue"
-                value={yearRevenue ? formatBudget(yearRevenue.total) : "—"}
+                value={
+                  yearRevenue ? (
+                    <SrcAggregate
+                      partsId={partsId("ceb-entities", "revenue", entity.entity, selectedYear)}
+                      from={cebFrom(
+                        "entity-revenue",
+                        selectedYear,
+                        `[${JSON.stringify(entity.entity)}].total`,
+                      )}
+                      build={() =>
+                        entityRevenueAggregate(
+                          entity.entity,
+                          selectedYear,
+                          yearRevenue,
+                        )
+                      }
+                    >
+                      {formatBudget(yearRevenue.total)}
+                    </SrcAggregate>
+                  ) : (
+                    "—"
+                  )
+                }
               />
               {!yearRevenue && (
                 <p className="mt-1 text-sm text-gray-500">
@@ -516,7 +552,18 @@ export function EntitySidebar({
                             showMarker={false}
                           />
                         }
-                        value={formatBudget(amount)}
+                        value={
+                          <Src
+                            kind="data"
+                            from={cebFrom(
+                              "entity-revenue",
+                              selectedYear,
+                              `[${JSON.stringify(entity.entity)}].by_type[${JSON.stringify(type)}]`,
+                            )}
+                          >
+                            {formatBudget(amount)}
+                          </Src>
+                        }
                         color={getFinancingInstrumentColor(type)}
                         percent={
                           (Math.max(0, amount) /

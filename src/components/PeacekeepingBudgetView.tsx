@@ -5,6 +5,9 @@ import { missionLocationLabel } from "@/lib/missionLocations";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { RankedDetailList } from "@/components/RankedDetailList";
@@ -753,7 +756,30 @@ export function PeacekeepingBudgetView() {
                         </div>
                       }
                     >
-                      <span tabIndex={0}>{formatBudget(visibleTotal)}</span>
+                      <SrcAggregate
+                        partsId={partsId(
+                          "budget-node",
+                          "pko-view",
+                          metric,
+                          current.meta.fiscalYear,
+                          query,
+                          hiddenKinds.join("+"),
+                        )}
+                        from={`budget-pko-${metric} ${current.meta.fiscalYear} · sum of the shown accounts`}
+                        build={() =>
+                          budgetRowsAggregate(
+                            `${metricLabel} ${current.meta.fiscalYear}`,
+                            visibleTotal,
+                            visibleRows.map((row) => ({
+                              label: `${row.code} · ${row.name}`,
+                              amount: row.total,
+                              references: row.references,
+                            })),
+                          )
+                        }
+                      >
+                        <span tabIndex={0}>{formatBudget(visibleTotal)}</span>
+                      </SrcAggregate>
                     </Tooltip>
                   ) : (
                     "Unavailable"

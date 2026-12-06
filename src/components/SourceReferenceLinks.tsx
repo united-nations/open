@@ -7,6 +7,7 @@ import {
   sourceDocumentUrl,
   sourceDownloads,
 } from "@/lib/sourceReferences";
+import { lazySrcAttrs } from "@/lib/sources/parts";
 
 /** Compact, page-specific evidence. The containing tooltip or panel owns scrolling. */
 export function SourceReferenceLinks({
@@ -53,7 +54,21 @@ export function SourceReferenceLinks({
     >
       <p className="font-medium">Source pages</p>
       {[...groups].map(([key, { source, pages }]) => (
-        <div key={key} className="flex flex-wrap items-baseline gap-x-1">
+        <div
+          key={key}
+          className="flex flex-wrap items-baseline gap-x-1"
+          {...lazySrcAttrs(
+            "quote",
+            () =>
+              `${source.symbol || "Source document"} PDF p. ${[...pages.keys()]
+                .sort((x, y) => x - y)
+                .join(", ")} (${source.pdfPageScope ?? "table"} scope)`,
+            () =>
+              [...new Set([...pages.values()].flatMap((labels) => [...labels]))]
+                .filter(Boolean)
+                .join(" | ") || undefined,
+          )}
+        >
           <span>{source.symbol || "Source document"}:</span>
           {(symbolUrls.get(source.symbol ?? "")?.size ?? 0) > 1 && (
             <span className="text-gray-600">

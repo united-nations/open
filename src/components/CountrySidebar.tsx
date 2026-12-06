@@ -1,4 +1,7 @@
 "use client";
+import { Src, SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, countryAggregate } from "@/lib/sources/cebSrc";
 import { useYearResource } from "@/hooks/useYearResource";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
@@ -193,7 +196,25 @@ export function CountrySidebar({
                     ? "Loading…"
                     : yearError || yearCountry === null
                       ? "Unavailable"
-                      : formatBudget(yearCountry.total)
+                      : (
+                          <SrcAggregate
+                            partsId={partsId(
+                              "ceb-countries",
+                              yearCountry.iso3,
+                              selectedYear,
+                            )}
+                            from={cebFrom(
+                              "country-expenses",
+                              selectedYear,
+                              `[iso3=${yearCountry.iso3}].total`,
+                            )}
+                            build={() =>
+                              countryAggregate(selectedYear, yearCountry)
+                            }
+                          >
+                            {formatBudget(yearCountry.total)}
+                          </SrcAggregate>
+                        )
                 }
               />
               <FinancialPanelTotalRow
@@ -220,7 +241,22 @@ export function CountrySidebar({
                   <FinancialPanelRankedRow
                     key={entity}
                     label={entity}
-                    value={formatBudgetFixed(amount)}
+                    value={
+                      yearCountry ? (
+                        <Src
+                          kind="data"
+                          from={cebFrom(
+                            "country-expenses",
+                            selectedYear,
+                            `[iso3=${yearCountry.iso3}].entities[${JSON.stringify(entity)}]`,
+                          )}
+                        >
+                          {formatBudgetFixed(amount)}
+                        </Src>
+                      ) : (
+                        formatBudgetFixed(amount)
+                      )
+                    }
                     onClick={() => navigateToSidebar("entity", entity)}
                   >
                     <FinancialPanelBar

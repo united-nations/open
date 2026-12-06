@@ -13,6 +13,9 @@ import {
 import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, contributorAggregate } from "@/lib/sources/cebSrc";
 import {
   contributorOriginLabel,
   contributorFinancingPoint,
@@ -338,7 +341,30 @@ export function ContributorSidebar({
               <div>
                 <FinancialPanelTotalRow
                   label="Contributions"
-                  value={formatBudget(totalContributions)}
+                  value={
+                    <SrcAggregate
+                      partsId={partsId(
+                        "ceb-contributors",
+                        displayContributor.name,
+                        selectedYear,
+                      )}
+                      from={cebFrom(
+                        "donors",
+                        selectedYear,
+                        `[${JSON.stringify(displayContributor.name)}].contributions (sum)`,
+                      )}
+                      build={() =>
+                        contributorAggregate(
+                          selectedYear,
+                          displayContributor,
+                          displayContributor.contributions,
+                          totalContributions,
+                        )
+                      }
+                    >
+                      {formatBudget(totalContributions)}
+                    </SrcAggregate>
+                  }
                 />
 
                 <div className="mt-4">

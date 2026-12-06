@@ -6,6 +6,11 @@ import {
   sourcePageUrl,
 } from "@/lib/sourceReferences";
 import type { BudgetNodeSource } from "@/types";
+import {
+  budgetCalculationAggregate,
+  budgetSourceFrom,
+} from "@/lib/sources/budgetSrc";
+import { lazySrcAttrs, partsAttrs, partsId } from "@/lib/sources/parts";
 
 export function SourceCalculation({
   references,
@@ -30,11 +35,31 @@ export function SourceCalculation({
     return <SourceReferenceLinks references={references} />;
   }
   const format = (value: number) => formatCurrency(value, currency);
+  const totalAttrs = partsAttrs(
+    partsId(
+      "budget-calculation",
+      currency,
+      amount,
+      references.length,
+      references[0]?.sourceCellId ?? references[0]?.url,
+    ),
+    () =>
+      budgetCalculationAggregate(
+        references,
+        amount,
+        references[0]?.budgetItem ?? "Calculation",
+        currency,
+      ),
+  );
   // Keep expanded inputs in the containing tooltip or panel's scroll area.
   const inputs = (
     <ul className="mt-2 space-y-2 text-start text-xs">
       {references.map((source, index) => (
-        <li key={index} className="grid grid-cols-[1fr_auto] gap-x-3">
+        <li
+          key={index}
+          className="grid grid-cols-[1fr_auto] gap-x-3"
+          {...lazySrcAttrs("data", () => budgetSourceFrom(source))}
+        >
           <span>
             {source.label}
             {source.rowLabel && (
@@ -76,7 +101,8 @@ export function SourceCalculation({
   ) : (
     <details className="mt-2 border-t border-gray-200 pt-2 text-start text-xs">
       <summary tabIndex={0} className="cursor-pointer font-medium">
-        Calculation · {format(amount)} · {references.length} inputs
+        Calculation · <span {...totalAttrs}>{format(amount)}</span> ·{" "}
+        {references.length} inputs
       </summary>
       {inputs}
     </details>

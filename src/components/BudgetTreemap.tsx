@@ -1,4 +1,10 @@
 "use client";
+import {
+  budgetCalculationAggregate,
+  budgetFundingAggregate,
+  budgetRowsAggregate,
+} from "@/lib/sources/budgetSrc";
+import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { SHOW_ADDITIONAL_TRUST_FUNDS } from "@/lib/featureFlags";
 import {
@@ -2107,7 +2113,23 @@ export function BudgetTreemap({
                   </div>
                 }
               >
-                <span tabIndex={0} className="cursor-help">
+                <span
+                  tabIndex={0}
+                  className="cursor-help"
+                  {...partsAttrs(
+                    partsId("budget-node", "trust-fund-view", year, searchQuery, total),
+                    () =>
+                      budgetRowsAggregate(
+                        `Trust fund expenditure ${year}`,
+                        total,
+                        accountingNodes.filter(matchesAccountingNode).map((node) => ({
+                          label: node.code ? `${node.code} · ${node.label}` : node.label,
+                          amount: node.amount,
+                          references: collectBudgetNodeSources(node),
+                        })),
+                      ),
+                  )}
+                >
                   {formatBudget(total)}
                 </span>
               </Tooltip>
@@ -2260,7 +2282,29 @@ export function BudgetTreemap({
               </div>
             }
           >
-            <span tabIndex={0} className="cursor-help">
+            <span
+              tabIndex={0}
+              className="cursor-help"
+              {...(!evidence.length
+                ? {}
+                : !query && root
+                  ? partsAttrs(
+                      partsId("budget-calculation", "ppb-view", metric, year, source, amount),
+                      () => budgetFundingAggregate(root, source, evidence, amount),
+                    )
+                  : partsAttrs(
+                      partsId("budget-calculation", "ppb-matching", metric, year, source, query, amount),
+                      () => ({
+                        ...budgetCalculationAggregate(
+                          evidence,
+                          amount,
+                          `${fundingLabel(source)} ${year}, rows matching "${query}"`,
+                        ),
+                        stated: undefined,
+                        note: "Sum of the matching rows, computed in the browser.",
+                      }),
+                    ))}
+            >
               {value}
             </span>
           </Tooltip>

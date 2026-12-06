@@ -11,6 +11,10 @@ import { UNDocumentLink } from "@/components/UNDocumentText";
 import { ExpandableText } from "@/components/ExpandableText";
 
 import { Fragment, useEffect, useId, useMemo, useState } from "react";
+import {
+  budgetNodeAggregate,
+} from "@/lib/sources/budgetSrc";
+import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -634,6 +638,15 @@ export function TrustFundSidebar({
                     <span
                       tabIndex={0}
                       className="cursor-help underline decoration-dotted underline-offset-4"
+                      {...partsAttrs(
+                        partsId("budget-node", "trust-funds", node.id, node.amount),
+                        () =>
+                          budgetNodeAggregate(
+                            node,
+                            "expenditure",
+                            childrenByParent[node.id],
+                          ),
+                      )}
                     >
                       {formatBudget(node.amount)}
                     </span>

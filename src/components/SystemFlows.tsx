@@ -5,6 +5,9 @@ import { revenueCoverage } from "@/lib/revenueCoverage";
 
 import { useEffect, useMemo, useState } from "react";
 import { FinancialFlowColumnSelect } from "./FinancialFlowColumnSelect";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { SystemFlowDiagram } from "./SystemFlowDiagram";
 import { useNearViewport } from "@/hooks/useNearViewport";
@@ -268,12 +271,34 @@ export function SystemFlows() {
                   value:
                     loaded.input.revenueAvailable === false
                       ? "Unavailable"
-                      : formatBudget(
-                          Object.values(loaded.input.revenue).reduce(
-                            (sum, row) => sum + row.total,
+                      : (() => {
+                          const rows = Object.entries(loaded.input.revenue);
+                          const total = rows.reduce(
+                            (sum, [, row]) => sum + row.total,
                             0,
-                          ),
-                        ),
+                          );
+                          return (
+                            <SrcAggregate
+                              partsId={partsId("ceb-entities", "flows-revenue", loaded.year)}
+                              from={cebFrom("entity-revenue", loaded.year, "[*].total (sum)")}
+                              build={() =>
+                                cebAggregate(
+                                  "entity-revenue",
+                                  loaded.year,
+                                  `Revenue ${loaded.year}, all organizations`,
+                                  total,
+                                  rows.map(([entity, row]) => [
+                                    entity,
+                                    row.total,
+                                    `[${JSON.stringify(entity)}].total`,
+                                  ]),
+                                )
+                              }
+                            >
+                              {formatBudget(total)}
+                            </SrcAggregate>
+                          );
+                        })(),
                 },
                 {
                   key: "expenditure",
@@ -281,12 +306,40 @@ export function SystemFlows() {
                   value:
                     loaded.input.spending.availability?.total === false
                       ? "Unavailable"
-                      : formatBudget(
-                          Object.values(loaded.input.spending.entities).reduce(
-                            (sum, row) => sum + (row.total ?? 0),
+                      : (() => {
+                          const rows = Object.entries(
+                            loaded.input.spending.entities,
+                          );
+                          const total = rows.reduce(
+                            (sum, [, row]) => sum + (row.total ?? 0),
                             0,
-                          ),
-                        ),
+                          );
+                          return (
+                            <SrcAggregate
+                              partsId={partsId("ceb-entities", "flows-spending", loaded.year)}
+                              from={cebFrom(
+                                "system-flow-spending",
+                                loaded.year,
+                                "entities[*].total (sum)",
+                              )}
+                              build={() =>
+                                cebAggregate(
+                                  "system-flow-spending",
+                                  loaded.year,
+                                  `Expenditure ${loaded.year}, all organizations`,
+                                  total,
+                                  rows.map(([entity, row]) => [
+                                    entity,
+                                    row.total ?? 0,
+                                    `entities[${JSON.stringify(entity)}].total`,
+                                  ]),
+                                )
+                              }
+                            >
+                              {formatBudget(total)}
+                            </SrcAggregate>
+                          );
+                        })(),
                 },
               ]
             : []

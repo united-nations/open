@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { orderFundingTooltipRows } from "@/lib/financingInstruments";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
@@ -563,11 +566,45 @@ export function EntitiesTreemap({
                 ? "Unavailable"
                 : !dataReady
                   ? "Loading…"
-                  : formatBudget(
-                      signedEntries.reduce(
-                        (sum, [, amount]) => sum + amount,
-                        0,
-                      ),
+                  : (
+                      <SrcAggregate
+                        partsId={partsId(
+                          "ceb-entities",
+                          showRevenue ? "revenue" : "spending",
+                          currentYear,
+                          searchQuery,
+                        )}
+                        from={cebFrom(
+                          showRevenue ? "entity-revenue" : "entity-spending",
+                          currentYear,
+                          showRevenue ? "[*].total (sum)" : "[*].amount (sum)",
+                        )}
+                        build={() =>
+                          cebAggregate(
+                            showRevenue ? "entity-revenue" : "entity-spending",
+                            currentYear,
+                            `${showRevenue ? "Revenue" : "Expenditure"} ${currentYear}, organizations shown`,
+                            signedEntries.reduce(
+                              (sum, [, amount]) => sum + amount,
+                              0,
+                            ),
+                            signedEntries.map(([code, amount]) => [
+                              code,
+                              amount,
+                              showRevenue
+                                ? `[${JSON.stringify(code)}].total`
+                                : `[entity=${code}].amount`,
+                            ]),
+                          )
+                        }
+                      >
+                        {formatBudget(
+                          signedEntries.reduce(
+                            (sum, [, amount]) => sum + amount,
+                            0,
+                          ),
+                        )}
+                      </SrcAggregate>
                     ),
           },
         ]}

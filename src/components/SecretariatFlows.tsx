@@ -5,6 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { FinancialFlowDiagram } from "./FinancialFlowDiagram";
 import { FinancialFlowColumnSelect } from "./FinancialFlowColumnSelect";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { secretariatAggregate } from "@/lib/sources/secretariatSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { useNearViewport } from "@/hooks/useNearViewport";
 import { YearSlider } from "./YearSlider";
@@ -117,7 +120,29 @@ export function SecretariatFlows() {
                       ? `Total expenditure · ${current.meta.year}`
                       : "Total expenditure",
                   value: current
-                    ? formatBudget(total)
+                    ? (
+                        <SrcAggregate
+                          partsId={partsId(
+                            "secretariat-records",
+                            "flows",
+                            current.meta.year,
+                          )}
+                          from={`secretariat-overview-${current.meta.year}.json · records[].amount (sum) · ${current.meta.source.label}`}
+                          build={() =>
+                            secretariatAggregate(
+                              `Secretariat expenditure ${current.meta.year}`,
+                              current.records,
+                              total,
+                              {
+                                value: current.meta.total,
+                                from: `secretariat-overview-${current.meta.year}.json · meta.total`,
+                              },
+                            )
+                          }
+                        >
+                          {formatBudget(total)}
+                        </SrcAggregate>
+                      )
                     : error
                       ? "Unavailable"
                       : "Loading…",

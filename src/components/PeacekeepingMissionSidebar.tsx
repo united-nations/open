@@ -9,6 +9,9 @@ import {
   FinancialPanelHeading,
   FinancialPanelSection,
 } from "@un-eosg/ui/components/financial-panel-parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
 import { SidebarControls } from "@/components/SidebarControls";
@@ -378,7 +381,49 @@ export function PeacekeepingMissionSidebar({
                       />
                     }
                   >
-                    <span tabIndex={0}>{formatBudget(total)}</span>
+                    <SrcAggregate
+                      partsId={partsId(
+                        "budget-node",
+                        "pko",
+                        metric,
+                        code,
+                        fiscalYear,
+                        total,
+                      )}
+                      from={`${metricLabel} ${fiscalYear}, ${code}: ${account ? "account breakdown" : "sum of cost classes"}`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `${code} · ${metricLabel} · ${fiscalYear}`,
+                          total,
+                          account
+                            ? account.breakdown.map((row) => ({
+                                label: row.label,
+                                amount: row.amount,
+                                references: [row.source],
+                              }))
+                            : classRows.flatMap((row) =>
+                                row.amount === null
+                                  ? []
+                                  : [
+                                      {
+                                        label: row.key,
+                                        amount: row.amount,
+                                        references:
+                                          classReferences?.[row.key] ?? [],
+                                      },
+                                    ],
+                              ),
+                          {
+                            value: total,
+                            from: account
+                              ? `budget-pko-${metric} · peacekeepingSupplement.accounts[code=${code}].amount`
+                              : `budget-pko-${metric} · mission node amount (costClass total)`,
+                          },
+                        )
+                      }
+                    >
+                      <span tabIndex={0}>{formatBudget(total)}</span>
+                    </SrcAggregate>
                   </Tooltip>
                 ),
               }

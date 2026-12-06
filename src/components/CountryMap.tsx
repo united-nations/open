@@ -2,6 +2,9 @@
 import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import type { LocationView } from "@/components/LocationViewControl";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
@@ -372,12 +375,44 @@ export function CountryMap({
                 value: filteredData.some(
                   (row) => Object.keys(row.entities).length > 0,
                 )
-                  ? formatBudget(
-                      filteredData.reduce(
+                  ? (() => {
+                      const total = filteredData.reduce(
                         (sum, country) => sum + country.total,
                         0,
-                      ),
-                    )
+                      );
+                      return (
+                        <SrcAggregate
+                          partsId={partsId(
+                            "ceb-countries",
+                            "map",
+                            selectedYear,
+                            entityFilter,
+                            levels.join("+"),
+                            searchQuery,
+                          )}
+                          from={cebFrom(
+                            "geographic-expenses",
+                            selectedYear,
+                            "[*].entities (sum)",
+                          )}
+                          build={() =>
+                            cebAggregate(
+                              "geographic-expenses",
+                              selectedYear,
+                              `Expenditure ${selectedYear} by location (organizations: ${entityFilter}; levels: ${levels.join(", ")})`,
+                              total,
+                              filteredData.map((country) => [
+                                country.name,
+                                country.total,
+                                `[iso3=${country.iso3}].entities (${entityFilter === "all" ? "sum" : `filtered: ${entityFilter}`})`,
+                              ]),
+                            )
+                          }
+                        >
+                          {formatBudget(total)}
+                        </SrcAggregate>
+                      );
+                    })()
                   : "Unavailable",
               },
             ]}

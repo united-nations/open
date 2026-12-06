@@ -5,6 +5,9 @@ import styles from "./SDGsGrid.module.css";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import {
   TreemapTileInteractionCue,
@@ -337,6 +340,30 @@ export default function SDGsGrid({
     }
   }
 
+  const sdgTotal = filteredSDGData.reduce((sum, item) => sum + item.total, 0);
+  const sdgDataYear = loadedYear ?? selectedYear;
+  const sdgTotalValue = (
+    <SrcAggregate
+      partsId={partsId("ceb-sdgs", "total", sdgDataYear, searchQuery)}
+      from={cebFrom("sdg-expenses", sdgDataYear, "[goal].total (sum)")}
+      build={() =>
+        cebAggregate(
+          "sdg-expenses",
+          sdgDataYear,
+          `Expenditure ${sdgDataYear} by goal${searchQuery ? ` matching "${searchQuery}"` : ""}`,
+          sdgTotal,
+          filteredSDGData.map((item) => [
+            getSDGKey(item.sdgNumber),
+            item.total,
+            `[${JSON.stringify(getSDGKey(item.sdgNumber))}].${searchQuery ? "entities (matching, sum)" : "total"}`,
+          ]),
+        )
+      }
+    >
+      {formatBudget(sdgTotal)}
+    </SrcAggregate>
+  );
+
   // Both totals include Non-SDG and Not specified; only the money view draws them.
   const visibleSDGData = filteredSDGData.filter(
     (row) => showSpending || showList || row.sdgNumber > 0,
@@ -452,9 +479,7 @@ export default function SDGsGrid({
               {
                 key: "total",
                 label: searchQuery ? "Matching total" : "Total",
-                value: formatBudget(
-                  filteredSDGData.reduce((sum, item) => sum + item.total, 0),
-                ),
+                value: sdgTotalValue,
               },
             ]}
           />
@@ -497,9 +522,7 @@ export default function SDGsGrid({
               {
                 key: "total",
                 label: searchQuery ? "Matching total" : "Total",
-                value: formatBudget(
-                  filteredSDGData.reduce((sum, item) => sum + item.total, 0),
-                ),
+                value: sdgTotalValue,
               },
             ]}
           />
