@@ -26,6 +26,7 @@ import {
   treemapTileFillInteractionClassName,
   treemapTileInteractionClassName,
 } from "@un-eosg/ui/components/treemap-tile-interaction";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
@@ -1737,6 +1738,19 @@ export function BudgetTreemap({
                   a.leaves.reduce((sum, item) => sum + item.value, 0) ||
                 a.label.localeCompare(b.label),
             );
+          // By entity: each Secretariat entity is a group with its label
+          // above its funds, as on the other treemaps. Small entities merge
+          // into "Other (n)", which zooms in.
+          if (group.id === "volume_i") {
+            return subgroups.map((subgroup) => ({
+              key: `entity:${subgroup.key}`,
+              label: subgroup.label,
+              value: subgroup.data.amount,
+              color,
+              data: subgroup.data,
+              leaves: subgroup.leaves,
+            }));
+          }
           return [
             {
               key: group.id,
@@ -2047,14 +2061,21 @@ export function BudgetTreemap({
             source === "volume_i" && trustFundGrouping === "group"
               ? node.scheduleGroup
               : undefined;
+          const entityRow =
+            !schedule && source === "volume_i" && entity
+              ? {
+                  key: `entity:${entity.id}`,
+                  label: entity.entity?.acronym ?? entity.code ?? entity.label,
+                }
+              : undefined;
           const group = schedule
             ? { key: `schedule-group:${schedule.code}`, label: schedule.label }
-            : {
+            : (entityRow ?? {
                 key: source,
                 label:
                   meta?.sourceGroups?.find((item) => item.id === source)
                     ?.label ?? "UN Secretariat trust-fund schedules",
-              };
+              });
           return {
             id: node.id,
             label: node.label,
@@ -2063,7 +2084,7 @@ export function BudgetTreemap({
             description: schedule ? parent?.label : undefined,
             group,
             subgroup:
-              !schedule && entity
+              !schedule && !entityRow && entity
                 ? {
                     key: entity.id,
                     label:
@@ -2593,17 +2614,17 @@ export function BudgetTreemap({
             })),
           }))}
           additionalListItems={signedFundListItems}
-          showRowLabels={
-            !usesSharedTrustFundExpenses || trustFundGrouping === "group"
+          showRowLabels
+          // Trust funds: group labels above the tiles (row bands), largest
+          // group first; small groups merge into "Other (n)", which zooms in.
+          rowLabelSpace={
+            usesSharedTrustFundExpenses ? TREEMAP_ROW_BAND_HEIGHT : undefined
           }
+          selectedId={usesSharedTrustFundExpenses ? selectedId : undefined}
           layout={
-            usesSharedTrustFundExpenses && trustFundGrouping === "group"
-              ? {
-                  rowOrder: "value-desc",
-                  consolidateSmallRows: true,
-                  rowGap: 3,
-                }
-              : usesSharedProgrammeBudget || usesSharedTrustFundExpenses
+            usesSharedTrustFundExpenses
+              ? { rowOrder: "value-desc", rowGap: 3 }
+              : usesSharedProgrammeBudget
                 ? {
                     rowOrder: "input",
                     orderedBands: true,
@@ -2646,7 +2667,7 @@ export function BudgetTreemap({
             // The shared heading sums gross leaf values; separate-entity labels
             // already include the net total, so hide only that generated sum.
             usesSharedTrustFundExpenses
-              ? "h-[620px] sm:h-[720px] lg:h-[820px] [&_section[aria-label='Separately_reported_entities']_.z-20>span]:hidden"
+              ? "h-[620px] sm:h-[720px] lg:h-[820px]"
               : "h-[720px] sm:h-[900px] lg:h-[1200px]"
           }
           showLeafValues
@@ -2671,6 +2692,7 @@ export function BudgetTreemap({
                       isTrustFund &&
                       (label === "Individual trust funds" ||
                         (trustFundGrouping === "entity" &&
+                          !context.row.key.startsWith("entity:") &&
                           label === context.row.label))
                     ),
                 )
