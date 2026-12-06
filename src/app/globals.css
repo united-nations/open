@@ -315,6 +315,17 @@ html:has([data-detail-drawer-layout="modal"]) {
   }
 }
 
+/* Print the page at full width; the side panel is screen-only. */
+@media print {
+  html[data-detail-panel="side"] body {
+    padding-inline-end: 0;
+  }
+
+  [data-detail-drawer-layout="side"] {
+    display: none !important;
+  }
+}
+
 @media (any-pointer: coarse) {
   [data-financial-map] .zoom-buttons button {
     min-width: 44px;

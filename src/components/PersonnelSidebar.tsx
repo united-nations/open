@@ -1,5 +1,6 @@
 "use client";
 
+import type { RefObject } from "react";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -32,6 +33,7 @@ export function PersonnelSidebar({
   onYearChange,
   onClose,
   onOpenSecretariat,
+  restoreFocusRef,
   organizationCodes,
   scopeLabel,
 }: {
@@ -45,8 +47,8 @@ export function PersonnelSidebar({
   onYearChange: (year: number) => void;
   onClose: () => void;
   onOpenSecretariat?: () => void;
-  /** Unused: the shared drawer returns focus to the tile that opened it. */
-  onRestoreFocus?: () => void;
+  /** The control that opened the panel; focus returns to it on close. */
+  restoreFocusRef?: RefObject<HTMLElement | null>;
   organizationCodes?: readonly string[];
   scopeLabel?: string;
 }) {
@@ -184,6 +186,7 @@ export function PersonnelSidebar({
     <DetailDrawer
       titleId="personnel-sidebar-title"
       onClose={onClose}
+      restoreFocusRef={restoreFocusRef}
       className="bg-white sm:w-2/3 lg:w-1/3 lg:min-w-[500px]"
     >
       <FinancialDetailPanel
