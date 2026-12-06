@@ -40,20 +40,41 @@
     "settled_label": "settled (payments and credits)",
     "method": "Oldest-first (FIFO) allocation. For each Member State, the amount settled (payments and credits) between two autumn snapshots is the previous balance plus the new annual assessment minus the new balance. It is applied to the oldest open assessment year first. What remains open is the balance by assessment year.",
     "assumptions": [
-      "Payments and credits settle the oldest assessment first (financial regulation 3.6). Approved multi-year payment plans can differ.",
+      "Payments and credits settle the oldest assessment first (financial regulation 3.6). Approved multi-year payment plans can differ; the states concerned carry a payment_plan_note.",
+      "Snapshots are at 30 September. The newest year includes amounts due but often paid in October–December; it is not arrears.",
       "Settled amounts include credits and adjustments, not only cash.",
       "Assessments before 2019 are not in the data set, so the 2018 balance is one bucket, \"2018 or earlier\".",
-      "The annual assessment is the net regular-budget assessment from the assessment circular. Other charges in the same balance, if any, are treated as part of it.",
-      "Snapshots are the autumn debtor lists: 30 September, except 4 October 2019 and 8 October 2021.",
-      "Working Capital Fund advances are not modelled."
+      "The annual assessment is the net regular-budget assessment from the assessment circular. A charge in the balance that is not in that amount (for example a Working Capital Fund advance) lowers the settled amount and keeps older years open longer than they are.",
+      "Snapshots are the autumn debtor lists: 30 September, except 4 October 2019 and 8 October 2021."
     ],
     "checks": {
-      "vintages_sum_to_each_balance": true,
-      "vintages_sum_to_each_published_total": true,
+      "list_totals_within_published_tolerance": [
+        2018,
+        2019,
+        2020,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "reviewed_published_total_differences": {
+        "2021": {
+          "list_total": 1254267798,
+          "reported_total": 1255000000,
+          "difference": -732202,
+          "note": "The 63 published country balances sum to $1,254,267,798. The source reports $1,255 million, a difference of $732,202."
+        }
+      },
       "no_balance_rises_by_more_than_its_assessment": true,
-      "honour_roll_state_years_checked": 1544,
+      "honour_roll_same_year_checks": 1544,
+      "honour_roll_forward_checks": 107,
       "honour_roll_conflicts": 0
     },
+    "payment_plan_states": [
+      "Sao Tome and Principe",
+      "Somalia"
+    ],
     "inputs": [
       {
         "file": "public/data/regular-budget-outstanding-2018.json",
@@ -12487,6 +12508,7 @@
     },
     {
       "name": "Sao Tome and Principe",
+      "payment_plan_note": "Sao Tome and Principe has long-standing arrears; a multi-year payment plan from 2002 was not fully implemented (A/81/11). The split by year can differ from how the Secretariat applies its payments.",
       "snapshots": [
         {
           "year": 2018,
@@ -13336,6 +13358,7 @@
     },
     {
       "name": "Somalia",
+      "payment_plan_note": "Somalia paid its arrears under a multi-year payment plan and ended it early (A/80/11, para. 88). The split by year can differ from the plan.",
       "snapshots": [
         {
           "year": 2018,

@@ -62,6 +62,11 @@ export function RegularBudgetOutstandingView({
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<string>>(() => new Set(["all"]));
   const selectedCountries = [...selected].filter((name) => name !== "all");
+  const vintageNames = useMemo(
+    () =>
+      selected.has("all") ? [] : [...selected].filter((name) => name !== "all"),
+    [selected],
+  );
   const [countryColors, setCountryColors] = useState<Record<string, string>>(
     {},
   );
@@ -496,9 +501,20 @@ export function RegularBudgetOutstandingView({
               <EstimateChip />
             </span>
           </ChartHeading>
-          <RegularBudgetVintageChart
-            names={selected.has("all") ? [] : selectedCountries}
-          />
+          <p className="text-sm text-gray-600" data-outstanding-vintage-note>
+            Estimate made by this site with the oldest-first rule. The UN does
+            not publish this split.
+          </p>
+          {selected.size > 0 ? (
+            <RegularBudgetVintageChart names={vintageNames} />
+          ) : (
+            <div
+              className="flex items-center justify-center text-sm text-gray-500"
+              style={{ height: TREND_CHART_HEIGHT }}
+            >
+              Select Member States to view the estimate.
+            </div>
+          )}
         </div>
       </div>
     </section>

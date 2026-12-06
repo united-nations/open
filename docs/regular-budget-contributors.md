@@ -224,12 +224,20 @@ estimate, not a published table. For each State it chains the autumn balances
 between two snapshots is the previous balance plus the new assessment minus the
 new balance; it is applied to the oldest open assessment year first (financial
 regulation 3.6). Assessments before 2019 are not in the data, so the 2018
-balance stays one "2018 or earlier" bucket. The exporter raises when vintages do
-not sum exactly to every State balance and every published list total, when a
-balance rises by more than the new assessment, or when the honour roll
-contradicts the estimate (paid in full by the cutoff but a balance remains, or
-no balance but not paid in full). Assumptions are in the file's `meta`. The
-outstanding view shows it as a stacked chart labelled "Estimate".
+balance stays one "2018 or earlier" bucket. The years add up to each State
+balance by construction. The exporter raises when a list total differs from the
+published headline by more than its stated tolerance (the reviewed 2021
+difference, which has a reconciliation note, is recorded in `meta.checks`), when
+a balance rises by more than the new assessment, or when the honour roll
+contradicts the estimate: paid in full by the cutoff but a balance remains; no
+balance but not paid in full; or year Y paid in full after the Y cutoff while
+any year up to Y is still open at the Y+1 cutoff. Snapshots are at 30
+September, so the newest year includes amounts that are due but often paid in
+October–December; it is not arrears. Somalia and Sao Tome and Principe carry a
+payment-plan note (A/80/11, A/81/11). Assumptions are in the file's `meta`. The
+outstanding view shows it as a stacked chart labelled "Estimate", with the line
+"Estimate made by this site with the oldest-first rule. The UN does not publish
+this split."
 
 ### Peacekeeping payment status (partial, data only)
 

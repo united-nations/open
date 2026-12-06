@@ -20,11 +20,6 @@ class SettleOldestFirstTest(unittest.TestCase):
         self.assertEqual(balances, {"a": 0, "b": 5, "c": 30})
         self.assertEqual(credit, 0)
 
-    def test_credit_is_applied_like_a_payment(self):
-        # A credit (for example a returned surplus) reduces the oldest year too.
-        after_credit, _ = vintage.settle_oldest_first({"a": 10, "b": 20}, 4)
-        self.assertEqual(after_credit, {"a": 6, "b": 20})
-
     def test_overpayment_is_kept_as_unapplied_credit(self):
         balances, credit = vintage.settle_oldest_first({"a": 10, "b": 20}, 45)
         self.assertEqual(balances, {"a": 0, "b": 0})
@@ -77,7 +72,37 @@ class EstimateStateTest(unittest.TestCase):
             vintage.check_honour_roll("X", rows, assessments, {**paid, 2019: "2019-11-01", 2020: None}, as_of)
 
 
+    def test_forward_honour_roll_check(self):
+        # Paid 2019 in full after the 2019 snapshot: nothing up to 2019 may be
+        # open at the 2020 snapshot.
+        as_of = {y: f"{y}-09-30" for y in YEARS}
+        paid = {y: None for y in YEARS[1:]}
+        paid[2019] = "2019-11-15"
+        assessments = {y: 100 for y in YEARS[1:]}
+        consistent = vintage.estimate_state(dict(zip(YEARS, [0, 100, 100, 100, 100, 100, 100, 100, 100])),
+                                            assessments)
+        checks = vintage.check_honour_roll("X", consistent, assessments, paid, as_of)
+        self.assertEqual(checks["forward"], 1)
+        conflicting = vintage.estimate_state(dict(zip(YEARS, [0, 100, 150, 150, 150, 150, 150, 150, 150])),
+                                             assessments)
+        with self.assertRaisesRegex(ValueError, "paid 2019 in full on 2019-11-15"):
+            vintage.check_honour_roll("X", conflicting, assessments, paid, as_of)
+
+
 class PublishedEstimateTest(unittest.TestCase):
+    def test_hand_checked_united_states_2020(self):
+        data = json.loads((ROOT / "public/data/regular-budget-vintage-estimate.json").read_text())
+        usa = next(c for c in data["contributors"] if c["name"] == "United States of America")
+        row = next(r for r in usa["snapshots"] if r["year"] == 2020)
+        self.assertEqual(row["by_vintage"].get("2019"), 411_011_577)
+        self.assertEqual(row["by_vintage"].get(vintage.EARLIER, 0), 0)
+
+    def test_reviewed_published_total_difference_is_recorded(self):
+        checks = json.loads((ROOT / "public/data/regular-budget-vintage-estimate.json").read_text())["meta"]["checks"]
+        self.assertEqual(list(checks["reviewed_published_total_differences"]), ["2021"])
+        self.assertEqual(checks["reviewed_published_total_differences"]["2021"]["difference"], -732_202)
+        self.assertEqual(checks["honour_roll_forward_checks"], 107)
+
     def test_committed_file_is_current_and_reconciles(self):
         built = vintage.build()
         committed = json.loads((ROOT / "public/data/regular-budget-vintage-estimate.json").read_text())

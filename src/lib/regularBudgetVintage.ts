@@ -14,6 +14,8 @@ export interface VintageSnapshot {
 
 export interface VintageContributor {
   name: string;
+  /** Set for states with a multi-year payment plan (see python/30). */
+  payment_plan_note?: string;
   snapshots: {
     year: number;
     outstanding: number;
@@ -37,6 +39,7 @@ export interface RegularBudgetVintageEstimate {
     method: string;
     assumptions: string[];
     sources: { label: string; url: string }[];
+    payment_plan_states: string[];
   };
   snapshots: VintageSnapshot[];
   /** All Member States. */

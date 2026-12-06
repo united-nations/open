@@ -88,6 +88,9 @@ export function RegularBudgetVintageChart({
     year: String(row.year),
     ...row.byVintage,
   }));
+  const planNotes = data.contributors
+    .filter((row) => names.includes(row.name) && row.payment_plan_note)
+    .map((row) => row.payment_plan_note as string);
   const shown = vintages.filter((key) =>
     rows.some((row) => row.byVintage[key] > 0),
   );
@@ -97,6 +100,11 @@ export function RegularBudgetVintageChart({
         {subject}. Balance at each autumn snapshot, split by the year in which
         the amount was assessed.
       </p>
+      {planNotes.map((note) => (
+        <p key={note} className="text-sm text-gray-600" data-payment-plan-note>
+          {note}
+        </p>
+      ))}
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {[...shown].reverse().map((key) => (
           <span key={key}>
@@ -213,6 +221,12 @@ export function RegularBudgetVintageChart({
               <li key={item}>{item}</li>
             ))}
           </ul>
+          {data.meta.payment_plan_states.length > 0 && (
+            <p>
+              States with a payment-plan note:{" "}
+              {data.meta.payment_plan_states.join(", ")}.
+            </p>
+          )}
           <ul className="space-y-1">
             {data.meta.sources.map((source) => (
               <li key={source.url}>
