@@ -215,6 +215,34 @@ immediately preceding calendar year's snapshot; percentage changes from zero are
 undefined (a positive balance is labelled new). No balance is treated as a flow,
 summed across years, or interpreted as cash paid.
 
+### Estimate by assessment year
+
+`python/30-export_regular_budget_vintage_estimate.py` runs after steps 13 and 24
+and writes `regular-budget-vintage-estimate.json` (`estimate: true`). It is an
+estimate, not a published table. For each State it chains the autumn balances
+2018–2026 with the annual assessments. The amount settled (payments and credits)
+between two snapshots is the previous balance plus the new assessment minus the
+new balance; it is applied to the oldest open assessment year first (financial
+regulation 3.6). Assessments before 2019 are not in the data, so the 2018
+balance stays one "2018 or earlier" bucket. The exporter raises when vintages do
+not sum exactly to every State balance and every published list total, when a
+balance rises by more than the new assessment, or when the honour roll
+contradicts the estimate (paid in full by the cutoff but a balance remains, or
+no balance but not paid in full). Assumptions are in the file's `meta`. The
+outstanding view shows it as a stacked chart labelled "Estimate".
+
+### Peacekeeping payment status (partial, data only)
+
+`python/31-extract_peacekeeping_payment_status.py` writes
+`peacekeeping-payment-status-{2020..2026}.json` from the same October
+presentations (PDF decks; the 2018–2019 PowerPoint decks are not covered). Each
+file keeps the fully paid list (count checked against the slide title), the
+named largest debtors with "Other Member States" and the total (checked within
+$2m rounding), and per-mission unpaid amounts for prior and current periods
+(rows, subtotal and total checked). The amount owed by a State inside "Other
+Member States" is not published and is not estimated. The files are not shown
+on the site yet.
+
 ### Earlier historical coverage investigated
 
 The [October 2018 presentation](https://www.un.org/en/ga/contributions/Presentation%20October%202018.pptx)
