@@ -41,7 +41,7 @@ try {
     .getByRole("button", { name: "Extrabudgetary", exact: true })
     .click();
   await page.getByText("$8.4B", { exact: true }).first().waitFor();
-  const search = page.getByPlaceholder("Search budget sections...");
+  const search = page.getByPlaceholder("Search sections and entities...");
   await search.fill("International Trade Centre");
   await page.getByText("$141M", { exact: true }).first().waitFor();
   await search.fill("");
