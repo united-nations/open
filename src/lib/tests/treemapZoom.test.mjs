@@ -207,3 +207,32 @@ test("a resize that removes the other row ends an other path", () => {
   ]);
   assert.deepEqual(zoom.path, []);
 });
+
+test("?group= keeps one row key; other keys and the hash stay", async () => {
+  const { zoomPathFromSearch, withZoomPath, ZOOM_PARAM } = await moduleAt(
+    "src/lib/zoomParam.ts",
+  );
+  assert.equal(ZOOM_PARAM, "group");
+  assert.deepEqual(
+    zoomPathFromSearch("?year=2024&group=Funds%20and%20Programmes"),
+    ["Funds and Programmes"],
+  );
+  assert.deepEqual(zoomPathFromSearch("?year=2024"), []);
+  assert.deepEqual(zoomPathFromSearch(`?group=${OTHER_ROWS_KEY}`), []);
+  assert.equal(
+    withZoomPath("/system/organizations/?year=2024#entity=WFP", [
+      "Specialized agencies",
+    ]),
+    "/system/organizations/?year=2024&group=Specialized+agencies#entity=WFP",
+  );
+  // A merged level depends on the screen size: the URL keeps its row only.
+  assert.equal(
+    withZoomPath("/x/?group=a&year=2024", [OTHER_ROWS_KEY]),
+    "/x/?year=2024",
+  );
+  assert.equal(
+    withZoomPath("/x/?year=2024", [OTHER_ROWS_KEY, "r07"]),
+    "/x/?year=2024&group=r07",
+  );
+  assert.equal(withZoomPath("/x/?group=a", []), "/x/");
+});

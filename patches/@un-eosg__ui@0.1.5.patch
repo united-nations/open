@@ -438,7 +438,7 @@ index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda
                    {row.label}
                  </span>
 diff --git a/components/grouped-treemap.tsx b/components/grouped-treemap.tsx
-index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..c76bc011af40ce40c6fba3dd1004f2545a1135b5 100644
+index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a87172173f 100644
 --- a/components/grouped-treemap.tsx
 +++ b/components/grouped-treemap.tsx
 @@ -7,11 +7,16 @@ import * as React from "react";
@@ -995,7 +995,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..c76bc011af40ce40c6fba3dd1004f254
        <div
 -        ref={containerRef}
 +        ref={setPlotElement}
-+        data-treemap-zoomed={zoomed ? "" : undefined}
++        data-treemap-zoomed={zoomed && size.width > 0 ? "" : undefined}
          className={cn(
            "relative h-[var(--grouped-treemap-height)] w-full overflow-hidden bg-un-white",
            plotClassName,

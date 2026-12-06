@@ -25,6 +25,7 @@ import {
   useState,
 } from "react";
 import { yearFromSearch } from "@/lib/yearParam";
+import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
 import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
 import type { ReactNode } from "react";
 import { EntitySidebar } from "@/components/EntitySidebar";
@@ -170,6 +171,8 @@ export function EntitiesTreemap({
   // before the browser paints, so the page does not show the default year
   // first. The static HTML has the default, so reading during render would
   // not hydrate.
+  // ?group= zooms the chart into one group (read before paint, like ?year=).
+  const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
   useLayoutEffect(() => {
     const linkedYear = yearFromSearch(window.location.search, spendingYears);
     if (linkedYear !== undefined) setCurrentYear(linkedYear);
@@ -625,6 +628,8 @@ export function EntitiesTreemap({
         showLeafValues
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         selectedId={active && selectedEntity ? selectedEntity.entity : null}
+        zoomPath={zoomPath}
+        onZoomPathChange={onZoomPathChange}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         formatValue={formatBudget}
         formatAccessibleValue={accessibleBudget}
