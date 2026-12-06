@@ -82,7 +82,7 @@ export function HomeEditorial({ data }: { data: HomeData }) {
       >
         <VersionLinks className="mb-8" />
         <section aria-labelledby="home-title">
-          <p className={styles.eyebrow}>United Nations · Transparency Portal</p>
+          <p className={styles.eyebrow}>United Nations · Open UN</p>
           <h1 id="home-title" className={cn(styles.display, "mt-4 max-w-4xl")}>
             <strong>Where the UN’s money comes from,</strong> and where it goes
           </h1>

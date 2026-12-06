@@ -106,7 +106,7 @@ export const DATASETS = {
   },
   site: {
     label: "Portal",
-    name: "UN Transparency Portal",
+    name: "Open UN",
     href: "/about/",
     method: "/about/",
   },

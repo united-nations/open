@@ -23,16 +23,16 @@ import { isRouteEnabled } from "@/lib/navigation";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sources, methodology and data disclaimer for the UN Transparency Portal.",
+    "Sources, methodology, questions and answers, and the data disclaimer for Open UN.",
 };
 
 export default function AboutPage() {
   return (
     <PageBody className="pt-8 md:pt-10">
       <div className="max-w-prose">
-        <PageTitle className="mb-2">About this portal</PageTitle>
+        <PageTitle className="mb-2">About Open UN</PageTitle>
         <p className="mb-12 max-w-3xl leading-relaxed text-gray-700">
-          The UN Transparency Portal brings together financial and staffing
+          Open UN brings together financial and staffing
           information about the UN System and the UN Secretariat. The sources
           and preparation of each dataset are described below.
         </p>
@@ -429,7 +429,7 @@ export default function AboutPage() {
             </p>
             <p>
               When reusing data, cite the original source and follow its terms
-              of use. Acknowledge the UN Transparency Portal when reusing its
+              of use. Acknowledge Open UN when reusing its
               charts or calculations.
             </p>
             <p>

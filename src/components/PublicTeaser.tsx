@@ -36,7 +36,7 @@ export function PublicTeaser() {
           A new window into UN financing.
         </h1>
         <p className="mt-6 text-lg leading-8 text-gray-700">
-          We are preparing a new UN Transparency Portal to make financial
+          We are preparing Open UN to make financial
           information across the UN System and UN Secretariat easier to explore
           and understand.
         </p>

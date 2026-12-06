@@ -1,10 +1,10 @@
 ![WIP](https://img.shields.io/badge/status-WIP-yellow)
 
-# UN Transparency Portal
+# Open UN
 
 **[open.un.org](https://open.un.org)**
 
-The UN Transparency Portal makes financial data from across the UN System accessible through interactive visualizations. Explore who contributes, which organizations receive funding, where resources are deployed, and which Sustainable Development Goals they support.
+Open UN makes financial data from across the UN System accessible through interactive visualizations. Explore who contributes, which organizations receive funding, where resources are deployed, and which Sustainable Development Goals they support.
 
 ## Features
 
