@@ -9,6 +9,8 @@ import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
 import { isRouteEnabled } from "@/lib/navigation";
 import { SEPARATE_BUDGET_SECTIONS } from "@/lib/separateBudgets";
+import { peacekeepingYearLabel, scopeCause } from "@/lib/secretariatPerimeter";
+import { linkWithYear } from "@/lib/yearParam";
 import {
   budgetBreakdown,
   type BudgetBreakdown,
@@ -29,10 +31,11 @@ const ALL_SOURCES: readonly BudgetFundingSource[] = [
 ];
 const FAQ_HREF = "/about/faq/#faq-secretariat-three-totals";
 
-const REASONS: Record<string, string | null> = {
-  peacekeeping:
-    "Peacekeeping budgets cover this entity. The programme budget does not show it.",
-  "no-unit": "The programme budget does not show this entity as a budget unit.",
+const REASONS: Record<string, ((year: number) => string) | null> = {
+  peacekeeping: (year) =>
+    `Peacekeeping budgets cover this entity (fiscal year ${peacekeepingYearLabel(year)}). The programme budget does not show it.`,
+  "no-unit": () =>
+    "The programme budget does not show this entity as a budget unit.",
   unallocated: null,
 };
 
@@ -47,9 +50,10 @@ interface Loaded {
 /**
  * "Budget report breakdown" in the Secretariat overview panel: the
  * subprogrammes of the entity's programme-budget unit. It is a second source
- * with its own basis, so it looks different on purpose: a dashed frame,
- * outlined bars scaled only against each other, its own total and a line
- * that compares the two totals.
+ * with its own basis, so it looks different on purpose: a tinted box with a
+ * rule on the left (dashed lines mean "not explained" in the bridge), outlined
+ * bars scaled only against each other, its own total, and a line that
+ * compares the two totals when both include extrabudgetary money.
  */
 export function SecretariatBudgetBreakdown({
   code,
@@ -74,6 +78,9 @@ export function SecretariatBudgetBreakdown({
       .then(async (crosswalk) => {
         const block = crosswalk.years[String(year)];
         if (!block) {
+          console.error(
+            `Secretariat crosswalk: no year ${year} (entity ${code}). Run python/32-build_secretariat_ppb_crosswalk.py.`,
+          );
           return {
             key,
             breakdown: { kind: "unavailable" } as const,
@@ -87,6 +94,11 @@ export function SecretariatBudgetBreakdown({
         );
         const sources = sourcesKey.split("+") as BudgetFundingSource[];
         const breakdown = budgetBreakdown(crosswalk, ppb, year, code, sources);
+        if (breakdown.kind === "unavailable") {
+          console.error(
+            `Secretariat crosswalk ${year}: no entry for ${code}. Run python/32-build_secretariat_ppb_crosswalk.py.`,
+          );
+        }
         return {
           key,
           breakdown,
@@ -134,12 +146,20 @@ export function SecretariatBudgetBreakdown({
     );
   }
   const { breakdown, ppbFile, children } = loaded;
-  if (breakdown.kind === "unavailable") return null;
+  if (breakdown.kind === "unavailable") {
+    return (
+      <FinancialPanelSection heading="Budget report breakdown">
+        <p role="status" className="text-sm text-gray-600">
+          No budget report breakdown is available for {year}.
+        </p>
+      </FinancialPanelSection>
+    );
+  }
   if (breakdown.kind === "none") {
     const line = REASONS[breakdown.reason];
     return line ? (
       <FinancialPanelSection heading="Budget report breakdown">
-        <p className="text-sm text-gray-600">{line}</p>
+        <p className="text-sm text-gray-600">{line(year)}</p>
       </FinancialPanelSection>
     ) : null;
   }
@@ -164,13 +184,22 @@ export function SecretariatBudgetBreakdown({
   const separate = SEPARATE_BUDGET_SECTIONS[sectionCode];
   const showFaq = isRouteEnabled("/about/faq");
   const showBudget = isRouteEnabled("/secretariat/programme-budget");
+  // Without XB the two totals measure much less than the entity; no line.
+  const compare = fundingSources.includes("extrabudgetary");
+  const budgetHref = linkWithYear(
+    "/secretariat/programme-budget/",
+    typeof window === "undefined" ? "" : window.location.search,
+    year,
+    `#regular-budget=${encodeURIComponent(unit.id)}`,
+  );
 
   return (
     <FinancialPanelSection heading="Budget report breakdown">
-      <div className="rounded-md border border-dashed border-gray-400 p-3">
+      <div className="rounded-r-md border-l-4 border-gray-400 bg-gray-50 p-3">
         <p className="mb-3 text-xs text-gray-600">
-          Budget report{document ? `, ${document}` : ""}: {year} expenditure on
-          the budget basis, section {sectionCode}. Not audited.
+          Budget report{document ? `, ${document}` : ""}: {year} amounts as
+          reported in the budget, section {sectionCode}. Budget basis, not
+          audited.
         </p>
         {rows.length > 1 ? (
           <ul className="space-y-2">
@@ -243,11 +272,15 @@ export function SecretariatBudgetBreakdown({
         </p>
       </div>
       <p className="mt-2 text-xs leading-relaxed text-gray-600">
-        Budget report {formatBudget(total)} · Expenditure{" "}
-        {formatBudget(expenditureTotal)}.{" "}
-        {separate
-          ? `The budget report includes the extrabudgetary expenditure of ${separate}. The Secretariat overview counts only its regular-budget grant.`
-          : "The two figures use different bases."}{" "}
+        {compare && (
+          <>
+            Budget report {formatBudget(total)} · Expenditure{" "}
+            {formatBudget(expenditureTotal)}.{" "}
+            {separate
+              ? `The budget report includes the extrabudgetary money of ${separate}. The Secretariat overview counts only its regular-budget grant.`
+              : scopeCause(code)}{" "}
+          </>
+        )}
         {showFaq && (
           <Link href={FAQ_HREF} className="text-un-blue-text underline">
             Why the figures differ
@@ -255,10 +288,7 @@ export function SecretariatBudgetBreakdown({
         )}
         {showFaq && showBudget && " · "}
         {showBudget && (
-          <Link
-            href={`/secretariat/programme-budget/#regular-budget=${encodeURIComponent(unit.id)}`}
-            className="text-un-blue-text underline"
-          >
+          <Link href={budgetHref} className="text-un-blue-text underline">
             Open in Programme budget
           </Link>
         )}

@@ -30,8 +30,13 @@ import {
   type BudgetFundingSource,
 } from "@/lib/budgetGroupings";
 import { priorityAreaColor } from "@/lib/secretariatGroupings";
-import { budgetEstimate, cebPerimeterLine } from "@/lib/secretariatPerimeter";
+import {
+  budgetEstimate,
+  cebPerimeterLine,
+  peacekeepingYearLabel,
+} from "@/lib/secretariatPerimeter";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { yearFromSearch } from "@/lib/yearParam";
 import type {
   Entity,
   SecretariatGroup,
@@ -79,7 +84,14 @@ export function SecretariatOverview() {
   }, []);
 
   const years = useYearRanges().secretariatOverview;
-  const [year, setYear] = useState(years.default);
+  // ?year= (home figures link with ?year=2024). The static HTML of this chart
+  // is the loading box, which does not depend on the year, so the first
+  // client render can read the URL: no flash of the default year.
+  const [year, setYear] = useState(() =>
+    typeof window === "undefined"
+      ? years.default
+      : (yearFromSearch(window.location.search, years.years) ?? years.default),
+  );
   const [data, setData] = useState<SecretariatOverviewData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -418,7 +430,11 @@ export function SecretariatOverview() {
             }))}
             notes={(() => {
               const code = leaf.data?.entity.code ?? "";
-              const perimeter = cebPerimeterLine(code);
+              const perimeter =
+                cebPerimeterLine(code) ??
+                (leaf.data?.entity.group === "pko"
+                  ? `Peacekeeping fiscal year ${peacekeepingYearLabel(year)}.`
+                  : undefined);
               const estimate =
                 fundingSet.has("extrabudgetary") && estimates.get(code);
               return perimeter || estimate ? (

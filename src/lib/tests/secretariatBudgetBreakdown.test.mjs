@@ -120,3 +120,22 @@ test("perimeter line and ITC budget estimate", () => {
     true,
   );
 });
+
+test("scope causes, peacekeeping year labels and the year key", async () => {
+  const { scopeCause, DEFAULT_SCOPE_CAUSE, peacekeepingYearLabel } =
+    await moduleAt("src/lib/secretariatPerimeter.ts");
+  assert.match(scopeCause("OCHA"), /CERF/);
+  assert.match(scopeCause("DCO"), /resident coordinator/);
+  assert.match(scopeCause("UNEP"), /financial statements/);
+  assert.equal(scopeCause("DESA"), DEFAULT_SCOPE_CAUSE);
+  assert.equal(peacekeepingYearLabel(2024), "2023/24");
+  assert.equal(peacekeepingYearLabel(2000), "1999/00");
+  const { yearFromSearch, linkWithYear } = await moduleAt("src/lib/yearParam.ts");
+  assert.equal(yearFromSearch("?year=2024&view=x", [2023, 2024]), 2024);
+  assert.equal(yearFromSearch("?year=2019", [2023, 2024]), undefined);
+  assert.equal(yearFromSearch("?year=20x4", [2024]), undefined);
+  assert.equal(
+    linkWithYear("/secretariat/programme-budget/", "?view=editorial&year=2023", 2024, "#regular-budget=a%7Eb"),
+    "/secretariat/programme-budget/?view=editorial&year=2024#regular-budget=a%7Eb",
+  );
+});
