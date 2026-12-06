@@ -1,12 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import { sourcesOn } from "@/lib/sources/attrs";
+import { useCallback, useEffect, useState } from "react";
+import { sourcesOn, withSources } from "@/lib/sources/attrs";
 
 // Own chunk: visitors without ?sources=1 never download the overlay.
-const SourceOverlay = dynamic(
-  () => import("./SourceOverlay").then((module) => module.SourceOverlay),
+const SourceOverlayRoot = dynamic(
+  () => import("./SourceOverlay").then((module) => module.SourceOverlayRoot),
   { ssr: false },
 );
 
@@ -28,7 +28,36 @@ export function useSourcesFlag(): boolean {
   return on;
 }
 
+/**
+ * A small toggle for a prototype bar (as in Results and Mandates). Turning
+ * it on reloads the page: parts register only while ?sources=1 is set, so
+ * numbers rendered before would have none. Turning it off needs no reload.
+ */
+export function SourcesToggle({ className }: { className?: string }) {
+  const on = useSourcesFlag();
+  const toggle = useCallback(() => {
+    const next = withSources(window.location.href, !on);
+    if (!on) {
+      window.location.assign(next);
+      return;
+    }
+    window.history.replaceState(window.history.state, "", next);
+    window.dispatchEvent(new Event(SOURCES_CHANGE_EVENT));
+  }, [on]);
+  return (
+    <button
+      type="button"
+      className={className}
+      aria-pressed={on}
+      onClick={toggle}
+      title="Show where each element comes from (developer overlay)"
+    >
+      Sources {on ? "on" : "off"}
+    </button>
+  );
+}
+
 /** Mount once in the root layout. Renders nothing without ?sources=1. */
 export function SourceOverlayLoader() {
-  return useSourcesFlag() ? <SourceOverlay /> : null;
+  return useSourcesFlag() ? <SourceOverlayRoot /> : null;
 }

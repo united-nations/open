@@ -4,7 +4,7 @@ import type { BudgetNodeSource } from "@/types";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget } from "@un-eosg/ui/format-budget";
 import { SrcAggregate } from "@/components/sources/Sourced";
-import { partsId } from "@/lib/sources/parts";
+import { partsId, type PartsUnit } from "@/lib/sources/parts";
 import { budgetReferencesFrom } from "@/lib/sources/budgetSrc";
 import { seriesAggregate } from "@/lib/sources/seriesSrc";
 
@@ -19,6 +19,7 @@ export function FinancialChartTooltip({
   showBars = false,
   sources = [],
   unitLabel,
+  partsUnit,
 }: {
   active?: boolean;
   label?: unknown;
@@ -35,6 +36,8 @@ export function FinancialChartTooltip({
   showBars?: boolean;
   sources?: readonly BudgetNodeSource[];
   unitLabel?: string;
+  /** Unit of the summed series for the Sources overlay (default: USD for formatBudget). */
+  partsUnit?: PartsUnit;
 }) {
   if (!active || !payload?.length) return null;
   const entries = payload.filter(
@@ -46,9 +49,6 @@ export function FinancialChartTooltip({
     typeof label === "string" || typeof label === "number"
       ? String(label)
       : (title ?? "point");
-  const seriesFrom = sources.length
-    ? budgetReferencesFrom(sources)
-    : `chart series at ${point}`;
   const names = entries.map((entry) =>
     String(entry.name ?? entry.dataKey ?? "Amount"),
   );
@@ -68,19 +68,25 @@ export function FinancialChartTooltip({
                 label: totalLabel,
                 value: (
                   <SrcAggregate
-                    id={partsId("series", title, point, ...names)}
-                    from={`Sum of ${entries.length} series · ${seriesFrom}`}
-                    build={() =>
-                      seriesAggregate(
-                        `${title ?? totalLabel} · ${point}`,
-                        entries.map((entry, index) => ({
-                          name: names[index],
-                          value: Number(entry.value),
-                        })),
-                        seriesFrom,
-                        formatValue === formatBudget ? "USD" : "count",
-                      )
-                    }
+                    partsId={partsId("series", title, point, ...names)}
+                    build={() => {
+                      const seriesFrom = sources.length
+                        ? budgetReferencesFrom(sources)
+                        : `chart series at ${point}`;
+                      return {
+                        ...seriesAggregate(
+                          `${title ?? totalLabel} · ${point}`,
+                          entries.map((entry, index) => ({
+                            name: names[index],
+                            value: Number(entry.value),
+                          })),
+                          seriesFrom,
+                          partsUnit ??
+                            (formatValue === formatBudget ? "USD" : "count"),
+                        ),
+                        from: `Sum of ${entries.length} series · ${seriesFrom}`,
+                      };
+                    }}
                   >
                     {formatValue(total)}
                   </SrcAggregate>

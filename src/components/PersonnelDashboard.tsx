@@ -170,7 +170,7 @@ export function PersonnelDashboard({
                           : "Loading…"
                         : (
                             <SrcAggregate
-                              id={partsId("ceb-personnel", year)}
+                              partsId={partsId("ceb-personnel", year)}
                               from={`CEB HR organization.csv → personnel-${year}.json · total`}
                               build={() => personnelAggregate(data!)}
                             >

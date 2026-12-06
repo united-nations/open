@@ -757,7 +757,7 @@ export function PeacekeepingBudgetView() {
                       }
                     >
                       <SrcAggregate
-                        id={partsId(
+                        partsId={partsId(
                           "budget-node",
                           "pko-view",
                           metric,

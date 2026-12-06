@@ -1,53 +1,63 @@
-import { createElement, type ElementType, type ReactNode } from "react";
+import {
+  createElement,
+  type ComponentPropsWithRef,
+  type ElementType,
+  type ReactNode,
+} from "react";
 import { srcAttrs, type SrcKind } from "@/lib/sources/attrs";
 import { partsAttrs, type Aggregate } from "@/lib/sources/parts";
 
 /**
  * Hook-free markers for the Sources overlay. They add only data-src-*
- * attributes; visitors see no change. Aggregate registers its parts on the
- * client; use it only inside client components.
+ * attributes; visitors see no change. All other props, `ref` included
+ * (React 19 passes it as a prop), go to the element, so a marker can be the
+ * direct child of a Radix `asChild` trigger such as Tooltip.
  */
+type Rest = Omit<ComponentPropsWithRef<"span">, "children">;
+
 export function Src({
   kind,
   from,
   note,
   as = "span",
-  className,
   children,
-}: {
+  ...rest
+}: Rest & {
   kind: SrcKind;
   from: string;
   note?: string;
   as?: ElementType;
-  className?: string;
   children?: ReactNode;
 }) {
-  return createElement(
-    as,
-    { className, ...srcAttrs(kind, from, note) },
-    children,
-  );
+  return createElement(as, { ...rest, ...srcAttrs(kind, from, note) }, children);
 }
 
-/** Marks a total; the overlay lists the parts that `build` returns. */
+/**
+ * Marks a total; with ?sources=1 the overlay lists the parts that `build`
+ * returns. `build` runs only in the overlay; put all citation work in it.
+ * Use only inside client components (registration happens in the browser).
+ */
 export function SrcAggregate({
-  id,
+  partsId,
   from,
   build,
   as = "span",
-  className,
   children,
-}: {
-  id: string;
-  from: string;
+  ...rest
+}: Rest & {
+  partsId: string;
+  /** One line on the total; shown in the card, not written to the DOM. */
+  from?: string;
   build: () => Aggregate;
   as?: ElementType;
-  className?: string;
   children?: ReactNode;
 }) {
   return createElement(
     as,
-    { className, ...partsAttrs(id, from, build) },
+    {
+      ...rest,
+      ...partsAttrs(partsId, from ? () => ({ ...build(), from }) : build),
+    },
     children,
   );
 }

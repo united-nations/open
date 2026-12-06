@@ -2,11 +2,10 @@
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
 import {
-  budgetFigureAttrs,
   budgetFundingAggregate,
   budgetNodeAggregate,
 } from "@/lib/sources/budgetSrc";
-import { partsId } from "@/lib/sources/parts";
+import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { BudgetChfConversionDetails } from "@/components/BudgetChfConversionDetails";
 import { sourcePageUrl, sourcePages } from "@/lib/sourceReferences";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
@@ -233,10 +232,8 @@ function BudgetHierarchy({
             badge={badge}
             value={
               <span
-                {...budgetFigureAttrs(
+                {...partsAttrs(
                   partsId("budget-node", metric, child.id, child.amount),
-                  collectBudgetNodeSources(child, metric),
-                  (childrenByParent[child.id]?.length ?? 0) > 0,
                   () =>
                     budgetNodeAggregate(
                       child,
@@ -587,7 +584,7 @@ function BudgetDetailSidebar({
                               <span
                                 tabIndex={0}
                                 className="cursor-help text-gray-900 underline decoration-dotted underline-offset-4"
-                                {...budgetFigureAttrs(
+                                {...partsAttrs(
                                   partsId(
                                     "budget-calculation",
                                     sourceMetric,
@@ -595,8 +592,6 @@ function BudgetDetailSidebar({
                                     key,
                                     amount,
                                   ),
-                                  references,
-                                  false,
                                   () =>
                                     budgetFundingAggregate(
                                       node,

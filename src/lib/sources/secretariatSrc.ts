@@ -4,7 +4,7 @@
  * ordinal and the reference it was taken from.
  */
 import type { SecretariatRecord } from "@/lib/secretariatFlows";
-import type { Aggregate } from "@/lib/sources/parts";
+import type { Aggregate, StatedTotal } from "@/lib/sources/parts";
 
 /** The export carries these provenance fields; SecretariatRecord omits them. */
 type WithInput = SecretariatRecord & { input?: string; ordinal?: number };
@@ -20,6 +20,7 @@ export function secretariatAggregate(
   label: string,
   records: readonly SecretariatRecord[],
   total: number,
+  stated?: StatedTotal,
 ): Aggregate {
   return {
     label,
@@ -32,5 +33,6 @@ export function secretariatAggregate(
       value: record.amount,
       from: secretariatRecordFrom(record),
     })),
+    stated,
   };
 }
