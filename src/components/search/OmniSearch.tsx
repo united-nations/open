@@ -19,6 +19,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { decodePanelValue } from "@/lib/panelHistory";
+import { withQueryParam } from "@/lib/urlParams";
 import {
   useCallback,
   useEffect,
@@ -219,9 +222,19 @@ export function OmniSearch() {
     const url = new URL(href, "http://x");
     const here = window.location.pathname.slice(basePath.length) || "/";
     if (url.pathname === here) {
-      // Same page: change the URL and tell the page's drawers.
-      window.history.pushState(null, "", `${url.search}${url.hash}`);
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      // Same page: keep the current query keys (C8), set the target's keys.
+      let search = window.location.search;
+      for (const [key, value] of url.searchParams)
+        search = withQueryParam(`/${search}`, key, value).slice(1);
+      const panel = /^#([A-Za-z][\w-]*)=(.*)$/.exec(url.hash);
+      const value = panel && decodePanelValue(panel[2]);
+      if (search === window.location.search && panel && value !== null) {
+        // Only the drawer changes: use the panel history policy.
+        navigateToSidebar(panel[1], value);
+      } else {
+        window.history.pushState(null, "", `${search}${url.hash}`);
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }
     } else {
       router.push(href);
     }
