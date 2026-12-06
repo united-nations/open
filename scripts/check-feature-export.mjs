@@ -51,11 +51,99 @@ assert.ok(
   !fs.existsSync("out/system/personnel/index.html"),
   "Personnel route removed",
 );
-assert.match(organizations, /Workforce trends/);
-assert.match(
-  fs.readFileSync("out/about/index.html", "utf8"),
-  /id="personnel-methodology"/,
+// Staff data (CEB Human Resources Statistics) is full-variant only.
+const about = fs.readFileSync("out/about/index.html", "utf8");
+const locations = fs.readFileSync("out/system/locations/index.html", "utf8");
+const staff = FEATURES.staff;
+assert.equal(/Workforce trends/.test(organizations), staff, "Workforce chart");
+assert.equal(/id="personnel-methodology"/.test(about), staff, "HR method");
+for (const [name, html] of [
+  ["organizations", organizations],
+  ["locations", locations],
+  ["about", about],
+]) {
+  assert.equal(
+    /Human Resources Statistics/.test(html),
+    staff,
+    `${variant}: staff source named on ${name}`,
+  );
+}
+assert.equal(
+  /data-organization-measure|data-location-measure/.test(
+    organizations + locations,
+  ),
+  staff,
+  `${variant}: Financing/Staff and Expenditure/Staff switches`,
 );
+const dataFiles = fs.readdirSync("out/data");
+assert.equal(
+  dataFiles.some((file) => file.startsWith("personnel-")),
+  staff,
+  `${variant}: personnel data files`,
+);
+assert.equal(
+  dataFiles.includes("regular-budget-vintage-estimate.json"),
+  FEATURES.regularBudgetOutstandingEstimate,
+  `${variant}: outstanding-by-assessment-year estimate file`,
+);
+const exportedManifest = JSON.parse(
+  fs.readFileSync("out/data/manifest.json", "utf8"),
+);
+for (const [name, keys] of Object.entries(profiles.manifestKeys))
+  for (const key of keys)
+    assert.equal(
+      key in exportedManifest,
+      FEATURES[name],
+      `${variant}: manifest key ${key}`,
+    );
+// No browser chunk carries the dropped manifest entries (next.config.ts).
+const chunkDir = "out/_next/static/chunks";
+const chunks = fs
+  .readdirSync(chunkDir, { recursive: true })
+  .filter((file) => String(file).endsWith(".js"))
+  .map((file) => fs.readFileSync(path.join(chunkDir, String(file)), "utf8"));
+assert.ok(
+  chunks.some((chunk) => /budgetPpb\\?"?:\{\\?"?years/.test(chunk)),
+  "Chunks carry the manifest (pattern check)",
+);
+for (const [name, keys] of Object.entries(profiles.manifestKeys))
+  for (const key of keys)
+    assert.equal(
+      chunks.some((chunk) =>
+        new RegExp(`${key}\\\\?"?:\\{\\\\?"?years`).test(chunk),
+      ),
+      FEATURES[name],
+      `${variant}: manifest ${key} years in browser chunks`,
+    );
+const searchIndex = JSON.parse(
+  fs.readFileSync("out/data/search-index.json", "utf8"),
+);
+const targets = searchIndex.records.flatMap((record) => record.targets);
+assert.ok(targets.length > 0, "Search index has targets");
+assert.equal(
+  /personnel/i.test(JSON.stringify(searchIndex)),
+  staff,
+  `${variant}: "personnel" anywhere in the search index`,
+);
+assert.equal(
+  targets.some((target) => target[0] === "personnel"),
+  staff,
+  `${variant}: personnel search targets`,
+);
+const noteBundle = JSON.parse(
+  fs.readFileSync("src/lib/notes/generated/notes.json", "utf8"),
+);
+for (const [note, feature] of Object.entries(profiles.notes)) {
+  if (noteBundle[note]?.kind !== "faq") continue;
+  assert.equal(
+    searchIndex.records.some((record) => record.id === `faq:${note}`),
+    FEATURES[feature],
+    `${variant}: FAQ ${note} in search`,
+  );
+  const faq = fs.readFileSync("out/about/faq/index.html", "utf8");
+  if (!FEATURES[feature])
+    assert.ok(!faq.includes(`id="faq-${note}"`), `${variant}: FAQ ${note}`);
+}
 const pages = [];
 function collect(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -118,7 +206,6 @@ for (const route of ["locations", "goals"]) {
     `${variant}: ${route} source disclosure`,
   );
 }
-const locations = fs.readFileSync("out/system/locations/index.html", "utf8");
 assert.equal(
   locations.includes('id="function-geography"'),
   true,

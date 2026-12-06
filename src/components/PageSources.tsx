@@ -1,4 +1,4 @@
-import { SHOW_UNINFO } from "@/lib/featureFlags";
+import { SHOW_STAFF, SHOW_UNINFO } from "@/lib/featureFlags";
 import { CEB_ASSESSMENTS_SOURCE } from "@/lib/cebAssessments";
 import { srcAttrs } from "@/lib/sources/attrs";
 
@@ -86,7 +86,7 @@ export function SystemPageSources({
   return (
     <>
       Financial data comes from <PageSourceLink source="ceb" />
-      {personnel && (
+      {personnel && SHOW_STAFF && (
         <>
           , and staff data comes from <PageSourceLink source="personnel" />
         </>

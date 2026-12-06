@@ -109,6 +109,11 @@ import {
 } from "@/lib/budgetGroupings";
 import { withoutSeparateBudgets } from "@/lib/separateBudgets";
 import {
+  buildPpbSearchIndex,
+  ppbMatchCounts,
+  ppbTileMatches,
+} from "@/lib/ppbSearch";
+import {
   BAND_PALETTE,
   budgetPartStyles,
   PART_BAND_COLORS,
@@ -1937,6 +1942,23 @@ export function BudgetTreemap({
     isMobile,
   ]);
 
+  // Sections and entities are found in either programme-budget view.
+  const ppbSearchIndex = useMemo(
+    () =>
+      usesSharedProgrammeBudget && isAlignedPpb && filteredData
+        ? buildPpbSearchIndex(
+            filteredData.nodes,
+            (part) =>
+              `${part.code ? `Part ${part.code}: ` : ""}${PART_SHORT_NAMES[part.code ?? ""] ?? part.label}`,
+          )
+        : null,
+    [filteredData, isAlignedPpb, usesSharedProgrammeBudget],
+  );
+  const ppbCounts = useMemo(
+    () => (ppbSearchIndex ? ppbMatchCounts(ppbSearchIndex, searchQuery) : null),
+    [ppbSearchIndex, searchQuery],
+  );
+
   const sharedSearchMatches = useCallback(
     (
       leafLabel: string,
@@ -1944,6 +1966,15 @@ export function BudgetTreemap({
       rowLabel: string,
       query: string,
     ) => {
+      if (ppbSearchIndex)
+        return ppbTileMatches(
+          ppbSearchIndex,
+          ppbGrouping,
+          leafLabel,
+          subgroupLabel,
+          rowLabel,
+          query,
+        );
       const normalized = query.trim().toLocaleLowerCase();
       if (
         `${leafLabel} ${subgroupLabel} ${rowLabel}`
@@ -1993,6 +2024,8 @@ export function BudgetTreemap({
       childrenOf,
       filteredData,
       usesSharedTrustFundExpenses,
+      ppbSearchIndex,
+      ppbGrouping,
     ],
   );
 
@@ -2410,8 +2443,8 @@ export function BudgetTreemap({
             variant="segmented"
             label="Budget grouping"
             options={[
-              { value: "section", label: "Sections" },
               { value: "entity", label: "Entities" },
+              { value: "section", label: "Sections" },
             ]}
             value={ppbGrouping}
             onValueChange={(value) =>
@@ -2505,6 +2538,27 @@ export function BudgetTreemap({
   );
 
   if (usesSharedTreemap) {
+    // A query that also matches tiles in the other view offers the switch.
+    const otherGrouping = ppbGrouping === "entity" ? "section" : "entity";
+    const otherCount = ppbCounts?.[otherGrouping] ?? 0;
+    const ppbOtherViewHint =
+      ppbCounts &&
+      onPpbGroupingChange &&
+      searchQuery.trim() &&
+      otherCount > 0 ? (
+        <p className="mt-2 text-sm text-gray-600" aria-live="polite">
+          {otherGrouping === "section"
+            ? `${otherCount} ${otherCount === 1 ? "section matches" : "sections match"} in the Sections view.`
+            : `${otherCount} ${otherCount === 1 ? "entity matches" : "entities match"} in the Entities view.`}{" "}
+          <button
+            type="button"
+            className="font-medium text-un-blue underline underline-offset-2 hover:no-underline"
+            onClick={() => onPpbGroupingChange(otherGrouping)}
+          >
+            Show {otherGrouping === "section" ? "sections" : "entities"}
+          </button>
+        </p>
+      ) : undefined;
     const reportingSourceFilters =
       usesSharedTrustFundExpenses && SHOW_ADDITIONAL_TRUST_FUNDS ? (
         <div
@@ -2550,8 +2604,8 @@ export function BudgetTreemap({
         variant="segmented"
         label="Budget grouping"
         options={[
-          { value: "section", label: "Sections" },
           { value: "entity", label: "Entities" },
+          { value: "section", label: "Sections" },
         ]}
         value={ppbGrouping}
         onValueChange={(value) =>
@@ -2638,16 +2692,17 @@ export function BudgetTreemap({
             onChange: setSearchQuery,
             label: usesSharedTrustFundExpenses
               ? "Search groups, entities and trust funds"
-              : ppbGrouping === "entity"
-                ? "Search entities"
+              : ppbSearchIndex
+                ? "Search sections and entities"
                 : "Search budget sections",
             placeholder: usesSharedTrustFundExpenses
               ? "Search groups, entities and trust funds..."
-              : ppbGrouping === "entity"
-                ? "Search entities..."
+              : ppbSearchIndex
+                ? "Search sections and entities..."
                 : "Search budget sections...",
             predicate: sharedSearchMatches,
           }}
+          secondaryControls={ppbOtherViewHint}
           yearControl={
             yearControl ??
             (showYearSelector && years.length > 1 ? (

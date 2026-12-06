@@ -44,6 +44,22 @@ for (const [route, feature] of Object.entries(featureProfiles.routes)) {
   }
 }
 
+// Manifest keys of datasets this profile disables (e.g. staff years on
+// preview) are dropped from the imported manifest at build time.
+const variantFlags = featureProfiles[siteVariant] as Record<string, boolean>;
+const droppedManifestKeys = Object.entries(featureProfiles.manifestKeys)
+  .filter(([feature]) => {
+    if (typeof variantFlags[feature] !== "boolean")
+      throw new Error(`Invalid manifestKeys feature: ${feature}`);
+    return !variantFlags[feature];
+  })
+  .flatMap(([, keys]) => keys);
+const manifestLoader = {
+  loader: path.join(__dirname, "scripts/manifest-loader.cjs"),
+  options: { drop: droppedManifestKeys },
+};
+const MANIFEST_PATH = /public[\\/]data[\\/]manifest\.json$/;
+
 // Local shared UI edits are resolved from the sibling checkout during iteration.
 const projectRoot = path.resolve(__dirname);
 const workspaceRoot = path.dirname(projectRoot);
@@ -76,10 +92,25 @@ const nextConfig: NextConfig = {
       // Include that identity so restarts cannot reuse an older UI bundle.
       config.cache.version = `${config.cache.version ?? ""}:${sharedUiRoot}`;
     }
+    if (droppedManifestKeys.length)
+      config.module.rules.push({
+        test: MANIFEST_PATH,
+        use: [manifestLoader],
+        type: "json",
+      });
     return config;
   },
   turbopack: {
     root: linkedSharedUi ? workspaceRoot : projectRoot,
+    rules: droppedManifestKeys.length
+      ? {
+          "manifest.json": {
+            loaders: [manifestLoader],
+            as: "*.json",
+            condition: { path: MANIFEST_PATH },
+          },
+        }
+      : undefined,
     resolveAlias: linkedSharedUi
       ? {
           react:

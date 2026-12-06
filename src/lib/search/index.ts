@@ -6,7 +6,7 @@
  * Search finds Member States, organizations, entities, budget lines, funds
  * and pages. It does not search documents.
  */
-import type { DrawerKind, LinkTarget } from "../deepLinks";
+import { targetRoute, type DrawerKind, type LinkTarget } from "../deepLinks";
 
 export const SEARCH_TYPES = {
   memberState: "Member States",
@@ -59,6 +59,45 @@ export function toLinkTarget(target: IndexTarget): LinkTarget {
   }
   const [drawer, value, year] = target;
   return year === undefined ? { drawer, value } : { drawer, value, year };
+}
+
+/** The checks of one build profile (src/lib/featureFlags, navigation). */
+export interface TargetGates {
+  route: (path: string) => boolean;
+  drawer: (drawer: string) => boolean;
+  note: (id: string) => boolean;
+}
+
+/**
+ * True if the profile shows the target: its page route is enabled, its
+ * drawer kind is enabled (staff drawers are full-only), and a FAQ answer
+ * (`/about/faq#faq-<id>`) is enabled. The browser and the export check use
+ * this one rule.
+ */
+export function isTargetEnabled(
+  target: IndexTarget,
+  route: string,
+  gates: TargetGates,
+): boolean {
+  if (!gates.route(route)) return false;
+  if (target[0] !== "page") return gates.drawer(target[0]);
+  const faq = target[1].match(/#faq-(.+)$/)?.[1];
+  return faq === undefined || gates.note(faq);
+}
+
+/** The records with only the targets the profile shows; records without one go. */
+export function enabledRecords(
+  records: readonly SearchRecord[],
+  gates: TargetGates,
+): SearchRecord[] {
+  const out: SearchRecord[] = [];
+  for (const record of records) {
+    const targets = record.targets.filter((target) =>
+      isTargetEnabled(target, targetRoute(toLinkTarget(target)), gates),
+    );
+    if (targets.length) out.push({ ...record, targets });
+  }
+  return out;
 }
 
 /** Lower case, no diacritics, punctuation as spaces, single spaces. */

@@ -247,11 +247,11 @@
     "rank": 4,
     "aliases": ["download", "CSV", "data files", "export"],
     "short": "Not yet for every chart, but you can download the system-wide source data and the original documents.",
-    "html": "<p>Not yet for every chart. You can download the CEB geographic data and the CEB staff files (see <a href=\"/about/#ceb-methodology\">Sources and methodology</a>), and the original source documents, which open at the cited page.</p>",
+    "html": "<p>Not yet for every chart. You can download the CEB geographic data (see <a href=\"/about/#ceb-methodology\">Sources and methodology</a>), and the original source documents, which open at the cited page.</p>",
     "moreHtml": "",
     "sources": [],
     "see": [],
-    "datasets": ["site", "ceb-finance", "ceb-hr"],
+    "datasets": ["site", "ceb-finance"],
     "charts": []
   },
   "extrabudgetary-definition": {
@@ -275,7 +275,7 @@
     "rank": 3,
     "aliases": ["extrabudgetary", "voluntary", "trust funds", "which number"],
     "short": "Each page uses a different source and scope: money received, trust-fund expenses, the overview with four more entities, or the budget document.",
-    "html": "<p>Each page uses a different source and scope. For 2024:</p>\n<ul>\n<li><strong>Accounts, $3.2bn</strong> (UN System pages, voluntary revenue of the UN Secretariat): money that the Secretariat recorded as received in the year. It is revenue, not expenses.</li>\n<li><strong>Trust fund accounts, $3.4bn</strong> (Extrabudgetary page): the expenses of the Secretariat’s trust funds ($3.36bn), from the audited schedules of individual trust funds.</li>\n<li><strong>Expenditure, $4.9bn</strong> (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre ($4.91bn).</li>\n<li><strong>Budget report, $9.2bn</strong> (Programme budget page): the budget document’s figure. It includes $6.27bn for UNHCR, UNRWA and UN-Women, and it leaves out CERF and the pooled funds. With “Entities with separate budgets” set to Exclude, it is $2.97bn.</li>\n</ul>",
+    "html": "<p>Each page uses a different source and scope. For 2024:</p>\n<ul>\n<li><strong>Accounts, $3.2bn</strong> (UN System pages, voluntary revenue of the UN Secretariat): money that the Secretariat recorded as received in the year. It is revenue, not expenses.</li>\n<li><strong>Trust fund accounts, $3.4bn</strong> (Extrabudgetary page): the expenses of the Secretariat’s trust funds ($3.36bn), from the audited schedules of individual trust funds.</li>\n<li><strong>Expenditure, $4.9bn</strong> (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre ($4.91bn).</li>\n<li><strong>Budget report, $9.2bn</strong> (Programme budget page): the budget document’s figure. It includes $6.27bn for UNHCR, UNRWA and UN-Women, and it leaves out CERF and the pooled funds. With the switch “Leave out the extrabudgetary expenditure of UNHCR, UNRWA and UN-Women” on, it is $2.97bn.</li>\n</ul>",
     "moreHtml": "<p>The four separate entities add $1.55bn in the overview: UNEP $808m, UNODC $448m, UN-Habitat $173m and the International Trade Centre $125m. The International Trade Centre amount is a budget estimate, not reported expenditure.</p>",
     "sources": [],
     "see": [
@@ -930,7 +930,7 @@
     ],
     "short": "Three of them are part of the Secretariat and the fourth belongs to the UN and the World Trade Organization together, but all four keep their own accounts.",
     "html": "<p>UNEP, UN-Habitat and UNODC are part of the Secretariat. The International Trade Centre belongs to the UN and the World Trade Organization together. All four keep their own accounts, so the UN System pages show them as separate organizations. 2024 expenses in the accounts: UNEP $808m, UNODC $472m, UN-Habitat $188m, International Trade Centre $172m.</p>\n<p>The Secretariat overview and the Programme budget include them. In the overview, each has two parts: its regular-budget grant and its voluntary (extrabudgetary) money. The extrabudgetary figures of the overview count only the voluntary part, so they are smaller than the accounts. For example, UNODC has $448m of voluntary money in the overview, against $472m of expenses in the accounts; with its grant of $25m, its overview total is $473m.</p>",
-    "moreHtml": "<p>The overview and the accounts count differently, so the totals of the other three do not match exactly. For the International Trade Centre, the overview uses a budget estimate. Staff figures count UNEP, UNODC and UN-Habitat staff in the Secretariat, but not the International Trade Centre.</p>",
+    "moreHtml": "<p>The overview and the accounts count differently, so the totals of the other three do not match exactly. For the International Trade Centre, the overview uses a budget estimate.</p>",
     "sources": [],
     "see": [
       {
@@ -942,7 +942,7 @@
         "href": "/system/organizations/#entity=UNEP"
       }
     ],
-    "datasets": ["ceb-finance", "arwo", "ppb", "trust-funds", "ceb-hr"],
+    "datasets": ["ceb-finance", "arwo", "ppb", "trust-funds"],
     "charts": ["entities-treemap", "secretariat-overview", "trust-funds"]
   },
   "unhcr-unrwa-unwomen": {

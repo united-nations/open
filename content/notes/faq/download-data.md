@@ -5,11 +5,11 @@ audience: public
 group: using-data
 rank: 4
 question: "Can I download the data behind each chart?"
-datasets: [site, ceb-finance, ceb-hr]
+datasets: [site, ceb-finance]
 aliases: [download, CSV, data files, export]
 short: "Not yet for every chart, but you can download the system-wide source data and the original documents."
 owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Not yet for every chart. You can download the CEB geographic data and the CEB staff files (see [Sources and methodology](/about/#ceb-methodology)), and the original source documents, which open at the cited page.
+Not yet for every chart. You can download the CEB geographic data (see [Sources and methodology](/about/#ceb-methodology)), and the original source documents, which open at the cited page.

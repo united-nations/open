@@ -5,7 +5,7 @@ audience: public
 group: who-is-counted
 rank: 2
 question: "Are UNEP, UN-Habitat, UNODC and the International Trade Centre part of the Secretariat?"
-datasets: [ceb-finance, arwo, ppb, trust-funds, ceb-hr]
+datasets: [ceb-finance, arwo, ppb, trust-funds]
 charts: [entities-treemap, secretariat-overview, trust-funds]
 aliases: [UNEP, UN-Habitat, UNODC, International Trade Centre, Secretariat perimeter, separate entities]
 short: "Three of them are part of the Secretariat and the fourth belongs to the UN and the World Trade Organization together, but all four keep their own accounts."
@@ -23,4 +23,4 @@ The Secretariat overview and the Programme budget include them. In the overview,
 
 <!-- more -->
 
-The overview and the accounts count differently, so the totals of the other three do not match exactly. For the International Trade Centre, the overview uses a budget estimate. Staff figures count UNEP, UNODC and UN-Habitat staff in the Secretariat, but not the International Trade Centre.
+The overview and the accounts count differently, so the totals of the other three do not match exactly. For the International Trade Centre, the overview uses a budget estimate.

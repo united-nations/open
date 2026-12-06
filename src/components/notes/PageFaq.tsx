@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { SectionHeading } from "@/components/ContentHeading";
 import { PageBody } from "@/components/PageBody";
 import { FaqItem } from "@/components/notes/FaqItem";
+import { isNoteEnabled } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
 import type { PublicFaqId } from "@/lib/noteIds";
 import { getFaq } from "@/lib/notes/public";
@@ -30,7 +31,7 @@ export function PageFaq({
         Questions about this data
       </SectionHeading>
       <div className="mt-3 max-w-3xl border-t border-gray-200">
-        {ids.map((id) => (
+        {ids.filter(isNoteEnabled).map((id) => (
           <FaqItem key={id} faq={getFaq(id)} />
         ))}
       </div>

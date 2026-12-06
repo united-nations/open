@@ -28,3 +28,21 @@ export const SHOW_UNINFO_SORT_CONTROLS =
   FEATURES.uninfo && FEATURES.uninfoSortControls;
 export const SHOW_ENTITY_IMPACTS = FEATURES.entityImpacts;
 export const SHOW_POOLED_FUNDS = FEATURES.pooledFunds;
+// Staff data (CEB Human Resources Statistics): personnel views, charts,
+// methodology, search targets, FAQ items and data files. Full variant only.
+export const SHOW_STAFF = FEATURES.staff;
+
+const DRAWER_FEATURES = profiles.drawers as Readonly<Record<string, Feature>>;
+const NOTE_FEATURES = profiles.notes as Readonly<Record<string, Feature>>;
+
+/** False if the drawer kind (a deep-link hash key) needs a disabled feature. */
+export function isDrawerEnabled(drawer: string): boolean {
+  const feature = DRAWER_FEATURES[drawer];
+  return feature === undefined || FEATURES[feature];
+}
+
+/** False if the note or FAQ item needs a disabled feature. */
+export function isNoteEnabled(id: string): boolean {
+  const feature = NOTE_FEATURES[id];
+  return feature === undefined || FEATURES[feature];
+}

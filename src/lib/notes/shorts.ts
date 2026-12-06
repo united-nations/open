@@ -3,6 +3,7 @@
  * texts and FAQ questions only, no long answers.
  */
 import { FAQ_GROUP_TITLES } from "../../../content/pages";
+import { isNoteEnabled } from "@/lib/featureFlags";
 import type { PublicFaqId, PublicNoteId } from "@/lib/noteIds";
 import shorts from "./generated/shorts.json";
 
@@ -30,7 +31,10 @@ export function chartQuestions(
   limit = 3,
 ): { id: PublicFaqId; question: string }[] {
   return Object.entries(SHORTS)
-    .filter(([, note]) => note.kind === "faq" && note.charts.includes(chart))
+    .filter(
+      ([id, note]) =>
+        note.kind === "faq" && note.charts.includes(chart) && isNoteEnabled(id),
+    )
     .sort(
       ([, a], [, b]) =>
         GROUP_ORDER.indexOf(a.group!) - GROUP_ORDER.indexOf(b.group!) ||

@@ -4,6 +4,7 @@
  */
 import type { EmbedId } from "../../../content/embeds";
 import { FAQ_GROUP_TITLES } from "../../../content/pages";
+import { isNoteEnabled } from "@/lib/featureFlags";
 import type { PublicFaqId, PublicNoteId } from "@/lib/noteIds";
 import bundle from "./generated/notes.json";
 
@@ -58,7 +59,7 @@ export function faqGroups(): {
   faqs: PublicFaq[];
 }[] {
   const faqs = Object.values(NOTES).filter(
-    (note): note is PublicFaq => note.kind === "faq",
+    (note): note is PublicFaq => note.kind === "faq" && isNoteEnabled(note.id),
   );
   return (Object.keys(FAQ_GROUP_TITLES) as FaqGroup[]).map((group) => ({
     id: group,
