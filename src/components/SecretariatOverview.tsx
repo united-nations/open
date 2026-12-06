@@ -439,8 +439,9 @@ export function SecretariatOverview() {
                   {perimeter && <p>{perimeter}</p>}
                   {estimate && (
                     <p>
-                      Extrabudgetary: budget estimate from {estimate.reference},
-                      not reported expenditure.
+                      Extrabudgetary: expenditure reported in Swiss francs in
+                      the budget document, converted at the budget exchange
+                      rate.
                     </p>
                   )}
                 </>

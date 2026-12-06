@@ -50,9 +50,12 @@ function isEarlierEdition(reference: string, year: number | undefined) {
 }
 
 /**
- * True for an amount that is a budget estimate, not reported expenditure.
- * Today this is ITC's extrabudgetary amount, which the overview copies from
- * an earlier programme budget (2024: A/79/6, converted from Swiss francs).
+ * True for an amount that the overview takes from a budget document in Swiss
+ * francs, converted at the budget exchange rate. Today this is ITC's 2024
+ * extrabudgetary amount: the 2024 expenditure in A/80/6 (Sect. 13), table
+ * 13.4 (SwF 102,991.9 thousand at SwF 0.8220 = $1). The data still names the
+ * basis "budget_estimate" and the source "A/79/6"; both are wrong (A/79/6
+ * has a 2024 estimate of SwF 91,959.0 thousand). Data fix: open question.
  */
 export function isBudgetEstimate(record: AmountRecord): boolean {
   if (record.amountBasis !== undefined)

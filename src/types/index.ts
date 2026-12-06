@@ -431,7 +431,7 @@ export interface SecretariatOverviewCell {
   priority_area: string;
   funding_source: SecretariatFundingSource;
   amount: number;
-  /** Set when the amount is a budget estimate, not reported expenditure. */
+  /** Set for an amount converted from a budget document (see isBudgetEstimate). */
   amountBasis?: "budget_estimate";
   /** Document that prints the estimate, for example "A/79/6". */
   basisSource?: string;
