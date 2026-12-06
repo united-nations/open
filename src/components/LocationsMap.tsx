@@ -10,6 +10,7 @@ import {
 } from "@/components/LocationViewControl";
 import { clearSidebarHash } from "@/hooks/useDeepLink";
 import { loadStaticData } from "@/lib/data";
+import { SHOW_STAFF } from "@/lib/featureFlags";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { Entity } from "@/types";
 
@@ -50,7 +51,8 @@ export function LocationsMap() {
   useEffect(() => {
     const restoreMeasure = () => {
       const hash = window.location.hash;
-      if (/^#personnel=duty(?:%7c|\|)/i.test(hash)) setMeasure("staff");
+      if (SHOW_STAFF && /^#personnel=duty(?:%7c|\|)/i.test(hash))
+        setMeasure("staff");
       if (hash.startsWith("#country=")) setMeasure("expenditure");
     };
     const frame = requestAnimationFrame(restoreMeasure);
@@ -63,35 +65,41 @@ export function LocationsMap() {
     };
   }, []);
 
+  // Staff data is full-variant only: no Expenditure/Staff switch on preview.
   const controls = (
     <>
-      <div data-location-measure>
-        <BinaryToggle
-          label="Location measure"
-          variant="segmented"
-          options={[
-            { value: "expenditure", label: "Expenditure" },
-            { value: "staff", label: "Staff" },
-          ]}
-          value={measure}
-          onValueChange={(value) => {
-            const next = value === "staff" ? "staff" : "expenditure";
-            if (next === measure) return;
-            const hash = window.location.hash;
-            if (hash.startsWith("#personnel=") || hash.startsWith("#country="))
-              clearSidebarHash();
-            window.dispatchEvent(new HashChangeEvent("hashchange"));
-            setMeasure(next);
-            requestAnimationFrame(() => {
-              container.current
-                ?.querySelector<HTMLInputElement>(
-                  ":scope > div:not([hidden]) [data-location-measure] input:checked",
-                )
-                ?.focus({ preventScroll: true });
-            });
-          }}
-        />
-      </div>
+      {SHOW_STAFF && (
+        <div data-location-measure>
+          <BinaryToggle
+            label="Location measure"
+            variant="segmented"
+            options={[
+              { value: "expenditure", label: "Expenditure" },
+              { value: "staff", label: "Staff" },
+            ]}
+            value={measure}
+            onValueChange={(value) => {
+              const next = value === "staff" ? "staff" : "expenditure";
+              if (next === measure) return;
+              const hash = window.location.hash;
+              if (
+                hash.startsWith("#personnel=") ||
+                hash.startsWith("#country=")
+              )
+                clearSidebarHash();
+              window.dispatchEvent(new HashChangeEvent("hashchange"));
+              setMeasure(next);
+              requestAnimationFrame(() => {
+                container.current
+                  ?.querySelector<HTMLInputElement>(
+                    ":scope > div:not([hidden]) [data-location-measure] input:checked",
+                  )
+                  ?.focus({ preventScroll: true });
+              });
+            }}
+          />
+        </div>
+      )}
       <LocationViewControl view={view} onViewChange={setView} />
     </>
   );
@@ -112,20 +120,22 @@ export function LocationsMap() {
           setSelectedYear={setExpenditureYear}
         />
       </div>
-      <div hidden={measure !== "staff"}>
-        <LocationStaffMap
-          active={measure === "staff"}
-          controls={controls}
-          view={view}
-          query={staffQuery}
-          onQueryChange={setStaffQuery}
-          metadata={metadata}
-          year={staffYear}
-          onYearChange={setStaffYear}
-          organization={staffOrg}
-          onOrganizationChange={setStaffOrg}
-        />
-      </div>
+      {SHOW_STAFF && (
+        <div hidden={measure !== "staff"}>
+          <LocationStaffMap
+            active={measure === "staff"}
+            controls={controls}
+            view={view}
+            query={staffQuery}
+            onQueryChange={setStaffQuery}
+            metadata={metadata}
+            year={staffYear}
+            onYearChange={setStaffYear}
+            organization={staffOrg}
+            onOrganizationChange={setStaffOrg}
+          />
+        </div>
+      )}
     </div>
   );
 }

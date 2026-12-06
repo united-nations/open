@@ -9,11 +9,15 @@ import { PersonnelWorkforceTrendsChart } from "@/components/PersonnelWorkforceTr
 import { CebMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
+import { SHOW_STAFF } from "@/lib/featureFlags";
 
 export const metadata: Metadata = {
   title: "UN System Organizations",
   description:
-    "Explore UN System organizations’ revenue and expenditure, including revenue sources, expenditure breakdowns, and staffing.",
+    "Explore UN System organizations’ revenue and expenditure, including revenue sources" +
+    (SHOW_STAFF
+      ? ", expenditure breakdowns, and staffing."
+      : " and expenditure breakdowns."),
 };
 
 export default function SystemOrganizationsPage() {
@@ -22,8 +26,12 @@ export default function SystemOrganizationsPage() {
       <PageHeading
         sources={<SystemPageSources personnel />}
         id="entities"
-        title="How are UN organizations funded and staffed?"
-        description="The UN System brings together agencies, funds, programmes and the Secretariat. Compare their revenue, expenditure and staff, and see how these change over time."
+        title={
+          SHOW_STAFF
+            ? "How are UN organizations funded and staffed?"
+            : "How are UN organizations funded?"
+        }
+        description={`The UN System brings together agencies, funds, programmes and the Secretariat. Compare their revenue, expenditure${SHOW_STAFF ? " and staff" : ""}, and see how these change over time.`}
       />
       <PageBody>
         <OrganizationsOverview>
@@ -67,9 +75,11 @@ export default function SystemOrganizationsPage() {
         <div className="mt-12">
           <EntityTrendsChart />
         </div>
-        <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-6">
-          <PersonnelWorkforceTrendsChart />
-        </div>
+        {SHOW_STAFF && (
+          <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-6">
+            <PersonnelWorkforceTrendsChart />
+          </div>
+        )}
         <SystemFlows />
       </PageBody>
       <CebMethodologyLink personnel />

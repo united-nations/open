@@ -5,8 +5,15 @@ import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { EntitiesTreemap } from "@/components/EntitiesTreemap";
 import { PersonnelDashboard } from "@/components/PersonnelDashboard";
 import { clearSidebarHash } from "@/hooks/useDeepLink";
+import { SHOW_STAFF } from "@/lib/featureFlags";
 
 export function OrganizationsOverview({ children }: { children: ReactNode }) {
+  // Staff data is full-variant only: no Financing/Staff switch, no staff view.
+  if (!SHOW_STAFF) return <EntitiesTreemap active>{children}</EntitiesTreemap>;
+  return <OrganizationsWithStaff>{children}</OrganizationsWithStaff>;
+}
+
+function OrganizationsWithStaff({ children }: { children: ReactNode }) {
   const [view, setView] = useState("financing");
   const container = useRef<HTMLDivElement>(null);
 

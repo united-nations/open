@@ -9,6 +9,7 @@ import {
 } from "@/components/Methodology";
 import { SectionHeading } from "@/components/ContentHeading";
 import { ExpandableCard } from "@/components/ExpandableCard";
+import { StaffExpandableCard } from "@/components/StaffOnly";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageHeading";
 import { PageSourceLink } from "@/components/PageSources";
@@ -16,6 +17,7 @@ import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
 import {
   SHOW_PEACE_OPERATIONS,
   SHOW_POOLED_FUNDS,
+  SHOW_STAFF,
   SHOW_UNINFO,
 } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -32,9 +34,10 @@ export default function AboutPage() {
       <div className="max-w-prose">
         <PageTitle className="mb-2">About this portal</PageTitle>
         <p className="mb-12 max-w-3xl leading-relaxed text-gray-700">
-          The UN Transparency Portal brings together financial and staffing
-          information about the UN System and the UN Secretariat. The sources
-          and preparation of each dataset are described below.
+          The UN Transparency Portal brings together financial
+          {SHOW_STAFF && " and staffing"} information about the UN System and
+          the UN Secretariat. The sources and preparation of each dataset are
+          described below.
         </p>
         <section
           id="ceb-methodology"
@@ -148,7 +151,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </ExpandableCard>
-            <ExpandableCard id="personnel-methodology" title="Personnel">
+            <StaffExpandableCard id="personnel-methodology" title="Personnel">
               <div className="space-y-3">
                 <p>
                   <PageSourceLink source="personnel" /> counts staff who, on 31
@@ -265,7 +268,7 @@ export default function AboutPage() {
                   .
                 </p>
               </div>
-            </ExpandableCard>
+            </StaffExpandableCard>
             {SHOW_POOLED_FUNDS && (
               <ExpandableCard
                 id="pooled-funds-methodology"

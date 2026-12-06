@@ -11,7 +11,8 @@
     "peaceOperations": false,
     "uninfo": false,
     "uninfoSortControls": false,
-    "entityImpacts": false
+    "entityImpacts": false,
+    "staff": false
   },
   "preview": {
     "pooledFunds": true,
@@ -25,7 +26,8 @@
     "peaceOperations": false,
     "uninfo": false,
     "uninfoSortControls": false,
-    "entityImpacts": false
+    "entityImpacts": false,
+    "staff": false
   },
   "full": {
     "pooledFunds": true,
@@ -39,7 +41,8 @@
     "peaceOperations": true,
     "uninfo": true,
     "uninfoSortControls": true,
-    "entityImpacts": true
+    "entityImpacts": true,
+    "staff": true
   },
   "routes": {
     "/system/pooled-funds": "pooledFunds",
@@ -50,5 +53,19 @@
     "/secretariat/peacekeeping-budget": "peacekeepingBudget",
     "/secretariat/trust-funds": "trustFunds",
     "/secretariat/peacekeeping-budget/peace-operations": "peaceOperations"
+  },
+  "drawers": {
+    "personnel": "staff"
+  },
+  "notes": {
+    "overhead-and-staff": "staff",
+    "hr-staff-definition": "staff",
+    "hr-dpo-not-un-dpo": "staff"
+  },
+  "dataFiles": {
+    "staff": ["data/personnel-*.json"],
+    "regularBudgetOutstandingEstimate": [
+      "data/regular-budget-vintage-estimate.json"
+    ]
   }
 }

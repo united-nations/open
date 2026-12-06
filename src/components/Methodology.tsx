@@ -6,6 +6,7 @@ import {
   SHOW_ADDITIONAL_TRUST_FUNDS,
   SHOW_REGULAR_BUDGET_OUTSTANDING,
   SHOW_UNINFO,
+  SHOW_STAFF,
 } from "@/lib/featureFlags";
 import cebSource from "../../public/data/ceb-source.json";
 import cebMethodology from "../../data/ceb-methodology.json";
@@ -221,7 +222,7 @@ export function CebMethodologyLink({
 }) {
   const datasets = new Intl.ListFormat("en", { type: "conjunction" }).format([
     "CEB Financial Statistics",
-    ...(personnel ? ["CEB Human Resources Statistics"] : []),
+    ...(personnel && SHOW_STAFF ? ["CEB Human Resources Statistics"] : []),
     ...(uninfo && SHOW_UNINFO ? ["UNINFO"] : []),
   ]);
   const sources = extractedOutstanding
