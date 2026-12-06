@@ -122,7 +122,7 @@ export function SecretariatFlows() {
                   value: current
                     ? (
                         <SrcAggregate
-                          id={partsId(
+                          partsId={partsId(
                             "secretariat-records",
                             "flows",
                             current.meta.year,
@@ -133,6 +133,10 @@ export function SecretariatFlows() {
                               `Secretariat expenditure ${current.meta.year}`,
                               current.records,
                               total,
+                              {
+                                value: current.meta.total,
+                                from: `secretariat-overview-${current.meta.year}.json · meta.total`,
+                              },
                             )
                           }
                         >

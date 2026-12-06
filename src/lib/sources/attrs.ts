@@ -7,27 +7,37 @@
  * and the system chart copy it until it moves into @un-eosg/ui.
  */
 
-/** data: a number or field from a dataset; quote: literal text from an official document; repo: text written in this repository. */
-export type SrcKind = "data" | "quote" | "repo";
+export type SrcKind = "quote" | "data" | "ai" | "repo" | "agent";
 
+/** Same kinds, meanings and colours as Results and Mandates. */
 export const SRC_KINDS: Record<
   SrcKind,
   { label: string; color: string; meaning: string }
 > = {
-  data: {
-    label: "Data",
-    color: "#0b62c4",
-    meaning: "A number or field from a dataset, computed by code",
-  },
   quote: {
     label: "Quote",
     color: "#1b7f3b",
     meaning: "Literal text from an official document",
   },
+  data: {
+    label: "Data",
+    color: "#0b62c4",
+    meaning: "A number or field from a dataset, computed by code",
+  },
+  ai: {
+    label: "AI",
+    color: "#b8135a",
+    meaning: "AI-generated summary or classification",
+  },
   repo: {
     label: "Repo",
     color: "#8a5a00",
-    meaning: "Text written in this repository",
+    meaning: "Text that already existed in the repository",
+  },
+  agent: {
+    label: "Draft",
+    color: "#6b3fb5",
+    meaning: "Text written by the agent for these drafts — check it",
   },
 };
 

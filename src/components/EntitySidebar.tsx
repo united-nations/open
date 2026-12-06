@@ -505,7 +505,7 @@ export function EntitySidebar({
                 value={
                   yearRevenue ? (
                     <SrcAggregate
-                      id={partsId("ceb-entities", "revenue", entity.entity, selectedYear)}
+                      partsId={partsId("ceb-entities", "revenue", entity.entity, selectedYear)}
                       from={cebFrom(
                         "entity-revenue",
                         selectedYear,

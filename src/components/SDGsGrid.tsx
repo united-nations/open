@@ -344,7 +344,7 @@ export default function SDGsGrid({
   const sdgDataYear = loadedYear ?? selectedYear;
   const sdgTotalValue = (
     <SrcAggregate
-      id={partsId("ceb-sdgs", "total", sdgDataYear, searchQuery)}
+      partsId={partsId("ceb-sdgs", "total", sdgDataYear, searchQuery)}
       from={cebFrom("sdg-expenses", sdgDataYear, "[goal].total (sum)")}
       build={() =>
         cebAggregate(

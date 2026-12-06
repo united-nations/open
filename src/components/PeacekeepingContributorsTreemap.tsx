@@ -265,7 +265,7 @@ export function PeacekeepingContributorsTreemap() {
                     }
                   >
                     <SrcAggregate
-                      id={partsId(
+                      partsId={partsId(
                         "contributor-rows",
                         "peacekeeping",
                         current.meta.cycle_year,
@@ -285,6 +285,12 @@ export function PeacekeepingContributorsTreemap() {
                               contributor.name,
                             ),
                           })),
+                          !query.trim()
+                            ? {
+                                value: current.meta.total_net_assessment,
+                                from: `peacekeeping-contributors-${current.meta.cycle_year}.json · meta.total_net_assessment`,
+                              }
+                            : undefined,
                         )
                       }
                     >

@@ -109,7 +109,7 @@ export function PooledFundsTreemap({
           label: definition.totalLabel,
           value: reported.length ? (
             <SrcAggregate
-              id={partsId("pooled-funds", annual.year, metric, typology, search)}
+              partsId={partsId("pooled-funds", annual.year, metric, typology, search)}
               from={`MPTF Office Gateway snapshot ${annual.snapshotAt} → pooled-funds-${annual.year}.json · funds[].${metric} (sum)`}
               build={() =>
                 pooledFundsAggregate(
@@ -122,6 +122,14 @@ export function PooledFundsTreemap({
                     amount: fund[metric] ?? 0,
                   })),
                   signedTotal,
+                  typology === "all" &&
+                    !search.trim() &&
+                    annual.totals[metric] != null
+                    ? {
+                        value: annual.totals[metric],
+                        from: `pooled-funds-${annual.year}.json · totals.${metric}`,
+                      }
+                    : undefined,
                 )
               }
             >

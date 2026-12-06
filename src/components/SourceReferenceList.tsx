@@ -7,7 +7,7 @@ import {
   sourceDownloads,
   uniqueSourceReferences,
 } from "@/lib/sourceReferences";
-import { srcAttrs } from "@/lib/sources/attrs";
+import { lazySrcAttrs } from "@/lib/sources/parts";
 import {
   budgetReferencesFrom,
   budgetSourceFrom,
@@ -61,7 +61,7 @@ export function SourceReferenceList({
               <tr
                 key={index}
                 className="border-b border-gray-200 align-top"
-                {...srcAttrs("quote", budgetSourceFrom(source))}
+                {...lazySrcAttrs("quote", () => budgetSourceFrom(source))}
               >
                 <th
                   scope="row"
@@ -172,7 +172,7 @@ function GroupedReferences({
           <div
             key={key}
             className="border-b border-gray-200 pb-3"
-            {...srcAttrs("quote", budgetReferencesFrom(rows))}
+            {...lazySrcAttrs("quote", () => budgetReferencesFrom(rows))}
           >
             <p className="font-medium break-words">
               {source.symbol || "Source document"}
@@ -217,7 +217,7 @@ function GroupedReferences({
                   <li
                     key={index}
                     className="break-words"
-                    {...srcAttrs("quote", budgetSourceFrom(row))}
+                    {...lazySrcAttrs("quote", () => budgetSourceFrom(row))}
                   >
                     <p className="font-medium">
                       {row.budgetItem || row.label || "Budget figure"}
