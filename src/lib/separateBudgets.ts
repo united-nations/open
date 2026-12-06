@@ -9,6 +9,7 @@
  *
  * Pure functions; `withoutSeparateBudgets` returns a new data object.
  */
+import { withQueryParam } from "@/lib/urlParams";
 import type {
   BudgetData,
   BudgetFundingSource,
@@ -35,10 +36,11 @@ export function separateFromSearch(search: string): SeparateBudgets {
 
 /** Returns href with the key set or removed; keeps every other key and the hash. */
 export function withSeparate(href: string, value: SeparateBudgets): string {
-  const url = new URL(href, "http://x");
-  if (value === "exclude") url.searchParams.set(SEPARATE_PARAM, "exclude");
-  else url.searchParams.delete(SEPARATE_PARAM);
-  return `${url.pathname}${url.search}${url.hash}`;
+  return withQueryParam(
+    href,
+    SEPARATE_PARAM,
+    value === "exclude" ? "exclude" : null,
+  );
 }
 
 const XB: BudgetFundingSource = "extrabudgetary";

@@ -6,6 +6,7 @@
  * Open UN keeps the reference copy (round-1 decision D9). Mandates, Results
  * and the system chart copy it until it moves into @un-eosg/ui.
  */
+import { withQueryParam } from "@/lib/urlParams";
 
 export type SrcKind = "quote" | "data" | "ai" | "repo" | "agent";
 
@@ -50,10 +51,7 @@ export function sourcesOn(search: string): boolean {
 
 /** Returns href with ?sources=1 set or removed; keeps all other keys. */
 export function withSources(href: string, on: boolean): string {
-  const url = new URL(href, "http://x");
-  if (on) url.searchParams.set(SOURCES_PARAM, "1");
-  else url.searchParams.delete(SOURCES_PARAM);
-  return `${url.pathname}${url.search}${url.hash}`;
+  return withQueryParam(href, SOURCES_PARAM, on ? "1" : null);
 }
 
 export type SrcAttrs = Record<`data-src-${string}`, string>;
