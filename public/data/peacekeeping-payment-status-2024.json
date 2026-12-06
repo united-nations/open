@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "year": 2024,
+    "as_of": "2024-09-30",
+    "partial": true,
+    "title": "Peacekeeping assessments: payment status (partial)",
+    "coverage_note": "Partial. The source names the fully paid Member States and the largest debtors only. The amount owed by each state in \"Other Member States\" is not published.",
+    "amounts_note": "Unpaid assessments after payments and credits, not cash received. In the debtor table, null means the state was not named in that column (its amount is inside \"Other Member States\"); a dash in a mission row is 0.",
+    "source": {
+      "label": "Improving the financial situation of the United Nations, October 2024",
+      "url": "https://www.un.org/en/ga/contributions/Presentation%20October%202024.pdf",
+      "format": "pdf",
+      "sha256": "daf861c2df0f04191af17e57976949d1b6bccebf0d7b8fda0c2ae0181faa6a58"
+    }
+  },
+  "fully_paid": {
+    "as_of": "2024-09-30",
+    "title_count": 59,
+    "page": 11,
+    "member_states": [
+      "Algeria",
+      "Australia",
+      "Austria",
+      "Bahamas",
+      "Bahrain",
+      "Barbados",
+      "Brazil",
+      "Bulgaria",
+      "Canada",
+      "Chad",
+      "Croatia",
+      "Cyprus",
+      "Czechia",
+      "Democratic Republic of the Congo",
+      "Denmark",
+      "Equatorial Guinea",
+      "Finland",
+      "France",
+      "Gabon",
+      "Gambia",
+      "Georgia",
+      "Germany",
+      "Hungary",
+      "Iceland",
+      "Indonesia",
+      "Ireland",
+      "Israel",
+      "Italy",
+      "Japan",
+      "Kiribati",
+      "Latvia",
+      "Liechtenstein",
+      "Luxembourg",
+      "Malaysia",
+      "Monaco",
+      "Mozambique",
+      "Netherlands",
+      "New Zealand",
+      "Niger",
+      "Norway",
+      "Oman",
+      "Palau",
+      "Papua New Guinea",
+      "Philippines",
+      "Poland",
+      "Portugal",
+      "Republic of Korea",
+      "Samoa",
+      "San Marino",
+      "Senegal",
+      "Singapore",
+      "Slovakia",
+      "Spain",
+      "Sweden",
+      "Switzerland",
+      "Thailand",
+      "Tonga",
+      "United Kingdom of Great Britain and Northern Ireland",
+      "Zambia"
+    ]
+  },
+  "unpaid_by_member_state": {
+    "page": 13,
+    "unit": "USD millions",
+    "rounding": "1 million",
+    "previous_as_of": "2023-09-30",
+    "as_of": "2024-09-30",
+    "named": [
+      {
+        "name": "United States of America",
+        "previous": 1494.0,
+        "current": 883.0
+      },
+      {
+        "name": "China",
+        "previous": 641.0,
+        "current": 407.0
+      },
+      {
+        "name": "Saudi Arabia",
+        "previous": 256.0,
+        "current": 96.0
+      },
+      {
+        "name": "Venezuela (Bolivarian Republic of)",
+        "previous": 92.0,
+        "current": 93.0
+      },
+      {
+        "name": "Ukraine",
+        "previous": 80.0,
+        "current": 79.0
+      },
+      {
+        "name": "Russian Federation",
+        "previous": null,
+        "current": 56.0
+      },
+      {
+        "name": "Belarus",
+        "previous": 36.0,
+        "current": 37.0
+      }
+    ],
+    "other_member_states": {
+      "previous": 678.0,
+      "current": 181.0
+    },
+    "total": {
+      "previous": 3277.0,
+      "current": 1832.0
+    }
+  },
+  "unpaid_by_operation": {
+    "page": 12,
+    "unit": "USD millions",
+    "rounding": "0.1 million",
+    "current_period_label": "2024/25",
+    "active_missions": [
+      {
+        "mission": "UNDOF",
+        "closing": false,
+        "prior_periods": 2.6,
+        "current_period": 15.3,
+        "total": 17.9
+      },
+      {
+        "mission": "UNIFIL",
+        "closing": false,
+        "prior_periods": 27.0,
+        "current_period": 89.5,
+        "total": 116.5
+      },
+      {
+        "mission": "UNFICYP",
+        "closing": false,
+        "prior_periods": 6.3,
+        "current_period": 8.5,
+        "total": 14.8
+      },
+      {
+        "mission": "MINURSO",
+        "closing": false,
+        "prior_periods": 28.0,
+        "current_period": 12.0,
+        "total": 40.0
+      },
+      {
+        "mission": "UNMIK",
+        "closing": false,
+        "prior_periods": 22.7,
+        "current_period": 11.3,
+        "total": 34.0
+      },
+      {
+        "mission": "MONUSCO",
+        "closing": false,
+        "prior_periods": 53.3,
+        "current_period": 160.4,
+        "total": 213.7
+      },
+      {
+        "mission": "UNISFA",
+        "closing": false,
+        "prior_periods": 11.5,
+        "current_period": 31.7,
+        "total": 43.2
+      },
+      {
+        "mission": "UNMISS",
+        "closing": false,
+        "prior_periods": 49.9,
+        "current_period": 226.7,
+        "total": 276.6
+      },
+      {
+        "mission": "UNSOS",
+        "closing": false,
+        "prior_periods": 104.7,
+        "current_period": 136.0,
+        "total": 240.7
+      },
+      {
+        "mission": "MINUSMA",
+        "closing": false,
+        "prior_periods": 164.0,
+        "current_period": 34.4,
+        "total": 198.4
+      },
+      {
+        "mission": "MINUSCA",
+        "closing": false,
+        "prior_periods": 39.7,
+        "current_period": 109.1,
+        "total": 148.8
+      }
+    ],
+    "subtotal": {
+      "prior_periods": 509.7,
+      "current_period": 834.9,
+      "total": 1344.6
+    },
+    "closed_missions": {
+      "prior_periods": 487.4,
+      "current_period": 0.0,
+      "total": 487.4
+    },
+    "total": {
+      "prior_periods": 997.1,
+      "current_period": 834.9,
+      "total": 1832.0
+    }
+  }
+}
