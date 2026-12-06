@@ -11,7 +11,6 @@ import { HeadlineFigure, TwoTotalsNote, figureSpecs } from "./HomeFigures";
 import type { HomeData } from "./home-data";
 import styles from "./home.module.css";
 
-
 function HomeEntry({
   href,
   title,

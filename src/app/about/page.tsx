@@ -34,10 +34,10 @@ export default function AboutPage() {
       <div className="max-w-prose">
         <PageTitle className="mb-2">About Open UN</PageTitle>
         <p className="mb-12 max-w-3xl leading-relaxed text-gray-700">
-          Open UN brings together financial and staffing
-          information about the UN System and the UN Secretariat. Below are
-          answers to common questions, the sources and preparation of each
-          dataset, and the disclaimer.
+          Open UN brings together financial and staffing information about the
+          UN System and the UN Secretariat. Below are answers to common
+          questions, the sources and preparation of each dataset, and the
+          disclaimer.
         </p>
         <section
           id="questions"
@@ -446,8 +446,8 @@ export default function AboutPage() {
             </p>
             <p>
               When reusing data, cite the original source and follow its terms
-              of use. Acknowledge Open UN when reusing its
-              charts or calculations.
+              of use. Acknowledge Open UN when reusing its charts or
+              calculations.
             </p>
             <p>
               Geographic names, designations and boundaries are shown for

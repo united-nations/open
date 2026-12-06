@@ -4,11 +4,11 @@ kind: faq
 audience: public
 group: which-number
 rank: 4
-question: "Proposed, approved, expenditure — which is the real figure, and from which document?"
+question: "What do proposed, approved and expenditure mean in the budget figures?"
 datasets: [ppb, pk-budget]
 charts: [programme-budget, peacekeeping-budget]
-aliases: [proposed, approved, expenditure, budget document, A/80/6]
-short: "Proposed is what the Secretary-General asks for, approved is what the General Assembly agreed, and expenditure is what was used; each comes from a different document."
+aliases: [proposed, approved, expenditure, budget document, A/80/6, budget cycle]
+short: "Proposed is what the Secretary-General asks for, approved is what the General Assembly agrees, and expenditure is what was used; each comes from a later document."
 see:
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }
   - { label: "Peacekeeping budget", href: "/secretariat/peacekeeping-budget/" }
@@ -17,6 +17,10 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-“Proposed” is what the Secretary-General asks for. “Approved” is what the General Assembly agreed. “Expenditure” is what was used.
+A budget year has three stages:
 
-For the programme budget, each comes from a different edition. For 2024: the proposal is in A/78/6, the approved amount as printed in A/79/6 (the 2025 budget), and expenditure in A/80/6 (the 2026 budget). For peacekeeping (July–June years), approved amounts come from General Assembly decisions and mission budget reports, and expenditure from performance reports.
+- **Proposed:** what the Secretary-General asks for.
+- **Approved:** what the General Assembly agrees, after review by its Advisory Committee on Administrative and Budgetary Questions and its Fifth Committee.
+- **Expenditure:** what was used in the year.
+
+Each stage is published in a later document. For the 2024 programme budget, the proposal is in A/78/6, the approved amount is printed in A/79/6 (the proposal for 2025), and the expenditure is in A/80/6 (the proposal for 2026). For peacekeeping, whose years run from July to June, approved amounts come from General Assembly decisions and the mission budget reports, and expenditure comes from the performance reports.

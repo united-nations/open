@@ -62,7 +62,11 @@ export function PageFaq({
         </aside>
       )}
       <p className="mt-4 flex max-w-3xl flex-wrap gap-x-6 gap-y-2">
-        <Link href={methodologyHref} className={LINK_CLASS} data-methodology-link>
+        <Link
+          href={methodologyHref}
+          className={LINK_CLASS}
+          data-methodology-link
+        >
           Sources and methodology
           <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
         </Link>

@@ -4,15 +4,15 @@ kind: faq
 audience: public
 group: using-data
 rank: 1
-question: "The portal says its figures are “not authoritative”. Can I use and cite them?"
+question: "How should I cite figures from Open UN?"
 datasets: [site]
 aliases: [cite, citation, not authoritative, reuse, official]
-short: "Yes: cite the original document, which each page names, and say that you found it through Open UN."
+short: "Cite the original document, which each page names, and say that you found it through Open UN."
 uses: [disclaimer, how-to-cite]
 owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Yes. Every figure comes from a public UN source, and each page names its sources with links. “Not authoritative” means that the original document is the official record, and that the portal extracted some figures automatically.
+Every figure comes from a public UN source, and each page names its sources with links. The original document is the official record; this site compiles the figures and extracts some of them automatically, so its figures are not authoritative.
 
-Cite the original document and say that you found it through the portal, for example: “CEB Financial Statistics, via Open UN (accessed 6 December 2026).” See the full [disclaimer](/about/#disclaimer).
+Cite the original document and say that you found it through Open UN, for example: “CEB Financial Statistics, via Open UN (accessed 6 December 2026).” See the full [disclaimer](/about/#disclaimer).

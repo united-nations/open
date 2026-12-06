@@ -80,14 +80,14 @@ feature browser suite against a `full` build.
 
 ## Data Sources
 
-| Source                                                                           | Coverage                                               | Description                                             |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------- |
-| [CEB Financial Statistics](https://unsceb.org/financial-statistics)              | Dataset-specific coverage through 2025                 | Current CEB release; audited-statement-based UN System data |
-| UN Secretariat Expenditure                                                          | 2019–2023                                              | Granular breakdown into 150+ departments and missions   |
-| [Programme Budget Data](https://github.com/united-nations/programme-budget-data) | PPB expenditure 2019–2025; PKO cycles 2022/23–2024/25  | PPB hierarchy plus separately assessed mission budgets  |
-| [Committee on Contributions](https://www.un.org/en/ga/contributions/)            | Regular-budget assessments and honour rolls, 2019–2026 | Member State assessments and paid-in-full status        |
-| [Schedule of Individual Trust Funds](https://digitallibrary.un.org/record/4125943) | 2017–2025                                             | Audited fund statements and contributor schedules       |
-| [UNINFO](https://uninfo.org/)                                                    | 2022–2024                                              | Cooperation Framework data for 127 countries            |
+| Source                                                                             | Coverage                                               | Description                                                 |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------- |
+| [CEB Financial Statistics](https://unsceb.org/financial-statistics)                | Dataset-specific coverage through 2025                 | Current CEB release; audited-statement-based UN System data |
+| UN Secretariat Expenditure                                                         | 2019–2023                                              | Granular breakdown into 150+ departments and missions       |
+| [Programme Budget Data](https://github.com/united-nations/programme-budget-data)   | PPB expenditure 2019–2025; PKO cycles 2022/23–2024/25  | PPB hierarchy plus separately assessed mission budgets      |
+| [Committee on Contributions](https://www.un.org/en/ga/contributions/)              | Regular-budget assessments and honour rolls, 2019–2026 | Member State assessments and paid-in-full status            |
+| [Schedule of Individual Trust Funds](https://digitallibrary.un.org/record/4125943) | 2017–2025                                              | Audited fund statements and contributor schedules           |
+| [UNINFO](https://uninfo.org/)                                                      | 2022–2024                                              | Cooperation Framework data for 127 countries                |
 
 The two Secretariat treemap sources are deliberately selectable rather than
 merged. Both source views follow the budget hierarchy and contain separate
