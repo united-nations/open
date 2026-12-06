@@ -15,7 +15,7 @@ import { HomeCurrent } from "@/components/home/HomeCurrent";
 import { HomeEditorial } from "@/components/home/HomeEditorial";
 import { homeData } from "@/components/home/home-data";
 import { VersionSwitch } from "@/components/versions/VersionSwitch";
-import { homeVersions } from "@/components/versions/registry";
+import { homeVersions, SHOW_VERSIONS } from "@/components/versions/registry";
 
 export const metadata: Metadata = {
   description: FEATURES.portal
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
  * editorial home, is `?view=editorial`. */
 function PortalHome() {
   const data = homeData();
+  if (!SHOW_VERSIONS) return <HomeCurrent data={data} />;
   return (
     <VersionSwitch
       set={homeVersions}

@@ -57,7 +57,7 @@ import {
   type SearchRecord,
   type SearchType,
 } from "@/lib/search";
-import { OPEN_SEARCH_EVENT } from "./events";
+import { OPEN_SEARCH_EVENT, takeOpenRequest } from "./events";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const PER_GROUP = 5;
@@ -127,6 +127,7 @@ export function OmniSearch() {
   const [allGroups, setAllGroups] = useState<Set<SearchType>>(new Set());
   const [index, setIndex] = useState<IndexState>({ status: "idle" });
   const opener = useRef<HTMLElement | null>(null);
+  const input = useRef<HTMLInputElement>(null);
 
   const loading = useRef(false);
   const load = useCallback(() => {
@@ -169,8 +170,12 @@ export function OmniSearch() {
   );
 
   useEffect(() => {
-    const onOpen = (event: Event) =>
-      show((event as CustomEvent<{ query?: string }>).detail?.query ?? "");
+    const onOpen = () => {
+      const request = takeOpenRequest();
+      if (request) show(request.query);
+    };
+    // A click before this chunk loaded left its request waiting.
+    const frame = requestAnimationFrame(onOpen);
     const onKey = (event: globalThis.KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       const typing =
@@ -196,6 +201,7 @@ export function OmniSearch() {
     window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
     window.addEventListener("keydown", onKey);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
       window.removeEventListener("keydown", onKey);
     };
@@ -232,6 +238,14 @@ export function OmniSearch() {
   const selectedId = value.startsWith("hit:") ? value.slice(4) : null;
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Right and Left move the caret, except at the end of the query.
+    const field = event.target;
+    if (
+      field instanceof HTMLInputElement &&
+      (field.selectionStart !== field.value.length ||
+        field.selectionEnd !== field.value.length)
+    )
+      return;
     if (event.key === "ArrowRight" && selectedId) {
       const hit = hitsById.get(selectedId);
       if (hit && hit.targets.length > 1) {
@@ -293,6 +307,7 @@ export function OmniSearch() {
               }}
               placeholder="Search countries, organizations, budget sections…"
               aria-label="Search"
+              ref={input}
               className="text-base"
             />
           </div>
@@ -322,7 +337,10 @@ export function OmniSearch() {
                     <button
                       key={example}
                       type="button"
-                      onClick={() => setQuery(example)}
+                      onClick={() => {
+                        setQuery(example);
+                        input.current?.focus();
+                      }}
                       className="rounded-full border px-3 py-1 text-foreground hover:bg-accent focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:outline-none"
                     >
                       {example}
@@ -332,7 +350,10 @@ export function OmniSearch() {
               </div>
             )}
             {index.status === "ready" && query.trim() && (
-              <CommandEmpty>No results for “{query.trim()}”.</CommandEmpty>
+              <CommandEmpty className="px-4 py-6 text-sm">
+                No results for “{query.trim()}”. Try a country, an organization
+                or a budget section, for example Germany, WFP or Section 3.
+              </CommandEmpty>
             )}
             {visible.map((group) => (
               <CommandGroup key={group.type} heading={group.title}>
@@ -343,39 +364,40 @@ export function OmniSearch() {
                   const more = hit.targets.length > 1;
                   return (
                     <div key={record.id} className="contents">
-                      <CommandItem
-                        value={`hit:${record.id}`}
-                        onSelect={() => go(hit.targets[0].target)}
-                        className="min-h-11 gap-3 px-3 py-2"
-                        aria-expanded={more ? isOpen : undefined}
-                      >
-                        <Icon aria-hidden className="size-4" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate">
-                            {record.label}
-                            {record.code && record.code !== record.label && (
-                              <span className="ms-2 text-xs text-muted-foreground">
-                                {record.code}
+                      <div className="flex items-center gap-1 pe-2">
+                        <CommandItem
+                          value={`hit:${record.id}`}
+                          onSelect={() => go(hit.targets[0].target)}
+                          className="min-h-11 min-w-0 flex-1 gap-3 px-3 py-2"
+                        >
+                          <Icon aria-hidden className="size-4" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate">
+                              {record.label}
+                              {record.code && record.code !== record.label && (
+                                <span className="ms-2 text-xs text-muted-foreground">
+                                  {record.code}
+                                </span>
+                              )}
+                            </span>
+                            {record.context && (
+                              <span className="block truncate text-xs text-muted-foreground">
+                                {record.context}
                               </span>
                             )}
                           </span>
-                          {record.context && (
-                            <span className="block truncate text-xs text-muted-foreground">
-                              {record.context}
-                            </span>
-                          )}
-                        </span>
+                        </CommandItem>
                         {more && (
+                          // Outside the option: keyboard users press →.
                           <button
                             type="button"
                             tabIndex={-1}
-                            aria-label={`${isOpen ? "Hide" : "Show"} all data views for ${record.label}`}
-                            onPointerDown={(event) => event.stopPropagation()}
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              setExpanded(isOpen ? null : record.id);
-                            }}
-                            className="-me-1 grid size-9 shrink-0 place-items-center rounded-md hover:bg-background"
+                            aria-expanded={isOpen}
+                            aria-label={`All data views for ${record.label}`}
+                            onClick={() =>
+                              setExpanded(isOpen ? null : record.id)
+                            }
+                            className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-accent"
                           >
                             {isOpen ? (
                               <ChevronRight
@@ -387,7 +409,7 @@ export function OmniSearch() {
                             )}
                           </button>
                         )}
-                      </CommandItem>
+                      </div>
                       {isOpen &&
                         hit.targets.map((item, position) => (
                           <CommandItem

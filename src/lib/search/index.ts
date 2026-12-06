@@ -80,6 +80,12 @@ export const SCORE = {
   substring: 300,
 } as const;
 
+/** Inside-word matches only from this query length. */
+export const SUBSTRING_MIN = 3;
+
+/** A question never outranks a prefix match of a real item. */
+export const QUESTION_MAX = SCORE.prefix - 1;
+
 export interface PreparedRecord {
   record: SearchRecord;
   code: string;
@@ -115,10 +121,11 @@ export function scoreRecord(item: PreparedRecord, query: string): number {
       )
     )
       best = Math.max(best, SCORE.wordStart);
-    else if (name.includes(query)) best = Math.max(best, SCORE.substring);
+    else if (query.length >= SUBSTRING_MIN && name.includes(query))
+      best = Math.max(best, SCORE.substring);
   });
   if (!best && item.code.startsWith(query)) best = SCORE.prefix;
-  return best;
+  return item.record.type === "question" ? Math.min(best, QUESTION_MAX) : best;
 }
 
 export interface SearchGroup {

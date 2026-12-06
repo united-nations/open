@@ -254,6 +254,33 @@ test("matcher ranks exact code over prefix over word start over substring", () =
     { id: "c", type: "page", label: "Big funds", code: "XY", targets: [] },
     { id: "d", type: "page", label: "Paxylo", targets: [] },
   ];
-  const order = search(prepare(records), "xy")[0].records.map((r) => r.id);
-  assert.deepEqual(order, ["c", "a", "b", "d"]);
+  const order = search(prepare(records), "xyl")[0].records.map((r) => r.id);
+  assert.deepEqual(order, ["a", "b", "d"]);
+  const code = search(prepare(records), "xy")[0].records.map((r) => r.id);
+  assert.deepEqual(code, ["c", "a", "b"]);
+});
+
+test("pages answer common words; questions never outrank real items", () => {
+  assert.equal(top("pooled funds")?.id, "page:/system/pooled-funds");
+  assert.equal(
+    top("honour roll")?.id,
+    "page:/secretariat/programme-budget/contributors",
+  );
+  assert.equal(top("regular budget")?.id, "page:/secretariat/programme-budget");
+  assert.equal(top("arrears")?.type, "page");
+  const ocha = search(prepared, "OCHA pooled funds").flatMap((g) => g.records);
+  assert.ok(ocha.some((r) => r.id === "page:/system/pooled-funds"));
+  assert.ok(ocha.some((r) => r.id === "fund:HCF10"));
+  for (const query of ["regular budget", "pooled", "assessments", "trust"]) {
+    const groups = search(prepared, query);
+    assert.notEqual(groups[0].type, "question", query);
+  }
+});
+
+test("inside-word matches need 3 characters", () => {
+  const records = prepare([
+    { id: "a", type: "page", label: "Paxylo", targets: [] },
+  ]);
+  assert.deepEqual(search(records, "xy"), []);
+  assert.equal(search(records, "xyl")[0].records[0].id, "a");
 });

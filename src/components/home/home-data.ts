@@ -58,13 +58,21 @@ export function homeData(): HomeData {
   }>(`regular-budget-contributors-${rbYear}.json`);
   const document = rb.meta.sources.assessment_document.symbol;
 
+  // CEB reports the UN Secretariat in two rows: "UN Secretariat" and
+  // "Peacekeeping Operations". They are one organization.
+  const organizations = spending.filter(
+    (row) => row.entity !== "Peacekeeping Operations",
+  ).length;
+  if (organizations !== spending.length - 1)
+    throw new Error(`Home: no "Peacekeeping Operations" row in ${year}`);
+
   return {
     system: {
       value: spending.reduce((sum, row) => sum + row.amount, 0),
       year,
-      organizations: spending.length,
+      organizations,
       from: cebFrom("entity-spending", year, "[*].amount (sum)"),
-      note: `Sum of ${spending.length} organizations as CEB reports them; includes the UN Secretariat`,
+      note: `Sum of ${spending.length} CEB rows (${organizations} organizations; the UN Secretariat and its peacekeeping operations are two rows)`,
     },
     secretariat: {
       value: overview.meta.total,

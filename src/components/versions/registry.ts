@@ -3,7 +3,14 @@
  * (src/components/prototype/registry.ts), the Results pattern. Pages read
  * `?view` in the browser: the site is a static export. */
 
-import { FEATURES } from "@/lib/featureFlags";
+import { SITE_VARIANT } from "@/lib/featureFlags";
+
+/**
+ * Versions and their switch exist in the `preview` and `full` profiles,
+ * for the owner's comparison, and never in `public` (the teaser).
+ */
+export const SHOW_VERSIONS =
+  SITE_VARIANT === "preview" || SITE_VARIANT === "full";
 
 export const VIEW_PARAM = "view";
 
@@ -42,10 +49,10 @@ export const versionSets: Record<string, VersionSet> = {
   "/": homeVersions,
 };
 
-/** The versions of a page; none in the `public` profile (the teaser). */
+/** The versions of a page; none in the `public` profile (SHOW_VERSIONS). */
 export function versionSetFor(pathname: string | null) {
   const path = (pathname ?? "/").replace(/(.)\/$/, "$1");
-  const set = FEATURES.portal ? versionSets[path] : undefined;
+  const set = SHOW_VERSIONS ? versionSets[path] : undefined;
   return { path, set };
 }
 

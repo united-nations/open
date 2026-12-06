@@ -24,10 +24,32 @@ export function VersionSwitch({
   set: VersionSet;
   views: Record<string, ReactNode>;
 }) {
+  const others = set.options
+    .map((option) => option.id)
+    .filter((id) => id !== set.defaultId);
+  // Before first paint: if ?view= asks for another version, hide the
+  // default version in the static HTML until the chosen one renders (no
+  // flash of the default version).
+  const early = `if(${JSON.stringify(others)}.includes(new URLSearchParams(location.search).get("view")))document.documentElement.setAttribute("data-version-pending","")`;
   return (
-    <Suspense fallback={<Suspense>{views[set.defaultId]}</Suspense>}>
-      <Selected set={set} views={views} />
-    </Suspense>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: early }} />
+      <style
+        dangerouslySetInnerHTML={{
+          __html:
+            "html[data-version-pending] [data-version-fallback]{display:none}",
+        }}
+      />
+      <Suspense
+        fallback={
+          <div data-version-fallback="" className="contents">
+            <Suspense>{views[set.defaultId]}</Suspense>
+          </div>
+        }
+      >
+        <Selected set={set} views={views} />
+      </Suspense>
+    </>
   );
 }
 

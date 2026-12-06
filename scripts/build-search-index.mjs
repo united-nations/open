@@ -54,6 +54,40 @@ const SUBPAGE_LABELS = {
   "/secretariat/trust-funds/contributors": "Trust fund contributors",
 };
 
+/** What people call a page; search aliases only. */
+const PAGE_ALIASES = {
+  "/system/contributors/assessments": [
+    "assessments",
+    "assessed contributions",
+    "outstanding assessments",
+    "arrears",
+  ],
+  "/system/pooled-funds": [
+    "pooled funds",
+    "MPTF",
+    "Multi-Partner Trust Fund Office",
+    "OCHA pooled funds",
+    "country-based pooled funds",
+    "CBPF",
+  ],
+  "/secretariat/programme-budget": ["regular budget", "PPB"],
+  "/secretariat/programme-budget/contributors": [
+    "regular budget assessments",
+    "assessments",
+    "honour roll",
+    "honor roll",
+    "outstanding contributions",
+    "arrears",
+    "scale of assessments",
+  ],
+  "/secretariat/peacekeeping-budget/contributors": [
+    "peacekeeping assessments",
+    "assessments",
+    "arrears",
+  ],
+  "/secretariat/trust-funds": ["extrabudgetary", "XB"],
+};
+
 function uniq(values) {
   return [...new Set(values.filter(Boolean))];
 }
@@ -353,6 +387,10 @@ export async function buildSearchIndex() {
       label: fund.name,
       code: fund.id,
       context: uniq(["Pooled fund", fund.category]).join(" · "),
+      // The fund text names the OCHA CBPF Data Hub.
+      aliases: /\bCBPF\b/.test(fund.description ?? "")
+        ? ["OCHA pooled funds", "country-based pooled funds", "CBPF"]
+        : undefined,
       targets: [["pooledFund", fund.id, pooledYear]],
     });
   }
@@ -403,6 +441,7 @@ export async function buildSearchIndex() {
       id: `page:${href}`,
       type: "page",
       label,
+      aliases: PAGE_ALIASES[href],
       context,
       targets: [["page", href, label]],
     });
@@ -427,6 +466,8 @@ export async function buildSearchIndex() {
         ? target[1].split("#")[0]
         : deepLinks.DRAWERS[target[0]].route,
     );
+  for (const href of Object.keys(PAGE_ALIASES))
+    if (!records.has(`page:${href}`)) throw new Error(`PAGE_ALIASES: ${href}`);
   const out = [];
   for (const record of records.values()) {
     record.targets = record.targets.filter(enabled);
