@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/prepare-system-flow-data.mjs && next dev --webpack",
-    "build": "node scripts/build-notes.mjs --check && node scripts/prepare-system-flow-data.mjs && next build && node scripts/prune-feature-routes.mjs && node scripts/check-notes-export.mjs",
+    "build": "node scripts/build-notes.mjs --check && node scripts/prepare-system-flow-data.mjs && next build && node scripts/prune-feature-routes.mjs && node scripts/check-notes-export.mjs && node scripts/check-sources-chunks.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
