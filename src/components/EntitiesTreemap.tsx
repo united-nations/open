@@ -568,7 +568,7 @@ export function EntitiesTreemap({
                   ? "Loading…"
                   : (
                       <SrcAggregate
-                        id={partsId(
+                        partsId={partsId(
                           "ceb-entities",
                           showRevenue ? "revenue" : "spending",
                           currentYear,

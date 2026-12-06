@@ -343,7 +343,7 @@ export function SecretariatOverview() {
             label: query ? "Matching total" : "Total",
             value: (
               <SrcAggregate
-                id={partsId(
+                partsId={partsId(
                   "secretariat-records",
                   "overview",
                   current?.meta.year,
@@ -361,6 +361,14 @@ export function SecretariatOverview() {
                         fundingSet.has(record.funding_source),
                     ),
                     signedAmounts.reduce((sum, item) => sum + item.amount, 0),
+                    current &&
+                      !query.trim() &&
+                      activeFunding.length === BUDGET_FUNDING_SOURCES.length
+                      ? {
+                          value: current.meta.total,
+                          from: `secretariat-overview-${current.meta.year}.json · meta.total`,
+                        }
+                      : undefined,
                   );
                 }}
               >

@@ -1,9 +1,7 @@
 "use client";
-import { srcAttrs } from "@/lib/sources/attrs";
 import {
-  budgetFigureAttrs,
+  budgetCalculationAggregate,
   budgetFundingAggregate,
-  budgetReferencesFrom,
   budgetRowsAggregate,
 } from "@/lib/sources/budgetSrc";
 import { partsAttrs, partsId } from "@/lib/sources/parts";
@@ -2120,7 +2118,6 @@ export function BudgetTreemap({
                   className="cursor-help"
                   {...partsAttrs(
                     partsId("budget-node", "trust-fund-view", year, searchQuery, total),
-                    "Sum of the fund expenses in this view",
                     () =>
                       budgetRowsAggregate(
                         `Trust fund expenditure ${year}`,
@@ -2291,15 +2288,21 @@ export function BudgetTreemap({
               {...(!evidence.length
                 ? {}
                 : !query && root
-                  ? budgetFigureAttrs(
+                  ? partsAttrs(
                       partsId("budget-calculation", "ppb-view", metric, year, source, amount),
-                      evidence,
-                      false,
                       () => budgetFundingAggregate(root, source, evidence, amount),
                     )
-                  : srcAttrs(
-                      "data",
-                      `${budgetReferencesFrom(evidence)} (sum of the matching rows)`,
+                  : partsAttrs(
+                      partsId("budget-calculation", "ppb-matching", metric, year, source, query, amount),
+                      () => ({
+                        ...budgetCalculationAggregate(
+                          evidence,
+                          amount,
+                          `${fundingLabel(source)} ${year}, rows matching "${query}"`,
+                        ),
+                        stated: undefined,
+                        note: "Sum of the matching rows, computed in the browser.",
+                      }),
                     ))}
             >
               {value}
