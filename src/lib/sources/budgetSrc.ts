@@ -4,10 +4,12 @@
  */
 import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import { sourcePages, sourcePageUrl } from "@/lib/sourceReferences";
-import type {
-  Aggregate,
-  SourcePart,
-  SourceReference,
+import { srcAttrs, type SrcAttrs } from "@/lib/sources/attrs";
+import {
+  partsAttrs,
+  type Aggregate,
+  type SourcePart,
+  type SourceReference,
 } from "@/lib/sources/parts";
 import type { BudgetMetricKey, BudgetNode, BudgetNodeSource } from "@/types";
 
@@ -97,10 +99,12 @@ export function budgetNodeAmount(
 /**
  * A budget node as an aggregate of its cited operands. CHF operands become
  * budget-rate USD equivalents with the node's own published conversion.
+ * Without operands, the node's children (if given) are the parts.
  */
 export function budgetNodeAggregate(
   node: BudgetNode,
   metric: BudgetMetricKey = "expenditure",
+  children: readonly BudgetNode[] = [],
 ): Aggregate {
   const total = budgetNodeAmount(node, metric);
   if (total == null) {
@@ -121,12 +125,124 @@ export function budgetNodeAggregate(
       });
     } else references.push(toReference(source));
   }
+  let note = node.note ?? undefined;
+  if (!parts.length && children.length) {
+    for (const child of children) {
+      const value = budgetNodeAmount(child, metric);
+      if (value == null) continue;
+      parts.push({
+        label: `${child.code ? `${child.code} · ` : ""}${child.label}`,
+        value,
+        from: `${budgetReferencesFrom(collectBudgetNodeSources(child, metric))} (node ${child.id})`,
+      });
+    }
+    const reconciliation = node.expenseReconciliation;
+    if (reconciliation?.eliminations) {
+      const [first] = reconciliation.supportingSources;
+      parts.push({
+        label: "Intersegment eliminations",
+        value: reconciliation.eliminations,
+        from: first
+          ? budgetSourceFrom(first)
+          : "expenseReconciliation.eliminations",
+        url: first ? budgetSourceUrl(first) : undefined,
+      });
+    }
+    const rounding =
+      (reconciliation?.roundingDifference ?? 0) +
+      (node.detailRoundingDifference ?? 0);
+    if (rounding) {
+      parts.push({
+        label: "Rounding difference stated in the export",
+        value: rounding,
+        from: `node ${node.id} · ${reconciliation?.roundingDifference ? "expenseReconciliation.roundingDifference" : "detailRoundingDifference"}`,
+      });
+    }
+    note = ["Parts: the child items of this node.", note]
+      .filter(Boolean)
+      .join(" ");
+  }
   return {
     label: `${node.code ? `${node.code} · ` : ""}${node.label} · ${metric}`,
     total,
     unit: "USD",
     parts,
     references,
-    note: node.note ?? undefined,
+    note,
+  };
+}
+
+/**
+ * One funding-source figure of a budget node (BudgetSidebar): its cited
+ * operands, with the node's CHF amount as a budget-rate USD part.
+ */
+export function budgetFundingAggregate(
+  node: BudgetNode,
+  funding: string,
+  references: readonly BudgetNodeSource[],
+  amount: number,
+): Aggregate {
+  const parts: SourcePart[] = [];
+  const evidence: SourceReference[] = [];
+  for (const source of references) {
+    const operand = source.operand;
+    if (operand?.currency === "USD") {
+      parts.push({ ...toReference(source), value: operand.amount });
+    } else if (operand?.currency === "CHF" && node.chf?.amount) {
+      parts.push({
+        ...toReference(source),
+        value: operand.amount * (node.chf.usdEquivalent / node.chf.amount),
+        note: `CHF ${operand.amount.toLocaleString("en-US")} at CHF ${node.chf.chfPerUsd} per USD (${node.chf.rateSource.symbol})`,
+      });
+    } else evidence.push(toReference(source));
+  }
+  return {
+    label: `${node.code ? `${node.code} · ` : ""}${node.label} · ${funding}`,
+    total: amount,
+    unit: "USD",
+    parts,
+    references: evidence,
+  };
+}
+
+/**
+ * Attributes for a shown budget figure: an aggregate when it has parts
+ * (operands, or children), else a plain citation of its references.
+ */
+export function budgetFigureAttrs(
+  id: string,
+  references: readonly BudgetNodeSource[],
+  hasChildren: boolean,
+  build: () => Aggregate,
+): SrcAttrs {
+  const from = budgetReferencesFrom(references);
+  return hasChildren || references.some((source) => source.operand)
+    ? partsAttrs(id, from, build)
+    : srcAttrs("data", from);
+}
+
+/** A shown total as the sum of listed rows, each with its own citations. */
+export function budgetRowsAggregate(
+  label: string,
+  total: number,
+  rows: readonly {
+    label: string;
+    amount: number;
+    references: readonly BudgetNodeSource[];
+  }[],
+): Aggregate {
+  return {
+    label,
+    total,
+    unit: "USD",
+    parts: rows.map((row) => {
+      const [first] = row.references;
+      return {
+        label: row.label,
+        value: row.amount,
+        from: budgetReferencesFrom(row.references),
+        url: first ? budgetSourceUrl(first) : undefined,
+      };
+    }),
   };
 }

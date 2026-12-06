@@ -67,7 +67,8 @@ test("checkParts fails loudly on a difference or on no parts", () => {
     checkParts({ label: "t", total: 3, unit: "USD", parts: [part(1)] }).ok,
     false,
   );
-  assert.equal(checkParts({ label: "t", total: 0, unit: "USD", parts: [] }).ok, false);
+  assert.equal(checkParts({ label: "t", total: 1, unit: "USD", parts: [] }).ok, false);
+  assert.equal(checkParts({ label: "t", total: 0, unit: "USD", parts: [] }).ok, true);
   assert.throws(
     () => assertParts("x", { label: "t", total: 3, unit: "USD", parts: [part(1)] }),
     /difference -2/,

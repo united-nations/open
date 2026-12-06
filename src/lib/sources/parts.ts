@@ -66,7 +66,22 @@ export function partsId(
   return [family, ...keys.map((key) => String(key ?? "-"))].join(":");
 }
 
+/** Short stable key (FNV-1a) for ids built from long content. */
+export function hashKey(value: string): string {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < value.length; index++) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 export const DEFAULT_TOLERANCE = 0.005;
+
+/** For exports whose values and total are each rounded to cents. */
+export function centsTolerance(parts: number): number {
+  return DEFAULT_TOLERANCE * (parts + 1) + 1e-6;
+}
 const MAX_ENTRIES = 5000;
 const registry = new Map<string, () => Aggregate>();
 
@@ -91,7 +106,9 @@ export function checkParts(aggregate: Aggregate) {
   return {
     sum,
     difference,
-    ok: aggregate.parts.length > 0 && Math.abs(difference) <= tolerance,
+    ok:
+      Math.abs(difference) <= tolerance &&
+      (aggregate.parts.length > 0 || aggregate.total === 0),
   };
 }
 

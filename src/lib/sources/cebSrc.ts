@@ -4,7 +4,12 @@
  * the CEB exports carry no per-row reference. Each part names the CEB file,
  * the Open export and the field it reads.
  */
-import type { Aggregate, PartsUnit, SourcePart } from "@/lib/sources/parts";
+import {
+  centsTolerance,
+  type Aggregate,
+  type PartsUnit,
+  type SourcePart,
+} from "@/lib/sources/parts";
 
 export const CEB_FILES = [
   "revenue.csv",
@@ -91,6 +96,116 @@ export function cebAggregate(
     ),
     from: cebFrom(name, year, "sum of the parts below"),
     note: options.note,
-    tolerance: options.tolerance,
+    tolerance: options.tolerance ?? centsTolerance(rows.length),
   };
+}
+
+const key = (value: string) => JSON.stringify(value);
+
+/** Entity revenue (entity-revenue-<year>.json) as the sum of its financing instruments. */
+export function entityRevenueAggregate(
+  entity: string,
+  year: number,
+  record: { total: number; by_type?: Record<string, number> },
+): Aggregate {
+  return cebAggregate(
+    "entity-revenue",
+    year,
+    `Revenue ${year}, ${entity}`,
+    record.total,
+    Object.entries(record.by_type ?? {}).map(
+      ([type, amount]) =>
+        [type, amount, `[${key(entity)}].by_type[${key(type)}]`] as const,
+    ),
+  );
+}
+
+/** A country total (country-expenses-<year>.json) as the sum of its organizations. */
+export function countryAggregate(
+  year: number,
+  country: { iso3: string; name: string; total: number; entities: Record<string, number> },
+): Aggregate {
+  return cebAggregate(
+    "country-expenses",
+    year,
+    `Expenditure ${year} in ${country.name}`,
+    country.total,
+    Object.entries(country.entities)
+      .sort((a, b) => b[1] - a[1])
+      .map(
+        ([entity, amount]) =>
+          [
+            entity,
+            amount,
+            `[iso3=${country.iso3}].entities[${key(entity)}]`,
+          ] as const,
+      ),
+  );
+}
+
+/** An SDG total (sdg-expenses-<year>.json) as the sum of its organizations. */
+export function sdgAggregate(
+  year: number,
+  goal: string,
+  data: { total: number; entities: Record<string, number> },
+): Aggregate {
+  return cebAggregate(
+    "sdg-expenses",
+    year,
+    `Expenditure ${year} on goal ${goal}`,
+    data.total,
+    Object.entries(data.entities)
+      .sort((a, b) => b[1] - a[1])
+      .map(
+        ([entity, amount]) =>
+          [entity, amount, `[${key(goal)}].entities[${key(entity)}]`] as const,
+      ),
+  );
+}
+
+/** A contributor's total (donors-<year>.json) as organization × instrument rows. */
+export function contributorAggregate(
+  year: number,
+  contributor: string,
+  contributions: Record<string, Record<string, number>>,
+  total: number,
+): Aggregate {
+  return cebAggregate(
+    "donors",
+    year,
+    `Contributions ${year}, ${contributor}`,
+    total,
+    Object.entries(contributions).flatMap(([entity, types]) =>
+      Object.entries(types).map(
+        ([type, amount]) =>
+          [
+            `${entity} · ${type}`,
+            amount,
+            `[${key(contributor)}].contributions[${key(entity)}][${key(type)}]`,
+          ] as const,
+      ),
+    ),
+  );
+}
+
+/** A year of function-expenses.json as the sum of its functions. */
+export function functionsAggregate(record: {
+  year: number;
+  total: number;
+  functions: Record<string, number>;
+}): Aggregate {
+  return cebAggregate(
+    "function-expenses",
+    record.year,
+    `Expenditure ${record.year} by function`,
+    record.total,
+    Object.entries(record.functions).map(
+      ([name, amount]) =>
+        [
+          name,
+          amount,
+          `data[year=${record.year}].functions[${key(name)}]`,
+        ] as const,
+    ),
+  );
 }
