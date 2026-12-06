@@ -219,7 +219,7 @@ export function SecretariatBudgetBreakdown({
           <span>Budget report total</span>
           {allSources && Math.abs(total - unit.amount) < 0.5 ? (
             <SrcAggregate
-              id={partsId(
+              partsId={partsId(
                 "budget-node",
                 "secretariat-breakdown",
                 unit.id,

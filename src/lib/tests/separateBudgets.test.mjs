@@ -86,7 +86,8 @@ test("every parent still adds up, and the root XB citations sum to the root XB",
     const evidence = top.metricSources?.expenditure?.extrabudgetary ?? [];
     if (!evidence.length) continue;
     const aggregate = budgetFundingAggregate(top, "extrabudgetary", evidence, xb(top));
-    assert.ok(checkParts(aggregate).ok, `${year}: ${checkParts(aggregate).difference}`);
+    const check = checkParts(aggregate);
+    assert.equal(check.status, "ok", `${year}: ${JSON.stringify(check)}`);
   }
 });
 

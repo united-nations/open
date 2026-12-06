@@ -53,6 +53,14 @@ function SourceLinks({ sources }: { sources: readonly BridgeSource[] }) {
   );
 }
 
+/** Each step with the running total before and after it. */
+const ROWS = bridge.steps.map((step, index) => {
+  const from =
+    bridge.start.amount +
+    bridge.steps.slice(0, index).reduce((sum, item) => sum + item.amount, 0);
+  return { ...step, from, to: from + step.amount };
+});
+
 /**
  * "How this compares": the 2024 bridge from the CEB Accounts of the
  * Secretariat to the Expenditure total of the Secretariat overview. It is the
@@ -61,15 +69,9 @@ function SourceLinks({ sources }: { sources: readonly BridgeSource[] }) {
  * Bars use one scale from zero, so the steps look as small as they are.
  */
 export default function SecretariatFigureBridge() {
-  const { start, steps, end, extrabudgetary, year, unit } = bridge;
+  const { start, end, extrabudgetary, year, unit } = bridge;
   const max = Math.max(start.amount, end.amount);
   const scale = (amount: number) => `${(amount / max) * 100}%`;
-  let running = start.amount;
-  const rows = steps.map((step) => {
-    const from = running;
-    running += step.amount;
-    return { ...step, from, to: running };
-  });
 
   return (
     <section
@@ -110,7 +112,7 @@ export default function SecretariatFigureBridge() {
             {formatMillion(start.amount)}
           </Src>
         </li>
-        {rows.map((step) => (
+        {ROWS.map((step) => (
           <li
             key={step.id}
             className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_4.5rem] items-center gap-3"
