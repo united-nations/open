@@ -1,0 +1,171 @@
+/**
+ * Omni search: the record format of public/data/search-index.json and a
+ * pure matcher. scripts/build-search-index.mjs writes the index; the
+ * OmniSearch dialog loads it on first open.
+ *
+ * Search finds Member States, organizations, entities, budget lines, funds
+ * and pages. It does not search documents.
+ */
+import type { DrawerKind, LinkTarget } from "../deepLinks";
+
+export const SEARCH_TYPES = {
+  memberState: "Member States",
+  organization: "UN System organizations",
+  secretariatEntity: "Secretariat entities",
+  budget: "Programme budget",
+  peacekeepingMission: "Peacekeeping missions",
+  trustFund: "Trust funds",
+  pooledFund: "Pooled funds",
+  goal: "Sustainable Development Goals",
+  function: "Functions",
+  contributor: "Other contributors",
+  country: "Other countries and areas",
+  page: "Pages",
+  question: "Questions",
+} as const;
+
+export type SearchType = keyof typeof SEARCH_TYPES;
+export const SEARCH_TYPE_ORDER = Object.keys(SEARCH_TYPES) as SearchType[];
+
+/** A target in the index: [drawer, value] or [drawer, value, year], or ["page", path, label]. */
+export type IndexTarget =
+  | [drawer: DrawerKind, value: string]
+  | [drawer: DrawerKind, value: string, year: number]
+  | [page: "page", path: string, label: string];
+
+export interface SearchRecord {
+  id: string;
+  type: SearchType;
+  label: string;
+  /** Acronym, ISO code or section number, shown next to the label. */
+  code?: string;
+  aliases?: string[];
+  /** One line under the label, e.g. "Section 24 · Human rights". */
+  context?: string;
+  /** First = default target. */
+  targets: IndexTarget[];
+}
+
+export interface SearchIndex {
+  /** Build inputs (dataset and default year), for the freshness check. */
+  inputs: Record<string, string>;
+  records: SearchRecord[];
+}
+
+export function toLinkTarget(target: IndexTarget): LinkTarget {
+  if (target[0] === "page") {
+    const [path, anchor] = target[1].split("#");
+    return anchor ? { page: path, anchor } : { page: path };
+  }
+  const [drawer, value, year] = target;
+  return year === undefined ? { drawer, value } : { drawer, value, year };
+}
+
+/** Lower case, no diacritics, punctuation as spaces, single spaces. */
+export function fold(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+export const SCORE = {
+  exactCode: 1000,
+  exact: 900,
+  prefix: 700,
+  wordStart: 500,
+  substring: 300,
+} as const;
+
+export interface PreparedRecord {
+  record: SearchRecord;
+  code: string;
+  names: string[];
+  words: string[][];
+}
+
+export function prepare(records: readonly SearchRecord[]): PreparedRecord[] {
+  return records.map((record) => {
+    const names = [record.label, ...(record.aliases ?? [])]
+      .map(fold)
+      .filter(Boolean);
+    return {
+      record,
+      code: record.code ? fold(record.code) : "",
+      names,
+      words: names.map((name) => name.split(" ")),
+    };
+  });
+}
+
+/** Score of one record for a folded, non-empty query; 0 = no match. */
+export function scoreRecord(item: PreparedRecord, query: string): number {
+  if (item.code && item.code === query) return SCORE.exactCode;
+  let best = 0;
+  const tokens = query.split(" ");
+  item.names.forEach((name, index) => {
+    if (name === query) best = Math.max(best, SCORE.exact);
+    else if (name.startsWith(query)) best = Math.max(best, SCORE.prefix);
+    else if (
+      tokens.every((token) =>
+        item.words[index].some((word) => word.startsWith(token)),
+      )
+    )
+      best = Math.max(best, SCORE.wordStart);
+    else if (name.includes(query)) best = Math.max(best, SCORE.substring);
+  });
+  if (!best && item.code.startsWith(query)) best = SCORE.prefix;
+  return best;
+}
+
+export interface SearchGroup {
+  type: SearchType;
+  title: string;
+  total: number;
+  records: SearchRecord[];
+}
+
+/**
+ * Results grouped by type in SEARCH_TYPE_ORDER; groups in order of their
+ * best hit. Within a group: score, then shorter label, then label.
+ */
+export function search(
+  prepared: readonly PreparedRecord[],
+  rawQuery: string,
+): SearchGroup[] {
+  const query = fold(rawQuery);
+  if (!query) return [];
+  const hits = prepared
+    .map((item) => ({ item, score: scoreRecord(item, query) }))
+    .filter((hit) => hit.score > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        a.item.record.label.length - b.item.record.label.length ||
+        a.item.record.label.localeCompare(b.item.record.label, "en"),
+    );
+  const groups = new Map<
+    SearchType,
+    { best: number; records: SearchRecord[] }
+  >();
+  for (const { item, score } of hits) {
+    const group = groups.get(item.record.type);
+    if (group) group.records.push(item.record);
+    else groups.set(item.record.type, { best: score, records: [item.record] });
+  }
+  return [...groups.entries()]
+    .sort(
+      ([typeA, a], [typeB, b]) =>
+        b.best - a.best ||
+        SEARCH_TYPE_ORDER.indexOf(typeA) - SEARCH_TYPE_ORDER.indexOf(typeB),
+    )
+    .map(([type, group]) => ({
+      type,
+      title: SEARCH_TYPES[type],
+      total: group.records.length,
+      records: group.records,
+    }));
+}
