@@ -27,6 +27,7 @@ import {
 } from "@/components/RegularBudgetVintageChart";
 import { useRegularBudgetOutstanding } from "@/hooks/useRegularBudgetOutstanding";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { SHOW_REGULAR_BUDGET_OUTSTANDING_ESTIMATE } from "@/lib/featureFlags";
 import { loadYearData } from "@/lib/data";
 import {
   formatAssessmentCurrency as money,
@@ -446,7 +447,9 @@ export function RegularBudgetOutstandingView({
           </div>
         )}
       </ChartFrame>
-      <div className="grid grid-cols-1 gap-8 pt-4 lg:grid-cols-2 lg:gap-6">
+      <div
+        className={`grid grid-cols-1 gap-8 pt-4 lg:gap-6 ${SHOW_REGULAR_BUDGET_OUTSTANDING_ESTIMATE ? "lg:grid-cols-2" : ""}`}
+      >
         <div className="min-w-0 space-y-3" data-outstanding-comparison>
           <ChartHeading as="h3">
             Outstanding contributions over time
@@ -494,28 +497,30 @@ export function RegularBudgetOutstandingView({
             </div>
           )}
         </div>
-        <div className="min-w-0 space-y-3" data-outstanding-vintage-panel>
-          <ChartHeading as="h3">
-            <span className="inline-flex flex-wrap items-baseline gap-2">
-              Outstanding by assessment year
-              <EstimateChip />
-            </span>
-          </ChartHeading>
-          <p className="text-sm text-gray-600" data-outstanding-vintage-note>
-            Estimate made by this site with the oldest-first rule. The UN does
-            not publish this split.
-          </p>
-          {selected.size > 0 ? (
-            <RegularBudgetVintageChart names={vintageNames} />
-          ) : (
-            <div
-              className="flex items-center justify-center text-sm text-gray-500"
-              style={{ height: TREND_CHART_HEIGHT }}
-            >
-              Select Member States to view the estimate.
-            </div>
-          )}
-        </div>
+        {SHOW_REGULAR_BUDGET_OUTSTANDING_ESTIMATE && (
+          <div className="min-w-0 space-y-3" data-outstanding-vintage-panel>
+            <ChartHeading as="h3">
+              <span className="inline-flex flex-wrap items-baseline gap-2">
+                Outstanding by assessment year
+                <EstimateChip />
+              </span>
+            </ChartHeading>
+            <p className="text-sm text-gray-600" data-outstanding-vintage-note>
+              Estimate made by this site with the oldest-first rule. The UN does
+              not publish this split.
+            </p>
+            {selected.size > 0 ? (
+              <RegularBudgetVintageChart names={vintageNames} />
+            ) : (
+              <div
+                className="flex items-center justify-center text-sm text-gray-500"
+                style={{ height: TREND_CHART_HEIGHT }}
+              >
+                Select Member States to view the estimate.
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

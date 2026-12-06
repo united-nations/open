@@ -16,6 +16,11 @@ export const FEATURES: Readonly<Record<Feature, boolean>> =
 export const SHOW_TRUST_FUNDS = FEATURES.trustFunds;
 export const SHOW_REGULAR_BUDGET_OUTSTANDING =
   FEATURES.regularBudgetOutstanding;
+// The outstanding split by assessment year is this site's own estimate
+// (oldest-first rule); the UN does not publish it. Full variant only.
+export const SHOW_REGULAR_BUDGET_OUTSTANDING_ESTIMATE =
+  FEATURES.regularBudgetOutstanding &&
+  FEATURES.regularBudgetOutstandingEstimate;
 export const SHOW_ADDITIONAL_TRUST_FUNDS = FEATURES.additionalTrustFunds;
 export const SHOW_PEACE_OPERATIONS = FEATURES.peaceOperations;
 export const SHOW_UNINFO = FEATURES.uninfo;
