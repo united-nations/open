@@ -383,6 +383,17 @@ export function PooledFundsMethodologyLink() {
   );
 }
 
+/** The OCHA humanitarian pooled funds page footer: OCHA Data Hub data. */
+export function OchaFundsMethodologyLink() {
+  return (
+    <PageMethodologyLink
+      href="/about/#ocha-pooled-funds-methodology"
+      faq={PAGES["system-pooled-funds-ocha"].faq}
+      sources="This page uses data from the OCHA Pooled Funds Data Hub."
+    />
+  );
+}
+
 function SourceLink({
   href,
   children,

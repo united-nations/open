@@ -14,6 +14,7 @@ type RelatedGroup = {
 
 const organizations = "/system/organizations";
 const pooledFunds = "/system/pooled-funds";
+const ochaFunds = `${pooledFunds}/ocha`;
 const contributors = SYSTEM_CONTRIBUTORS_PATH;
 const assessments = SYSTEM_ASSESSMENTS_PATH;
 const overview = "/secretariat";
@@ -52,6 +53,9 @@ const relatedPages: Record<string, readonly RelatedGroup[]> = {
     },
   ],
   [pooledFunds]: [
+    { heading: "The wider UN System", links: [organizations, contributors] },
+  ],
+  [ochaFunds]: [
     { heading: "The wider UN System", links: [organizations, contributors] },
   ],
   [overview]: [

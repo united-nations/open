@@ -46,6 +46,10 @@ export const PAGES = {
     path: "/system/pooled-funds",
     faq: ["pooled-funds-not-additive"],
   },
+  "system-pooled-funds-ocha": {
+    path: "/system/pooled-funds/ocha",
+    faq: ["pooled-funds-not-additive"],
+  },
   "secretariat-overview": {
     path: "/secretariat",
     faq: [
