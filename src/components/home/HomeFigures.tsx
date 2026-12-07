@@ -4,93 +4,71 @@ import { isRouteEnabled } from "@/lib/navigation";
 import { srcAttrs } from "@/lib/sources/attrs";
 import type { HomeData, HomeFigure } from "./home-data";
 
-export interface HomeFact {
-  key: string;
+export interface HomeMoney {
   shown: string;
   label: string;
   /** The money figure links to its page and carries its source. */
-  figure?: HomeFigure;
-  href?: string;
+  figure: HomeFigure;
+  href: string;
 }
 
-/** The facts of each box: money and size, in the same style. The two money
+export interface BoxFacts {
+  money: HomeMoney;
+  /** The size of the box, written into its description. */
+  count: string;
+}
+
+/** The facts of each box: its expenditure and its size. The two money
  * figures overlap (D13): never add them. */
 export function boxFacts(data: HomeData): {
-  system: HomeFact[];
-  secretariat: HomeFact[];
+  system: BoxFacts;
+  secretariat: BoxFacts;
 } {
   return {
-    system: [
-      {
-        key: "money",
+    system: {
+      money: {
         shown: formatBudget(data.system.value),
         label: `expenditure in ${data.system.year}`,
         figure: data.system,
         href: `/system/organizations/?year=${data.system.year}`,
       },
-      {
-        key: "count",
-        shown: String(data.system.organizations),
-        label: "organizations",
-      },
-    ],
-    secretariat: [
-      {
-        key: "money",
+      count: `${data.system.organizations} organizations`,
+    },
+    secretariat: {
+      money: {
         shown: formatBudget(data.secretariat.value),
         label: `expenditure in ${data.secretariat.year}`,
         figure: data.secretariat,
         href: `/secretariat/?year=${data.secretariat.year}`,
       },
-      {
-        key: "count",
-        shown: String(data.secretariat.entities),
-        label: "entities",
-      },
-    ],
+      count: `${data.secretariat.entities} entities`,
+    },
   };
 }
 
-/** A row of equal facts: a light number over a small label, divided by a rule. */
-export function HomeFacts({ facts }: { facts: readonly HomeFact[] }) {
+/** The headline figure of a box: a large light number with its label. */
+export function HomeMoneyFigure({ money }: { money: HomeMoney }) {
+  const number = (
+    <span
+      {...srcAttrs("data", money.figure.from, money.figure.note)}
+      className="text-3xl font-light tracking-tight text-gray-900 tabular-nums"
+    >
+      {money.shown}
+    </span>
+  );
   return (
-    <dl className="flex flex-wrap gap-x-6 gap-y-3">
-      {facts.map((fact, index) => {
-        const number = (
-          <span
-            {...(fact.figure
-              ? srcAttrs("data", fact.figure.from, fact.figure.note)
-              : {})}
-            className="text-3xl font-light tracking-tight text-gray-900 tabular-nums"
-          >
-            {fact.shown}
-          </span>
-        );
-        return (
-          <div
-            key={fact.key}
-            className={
-              index > 0
-                ? "flex flex-col gap-0.5 border-l border-gray-300 pl-6"
-                : "flex flex-col gap-0.5"
-            }
-          >
-            <dt className="order-2 text-sm text-gray-600">{fact.label}</dt>
-            <dd className="order-1">
-              {fact.href && isRouteEnabled(fact.href.split("?")[0]) ? (
-                <Link
-                  href={fact.href}
-                  className="decoration-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue"
-                >
-                  {number}
-                </Link>
-              ) : (
-                number
-              )}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
+    <p className="flex flex-wrap items-baseline gap-x-2">
+      {isRouteEnabled(money.href.split("?")[0]) ? (
+        <Link
+          href={money.href}
+          className="decoration-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue"
+        >
+          {number}
+        </Link>
+      ) : (
+        number
+      )}
+      <span className="text-sm text-gray-600">{money.label}</span>
+    </p>
   );
 }
