@@ -17,7 +17,7 @@ import {
   FinancialPanelRankedRow,
   FinancialPanelTotalRow,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { SidebarControls } from "@/components/SidebarControls";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
@@ -35,10 +35,11 @@ import {
 } from "@/lib/functions";
 import { formatBudget } from "@/lib/entities";
 import { splitPanelYear } from "@/lib/panelHistory";
+import { useGlobalYear } from "@/lib/globalYear";
 
 export function FunctionsChart() {
   const { data, error } = useFunctionExpenses();
-  const [year, setYear] = useState<number | null>(null);
+  const year = useGlobalYear();
   const [pending, setSelected] = useDeepLink({
     hashPrefix: "function",
     onNavigateAway: (): void => setSelected(null),
@@ -61,13 +62,32 @@ export function FunctionsChart() {
           : "Loading expenditure by function…"}
       </div>
     );
-  const requestedYear = link
-    ? (link.year ??
-      Number(new URLSearchParams(window.location.search).get("year")))
-    : null;
-  const row =
-    data.data.find((item) => item.year === (year ?? requestedYear)) ??
+  const row = data.data.find((item) => item.year === year);
+  // A year in the panel link opens the panel in that year.
+  const panelYear = link?.year ?? year;
+  const panelRow =
+    data.data.find((item) => item.year === panelYear) ??
     data.data[data.data.length - 1];
+  const sidebar = selected && (
+    <FunctionSidebar
+      key={selected}
+      functionKey={selected}
+      initialYear={panelRow.year}
+      data={data}
+      onClose={close}
+    />
+  );
+  if (!row)
+    return (
+      <>
+        <YearNotice
+          year={year}
+          years={data.meta.years}
+          what="Function expenditure data"
+        />
+        {sidebar}
+      </>
+    );
   return (
     <>
       {row.year < data.meta.classificationStartYear && (
@@ -124,13 +144,6 @@ export function FunctionsChart() {
         ]}
         formatValue={formatBudget}
         formatAccessibleValue={formatBudget}
-        yearControl={
-          <YearSlider
-            years={data.meta.years}
-            selectedYear={row.year}
-            onChange={setYear}
-          />
-        }
         renderTooltip={({ row: group, leaf }) => (
           <FinancialTooltip
             title={leaf.label}
@@ -140,15 +153,7 @@ export function FunctionsChart() {
           />
         )}
       />
-      {selected && (
-        <FunctionSidebar
-          key={selected}
-          functionKey={selected}
-          initialYear={row.year}
-          data={data}
-          onClose={close}
-        />
-      )}
+      {sidebar}
     </>
   );
 }

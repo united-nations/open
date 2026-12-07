@@ -17,19 +17,13 @@ import {
   type GroupedTreemapRow,
   type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useState,
-} from "react";
-import { yearFromSearch } from "@/lib/yearParam";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
 import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
 import type { ReactNode } from "react";
 import { EntitySidebar } from "@/components/EntitySidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import {
   clearSidebarHash,
@@ -155,28 +149,14 @@ export function EntitiesTreemap({
     null,
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentYear, setCurrentYear] = useState(
-    yearRanges.entitySpending.default,
-  );
+  const currentYear = useGlobalYear();
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "entity",
     onNavigateAway: () => setSelectedEntity(null),
   });
 
-  const currentYears = Array.from(
-    new Set([...spendingYears, ...revenueYears]),
-  ).sort((a, b) => a - b);
-
-  // ?year= (the home figure links with ?year=2024). A layout effect runs
-  // before the browser paints, so the page does not show the default year
-  // first. The static HTML has the default, so reading during render would
-  // not hydrate.
-  // ?group= zooms the chart into one group (read before paint, like ?year=).
+  // ?group= zooms the chart into one group (read before paint).
   const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
-  useLayoutEffect(() => {
-    const linkedYear = yearFromSearch(window.location.search, spendingYears);
-    if (linkedYear !== undefined) setCurrentYear(linkedYear);
-  }, [spendingYears]);
 
   useEffect(() => {
     fetch(`${basePath}/data/entities.json`)
@@ -338,12 +318,10 @@ export function EntitiesTreemap({
     let currentRequest = true;
     const timer = window.setTimeout(async () => {
       const [requestedEntity, linkedYear] = pendingDeepLink.split("@");
-      const requestedYear = Number(
-        linkedYear ?? new URLSearchParams(window.location.search).get("year"),
-      );
+      const requestedYear = Number(linkedYear);
       if (yearRanges.entitySpending.years.includes(requestedYear)) {
         if (currentYear !== requestedYear) {
-          setCurrentYear(requestedYear);
+          setGlobalYear(requestedYear, "replace");
           return;
         }
         if (loadedSpendingYear !== requestedYear) return;
@@ -552,13 +530,6 @@ export function EntitiesTreemap({
             </div>
           </div>
         }
-        yearControl={
-          <YearSlider
-            years={currentYears}
-            selectedYear={currentYear}
-            onChange={setCurrentYear}
-          />
-        }
         leadingControls={
           <>
             {overviewControl}
@@ -653,14 +624,22 @@ export function EntitiesTreemap({
           <EntityTooltip context={context} showRevenue={showRevenue} />
         )}
         emptyContent={
-          <div className="flex h-full items-center justify-center text-lg text-gray-500">
-            {loadError ||
-              (!dataAvailable
-                ? `No ${showRevenue ? "revenue" : "expenditure"} data available for ${currentYear}.`
-                : !dataReady
+          !dataAvailable ? (
+            <div className="flex h-full items-center justify-center px-4">
+              <YearNotice
+                year={currentYear}
+                years={showRevenue ? revenueYears : spendingYears}
+                what={showRevenue ? "Revenue data" : "Expenditure data"}
+              />
+            </div>
+          ) : (
+            <div className="flex h-full items-center justify-center text-lg text-gray-500">
+              {loadError ||
+                (!dataReady
                   ? "Loading data…"
                   : "No entities match the selected filters")}
-          </div>
+            </div>
+          )
         }
       />
 

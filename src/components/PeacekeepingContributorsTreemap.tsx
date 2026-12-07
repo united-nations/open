@@ -15,7 +15,12 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PeacekeepingContributorSidebar } from "@/components/PeacekeepingContributorSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import {
+  peacekeepingCalendarYear,
+  peacekeepingKey,
+  useGlobalYear,
+} from "@/lib/globalYear";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -33,10 +38,6 @@ import { PEACEKEEPING_ASSESSMENT_COLOR } from "@/lib/peacekeepingBudget";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const currency = sharedFormatBudget;
-
-function cycleLabel(year: number): string {
-  return `${year}/${String(year + 1).slice(-2)}`;
-}
 
 function matchesQuery(name: string, query: string): boolean {
   return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
@@ -85,7 +86,10 @@ function ContributorTooltip({
 
 export function PeacekeepingContributorsTreemap() {
   const years = useYearRanges().peacekeepingContributors;
-  const [year, setYear] = useState(years.default);
+  // The global calendar year selects the cycle that ends in it.
+  const calendarYear = useGlobalYear();
+  const year = peacekeepingKey(calendarYear);
+  const hasYear = years.years.includes(year);
   const [query, setQuery] = useState("");
   const [data, setData] = useState<PeacekeepingContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
@@ -99,6 +103,7 @@ export function PeacekeepingContributorsTreemap() {
   });
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/peacekeeping-contributors-${year}.json`, {
       signal: controller.signal,
@@ -122,7 +127,7 @@ export function PeacekeepingContributorsTreemap() {
         });
       });
     return () => controller.abort();
-  }, [year]);
+  }, [year, hasYear]);
 
   const current = data;
   const error = loadError?.year === year ? loadError.message : null;
@@ -199,6 +204,15 @@ export function PeacekeepingContributorsTreemap() {
     .filter((contributor) => matchesQuery(contributor.name, query))
     .reduce((sum, contributor) => sum + contributor.net_assessment, 0);
 
+  if (!hasYear)
+    return (
+      <YearNotice
+        year={calendarYear}
+        years={years.years.map(peacekeepingCalendarYear)}
+        kind="peacekeeping"
+        what="Peacekeeping assessment data"
+      />
+    );
   return (
     <div className="relative w-full">
       <DelayedChartLoading
@@ -213,14 +227,6 @@ export function PeacekeepingContributorsTreemap() {
             PeacekeepingContributor,
             never
           >
-            yearControl={
-              <YearSlider
-                years={years.years}
-                selectedYear={year}
-                onChange={setYear}
-                formatLabel={cycleLabel}
-              />
-            }
             controls={undefined}
             showRowLabels={false}
             selectedId={selectedName}

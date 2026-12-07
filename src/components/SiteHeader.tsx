@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { HeaderSearchButton } from "@/components/search/SearchTriggers";
 import { FEATURES } from "@/lib/featureFlags";
+import { useCarriedQuery } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -46,6 +47,10 @@ export function SiteHeader() {
     };
   }, []);
   const pathname = usePathname();
+  // The two data sections keep the year and stage the reader set.
+  const carried = useCarriedQuery();
+  const sectionHref = (href: string) =>
+    withBase(href === "/about" ? href : `${href}${carried}`);
   const activePath = pathname.replace(/\/$/, "") || "/";
   const activeItem = navItems.find(
     (item) =>
@@ -70,9 +75,9 @@ export function SiteHeader() {
         homeLabel="Open UN home"
         navItems={(FEATURES.portal ? navItems : []).map((item) => ({
           ...item,
-          href: withBase(item.href),
+          href: sectionHref(item.href),
         }))}
-        activeHref={activeItem ? withBase(activeItem.href) : undefined}
+        activeHref={activeItem ? sectionHref(activeItem.href) : undefined}
         mobileMenuLabel="Open navigation menu"
         emblemPlacement="outboard"
         transparency="low"

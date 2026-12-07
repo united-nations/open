@@ -11,7 +11,6 @@ import {
 import { clearSidebarHash } from "@/hooks/useDeepLink";
 import { loadStaticData } from "@/lib/data";
 import { SHOW_STAFF } from "@/lib/featureFlags";
-import { useYearRanges } from "@/lib/useYearRanges";
 import type { Entity } from "@/types";
 
 const emptyMetadata: Entity[] = [];
@@ -27,13 +26,6 @@ export function LocationsMap() {
   const [expenditureQuery, setExpenditureQuery] = useState("");
   const [staffQuery, setStaffQuery] = useState("");
   const container = useRef<HTMLDivElement>(null);
-  const yearRanges = useYearRanges();
-  const [expenditureYear, setExpenditureYear] = useState(
-    yearRanges.geographicExpenses.default,
-  );
-  const [staffYear, setStaffYear] = useState(
-    yearRanges.personnel?.default ?? 0,
-  );
 
   useEffect(() => {
     let active = true;
@@ -118,8 +110,6 @@ export function LocationsMap() {
           entityMetadata={metadata ?? emptyMetadata}
           entityFilter={expenditureOrg}
           setEntityFilter={setExpenditureOrg}
-          selectedYear={expenditureYear}
-          setSelectedYear={setExpenditureYear}
         />
       </div>
       {SHOW_STAFF && (
@@ -131,8 +121,6 @@ export function LocationsMap() {
             query={staffQuery}
             onQueryChange={setStaffQuery}
             metadata={metadata}
-            year={staffYear}
-            onYearChange={setStaffYear}
             organization={staffOrg}
             onOrganizationChange={setStaffOrg}
           />

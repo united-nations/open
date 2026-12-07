@@ -39,7 +39,6 @@ export function PersonnelMap({
   onQueryChange,
   organizationControl,
   organizationCodes,
-  yearControl,
   onOpen,
 }: {
   data: PersonnelData | null;
@@ -53,7 +52,6 @@ export function PersonnelMap({
   onQueryChange: (query: string) => void;
   organizationControl: ReactNode;
   organizationCodes?: readonly string[];
-  yearControl: ReactNode;
   onOpen: (iso3: string) => void;
 }) {
   const mapHeight = useViewportMapHeight(650);
@@ -137,7 +135,6 @@ export function PersonnelMap({
         header={
           <ChartHeader
             controls={controls}
-            yearControl={yearControl}
             search={
               <div
                 className="w-full sm:w-48"

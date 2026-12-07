@@ -29,7 +29,7 @@ import React, {
 } from "react";
 import SDGModal from "./SDGModal";
 import { RankedDetailList } from "@/components/RankedDetailList";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import {
   useDeepLink,
   replaceToSidebar,
@@ -43,7 +43,8 @@ import {
 } from "@/components/ui/tooltip";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatBudget } from "@/lib/entities";
-import { useYearRanges, generateYearRange } from "@/lib/useYearRanges";
+import { useYearRanges } from "@/lib/useYearRanges";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import {
   SDG,
   SDGExpensesData,
@@ -169,10 +170,7 @@ export default function SDGsGrid({
   treemapOnly?: boolean;
 }) {
   const yearRanges = useYearRanges();
-  const SDG_YEARS = generateYearRange(
-    yearRanges.sdgExpenses.min,
-    yearRanges.sdgExpenses.max,
-  );
+  const SDG_YEARS = yearRanges.sdgExpenses.years;
 
   const [sdgs, setSdgs] = useState<SDG[]>([]);
   const [selectedSDG, setSelectedSDG] = useState<SDG | null>(null);
@@ -189,9 +187,8 @@ export default function SDGsGrid({
   );
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [loadedYear, setLoadedYear] = useState<number | null>(null);
-  const [selectedYear, setSelectedYear] = useState<number>(
-    yearRanges.sdgExpenses.default,
-  );
+  const selectedYear = useGlobalYear();
+  const hasYearData = SDG_YEARS.includes(selectedYear);
 
   // Derive the immediate phase; only the delayed transition needs state.
   const [settledSpending, setSettledSpending] = useState(treemapOnly);
@@ -248,12 +245,10 @@ export default function SDGsGrid({
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (pendingDeepLink !== null && sdgs.length > 0) {
-        const requestedYear =
-          pendingDeepLink.year ??
-          Number(new URLSearchParams(window.location.search).get("year"));
-        if (yearRanges.sdgExpenses.years.includes(requestedYear)) {
+        const requestedYear = pendingDeepLink.year ?? selectedYear;
+        if (SDG_YEARS.includes(requestedYear)) {
           if (selectedYear !== requestedYear) {
-            setSelectedYear(requestedYear);
+            setGlobalYear(requestedYear, "replace");
             return;
           }
           if (loadedYear !== requestedYear) return;
@@ -270,7 +265,7 @@ export default function SDGsGrid({
     setPendingDeepLink,
     selectedYear,
     loadedYear,
-    yearRanges.sdgExpenses.years,
+    SDG_YEARS,
   ]);
 
   useEffect(() => {
@@ -280,6 +275,7 @@ export default function SDGsGrid({
   }, []);
 
   useEffect(() => {
+    if (!hasYearData) return;
     let cancelled = false;
     fetch(`${basePath}/data/sdg-expenses-${selectedYear}.json`)
       .then((res) => res.json())
@@ -291,7 +287,7 @@ export default function SDGsGrid({
     return () => {
       cancelled = true;
     };
-  }, [selectedYear]);
+  }, [hasYearData, selectedYear]);
 
   const searchTerm = searchQuery.toLowerCase().trim();
 
@@ -398,7 +394,7 @@ export default function SDGsGrid({
     const observer = new ResizeObserver(update);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [visibleSDGData.length, showList]);
+  }, [visibleSDGData.length, showList, hasYearData]);
 
   const allocatedItems = items.filter((item) => Number(item.name) > 0);
   const remainderItems = items.filter((item) => Number(item.name) <= 0);
@@ -461,18 +457,38 @@ export default function SDGsGrid({
     />
   );
 
+  const modal = selectedSDG && (
+    <SDGModal
+      key={selectedSDG.number}
+      sdg={selectedSDG}
+      onClose={() => {
+        setSelectedSDG(null);
+        clearSidebarHash();
+      }}
+      color={getSDGColor(selectedSDG.number)}
+      entityExpenses={
+        loadedYear === selectedYear
+          ? expensesData?.[getSDGKey(selectedSDG.number)]?.entities
+          : undefined
+      }
+      initialYear={selectedYear}
+    />
+  );
+
+  if (!hasYearData)
+    return (
+      <YearNotice
+        year={selectedYear}
+        years={SDG_YEARS}
+        what="Goals expenditure data"
+      />
+    );
+
   if (visibleSDGData.length === 0) {
     return (
       <>
         <div className="mb-3">
           <ChartHeader
-            yearControl={
-              <YearSlider
-                years={SDG_YEARS}
-                selectedYear={selectedYear}
-                onChange={setSelectedYear}
-              />
-            }
             controls={viewControl}
             search={
               <ChartSearchInput
@@ -509,13 +525,6 @@ export default function SDGsGrid({
         className="relative"
         header={
           <ChartHeader
-            yearControl={
-              <YearSlider
-                years={SDG_YEARS}
-                selectedYear={selectedYear}
-                onChange={setSelectedYear}
-              />
-            }
             controls={viewControl}
             search={
               <ChartSearchInput
@@ -774,23 +783,7 @@ export default function SDGsGrid({
         )}
       </ChartFrame>
 
-      {selectedSDG && (
-        <SDGModal
-          key={selectedSDG.number}
-          sdg={selectedSDG}
-          onClose={() => {
-            setSelectedSDG(null);
-            clearSidebarHash();
-          }}
-          color={getSDGColor(selectedSDG.number)}
-          entityExpenses={
-            loadedYear === selectedYear
-              ? expensesData?.[getSDGKey(selectedSDG.number)]?.entities
-              : undefined
-          }
-          initialYear={selectedYear}
-        />
-      )}
+      {modal}
     </>
   );
 }

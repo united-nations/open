@@ -15,7 +15,8 @@ import { RankedDetailList } from "@/components/RankedDetailList";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { HierarchicalMultiSelect } from "@/components/ui/hierarchical-multi-select";
 import { TREND_CHART_HEIGHT } from "@/components/charts/trendLayout";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import {
   RegularBudgetOutstandingTrendsChart,
   outstandingMetricRows,
@@ -58,7 +59,8 @@ export function RegularBudgetOutstandingView({
   const { rows, error } = useRegularBudgetOutstanding();
   const range = useYearRanges().regularBudgetOutstanding;
   const assessmentYears = useYearRanges().regularBudgetContributors.years;
-  const [year, setYear] = useState(range.default);
+  const year = useGlobalYear();
+  const hasYear = range.years.includes(year);
   const [view, setView] = useState("treemap");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<string>>(() => new Set(["all"]));
@@ -148,7 +150,9 @@ export function RegularBudgetOutstandingView({
         {error}
       </section>
     );
-  if (!rows || !snapshot)
+  if (rows && hasYear && !snapshot)
+    throw new Error(`Outstanding contributions: no snapshot for ${year}`);
+  if (!rows)
     return (
       <section className="mt-12" role="status">
         Loading outstanding contributions…
@@ -173,7 +177,7 @@ export function RegularBudgetOutstandingView({
           value: row.amount,
           color: "var(--color-au-chico)",
           data: row,
-          accessibleDescription: `${percent(row.share)} of reported total. Autumn snapshot ${snapshot.meta.as_of}`,
+          accessibleDescription: `${percent(row.share)} of reported total. Autumn snapshot ${snapshot?.meta.as_of}`,
           onActivate: () => onSelect(row.name, year),
         },
       ],
@@ -249,204 +253,214 @@ export function RegularBudgetOutstandingView({
           arrears, after partial payments and credits. Annual autumn snapshots.
         </p>
       </div>
-      <ChartFrame
-        header={
-          <div
-            className="flex flex-wrap items-center gap-4"
-            data-outstanding-controls
-          >
-            <SegmentedControl
-              label="Outstanding contributions display"
-              options={[
-                { value: "treemap", label: "Chart" },
-                { value: "table", label: "Table" },
-                { value: "list", label: "List" },
-              ]}
-              value={view}
-              onValueChange={setView}
-            />
-            <div className="flex flex-wrap items-center gap-2">
-              <YearSlider
-                years={range.years}
-                selectedYear={year}
-                onChange={setYear}
-              />
-              <span
-                className="text-sm whitespace-nowrap text-gray-600"
-                title={date(snapshot.meta.as_of)}
-              >
-                {new Intl.DateTimeFormat("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  timeZone: "UTC",
-                }).format(new Date(`${snapshot.meta.as_of}T00:00:00Z`))}
-              </span>
-            </div>
-            <div className="w-full sm:w-56">
-              <SearchInput
-                variant="border-bottom"
-                aria-label="Search Member States"
-                placeholder="Search Member States..."
-                value={query}
-                onChange={(event) => setQuery(event.currentTarget.value)}
-                showClear
-                onClear={() => setQuery("")}
-              />
-            </div>
-            <dl
-              className="ml-auto flex items-center gap-6 text-right"
-              data-outstanding-summary
+      {!snapshot ? (
+        <YearNotice
+          year={year}
+          years={range.years}
+          what="Outstanding contributions data"
+        />
+      ) : (
+        <ChartFrame
+          header={
+            <div
+              className="flex flex-wrap items-center gap-4"
+              data-outstanding-controls
             >
-              <div>
-                <dt className="text-sm text-gray-600">Member States</dt>
-                <dd className="text-2xl font-medium">
-                  {tableRows.filter((row) => row.amount > 0).length}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm text-gray-600">
-                  {query.trim()
-                    ? "Matching outstanding balance"
-                    : "Reported total"}
-                </dt>
-                <dd className="text-2xl font-medium">
-                  {query.trim()
-                    ? money(tableRows.reduce((sum, row) => sum + row.amount, 0))
-                    : formatReportedOutstandingTotal(snapshot)}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        }
-      >
-        {view === "treemap" ? (
-          <GroupedTreemap<
-            string,
-            never,
-            RegularBudgetOutstandingContributor,
-            never
-          >
-            rows={treemapRows}
-            plotClassName="h-[460px] sm:h-[560px]"
-            showLeafValues
-            totalLabel="Outstanding"
-            formatValue={money}
-            formatAccessibleValue={money}
-            hideHeader
-            hideList
-            showRowLabels={false}
-            layout={{ rowGap: 2, leafGap: 2 }}
-            renderTooltip={({ leaf }) =>
-              leaf.data ? (
-                <FinancialTooltip
-                  title={leaf.data.name}
-                  total={{
-                    label: "Outstanding contributions",
-                    value: money(leaf.data.outstanding_amount),
-                  }}
-                  rows={outstandingMetricRows(
-                    snapshot,
-                    previous,
-                    [leaf.data.name],
-                    assessments,
-                    true,
-                    true,
-                  )}
-                  notes={`At ${date(snapshot.meta.as_of)}; includes previous years’ arrears.`}
-                  actionHint="Click to explore details"
-                />
-              ) : null
-            }
-            emptyContent={
-              <p className="p-6 text-sm text-gray-600">
-                No positive outstanding balances match this search. Use the
-                table to see zero balances.
-              </p>
-            }
-          />
-        ) : view === "list" ? (
-          <RankedDetailList
-            label="Outstanding balances by Member State"
-            items={tableRows.map((row) => ({
-              id: row.name,
-              label: row.name,
-              amount: row.amount,
-              value: money(row.amount),
-              color: "var(--color-au-chico)",
-              onOpen: () => onSelect(row.name, year),
-            }))}
-          />
-        ) : (
-          <div className="overflow-x-auto rounded border border-gray-200">
-            <table
-              className="block w-full min-w-[60rem] text-sm"
-              data-outstanding-table
-            >
-              <caption className="sr-only">
-                Outstanding contributions at {date(snapshot.meta.as_of)}.
-                Includes previous years’ arrears; balance relative to assessment
-                can exceed 100%.
-              </caption>
-              <thead className="block overflow-y-hidden bg-gray-50 [scrollbar-gutter:stable]">
-                <tr
-                  className="grid"
-                  style={{ gridTemplateColumns: TABLE_COLUMNS }}
+              <SegmentedControl
+                label="Outstanding contributions display"
+                options={[
+                  { value: "treemap", label: "Chart" },
+                  { value: "table", label: "Table" },
+                  { value: "list", label: "List" },
+                ]}
+                value={view}
+                onValueChange={setView}
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="text-sm whitespace-nowrap text-gray-600"
+                  title={date(snapshot.meta.as_of)}
                 >
-                  {sortColumn("name", "Member State")}
-                  {sortColumn("amount", "Outstanding")}
-                  {sortColumn("share", "Share of reported total")}
-                  {sortColumn("relative", "Balance / assessment (%)")}
-                  {sortColumn("change", "Change ($)")}
-                  {sortColumn("percent", "Change (%)")}
-                </tr>
-              </thead>
-              <tbody className="block max-h-[560px] overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable]">
-                {tableRows.map((row) => (
+                  {new Intl.DateTimeFormat("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  }).format(new Date(`${snapshot.meta.as_of}T00:00:00Z`))}
+                </span>
+              </div>
+              <div className="w-full sm:w-56">
+                <SearchInput
+                  variant="border-bottom"
+                  aria-label="Search Member States"
+                  placeholder="Search Member States..."
+                  value={query}
+                  onChange={(event) => setQuery(event.currentTarget.value)}
+                  showClear
+                  onClear={() => setQuery("")}
+                />
+              </div>
+              <dl
+                className="ml-auto flex items-center gap-6 text-right"
+                data-outstanding-summary
+              >
+                <div>
+                  <dt className="text-sm text-gray-600">Member States</dt>
+                  <dd className="text-2xl font-medium">
+                    {tableRows.filter((row) => row.amount > 0).length}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-gray-600">
+                    {query.trim()
+                      ? "Matching outstanding balance"
+                      : "Reported total"}
+                  </dt>
+                  <dd className="text-2xl font-medium">
+                    {query.trim()
+                      ? money(
+                          tableRows.reduce((sum, row) => sum + row.amount, 0),
+                        )
+                      : formatReportedOutstandingTotal(snapshot)}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          }
+        >
+          {view === "treemap" ? (
+            <GroupedTreemap<
+              string,
+              never,
+              RegularBudgetOutstandingContributor,
+              never
+            >
+              rows={treemapRows}
+              plotClassName="h-[460px] sm:h-[560px]"
+              showLeafValues
+              totalLabel="Outstanding"
+              formatValue={money}
+              formatAccessibleValue={money}
+              hideHeader
+              hideList
+              showRowLabels={false}
+              layout={{ rowGap: 2, leafGap: 2 }}
+              renderTooltip={({ leaf }) =>
+                leaf.data ? (
+                  <FinancialTooltip
+                    title={leaf.data.name}
+                    total={{
+                      label: "Outstanding contributions",
+                      value: money(leaf.data.outstanding_amount),
+                    }}
+                    rows={outstandingMetricRows(
+                      snapshot,
+                      previous,
+                      [leaf.data.name],
+                      assessments,
+                      true,
+                      true,
+                    )}
+                    notes={`At ${date(snapshot.meta.as_of)}; includes previous years’ arrears.`}
+                    actionHint="Click to explore details"
+                  />
+                ) : null
+              }
+              emptyContent={
+                <p className="p-6 text-sm text-gray-600">
+                  No positive outstanding balances match this search. Use the
+                  table to see zero balances.
+                </p>
+              }
+            />
+          ) : view === "list" ? (
+            <RankedDetailList
+              label="Outstanding balances by Member State"
+              items={tableRows.map((row) => ({
+                id: row.name,
+                label: row.name,
+                amount: row.amount,
+                value: money(row.amount),
+                color: "var(--color-au-chico)",
+                onOpen: () => onSelect(row.name, year),
+              }))}
+            />
+          ) : (
+            <div className="overflow-x-auto rounded border border-gray-200">
+              <table
+                className="block w-full min-w-[60rem] text-sm"
+                data-outstanding-table
+              >
+                <caption className="sr-only">
+                  Outstanding contributions at {date(snapshot.meta.as_of)}.
+                  Includes previous years’ arrears; balance relative to
+                  assessment can exceed 100%.
+                </caption>
+                <thead className="block overflow-y-hidden bg-gray-50 [scrollbar-gutter:stable]">
                   <tr
-                    key={row.name}
-                    className="grid border-t border-gray-100"
+                    className="grid"
                     style={{ gridTemplateColumns: TABLE_COLUMNS }}
                   >
-                    <th scope="row" className="px-3 py-2 text-left font-normal">
-                      <button
-                        type="button"
-                        className="text-left text-un-blue hover:underline"
-                        onClick={() => onSelect(row.name, year)}
-                      >
-                        {row.name}
-                      </button>
-                    </th>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {money(row.amount)}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {percent(row.share)}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {percent(row.relative)}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {row.change === null
-                        ? "Unavailable"
-                        : `${row.change > 0 ? "+" : ""}${money(row.change)}`}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {row.newBalance
-                        ? "New balance"
-                        : row.percent === null && row.change === 0
-                          ? "–"
-                          : percent(row.percent, true)}
-                    </td>
+                    {sortColumn("name", "Member State")}
+                    {sortColumn("amount", "Outstanding")}
+                    {sortColumn("share", "Share of reported total")}
+                    {sortColumn("relative", "Balance / assessment (%)")}
+                    {sortColumn("change", "Change ($)")}
+                    {sortColumn("percent", "Change (%)")}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            {!tableRows.length && (
-              <p className="p-4 text-sm">No Member States match this search.</p>
-            )}
-          </div>
-        )}
-      </ChartFrame>
+                </thead>
+                <tbody className="block max-h-[560px] overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable]">
+                  {tableRows.map((row) => (
+                    <tr
+                      key={row.name}
+                      className="grid border-t border-gray-100"
+                      style={{ gridTemplateColumns: TABLE_COLUMNS }}
+                    >
+                      <th
+                        scope="row"
+                        className="px-3 py-2 text-left font-normal"
+                      >
+                        <button
+                          type="button"
+                          className="text-left text-un-blue hover:underline"
+                          onClick={() => onSelect(row.name, year)}
+                        >
+                          {row.name}
+                        </button>
+                      </th>
+                      <td className="px-3 py-2 text-right tabular-nums">
+                        {money(row.amount)}
+                      </td>
+                      <td className="px-3 py-2 text-right tabular-nums">
+                        {percent(row.share)}
+                      </td>
+                      <td className="px-3 py-2 text-right tabular-nums">
+                        {percent(row.relative)}
+                      </td>
+                      <td className="px-3 py-2 text-right tabular-nums">
+                        {row.change === null
+                          ? "Unavailable"
+                          : `${row.change > 0 ? "+" : ""}${money(row.change)}`}
+                      </td>
+                      <td className="px-3 py-2 text-right tabular-nums">
+                        {row.newBalance
+                          ? "New balance"
+                          : row.percent === null && row.change === 0
+                            ? "–"
+                            : percent(row.percent, true)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!tableRows.length && (
+                <p className="p-4 text-sm">
+                  No Member States match this search.
+                </p>
+              )}
+            </div>
+          )}
+        </ChartFrame>
+      )}
       <div
         className={`grid grid-cols-1 gap-8 pt-4 lg:gap-6 ${SHOW_REGULAR_BUDGET_OUTSTANDING_ESTIMATE ? "lg:grid-cols-2" : ""}`}
       >
@@ -460,7 +474,17 @@ export function RegularBudgetOutstandingView({
                 id: "all",
                 label: "All Member States",
                 bgColor: "bg-au-chico",
-                children: snapshot.contributors.map((row) => row.name),
+                // Without a snapshot for the year: every Member State
+                // with a reported balance in any year.
+                children: snapshot
+                  ? snapshot.contributors.map((row) => row.name)
+                  : [
+                      ...new Set(
+                        rows.flatMap((row) =>
+                          row.contributors.map((item) => item.name),
+                        ),
+                      ),
+                    ].sort((a, b) => a.localeCompare(b)),
               },
             ]}
             selected={selected}

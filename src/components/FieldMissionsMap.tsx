@@ -19,7 +19,8 @@ import {
   useDeepLink,
 } from "@/hooks/useDeepLink";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -86,7 +87,7 @@ export function FieldMissionsMap({
 }) {
   const mapHeight = useViewportMapHeight(520);
   const years = useYearRanges().secretariatOverview;
-  const [chartYear, setYear] = useState(years.default);
+  const globalYear = useGlobalYear();
   const [showList, setShowList] = useState(false);
   const [query, setQuery] = useState("");
   const [missionLink, setMissionLink] = useDeepLink({
@@ -95,9 +96,11 @@ export function FieldMissionsMap({
   const [selectedMission, linkedYear] = missionLink?.split("@") ?? [];
   const year = years.years.includes(Number(linkedYear))
     ? Number(linkedYear)
-    : chartYear;
+    : globalYear;
+  const hasYear = years.years.includes(year);
   const closeMission = () => {
-    setYear(year);
+    // A link with name@year showed that year: keep it after closing.
+    if (year !== globalYear) setGlobalYear(year, "replace");
     setMissionLink(null);
     clearSidebarHash();
   };
@@ -111,7 +114,11 @@ export function FieldMissionsMap({
     if (hasSelectedYear) navigateToSidebar("field-mission", `${code}@${year}`);
   };
   const [locationsError, setLocationsError] = useState<string | null>(null);
-  const [overviewError, setOverviewError] = useState<string | null>(null);
+  const [overviewFailure, setOverviewFailure] = useState<number | null>(null);
+  const overviewError =
+    overviewFailure === year
+      ? `Failed to load ${year} mission expenditure.`
+      : null;
 
   useEffect(() => {
     let active = true;
@@ -129,19 +136,19 @@ export function FieldMissionsMap({
   }, []);
 
   useEffect(() => {
+    if (!hasYear) return;
     let active = true;
     loadYearData<SecretariatOverviewData>("secretariat-overview", year)
       .then((data) => {
         if (active) setOverview(data);
       })
       .catch(() => {
-        if (active)
-          setOverviewError(`Failed to load ${year} mission expenditure.`);
+        if (active) setOverviewFailure(year);
       });
     return () => {
       active = false;
     };
-  }, [year]);
+  }, [year, hasYear]);
 
   const current = overview;
   const model = useMemo<FieldMissionModel | null>(() => {
@@ -162,6 +169,15 @@ export function FieldMissionsMap({
     return { ...financial, points };
   }, [current, entitiesData, kinds]);
 
+  if (!hasYear) {
+    return (
+      <YearNotice
+        year={year}
+        years={years.years}
+        what="Field mission expenditure data"
+      />
+    );
+  }
   if (!model || !entitiesData) {
     return (
       <div className="flex h-[36rem] items-center justify-center bg-gray-50 text-gray-500">
@@ -194,14 +210,6 @@ export function FieldMissionsMap({
           ]}
           value={showList ? "list" : "map"}
           onValueChange={(value) => setShowList(value === "list")}
-        />
-        <YearSlider
-          years={years.years}
-          selectedYear={year}
-          onChange={(nextYear) => {
-            setOverviewError(null);
-            setYear(nextYear);
-          }}
         />
         {showList && (
           <ChartSearchInput

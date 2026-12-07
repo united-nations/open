@@ -17,7 +17,8 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TrustFundContributorSidebar } from "@/components/TrustFundContributorSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -83,17 +84,10 @@ function ContributorTooltip({
   );
 }
 
-export function TrustFundContributorsTreemap({
-  selectedYear,
-  onYearChange,
-}: {
-  selectedYear?: number;
-  onYearChange?: (year: number) => void;
-}) {
+export function TrustFundContributorsTreemap() {
   const years = useYearRanges().trustFundContributors;
-  const [localYear, setLocalYear] = useState(years.default);
-  const year = selectedYear ?? localYear;
-  const setYear = onYearChange ?? setLocalYear;
+  const year = useGlobalYear();
+  const hasYear = years.years.includes(year);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [data, setData] = useState<TrustFundContributorsData | null>(null);
@@ -108,6 +102,7 @@ export function TrustFundContributorsTreemap({
   });
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/trust-fund-contributors-${year}.json`, {
       signal: controller.signal,
@@ -129,7 +124,7 @@ export function TrustFundContributorsTreemap({
         });
       });
     return () => controller.abort();
-  }, [year]);
+  }, [year, hasYear]);
 
   const current = data;
   const error = loadError?.year === year ? loadError.message : null;
@@ -220,6 +215,14 @@ export function TrustFundContributorsTreemap({
     0,
   );
 
+  if (!hasYear)
+    return (
+      <YearNotice
+        year={year}
+        years={years.years}
+        what="Trust fund contributor data"
+      />
+    );
   return (
     <div className="relative w-full">
       <DelayedChartLoading
@@ -229,13 +232,6 @@ export function TrustFundContributorsTreemap({
       {current && (
         <>
           <GroupedTreemap<ContributorGroup, string, ContributorTile, never>
-            yearControl={
-              <YearSlider
-                years={years.years}
-                selectedYear={year}
-                onChange={setYear}
-              />
-            }
             filterControls={
               <div
                 className="flex flex-wrap gap-2"

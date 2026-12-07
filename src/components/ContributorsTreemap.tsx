@@ -27,7 +27,7 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -52,7 +52,8 @@ import {
   getFinancingInstrumentLabel,
   getFinancingInstrumentColor,
 } from "@/lib/financingInstruments";
-import { generateYearRange, useYearRanges } from "@/lib/useYearRanges";
+import { useYearRanges } from "@/lib/useYearRanges";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const emptyMetadata: Entity[] = [];
@@ -166,7 +167,7 @@ function ContributorTooltip({
 
 export function ContributorsTreemap() {
   const yearRanges = useYearRanges();
-  const years = generateYearRange(yearRanges.donors.min, yearRanges.donors.max);
+  const years = yearRanges.donors.years;
   const [contributors, setContributors] = useState<Contributor[]>([]);
   const [selectedContributor, setSelectedContributor] =
     useState<Contributor | null>(null);
@@ -183,7 +184,8 @@ export function ContributorsTreemap() {
   const [selectedFunding, setSelectedFunding] = useState<string[]>(() =>
     CONTRIBUTION_TYPES.map(({ type }) => type),
   );
-  const [selectedYear, setSelectedYear] = useState(yearRanges.donors.default);
+  const selectedYear = useGlobalYear();
+  const hasYearData = years.includes(selectedYear);
   const [loadedYear, setLoadedYear] = useState<number | null>(null);
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "donor",
@@ -207,16 +209,15 @@ export function ContributorsTreemap() {
     if (!loading && pendingDeepLink && contributors.length > 0) {
       const { value: requestedName, year: hashYear } =
         splitPanelYear(pendingDeepLink);
-      const requestedYear =
-        hashYear ??
-        Number(new URLSearchParams(window.location.search).get("year"));
-      if (yearRanges.donors.years.includes(requestedYear)) {
-        if (selectedYear !== requestedYear) {
-          setSelectedYear(requestedYear);
-          return;
-        }
-        if (loadedYear !== requestedYear) return;
+      if (
+        hashYear !== undefined &&
+        years.includes(hashYear) &&
+        selectedYear !== hashYear
+      ) {
+        setGlobalYear(hashYear, "replace");
+        return;
       }
+      if (loadedYear !== selectedYear) return;
       const contributor = contributors.find(
         (candidate) => candidate.name === requestedName,
       );
@@ -230,10 +231,15 @@ export function ContributorsTreemap() {
     setPendingDeepLink,
     selectedYear,
     loadedYear,
-    yearRanges.donors.years,
+    years,
   ]);
 
   useEffect(() => {
+    if (!hasYearData) {
+      setContributors([]);
+      setLoading(false);
+      return;
+    }
     const controller = new AbortController();
     setLoading(true);
     fetch(`${basePath}/data/donors-${selectedYear}.json`, {
@@ -271,7 +277,7 @@ export function ContributorsTreemap() {
         setLoading(false);
       });
     return () => controller.abort();
-  }, [selectedYear]);
+  }, [hasYearData, selectedYear]);
 
   const open = useCallback(
     (contributor: Contributor) => {
@@ -482,6 +488,9 @@ export function ContributorsTreemap() {
   return (
     <div className="relative w-full" aria-busy={loading}>
       <DelayedChartLoading pending={loading} requestKey={selectedYear} />
+      {!hasYearData && (
+        <YearNotice year={selectedYear} years={years} what="Contributor data" />
+      )}
       {contributors.length > 0 && (
         <>
           <GroupedTreemap<ContributorRow, string, Contributor, string>
@@ -491,22 +500,15 @@ export function ContributorsTreemap() {
               minBandHeight: 28,
               rowGap: 3,
             }}
-            yearControl={
-              <>
-                <YearSlider
-                  years={years}
-                  selectedYear={selectedYear}
-                  onChange={setSelectedYear}
+            leadingControls={
+              !loadingMetadata && (
+                <OrganizationHierarchySelect
+                  groups={organizationGroups}
+                  selected={organization}
+                  onChange={setOrganization}
+                  allLabel="All organizations"
                 />
-                {!loadingMetadata && (
-                  <OrganizationHierarchySelect
-                    groups={organizationGroups}
-                    selected={organization}
-                    onChange={setOrganization}
-                    allLabel="All organizations"
-                  />
-                )}
-              </>
+              )
             }
             filterControls={
               <div
@@ -658,7 +660,7 @@ export function ContributorsTreemap() {
         </div>
       )}
 
-      {!loading && contributors.length === 0 && (
+      {hasYearData && !loading && contributors.length === 0 && (
         <div
           className={`flex w-full items-center justify-center bg-gray-100 ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
         >

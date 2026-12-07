@@ -9,8 +9,8 @@ import {
   FundingSourcePills,
   toggleFundingSource,
 } from "@/components/FundingSourcePills";
+import { StageNotice } from "@/components/StageNotice";
 import { Switch } from "@/components/ui/switch";
-import { YearSlider } from "@/components/YearSlider";
 import {
   BUDGET_FUNDING_SOURCES,
   type BudgetFundingSource,
@@ -22,7 +22,12 @@ import {
   withSeparate,
   type SeparateBudgets,
 } from "@/lib/separateBudgets";
-import { yearFromSearch } from "@/lib/yearParam";
+import {
+  setBudgetStage,
+  useBudgetStage,
+  useGlobalYear,
+} from "@/lib/globalYear";
+import { pageYears } from "@/lib/pageYears";
 import type { BudgetMetricKey } from "@/types";
 
 const SEPARATE_NAMES = Object.values(SEPARATE_BUDGET_SECTIONS).join(", ");
@@ -55,11 +60,11 @@ const METRICS: Array<{
   },
 ];
 
-const METRIC_YEARS: Record<BudgetMetricKey, number[]> = {
-  proposed: manifest.budgetPpbProposed.years,
-  approved: manifest.budgetPpbApproved.years,
-  expenditure: manifest.budgetPpb.years,
-};
+const PAGE_STAGES = pageYears("/secretariat/programme-budget")?.stages;
+if (!PAGE_STAGES)
+  throw new Error("pageYears: no stages for /secretariat/programme-budget");
+/** Calendar years with figures, per stage. */
+const METRIC_YEARS: Record<BudgetMetricKey, number[]> = PAGE_STAGES;
 
 const DATASETS: Record<
   BudgetMetricKey,
@@ -79,34 +84,40 @@ const fundingSourcesForYear = (year: number) =>
   );
 
 export function RegularBudgetView() {
-  const [active, setActive] = useState<BudgetFundingSource[]>([
+  const [selected, setActive] = useState<BudgetFundingSource[]>([
     "regular_budget",
   ]);
-  const [metric, setMetric] = useState<BudgetMetricKey>("expenditure");
-  const [year, setYear] = useState(manifest.budgetPpb.default);
+  const metric: BudgetMetricKey = useBudgetStage();
+  const year = useGlobalYear();
+  const hasData = METRIC_YEARS[metric].includes(year);
+  // Proposed and approved figures cover the regular budget only; expenditure
+  // shows the selected sources that the year reports.
+  const yearSources = fundingSourcesForYear(year);
+  const available =
+    metric === "expenditure"
+      ? selected.filter((source) => yearSources.includes(source))
+      : [];
+  const active: BudgetFundingSource[] = available.length
+    ? available
+    : ["regular_budget"];
   const [grouping, setGrouping] = useState<PpbGrouping>("entity");
   const [separate, setSeparate] = useState<SeparateBudgets>("include");
   const separateId = useId();
 
-  // ?year= and ?separate= from the URL. A layout effect runs before the
-  // browser paints, so the page does not show the default state first. The
-  // static HTML has the defaults, so reading during render would not hydrate.
+  // ?separate= from the URL. A layout effect runs before the browser paints,
+  // so the page does not show the default state first. The static HTML has
+  // the defaults, so reading during render would not hydrate.
   useLayoutEffect(() => {
-    const search = window.location.search;
-    const linkedYear = yearFromSearch(search, METRIC_YEARS.expenditure);
-    const linkedSeparate = separateFromSearch(search);
-    const nextYear = linkedYear ?? manifest.budgetPpb.default;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one URL read before paint
-    if (linkedYear !== undefined) setYear(linkedYear);
-    if (linkedSeparate === "exclude") {
+    if (separateFromSearch(window.location.search) === "exclude") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one URL read before paint
       setSeparate("exclude");
-      // The choice shows only with extrabudgetary money, so turn it on.
-      if (fundingSourcesForYear(nextYear).includes("extrabudgetary"))
-        setActive((current) =>
-          current.includes("extrabudgetary")
-            ? current
-            : [...current, "extrabudgetary"],
-        );
+      // The choice shows only with extrabudgetary money, so turn it on. A year
+      // without extrabudgetary figures leaves it out (see `active`).
+      setActive((current) =>
+        current.includes("extrabudgetary")
+          ? current
+          : [...current, "extrabudgetary"],
+      );
     }
   }, []);
 
@@ -126,41 +137,6 @@ export function RegularBudgetView() {
       window.history.replaceState(window.history.state, "", next);
   }, [excludeSeparate]);
 
-  const selectYear = (nextYear: number) => {
-    setYear(nextYear);
-    const nextMetric = metric;
-    if (nextMetric !== "expenditure") setActive(["regular_budget"]);
-    else
-      setActive((current) => {
-        const available = current.filter((source) =>
-          fundingSourcesForYear(nextYear).includes(source),
-        );
-        return available.length ? available : ["regular_budget"];
-      });
-  };
-
-  const selectMetric = (nextMetric: BudgetMetricKey) => {
-    setMetric(nextMetric);
-    const availableYears = METRIC_YEARS[nextMetric];
-    if (!availableYears.includes(year)) {
-      setYear(
-        availableYears.reduce((closest, candidate) =>
-          Math.abs(candidate - year) < Math.abs(closest - year)
-            ? candidate
-            : closest,
-        ),
-      );
-    }
-    if (nextMetric !== "expenditure") setActive(["regular_budget"]);
-    else
-      setActive((current) => {
-        const available = current.filter((source) =>
-          fundingSourcesForYear(year).includes(source),
-        );
-        return available.length ? available : ["regular_budget"];
-      });
-  };
-
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -169,13 +145,20 @@ export function RegularBudgetView() {
           value={metric}
           onValueChange={(value) => {
             const nextMetric = METRICS.find((item) => item.key === value)?.key;
-            if (nextMetric) selectMetric(nextMetric);
+            if (nextMetric) setBudgetStage(nextMetric);
           }}
-          options={METRICS.map((item) => ({
-            value: item.key,
-            label: item.label,
-            description: item.description,
-          }))}
+          // A stage without figures for the year stays selectable: the chart
+          // then names the years and stages that have figures.
+          options={METRICS.map((item) => {
+            const missing = !METRIC_YEARS[item.key].includes(year);
+            return {
+              value: item.key,
+              label: missing ? `${item.label} · no data` : item.label,
+              description: missing
+                ? `No ${item.label} figures for ${year}.`
+                : item.description,
+            };
+          })}
         />
         <FundingSourcePills
           neutral
@@ -197,9 +180,7 @@ export function RegularBudgetView() {
                 }
               : undefined
           }
-          onToggle={(source) =>
-            setActive((current) => toggleFundingSource(current, source))
-          }
+          onToggle={(source) => setActive(toggleFundingSource(active, source))}
         />
         {showSeparate && (
           <div className="flex items-center gap-2">
@@ -227,26 +208,22 @@ export function RegularBudgetView() {
         </ChartAbout>
       </div>
 
-      <BudgetTreemap
-        yearControl={
-          <YearSlider
-            years={METRIC_YEARS[metric]}
-            selectedYear={year}
-            onChange={selectYear}
-          />
-        }
-        dataset={DATASETS[metric]}
-        hashPrefix="regular-budget"
-        activeFundingSources={active}
-        metric={metric}
-        selectedYear={year}
-        availableYears={METRIC_YEARS[metric]}
-        showYearSelector={false}
-        headlineFundingSource="regular_budget"
-        ppbGrouping={grouping}
-        onPpbGroupingChange={setGrouping}
-        excludeSeparateBudgets={excludeSeparate}
-      />
+      {hasData ? (
+        <BudgetTreemap
+          dataset={DATASETS[metric]}
+          hashPrefix="regular-budget"
+          activeFundingSources={active}
+          metric={metric}
+          selectedYear={year}
+          availableYears={METRIC_YEARS[metric]}
+          headlineFundingSource="regular_budget"
+          ppbGrouping={grouping}
+          onPpbGroupingChange={setGrouping}
+          excludeSeparateBudgets={excludeSeparate}
+        />
+      ) : (
+        <StageNotice year={year} stage={metric} stages={METRIC_YEARS} />
+      )}
     </div>
   );
 }

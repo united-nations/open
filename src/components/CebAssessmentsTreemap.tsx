@@ -7,7 +7,7 @@ import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { SearchInput } from "@un-eosg/ui/components/search-input";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatPercent } from "@un-eosg/ui/format-budget";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { navigateToSidebar, usePanelHashValue } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
@@ -25,12 +25,14 @@ import {
 } from "@/lib/cebAssessments";
 import { formatBudget } from "@/lib/contributors";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { useGlobalYear } from "@/lib/globalYear";
 
 const colors = CEB_ASSESSMENT_COLORS;
 
 export function CebAssessmentsTreemap() {
-  const { years, default: defaultYear } = useYearRanges().cebAssessments;
-  const [year, setYear] = useState(defaultYear);
+  const { years } = useYearRanges().cebAssessments;
+  const year = useGlobalYear();
+  const hasYearData = years.includes(year);
   const [view, setView] = useState<"contributors" | "organizations">(
     "contributors",
   );
@@ -51,7 +53,7 @@ export function CebAssessmentsTreemap() {
     value: data,
     loading,
     error,
-  } = useYearResource(String(year), null, false, load, null);
+  } = useYearResource(String(year), null, !hasYearData, load, null);
   const sourceContributors = data?.contributors ?? [];
   const organizationView = view === "organizations";
   const groups = organizationView
@@ -86,6 +88,8 @@ export function CebAssessmentsTreemap() {
     link && linkAt > 0 && link.slice(linkAt + 1) === String(year)
       ? link.slice(0, linkAt)
       : null;
+  if (!hasYearData)
+    return <YearNotice year={year} years={years} what="Assessment data" />;
   const hasArea = (group: (typeof matches)[number]) =>
     (group.assessed.value ?? 0) > 0 ||
     (showPrior && (group.prior.value ?? 0) > 0);
@@ -187,9 +191,6 @@ export function CebAssessmentsTreemap() {
             )
           }
         />
-        <div className="max-sm:[&_[role=slider]]:hidden">
-          <YearSlider years={years} selectedYear={year} onChange={setYear} />
-        </div>
       </div>
       <div
         role="group"

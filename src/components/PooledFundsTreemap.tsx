@@ -6,7 +6,6 @@ import { pooledFundsAggregate } from "@/lib/sources/pooledSrc";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
-import { YearSlider } from "@/components/YearSlider";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
 import {
   SYSTEM_TREEMAP_HEIGHT_CLASS,
@@ -32,7 +31,6 @@ export function PooledFundsTreemap({
   onSearch,
   typology,
   onTypology,
-  onYear,
   onFund,
 }: {
   data: PooledFundsIndex;
@@ -42,7 +40,6 @@ export function PooledFundsTreemap({
   onSearch: (value: string) => void;
   typology: string;
   onTypology: (value: string) => void;
-  onYear: (year: number) => void;
   onFund: (id: string) => void;
 }) {
   // The panel lives in PooledFundsOverview; the URL says which fund is open.
@@ -186,13 +183,6 @@ export function PooledFundsTreemap({
             ]}
           />
         </div>
-      }
-      yearControl={
-        <YearSlider
-          years={data.meta.years}
-          selectedYear={annual.year}
-          onChange={onYear}
-        />
       }
       renderTooltip={({ row, leaf }) => (
         <FinancialTooltip

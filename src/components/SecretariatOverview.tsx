@@ -18,7 +18,8 @@ import {
 } from "@/components/FundingSourcePills";
 import { SecretariatEntitySidebar } from "@/components/SecretariatEntitySidebar";
 import { ChartAbout } from "@/components/notes/ChartAbout";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -33,7 +34,6 @@ import { priorityAreaColor } from "@/lib/secretariatGroupings";
 import { convertedAmount, cebPerimeterLine } from "@/lib/secretariatPerimeter";
 import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
-import { yearFromSearch } from "@/lib/yearParam";
 import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
 import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import type {
@@ -105,14 +105,8 @@ export function SecretariatOverview() {
   }, []);
 
   const years = useYearRanges().secretariatOverview;
-  // ?year= (home figures link with ?year=2024). The static HTML of this chart
-  // is the loading box, which does not depend on the year, so the first
-  // client render can read the URL: no flash of the default year.
-  const [year, setYear] = useState(() =>
-    typeof window === "undefined"
-      ? years.default
-      : (yearFromSearch(window.location.search, years.years) ?? years.default),
-  );
+  const year = useGlobalYear();
+  const hasYear = years.years.includes(year);
   // ?group= zooms the chart into one priority area.
   const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
   const [data, setData] = useState<SecretariatOverviewData | null>(null);
@@ -131,6 +125,7 @@ export function SecretariatOverview() {
   });
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/secretariat-overview-${year}.json`, {
       signal: controller.signal,
@@ -151,7 +146,7 @@ export function SecretariatOverview() {
         );
       });
     return () => controller.abort();
-  }, [year]);
+  }, [year, hasYear]);
 
   const current = data?.meta.year === year ? data : null;
   const selectedEntity = current?.entities.find(
@@ -330,6 +325,15 @@ export function SecretariatOverview() {
     [tiles],
   );
 
+  if (!hasYear) {
+    return (
+      <YearNotice
+        year={year}
+        years={years.years}
+        what="Secretariat expenditure data"
+      />
+    );
+  }
   if (!current && !error) {
     return (
       <div className="flex h-[720px] items-center justify-center bg-gray-50 text-gray-500">
@@ -352,13 +356,6 @@ export function SecretariatOverview() {
         requestKey={year}
       />
       <GroupedTreemap<string, SecretariatGroup, OverviewTile, never>
-        yearControl={
-          <YearSlider
-            years={years.years}
-            selectedYear={year}
-            onChange={setYear}
-          />
-        }
         filterControls={
           <>
             <FundingSourcePills

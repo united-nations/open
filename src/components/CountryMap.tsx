@@ -33,7 +33,7 @@ import {
   CountryTreemap,
   CountryFinancialTooltip,
 } from "@/components/CountryTreemap";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import {
   useDeepLink,
   replaceToSidebar,
@@ -44,6 +44,7 @@ import { getRegionStyle } from "@/lib/regionGroupings";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import { formatBudget } from "@/lib/entities";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 
 type CountryExpense = GeographicExpense;
@@ -70,8 +71,6 @@ export function CountryMap({
   entityMetadata,
   entityFilter,
   setEntityFilter,
-  selectedYear,
-  setSelectedYear,
 }: {
   active: boolean;
   controls: ReactNode;
@@ -81,9 +80,8 @@ export function CountryMap({
   entityMetadata: Entity[];
   entityFilter: string;
   setEntityFilter: (selection: string) => void;
-  selectedYear: number;
-  setSelectedYear: (year: number) => void;
 }) {
+  const selectedYear = useGlobalYear();
   const [levels, setLevels] = useState<GeographicLevel[]>(
     GEOGRAPHIC_LEVELS.map((item) => item.key),
   );
@@ -92,6 +90,7 @@ export function CountryMap({
   );
   const yearRanges = useYearRanges();
   const COUNTRY_YEARS = yearRanges.geographicExpenses.years;
+  const hasYearData = COUNTRY_YEARS.includes(selectedYear);
 
   const [loadedCountryData, setCountryData] = useState<CountryExpense[]>([]);
   const [selectedCountry, setSelectedCountry] = useState<{
@@ -125,16 +124,6 @@ export function CountryMap({
     if (!active) return;
     const frame = requestAnimationFrame(() => {
       if (pendingDeepLink) {
-        const requestedYear = Number(
-          new URLSearchParams(window.location.search).get("year"),
-        );
-        if (yearRanges.geographicExpenses.years.includes(requestedYear)) {
-          if (selectedYear !== requestedYear) {
-            setSelectedYear(requestedYear);
-            return;
-          }
-          if (loadedYear !== requestedYear) return;
-        }
         if (loading || loadedYear !== selectedYear || countryData.length === 0)
           return;
         const country = countryData.find((c) => c.iso3 === pendingDeepLink);
@@ -157,12 +146,11 @@ export function CountryMap({
     countryData,
     setPendingDeepLink,
     selectedYear,
-    setSelectedYear,
     loadedYear,
-    yearRanges.geographicExpenses.years,
   ]);
 
   useEffect(() => {
+    if (!hasYearData) return;
     let cancelled = false;
     fetch(`${basePath}/data/geographic-expenses-${selectedYear}.json`)
       .then((res) => {
@@ -187,7 +175,7 @@ export function CountryMap({
     return () => {
       cancelled = true;
     };
-  }, [selectedYear]);
+  }, [hasYearData, selectedYear]);
 
   const entityGroups = useMemo(
     () =>
@@ -345,19 +333,12 @@ export function CountryMap({
   return (
     <div className="relative w-full">
       <DelayedChartLoading
-        pending={loadedYear !== selectedYear}
+        pending={hasYearData && loadedYear !== selectedYear}
         requestKey={selectedYear}
       />
       <ChartFrame
         header={
           <ChartHeader
-            yearControl={
-              <YearSlider
-                years={COUNTRY_YEARS}
-                selectedYear={selectedYear}
-                onChange={setSelectedYear}
-              />
-            }
             controls={controls}
             search={
               <ChartSearchInput
@@ -429,7 +410,13 @@ export function CountryMap({
           {!showMap && reportingLevels}
         </div>
         {/* Map or Treemap View */}
-        {!countryData.length ? (
+        {!hasYearData ? (
+          <YearNotice
+            year={selectedYear}
+            years={COUNTRY_YEARS}
+            what="Geographic expenditure data"
+          />
+        ) : !countryData.length ? (
           <p
             className={`flex ${emptyHeight} items-center justify-center text-lg text-gray-500`}
             style={emptyStyle}
@@ -526,7 +513,7 @@ export function CountryMap({
             row={scopedData.find((row) => row.iso3 === selectedGeography)!}
             year={loadedYear ?? selectedYear}
             years={COUNTRY_YEARS}
-            onYearChange={setSelectedYear}
+            onYearChange={setGlobalYear}
             onClose={() => setSelectedGeography(null)}
           />
         )}

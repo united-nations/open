@@ -14,7 +14,9 @@ import {
   PersonnelSidebar,
   type PersonnelDetail,
 } from "@/components/PersonnelSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import {
   OrganizationHierarchySelect,
   organizationHierarchyGroups,
@@ -26,6 +28,7 @@ import {
 } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import { loadYearData } from "@/lib/data";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import type { PersonnelData } from "@/lib/personnel";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { Entity } from "@/types";
@@ -37,8 +40,6 @@ export function LocationStaffMap({
   query,
   onQueryChange,
   metadata,
-  year,
-  onYearChange,
   organization,
   onOrganizationChange,
 }: {
@@ -48,8 +49,6 @@ export function LocationStaffMap({
   query: string;
   onQueryChange: (value: string) => void;
   metadata: Entity[] | null;
-  year: number;
-  onYearChange: (year: number) => void;
   organization: string;
   onOrganizationChange: (value: string) => void;
 }) {
@@ -57,6 +56,8 @@ export function LocationStaffMap({
   if (!personnelYears)
     throw new Error("Staff years are missing: the staff flag is off");
   const { years } = personnelYears;
+  const year = useGlobalYear();
+  const hasYearData = years.includes(year);
   const [retry, setRetry] = useState(0);
   const [detail, setDetail] = useState<{
     selection: PersonnelDetail;
@@ -79,7 +80,7 @@ export function LocationStaffMap({
   } = useYearResource<PersonnelData | null>(
     `${year}-${retry}`,
     null,
-    false,
+    !hasYearData,
     load,
     null,
   );
@@ -103,7 +104,7 @@ export function LocationStaffMap({
       const requestedYear = Number(rawYear);
       if (kind === "duty" && key && scope && years.includes(requestedYear)) {
         if (year !== requestedYear) {
-          onYearChange(requestedYear);
+          setGlobalYear(requestedYear, "replace");
           return;
         }
         if (!data || metadata === null) return;
@@ -127,7 +128,6 @@ export function LocationStaffMap({
     data,
     metadata,
     onOrganizationChange,
-    onYearChange,
     pending,
     setPending,
     year,
@@ -140,7 +140,7 @@ export function LocationStaffMap({
     clearSidebarHash();
   };
   const changeYear = (next: number) => {
-    onYearChange(next);
+    setGlobalYear(next);
     if (detail)
       replaceToSidebar(
         "personnel",
@@ -148,9 +148,6 @@ export function LocationStaffMap({
       );
   };
   const retryLoad = () => setRetry((value) => value + 1);
-  const yearControl = (
-    <YearSlider years={years} selectedYear={year} onChange={changeYear} />
-  );
   const organizationControl = (
     <OrganizationHierarchySelect
       allLabel="All organizations"
@@ -162,30 +159,38 @@ export function LocationStaffMap({
 
   return (
     <div ref={container} className="space-y-3">
-      <PersonnelMap
-        data={data && metadata !== null ? data : null}
-        year={year}
-        loadError={error}
-        onRetry={retryLoad}
-        org={organization}
-        controls={controls}
-        view={view}
-        query={query}
-        onQueryChange={onQueryChange}
-        organizationCodes={organizationCodes}
-        organizationControl={organizationControl}
-        yearControl={yearControl}
-        onOpen={(key) => {
-          if (!data) return;
-          if (document.activeElement instanceof HTMLElement)
-            opener.current = document.activeElement;
-          setDetail({
-            selection: { kind: "duty", key, scope: organization },
-            initialData: data,
-          });
-          replaceToSidebar("personnel", `duty|${key}|${organization}@${year}`);
-        }}
-      />
+      {!hasYearData ? (
+        <ChartFrame header={<ChartHeader controls={controls} />}>
+          <YearNotice year={year} years={years} what="Staff data" />
+        </ChartFrame>
+      ) : (
+        <PersonnelMap
+          data={data && metadata !== null ? data : null}
+          year={year}
+          loadError={error}
+          onRetry={retryLoad}
+          org={organization}
+          controls={controls}
+          view={view}
+          query={query}
+          onQueryChange={onQueryChange}
+          organizationCodes={organizationCodes}
+          organizationControl={organizationControl}
+          onOpen={(key) => {
+            if (!data) return;
+            if (document.activeElement instanceof HTMLElement)
+              opener.current = document.activeElement;
+            setDetail({
+              selection: { kind: "duty", key, scope: organization },
+              initialData: data,
+            });
+            replaceToSidebar(
+              "personnel",
+              `duty|${key}|${organization}@${year}`,
+            );
+          }}
+        />
+      )}
       {active && detail && (
         <PersonnelSidebar
           data={data ?? detail.initialData}

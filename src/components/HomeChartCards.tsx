@@ -13,7 +13,7 @@ import { FEATURES } from "@/lib/featureFlags";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
-import Link from "next/link";
+import { YearLink } from "@/components/YearLink";
 import { ArrowRight } from "lucide-react";
 import { LINK_DESCRIPTIONS } from "@/components/SectionLinkCards";
 import { getSystemGroupingStyle } from "@/lib/systemGroupings";
@@ -863,7 +863,7 @@ export async function HomeChartCards({
         const preview = previews[link.href];
         return (
           <li key={link.href} className="flex min-w-0 flex-col">
-            <Link
+            <YearLink
               href={link.href}
               className="group flex flex-1 flex-row overflow-hidden rounded-md border border-gray-200 bg-white shadow-xs transition-[border-color,box-shadow] hover:border-un-blue hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-un-blue"
             >
@@ -913,7 +913,7 @@ export async function HomeChartCards({
                   {LINK_DESCRIPTIONS[link.href]}
                 </span>
               </div>
-            </Link>
+            </YearLink>
           </li>
         );
       })}

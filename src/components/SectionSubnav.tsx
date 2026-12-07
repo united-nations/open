@@ -8,6 +8,7 @@ import {
   type SecondaryHeaderLinkProps,
 } from "@un-eosg/ui/components/secondary-header";
 import { GlobalYearSelector } from "@/components/GlobalYearSelector";
+import { useCarriedQuery } from "@/lib/globalYear";
 import type { SectionNavItem } from "@/lib/navigation";
 
 function normalizePath(pathname: string) {
@@ -81,8 +82,9 @@ export function SectionSubnav({
     };
   }, [activeItem?.href, nested]);
 
+  const carried = useCarriedQuery();
   const renderLink = ({ href, ...props }: SecondaryHeaderLinkProps) => (
-    <Link href={href} {...props} />
+    <Link href={`${href}${carried}`} {...props} />
   );
 
   return (

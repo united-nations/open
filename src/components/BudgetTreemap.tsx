@@ -85,8 +85,13 @@ import { BudgetChfConversionDetails } from "@/components/BudgetChfConversionDeta
 import { ChartSearchInput } from "@/components/ui/chart-search-input";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { useYearRanges } from "@/lib/useYearRanges";
+import {
+  peacekeepingCalendarYear,
+  peacekeepingKey,
+  useGlobalYear,
+} from "@/lib/globalYear";
 import {
   layoutGroups,
   squarifyDense,
@@ -744,13 +749,14 @@ interface BudgetTreemapProps {
   activeFundingSources: BudgetFundingSource[];
   /** PPB value lens; other budget streams continue to use expenditure. */
   metric?: BudgetMetricKey;
-  /** Optional year controlled by a parent-level selector. */
+  /**
+   * Year key of the dataset file, when a parent decides it. Without it, the
+   * global year selects the file (peacekeeping budget: the cycle that ends
+   * in that year).
+   */
   selectedYear?: number;
   /** Years that exist for the selected dataset. */
   availableYears?: number[];
-  /** Keep the shared internal year slider for other budget views. */
-  showYearSelector?: boolean;
-  yearControl?: React.ReactNode;
   /** Reports the filtered root total to the budget selector. */
   onTotalChange?: (total: number) => void;
   /** Show one source as the only headline total, even when other sources are drawn. */
@@ -772,8 +778,6 @@ export function BudgetTreemap({
   metric: requestedMetric = "expenditure",
   selectedYear,
   availableYears,
-  showYearSelector = true,
-  yearControl,
   onTotalChange,
   headlineFundingSource,
   trustFundLevel = "entity",
@@ -802,9 +806,15 @@ export function BudgetTreemap({
           ? yearRanges.budgetPko
           : yearRanges.budgetPpb;
 
-  const [internalYear, setInternalYear] = useState<number>(range.default);
-  const year = selectedYear ?? internalYear;
+  const globalYear = useGlobalYear();
+  // Only the budget-document PKO files are keyed by the first year of the
+  // cycle; the audited PKO files are keyed by the calendar year it ends in.
+  const keyedByCycleStart = isPko && !isAudited;
+  const year =
+    selectedYear ??
+    (keyedByCycleStart ? peacekeepingKey(globalYear) : globalYear);
   const years = availableYears ?? range.years;
+  const hasYear = years.includes(year);
   const [loadedData, setData] = useState<BudgetData | null>(null);
   // The year before, for the change figures beside the band names.
   const [loadedPrevious, setPrevious] = useState<BudgetData | null>(null);
@@ -859,12 +869,18 @@ export function BudgetTreemap({
     tile: Tile;
   } | null>(null);
 
+  const [loadError, setLoadError] = useState<Error | null>(null);
+  // A failed load is an error of the page, not an empty chart.
+  if (loadError) throw loadError;
+
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix,
     onNavigateAway: () => setSelectedId(null),
   });
 
   useEffect(() => {
+    // A year without a file shows a notice instead; nothing to load.
+    if (!hasYear) return;
     let current = true;
     setLoading(true);
     // The year before stays on screen until the new one arrives, so that moving
@@ -880,16 +896,19 @@ export function BudgetTreemap({
           setLoadedRequest(`${dataset}-${year}`);
         }
       })
-      .catch((err) =>
-        console.error(`Failed to load ${dataset}-${year}.json:`, err),
-      )
+      .catch((err: unknown) => {
+        if (current)
+          setLoadError(
+            new Error(`Failed to load ${dataset}-${year}.json`, { cause: err }),
+          );
+      })
       .finally(() => {
         if (current) setLoading(false);
       });
     return () => {
       current = false;
     };
-  }, [dataset, isAlignedPpb, year]);
+  }, [dataset, hasYear, isAlignedPpb, year]);
 
   useEffect(() => {
     if (loadedRequest !== `${dataset}-${year}` || !years.includes(year - 1)) {
@@ -2463,16 +2482,6 @@ export function BudgetTreemap({
             · USD
           </span>
         )}
-        {/* One year is not a range: a slider that cannot be moved only invites
-            the reader to look for years that are not there. */}
-        {showYearSelector && years.length > 1 && (
-          <YearSlider
-            years={years}
-            selectedYear={year}
-            onChange={setInternalYear}
-            formatLabel={yearLabel}
-          />
-        )}
         {isPko && hasCostClassDetail && (
           <BinaryToggle
             variant="segmented"
@@ -2490,6 +2499,24 @@ export function BudgetTreemap({
       </div>
     </div>
   );
+
+  // Never substitute another year: name the years that have this dataset.
+  if (!hasYear) {
+    return (
+      <YearNotice
+        year={keyedByCycleStart ? peacekeepingCalendarYear(year) : year}
+        years={keyedByCycleStart ? years.map(peacekeepingCalendarYear) : years}
+        kind={isPko ? "peacekeeping" : "calendar"}
+        what={
+          isTrustFund
+            ? "Trust fund data"
+            : isPko
+              ? "Peacekeeping budget data"
+              : "Programme budget data"
+        }
+      />
+    );
+  }
 
   if (!mounted || (loading && !data)) {
     return (
@@ -2703,17 +2730,6 @@ export function BudgetTreemap({
             predicate: sharedSearchMatches,
           }}
           secondaryControls={ppbOtherViewHint}
-          yearControl={
-            yearControl ??
-            (showYearSelector && years.length > 1 ? (
-              <YearSlider
-                years={years}
-                selectedYear={year}
-                onChange={setInternalYear}
-                formatLabel={yearLabel}
-              />
-            ) : undefined)
-          }
           filterControls={reportingSourceFilters}
           searchAccessory={groupingControl}
           summaries={sharedProgrammeSummaries}

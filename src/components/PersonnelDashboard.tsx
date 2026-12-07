@@ -6,7 +6,7 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { personnelAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { PersonnelTreemap } from "@/components/PersonnelTreemap";
 import {
   PersonnelSidebar,
@@ -14,6 +14,7 @@ import {
 } from "@/components/PersonnelSidebar";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   useDeepLink,
@@ -36,7 +37,8 @@ export function PersonnelDashboard({
 }) {
   const years = useYearRanges().personnel;
   if (!years) throw new Error("Staff years are missing: the staff flag is off");
-  const [year, setYear] = useState(years.default);
+  const year = useGlobalYear();
+  const hasYearData = years.years.includes(year);
   const [retry, setRetry] = useState(0);
   const [detail, setDetail] = useState<PersonnelDetail | null>(null);
   const dashboard = useRef<HTMLDivElement>(null);
@@ -57,7 +59,7 @@ export function PersonnelDashboard({
   } = useYearResource<PersonnelData | null>(
     `${year}-${retry}`,
     null,
-    false,
+    !hasYearData,
     load,
     null,
   );
@@ -72,6 +74,8 @@ export function PersonnelDashboard({
     loadMetadata,
     null,
   );
+  // Keep the last data on screen while the data of a new year loads.
+  if (data && data !== previousData) setPreviousData(data);
   const displayedData = data ?? previousData;
   const total = data?.total ?? null;
   const close = () => {
@@ -87,8 +91,7 @@ export function PersonnelDashboard({
   };
   const changeYear = (next: number) => {
     if (next === year) return;
-    setPreviousData(data ?? previousData);
-    setYear(next);
+    setGlobalYear(next);
     if (detail) replaceToSidebar("personnel", detailHash(detail, next));
   };
   useEffect(() => {
@@ -109,8 +112,7 @@ export function PersonnelDashboard({
         return;
       }
       if (nextYear !== year) {
-        setPreviousData(data ?? previousData);
-        setYear(nextYear);
+        setGlobalYear(nextYear, "replace");
         return;
       }
       if (!data) return;
@@ -134,10 +136,15 @@ export function PersonnelDashboard({
       setPending(null);
     });
     return () => cancelAnimationFrame(frame);
-  }, [pending, setPending, data, previousData, active, year, years.years]);
-  const yearControl = (
-    <YearSlider years={years.years} selectedYear={year} onChange={changeYear} />
-  );
+  }, [pending, setPending, data, active, year, years.years]);
+  if (!hasYearData)
+    return (
+      <div data-testid="personnel-dashboard">
+        <ChartFrame header={<ChartHeader controls={overviewControl} />}>
+          <YearNotice year={year} years={years.years} what="Staff data" />
+        </ChartFrame>
+      </div>
+    );
   return (
     <div
       ref={dashboard}
@@ -151,7 +158,6 @@ export function PersonnelDashboard({
           <ChartFrame
             header={
               <ChartHeader
-                yearControl={yearControl}
                 controls={overviewControl}
                 summaries={[
                   {
@@ -178,7 +184,7 @@ export function PersonnelDashboard({
               />
             }
           >
-            <span className="sr-only">Select the personnel snapshot year.</span>
+            <span className="sr-only">Staff at 31 December {year}.</span>
           </ChartFrame>
         </div>
       )}
@@ -231,7 +237,6 @@ export function PersonnelDashboard({
             aria-hidden={loading || error}
           >
             <PersonnelTreemap
-              yearControl={yearControl}
               controls={overviewControl}
               data={displayedData}
               metadata={metadata ?? []}

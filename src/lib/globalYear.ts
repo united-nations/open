@@ -68,6 +68,25 @@ function writeParam(key: string, value: string, history: "push" | "replace") {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
+function readCarried(): string {
+  const current = new URLSearchParams(window.location.search);
+  const carried = new URLSearchParams();
+  for (const key of [YEAR_PARAM, STAGE_PARAM]) {
+    const value = current.get(key);
+    if (value !== null) carried.set(key, value);
+  }
+  const query = carried.toString();
+  return query ? `?${query}` : "";
+}
+
+/**
+ * `?year=…&stage=…` as the reader set them (empty when not set), for links
+ * between data pages, so that the year and stage stay when the tab changes.
+ */
+export function useCarriedQuery(): string {
+  return useSyncExternalStore(subscribe, readCarried, () => "");
+}
+
 /** A year the reader chose: a new history entry. */
 export function setGlobalYear(
   year: number,

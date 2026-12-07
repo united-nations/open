@@ -3,7 +3,6 @@
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
-import { YearSlider } from "@/components/YearSlider";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_TYPES, OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
@@ -17,7 +16,6 @@ export function OchaFundsTreemap({
   onSearch,
   fundType,
   onFundType,
-  onYear,
   onFund,
 }: {
   data: OchaIndex;
@@ -27,7 +25,6 @@ export function OchaFundsTreemap({
   onSearch: (value: string) => void;
   fundType: string;
   onFundType: (value: string) => void;
-  onYear: (year: number) => void;
   onFund: (id: string) => void;
 }) {
   const definition = OCHA_METRICS[metric];
@@ -103,13 +100,6 @@ export function OchaFundsTreemap({
             { value: "CERF", label: "CERF" },
             { value: "CBPF", label: "Country-based and regional funds" },
           ]}
-        />
-      }
-      yearControl={
-        <YearSlider
-          years={data.meta.years}
-          selectedYear={annual.year}
-          onChange={onYear}
         />
       }
       renderTooltip={({ row, leaf }) => (

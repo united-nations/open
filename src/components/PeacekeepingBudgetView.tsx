@@ -29,7 +29,7 @@ import {
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { PeacekeepingMissionSidebar } from "@/components/PeacekeepingMissionSidebar";
 import { PeacekeepingAccountSidebar } from "@/components/PeacekeepingAccountSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { StageNotice } from "@/components/StageNotice";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -41,10 +41,18 @@ import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import {
   COST_CLASS_KEYS,
   COST_CLASS_SHORT,
-  fiscalYearLabel,
   type CostClassKey,
 } from "@/lib/budgetGroupings";
-import { useYearRanges } from "@/lib/useYearRanges";
+import {
+  cycleLabel,
+  peacekeepingCalendarYear,
+  peacekeepingKey,
+  setBudgetStage,
+  setGlobalYear,
+  useBudgetStage,
+  useGlobalYear,
+} from "@/lib/globalYear";
+import { pageYears } from "@/lib/pageYears";
 import type {
   BudgetData,
   BudgetNode,
@@ -78,6 +86,17 @@ const KIND_COLOR: Record<PointKind, string> = {
 };
 const GEOGRAPHIC_KINDS = ["pko", "support_office", "support"] as const;
 const SUPPORT_ACCOUNT_CODE = "PK-SUPPORT";
+
+const PAGE_STAGES = pageYears("/secretariat/peacekeeping-budget")?.stages;
+if (!PAGE_STAGES)
+  throw new Error("pageYears: no stages for /secretariat/peacekeeping-budget");
+/** Calendar years (the year in which the cycle ends) with figures, per stage. */
+const METRIC_YEARS: Record<PeacekeepingMetric, number[]> = PAGE_STAGES;
+
+/** "2024/25 (July 2024 – June 2025)" for the calendar year 2025. */
+function cycleTitle(calendarYear: number): string {
+  return `${cycleLabel(calendarYear)} (July ${calendarYear - 1} – June ${calendarYear})`;
+}
 
 const MAX_MISSION_RADIUS_PX = 28;
 const DOLLARS_PER_RADIUS_PIXEL_SQUARED = 1_500_000;
@@ -387,31 +406,40 @@ function MissionCostClassTreemap({
 }
 
 export function PeacekeepingBudgetView() {
-  const ranges = useYearRanges();
-  const [selectedMetric, setMetric] =
-    useState<PeacekeepingMetric>("expenditure");
-  const [selectedYear, setYear] = useState(ranges.budgetPko.default);
+  const selectedMetric: PeacekeepingMetric = useBudgetStage();
+  const globalYear = useGlobalYear();
   const [openedCode, setSelectedCode] = useState<string | null>(null);
   const [pending, setPending] = useDeepLink({
     hashPrefix: PEACEKEEPING_SIDEBAR_HASH,
     transform: parsePeacekeepingSidebarValue,
     onNavigateAway: () => setSelectedCode(null),
   });
-  const metricYears = {
-    expenditure: ranges.budgetPko,
-    approved: ranges.budgetPkoApproved,
-    proposed: ranges.budgetPkoProposed,
-  };
+  // A panel link (`code|metric|year`, year = dataset key) names the stage
+  // and cycle of its figures. Until the URL carries them, they take priority.
   const linkedLens =
     pending?.lens &&
-    metricYears[pending.lens.metric].years.includes(pending.lens.year)
+    METRIC_YEARS[pending.lens.metric].includes(
+      peacekeepingCalendarYear(pending.lens.year),
+    )
       ? pending.lens
       : null;
   const metric = linkedLens?.metric ?? selectedMetric;
-  const year = linkedLens?.year ?? selectedYear;
-  const allYears = [
-    ...new Set(Object.values(metricYears).flatMap((range) => range.years)),
-  ].sort((a, b) => a - b);
+  // Calendar year in which the selected July–June cycle ends.
+  const calendarYear = linkedLens
+    ? peacekeepingCalendarYear(linkedLens.year)
+    : globalYear;
+  // Dataset key: the first year of the cycle.
+  const year = peacekeepingKey(calendarYear);
+  const hasData = METRIC_YEARS[metric].includes(calendarYear);
+  // Write the linked stage and cycle to the URL, then let the URL decide, so
+  // that the year selector and the stage control work while the panel is open.
+  const linkedCode = linkedLens ? pending?.code : undefined;
+  useEffect(() => {
+    if (!linkedLens || linkedCode === undefined) return;
+    setBudgetStage(linkedLens.metric, "replace");
+    setGlobalYear(peacekeepingCalendarYear(linkedLens.year), "replace");
+    setPending({ code: linkedCode, lens: null });
+  }, [linkedLens, linkedCode, setPending]);
   const budgetCache = useRef(new Map<string, BudgetData>());
   const [budget, setBudget] = useState<BudgetData | null>(null);
   const [entities, setEntities] = useState<SecretariatEntitiesData | null>(
@@ -436,21 +464,7 @@ export function PeacekeepingBudgetView() {
     y: number;
   } | null>(null);
   const changeMetric = (next: PeacekeepingMetric) => {
-    if (!metricYears[next].years.includes(year)) return;
-    setMetric(next);
-    setMapTooltip(null);
-  };
-  const changeYear = (next: number) => {
-    setYear(next);
-    if (!metricYears[metric].years.includes(next)) {
-      setMetric(
-        metricYears.expenditure.years.includes(next)
-          ? "expenditure"
-          : metricYears.approved.years.includes(next)
-            ? "approved"
-            : "proposed",
-      );
-    }
+    setBudgetStage(next);
     setMapTooltip(null);
   };
   const mapPointer = useRef({ x: 0, y: 0 });
@@ -487,6 +501,8 @@ export function PeacekeepingBudgetView() {
   }, []);
 
   useEffect(() => {
+    // A stage without figures for the cycle shows a notice; nothing to load.
+    if (!hasData) return;
     let active = true;
     const cached = budgetCache.current.get(requestKey);
     (cached
@@ -504,19 +520,20 @@ export function PeacekeepingBudgetView() {
         if (active)
           setFailure({
             key: requestKey,
-            message: `Failed to load ${PEACEKEEPING_METRICS[metric].toLowerCase()} for ${fiscalYearLabel(year)}.`,
+            message: `Failed to load ${PEACEKEEPING_METRICS[metric].toLowerCase()} for ${cycleLabel(calendarYear)}.`,
           });
       });
     return () => {
       active = false;
     };
-  }, [year, metric, requestKey]);
+  }, [calendarYear, hasData, year, metric, requestKey]);
 
   const waitingForData =
     budget?.meta.year !== year ||
     budget?.meta.measure !== (metric === "approved" ? "appropriation" : metric);
   // Keep the loaded measure attached to its data until the replacement arrives.
-  const current = error ? null : budget;
+  // Never show another stage or cycle in place of the selected one.
+  const current = error || !hasData ? null : budget;
   const displayedMetric =
     current?.meta.measure === "appropriation"
       ? "approved"
@@ -538,8 +555,6 @@ export function PeacekeepingBudgetView() {
     [setPending, displayedMetric, displayedYear],
   );
   const closeSidebar = () => {
-    setMetric(metric);
-    setYear(year);
     setPending(null);
     setSelectedCode(null);
     clearSidebarHash();
@@ -550,7 +565,7 @@ export function PeacekeepingBudgetView() {
   }, [current, entities]);
 
   const selectedCode =
-    linkedLens && waitingForData ? null : (pending?.code ?? openedCode);
+    pending && waitingForData ? null : (pending?.code ?? openedCode);
 
   const visibleRows = useMemo(
     () =>
@@ -655,13 +670,19 @@ export function PeacekeepingBudgetView() {
                         "Actual expenditure for the selected July–June financial year.",
                     },
                   ] as const
-                ).map((option) => ({
-                  ...option,
-                  disabled: !metricYears[option.value].years.includes(year),
-                  description: metricYears[option.value].years.includes(year)
-                    ? option.description
-                    : `${option.label} data is not available for ${fiscalYearLabel(year)}.`,
-                }))}
+                ).map((option) => {
+                  // A stage without figures stays selectable: the chart then
+                  // names the cycles and stages that have figures.
+                  const missing =
+                    !METRIC_YEARS[option.value].includes(calendarYear);
+                  return {
+                    ...option,
+                    label: missing ? `${option.label} · no data` : option.label,
+                    description: missing
+                      ? `No ${option.label} figures for ${cycleLabel(calendarYear)}.`
+                      : option.description,
+                  };
+                })}
               />
               <div
                 role="group"
@@ -687,14 +708,6 @@ export function PeacekeepingBudgetView() {
                   }}
                 />
               }
-              yearControl={
-                <YearSlider
-                  years={allYears}
-                  selectedYear={year}
-                  onChange={changeYear}
-                  formatLabel={fiscalYearLabel}
-                />
-              }
               search={
                 <ChartSearchInput
                   value={query}
@@ -708,7 +721,7 @@ export function PeacekeepingBudgetView() {
                   key: "total",
                   label:
                     waitingForData && current
-                      ? `${metricLabel} · ${current.meta.fiscalYear}`
+                      ? `${metricLabel} · ${cycleLabel(peacekeepingCalendarYear(current.meta.year))}`
                       : query || hiddenKinds.length
                         ? `Matching ${metricLabel.toLowerCase()}`
                         : metricLabel,
@@ -719,7 +732,10 @@ export function PeacekeepingBudgetView() {
                       content={
                         <div className="space-y-2 text-start font-normal">
                           <p className="font-medium">
-                            {metricLabel} · {current.meta.fiscalYear}
+                            {metricLabel} ·{" "}
+                            {cycleTitle(
+                              peacekeepingCalendarYear(current.meta.year),
+                            )}
                           </p>
                           <p>
                             Sum of the peacekeeping accounts
@@ -790,9 +806,12 @@ export function PeacekeepingBudgetView() {
           </div>
         }
       >
-        <div className="relative" aria-busy={waitingForData && !error}>
+        <div
+          className="relative"
+          aria-busy={hasData && waitingForData && !error}
+        >
           <DelayedChartLoading
-            pending={waitingForData && !error}
+            pending={hasData && waitingForData && !error}
             requestKey={requestKey}
           />
           {waitingForData && current && (
@@ -801,16 +820,25 @@ export function PeacekeepingBudgetView() {
               className="absolute end-0 top-0 z-10 bg-white px-2 text-xs text-gray-600"
             >
               Loading {PEACEKEEPING_METRICS[metric].toLowerCase()}{" "}
-              {fiscalYearLabel(year)}; showing {current.meta.fiscalYear} until
-              ready…
+              {cycleLabel(calendarYear)}; showing {current.meta.fiscalYear}{" "}
+              until ready…
             </p>
           )}
-          {!current && (
-            <p role="status" className="p-6">
-              {error ?? "Loading peacekeeping budget…"}
-            </p>
+          {!hasData ? (
+            <StageNotice
+              year={calendarYear}
+              stage={metric}
+              stages={METRIC_YEARS}
+              kind="peacekeeping"
+            />
+          ) : (
+            !current && (
+              <p role="status" className="p-6">
+                {error ?? "Loading peacekeeping budget…"}
+              </p>
+            )
           )}
-          {view === "treemap" && (
+          {hasData && view === "treemap" && (
             <section className="order-1">
               <MissionCostClassTreemap
                 rows={visibleRows}
@@ -818,7 +846,7 @@ export function PeacekeepingBudgetView() {
               />
             </section>
           )}
-          {view === "list" && (
+          {hasData && view === "list" && (
             <section className="order-1">
               <RankedDetailList
                 label="Peacekeeping budget accounts"
@@ -839,7 +867,7 @@ export function PeacekeepingBudgetView() {
               />
             </section>
           )}
-          <section className="order-3" hidden={!showMap}>
+          <section className="order-3" hidden={!showMap || !hasData}>
             <div className="relative">
               <FinancialBubbleMap
                 className="pko-dot-map relative border border-gray-200 bg-white"
@@ -860,7 +888,7 @@ export function PeacekeepingBudgetView() {
                       : undefined);
                   if (code) openMission(code);
                 }}
-                ariaLabel={`Map of peacekeeping ${metricLabel.toLowerCase()} in ${current?.meta.fiscalYear}`}
+                ariaLabel={`Map of peacekeeping ${metricLabel.toLowerCase()} in ${cycleTitle(calendarYear)}`}
                 onSeriesMouseOver={(point: MapPoint | undefined) => {
                   if (!point) {
                     closeMapTooltipSoon();

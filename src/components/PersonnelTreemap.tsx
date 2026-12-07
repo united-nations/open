@@ -33,14 +33,12 @@ export function PersonnelTreemap({
   metadata,
   onOpen,
   onOpenEntity,
-  yearControl,
   controls,
 }: {
   data: PersonnelData;
   metadata: Entity[];
   onOpen: (org: string) => void;
   onOpenEntity: (entity: string) => void;
-  yearControl: React.ReactNode;
   controls?: React.ReactNode;
 }) {
   const [query, setQuery] = useState("");
@@ -146,7 +144,6 @@ export function PersonnelTreemap({
       id="personnel-organizations"
     >
       <GroupedTreemap<string, string, PersonnelTile>
-        yearControl={yearControl}
         leadingControls={controls}
         rows={rows}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}

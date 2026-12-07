@@ -20,7 +20,8 @@ import {
   type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useEffect, useMemo, useState } from "react";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import { RegularBudgetPaymentTimelineCard } from "@/components/RegularBudgetPaymentTimelineCard";
 import { RegularBudgetPaymentStatusTrends } from "@/components/RegularBudgetPaymentStatusTrends";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -112,7 +113,8 @@ function ContributorTooltip({
 
 export function RegularBudgetContributorsTreemap() {
   const years = useYearRanges().regularBudgetContributors;
-  const [selectedYear, setSelectedYear] = useState(years.default);
+  const selectedYear = useGlobalYear();
+  const hasYear = years.years.includes(selectedYear);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [loadedData, setLoadedData] =
@@ -153,6 +155,7 @@ export function RegularBudgetContributorsTreemap() {
   const loading = data === null && error === null;
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/regular-budget-contributors-${selectedYear}.json`, {
       signal: controller.signal,
@@ -178,7 +181,7 @@ export function RegularBudgetContributorsTreemap() {
         });
       });
     return () => controller.abort();
-  }, [selectedYear]);
+  }, [selectedYear, hasYear]);
 
   const rows = useMemo(() => {
     if (!data) return [];
@@ -234,11 +237,20 @@ export function RegularBudgetContributorsTreemap() {
           Assessed contributions
         </SectionHeading>
       )}
-      <DelayedChartLoading
-        pending={loadedData?.meta.year !== selectedYear}
-        requestKey={selectedYear}
-      />
-      {data && (
+      {!hasYear && (
+        <YearNotice
+          year={selectedYear}
+          years={years.years}
+          what="Regular budget assessment data"
+        />
+      )}
+      {hasYear && (
+        <DelayedChartLoading
+          pending={loadedData?.meta.year !== selectedYear}
+          requestKey={selectedYear}
+        />
+      )}
+      {hasYear && data && (
         <>
           <GroupedTreemap<
             RegularBudgetPaymentStatus,
@@ -247,14 +259,6 @@ export function RegularBudgetContributorsTreemap() {
             never
           >
             interactiveTooltip
-            yearControl={
-              <YearSlider
-                years={years.years}
-                selectedYear={selectedYear}
-                onChange={setSelectedYear}
-                disabled={loading}
-              />
-            }
             filterControls={
               <div
                 className="flex flex-wrap gap-2"
@@ -402,19 +406,19 @@ export function RegularBudgetContributorsTreemap() {
         </>
       )}
 
-      {loading && (
+      {hasYear && loading && (
         <div className="flex h-[560px] items-center justify-center bg-gray-100 sm:h-[680px] lg:h-[780px]">
           <p className="text-sm text-gray-500">
             Loading regular-budget assessments...
           </p>
         </div>
       )}
-      {!loading && error && (
+      {hasYear && !loading && error && (
         <div className="flex h-80 items-center justify-center bg-gray-100 px-6 text-center">
           <p className="text-sm text-red-700">{error}</p>
         </div>
       )}
-      {activeName && data && (
+      {hasYear && activeName && data && (
         <RegularBudgetContributorSidebar
           key={`${activeName}-${pending ? selectedYear : (sidebarYear ?? selectedYear)}`}
           name={activeName}
