@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { HomeChartCards } from "@/components/HomeChartCards";
 import { HomeSearchField } from "@/components/search/SearchTriggers";
 import { visibleSecretariatNav, visibleSystemNav } from "@/lib/navigation";
-import { HomeMoneyFigure, boxFacts } from "./HomeFigures";
+import { HomeMoneyFigure, boxMoney } from "./HomeFigures";
 import { HomeQuestions } from "./HomeQuestions";
 import type { HomeData } from "./home-data";
 
@@ -10,27 +10,27 @@ import type { HomeData } from "./home-data";
  * The home page of the portal profiles. Order of attention: title and
  * introduction, then search, then the two boxes (UN System, UN Secretariat),
  * then the quieter questions and further resources. Each box has its title
- * as a small label, its expenditure as the headline figure, its size and
- * what it covers in one line, and the cards of its pages. The two money
- * figures come from different sources and are never added.
+ * with its expenditure to the right, one muted line on what it covers, and
+ * the cards of its pages. The two money figures come from different sources
+ * and are never added.
  */
 export function PortalHome({ data }: { data: HomeData }) {
-  const facts = boxFacts(data);
+  const money = boxMoney(data);
   const sections = [
     {
       key: "system",
       title: "UN System",
       scope:
-        "the UN Secretariat, funds and programmes, specialized agencies, related organizations, regional commissions, research and training institutes, and other entities.",
-      facts: facts.system,
+        "The UN Secretariat, funds and programmes, specialized agencies, related organizations, regional commissions, research and training institutes, and other entities.",
+      money: money.system,
       links: visibleSystemNav(),
     },
     {
       key: "secretariat",
       title: "UN Secretariat",
       scope:
-        "departments and offices, peacekeeping operations and special political missions. Part of the UN System.",
-      facts: facts.secretariat,
+        "Part of the UN System. Departments and offices, peacekeeping operations and special political missions.",
+      money: money.secretariat,
       links: visibleSecretariatNav(),
     },
   ];
@@ -59,20 +59,17 @@ export function PortalHome({ data }: { data: HomeData }) {
             className="grid min-w-0 grid-cols-1 gap-y-3 rounded-2xl bg-gray-50 p-5 ring-1 ring-gray-200/70 md:row-span-[calc(var(--card-rows)+1)] md:grid-rows-subgrid lg:p-6"
           >
             <div className="pb-3">
-              <h2
-                id={`column-${section.key}`}
-                className="text-base font-normal text-gray-600"
-              >
-                {section.title}
-              </h2>
-              <div className="mt-1">
-                <HomeMoneyFigure money={section.facts.money} />
+              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+                <h2
+                  id={`column-${section.key}`}
+                  className="text-2xl font-normal text-gray-900"
+                >
+                  {section.title}
+                </h2>
+                <HomeMoneyFigure money={section.money} />
               </div>
               <p className="mt-3 text-sm leading-6 text-gray-600">
-                <span className="font-medium text-gray-900">
-                  {section.facts.count}
-                </span>
-                : {section.scope}
+                {section.scope}
               </p>
             </div>
             <HomeChartCards links={section.links} />

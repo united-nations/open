@@ -12,41 +12,30 @@ export interface HomeMoney {
   href: string;
 }
 
-export interface BoxFacts {
-  money: HomeMoney;
-  /** The size of the box, written into its description. */
-  count: string;
-}
-
-/** The facts of each box: its expenditure and its size. The two money
- * figures overlap (D13): never add them. */
-export function boxFacts(data: HomeData): {
-  system: BoxFacts;
-  secretariat: BoxFacts;
+/** The expenditure of each box. The two money figures overlap (D13): never
+ * add them. */
+export function boxMoney(data: HomeData): {
+  system: HomeMoney;
+  secretariat: HomeMoney;
 } {
   return {
     system: {
-      money: {
-        shown: formatBudget(data.system.value),
-        label: `expenditure in ${data.system.year}`,
-        figure: data.system,
-        href: `/system/organizations/?year=${data.system.year}`,
-      },
-      count: `${data.system.organizations} organizations`,
+      shown: formatBudget(data.system.value),
+      label: `expenditure in ${data.system.year}`,
+      figure: data.system,
+      href: `/system/organizations/?year=${data.system.year}`,
     },
     secretariat: {
-      money: {
-        shown: formatBudget(data.secretariat.value),
-        label: `expenditure in ${data.secretariat.year}`,
-        figure: data.secretariat,
-        href: `/secretariat/?year=${data.secretariat.year}`,
-      },
-      count: `${data.secretariat.entities} entities`,
+      shown: formatBudget(data.secretariat.value),
+      label: `expenditure in ${data.secretariat.year}`,
+      figure: data.secretariat,
+      href: `/secretariat/?year=${data.secretariat.year}`,
     },
   };
 }
 
-/** The headline figure of a box: a large light number with its label. */
+/** The figure of a box, right-aligned beside its title: a large light
+ * number over its label. */
 export function HomeMoneyFigure({ money }: { money: HomeMoney }) {
   const number = (
     <span
@@ -57,7 +46,7 @@ export function HomeMoneyFigure({ money }: { money: HomeMoney }) {
     </span>
   );
   return (
-    <p className="flex flex-wrap items-baseline gap-x-2">
+    <p className="flex flex-col items-end text-right">
       {isRouteEnabled(money.href.split("?")[0]) ? (
         <Link
           href={money.href}
