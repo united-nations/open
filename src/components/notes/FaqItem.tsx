@@ -82,13 +82,13 @@ export function FaqItem({
       className="scroll-mt-20 border-b border-gray-200"
       data-faq-item={faq.id}
     >
-      <Heading className="text-base leading-snug font-medium text-gray-900">
+      <Heading className="text-base leading-snug font-normal text-gray-800">
         <button
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((value) => !value)}
-          className="flex w-full items-start justify-between gap-3 py-3 text-left hover:bg-gray-50"
+          className="flex w-full items-start justify-between gap-3 py-3 text-left hover:text-un-blue-dark"
         >
           {faq.question}
           <ChevronDown
@@ -98,14 +98,14 @@ export function FaqItem({
         </button>
       </Heading>
       <div id={panelId} hidden={!open}>
-        <div className="space-y-3 pb-4 text-sm leading-relaxed text-gray-700">
+        <div className="space-y-3 pb-4 text-sm leading-relaxed text-gray-700 [&_strong]:font-medium [&_strong]:text-gray-900">
           <div
             className="space-y-2 [&_a]:underline [&_a]:underline-offset-2 [&_li]:mt-1 [&_ul]:list-disc [&_ul]:pl-5"
             dangerouslySetInnerHTML={{ __html: withBasePath(faq.html) }}
           />
           {(faq.moreHtml || Embed) && (
             <details className="rounded-md bg-gray-50 px-3 py-2">
-              <summary className="cursor-pointer font-medium text-gray-900">
+              <summary className="cursor-pointer text-gray-900">
                 More detail
               </summary>
               <div

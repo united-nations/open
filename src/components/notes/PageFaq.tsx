@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SectionHeading } from "@/components/ContentHeading";
+import { ChartHeading } from "@/components/ContentHeading";
 import { PageBody } from "@/components/PageBody";
 import { FaqItem } from "@/components/notes/FaqItem";
 import { isNoteEnabled } from "@/lib/featureFlags";
@@ -46,9 +46,9 @@ export function PageFaq({
     >
       {shown.length > 0 && (
         <>
-          <SectionHeading id="page-faq-heading">
+          <ChartHeading id="page-faq-heading">
             Questions about this page
-          </SectionHeading>
+          </ChartHeading>
           <div className="mt-3 max-w-3xl border-t border-gray-200">
             {shown.map((id) => (
               <FaqItem key={id} faq={getFaq(id)} />

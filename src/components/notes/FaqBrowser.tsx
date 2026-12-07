@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
-import { SectionHeading, SubsectionHeading } from "@/components/ContentHeading";
+import { ChartHeading } from "@/components/ContentHeading";
 import { FaqItem } from "@/components/notes/FaqItem";
 import { faqIdFromHash } from "@/lib/notes/faqHash";
 import { faqMatches } from "@/lib/notes/filter";
@@ -9,17 +9,14 @@ import type { FaqGroup, PublicFaq } from "@/lib/notes/public";
 
 /**
  * All public questions in topic groups, with a filter over question, short
- * answer and aliases. Client-side only; no server search. `nested` is for a
- * section of a longer page (About): group titles are H3, questions H4.
+ * answer and aliases. Client-side only; no server search. Group titles use
+ * the quiet chart-heading tier, so the page title stays the one strong text.
  */
 export function FaqBrowser({
   groups,
-  nested = false,
 }: {
   groups: { id: FaqGroup; title: string; faqs: PublicFaq[] }[];
-  nested?: boolean;
 }) {
-  const GroupHeading = nested ? SubsectionHeading : SectionHeading;
   const inputId = useId();
   const [query, setQuery] = useState("");
   const visible = useMemo(
@@ -66,21 +63,17 @@ export function FaqBrowser({
           ? `${count} of ${groups.reduce((sum, g) => sum + g.faqs.length, 0)} questions`
           : ""}
       </p>
-      <div className={nested ? "mt-4 space-y-8" : "mt-6 space-y-10"}>
+      <div className="mt-6 space-y-10">
         {visible.map(
           (group) =>
             group.faqs.length > 0 && (
               <section key={group.id} aria-labelledby={`faq-group-${group.id}`}>
-                <GroupHeading id={`faq-group-${group.id}`}>
+                <ChartHeading id={`faq-group-${group.id}`}>
                   {group.title}
-                </GroupHeading>
+                </ChartHeading>
                 <div className="mt-3 border-t border-gray-200">
                   {group.faqs.map((faq) => (
-                    <FaqItem
-                      key={faq.id}
-                      faq={faq}
-                      headingLevel={nested ? "h4" : "h3"}
-                    />
+                    <FaqItem key={faq.id} faq={faq} />
                   ))}
                 </div>
               </section>
