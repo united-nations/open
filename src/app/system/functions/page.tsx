@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
 import { CebMethodologyLink } from "@/components/Methodology";
+import { EntitySidebarHost } from "@/components/EntitySidebarHost";
 import {
   FunctionsChart,
   FunctionsTrendsChart,
@@ -25,6 +26,7 @@ export default function SystemFunctionsPage() {
       />
       <PageBody>
         <FunctionsChart />
+        <EntitySidebarHost />
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           <FunctionsTrendsChart />
         </div>

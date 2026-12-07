@@ -8,7 +8,6 @@ import {
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
 import { useCallback, useState } from "react";
-import { useRouter } from "next/navigation";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -23,7 +22,11 @@ import { SidebarControls } from "@/components/SidebarControls";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useDeepLink, clearSidebarHash } from "@/hooks/useDeepLink";
+import {
+  clearSidebarHash,
+  navigateToSidebar,
+  useDeepLink,
+} from "@/hooks/useDeepLink";
 import {
   UN_FUNCTIONS,
   FUNCTION_SERIES,
@@ -33,7 +36,6 @@ import {
 import { formatBudget } from "@/lib/entities";
 
 export function FunctionsChart() {
-  const router = useRouter();
   const { data, error } = useFunctionExpenses();
   const [year, setYear] = useState<number | null>(null);
   const [pending, setSelected] = useDeepLink({
@@ -85,9 +87,7 @@ export function FunctionsChart() {
               value: amounts[item.key] ?? 0,
               color: item.color,
               onActivate: () =>
-                router.push(
-                  `/system/organizations/?year=${row.year}#entity=${encodeURIComponent(entity)}`,
-                ),
+                navigateToSidebar("entity", `${entity}@${row.year}`),
             }))
             .filter((leaf) => leaf.value > 0)
             .sort(
@@ -200,7 +200,6 @@ function FunctionSidebar({
   data: FunctionExpenses;
   onClose: () => void;
 }) {
-  const router = useRouter();
   const [year, setYear] = useState(initialYear);
   const [showAll, setShowAll] = useState(false);
   const definition = UN_FUNCTIONS.find((item) => item.key === functionKey)!;
@@ -253,9 +252,7 @@ function FunctionSidebar({
                 label={item.name}
                 value={formatBudget(item.amount)}
                 onClick={() =>
-                  router.push(
-                    `/system/organizations/?year=${year}#entity=${encodeURIComponent(item.name)}`,
-                  )
+                  navigateToSidebar("entity", `${item.name}@${year}`)
                 }
               >
                 <FinancialPanelBar
