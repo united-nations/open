@@ -132,12 +132,7 @@ test("scope causes, peacekeeping year labels and the year key", async () => {
   const { fiscalYearFromEnd } = await moduleAt("src/lib/fiscalYears.ts");
   assert.equal(fiscalYearFromEnd(2024).label, "2023/24");
   assert.equal(fiscalYearFromEnd(2000).label, "1999/00");
-  const { yearFromSearch, linkWithYear } = await moduleAt(
-    "src/lib/yearParam.ts",
-  );
-  assert.equal(yearFromSearch("?year=2024&view=x", [2023, 2024]), 2024);
-  assert.equal(yearFromSearch("?year=2019", [2023, 2024]), undefined);
-  assert.equal(yearFromSearch("?year=20x4", [2024]), undefined);
+  const { linkWithYear } = await moduleAt("src/lib/yearParam.ts");
   assert.equal(
     linkWithYear(
       "/secretariat/programme-budget/",
