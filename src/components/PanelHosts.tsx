@@ -15,7 +15,7 @@ import {
   type ContributorData,
 } from "@/lib/contributors";
 import { loadStaticData, loadYearData } from "@/lib/data";
-import { splitPanelYear } from "@/lib/panelHistory";
+import { useGlobalYear } from "@/lib/globalYear";
 import {
   createUncategorizedEntity,
   normalizeEntityForDisplay,
@@ -41,18 +41,6 @@ const OWNERS: Record<string, readonly PanelKind[]> = {
   "/system/functions": ["function"],
 };
 
-/** `value@year` from a panel hash; the year falls back to `?year`, then the latest. */
-function splitYear(link: string, years: readonly number[]) {
-  const { value, year: hashYear } = splitPanelYear(link);
-  const queryYear = Number(
-    new URLSearchParams(window.location.search).get("year"),
-  );
-  const year = [hashYear, queryYear].find(
-    (candidate) => candidate !== undefined && years.includes(candidate),
-  );
-  return { value, year: year ?? Math.max(...years) };
-}
-
 function useHostLink(kind: PanelKind) {
   const [link, setLink] = useDeepLink({ hashPrefix: kind });
   const close = useCallback(() => {
@@ -74,14 +62,8 @@ function LoadError({ what }: { what: string }) {
 }
 
 function EntityHost() {
-  const ranges = useYearRanges();
   const { link, close } = useHostLink("entity");
-  const years = [
-    ...new Set([...ranges.entitySpending.years, ...ranges.entityRevenue.years]),
-  ];
-  const { value: name, year } = link
-    ? splitYear(link, years)
-    : { value: "", year: 0 };
+  const name = link ?? "";
   const load = useCallback(async () => {
     const directory = await loadStaticData<Entity[]>("entities.json");
     return normalizeEntityForDisplay(
@@ -98,31 +80,29 @@ function EntityHost() {
   );
   if (error) return <LoadError what="Organization" />;
   if (!name || !entity) return null;
-  return (
-    <EntitySidebar
-      key={`${name}@${year}`}
-      entity={entity}
-      spending={null}
-      revenue={null}
-      initialDataComplete={false}
-      initialYear={year}
-      onClose={close}
-    />
-  );
+  return <EntitySidebar key={name} entity={entity} onClose={close} />;
 }
 
 function DonorHost() {
   const ranges = useYearRanges();
   const { link, close } = useHostLink("donor");
-  const { value: name, year } = link
-    ? splitYear(link, ranges.donors.years)
-    : { value: "", year: 0 };
+  const name = link ?? "";
+  // Only the contributor's identity is read here; the panel loads the data
+  // of the page year itself. The identity comes from the page year, else
+  // from the latest year.
+  const pageYear = useGlobalYear();
+  const latest = Math.max(...ranges.donors.years);
+  const year = ranges.donors.years.includes(pageYear) ? pageYear : latest;
   const load = useCallback(async (): Promise<Contributor | null> => {
-    const data = await loadYearData<Record<string, ContributorData>>(
-      "donors",
-      year,
-    );
-    const info = data[name];
+    const find = async (dataYear: number) => {
+      const data = await loadYearData<Record<string, ContributorData>>(
+        "donors",
+        dataYear,
+      );
+      return Object.hasOwn(data, name) ? data[name] : undefined;
+    };
+    const info =
+      (await find(year)) ?? (year === latest ? undefined : await find(latest));
     if (!info) return null;
     return {
       ...info,
@@ -131,9 +111,9 @@ function DonorHost() {
         info.category ||
         (isGovernmentDonor(info.status) ? "Government" : "Non-Government"),
     };
-  }, [name, year]);
+  }, [name, year, latest]);
   const { value: contributor, error } = useYearResource<Contributor | null>(
-    `${name}@${year}`,
+    name,
     null,
     !name,
     load,
@@ -142,22 +122,13 @@ function DonorHost() {
   if (error) return <LoadError what="Contributor" />;
   if (!name || !contributor) return null;
   return (
-    <ContributorSidebar
-      key={`${name}@${year}`}
-      contributor={contributor}
-      initialYear={year}
-      onClose={close}
-    />
+    <ContributorSidebar key={name} contributor={contributor} onClose={close} />
   );
 }
 
 function GoalHost() {
-  const ranges = useYearRanges();
   const { link, close } = useHostLink("sdg");
-  const { value, year } = link
-    ? splitYear(link, ranges.sdgExpenses.years)
-    : { value: "", year: 0 };
-  const number = value === "" ? NaN : Number(value);
+  const number = link ? Number(link) : NaN;
   const load = useCallback(() => loadStaticData<SDG[]>("sdgs.json"), []);
   const { value: goals, error } = useYearResource<SDG[] | null>(
     "sdgs",
@@ -172,10 +143,9 @@ function GoalHost() {
   if (!sdg) return null;
   return (
     <SDGModal
-      key={`${sdg.number}@${year}`}
+      key={sdg.number}
       sdg={sdg}
       color={getSDGColor(sdg.number)}
-      initialYear={year}
       onClose={close}
     />
   );
@@ -186,14 +156,12 @@ function FunctionHost() {
   const { link, close } = useHostLink("function");
   if (error && link) return <LoadError what="Function" />;
   if (!link || !data) return null;
-  const { value, year } = splitYear(link, data.meta.years);
-  const definition = UN_FUNCTIONS.find((item) => item.key === value);
+  const definition = UN_FUNCTIONS.find((item) => item.key === link);
   if (!definition) return null;
   return (
     <FunctionSidebar
-      key={`${value}@${year}`}
+      key={definition.key}
       functionKey={definition.key}
-      initialYear={year}
       data={data}
       onClose={close}
     />

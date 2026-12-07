@@ -150,12 +150,13 @@ function resolvers() {
   return {
     organization: (v, y) =>
       entitySpending.has(v) && y === yearOf("entitySpending"),
-    personnel: (v) => {
-      const match = v.match(/^org\|(.+)\|all@(\d{4})$/);
+    // The value has no year; a year, if any, is in `?year=`.
+    personnel: (v, y) => {
+      const match = v.match(/^org\|(.+)\|all$/);
       return (
         Boolean(match) &&
         personnelOrgs.has(match[1]) &&
-        Number(match[2]) === yearOf("personnel")
+        (y === undefined || y === yearOf("personnel"))
       );
     },
     donor: (v, y) => Object.hasOwn(donors, v) && y === yearOf("donors"),
@@ -166,14 +167,8 @@ function resolvers() {
     secretariatEntity: (v) => overview.has(v),
     budget: (v) => ppb.has(v),
     regularBudgetContributor: (v) => rb.has(v),
-    peacekeepingMission: (v) => {
-      const [code, metric, year] = v.split("|");
-      return (
-        missions.has(code) &&
-        metric === "expenditure" &&
-        Number(year) === pkoYear
-      );
-    },
+    // ?year is the calendar year in which the cycle ends.
+    peacekeepingMission: (v, y) => missions.has(v) && y === pkoYear + 1,
     peacekeepingContributor: (v) => pko.has(v),
     trustFund: (v) => trustFunds.has(v),
     trustFundContributor: (v) => tf.has(v),
@@ -210,7 +205,7 @@ test("every target resolves to an enabled page and an existing drawer value", ()
   }
 });
 
-test("deepLinkHref keeps the trailing slash and puts ?year= only where read", () => {
+test("deepLinkHref keeps the trailing slash and puts the year in ?year=", () => {
   assert.equal(
     deepLinkHref({ drawer: "organization", value: "WFP", year: 2025 }),
     "/system/organizations/?year=2025#entity=WFP",
@@ -229,9 +224,6 @@ test("deepLinkHref keeps the trailing slash and puts ?year= only where read", ()
   assert.equal(
     deepLinkHref({ drawer: "secretariatEntity", value: "DPO", year: 2024 }),
     "/secretariat/?year=2024#secretariat-entity=DPO",
-  );
-  assert.throws(() =>
-    deepLinkHref({ drawer: "trustFund", value: "x", year: 2025 }),
   );
 });
 

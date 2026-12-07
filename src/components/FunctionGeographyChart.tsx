@@ -127,10 +127,7 @@ export function FunctionGeographyChart() {
                         <button
                           type="button"
                           onClick={() =>
-                            navigateToSidebar(
-                              "function",
-                              `${column.key}@${year}`,
-                            )
+                            navigateToSidebar("function", column.key)
                           }
                           className="inline-flex min-h-11 items-center text-left underline underline-offset-2"
                         >
@@ -207,10 +204,7 @@ export function FunctionGeographyChart() {
                               <button
                                 type="button"
                                 onClick={() =>
-                                  navigateToSidebar(
-                                    "function",
-                                    `${column.key}@${year}`,
-                                  )
+                                  navigateToSidebar("function", column.key)
                                 }
                                 className="text-left hover:text-un-blue hover:underline"
                               >

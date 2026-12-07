@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-const { sumPooledAmounts, pooledFundHref, parsePooledFundHash } =
-  await moduleAt("src/lib/pooledFunds.ts");
+const { sumPooledAmounts, pooledFundHref } = await moduleAt(
+  "src/lib/pooledFunds.ts",
+);
 
 test("pooled amounts preserve missing, zero and signed adjustments", () => {
   assert.equal(sumPooledAmounts([]), null);
@@ -16,9 +17,6 @@ test("pooled fund links preserve exact fund and selected year", () => {
   const url = new URL(href, "https://example.org");
   assert.equal(url.pathname, "/system/pooled-funds/");
   assert.equal(url.searchParams.get("year"), "2023");
-  assert.deepEqual(parsePooledFundHash(decodeURIComponent(url.hash.slice(6))), {
-    id: "PB000",
-    year: 2023,
-  });
-  assert.deepEqual(parsePooledFundHash("PB000"), { id: "PB000", year: null });
+  // The year is in the query only; the hash names the fund.
+  assert.equal(url.hash, "#fund=PB000");
 });

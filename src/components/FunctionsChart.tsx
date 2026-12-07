@@ -34,8 +34,8 @@ import {
   type UnFunctionKey,
 } from "@/lib/functions";
 import { formatBudget } from "@/lib/entities";
-import { splitPanelYear } from "@/lib/panelHistory";
 import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
 
 export function FunctionsChart() {
   const { data, error } = useFunctionExpenses();
@@ -44,9 +44,8 @@ export function FunctionsChart() {
     hashPrefix: "function",
     onNavigateAway: (): void => setSelected(null),
   });
-  const link = pending ? splitPanelYear(pending) : null;
   const selected =
-    UN_FUNCTIONS.find((item) => item.key === link?.value)?.key ?? null;
+    UN_FUNCTIONS.find((item) => item.key === pending)?.key ?? null;
   const close = useCallback(() => {
     setSelected(null);
     clearSidebarHash();
@@ -63,16 +62,10 @@ export function FunctionsChart() {
       </div>
     );
   const row = data.data.find((item) => item.year === year);
-  // A year in the panel link opens the panel in that year.
-  const panelYear = link?.year ?? year;
-  const panelRow =
-    data.data.find((item) => item.year === panelYear) ??
-    data.data[data.data.length - 1];
   const sidebar = selected && (
     <FunctionSidebar
       key={selected}
       functionKey={selected}
-      initialYear={panelRow.year}
       data={data}
       onClose={close}
     />
@@ -109,8 +102,7 @@ export function FunctionsChart() {
               label: entity,
               value: amounts[item.key] ?? 0,
               color: item.color,
-              onActivate: () =>
-                navigateToSidebar("entity", `${entity}@${row.year}`),
+              onActivate: () => navigateToSidebar("entity", entity),
             }))
             .filter((leaf) => leaf.value > 0)
             .sort(
@@ -199,20 +191,18 @@ export function FunctionsTrendsChart() {
 
 export function FunctionSidebar({
   functionKey,
-  initialYear,
   data,
   onClose,
 }: {
   functionKey: UnFunctionKey;
-  initialYear: number;
   data: FunctionExpenses;
   onClose: () => void;
 }) {
-  const [year, setYear] = useState(initialYear);
+  const year = useGlobalYear();
   const [showAll, setShowAll] = useState(false);
   const definition = UN_FUNCTIONS.find((item) => item.key === functionKey)!;
-  const row = data.data.find((item) => item.year === year)!;
-  const entities = Object.entries(row.entities)
+  const row = data.data.find((item) => item.year === year);
+  const entities = Object.entries(row?.entities ?? {})
     .map(([name, amounts]) => ({ name, amount: amounts[functionKey] ?? 0 }))
     .filter((item) => item.amount !== 0)
     .sort((a, b) => b.amount - a.amount);
@@ -231,55 +221,62 @@ export function FunctionSidebar({
         titleId="function-panel-title"
         className="sm:w-full"
         title={<DrawerTitle>{definition.label}</DrawerTitle>}
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: [...data.meta.years].reverse(),
-          selected: year,
-          onChange: setYear,
-          label: "Select year",
-        }}
         controls={
-          <SidebarControls
-            shareHash={`function=${functionKey}`}
-            onClose={onClose}
-            closeLabel="Close function details"
-          />
+          <>
+            <PanelYearSelector years={data.meta.years} />
+            <SidebarControls
+              shareHash={`function=${functionKey}`}
+              onClose={onClose}
+              closeLabel="Close function details"
+            />
+          </>
         }
       >
         <div className="space-y-6">
           <p className="text-sm">{definition.description}</p>
-          <FinancialPanelTotalRow
-            label="Total expenditure"
-            value={formatBudget(row.functions[functionKey] ?? 0)}
-          />
-          <section className="space-y-3">
-            <FinancialPanelHeading>Expenditure by entity</FinancialPanelHeading>
-            {(showAll ? entities : entities.slice(0, 10)).map((item) => (
-              <FinancialPanelRankedRow
-                key={item.name}
-                label={item.name}
-                value={formatBudget(item.amount)}
-                onClick={() =>
-                  navigateToSidebar("entity", `${item.name}@${year}`)
-                }
-              >
-                <FinancialPanelBar
-                  percent={(Math.max(0, item.amount) / maximum) * 100}
-                  color={definition.color}
-                />
-              </FinancialPanelRankedRow>
-            ))}
-            {entities.length > 10 && (
-              <button
-                className="text-sm text-un-blue hover:underline"
-                onClick={() => setShowAll(!showAll)}
-              >
-                {showAll
-                  ? "Show fewer"
-                  : `Show all ${entities.length} entities`}
-              </button>
-            )}
-          </section>
+          {!row && (
+            <YearNotice
+              year={year}
+              years={data.meta.years}
+              what="Function expenditure data"
+            />
+          )}
+          {row && (
+            <FinancialPanelTotalRow
+              label="Total expenditure"
+              value={formatBudget(row.functions[functionKey] ?? 0)}
+            />
+          )}
+          {row && (
+            <section className="space-y-3">
+              <FinancialPanelHeading>
+                Expenditure by entity
+              </FinancialPanelHeading>
+              {(showAll ? entities : entities.slice(0, 10)).map((item) => (
+                <FinancialPanelRankedRow
+                  key={item.name}
+                  label={item.name}
+                  value={formatBudget(item.amount)}
+                  onClick={() => navigateToSidebar("entity", item.name)}
+                >
+                  <FinancialPanelBar
+                    percent={(Math.max(0, item.amount) / maximum) * 100}
+                    color={definition.color}
+                  />
+                </FinancialPanelRankedRow>
+              ))}
+              {entities.length > 10 && (
+                <button
+                  className="text-sm text-un-blue hover:underline"
+                  onClick={() => setShowAll(!showAll)}
+                >
+                  {showAll
+                    ? "Show fewer"
+                    : `Show all ${entities.length} entities`}
+                </button>
+              )}
+            </section>
+          )}
           <section className="space-y-3">
             <FinancialPanelHeading>Expenditure over time</FinancialPanelHeading>
             <FinancingInstrumentChart

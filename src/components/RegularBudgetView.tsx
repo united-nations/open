@@ -9,7 +9,6 @@ import {
   FundingSourcePills,
   toggleFundingSource,
 } from "@/components/FundingSourcePills";
-import { StageNotice } from "@/components/StageNotice";
 import { Switch } from "@/components/ui/switch";
 import {
   BUDGET_FUNDING_SOURCES,
@@ -89,7 +88,6 @@ export function RegularBudgetView() {
   ]);
   const metric: BudgetMetricKey = useBudgetStage();
   const year = useGlobalYear();
-  const hasData = METRIC_YEARS[metric].includes(year);
   // Proposed and approved figures cover the regular budget only; expenditure
   // shows the selected sources that the year reports.
   const yearSources = fundingSourcesForYear(year);
@@ -208,22 +206,22 @@ export function RegularBudgetView() {
         </ChartAbout>
       </div>
 
-      {hasData ? (
-        <BudgetTreemap
-          dataset={DATASETS[metric]}
-          hashPrefix="regular-budget"
-          activeFundingSources={active}
-          metric={metric}
-          selectedYear={year}
-          availableYears={METRIC_YEARS[metric]}
-          headlineFundingSource="regular_budget"
-          ppbGrouping={grouping}
-          onPpbGroupingChange={setGrouping}
-          excludeSeparateBudgets={excludeSeparate}
-        />
-      ) : (
-        <StageNotice year={year} stage={metric} stages={METRIC_YEARS} />
-      )}
+      {/* Without figures for the year and stage, the chart and an open
+          panel show a StageNotice; the panel stays open. */}
+      <BudgetTreemap
+        dataset={DATASETS[metric]}
+        hashPrefix="regular-budget"
+        activeFundingSources={active}
+        metric={metric}
+        selectedYear={year}
+        availableYears={METRIC_YEARS[metric]}
+        stage={metric}
+        stages={METRIC_YEARS}
+        headlineFundingSource="regular_budget"
+        ppbGrouping={grouping}
+        onPpbGroupingChange={setGrouping}
+        excludeSeparateBudgets={excludeSeparate}
+      />
     </div>
   );
 }

@@ -28,7 +28,7 @@ import {
 } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import { loadYearData } from "@/lib/data";
-import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
+import { useGlobalYear } from "@/lib/globalYear";
 import type { PersonnelData } from "@/lib/personnel";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { Entity } from "@/types";
@@ -59,10 +59,7 @@ export function LocationStaffMap({
   const year = useGlobalYear();
   const hasYearData = years.includes(year);
   const [retry, setRetry] = useState(0);
-  const [detail, setDetail] = useState<{
-    selection: PersonnelDetail;
-    initialData: PersonnelData;
-  } | null>(null);
+  const [detail, setDetail] = useState<PersonnelDetail | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const [pending, setPending] = useDeepLink({
@@ -84,14 +81,13 @@ export function LocationStaffMap({
     load,
     null,
   );
-  const groupData = data ?? detail?.initialData;
   const groups = useMemo(
     () =>
       organizationHierarchyGroups(
-        groupData?.dutyStations.map(({ org }) => org) ?? [],
+        data?.dutyStations.map(({ org }) => org) ?? [],
         metadata ?? [],
       ),
-    [groupData, metadata],
+    [data, metadata],
   );
   const group = groups.find(({ id }) => id === organization);
   const organizationCodes = group?.children;
@@ -99,22 +95,14 @@ export function LocationStaffMap({
   useEffect(() => {
     if (!active || !pending) return;
     const frame = requestAnimationFrame(() => {
-      const [kind, key, scopeAndYear] = pending.split("|");
-      const [scope, rawYear] = scopeAndYear?.split("@") ?? [];
-      const requestedYear = Number(rawYear);
-      if (kind === "duty" && key && scope && years.includes(requestedYear)) {
-        if (year !== requestedYear) {
-          setGlobalYear(requestedYear, "replace");
-          return;
-        }
-        if (!data || metadata === null) return;
+      const [kind, key, scope] = pending.split("|");
+      if (kind === "duty" && key && scope) {
+        // Without staff data for the year, the panel opens with a year notice.
+        if (hasYearData && (!data || metadata === null)) return;
         // A shared link can point to a year where this scope has no records.
         // Keep the sidebar available to explain the missing coverage.
         onOrganizationChange(scope);
-        setDetail({
-          selection: { kind: "duty", key, scope },
-          initialData: data,
-        });
+        setDetail({ kind: "duty", key, scope });
         setPending(null);
         return;
       }
@@ -126,26 +114,17 @@ export function LocationStaffMap({
   }, [
     active,
     data,
+    hasYearData,
     metadata,
     onOrganizationChange,
     pending,
     setPending,
-    year,
-    years,
   ]);
 
   const close = () => {
     setDetail(null);
     setPending(null);
     clearSidebarHash();
-  };
-  const changeYear = (next: number) => {
-    setGlobalYear(next);
-    if (detail)
-      replaceToSidebar(
-        "personnel",
-        `duty|${detail.selection.key}|${detail.selection.scope}@${next}`,
-      );
   };
   const retryLoad = () => setRetry((value) => value + 1);
   const organizationControl = (
@@ -180,25 +159,18 @@ export function LocationStaffMap({
             if (!data) return;
             if (document.activeElement instanceof HTMLElement)
               opener.current = document.activeElement;
-            setDetail({
-              selection: { kind: "duty", key, scope: organization },
-              initialData: data,
-            });
-            replaceToSidebar(
-              "personnel",
-              `duty|${key}|${organization}@${year}`,
-            );
+            setDetail({ kind: "duty", key, scope: organization });
+            replaceToSidebar("personnel", `duty|${key}|${organization}`);
           }}
         />
       )}
       {active && detail && (
         <PersonnelSidebar
-          data={data ?? detail.initialData}
-          selectedYear={year}
+          data={hasYearData ? data : null}
           loading={loading}
           error={error}
           onRetry={retryLoad}
-          detail={detail.selection}
+          detail={detail}
           organizationCodes={organizationCodes}
           scopeLabel={
             group?.label ??
@@ -207,7 +179,6 @@ export function LocationStaffMap({
               : undefined)
           }
           years={years}
-          onYearChange={changeYear}
           onClose={close}
           restoreFocusRef={opener}
         />

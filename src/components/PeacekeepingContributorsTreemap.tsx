@@ -131,26 +131,18 @@ export function PeacekeepingContributorsTreemap() {
 
   const current = data;
   const error = loadError?.year === year ? loadError.message : null;
-  const selected = current?.contributors.find(
-    (contributor) => contributor.name === selectedName,
-  );
+  // The panel follows the global cycle; it stays open without figures.
+  const openName = pending ?? selectedName;
+  const panelData = current?.meta.cycle_year === year ? current : null;
 
-  useEffect(() => {
-    if (!pending || !current) return;
-    const id = window.setTimeout(() => {
-      const match = current.contributors.find(
-        (contributor) => contributor.name === pending,
-      );
-      if (match) setSelectedName(match.name);
+  const open = useCallback(
+    (contributor: PeacekeepingContributor) => {
       setPending(null);
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [current, pending, setPending]);
-
-  const open = useCallback((contributor: PeacekeepingContributor) => {
-    setSelectedName(contributor.name);
-    replaceToSidebar("peacekeeping-contributor", contributor.name);
-  }, []);
+      setSelectedName(contributor.name);
+      replaceToSidebar("peacekeeping-contributor", contributor.name);
+    },
+    [setPending],
+  );
   const positiveContributors = useMemo(
     () =>
       current?.contributors.filter(
@@ -204,14 +196,32 @@ export function PeacekeepingContributorsTreemap() {
     .filter((contributor) => matchesQuery(contributor.name, query))
     .reduce((sum, contributor) => sum + contributor.net_assessment, 0);
 
+  const panel = openName && (
+    <PeacekeepingContributorSidebar
+      key={openName}
+      name={openName}
+      calendarYear={calendarYear}
+      data={hasYear ? panelData : null}
+      error={error}
+      onClose={() => {
+        setSelectedName(null);
+        setPending(null);
+        clearSidebarHash();
+      }}
+    />
+  );
+
   if (!hasYear)
     return (
-      <YearNotice
-        year={calendarYear}
-        years={years.years.map(peacekeepingCalendarYear)}
-        kind="peacekeeping"
-        what="Peacekeeping assessment data"
-      />
+      <>
+        <YearNotice
+          year={calendarYear}
+          years={years.years.map(peacekeepingCalendarYear)}
+          kind="peacekeeping"
+          what="Peacekeeping assessment data"
+        />
+        {panel}
+      </>
     );
   return (
     <div className="relative w-full">
@@ -229,7 +239,7 @@ export function PeacekeepingContributorsTreemap() {
           >
             controls={undefined}
             showRowLabels={false}
-            selectedId={selectedName}
+            selectedId={openName}
             rows={rows.map((row) => ({ ...row, value: visibleTotal }))}
             search={{
               value: query,
@@ -334,16 +344,7 @@ export function PeacekeepingContributorsTreemap() {
           {error}
         </div>
       )}
-      {selected && current && (
-        <PeacekeepingContributorSidebar
-          contributor={selected}
-          meta={current.meta}
-          onClose={() => {
-            setSelectedName(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

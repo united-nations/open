@@ -18,10 +18,8 @@ import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdow
 import {
   FinancialPanelHeading,
   FinancialPanelBreakdownRow,
-  FinancialPanelYearSelector,
-  type FinancialPanelYearSelectorProps,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type {
   BudgetFundingSource,
   BudgetData,
@@ -42,28 +40,45 @@ import {
 } from "@/lib/budgetSourceCollection";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useContributorSidebarYear } from "@/hooks/useContributorSidebarYear";
 import { SidebarControls } from "@/components/SidebarControls";
-import { FiscalYearSelector } from "@/components/FiscalYearSelector";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { useYearFiles } from "@/hooks/useYearFiles";
+import { YearNotice } from "@/components/YearNotice";
+import type { YearKind } from "@/lib/pageYears";
 
-import {
-  auditedFiscalYearLabel,
-  BUDGET_FUNDING_SOURCES,
-  fiscalYearLabel,
-  FUNDING_SOURCES,
-} from "@/lib/budgetGroupings";
+import { BUDGET_FUNDING_SOURCES, FUNDING_SOURCES } from "@/lib/budgetGroupings";
 import { TrustFundSidebar } from "@/components/TrustFundSidebar";
 import { ProgrammeBudgetNodeTrend } from "@/components/ProgrammeBudgetNodeTrend";
 
 interface BudgetSidebarProps {
-  node: BudgetNode;
+  /** The node id from the panel hash; the same in every year. */
+  id: string;
+  /**
+   * The node in the page data of the global year (and stage). Null while
+   * that data loads, when the page has no data for the year, or when the
+   * data has no such node.
+   */
+  node: BudgetNode | null;
   parent: BudgetNode | null;
   childrenByParent: Record<string, BudgetNode[]>;
-  meta: BudgetMeta;
+  /** Meta of the page data; null while it loads or without data for the year. */
+  meta: BudgetMeta | null;
+  /**
+   * The page has no data for the year or stage: a YearNotice or StageNotice
+   * that the panel shows in its body.
+   */
+  unavailable?: React.ReactNode;
   hashPrefix: string;
-  dataset?: string;
+  dataset: string;
   view?: "entity" | "section";
-  years?: number[];
+  /** File years of the dataset. */
+  years: number[];
+  /** Kind of the panel's year control. */
+  kind?: YearKind;
+  /** Calendar year of a file year (default: the same year). */
+  toCalendarYear?: (fileYear: number) => number;
+  /** Calendar year of the page (the global year). */
+  calendarYear: number;
   resolveYearNodes?: (data: BudgetData) => BudgetNode[];
   onClose: () => void;
 }
@@ -269,75 +284,144 @@ function BudgetHierarchy({
   );
 }
 
+const sameYear = (year: number) => year;
+
 export function BudgetSidebar(props: BudgetSidebarProps) {
-  if (props.meta.stream === "trust_funds")
+  if (props.dataset === "budget-trust-funds")
     return (
       <TrustFundSidebar
-        key={`${props.node.id}:${props.meta.fiscalYear}:${props.years?.join(",")}`}
-        {...props}
+        key={props.id}
+        id={props.id}
+        node={props.node}
+        meta={props.meta}
+        unavailable={props.unavailable}
+        years={props.years}
+        childrenByParent={props.childrenByParent}
+        hashPrefix={props.hashPrefix}
+        onClose={props.onClose}
       />
     );
-  return (
-    <BudgetYearSidebar key={`${props.node.id}:${props.meta.year}`} {...props} />
-  );
+  return <BudgetYearSidebar key={props.id} {...props} />;
 }
 
 function BudgetYearSidebar(props: BudgetSidebarProps) {
-  const selection = useContributorSidebarYear<BudgetData>(
-    props.dataset ?? `budget-${props.meta.stream}`,
-    props.meta.year,
+  const toCalendarYear = props.toCalendarYear ?? sameYear;
+  const { dataset, id, resolveYearNodes } = props;
+  const files = useYearFiles<BudgetData>(dataset, props.years);
+  const itemYears = useMemo(
+    () =>
+      files.files
+        ?.filter(({ data }) =>
+          (resolveYearNodes?.(data) ?? data.nodes).some(
+            (node) => node.id === id,
+          ),
+        )
+        .map(({ key }) => toCalendarYear(key)),
+    [files.files, id, resolveYearNodes, toCalendarYear],
   );
-  const nodes = selection.data
-    ? (props.resolveYearNodes?.(selection.data) ?? selection.data.nodes)
-    : [];
-  const selectedNode = selection.isInitialYear
-    ? props.node
-    : nodes.find((node) => node.id === props.node.id);
-  const childrenByParent: Record<string, BudgetNode[]> = {};
-  for (const node of nodes) {
-    if (node.parentId) (childrenByParent[node.parentId] ??= []).push(node);
-  }
-  const notice = selection.loading
-    ? "Loading budget details…"
-    : (selection.error ??
-      (!selectedNode
-        ? "No budget details are published for this item in the selected year."
-        : undefined));
-  const meta = selection.isInitialYear
-    ? props.meta
-    : (selection.data?.meta ?? {
-        ...props.meta,
-        year: selection.year,
-        fiscalYear:
-          props.meta.stream === "pko"
-            ? (props.dataset?.startsWith("budget-audited-")
-                ? auditedFiscalYearLabel
-                : fiscalYearLabel)(selection.year)
-            : String(selection.year),
-      });
-  return (
-    <BudgetDetailSidebar
-      {...props}
-      node={selectedNode ?? props.node}
-      parent={
-        selection.isInitialYear
-          ? props.parent
-          : (nodes.find((node) => node.id === selectedNode?.parentId) ?? null)
-      }
-      childrenByParent={
-        selection.isInitialYear ? props.childrenByParent : childrenByParent
-      }
-      meta={meta}
-      yearSelector={{
-        years: props.years ?? [props.meta.year],
-        selected: selection.year,
-        onChange: selection.setYear,
-        label: "Select year",
-        pending: selection.loading,
-        pendingLabel: "Loading…",
-      }}
-      notice={notice}
+  const yearControl = (
+    <PanelYearSelector
+      years={itemYears ?? props.years.map(toCalendarYear)}
+      kind={props.kind}
     />
+  );
+  if (props.node && props.meta && !props.unavailable)
+    return (
+      <BudgetDetailSidebar
+        {...props}
+        node={props.node}
+        meta={props.meta}
+        yearControl={yearControl}
+      />
+    );
+  // A label from any year names the panel; it is not a figure.
+  const anyNode = files.files
+    ?.flatMap(({ data }) => resolveYearNodes?.(data) ?? data.nodes)
+    .find((node) => node.id === id);
+  const waitingForPage = !props.unavailable && !props.meta;
+  return (
+    <BudgetPanelShell
+      title={anyNode?.entity?.name ?? anyNode?.label ?? id}
+      hashPrefix={props.hashPrefix}
+      id={id}
+      yearControl={yearControl}
+      busy={waitingForPage || (!props.unavailable && !itemYears)}
+      onClose={props.onClose}
+    >
+      {props.unavailable ??
+        (files.error ? (
+          <p role="alert" className="text-sm text-red-700">
+            {files.error}
+          </p>
+        ) : waitingForPage || !itemYears ? (
+          <p role="status" className="text-sm text-gray-600">
+            Loading budget details…
+          </p>
+        ) : itemYears.length === 0 ? (
+          <p role="status" className="text-sm text-gray-600">
+            No budget details are published for this item in any year.
+          </p>
+        ) : (
+          <YearNotice
+            year={props.calendarYear}
+            years={itemYears}
+            kind={props.kind}
+            what={`Budget data for ${anyNode?.label ?? "this item"}`}
+          />
+        ))}
+    </BudgetPanelShell>
+  );
+}
+
+/** The panel frame when it has no figures for the selected year or stage. */
+export function BudgetPanelShell({
+  title,
+  hashPrefix,
+  id,
+  yearControl,
+  busy,
+  onClose,
+  children,
+}: {
+  title: string;
+  hashPrefix: string;
+  id: string;
+  yearControl: React.ReactNode;
+  busy: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  const titleId = "budget-sidebar-title";
+  return (
+    <DetailDrawer
+      titleId={titleId}
+      onClose={onClose}
+      swipeToClose
+      aria-busy={busy || undefined}
+      className="overflow-y-auto sm:w-2/3 sm:min-w-[400px] md:w-1/2 lg:w-1/3 lg:min-w-[500px]"
+    >
+      <div className="sticky top-0 z-10 border-b border-gray-300 bg-white px-6 pt-4 pb-2 sm:px-8 sm:pt-6 sm:pb-3">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex-1">
+            <h2
+              id={titleId}
+              className="text-xl leading-tight font-bold text-gray-900 sm:text-2xl"
+            >
+              <DrawerTitle>{title}</DrawerTitle>
+            </h2>
+          </div>
+          <div className="flex items-center gap-2">
+            {yearControl}
+            <SidebarControls
+              shareHash={`${hashPrefix}=${encodeURIComponent(id)}`}
+              onClose={onClose}
+              closeLabel="Close sidebar"
+            />
+          </div>
+        </div>
+      </div>
+      <div className="px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8">{children}</div>
+    </DetailDrawer>
   );
 }
 
@@ -350,12 +434,12 @@ function BudgetDetailSidebar({
   dataset,
   view,
   years,
-  yearSelector,
-  notice,
+  yearControl,
   onClose,
 }: BudgetSidebarProps & {
-  yearSelector: FinancialPanelYearSelectorProps;
-  notice?: string;
+  node: BudgetNode;
+  meta: BudgetMeta;
+  yearControl: React.ReactNode;
 }) {
   const metricLabel =
     meta.measure === "approved"
@@ -454,7 +538,6 @@ function BudgetDetailSidebar({
       titleId={titleId}
       onClose={onClose}
       swipeToClose
-      aria-busy={yearSelector.pending || undefined}
       className="overflow-y-auto sm:w-2/3 sm:min-w-[400px] md:w-1/2 lg:w-1/3 lg:min-w-[500px]"
     >
       {/* Header */}
@@ -475,19 +558,7 @@ function BudgetDetailSidebar({
             </p>
           </div>
           <div className="flex items-center gap-2">
-            {meta.stream === "pko" ? (
-              <FiscalYearSelector
-                {...yearSelector}
-                label="Select fiscal year"
-                formatLabel={
-                  dataset?.startsWith("budget-audited-")
-                    ? auditedFiscalYearLabel
-                    : fiscalYearLabel
-                }
-              />
-            ) : (
-              <FinancialPanelYearSelector {...yearSelector} variant="pill" />
-            )}
+            {yearControl}
             <SidebarControls
               shareHash={`${hashPrefix}=${encodeURIComponent(node.id)}`}
               onClose={onClose}
@@ -499,262 +570,256 @@ function BudgetDetailSidebar({
 
       {/* Content */}
       <div className="space-y-6 px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8">
-        {notice ? (
-          <p role="status" className="text-sm text-gray-600">
-            {notice}
-          </p>
-        ) : (
-          <>
-            {/* The sidebar always shows the full published funding-source view,
+        <>
+          {/* The sidebar always shows the full published funding-source view,
             independently of the filters applied to the main treemap. */}
-            {(fundingEntries.length > 0 ||
-              (meta.stream === "ppb" &&
-                dataset?.startsWith("budget-ppb-") &&
-                (years?.length ?? 0) > 0)) && (
-              <div>
-                <FinancialPanelHeading subheading className="mb-2">
-                  {metricLabel} by funding source
-                </FinancialPanelHeading>
-                <div className="space-y-2">
-                  {fundingEntries.map(([key, amount]) => {
-                    const style = FUNDING_SOURCES[key];
-                    const label =
-                      meta.fundingLabels?.[key] ?? style?.label ?? key;
-                    const references =
-                      node.metricSources?.[sourceMetric]?.[key] ??
-                      (sourceMetric === "expenditure" && node.sources?.[key]
-                        ? [node.sources[key]!]
-                        : []);
-                    const provisionalPages =
-                      node.entity?.acronym === "OCHA"
-                        ? { first: 26, last: 28 }
-                        : node.entity?.acronym === "UNDRR"
-                          ? { first: 47, last: 48 }
-                          : undefined;
-                    const provisionalSource =
-                      meta.year === 2025 &&
-                      sourceMetric === "expenditure" &&
-                      provisionalPages
-                        ? references.find(
-                            (source) =>
-                              source.symbol === "A/81/6 (Sect. 27)" &&
-                              sourcePages(source).some(
-                                (page) =>
-                                  page >= provisionalPages.first &&
-                                  page <= provisionalPages.last,
-                              ),
-                          )
+          {(fundingEntries.length > 0 ||
+            (meta.stream === "ppb" &&
+              dataset?.startsWith("budget-ppb-") &&
+              (years?.length ?? 0) > 0)) && (
+            <div>
+              <FinancialPanelHeading subheading className="mb-2">
+                {metricLabel} by funding source
+              </FinancialPanelHeading>
+              <div className="space-y-2">
+                {fundingEntries.map(([key, amount]) => {
+                  const style = FUNDING_SOURCES[key];
+                  const label =
+                    meta.fundingLabels?.[key] ?? style?.label ?? key;
+                  const references =
+                    node.metricSources?.[sourceMetric]?.[key] ??
+                    (sourceMetric === "expenditure" && node.sources?.[key]
+                      ? [node.sources[key]!]
+                      : []);
+                  const provisionalPages =
+                    node.entity?.acronym === "OCHA"
+                      ? { first: 26, last: 28 }
+                      : node.entity?.acronym === "UNDRR"
+                        ? { first: 47, last: 48 }
                         : undefined;
-                    const chf = key === "extrabudgetary" ? node.chf : undefined;
-                    return (
-                      <FinancialPanelBreakdownRow
-                        key={key}
-                        label={
-                          <FundingSourceLabel
-                            source={key}
-                            variant="inline"
-                            label={label}
-                            showMarker={false}
-                          />
-                        }
-                        value={
-                          <div className="text-end">
-                            <Tooltip
-                              interactive
-                              content={
-                                chf ? (
-                                  <>
-                                    <SourceCalculation
-                                      references={references.filter(
-                                        (source) =>
-                                          source.operand?.currency !== "CHF",
-                                      )}
-                                      amount={amount - chf.usdEquivalent}
-                                    />
-                                    <BudgetChfConversionDetails chf={chf} />
-                                  </>
-                                ) : (
+                  const provisionalSource =
+                    meta.year === 2025 &&
+                    sourceMetric === "expenditure" &&
+                    provisionalPages
+                      ? references.find(
+                          (source) =>
+                            source.symbol === "A/81/6 (Sect. 27)" &&
+                            sourcePages(source).some(
+                              (page) =>
+                                page >= provisionalPages.first &&
+                                page <= provisionalPages.last,
+                            ),
+                        )
+                      : undefined;
+                  const chf = key === "extrabudgetary" ? node.chf : undefined;
+                  return (
+                    <FinancialPanelBreakdownRow
+                      key={key}
+                      label={
+                        <FundingSourceLabel
+                          source={key}
+                          variant="inline"
+                          label={label}
+                          showMarker={false}
+                        />
+                      }
+                      value={
+                        <div className="text-end">
+                          <Tooltip
+                            interactive
+                            content={
+                              chf ? (
+                                <>
                                   <SourceCalculation
-                                    references={references}
-                                    amount={amount}
+                                    references={references.filter(
+                                      (source) =>
+                                        source.operand?.currency !== "CHF",
+                                    )}
+                                    amount={amount - chf.usdEquivalent}
                                   />
-                                )
-                              }
-                            >
-                              <span
-                                tabIndex={0}
-                                className="cursor-help text-gray-900 underline decoration-dotted underline-offset-4"
-                                {...partsAttrs(
-                                  partsId(
-                                    "budget-calculation",
-                                    sourceMetric,
-                                    node.id,
+                                  <BudgetChfConversionDetails chf={chf} />
+                                </>
+                              ) : (
+                                <SourceCalculation
+                                  references={references}
+                                  amount={amount}
+                                />
+                              )
+                            }
+                          >
+                            <span
+                              tabIndex={0}
+                              className="cursor-help text-gray-900 underline decoration-dotted underline-offset-4"
+                              {...partsAttrs(
+                                partsId(
+                                  "budget-calculation",
+                                  sourceMetric,
+                                  node.id,
+                                  key,
+                                  amount,
+                                ),
+                                () =>
+                                  budgetFundingAggregate(
+                                    node,
                                     key,
+                                    references,
                                     amount,
                                   ),
-                                  () =>
-                                    budgetFundingAggregate(
-                                      node,
-                                      key,
-                                      references,
-                                      amount,
-                                    ),
-                                )}
-                              >
-                                {formatBudgetFunding(node, key)}
-                              </span>
-                            </Tooltip>
-                            {provisionalSource && provisionalPages && (
-                              <a
-                                href={sourcePageUrl(
-                                  provisionalSource.url,
-                                  provisionalPages.first,
-                                )}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-1 block text-xs font-normal text-gray-600 underline"
-                              >
-                                The source reports this figure as provisional
-                              </a>
-                            )}
-                          </div>
-                        }
-                        color={style?.color}
-                        percent={
-                          (Math.max(0, amount) /
-                            Math.max(
-                              1,
-                              ...fundingEntries.map(([, value]) =>
-                                Math.max(0, value),
-                              ),
-                            )) *
-                          100
-                        }
-                      />
-                    );
-                  })}
-                </div>
-                {BUDGET_FUNDING_SOURCES.some(
-                  (source) =>
-                    meta.fundingSources?.includes(source) &&
-                    node.values?.[source] === undefined,
-                ) && (
-                  <p className="mt-2 text-xs text-gray-500">
-                    Some funding-source amounts are unavailable for this item;
-                    missing amounts are not zero.
-                  </p>
-                )}
-                {node.chf && (
-                  <p className="mt-2 text-xs text-gray-500">
-                    USD equivalents include ITC expenditure printed in CHF,
-                    converted at the {node.chf.rateYear}{" "}
-                    <a
-                      className="text-un-blue underline"
-                      href={node.chf.rateSource.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      UN budget rate
-                    </a>{" "}
-                    of CHF {node.chf.chfPerUsd} per USD. The funding-source
-                    tooltip retains the original CHF amount and calculation.
-                  </p>
-                )}
-                <div className="mt-4">
-                  {meta.stream === "ppb" &&
-                    dataset?.startsWith("budget-ppb-") &&
-                    years &&
-                    years.length > 0 && (
-                      <ProgrammeBudgetNodeTrend
-                        node={node}
-                        dataset={dataset}
-                        years={years}
-                      />
-                    )}
-                </div>
+                              )}
+                            >
+                              {formatBudgetFunding(node, key)}
+                            </span>
+                          </Tooltip>
+                          {provisionalSource && provisionalPages && (
+                            <a
+                              href={sourcePageUrl(
+                                provisionalSource.url,
+                                provisionalPages.first,
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-1 block text-xs font-normal text-gray-600 underline"
+                            >
+                              The source reports this figure as provisional
+                            </a>
+                          )}
+                        </div>
+                      }
+                      color={style?.color}
+                      percent={
+                        (Math.max(0, amount) /
+                          Math.max(
+                            1,
+                            ...fundingEntries.map(([, value]) =>
+                              Math.max(0, value),
+                            ),
+                          )) *
+                        100
+                      }
+                    />
+                  );
+                })}
               </div>
-            )}
-
-            {/* Published hierarchy and funding-source details */}
-            {hasBreakdown && (
-              <div>
-                <FinancialPanelHeading subheading className="mb-3">
-                  {breakdownHeading}
-                </FinancialPanelHeading>
-                {childNodes.length > 0 && (
-                  <>
-                    <div className="mt-4">
-                      <BudgetHierarchy
-                        metric={
-                          meta.measure === "approved" ||
-                          meta.measure === "proposed"
-                            ? meta.measure
-                            : "expenditure"
-                        }
-                        nodes={breakdownNodes}
-                        childrenByParent={childrenByParent}
-                      />
-                    </div>
-                    {Math.abs(childGap) > Math.abs(node.amount) * 0.001 && (
-                      <p className="mt-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                        The published parent total is{" "}
-                        {formatBudget(node.amount)}, but the published lines
-                        below add to {formatBudget(childSum)}— a difference of{" "}
-                        {formatBudget(Math.abs(childGap))}.
-                        {dataset?.startsWith("budget-ppb")
-                          ? " Tile areas are scaled to fill the parent using the available breakdown; displayed amounts remain as published."
-                          : " The parent total remains authoritative; this breakdown is flagged and is not used to size the main treemap."}
-                      </p>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
-
-            {/* Keep only references that take the reader to a concrete source. */}
-            {(sourceReferences.length > 0 || meta.documentUrl) && (
-              <details key={node.id} className="group/sources">
-                <summary className="flex w-fit cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
-                  <FinancialPanelHeading subheading>
-                    Source references
-                  </FinancialPanelHeading>
-                  <ChevronRight
-                    aria-hidden="true"
-                    className="size-3 transition-transform group-open/sources:rotate-90"
-                  />
-                </summary>
-                <div className="mt-3 space-y-3">
-                  {sourceReferences.length > 0 && (
-                    <>
-                      <p className="text-sm text-gray-600">
-                        {hasBreakdown
-                          ? "References support this total and its breakdown."
-                          : "References support the funding-source figures above."}{" "}
-                        A calculated figure may combine several published rows;
-                        repeated citations are shown once per budget item.
-                      </p>
-                      <SourceReferenceList references={sourceReferences} />
-                    </>
-                  )}
-                  {sourceReferences.length === 0 && meta.documentUrl && (
-                    <SourceReferenceList
-                      references={[
-                        {
-                          symbol: meta.documentSymbol ?? "Source document",
-                          url: meta.documentUrl,
-                          budgetItem: node.label,
-                          label: metricLabel,
-                          rowLabel: "",
-                          columnHeader: meta.fiscalYear,
-                        },
-                      ]}
+              {BUDGET_FUNDING_SOURCES.some(
+                (source) =>
+                  meta.fundingSources?.includes(source) &&
+                  node.values?.[source] === undefined,
+              ) && (
+                <p className="mt-2 text-xs text-gray-500">
+                  Some funding-source amounts are unavailable for this item;
+                  missing amounts are not zero.
+                </p>
+              )}
+              {node.chf && (
+                <p className="mt-2 text-xs text-gray-500">
+                  USD equivalents include ITC expenditure printed in CHF,
+                  converted at the {node.chf.rateYear}{" "}
+                  <a
+                    className="text-un-blue underline"
+                    href={node.chf.rateSource.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    UN budget rate
+                  </a>{" "}
+                  of CHF {node.chf.chfPerUsd} per USD. The funding-source
+                  tooltip retains the original CHF amount and calculation.
+                </p>
+              )}
+              <div className="mt-4">
+                {meta.stream === "ppb" &&
+                  dataset?.startsWith("budget-ppb-") &&
+                  years &&
+                  years.length > 0 && (
+                    <ProgrammeBudgetNodeTrend
+                      node={node}
+                      dataset={dataset}
+                      years={years}
                     />
                   )}
-                </div>
-              </details>
-            )}
-          </>
-        )}
+              </div>
+            </div>
+          )}
+
+          {/* Published hierarchy and funding-source details */}
+          {hasBreakdown && (
+            <div>
+              <FinancialPanelHeading subheading className="mb-3">
+                {breakdownHeading}
+              </FinancialPanelHeading>
+              {childNodes.length > 0 && (
+                <>
+                  <div className="mt-4">
+                    <BudgetHierarchy
+                      metric={
+                        meta.measure === "approved" ||
+                        meta.measure === "proposed"
+                          ? meta.measure
+                          : "expenditure"
+                      }
+                      nodes={breakdownNodes}
+                      childrenByParent={childrenByParent}
+                    />
+                  </div>
+                  {Math.abs(childGap) > Math.abs(node.amount) * 0.001 && (
+                    <p className="mt-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+                      The published parent total is {formatBudget(node.amount)},
+                      but the published lines below add to{" "}
+                      {formatBudget(childSum)}— a difference of{" "}
+                      {formatBudget(Math.abs(childGap))}.
+                      {dataset?.startsWith("budget-ppb")
+                        ? " Tile areas are scaled to fill the parent using the available breakdown; displayed amounts remain as published."
+                        : " The parent total remains authoritative; this breakdown is flagged and is not used to size the main treemap."}
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+
+          {/* Keep only references that take the reader to a concrete source. */}
+          {(sourceReferences.length > 0 || meta.documentUrl) && (
+            <details key={node.id} className="group/sources">
+              <summary className="flex w-fit cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
+                <FinancialPanelHeading subheading>
+                  Source references
+                </FinancialPanelHeading>
+                <ChevronRight
+                  aria-hidden="true"
+                  className="size-3 transition-transform group-open/sources:rotate-90"
+                />
+              </summary>
+              <div className="mt-3 space-y-3">
+                {sourceReferences.length > 0 && (
+                  <>
+                    <p className="text-sm text-gray-600">
+                      {hasBreakdown
+                        ? "References support this total and its breakdown."
+                        : "References support the funding-source figures above."}{" "}
+                      A calculated figure may combine several published rows;
+                      repeated citations are shown once per budget item.
+                    </p>
+                    <SourceReferenceList references={sourceReferences} />
+                  </>
+                )}
+                {sourceReferences.length === 0 && meta.documentUrl && (
+                  <SourceReferenceList
+                    references={[
+                      {
+                        symbol: meta.documentSymbol ?? "Source document",
+                        url: meta.documentUrl,
+                        budgetItem: node.label,
+                        label: metricLabel,
+                        rowLabel: "",
+                        columnHeader: meta.fiscalYear,
+                      },
+                    ]}
+                  />
+                )}
+              </div>
+            </details>
+          )}
+        </>
       </div>
     </DetailDrawer>
   );

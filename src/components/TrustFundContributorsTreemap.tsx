@@ -128,26 +128,18 @@ export function TrustFundContributorsTreemap() {
 
   const current = data;
   const error = loadError?.year === year ? loadError.message : null;
-  const selected = current?.contributors.find(
-    (contributor) => contributor.name === selectedName,
-  );
+  // The panel follows the global year; it stays open without figures.
+  const openName = pending ?? selectedName;
+  const panelData = current?.meta.year === year ? current : null;
 
-  useEffect(() => {
-    if (!pending || !current) return;
-    const id = window.setTimeout(() => {
-      const match = current.contributors.find(
-        (contributor) => contributor.name === pending,
-      );
-      if (match) setSelectedName(match.name);
+  const open = useCallback(
+    (contributor: TrustFundContributor) => {
       setPending(null);
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [current, pending, setPending]);
-
-  const open = useCallback((contributor: TrustFundContributor) => {
-    setSelectedName(contributor.name);
-    replaceToSidebar("trust-fund-contributor", contributor.name);
-  }, []);
+      setSelectedName(contributor.name);
+      replaceToSidebar("trust-fund-contributor", contributor.name);
+    },
+    [setPending],
+  );
   const tiles = useMemo(
     () =>
       (current?.contributors ?? []).flatMap((contributor) =>
@@ -215,13 +207,30 @@ export function TrustFundContributorsTreemap() {
     0,
   );
 
+  const panel = openName && (
+    <TrustFundContributorSidebar
+      key={openName}
+      name={openName}
+      data={hasYear ? panelData : null}
+      error={error}
+      onClose={() => {
+        setSelectedName(null);
+        setPending(null);
+        clearSidebarHash();
+      }}
+    />
+  );
+
   if (!hasYear)
     return (
-      <YearNotice
-        year={year}
-        years={years.years}
-        what="Trust fund contributor data"
-      />
+      <>
+        <YearNotice
+          year={year}
+          years={years.years}
+          what="Trust fund contributor data"
+        />
+        {panel}
+      </>
     );
   return (
     <div className="relative w-full">
@@ -342,7 +351,7 @@ export function TrustFundContributorsTreemap() {
             showLeafValues
             plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-            selectedId={selected ? selectedName : null}
+            selectedId={openName}
             formatValue={(value) => currency(value)}
             formatAccessibleValue={(value) => currency(value)}
             renderTooltip={(context) => (
@@ -367,17 +376,7 @@ export function TrustFundContributorsTreemap() {
           {error}
         </div>
       )}
-      {selected && current && (
-        <TrustFundContributorSidebar
-          key={selected.name}
-          contributor={selected}
-          meta={current.meta}
-          onClose={() => {
-            setSelectedName(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

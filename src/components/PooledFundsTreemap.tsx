@@ -14,7 +14,6 @@ import {
 import {
   formatPooledAmount,
   pooledFundColor,
-  parsePooledFundHash,
   POOLED_FUND_METRICS,
 } from "@/lib/pooledFunds";
 import type {
@@ -107,7 +106,7 @@ export function PooledFundsTreemap({
       showLeafValues
       plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-      selectedId={fundLink ? parsePooledFundHash(fundLink).id : null}
+      selectedId={fundLink}
       totalLabel={definition.totalLabel}
       summaries={[
         {

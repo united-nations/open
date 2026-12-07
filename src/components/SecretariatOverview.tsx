@@ -149,19 +149,11 @@ export function SecretariatOverview() {
   }, [year, hasYear]);
 
   const current = data?.meta.year === year ? data : null;
+  // The panel follows the global year; it stays open without figures.
+  const openCode = pending ?? selectedCode;
   const selectedEntity = current?.entities.find(
-    (entity) => entity.code === selectedCode,
+    (entity) => entity.code === openCode,
   );
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      if (!pending || !current) return;
-      const match = current.entities.find((entity) => entity.code === pending);
-      if (match) setSelectedCode(match.code);
-      setPending(null);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [current, pending, setPending]);
 
   const fundingSet = useMemo(() => new Set(activeFunding), [activeFunding]);
   const estimates = useMemo(() => {
@@ -172,10 +164,14 @@ export function SecretariatOverview() {
     }
     return byCode;
   }, [current]);
-  const openEntity = useCallback((entity: SecretariatOverviewEntity) => {
-    setSelectedCode(entity.code);
-    replaceToSidebar("secretariat-entity", entity.code);
-  }, []);
+  const openEntity = useCallback(
+    (entity: SecretariatOverviewEntity) => {
+      setPending(null);
+      setSelectedCode(entity.code);
+      replaceToSidebar("secretariat-entity", entity.code);
+    },
+    [setPending],
+  );
 
   const signedAmounts = (current?.entities ?? [])
     .filter((entity) =>
@@ -312,8 +308,8 @@ export function SecretariatOverview() {
   }, [current, openEntity, tiles]);
   const selectedTileKey =
     tiles.find(
-      (tile) => tile.id === selectedTileId && tile.entity.code === selectedCode,
-    )?.id ?? tiles.find((tile) => tile.entity.code === selectedCode)?.id;
+      (tile) => tile.id === selectedTileId && tile.entity.code === openCode,
+    )?.id ?? tiles.find((tile) => tile.entity.code === openCode)?.id;
   const entityCodeByLabel = useMemo(
     () =>
       new Map(
@@ -325,27 +321,73 @@ export function SecretariatOverview() {
     [tiles],
   );
 
+  const selectedCells = selectedEntity?.cells.filter((cell) =>
+    fundingSet.has(cell.funding_source),
+  );
+  const panel = openCode && (
+    <SecretariatEntitySidebar
+      key={openCode}
+      code={openCode}
+      year={year}
+      entity={
+        hasYear && selectedEntity && selectedCells
+          ? {
+              ...selectedEntity,
+              cells: selectedCells,
+              total: sumCells(selectedCells),
+            }
+          : null
+      }
+      error={hasYear ? error : null}
+      selectionScope={
+        activeFunding.length < BUDGET_FUNDING_SOURCES.length
+          ? "Treemap expenditure selection · " + year
+          : undefined
+      }
+      activeFundingSources={activeFunding}
+      records={
+        current?.records.filter((record) => record.code === openCode) ?? []
+      }
+      source={hasYear ? (current?.meta.source ?? null) : null}
+      selectedPriority={null}
+      onClose={() => {
+        setSelectedCode(null);
+        setPending(null);
+        clearSidebarHash();
+      }}
+    />
+  );
+
   if (!hasYear) {
     return (
-      <YearNotice
-        year={year}
-        years={years.years}
-        what="Secretariat expenditure data"
-      />
+      <>
+        <YearNotice
+          year={year}
+          years={years.years}
+          what="Secretariat expenditure data"
+        />
+        {panel}
+      </>
     );
   }
   if (!current && !error) {
     return (
-      <div className="flex h-[720px] items-center justify-center bg-gray-50 text-gray-500">
-        Loading Secretariat expenditure…
-      </div>
+      <>
+        <div className="flex h-[720px] items-center justify-center bg-gray-50 text-gray-500">
+          Loading Secretariat expenditure…
+        </div>
+        {panel}
+      </>
     );
   }
   if (!current) {
     return (
-      <div className="flex h-80 items-center justify-center bg-red-50 text-red-700">
-        {error}
-      </div>
+      <>
+        <div className="flex h-80 items-center justify-center bg-red-50 text-red-700">
+          {error}
+        </div>
+        {panel}
+      </>
     );
   }
 
@@ -503,38 +545,7 @@ export function SecretariatOverview() {
         }
       />
 
-      {selectedEntity && (
-        <SecretariatEntitySidebar
-          key={`${selectedEntity.code}-${year}`}
-          entity={{
-            ...selectedEntity,
-            cells: selectedEntity.cells.filter((cell) =>
-              fundingSet.has(cell.funding_source),
-            ),
-            total: sumCells(
-              selectedEntity.cells.filter((cell) =>
-                fundingSet.has(cell.funding_source),
-              ),
-            ),
-          }}
-          selectionScope={
-            activeFunding.length < BUDGET_FUNDING_SOURCES.length
-              ? "Treemap expenditure selection · " + year
-              : undefined
-          }
-          year={year}
-          activeFundingSources={activeFunding}
-          records={current.records.filter(
-            (record) => record.code === selectedEntity.code,
-          )}
-          source={current.meta.source}
-          selectedPriority={null}
-          onClose={() => {
-            setSelectedCode(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

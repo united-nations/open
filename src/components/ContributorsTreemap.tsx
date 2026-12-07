@@ -1,6 +1,5 @@
 "use client";
 import { SrcAggregate } from "@/components/sources/Sourced";
-import { splitPanelYear } from "@/lib/panelHistory";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
@@ -17,7 +16,7 @@ import {
   organizationHierarchyGroups,
 } from "@/components/OrganizationHierarchySelect";
 import { useYearResource } from "@/hooks/useYearResource";
-import { loadStaticData } from "@/lib/data";
+import { loadStaticData, loadYearData } from "@/lib/data";
 import type { Entity } from "@/types";
 
 import {
@@ -53,7 +52,7 @@ import {
   getFinancingInstrumentColor,
 } from "@/lib/financingInstruments";
 import { useYearRanges } from "@/lib/useYearRanges";
-import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
+import { useGlobalYear } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const emptyMetadata: Entity[] = [];
@@ -194,32 +193,41 @@ export function ContributorsTreemap() {
   const [assessmentLink, setAssessmentLink] = useDeepLink({
     hashPrefix: CEB_ASSESSMENTS_HASH,
   });
-  const [requestedAssessmentId, assessmentYear] =
-    assessmentLink?.split("@") ?? [];
-  const assessmentYears = yearRanges.cebAssessments;
-  const assessmentInitialYear =
-    assessmentYear === undefined
-      ? assessmentYears.default
-      : Number(assessmentYear);
-  const assessmentId = assessmentYears.years.includes(assessmentInitialYear)
-    ? requestedAssessmentId
-    : undefined;
+  const assessmentId = assessmentLink ?? undefined;
+
+  // Without data for the page year, the panel still opens (it shows a year
+  // notice); the contributor's identity comes from the latest year.
+  useEffect(() => {
+    if (hasYearData || !pendingDeepLink) return;
+    let current = true;
+    loadYearData<Record<string, ContributorData>>(
+      "donors",
+      Math.max(...years),
+    ).then((data) => {
+      if (!current) return;
+      const info = Object.hasOwn(data, pendingDeepLink)
+        ? data[pendingDeepLink]
+        : undefined;
+      if (info)
+        setSelectedContributor({
+          ...info,
+          name: pendingDeepLink,
+          category:
+            info.category ||
+            (isGovernmentDonor(info.status) ? "Government" : "Non-Government"),
+        });
+      setPendingDeepLink(null);
+    });
+    return () => {
+      current = false;
+    };
+  }, [hasYearData, pendingDeepLink, setPendingDeepLink, years]);
 
   useEffect(() => {
     if (!loading && pendingDeepLink && contributors.length > 0) {
-      const { value: requestedName, year: hashYear } =
-        splitPanelYear(pendingDeepLink);
-      if (
-        hashYear !== undefined &&
-        years.includes(hashYear) &&
-        selectedYear !== hashYear
-      ) {
-        setGlobalYear(hashYear, "replace");
-        return;
-      }
       if (loadedYear !== selectedYear) return;
       const contributor = contributors.find(
-        (candidate) => candidate.name === requestedName,
+        (candidate) => candidate.name === pendingDeepLink,
       );
       if (contributor) setSelectedContributor(contributor);
       setPendingDeepLink(null);
@@ -231,7 +239,6 @@ export function ContributorsTreemap() {
     setPendingDeepLink,
     selectedYear,
     loadedYear,
-    years,
   ]);
 
   useEffect(() => {
@@ -676,7 +683,6 @@ export function ContributorsTreemap() {
           }
           assessmentId={assessmentId}
           initialSection={assessmentId ? "assessments" : undefined}
-          initialYear={assessmentId ? assessmentInitialYear : selectedYear}
           onClose={() => {
             setSelectedContributor(null);
             setAssessmentLink(null);

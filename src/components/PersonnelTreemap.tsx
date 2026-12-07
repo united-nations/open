@@ -130,7 +130,7 @@ export function PersonnelTreemap({
     .reduce((sum, item) => sum + item.count, 0);
   const secretariat = organizations.find((item) => item.sourceOrg === "UN");
   // The panel lives in PersonnelDashboard; the URL says which tile is open.
-  const [linkKind, linkKey] = personnelLink?.split("@")[0].split("|") ?? [];
+  const [linkKind, linkKey] = personnelLink?.split("|") ?? [];
   const selectedId =
     linkKind === "org"
       ? linkKey

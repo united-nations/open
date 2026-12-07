@@ -14,7 +14,7 @@ import {
 } from "@/components/PersonnelSidebar";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { useYearRanges } from "@/lib/useYearRanges";
-import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
+import { useGlobalYear } from "@/lib/globalYear";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   useDeepLink,
@@ -24,8 +24,8 @@ import {
 import { formatPeople, type PersonnelData } from "@/lib/personnel";
 import type { Entity } from "@/types";
 
-function detailHash(detail: PersonnelDetail, year: number) {
-  return `${detail.kind}|${detail.key}|${detail.scope}@${year}`;
+function detailHash(detail: PersonnelDetail) {
+  return `${detail.kind}|${detail.key}|${detail.scope}`;
 }
 
 export function PersonnelDashboard({
@@ -87,32 +87,22 @@ export function PersonnelDashboard({
     if (!detail && document.activeElement instanceof HTMLElement)
       opener.current = document.activeElement;
     setDetail(next);
-    replaceToSidebar("personnel", detailHash(next, year));
-  };
-  const changeYear = (next: number) => {
-    if (next === year) return;
-    setGlobalYear(next);
-    if (detail) replaceToSidebar("personnel", detailHash(detail, next));
+    replaceToSidebar("personnel", detailHash(next));
   };
   useEffect(() => {
     if (!active || !pending) return;
     const frame = requestAnimationFrame(() => {
-      const [target, linkedYear] = pending.split("@");
-      const [kind, key, scope] = target.split("|");
-      const nextYear = Number(linkedYear);
-      if (
-        !years.years.includes(nextYear) ||
-        (kind !== "org" && kind !== "entity") ||
-        !key ||
-        !scope
-      ) {
+      const [kind, key, scope] = pending.split("|");
+      if ((kind !== "org" && kind !== "entity") || !key || !scope) {
         clearSidebarHash();
         setDetail(null);
         setPending(null);
         return;
       }
-      if (nextYear !== year) {
-        setGlobalYear(nextYear, "replace");
+      // Without staff data for the year, the panel opens with a year notice.
+      if (!hasYearData) {
+        setDetail({ kind, key, scope });
+        setPending(null);
         return;
       }
       if (!data) return;
@@ -136,13 +126,33 @@ export function PersonnelDashboard({
       setPending(null);
     });
     return () => cancelAnimationFrame(frame);
-  }, [pending, setPending, data, active, year, years.years]);
+  }, [pending, setPending, data, active, hasYearData]);
+  const sidebar = active && detail && (
+    <PersonnelSidebar
+      data={hasYearData ? displayedData : null}
+      loading={loading}
+      error={error}
+      onRetry={() => setRetry((value) => value + 1)}
+      detail={detail}
+      years={years.years}
+      onClose={close}
+      restoreFocusRef={opener}
+      onOpenSecretariat={() =>
+        open({
+          kind: "org",
+          key: "UN Secretariat",
+          scope: detail.scope,
+        })
+      }
+    />
+  );
   if (!hasYearData)
     return (
       <div data-testid="personnel-dashboard">
         <ChartFrame header={<ChartHeader controls={overviewControl} />}>
           <YearNotice year={year} years={years.years} what="Staff data" />
         </ChartFrame>
+        {sidebar}
       </div>
     );
   return (
@@ -246,27 +256,7 @@ export function PersonnelDashboard({
               }
             />
           </div>
-          {active && detail && (
-            <PersonnelSidebar
-              data={displayedData}
-              selectedYear={year}
-              loading={loading}
-              error={error}
-              onRetry={() => setRetry((value) => value + 1)}
-              detail={detail}
-              years={years.years}
-              onYearChange={changeYear}
-              onClose={close}
-              restoreFocusRef={opener}
-              onOpenSecretariat={() =>
-                open({
-                  kind: "org",
-                  key: "UN Secretariat",
-                  scope: detail.scope,
-                })
-              }
-            />
-          )}
+          {sidebar}
         </div>
       )}
     </div>

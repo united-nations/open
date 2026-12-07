@@ -31,7 +31,10 @@ import {
 } from "@/components/charts/FinancingInstrumentChart";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useContributorSidebarYear } from "@/hooks/useContributorSidebarYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { useYearFiles } from "@/hooks/useYearFiles";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import { collectBudgetHierarchySources } from "@/lib/budgetSourceCollection";
 import { sourcePageUrl } from "@/lib/sourceReferences";
 import {
@@ -357,132 +360,215 @@ function TrustFundHierarchy({
 }
 
 export function TrustFundSidebar({
-  node: initialNode,
-  meta: initialMeta,
-  years = [],
-  childrenByParent: initialChildrenByParent,
+  id,
+  node: pageNode,
+  meta,
+  unavailable,
+  years,
+  childrenByParent,
   hashPrefix,
   onClose,
 }: {
-  node: BudgetNode;
-  meta: BudgetMeta;
-  years?: number[];
+  /** The node id from the panel hash. */
+  id: string;
+  /** The node in the page data of the global year; null without it. */
+  node: BudgetNode | null;
+  /** Meta of the page data; null while it loads or without data for the year. */
+  meta: BudgetMeta | null;
+  /** A YearNotice when the page has no data for the year. */
+  unavailable?: React.ReactNode;
+  /** File years of budget-trust-funds. */
+  years: number[];
   childrenByParent: Record<string, BudgetNode[]>;
   hashPrefix: string;
   onClose: () => void;
 }) {
-  const selection = useContributorSidebarYear<BudgetData>(
-    "budget-trust-funds",
-    Number(initialMeta.fiscalYear),
+  const year = useGlobalYear();
+  const loaded = useYearFiles<BudgetData>("budget-trust-funds", years);
+  const files = useMemo(
+    () =>
+      loaded.files?.map(({ key, data }) => ({
+        key,
+        data: trustFundReportingData(data),
+      })) ?? null,
+    [loaded.files],
   );
-  const visibleData = useMemo(
-    () => (selection.data ? trustFundReportingData(selection.data) : null),
-    [selection.data],
+  // The node in any year identifies the fund across years (by id or code).
+  const reference =
+    pageNode ??
+    files?.flatMap(({ data }) => data.nodes).find((item) => item.id === id) ??
+    null;
+  const history = useMemo(
+    () =>
+      reference && files
+        ? files.map(({ key, data }) => {
+            const matched = findTrustFundYearNode(data.nodes, reference);
+            const childNodes: Record<string, BudgetNode[]> = {};
+            for (const item of data.nodes)
+              if (item.parentId) (childNodes[item.parentId] ??= []).push(item);
+            return {
+              year: key,
+              matched,
+              sources: matched
+                ? matched.chartAsAggregate
+                  ? (matched.supportingSources ?? [])
+                  : collectBudgetHierarchySources(matched, childNodes)
+                : [],
+            };
+          })
+        : null,
+    [files, reference],
   );
-  const currentNode = selection.isInitialYear
-    ? initialNode
-    : findTrustFundYearNode(visibleData?.nodes ?? [], initialNode);
-  const node = currentNode ?? initialNode;
-  const childrenByParent = useMemo(() => {
-    if (selection.isInitialYear) return initialChildrenByParent;
-    const children: Record<string, BudgetNode[]> = {};
-    for (const item of visibleData?.nodes ?? [])
-      if (item.parentId) (children[item.parentId] ??= []).push(item);
-    return children;
-  }, [selection.isInitialYear, visibleData, initialChildrenByParent]);
-  const ready = !selection.loading && !selection.error && !!currentNode;
+  const itemYears =
+    files && !reference
+      ? []
+      : history?.filter((row) => row.matched).map((row) => row.year);
+  const yearControl = <PanelYearSelector years={itemYears ?? years} />;
+  const controls = (
+    <>
+      {yearControl}
+      <SidebarControls
+        shareHash={`${hashPrefix}=${encodeURIComponent(id)}`}
+        onClose={onClose}
+        closeLabel="Close fund details"
+      />
+    </>
+  );
+  if (pageNode && meta && !unavailable)
+    return (
+      <TrustFundDetails
+        node={pageNode}
+        year={year}
+        childrenByParent={childrenByParent}
+        hashPrefix={hashPrefix}
+        trend={
+          loaded.error
+            ? { error: loaded.error }
+            : history
+              ? {
+                  points: history.map((row) => ({
+                    year: String(row.year),
+                    ...(row.matched ? { expenses: row.matched.amount } : {}),
+                  })),
+                  sources: Object.fromEntries(
+                    history.map((row) => [String(row.year), row.sources]),
+                  ),
+                }
+              : null
+        }
+        controls={controls}
+        onClose={onClose}
+      />
+    );
+  const waitingForPage = !unavailable && !meta;
+  return (
+    <DetailDrawer
+      titleId="trust-fund-title"
+      onClose={onClose}
+      className="sm:w-[32rem]"
+    >
+      <FinancialDetailPanel
+        title={<DrawerTitle>{reference?.label ?? id}</DrawerTitle>}
+        titleId="trust-fund-title"
+        controls={controls}
+        busy={waitingForPage || (!unavailable && !itemYears)}
+        notice={
+          unavailable
+            ? undefined
+            : loaded.error
+              ? { tone: "error", description: loaded.error }
+              : waitingForPage || !itemYears
+                ? { tone: "empty", description: "Loading fund details…" }
+                : itemYears.length === 0
+                  ? {
+                      tone: "empty",
+                      description:
+                        "No fund data is published for this item in any year.",
+                    }
+                  : undefined
+        }
+        className="bg-white sm:w-full"
+      >
+        {unavailable}
+        {!unavailable &&
+          !loaded.error &&
+          !waitingForPage &&
+          itemYears &&
+          itemYears.length > 0 && (
+            <YearNotice
+              year={year}
+              years={itemYears}
+              what={`Fund data for ${reference?.label ?? id}`}
+            />
+          )}
+      </FinancialDetailPanel>
+    </DetailDrawer>
+  );
+}
+
+function TrustFundDetails({
+  node,
+  year,
+  childrenByParent,
+  hashPrefix,
+  trend: trendState,
+  controls,
+  onClose,
+}: {
+  node: BudgetNode;
+  year: number;
+  childrenByParent: Record<string, BudgetNode[]>;
+  hashPrefix: string;
+  /** Expenditure of this fund in every year; null while it loads. */
+  trend:
+    | {
+        points: FinancingInstrumentDataPoint[];
+        sources: Record<string, BudgetNodeSource[]>;
+      }
+    | { error: string }
+    | null;
+  controls: React.ReactNode;
+  onClose: () => void;
+}) {
   const isSeparate = node.sourceGroup === "separate_entities";
   const showFinancialPosition =
     node.xbEntity !== "UNEP" && !node.id.startsWith("xb:UNEP:");
   const [showAllContributors, setShowAllContributors] = useState(false);
-  const [trendSources, setTrendSources] = useState<
-    Record<string, BudgetNodeSource[]>
-  >({});
-  const [trend, setTrend] = useState<FinancingInstrumentDataPoint[] | null>(
-    null,
-  );
-  const [trendIncomplete, setTrendIncomplete] = useState(false);
+  const trend = trendState && "points" in trendState ? trendState.points : null;
+  const trendSources =
+    trendState && "sources" in trendState ? trendState.sources : {};
+  const trendError =
+    trendState && "error" in trendState ? trendState.error : null;
+  const trendIncomplete =
+    trend?.some((point) => !("expenses" in point)) ?? false;
   const [contributorsData, setContributors] =
     useState<TrustFundContributorsData | null>(null);
   const contributors =
-    contributorsData?.meta.year === selection.year ? contributorsData : null;
+    contributorsData?.meta.year === year ? contributorsData : null;
   const [xbContributorSeries, setXbContributorSeries] =
     useState<XBContributorSeries | null>(null);
-  const [contributorsError, setContributorsError] = useState(false);
+  // The year whose contributor file failed to load.
+  const [contributorsErrorYear, setContributorsError] = useState<number | null>(
+    null,
+  );
+  const contributorsError = contributorsErrorYear === year;
   const contributorsEnabled = node.contributorsAvailable !== false;
-  const year = selection.year;
-  const sidebarYears = years.length ? years : [Number(initialMeta.fiscalYear)];
-  const yearKey = sidebarYears.join(",");
   const nodes = Object.values(childrenByParent).flat();
   const codes = fundCodes(node, nodes);
   useEffect(() => {
     let active = true;
-    setTrend(null);
-    setContributors(null);
-    setXbContributorSeries(null);
-    setContributorsError(false);
-    setShowAllContributors(false);
-    const sourcesByYear: Record<string, BudgetNodeSource[]> = {};
-    Promise.all(
-      yearKey
-        .split(",")
-        .filter(Boolean)
-        .map(Number)
-        .map(async (value) => {
-          try {
-            const file = trustFundReportingData(
-              await loadYearData<BudgetData>("budget-trust-funds", value),
-            );
-            const matched = findTrustFundYearNode(file.nodes, {
-              id: node.id,
-              code: node.code,
-              tier: node.tier,
-              sourceGroup: node.sourceGroup,
-            });
-            const childNodes: Record<string, BudgetNode[]> = {};
-            for (const item of file.nodes) {
-              if (item.parentId) (childNodes[item.parentId] ??= []).push(item);
-            }
-            sourcesByYear[String(value)] = matched
-              ? matched.chartAsAggregate
-                ? (matched.supportingSources ?? [])
-                : collectBudgetHierarchySources(matched, childNodes)
-              : [];
-            return {
-              year: String(value),
-              ...(matched ? { expenses: matched.amount } : {}),
-            };
-          } catch {
-            return { year: String(value) };
-          }
-        }),
-    ).then((points) => {
-      if (active) {
-        setTrendSources(sourcesByYear);
-        setTrend(points);
-        setTrendIncomplete(points.some((point) => !("expenses" in point)));
-      }
-    });
     if (contributorsEnabled)
       loadYearData<TrustFundContributorsData>("trust-fund-contributors", year)
         .then((data) => {
           if (active) setContributors(data);
         })
         .catch(() => {
-          if (active) setContributorsError(true);
+          if (active) setContributorsError(year);
         });
     return () => {
       active = false;
     };
-  }, [
-    node.id,
-    node.code,
-    node.tier,
-    node.sourceGroup,
-    contributorsEnabled,
-    yearKey,
-    year,
-  ]);
+  }, [node.id, contributorsEnabled, year]);
   const includesFund = (fund: TrustFundDestination) =>
     fund.fund_code !== null && codes.has(fund.fund_code);
   const donorRows =
@@ -526,37 +612,9 @@ export function TrustFundSidebar({
         title={<DrawerTitle>{node.label}</DrawerTitle>}
         titleId="trust-fund-title"
         subtitle={node.code && node.code !== node.label ? node.code : undefined}
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: sidebarYears,
-          selected: year,
-          onChange: selection.setYear,
-          label: "Select year",
-          pending: selection.loading,
-          pendingLabel: "Loading…",
-        }}
-        busy={selection.loading}
-        notice={
-          !ready
-            ? {
-                tone: selection.error ? "error" : "empty",
-                description:
-                  selection.error ??
-                  (selection.loading
-                    ? "Loading fund details…"
-                    : "No fund data is published for this year."),
-              }
-            : undefined
-        }
-        controls={
-          <SidebarControls
-            shareHash={`${hashPrefix}=${encodeURIComponent(node.id)}`}
-            onClose={onClose}
-            closeLabel="Close fund details"
-          />
-        }
+        controls={controls}
         metadata={
-          ready && node.description ? (
+          node.description ? (
             <ExpandableText
               key={`${node.id}:${node.description}`}
               className="text-sm leading-relaxed"
@@ -603,454 +661,438 @@ export function TrustFundSidebar({
             </ExpandableText>
           ) : undefined
         }
-        total={
-          ready
-            ? {
-                label: isSeparate
-                  ? "Expenditure"
-                  : (node.sourceMeasure ?? "Total expenditure"),
-                value: (
-                  <Tooltip
-                    interactive
-                    width={380}
-                    content={
-                      <SourceCalculation
-                        amount={node.amount}
-                        references={
-                          expenseOperands.length &&
-                          expenseOperands.reduce(
-                            (sum, source) =>
-                              sum + (source.operand?.amount ?? 0),
-                            0,
-                          ) === node.amount
-                            ? expenseOperands
-                            : expenseReferences.length
-                              ? expenseReferences
-                              : node.source
-                                ? [node.source]
-                                : []
-                        }
-                      />
-                    }
-                  >
-                    <span
-                      tabIndex={0}
-                      className="cursor-help underline decoration-dotted underline-offset-4"
-                      {...partsAttrs(
-                        partsId(
-                          "budget-node",
-                          "trust-funds",
-                          node.id,
-                          node.amount,
-                        ),
-                        () =>
-                          budgetNodeAggregate(
-                            node,
-                            "expenditure",
-                            childrenByParent[node.id],
-                          ),
-                      )}
-                    >
-                      {formatBudget(node.amount)}
-                    </span>
-                  </Tooltip>
-                ),
+        total={{
+          label: isSeparate
+            ? "Expenditure"
+            : (node.sourceMeasure ?? "Total expenditure"),
+          value: (
+            <Tooltip
+              interactive
+              width={380}
+              content={
+                <SourceCalculation
+                  amount={node.amount}
+                  references={
+                    expenseOperands.length &&
+                    expenseOperands.reduce(
+                      (sum, source) => sum + (source.operand?.amount ?? 0),
+                      0,
+                    ) === node.amount
+                      ? expenseOperands
+                      : expenseReferences.length
+                        ? expenseReferences
+                        : node.source
+                          ? [node.source]
+                          : []
+                  }
+                />
               }
-            : undefined
-        }
+            >
+              <span
+                tabIndex={0}
+                className="cursor-help underline decoration-dotted underline-offset-4"
+                {...partsAttrs(
+                  partsId("budget-node", "trust-funds", node.id, node.amount),
+                  () =>
+                    budgetNodeAggregate(
+                      node,
+                      "expenditure",
+                      childrenByParent[node.id],
+                    ),
+                )}
+              >
+                {formatBudget(node.amount)}
+              </span>
+            </Tooltip>
+          ),
+        }}
         className="bg-white sm:w-full"
       >
-        {ready && (
-          <>
-            {node.sourceGroup === "separate_entities" &&
-              backNode?.tier === "budget_unit" && (
-                <button
-                  type="button"
-                  className="mb-3 text-sm text-un-blue underline"
-                  onClick={() => navigateToSidebar(hashPrefix, backNode!.id)}
-                >
-                  Back to {backNode.label}
-                </button>
-              )}
-            {isSeparate ? (
-              <p className="mb-3 text-sm text-gray-500">
-                {node.chartAsAggregate
-                  ? node.xbEntity === "ITC"
-                    ? "Gross extrabudgetary programme delivery."
-                    : "Excluding regular-budget expenditure."
-                  : node.sourceMeasure}
+        <>
+          {node.sourceGroup === "separate_entities" &&
+            backNode?.tier === "budget_unit" && (
+              <button
+                type="button"
+                className="mb-3 text-sm text-un-blue underline"
+                onClick={() => navigateToSidebar(hashPrefix, backNode!.id)}
+              >
+                Back to {backNode.label}
+              </button>
+            )}
+          {isSeparate ? (
+            <p className="mb-3 text-sm text-gray-500">
+              {node.chartAsAggregate
+                ? node.xbEntity === "ITC"
+                  ? "Gross extrabudgetary programme delivery."
+                  : "Excluding regular-budget expenditure."
+                : node.sourceMeasure}
+            </p>
+          ) : (
+            node.note && <p className="mb-3 text-sm">{node.note}</p>
+          )}
+          {showFinancialPosition && node.financialPosition && (
+            <FundPosition position={node.financialPosition} />
+          )}
+          <FinancialPanelSection heading="Expenditure history">
+            {trendError ? (
+              <p role="alert" className="text-sm text-red-700">
+                {trendError}
+              </p>
+            ) : trend === null ? (
+              <p role="status" className="text-sm text-gray-500">
+                Loading trend…
               </p>
             ) : (
-              node.note && <p className="mb-3 text-sm">{node.note}</p>
+              <FinancingInstrumentChart
+                tooltipSources={(year, visibleKeys) =>
+                  visibleKeys.includes("expenses")
+                    ? (trendSources[year] ?? [])
+                    : []
+                }
+                compact
+                showLegend={false}
+                allowNegative
+                accessibleTableLabel="Fund expenditure history"
+                data={trend}
+                series={[
+                  {
+                    key: "expenses",
+                    label: "Expenditure",
+                    color: "var(--color-un-blue)",
+                  },
+                ]}
+              />
             )}
-            {showFinancialPosition && node.financialPosition && (
-              <FundPosition position={node.financialPosition} />
+            {trendIncomplete && (
+              <p className="mt-2 text-sm text-gray-500">
+                Unavailable years appear as gaps.
+              </p>
             )}
-            <FinancialPanelSection heading="Expenditure history">
-              {trend === null ? (
-                <p role="status" className="text-sm text-gray-500">
-                  Loading trend…
+          </FinancialPanelSection>
+          {children.length > 0 && (
+            <FinancialPanelSection heading={node.detailLabel ?? "Funds"}>
+              {node.expenseReconciliation && (
+                <p className="mb-3 text-sm text-gray-500">
+                  Detail amounts are before eliminations and may exceed the
+                  entity total.
                 </p>
-              ) : (
-                <FinancingInstrumentChart
-                  tooltipSources={(year, visibleKeys) =>
-                    visibleKeys.includes("expenses")
-                      ? (trendSources[year] ?? [])
-                      : []
-                  }
-                  compact
-                  showLegend={false}
-                  allowNegative
-                  accessibleTableLabel="Fund expenditure history"
-                  data={trend}
-                  series={[
-                    {
-                      key: "expenses",
-                      label: "Expenditure",
-                      color: "var(--color-un-blue)",
-                    },
-                  ]}
-                />
               )}
-              {trendIncomplete && (
-                <p className="mt-2 text-sm text-gray-500">
-                  Unavailable years appear as gaps.
-                </p>
+              {isSeparate ? (
+                <TrustFundHierarchy
+                  nodes={children}
+                  childrenByParent={childrenByParent}
+                  hashPrefix={hashPrefix}
+                  showFinancialPosition={showFinancialPosition}
+                />
+              ) : (
+                <div className="space-y-3">
+                  {children.map((child) => (
+                    <Tooltip
+                      interactive
+                      key={child.id}
+                      width={380}
+                      content={
+                        <div>
+                          <p>
+                            {child.label}: {formatBudget(child.amount)}
+                          </p>
+                          <SourceReferenceLinks
+                            references={
+                              child.supportingSources ??
+                              (child.source ? [child.source] : [])
+                            }
+                          />
+                        </div>
+                      }
+                    >
+                      <button
+                        type="button"
+                        className="block w-full text-left"
+                        onClick={() => navigateToSidebar(hashPrefix, child.id)}
+                      >
+                        <FinancialPanelRankedRow
+                          label={child.code ?? child.label}
+                          title={child.label}
+                          value={formatBudget(child.amount)}
+                        >
+                          <FinancialPanelBar
+                            percent={
+                              children[0].amount > 0
+                                ? (child.amount / children[0].amount) * 100
+                                : 0
+                            }
+                            color="var(--color-un-blue)"
+                          />
+                        </FinancialPanelRankedRow>
+                      </button>
+                    </Tooltip>
+                  ))}
+                </div>
               )}
             </FinancialPanelSection>
-            {children.length > 0 && (
-              <FinancialPanelSection heading={node.detailLabel ?? "Funds"}>
-                {node.expenseReconciliation && (
-                  <p className="mb-3 text-sm text-gray-500">
-                    Detail amounts are before eliminations and may exceed the
-                    entity total.
-                  </p>
-                )}
-                {isSeparate ? (
-                  <TrustFundHierarchy
-                    nodes={children}
-                    childrenByParent={childrenByParent}
-                    hashPrefix={hashPrefix}
-                    showFinancialPosition={showFinancialPosition}
-                  />
-                ) : (
+          )}
+          {contributorsEnabled && (
+            <TrustFundFlowBreakdown
+              flows={(contributors?.contributors ?? []).flatMap((item) =>
+                item.destinations
+                  .filter(includesFund)
+                  .flatMap((fund) => fund.flows ?? []),
+              )}
+            />
+          )}
+          {year === 2020 && node.code === "HDM" && (
+            <Link
+              href="/about/#secretariat-trust-fund-contributors"
+              className="text-sm text-un-blue underline underline-offset-2"
+            >
+              2020 transfer schedule and statement reconciliation
+            </Link>
+          )}
+          {node.xbEntity !== "UNEP" && (
+            <FinancialPanelSection heading="By contributor">
+              {node.contributorCoverageNote && (
+                <p className="mb-3 text-sm text-gray-500">
+                  {node.contributorCoverageNote}
+                </p>
+              )}
+              {node.sourceGroup === "separate_entities" ? (
+                <XBContributorPanel
+                  key={`${node.id}:${year}`}
+                  compact
+                  entity={node.xbEntity ?? node.code ?? ""}
+                  year={year}
+                  scope={node.contributorScope ?? "entity"}
+                  onSourceSeriesChange={setXbContributorSeries}
+                />
+              ) : !contributorsEnabled ? (
+                <p className="text-sm text-gray-500">
+                  Contributor data is unavailable for this reporting scope.
+                </p>
+              ) : (
+                <>
                   <div className="space-y-3">
-                    {children.map((child) => (
+                    {(showAllContributors
+                      ? donorRows
+                      : donorRows.slice(0, 10)
+                    ).map((donor) => (
                       <Tooltip
                         interactive
-                        key={child.id}
-                        width={380}
+                        key={donor.name}
                         content={
                           <div>
                             <p>
-                              {child.label}: {formatBudget(child.amount)}
+                              {donor.name}: {formatBudget(donor.amount)}
                             </p>
                             <SourceReferenceLinks
-                              references={
-                                child.supportingSources ??
-                                (child.source ? [child.source] : [])
-                              }
+                              references={donor.references}
                             />
                           </div>
                         }
                       >
-                        <button
-                          type="button"
-                          className="block w-full text-left"
-                          onClick={() =>
-                            navigateToSidebar(hashPrefix, child.id)
-                          }
-                        >
+                        <div tabIndex={0}>
                           <FinancialPanelRankedRow
-                            label={child.code ?? child.label}
-                            title={child.label}
-                            value={formatBudget(child.amount)}
+                            label={donor.name}
+                            value={formatBudget(donor.amount)}
                           >
                             <FinancialPanelBar
                               percent={
-                                children[0].amount > 0
-                                  ? (child.amount / children[0].amount) * 100
-                                  : 0
+                                maximum > 0 ? (donor.amount / maximum) * 100 : 0
                               }
                               color="var(--color-un-blue)"
                             />
                           </FinancialPanelRankedRow>
-                        </button>
+                        </div>
                       </Tooltip>
                     ))}
                   </div>
-                )}
-              </FinancialPanelSection>
-            )}
-            {contributorsEnabled && (
-              <TrustFundFlowBreakdown
-                flows={(contributors?.contributors ?? []).flatMap((item) =>
-                  item.destinations
-                    .filter(includesFund)
-                    .flatMap((fund) => fund.flows ?? []),
-                )}
-              />
-            )}
-            {year === 2020 && node.code === "HDM" && (
-              <Link
-                href="/about/#secretariat-trust-fund-contributors"
-                className="text-sm text-un-blue underline underline-offset-2"
-              >
-                2020 transfer schedule and statement reconciliation
-              </Link>
-            )}
-            {node.xbEntity !== "UNEP" && (
-              <FinancialPanelSection heading="By contributor">
-                {node.contributorCoverageNote && (
-                  <p className="mb-3 text-sm text-gray-500">
-                    {node.contributorCoverageNote}
-                  </p>
-                )}
-                {node.sourceGroup === "separate_entities" ? (
-                  <XBContributorPanel
-                    key={`${node.id}:${year}`}
-                    compact
-                    entity={node.xbEntity ?? node.code ?? ""}
-                    year={year}
-                    scope={node.contributorScope ?? "entity"}
-                    onSourceSeriesChange={setXbContributorSeries}
-                  />
-                ) : !contributorsEnabled ? (
-                  <p className="text-sm text-gray-500">
-                    Contributor data is unavailable for this reporting scope.
-                  </p>
-                ) : (
-                  <>
-                    <div className="space-y-3">
-                      {(showAllContributors
-                        ? donorRows
-                        : donorRows.slice(0, 10)
-                      ).map((donor) => (
-                        <Tooltip
-                          interactive
-                          key={donor.name}
-                          content={
-                            <div>
-                              <p>
-                                {donor.name}: {formatBudget(donor.amount)}
-                              </p>
-                              <SourceReferenceLinks
-                                references={donor.references}
-                              />
-                            </div>
-                          }
-                        >
-                          <div tabIndex={0}>
-                            <FinancialPanelRankedRow
-                              label={donor.name}
-                              value={formatBudget(donor.amount)}
-                            >
-                              <FinancialPanelBar
-                                percent={
-                                  maximum > 0
-                                    ? (donor.amount / maximum) * 100
-                                    : 0
-                                }
-                                color="var(--color-un-blue)"
-                              />
-                            </FinancialPanelRankedRow>
-                          </div>
-                        </Tooltip>
-                      ))}
-                    </div>
-                    {donorRows.length > 10 && (
-                      <button
-                        type="button"
-                        aria-expanded={showAllContributors}
-                        onClick={() =>
-                          setShowAllContributors((value) => !value)
-                        }
-                        className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
-                      >
-                        {showAllContributors
-                          ? "Show fewer contributors"
-                          : `Show all ${donorRows.length} contributors`}
-                      </button>
-                    )}
-                    {!contributors && (
-                      <p role="status" className="text-sm text-gray-500">
-                        {contributorsError
-                          ? "Contributor data is unavailable for this year."
-                          : "Loading contributors…"}
-                      </p>
-                    )}
-                    {contributors && donorRows.length === 0 && (
-                      <p className="text-sm text-gray-500">
-                        No named contributor amounts are available for this fund
-                        in this year.
-                      </p>
-                    )}
-                    <p className="mt-3 text-sm text-gray-500">
-                      Reported contributions and transfers; coverage may be
-                      incomplete.
+                  {donorRows.length > 10 && (
+                    <button
+                      type="button"
+                      aria-expanded={showAllContributors}
+                      onClick={() => setShowAllContributors((value) => !value)}
+                      className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
+                    >
+                      {showAllContributors
+                        ? "Show fewer contributors"
+                        : `Show all ${donorRows.length} contributors`}
+                    </button>
+                  )}
+                  {!contributors && (
+                    <p role="status" className="text-sm text-gray-500">
+                      {contributorsError
+                        ? "Contributor data is unavailable for this year."
+                        : "Loading contributors…"}
                     </p>
-                  </>
-                )}
-              </FinancialPanelSection>
-            )}
-            {node.expenseReconciliation && (
-              <details className="group/accounting mt-4">
-                <summary className="flex w-fit cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
-                  <FinancialPanelHeading subheading>
-                    Accounting details
-                  </FinancialPanelHeading>
-                  <ChevronRight
-                    aria-hidden="true"
-                    className="size-3 group-open/accounting:rotate-90"
-                  />
-                </summary>
-                <div className="mt-3">
-                  <p className="mb-3 text-sm text-gray-500">
-                    Eliminations reconcile the reported detail to the entity
-                    total.
+                  )}
+                  {contributors && donorRows.length === 0 && (
+                    <p className="text-sm text-gray-500">
+                      No named contributor amounts are available for this fund
+                      in this year.
+                    </p>
+                  )}
+                  <p className="mt-3 text-sm text-gray-500">
+                    Reported contributions and transfers; coverage may be
+                    incomplete.
                   </p>
-                  <dl className="space-y-2 text-sm">
-                    {[
-                      [
-                        "Gross account / segment expenses",
-                        node.expenseReconciliation.detailTotal,
-                      ],
-                      ["Eliminations", node.expenseReconciliation.eliminations],
-                      [
-                        "Entity expenditure excluding regular budget",
-                        node.expenseReconciliation.entityTotal,
-                      ],
-                    ].map(([label, value]) => (
-                      <div key={label} className="flex justify-between gap-4">
-                        <dt>{label}</dt>
-                        <dd className="tabular-nums">
-                          {formatBudget(Number(value))}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <SourceReferenceLinks
-                    references={node.expenseReconciliation.supportingSources}
-                  />
-                </div>
-              </details>
-            )}
-            <details className="group/sources mt-4" data-expenditure-sources>
+                </>
+              )}
+            </FinancialPanelSection>
+          )}
+          {node.expenseReconciliation && (
+            <details className="group/accounting mt-4">
               <summary className="flex w-fit cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
                 <FinancialPanelHeading subheading>
-                  Source references
+                  Accounting details
                 </FinancialPanelHeading>
                 <ChevronRight
                   aria-hidden="true"
-                  className="size-3 group-open/sources:rotate-90"
+                  className="size-3 group-open/accounting:rotate-90"
                 />
               </summary>
-              <div className="mt-3 space-y-3 text-sm">
-                {node.scheduleGroup && (
+              <div className="mt-3">
+                <p className="mb-3 text-sm text-gray-500">
+                  Eliminations reconcile the reported detail to the entity
+                  total.
+                </p>
+                <dl className="space-y-2 text-sm">
+                  {[
+                    [
+                      "Gross account / segment expenses",
+                      node.expenseReconciliation.detailTotal,
+                    ],
+                    ["Eliminations", node.expenseReconciliation.eliminations],
+                    [
+                      "Entity expenditure excluding regular budget",
+                      node.expenseReconciliation.entityTotal,
+                    ],
+                  ].map(([label, value]) => (
+                    <div key={label} className="flex justify-between gap-4">
+                      <dt>{label}</dt>
+                      <dd className="tabular-nums">
+                        {formatBudget(Number(value))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <SourceReferenceLinks
+                  references={node.expenseReconciliation.supportingSources}
+                />
+              </div>
+            </details>
+          )}
+          <details className="group/sources mt-4" data-expenditure-sources>
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
+              <FinancialPanelHeading subheading>
+                Source references
+              </FinancialPanelHeading>
+              <ChevronRight
+                aria-hidden="true"
+                className="size-3 group-open/sources:rotate-90"
+              />
+            </summary>
+            <div className="mt-3 space-y-3 text-sm">
+              {node.scheduleGroup && (
+                <div>
+                  <p>Schedule group: {node.scheduleGroup.label}</p>
+                  <SourceReferenceList
+                    references={[node.scheduleGroup.source]}
+                  />
+                </div>
+              )}
+              {!!node.descriptionSources?.length && (
+                <>
+                  <FinancialPanelHeading subheading>
+                    Fund description
+                  </FinancialPanelHeading>
+                  <SourceReferenceList references={node.descriptionSources} />
+                </>
+              )}
+              {isSeparate && node.sourceMeasure && <p>{node.sourceMeasure}.</p>}
+              {isSeparate && (
+                <FinancialPanelHeading subheading>
+                  Expenditure sources
+                </FinancialPanelHeading>
+              )}
+              <SourceReferenceList
+                references={
+                  expenseReferences.length
+                    ? expenseReferences
+                    : node.source
+                      ? [node.source]
+                      : []
+                }
+              />
+              {showFinancialPosition && node.financialPosition && (
+                <SourceReferenceList
+                  references={node.financialPosition.metrics.flatMap(
+                    (metric) => metric.supportingSources,
+                  )}
+                />
+              )}
+              {contributors && (
+                <>
+                  <SourceReferenceList
+                    references={
+                      contributionReferences.length
+                        ? contributionReferences
+                        : [
+                            {
+                              ...contributors.meta.source,
+                              rowLabel: "Contributions and transfers",
+                              columnHeader: String(year),
+                            },
+                          ]
+                    }
+                  />
+                  <p>
+                    {contributors.meta.method_note}{" "}
+                    {contributors.meta.mapping_note}
+                  </p>
+                </>
+              )}
+              {isSeparate &&
+                xbContributorSeries &&
+                xbContributorSeries.entity === node.xbEntity &&
+                xbContributorSeries.year === year && (
                   <div>
-                    <p>Schedule group: {node.scheduleGroup.label}</p>
-                    <SourceReferenceList
-                      references={[node.scheduleGroup.source]}
+                    <FinancialPanelHeading subheading>
+                      Contributor sources
+                    </FinancialPanelHeading>
+                    <ContributorSourceReferences
+                      series={xbContributorSeries}
+                      collapsible={false}
                     />
                   </div>
                 )}
-                {!!node.descriptionSources?.length && (
-                  <>
-                    <FinancialPanelHeading subheading>
-                      Fund description
-                    </FinancialPanelHeading>
-                    <SourceReferenceList references={node.descriptionSources} />
-                  </>
-                )}
-                {isSeparate && node.sourceMeasure && (
-                  <p>{node.sourceMeasure}.</p>
-                )}
-                {isSeparate && (
-                  <FinancialPanelHeading subheading>
-                    Expenditure sources
-                  </FinancialPanelHeading>
-                )}
-                <SourceReferenceList
-                  references={
-                    expenseReferences.length
-                      ? expenseReferences
-                      : node.source
-                        ? [node.source]
-                        : []
-                  }
-                />
-                {showFinancialPosition && node.financialPosition && (
-                  <SourceReferenceList
-                    references={node.financialPosition.metrics.flatMap(
-                      (metric) => metric.supportingSources,
-                    )}
-                  />
-                )}
-                {contributors && (
-                  <>
-                    <SourceReferenceList
-                      references={
-                        contributionReferences.length
-                          ? contributionReferences
-                          : [
-                              {
-                                ...contributors.meta.source,
-                                rowLabel: "Contributions and transfers",
-                                columnHeader: String(year),
-                              },
-                            ]
-                      }
-                    />
-                    <p>
-                      {contributors.meta.method_note}{" "}
-                      {contributors.meta.mapping_note}
-                    </p>
-                  </>
-                )}
-                {isSeparate &&
-                  xbContributorSeries &&
-                  xbContributorSeries.entity === node.xbEntity &&
-                  xbContributorSeries.year === year && (
-                    <div>
-                      <FinancialPanelHeading subheading>
-                        Contributor sources
-                      </FinancialPanelHeading>
-                      <ContributorSourceReferences
-                        series={xbContributorSeries}
-                        collapsible={false}
-                      />
-                    </div>
-                  )}
-              </div>
-            </details>
-            {!!node.referenceSources?.length && (
-              <div data-additional-resources>
-                <FinancialPanelSection heading="Additional resources">
-                  <ul className="space-y-3 text-sm">
-                    {node.referenceSources.map((source) => (
-                      <li key={source.url}>
-                        <a
-                          className="text-un-blue underline"
-                          href={
-                            source.pdfPage
-                              ? sourcePageUrl(source.url, source.pdfPage)
-                              : source.url
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {source.symbol}
-                          {source.pdfPage ? ` · PDF p. ${source.pdfPage}` : ""}
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </FinancialPanelSection>
-              </div>
-            )}
-          </>
-        )}
+            </div>
+          </details>
+          {!!node.referenceSources?.length && (
+            <div data-additional-resources>
+              <FinancialPanelSection heading="Additional resources">
+                <ul className="space-y-3 text-sm">
+                  {node.referenceSources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        className="text-un-blue underline"
+                        href={
+                          source.pdfPage
+                            ? sourcePageUrl(source.url, source.pdfPage)
+                            : source.url
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {source.symbol}
+                        {source.pdfPage ? ` · PDF p. ${source.pdfPage}` : ""}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </FinancialPanelSection>
+            </div>
+          )}
+        </>
       </FinancialDetailPanel>
     </DetailDrawer>
   );

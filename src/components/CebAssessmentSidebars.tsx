@@ -21,8 +21,8 @@ import { useYearRanges } from "@/lib/useYearRanges";
 import type { Entity } from "@/types";
 
 type Selection =
-  | { kind: "contributor"; id: string; year: number }
-  | { kind: "entity"; entity: Entity; year: number };
+  | { kind: "contributor"; id: string }
+  | { kind: "entity"; entity: Entity };
 
 /** Use the existing detail panels in the Assessed Contributions view. */
 export function CebAssessmentSidebars() {
@@ -32,26 +32,18 @@ export function CebAssessmentSidebars() {
   });
   const [entityLink, setEntityLink] = useDeepLink({ hashPrefix: "entity" });
   const kind = contributorLink ? "contributor" : entityLink ? "entity" : null;
-  const [id, rawYear, section] = (contributorLink ?? entityLink ?? "").split(
-    "@",
-  );
-  const years =
-    kind === "contributor"
-      ? ranges.cebAssessments.years
-      : [
-          ...new Set([
-            ...ranges.cebAssessments.years,
-            ...ranges.cebAssessmentOutstanding.years,
-          ]),
-        ];
-  const year = years.includes(Number(rawYear))
-    ? Number(rawYear)
-    : rawYear === undefined
-      ? Math.max(...years)
-      : null;
+  // `id`, or `id@outstanding` for an organization's outstanding balances.
+  const [id, section] = (contributorLink ?? entityLink ?? "").split("@");
   const load = useCallback(async (): Promise<Selection | null> => {
-    if (!kind || !id || year === null) return null;
-    if (kind === "entity" && !includeAssessmentOrganization(id, year))
+    if (!kind || !id) return null;
+    // The panel follows the page year, so it opens for an organization that
+    // is in scope in any assessment year.
+    if (
+      kind === "entity" &&
+      !ranges.cebAssessments.years.some((year) =>
+        includeAssessmentOrganization(id, year),
+      )
+    )
       return null;
     const [annualResult, balanceResult] = await Promise.all([
       Promise.allSettled(ranges.cebAssessments.years.map(loadCebAssessments)),
@@ -78,7 +70,7 @@ export function CebAssessmentSidebars() {
           contributors.some((row) => row.id === id),
         )
       )
-        return { kind, id, year };
+        return { kind, id };
       if (failed) throw new Error("Assessment details could not be loaded.");
       return null;
     }
@@ -98,7 +90,6 @@ export function CebAssessmentSidebars() {
     );
     return {
       kind,
-      year,
       entity: normalizeEntityForDisplay(
         directory.find(({ entity }) => entity === id) ??
           createUncategorizedEntity(id),
@@ -107,12 +98,11 @@ export function CebAssessmentSidebars() {
   }, [
     kind,
     id,
-    year,
     ranges.cebAssessments.years,
     ranges.cebAssessmentOutstanding.years,
   ]);
   const { value, loading, error } = useYearResource<Selection | null>(
-    `${kind}:${id}@${year}`,
+    `${kind}:${id}`,
     null,
     !kind,
     load,
@@ -158,21 +148,16 @@ export function CebAssessmentSidebars() {
       )}
       {value?.kind === "contributor" && (
         <ContributorSidebar
-          key={`contributor:${value.id}@${value.year}`}
+          key={`contributor:${value.id}`}
           assessmentId={value.id}
-          initialYear={value.year}
           initialSection="assessments"
           onClose={close}
         />
       )}
       {value?.kind === "entity" && (
         <EntitySidebar
-          key={`entity:${value.entity.entity}@${value.year}:${section ?? "assessments"}`}
+          key={`entity:${value.entity.entity}:${section ?? "assessments"}`}
           entity={value.entity}
-          spending={null}
-          revenue={null}
-          initialDataComplete={false}
-          initialYear={value.year}
           initialSection={
             section === "outstanding" ? "outstanding" : "assessments"
           }

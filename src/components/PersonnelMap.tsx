@@ -56,8 +56,7 @@ export function PersonnelMap({
 }) {
   const mapHeight = useViewportMapHeight(650);
   // The panel lives in LocationStaffMap; the URL says which country is open.
-  const [linkKind, linkKey] =
-    usePanelHashValue("personnel")?.split("@")[0].split("|") ?? [];
+  const [linkKind, linkKey] = usePanelHashValue("personnel")?.split("|") ?? [];
   const selectedIso3 = linkKind === "duty" ? linkKey : null;
   const emptyHeight = view === "chart" ? SYSTEM_TREEMAP_HEIGHT_CLASS : "h-80";
   const countries = useMemo(() => {

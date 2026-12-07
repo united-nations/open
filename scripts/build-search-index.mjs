@@ -6,7 +6,8 @@
 // Each record names its targets as [drawer, value(, year)] or
 // ["page", path, label]; src/lib/deepLinks.ts turns them into links. Every
 // target is a drawer or page that is enabled in the `full` profile and whose
-// value the page can open with its default data (the year in the manifest).
+// value the page can open in the given year (?year=; peacekeeping: the
+// calendar year in which the cycle ends). Values never carry a year.
 // The browser drops targets that its build profile disables.
 //
 // Joins are exact: Member States by name, the aliases in
@@ -110,7 +111,7 @@ export async function buildSearchIndex() {
     SECRETARIAT_NAV,
     SYSTEM_CONTRIBUTOR_NAV,
   } = navigation;
-  const { personnelValue, peacekeepingMissionValue } = deepLinks;
+  const { personnelValue } = deepLinks;
 
   const manifest = read("public/data/manifest.json");
   const year = (dataset) => {
@@ -258,7 +259,8 @@ export async function buildSearchIndex() {
     if (staffOrgs.has(row.entity))
       record.targets.push([
         "personnel",
-        personnelValue(row.entity, personnelYear),
+        personnelValue(row.entity),
+        personnelYear,
       ]);
     orgRecords.set(row.entity, record);
   }
@@ -371,7 +373,8 @@ export async function buildSearchIndex() {
       code: node.code ?? node.id,
       context: "Peacekeeping budget",
       targets: [
-        ["peacekeepingMission", peacekeepingMissionValue(node.id, pkoYear)],
+        // ?year is the calendar year in which the July–June cycle ends.
+        ["peacekeepingMission", node.id, pkoYear + 1],
       ],
     });
   }

@@ -12,6 +12,6 @@ test("OCHA portfolios sum observed measures without inventing missing observatio
 test("OCHA fund links retain the independent fund and year", () => {
   assert.equal(
     ochaFundHref("cbpf-pakistan-ap-rhpf", 2025),
-    "/system/pooled-funds/ocha/?year=2025#fund=cbpf-pakistan-ap-rhpf%402025",
+    "/system/pooled-funds/ocha/?year=2025#fund=cbpf-pakistan-ap-rhpf",
   );
 });

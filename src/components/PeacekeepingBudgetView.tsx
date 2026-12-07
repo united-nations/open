@@ -48,7 +48,6 @@ import {
   peacekeepingCalendarYear,
   peacekeepingKey,
   setBudgetStage,
-  setGlobalYear,
   useBudgetStage,
   useGlobalYear,
 } from "@/lib/globalYear";
@@ -65,8 +64,6 @@ import type {
 import {
   PEACEKEEPING_METRICS,
   PEACEKEEPING_SIDEBAR_HASH,
-  parsePeacekeepingSidebarValue,
-  peacekeepingSidebarValue,
   type PeacekeepingMetric,
 } from "@/lib/peacekeepingBudget";
 
@@ -406,40 +403,19 @@ function MissionCostClassTreemap({
 }
 
 export function PeacekeepingBudgetView() {
-  const selectedMetric: PeacekeepingMetric = useBudgetStage();
-  const globalYear = useGlobalYear();
+  const metric: PeacekeepingMetric = useBudgetStage();
+  // Calendar year in which the selected July–June cycle ends.
+  const calendarYear = useGlobalYear();
   const [openedCode, setSelectedCode] = useState<string | null>(null);
+  // The panel hash names only the mission or account; the stage and cycle
+  // come from `?stage` and `?year`.
   const [pending, setPending] = useDeepLink({
     hashPrefix: PEACEKEEPING_SIDEBAR_HASH,
-    transform: parsePeacekeepingSidebarValue,
     onNavigateAway: () => setSelectedCode(null),
   });
-  // A panel link (`code|metric|year`, year = dataset key) names the stage
-  // and cycle of its figures. Until the URL carries them, they take priority.
-  const linkedLens =
-    pending?.lens &&
-    METRIC_YEARS[pending.lens.metric].includes(
-      peacekeepingCalendarYear(pending.lens.year),
-    )
-      ? pending.lens
-      : null;
-  const metric = linkedLens?.metric ?? selectedMetric;
-  // Calendar year in which the selected July–June cycle ends.
-  const calendarYear = linkedLens
-    ? peacekeepingCalendarYear(linkedLens.year)
-    : globalYear;
   // Dataset key: the first year of the cycle.
   const year = peacekeepingKey(calendarYear);
   const hasData = METRIC_YEARS[metric].includes(calendarYear);
-  // Write the linked stage and cycle to the URL, then let the URL decide, so
-  // that the year selector and the stage control work while the panel is open.
-  const linkedCode = linkedLens ? pending?.code : undefined;
-  useEffect(() => {
-    if (!linkedLens || linkedCode === undefined) return;
-    setBudgetStage(linkedLens.metric, "replace");
-    setGlobalYear(peacekeepingCalendarYear(linkedLens.year), "replace");
-    setPending({ code: linkedCode, lens: null });
-  }, [linkedLens, linkedCode, setPending]);
   const budgetCache = useRef(new Map<string, BudgetData>());
   const [budget, setBudget] = useState<BudgetData | null>(null);
   const [entities, setEntities] = useState<SecretariatEntitiesData | null>(
@@ -541,18 +517,14 @@ export function PeacekeepingBudgetView() {
         ? "proposed"
         : "expenditure";
   const metricLabel = PEACEKEEPING_METRICS[current ? displayedMetric : metric];
-  const displayedYear = current?.meta.year ?? year;
   const openMission = useCallback(
     (code: string) => {
       setMapTooltip(null);
       setPending(null);
       setSelectedCode(code);
-      replaceToSidebar(
-        PEACEKEEPING_SIDEBAR_HASH,
-        peacekeepingSidebarValue(code, displayedMetric, displayedYear),
-      );
+      replaceToSidebar(PEACEKEEPING_SIDEBAR_HASH, code);
     },
-    [setPending, displayedMetric, displayedYear],
+    [setPending],
   );
   const closeSidebar = () => {
     setPending(null);
@@ -564,8 +536,9 @@ export function PeacekeepingBudgetView() {
     return buildRows(current, entities);
   }, [current, entities]);
 
-  const selectedCode =
-    pending && waitingForData ? null : (pending?.code ?? openedCode);
+  const selectedCode = pending ?? openedCode;
+  // Figures for the panel only from the data of the selected stage and cycle.
+  const panelData = hasData && !waitingForData && !error ? current : null;
 
   const visibleRows = useMemo(
     () =>
@@ -971,20 +944,31 @@ export function PeacekeepingBudgetView() {
           document.body,
         )}
       {selectedCode &&
-        current &&
-        (selectedRow?.account || selectedCode === SUPPORT_ACCOUNT_CODE ? (
+        (selectedRow?.account ||
+        selectedCode === SUPPORT_ACCOUNT_CODE ||
+        // Without figures for this cycle, the latest loaded data still tells
+        // whether the code is an account (only for the kind of panel).
+        (!selectedRow &&
+          budget?.peacekeepingSupplement?.accounts.some(
+            (account) => account.code === selectedCode,
+          )) ? (
           <PeacekeepingAccountSidebar
-            key={`${selectedCode}-${displayedMetric}-${current.meta.fiscalYear}`}
+            key={selectedCode}
             code={selectedCode}
-            metric={displayedMetric}
-            initialData={current}
+            metric={metric}
+            calendarYear={calendarYear}
+            stageYears={METRIC_YEARS}
+            data={panelData}
+            error={error}
             onClose={closeSidebar}
           />
         ) : (
           <div className="order-4">
             <PeacekeepingMissionSidebar
-              key={`${selectedCode}-${displayedMetric}-${current.meta.fiscalYear}`}
-              metric={displayedMetric}
+              key={selectedCode}
+              metric={metric}
+              calendarYear={calendarYear}
+              stageYears={METRIC_YEARS}
               code={selectedCode}
               name={selectedRow?.name ?? selectedLocation?.name ?? selectedCode}
               locationLabel={
@@ -992,15 +976,22 @@ export function PeacekeepingBudgetView() {
                   selectedRow?.location ?? selectedLocation,
                 ) ?? null
               }
-              fiscalYear={current.meta.fiscalYear}
-              total={selectedRow ? selectedRow.total : null}
-              classes={selectedRow ? selectedRow.classes : null}
-              items={selectedRow ? selectedRow.items : null}
-              classReferences={selectedRow?.classReferences}
-              source={selectedRow?.source}
-              references={current.nodes
-                .filter((node) => node.mission === selectedCode)
-                .flatMap((node) => collectBudgetNodeSources(node))}
+              figures={
+                panelData
+                  ? {
+                      fiscalYear: panelData.meta.fiscalYear,
+                      total: selectedRow ? selectedRow.total : null,
+                      classes: selectedRow ? selectedRow.classes : null,
+                      items: selectedRow ? selectedRow.items : null,
+                      classReferences: selectedRow?.classReferences,
+                      source: selectedRow?.source,
+                      references: panelData.nodes
+                        .filter((node) => node.mission === selectedCode)
+                        .flatMap((node) => collectBudgetNodeSources(node)),
+                    }
+                  : null
+              }
+              error={error}
               onClose={closeSidebar}
             />
           </div>

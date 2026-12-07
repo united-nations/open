@@ -18,7 +18,7 @@ import {
   type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
+import { useGlobalYear } from "@/lib/globalYear";
 import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
 import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
 import type { ReactNode } from "react";
@@ -305,6 +305,22 @@ export function EntitiesTreemap({
       );
   }, [budgetData, entities]);
 
+  // Without data for the page year, the panel opens with a year notice.
+  useEffect(() => {
+    if (!active || !pendingDeepLink || dataAvailable || entities.length === 0)
+      return;
+    const timer = window.setTimeout(() => {
+      setSelectedEntity(
+        normalizeEntityForDisplay(
+          entities.find((candidate) => candidate.entity === pendingDeepLink) ??
+            createUncategorizedEntity(pendingDeepLink),
+        ),
+      );
+      setPendingDeepLink(null);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [active, pendingDeepLink, dataAvailable, entities, setPendingDeepLink]);
+
   useEffect(() => {
     if (
       !active ||
@@ -317,15 +333,7 @@ export function EntitiesTreemap({
       return;
     let currentRequest = true;
     const timer = window.setTimeout(async () => {
-      const [requestedEntity, linkedYear] = pendingDeepLink.split("@");
-      const requestedYear = Number(linkedYear);
-      if (yearRanges.entitySpending.years.includes(requestedYear)) {
-        if (currentYear !== requestedYear) {
-          setGlobalYear(requestedYear, "replace");
-          return;
-        }
-        if (loadedSpendingYear !== requestedYear) return;
-      }
+      const requestedEntity = pendingDeepLink;
       // A directory entry alone is not evidence of CEB financial coverage.
       // Keep CEB's explicit non-reporting disclosures reachable as well.
       const nonReporting: Record<string, string[]> = cebSource.nonReporting;
@@ -371,8 +379,6 @@ export function EntitiesTreemap({
     pendingDeepLink,
     setPendingDeepLink,
     currentYear,
-    loadedSpendingYear,
-    yearRanges.entitySpending.years,
     yearRanges.cebAssessmentOutstanding.years,
   ]);
 
@@ -648,9 +654,9 @@ export function EntitiesTreemap({
         {children}
       </div>
 
-      {active && selectedEntity && dataReady && dataAvailable && !loadError && (
+      {active && selectedEntity && (
         <EntitySidebar
-          key={`${selectedEntity.entity}@${currentYear}`}
+          key={selectedEntity.entity}
           entity={selectedEntity}
           spending={
             loadedSpendingYear === currentYear
@@ -662,8 +668,8 @@ export function EntitiesTreemap({
               ? revenueData[selectedEntity.entity] || null
               : null
           }
-          initialYear={currentYear}
           initialDataComplete={
+            !loadError &&
             loadedSpendingYear === currentYear &&
             loadedRevenueYear === currentYear
           }

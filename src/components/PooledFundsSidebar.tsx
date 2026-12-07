@@ -13,7 +13,9 @@ import { ExpandableText } from "@/components/ExpandableText";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { PooledFundsRankedRows } from "@/components/PooledFundsRankedRows";
 import { usePooledFundYear } from "@/hooks/usePooledFunds";
-import { replaceToSidebar } from "@/hooks/useDeepLink";
+import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { YearNotice } from "@/components/YearNotice";
 import {
   formatPooledAmount,
   pooledFundTypeLabel,
@@ -26,29 +28,24 @@ import type { PooledFundsIndex, PooledFundMetric } from "@/types";
 export function PooledFundsSidebar({
   data,
   fundId,
-  initialYear,
   onClose,
 }: {
   data: PooledFundsIndex;
   fundId: string;
-  initialYear: number;
   onClose: () => void;
 }) {
-  const [year, setYear] = useState(initialYear);
+  const year = useGlobalYear();
+  const hasYearData = data.meta.years.includes(year);
   const [metric, setMetric] = useState<PooledFundMetric>("netTransfers");
   const resource = usePooledFundYear(year);
   const identity = data.funds[fundId];
   const fund = resource.value?.funds[fundId];
-  const changeYear = (value: number) => {
-    setYear(value);
-    replaceToSidebar("fund", `${fundId}@${value}`);
-  };
   const contributorRows = (fund?.contributors ?? []).map((row) => ({
     id: `${row.id}:${row.sourceType}`,
     name: row.name,
     amount: row.deposit,
     panel: row.portalName
-      ? { kind: "donor" as const, value: `${row.portalName}@${year}` }
+      ? { kind: "donor" as const, value: row.portalName }
       : undefined,
   }));
   return (
@@ -64,22 +61,15 @@ export function PooledFundsSidebar({
         contentClassName="sidebar-scroll-content"
         title={<DrawerTitle>{identity.name}</DrawerTitle>}
         subtitle={identity.url ? fundId : "Unidentified source account"}
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: [...new Set([...data.meta.years, initialYear])].sort(
-            (a, b) => b - a,
-          ),
-          selected: year,
-          onChange: changeYear,
-          label: "Select fund year",
-          pending: resource.loading,
-        }}
         controls={
-          <SidebarControls
-            shareHash={`fund=${encodeURIComponent(`${fundId}@${year}`)}`}
-            onClose={onClose}
-            closeLabel="Close pooled fund details"
-          />
+          <>
+            <PanelYearSelector years={data.meta.years} />
+            <SidebarControls
+              shareHash={`fund=${encodeURIComponent(fundId)}`}
+              onClose={onClose}
+              closeLabel="Close pooled fund details"
+            />
+          </>
         }
       >
         <div className="space-y-6">
@@ -104,7 +94,13 @@ export function PooledFundsSidebar({
               </a>
             )}
           </div>
-          {resource.loading ? (
+          {!hasYearData ? (
+            <YearNotice
+              year={year}
+              years={data.meta.years}
+              what="Pooled fund data"
+            />
+          ) : resource.loading ? (
             <p role="status" className="text-sm">
               Loading fund data for {year}…
             </p>
@@ -221,7 +217,7 @@ export function PooledFundsSidebar({
                   panel: row.portalName
                     ? {
                         kind: "entity" as const,
-                        value: `${row.portalName}@${year}`,
+                        value: row.portalName,
                       }
                     : undefined,
                 }))}

@@ -124,18 +124,12 @@ export function RegularBudgetContributorsTreemap() {
     message: string;
   } | null>(null);
   const [selectedName, setSelectedName] = useState<string | null>(null);
-  const [sidebarYear, setSidebarYear] = useState<number | undefined>();
   const [pending, setPending] = useDeepLink({
     hashPrefix: "regular-budget-contributor",
-    onNavigateAway: () => {
-      setSelectedName(null);
-      setSidebarYear(undefined);
-    },
+    onNavigateAway: () => setSelectedName(null),
   });
-  const activeName =
-    pending && loadedData?.contributors.some((item) => item.name === pending)
-      ? pending
-      : selectedName;
+  // The panel shows the global year; it stays open without figures.
+  const activeName = pending ?? selectedName;
   const data = loadedData;
   const matchingAssessments = (data?.contributors ?? []).filter(
     (item) =>
@@ -213,7 +207,6 @@ export function RegularBudgetContributorsTreemap() {
           borderColor: STATUS_STYLES[contributor.payment_status].borderColor,
           data: contributor,
           onActivate: () => {
-            setSidebarYear(data.meta.year);
             setPending(null);
             setSelectedName(contributor.name);
             replaceToSidebar("regular-budget-contributor", contributor.name);
@@ -418,16 +411,13 @@ export function RegularBudgetContributorsTreemap() {
           <p className="text-sm text-red-700">{error}</p>
         </div>
       )}
-      {hasYear && activeName && data && (
+      {activeName && (
         <RegularBudgetContributorSidebar
-          key={`${activeName}-${pending ? selectedYear : (sidebarYear ?? selectedYear)}`}
+          key={activeName}
           name={activeName}
-          initialData={data}
-          initialYear={pending ? selectedYear : sidebarYear}
           years={years.years}
           onClose={() => {
             setSelectedName(null);
-            setSidebarYear(undefined);
             setPending(null);
             clearSidebarHash();
           }}
@@ -445,9 +435,8 @@ export function RegularBudgetContributorsTreemap() {
       </PaymentChartScaleProvider>
       {SHOW_REGULAR_BUDGET_OUTSTANDING && (
         <RegularBudgetOutstandingView
-          onSelect={(name, year) => {
+          onSelect={(name) => {
             setPending(null);
-            setSidebarYear(year);
             setSelectedName(name);
             replaceToSidebar("regular-budget-contributor", name);
           }}

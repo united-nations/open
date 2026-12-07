@@ -44,7 +44,8 @@ import { getRegionStyle } from "@/lib/regionGroupings";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import { formatBudget } from "@/lib/entities";
 import { useYearRanges } from "@/lib/useYearRanges";
-import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
+import { useGlobalYear } from "@/lib/globalYear";
+import { loadYearData } from "@/lib/data";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 
 type CountryExpense = GeographicExpense;
@@ -85,9 +86,10 @@ export function CountryMap({
   const [levels, setLevels] = useState<GeographicLevel[]>(
     GEOGRAPHIC_LEVELS.map((item) => item.key),
   );
-  const [selectedGeography, setSelectedGeography] = useState<string | null>(
-    null,
-  );
+  const [selectedGeography, setSelectedGeography] = useState<Pick<
+    GeographicExpense,
+    "iso3" | "name" | "level"
+  > | null>(null);
   const yearRanges = useYearRanges();
   const COUNTRY_YEARS = yearRanges.geographicExpenses.years;
   const hasYearData = COUNTRY_YEARS.includes(selectedYear);
@@ -119,9 +121,38 @@ export function CountryMap({
     },
   });
 
+  // Without page data for the year, the panel still opens (it shows a year
+  // notice); the country name comes from the latest country data.
+  useEffect(() => {
+    if (!active || hasYearData || !pendingDeepLink) return;
+    let current = true;
+    const latest = Math.max(...yearRanges.countryExpenses.years);
+    loadYearData<CountryExpense[]>("country-expenses", latest).then((rows) => {
+      if (!current) return;
+      const country = rows.find((row) => row.iso3 === pendingDeepLink);
+      if (country)
+        setSelectedCountry({
+          iso3: country.iso3,
+          name: country.name,
+          total: country.total,
+          entities: country.entities,
+        });
+      setPendingDeepLink(null);
+    });
+    return () => {
+      current = false;
+    };
+  }, [
+    active,
+    hasYearData,
+    pendingDeepLink,
+    setPendingDeepLink,
+    yearRanges.countryExpenses.years,
+  ]);
+
   // Open sidebar when data is loaded and there's a pending deep link
   useEffect(() => {
-    if (!active) return;
+    if (!active || !hasYearData) return;
     const frame = requestAnimationFrame(() => {
       if (pendingDeepLink) {
         if (loading || loadedYear !== selectedYear || countryData.length === 0)
@@ -141,6 +172,7 @@ export function CountryMap({
     return () => cancelAnimationFrame(frame);
   }, [
     active,
+    hasYearData,
     loading,
     pendingDeepLink,
     countryData,
@@ -258,7 +290,11 @@ export function CountryMap({
   const handleClick = (d: GeographicMapPoint | undefined) => {
     if (d && d.data) {
       if (d.data.level !== "country" || !/^[A-Z]{3}$/.test(d.data.iso3)) {
-        setSelectedGeography(d.data.iso3);
+        setSelectedGeography({
+          iso3: d.data.iso3,
+          name: d.data.name,
+          level: d.data.level,
+        });
         return;
       }
       setSelectedCountry({
@@ -273,7 +309,11 @@ export function CountryMap({
 
   const handleTreemapClick = (country: CountryExpense) => {
     if (country.level !== "country" || !/^[A-Z]{3}$/.test(country.iso3)) {
-      setSelectedGeography(country.iso3);
+      setSelectedGeography({
+        iso3: country.iso3,
+        name: country.name,
+        level: country.level,
+      });
       return;
     }
     setSelectedCountry({
@@ -506,23 +546,16 @@ export function CountryMap({
       </ChartFrame>
       {showMap && mapData.length > 0 && <MapBoundaryDisclaimer />}
 
-      {active &&
-        selectedGeography &&
-        scopedData.find((row) => row.iso3 === selectedGeography) && (
-          <GeographicSidebar
-            row={scopedData.find((row) => row.iso3 === selectedGeography)!}
-            year={loadedYear ?? selectedYear}
-            years={COUNTRY_YEARS}
-            onYearChange={setGlobalYear}
-            onClose={() => setSelectedGeography(null)}
-          />
-        )}
-      {active && selectedCountry && (
-        <CountrySidebar
-          country={selectedCountry}
-          initialYear={selectedYear}
-          onClose={handleClose}
+      {active && selectedGeography && (
+        <GeographicSidebar
+          location={selectedGeography}
+          row={scopedData.find((row) => row.iso3 === selectedGeography.iso3)}
+          years={COUNTRY_YEARS}
+          onClose={() => setSelectedGeography(null)}
         />
+      )}
+      {active && selectedCountry && (
+        <CountrySidebar country={selectedCountry} onClose={handleClose} />
       )}
     </div>
   );

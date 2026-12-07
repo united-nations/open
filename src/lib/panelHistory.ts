@@ -69,12 +69,3 @@ export function panelHashValue(hash: string, prefix: string): string | null {
   if (!hash.startsWith(start)) return null;
   return decodePanelValue(hash.slice(start.length));
 }
-
-/**
- * Split a panel value `name@year` into its name and year. A value without
- * `@year`, or with a year that is not a 4-digit number, has no year.
- */
-export function splitPanelYear(link: string): { value: string; year?: number } {
-  const match = /^(.*)@(\d{4})$/.exec(link);
-  return match ? { value: match[1], year: Number(match[2]) } : { value: link };
-}

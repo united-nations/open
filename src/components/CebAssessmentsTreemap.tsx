@@ -75,19 +75,13 @@ export function CebAssessmentsTreemap() {
   const totals = assessmentTotals(contributors);
   const unknown = totals.unknownCurrent;
   const open = (id: string) =>
-    navigateToSidebar(
-      organizationView ? "entity" : CEB_ASSESSMENTS_HASH,
-      `${id}@${year}`,
-    );
+    navigateToSidebar(organizationView ? "entity" : CEB_ASSESSMENTS_HASH, id);
   // The panels live in CebAssessmentSidebars; the URL says which is open.
   const link = usePanelHashValue(
     organizationView ? "entity" : CEB_ASSESSMENTS_HASH,
   );
-  const linkAt = link?.lastIndexOf("@") ?? -1;
-  const selectedId =
-    link && linkAt > 0 && link.slice(linkAt + 1) === String(year)
-      ? link.slice(0, linkAt)
-      : null;
+  // An organization link can end in `@outstanding` (a section marker).
+  const selectedId = link?.split("@")[0] || null;
   if (!hasYearData)
     return <YearNotice year={year} years={years} what="Assessment data" />;
   const hasArea = (group: (typeof matches)[number]) =>

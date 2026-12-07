@@ -8,7 +8,6 @@ import {
   navigateToSidebar,
   clearSidebarHash,
 } from "@/hooks/useDeepLink";
-import { parsePooledFundHash } from "@/lib/pooledFunds";
 import { OCHA_METRICS } from "@/lib/ochaFunds";
 import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
@@ -41,7 +40,7 @@ export function OchaFundsOverview() {
     throw new Error(
       `OCHA index lists ${year} but has no annual summary for it`,
     );
-  const selected = pending ? parsePooledFundHash(pending) : null;
+  const selected = pending;
   return (
     <>
       <div className="mb-3">
@@ -65,7 +64,7 @@ export function OchaFundsOverview() {
           onSearch={setSearch}
           fundType={fundType}
           onFundType={setFundType}
-          onFund={(id) => navigateToSidebar("fund", `${id}@${year}`)}
+          onFund={(id) => navigateToSidebar("fund", id)}
         />
       ) : (
         <YearNotice
@@ -80,19 +79,18 @@ export function OchaFundsOverview() {
         not be added to MPTF Office, CEB or Secretariat totals.
       </p>
       <OchaFundsTrendsChart data={data} metric={metric} />
-      {selected && data.funds[selected.id] && (
+      {selected && data.funds[selected] && (
         <OchaFundsSidebar
-          key={`${selected.id}@${selected.year ?? year}`}
+          key={selected}
           data={data}
-          fundId={selected.id}
-          initialYear={selected.year ?? year}
+          fundId={selected}
           onClose={() => {
             setPending(null);
             clearSidebarHash();
           }}
         />
       )}
-      {selected && !data.funds[selected.id] && (
+      {selected && !data.funds[selected] && (
         <p role="status" className="mt-4 text-sm text-gray-600">
           This fund is not present in the OCHA datasets.
         </p>

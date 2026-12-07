@@ -19,12 +19,8 @@ test("opening a panel pushes, so Back closes it", () => {
 
 test("selecting another item while a panel is open replaces", () => {
   assert.equal(nextHistoryAction("#entity=WFP", "#entity=UNICEF"), "replace");
-  // Another panel type, or a year change inside the panel, also replaces.
+  // Another panel type also replaces.
   assert.equal(nextHistoryAction("#entity=WFP", "#donor=Germany"), "replace");
-  assert.equal(
-    nextHistoryAction("#fund=ABC00%402023", "#fund=ABC00%402024"),
-    "replace",
-  );
 });
 
 test("the same hash does nothing", () => {
@@ -86,8 +82,8 @@ test("panel hashes are parsed and encoded", () => {
   );
   assert.equal(panelHashValue("#donor=X", "entity"), null);
   assert.equal(
-    panelHashValue("#personnel=duty%7CKEN%7Call%402024", "personnel"),
-    "duty|KEN|all@2024",
+    panelHashValue("#personnel=duty%7CKEN%7Call", "personnel"),
+    "duty|KEN|all",
   );
   assert.ok(isPanelHash("#regular-budget-contributor=France"));
   assert.ok(!isPanelHash("#main-content"));

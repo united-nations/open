@@ -1,6 +1,5 @@
 "use client";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
-import { splitPanelYear } from "@/lib/panelHistory";
 import { TreemapLabel } from "@/components/charts/TreemapLabel";
 import styles from "./SDGsGrid.module.css";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -44,7 +43,7 @@ import {
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatBudget } from "@/lib/entities";
 import { useYearRanges } from "@/lib/useYearRanges";
-import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
+import { useGlobalYear } from "@/lib/globalYear";
 import {
   SDG,
   SDGExpensesData,
@@ -225,18 +224,12 @@ export default function SDGsGrid({
   }, [hasScrollRevealed, treemapOnly]);
 
   const parseSDGNumber = useCallback((link: string) => {
-    const { value, year } = splitPanelYear(link);
-    if (!value.trim()) return null;
-    const num = getSDGNumber(value);
-    return Number.isInteger(num) && num >= -1 && num <= 17
-      ? { number: num, year }
-      : null;
+    if (!link.trim()) return null;
+    const num = getSDGNumber(link);
+    return Number.isInteger(num) && num >= -1 && num <= 17 ? num : null;
   }, []);
 
-  const [pendingDeepLink, setPendingDeepLink] = useDeepLink<{
-    number: number;
-    year?: number;
-  } | null>({
+  const [pendingDeepLink, setPendingDeepLink] = useDeepLink<number | null>({
     hashPrefix: "sdg",
     transform: parseSDGNumber,
     onNavigateAway: () => setSelectedSDG(null),
@@ -245,28 +238,13 @@ export default function SDGsGrid({
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (pendingDeepLink !== null && sdgs.length > 0) {
-        const requestedYear = pendingDeepLink.year ?? selectedYear;
-        if (SDG_YEARS.includes(requestedYear)) {
-          if (selectedYear !== requestedYear) {
-            setGlobalYear(requestedYear, "replace");
-            return;
-          }
-          if (loadedYear !== requestedYear) return;
-        }
-        const sdg = getSDGDetail(pendingDeepLink.number, sdgs);
+        const sdg = getSDGDetail(pendingDeepLink, sdgs);
         if (sdg) setSelectedSDG(sdg);
         setPendingDeepLink(null);
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [
-    pendingDeepLink,
-    sdgs,
-    setPendingDeepLink,
-    selectedYear,
-    loadedYear,
-    SDG_YEARS,
-  ]);
+  }, [pendingDeepLink, sdgs, setPendingDeepLink]);
 
   useEffect(() => {
     fetch(`${basePath}/data/sdgs.json`)
@@ -471,17 +449,19 @@ export default function SDGsGrid({
           ? expensesData?.[getSDGKey(selectedSDG.number)]?.entities
           : undefined
       }
-      initialYear={selectedYear}
     />
   );
 
   if (!hasYearData)
     return (
-      <YearNotice
-        year={selectedYear}
-        years={SDG_YEARS}
-        what="Goals expenditure data"
-      />
+      <>
+        <YearNotice
+          year={selectedYear}
+          years={SDG_YEARS}
+          what="Goals expenditure data"
+        />
+        {modal}
+      </>
     );
 
   if (visibleSDGData.length === 0) {

@@ -86,11 +86,13 @@ import { ChartSearchInput } from "@/components/ui/chart-search-input";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { YearNotice } from "@/components/YearNotice";
+import { StageNotice } from "@/components/StageNotice";
 import { useYearRanges } from "@/lib/useYearRanges";
 import {
   peacekeepingCalendarYear,
   peacekeepingKey,
   useGlobalYear,
+  type BudgetStage,
 } from "@/lib/globalYear";
 import {
   layoutGroups,
@@ -757,6 +759,13 @@ interface BudgetTreemapProps {
   selectedYear?: number;
   /** Years that exist for the selected dataset. */
   availableYears?: number[];
+  /**
+   * Budget stage pages: the stage of `dataset` and the calendar years of
+   * every stage. Without data for the year, the chart and its panel then
+   * show a StageNotice instead of a YearNotice.
+   */
+  stage?: BudgetStage;
+  stages?: Record<BudgetStage, number[]>;
   /** Reports the filtered root total to the budget selector. */
   onTotalChange?: (total: number) => void;
   /** Show one source as the only headline total, even when other sources are drawn. */
@@ -778,6 +787,8 @@ export function BudgetTreemap({
   metric: requestedMetric = "expenditure",
   selectedYear,
   availableYears,
+  stage,
+  stages,
   onTotalChange,
   headlineFundingSource,
   trustFundLevel = "entity",
@@ -1192,22 +1203,11 @@ export function BudgetTreemap({
       setPendingDeepLink(null);
       return;
     }
-    // Signed adjustments and printed zeros have inspectable source evidence,
-    // even though they cannot occupy positive treemap area.
-    if (sidebarById[pendingDeepLink]) {
-      setSelectedId(pendingDeepLink);
-      setPendingDeepLink(null);
-    }
-  }, [pendingDeepLink, setPendingDeepLink, sidebarById, hashPrefix]);
-
-  // A section, mission or component that the chosen year does not print has no
-  // node: close the sidebar rather than leave the year before on screen.
-  useEffect(() => {
-    if (selectedId && filteredData && !sidebarById[selectedId]) {
-      setSelectedId(null);
-      clearSidebarHash();
-    }
-  }, [selectedId, filteredData, sidebarById]);
+    // The panel opens at once and follows the global year: an item that the
+    // year does not print keeps its panel open with a notice.
+    setSelectedId(pendingDeepLink);
+    setPendingDeepLink(null);
+  }, [pendingDeepLink, setPendingDeepLink, hashPrefix]);
 
   const { bands } = useMemo(() => {
     const empty = { bands: [] as Band[], drawnTotal: 0 };
@@ -1555,6 +1555,74 @@ export function BudgetTreemap({
   // older group hash is encountered; they do not open standalone sidebars.
   while (selected?.detailGrouping && selected.parentId)
     selected = sidebarById[selected.parentId];
+  const usesSharedProgrammeBudget = !isPko && !isTrustFund;
+  const resolveYearNodes = useCallback(
+    (yearData: BudgetData) => [
+      ...yearData.nodes,
+      ...buildEntityProjection(yearData).sidebarNodes,
+    ],
+    [],
+  );
+  const calendarYear = keyedByCycleStart
+    ? peacekeepingCalendarYear(year)
+    : year;
+  const calendarYears = keyedByCycleStart
+    ? years.map(peacekeepingCalendarYear)
+    : years;
+  const yearKind = isPko ? "peacekeeping" : "calendar";
+  // Never substitute another year: name the years (or stages) with data.
+  const missingNotice = hasYear ? undefined : stage && stages ? (
+    <StageNotice
+      year={calendarYear}
+      stage={stage}
+      stages={stages}
+      kind={yearKind}
+    />
+  ) : (
+    <YearNotice
+      year={calendarYear}
+      years={calendarYears}
+      kind={yearKind}
+      what={
+        isTrustFund
+          ? "Trust fund data"
+          : isPko
+            ? "Peacekeeping budget data"
+            : "Programme budget data"
+      }
+    />
+  );
+  const panelReady = hasYear && !waitingForData && !!filteredData;
+  const closePanel = () => {
+    setSelectedId(null);
+    setPendingDeepLink(null);
+    clearSidebarHash();
+  };
+  const panel = selectedId && (
+    <BudgetSidebar
+      id={selected?.id ?? selectedId}
+      view={usesSharedProgrammeBudget ? ppbGrouping : undefined}
+      node={panelReady ? (selected ?? null) : null}
+      parent={
+        panelReady && selected?.parentId ? sidebarById[selected.parentId] : null
+      }
+      childrenByParent={sidebarChildrenOf}
+      meta={panelReady ? filteredData.meta : null}
+      unavailable={missingNotice}
+      hashPrefix={hashPrefix}
+      dataset={dataset}
+      years={years}
+      kind={yearKind}
+      toCalendarYear={keyedByCycleStart ? peacekeepingCalendarYear : undefined}
+      calendarYear={calendarYear}
+      resolveYearNodes={
+        usesSharedProgrammeBudget && ppbGrouping === "entity"
+          ? resolveYearNodes
+          : undefined
+      }
+      onClose={closePanel}
+    />
+  );
   const hasCostClassDetail =
     filteredData?.nodes.some((node) => node.kind === "item") ?? !isAudited;
   const hasSplitEntities = Object.values(entityPlacements).some(
@@ -1569,7 +1637,6 @@ export function BudgetTreemap({
   );
   const metricDefinition = meta?.metrics?.[metric];
 
-  const usesSharedProgrammeBudget = !isPko && !isTrustFund;
   const usesSharedTrustFundExpenses = isTrustFund && trustFundLevel === "fund";
   const usesSharedTreemap =
     usesSharedProgrammeBudget || usesSharedTrustFundExpenses;
@@ -2500,21 +2567,12 @@ export function BudgetTreemap({
     </div>
   );
 
-  // Never substitute another year: name the years that have this dataset.
   if (!hasYear) {
     return (
-      <YearNotice
-        year={keyedByCycleStart ? peacekeepingCalendarYear(year) : year}
-        years={keyedByCycleStart ? years.map(peacekeepingCalendarYear) : years}
-        kind={isPko ? "peacekeeping" : "calendar"}
-        what={
-          isTrustFund
-            ? "Trust fund data"
-            : isPko
-              ? "Peacekeeping budget data"
-              : "Programme budget data"
-        }
-      />
+      <>
+        {missingNotice}
+        {panel}
+      </>
     );
   }
 
@@ -2532,12 +2590,18 @@ export function BudgetTreemap({
         >
           <p className="text-lg text-gray-500">Loading…</p>
         </div>
+        {panel}
       </div>
     );
   }
 
   if (!data || !meta) {
-    return <p className="text-sm text-gray-500">No budget data available.</p>;
+    return (
+      <>
+        <p className="text-sm text-gray-500">No budget data available.</p>
+        {panel}
+      </>
+    );
   }
 
   const withheldBreakdowns = filteredData.nodes.filter(
@@ -2836,31 +2900,7 @@ export function BudgetTreemap({
           }
         />
 
-        {selected && (
-          <BudgetSidebar
-            view={usesSharedProgrammeBudget ? ppbGrouping : undefined}
-            node={selected}
-            parent={selected.parentId ? sidebarById[selected.parentId] : null}
-            childrenByParent={sidebarChildrenOf}
-            meta={filteredData.meta}
-            hashPrefix={hashPrefix}
-            dataset={dataset}
-            years={years}
-            resolveYearNodes={
-              usesSharedProgrammeBudget && ppbGrouping === "entity"
-                ? (yearData) => [
-                    ...yearData.nodes,
-                    ...buildEntityProjection(yearData).sidebarNodes,
-                  ]
-                : undefined
-            }
-            onClose={() => {
-              setSelectedId(null);
-              setPendingDeepLink(null);
-              clearSidebarHash();
-            }}
-          />
-        )}
+        {panel}
       </div>
     );
   }
@@ -2882,6 +2922,7 @@ export function BudgetTreemap({
                 : `No ${metricDefinition?.label.toLowerCase() ?? "budget value"} is available for the selected funding sources.`}
           </p>
         </div>
+        {panel}
       </div>
     );
   }
@@ -3477,21 +3518,7 @@ export function BudgetTreemap({
         </div>
       )}
 
-      {selected && (
-        <BudgetSidebar
-          node={selected}
-          parent={selected.parentId ? sidebarById[selected.parentId] : null}
-          childrenByParent={sidebarChildrenOf}
-          meta={filteredData.meta}
-          hashPrefix={hashPrefix}
-          dataset={dataset}
-          years={years}
-          onClose={() => {
-            setSelectedId(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

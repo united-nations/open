@@ -8,7 +8,7 @@ import {
   clearSidebarHash,
   navigateToSidebar,
 } from "@/hooks/useDeepLink";
-import { parsePooledFundHash, POOLED_FUND_METRICS } from "@/lib/pooledFunds";
+import { POOLED_FUND_METRICS } from "@/lib/pooledFunds";
 import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
 import { PooledFundsTreemap } from "@/components/PooledFundsTreemap";
@@ -40,7 +40,7 @@ export function PooledFundsOverview() {
     throw new Error(
       `MPTF index lists ${year} but has no annual summary for it`,
     );
-  const selected = pending ? parsePooledFundHash(pending) : null;
+  const selected = pending;
   const close = () => {
     setPending(null);
     clearSidebarHash();
@@ -68,7 +68,7 @@ export function PooledFundsOverview() {
           onSearch={setSearch}
           typology={typology}
           onTypology={setTypology}
-          onFund={(id) => navigateToSidebar("fund", `${id}@${year}`)}
+          onFund={(id) => navigateToSidebar("fund", id)}
         />
       ) : (
         <YearNotice
@@ -82,16 +82,15 @@ export function PooledFundsOverview() {
         and Secretariat figures and must not be added to them.
       </p>
       <PooledFundsTrendsChart data={data} metric={metric} />
-      {selected && data.funds[selected.id] && (
+      {selected && data.funds[selected] && (
         <PooledFundsSidebar
-          key={`${selected.id}@${selected.year ?? year}`}
+          key={selected}
           data={data}
-          fundId={selected.id}
-          initialYear={selected.year ?? year}
+          fundId={selected}
           onClose={close}
         />
       )}
-      {selected && !data.funds[selected.id] && (
+      {selected && !data.funds[selected] && (
         <p role="status" className="mt-4 text-sm text-gray-600">
           This fund is not present in the MPTF source snapshots.
         </p>
