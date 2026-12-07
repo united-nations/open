@@ -11,6 +11,7 @@ aliases: [pooled funds, MPTF, Multi-Partner Trust Fund Office, CERF, double coun
 short: "Pooled funds pass money to UN organizations, which report it again as their own, so the two figures show the same money twice."
 see:
   - { label: "Pooled funds", href: "/system/pooled-funds/" }
+  - { label: "OCHA humanitarian funds", href: "/system/pooled-funds/ocha/" }
   - { label: "Extrabudgetary", href: "/secretariat/trust-funds/" }
 sources:
   - { label: "MPTF Office Gateway", url: "https://mptf.undp.org/" }
