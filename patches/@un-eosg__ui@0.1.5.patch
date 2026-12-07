@@ -2400,6 +2400,48 @@ index 494cc1204e55e4a2c3cbe1ebdc2eeb2569886c54..053c942364a0f4dab572c72eb14c5450
          >
            <X className="size-4" />
          </button>
+diff --git a/components/secondary-header.tsx b/components/secondary-header.tsx
+index 4470aa5ecbd33fe5b32207a021ac4bdfc0305738..ce180e835e9e6121a545fcff1fce54013f79e73e 100644
+--- a/components/secondary-header.tsx
++++ b/components/secondary-header.tsx
+@@ -27,6 +27,8 @@ export interface SecondaryHeaderProps {
+   containerClassName?: string;
+   /** Keeps client-side routing in framework-specific consumers. */
+   renderLink?: (props: SecondaryHeaderLinkProps) => ReactNode;
++  /** A control at the end of the row, outside the navigation, e.g. a year selector. */
++  trailing?: ReactNode;
+ }
+ 
+ const secondaryHeaderTransparencyClasses: Record<
+@@ -48,6 +50,7 @@ export function SecondaryHeader({
+   className,
+   containerClassName = "max-w-6xl px-6 md:px-12 lg:px-16",
+   renderLink,
++  trailing,
+ }: SecondaryHeaderProps) {
+   return (
+     <div
+@@ -57,9 +60,10 @@ export function SecondaryHeader({
+         className,
+       )}
+     >
++      <div className={cn("mx-auto flex items-center gap-3", containerClassName)}>
+       <nav
+         aria-label={label}
+-        className={cn("mx-auto flex overflow-x-auto", containerClassName)}
++        className="flex min-w-0 flex-1 overflow-x-auto"
+       >
+         {items.map((item) => {
+           const active = activeHref === item.href;
+@@ -82,6 +86,8 @@ export function SecondaryHeader({
+           );
+         })}
+       </nav>
++      {trailing && <div className="shrink-0">{trailing}</div>}
++      </div>
+     </div>
+   );
+ }
 diff --git a/components/site-header.tsx b/components/site-header.tsx
 index d1772aa4e2a99a0656d7d085057a5a06ddeac9a2..dde3c121a3872dcce8bdf97c09ffb9f03f292c94 100644
 --- a/components/site-header.tsx

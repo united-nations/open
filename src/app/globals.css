@@ -269,24 +269,24 @@ svg[data-map-legend-circle] circle {
   border: 1px solid var(--border);
 }
 
-.section-subnav[data-more-before]::before,
-.section-subnav[data-more-after]::after {
-  position: absolute;
-  z-index: 1;
-  inset-block: 0;
-  width: 1rem;
-  pointer-events: none;
-  content: "";
+/* Fade the tab list where more tabs are scrolled out of view. The mask is
+ * on the list, so a control at the end of the row stays clear. */
+.section-subnav nav[data-more-before] {
+  mask-image: linear-gradient(to right, transparent, #000 1rem);
 }
 
-.section-subnav[data-more-before]::before {
-  inset-inline-start: 0;
-  background: linear-gradient(to right, #fff, transparent);
+.section-subnav nav[data-more-after] {
+  mask-image: linear-gradient(to left, transparent, #000 1rem);
 }
 
-.section-subnav[data-more-after]::after {
-  inset-inline-end: 0;
-  background: linear-gradient(to left, #fff, transparent);
+.section-subnav nav[data-more-before][data-more-after] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 1rem,
+    #000 calc(100% - 1rem),
+    transparent
+  );
 }
 
 @media (max-height: 500px) {

@@ -7,6 +7,7 @@ import {
   SecondaryHeader,
   type SecondaryHeaderLinkProps,
 } from "@un-eosg/ui/components/secondary-header";
+import { GlobalYearSelector } from "@/components/GlobalYearSelector";
 import type { SectionNavItem } from "@/lib/navigation";
 
 function normalizePath(pathname: string) {
@@ -32,12 +33,13 @@ export function SectionSubnav({
   const wrapper = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const nav = wrapper.current?.querySelector("nav");
-    const strip = nav?.parentElement;
+    const strip =
+      wrapper.current?.querySelector<HTMLElement>(".section-subnav");
     if (!nav || !strip) return;
 
     const updateEdges = () => {
-      strip.toggleAttribute("data-more-before", nav.scrollLeft > 1);
-      strip.toggleAttribute(
+      nav.toggleAttribute("data-more-before", nav.scrollLeft > 1);
+      nav.toggleAttribute(
         "data-more-after",
         nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 1,
       );
@@ -90,6 +92,7 @@ export function SectionSubnav({
         label={label}
         activeHref={activeItem?.href}
         renderLink={renderLink}
+        trailing={nested ? undefined : <GlobalYearSelector />}
         className={
           nested
             ? "section-subnav section-subnav-nested top-[calc(var(--site-header-height,65px)+var(--section-nav-height,47px))] min-[1408px]:top-[calc(var(--site-header-height,65px)+var(--section-nav-height,47px))]"
