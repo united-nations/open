@@ -55,12 +55,12 @@ export default async function PooledFundsPage() {
       <RelatedDataPages page="/system/pooled-funds" />
       <PageBody className="pt-0">
         <p className="text-sm text-gray-600">
-          For humanitarian pooled funding, explore OCHA’s{" "}
-          <a className="underline" href="https://pfdata.unocha.org/">
-            CERF and Country-based Pooled Funds Data Hub
-          </a>
-          . Coverage and reporting periods differ from the MPTF Office
-          portfolio. See the{" "}
+          For humanitarian pooled funding, explore the{" "}
+          <Link className="underline" href="/system/pooled-funds/ocha/">
+            OCHA humanitarian funds
+          </Link>
+          . Some funds appear in both portfolios; their totals must not be added
+          together. See the{" "}
           <Link
             href="/about/#pooled-funds-methodology"
             className="underline underline-offset-2"

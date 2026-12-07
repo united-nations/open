@@ -11,6 +11,7 @@ interface YearRange {
 }
 
 interface YearRanges {
+  ochaFunds: YearRange;
   pooledFunds: YearRange;
   personnel: YearRange;
   donors: YearRange;

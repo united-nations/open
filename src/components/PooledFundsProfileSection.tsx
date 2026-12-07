@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { OchaFundsProfileSection } from "@/components/OchaFundsProfileSection";
 import {
   FinancialPanelHeading,
   FinancialPanelTotalRow,
@@ -18,6 +19,23 @@ import {
 
 /** Mounted only when pooled funds are enabled; never contributes to CEB totals. */
 export function PooledFundsProfileSection({
+  kind,
+  name,
+  year,
+}: {
+  kind: "contributor" | "organization";
+  name: string;
+  year: number;
+}) {
+  return (
+    <>
+      <MptfFundsProfileSection kind={kind} name={name} year={year} />
+      <OchaFundsProfileSection kind={kind} name={name} year={year} />
+    </>
+  );
+}
+
+function MptfFundsProfileSection({
   kind,
   name,
   year,
