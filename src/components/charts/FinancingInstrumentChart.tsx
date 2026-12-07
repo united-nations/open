@@ -108,8 +108,6 @@ interface FinancingInstrumentChartProps {
   variant?: "area" | "bar";
   tooltipValueFormatter?: (value: number) => string;
   showTooltipTotal?: boolean;
-  /** Omit the accessible table total when the series must not be added. */
-  showTableTotal?: boolean;
   valueFormatter?: (value: number) => string;
   tooltipSources?: (year: string, visibleKeys: string[]) => BudgetNodeSource[];
   accessibleTableLabel?: string;
@@ -174,7 +172,6 @@ export function FinancingInstrumentChart({
   yAxisMax,
   tooltipValueFormatter,
   showTooltipTotal = false,
-  showTableTotal = true,
   allowNegative = false,
   omitNegativeFromPlot = false,
   stackOffset,
@@ -582,9 +579,7 @@ export function FinancingInstrumentChart({
                       : item.label}
                   </th>
                 ))}
-                {showTableTotal && (
-                  <th>Total{tooltipSources && " (sum of displayed series)"}</th>
-                )}
+                <th>Total{tooltipSources && " (sum of displayed series)"}</th>
               </tr>
             </thead>
             <tbody>
@@ -609,27 +604,25 @@ export function FinancingInstrumentChart({
                         : "Unavailable"}
                     </td>
                   ))}
-                  {showTableTotal && (
-                    <td>
-                      {visibleSeries.every(
-                        (item) => typeof row[item.key] === "number",
-                      )
-                        ? tableAmount(
-                            row.year,
-                            visibleSeries.map((item) => item.key),
-                            visibleSeries.reduce(
-                              (sum, item) =>
-                                sum +
-                                (typeof row[item.key] === "number"
-                                  ? Number(row[item.key])
-                                  : 0),
-                              0,
-                            ),
-                            "Calculated total",
-                          )
-                        : "Unavailable"}
-                    </td>
-                  )}
+                  <td>
+                    {visibleSeries.every(
+                      (item) => typeof row[item.key] === "number",
+                    )
+                      ? tableAmount(
+                          row.year,
+                          visibleSeries.map((item) => item.key),
+                          visibleSeries.reduce(
+                            (sum, item) =>
+                              sum +
+                              (typeof row[item.key] === "number"
+                                ? Number(row[item.key])
+                                : 0),
+                            0,
+                          ),
+                          "Calculated total",
+                        )
+                      : "Unavailable"}
+                  </td>
                 </tr>
               ))}
             </tbody>

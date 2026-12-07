@@ -349,11 +349,11 @@ export default function AboutPage() {
                     of the Congo, Somalia, South Sudan and Sudan. A reviewed
                     list identifies these funds; their MPTF deposits matched
                     OCHA paid contributions within US$111,000 per fund and year
-                    in 2019–2022. The chart shows these amounts once, as
-                    reported by both sources. The overview also shows CEB
-                    revenue sub-types for UN inter-agency pooled funds,
-                    single-agency thematic funds and global vertical funds, as
-                    defined by the{" "}
+                    in 2019–2022. The MPTF chart marks these deposits. The two
+                    portfolios share one scale but are not added together. The
+                    overview also shows CEB revenue sub-types for UN
+                    inter-agency pooled funds, single-agency thematic funds and
+                    global vertical funds, as defined by the{" "}
                     <a
                       className="underline"
                       href="https://www.unsceb.org/data-standards-united-nations-system-wide-reporting-financial-data/"

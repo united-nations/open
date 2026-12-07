@@ -4,27 +4,30 @@ import { ChartHeading } from "@/components/ContentHeading";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import type { PooledFundsOverviewData } from "@/types";
 
-const PORTFOLIO_SERIES = [
+const MPTF_SERIES = [
   {
     key: "mptf",
-    label: "MPTF Office funds",
+    label: "Other MPTF Office funds",
     color: "#009edb",
     tooltip:
-      "Deposits to funds and joint programmes administered by the Multi-Partner Trust Fund Office, excluding the shared country-based pooled funds.",
+      "Deposits to funds and joint programmes administered by the Multi-Partner Trust Fund Office, excluding the six OCHA country-based pooled funds.",
   },
   {
     key: "shared",
-    label: "Shared country-based funds",
+    label: "Also in OCHA’s portfolio",
     color: "#6856a0",
     tooltip:
-      "Deposits to six OCHA country-based pooled funds that the MPTF Office administered until 2023. Both sources report these amounts.",
+      "Deposits to six OCHA country-based pooled funds that the MPTF Office administered until 2023. OCHA reports these contributions too.",
   },
+];
+
+const OCHA_SERIES = [
   {
-    key: "ocha",
-    label: "OCHA funds",
+    key: "paid",
+    label: "Paid contributions",
     color: "#bb663c",
     tooltip:
-      "Paid contributions to CERF and OCHA country-based and regional pooled funds, excluding the shared amounts. OCHA coverage starts in 2019.",
+      "Paid contributions to CERF and OCHA country-based and regional pooled funds. OCHA coverage starts in 2019.",
   },
 ];
 
@@ -61,27 +64,54 @@ export function PooledFundsLandingCharts({
 }: {
   data: PooledFundsOverviewData;
 }) {
+  // One shared scale, so the two portfolios compare without being added.
+  const yAxisMax = Math.max(
+    ...data.portfolios.flatMap((row) => [
+      row.mptfDeposits ?? 0,
+      row.ochaPaid ?? 0,
+    ]),
+  );
+  const years = data.portfolios.map((row) => String(row.year));
   return (
     <div className="mt-12 grid gap-8 lg:grid-cols-2">
       <section className="flex min-w-0 flex-col gap-3">
-        <ChartHeading>Contributions to the two portfolios</ChartHeading>
+        <ChartHeading>MPTF Office deposits</ChartHeading>
         <p className="text-sm text-gray-600">
-          MPTF Office deposits and OCHA paid contributions, with the amounts
-          that both sources report shown once.
+          Cash deposits to funds and joint programmes administered by the
+          Multi-Partner Trust Fund Office.
         </p>
         <div className="mt-auto">
           <FinancingInstrumentChart
-            data={data.portfolios.map((row) => ({
-              year: String(row.year),
+            data={data.portfolios.map((row, index) => ({
+              year: years[index],
               mptf: minus(row.mptfDeposits, row.sharedDeposits),
               shared: row.sharedDeposits,
-              ocha: minus(row.ochaPaid, row.sharedDeposits),
             }))}
-            series={PORTFOLIO_SERIES}
+            series={MPTF_SERIES}
             filterable
-            showTableTotal={false}
+            yAxisMax={yAxisMax}
             height={260}
-            accessibleTableLabel="Contributions to the MPTF Office and OCHA pooled fund portfolios"
+            accessibleTableLabel="MPTF Office deposits"
+          />
+        </div>
+      </section>
+      <section className="flex min-w-0 flex-col gap-3">
+        <ChartHeading>OCHA paid contributions</ChartHeading>
+        <p className="text-sm text-gray-600">
+          Paid contributions to CERF and OCHA’s country-based and regional
+          pooled funds, on the same scale.
+        </p>
+        <div className="mt-auto">
+          <FinancingInstrumentChart
+            data={data.portfolios.map((row, index) => ({
+              year: years[index],
+              paid: row.ochaPaid,
+            }))}
+            series={OCHA_SERIES}
+            showLegend={false}
+            yAxisMax={yAxisMax}
+            height={260}
+            accessibleTableLabel="OCHA pooled fund paid contributions"
           />
         </div>
       </section>
