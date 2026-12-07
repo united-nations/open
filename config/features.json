@@ -55,7 +55,8 @@
     "/secretariat/peacekeeping-budget/peace-operations": "peaceOperations"
   },
   "drawers": {
-    "personnel": "staff"
+    "personnel": "staff",
+    "staffInCountry": "staff"
   },
   "notes": {
     "hr-staff-definition": "staff",

@@ -27,11 +27,47 @@ export const SEARCH_TYPES = {
 export type SearchType = keyof typeof SEARCH_TYPES;
 export const SEARCH_TYPE_ORDER = Object.keys(SEARCH_TYPES) as SearchType[];
 
-/** A target in the index: [drawer, value] or [drawer, value, year], or ["page", path, label]. */
+/**
+ * A target in the index: [drawer, value, years] or [drawer, value, years,
+ * label], or ["page", path, label]. `years` are the calendar years with
+ * data, compact ("2011-2025", "2019,2021-2025"); `label` names the data
+ * when the drawer label does not fit the record (e.g. an entity's own
+ * contributions).
+ */
 export type IndexTarget =
-  | [drawer: DrawerKind, value: string]
-  | [drawer: DrawerKind, value: string, year: number]
+  | [drawer: DrawerKind, value: string, years: string]
+  | [drawer: DrawerKind, value: string, years: string, label: string]
   | [page: "page", path: string, label: string];
+
+/** "2011-2025" or "2019,2021-2025" for a set of years. */
+export function compactYears(years: Iterable<number>): string {
+  const sorted = [...new Set(years)].sort((a, b) => a - b);
+  if (!sorted.length) throw new Error("compactYears: no years");
+  const parts: string[] = [];
+  let start = sorted[0];
+  for (let index = 1; index <= sorted.length; index += 1) {
+    const previous = sorted[index - 1];
+    if (sorted[index] === previous + 1) continue;
+    parts.push(start === previous ? String(start) : `${start}-${previous}`);
+    start = sorted[index];
+  }
+  return parts.join(",");
+}
+
+/** The years of a compactYears string. */
+export function expandYears(text: string): number[] {
+  return text.split(",").flatMap((part) => {
+    const [from, to = from] = part.split("-").map(Number);
+    if (!Number.isInteger(from) || !Number.isInteger(to) || to < from)
+      throw new Error(`expandYears: ${text}`);
+    return Array.from({ length: to - from + 1 }, (_, index) => from + index);
+  });
+}
+
+/** The calendar years of a target; undefined for a page. */
+export function targetYears(target: IndexTarget): number[] | undefined {
+  return target[0] === "page" ? undefined : expandYears(target[2]);
+}
 
 export interface SearchRecord {
   id: string;
@@ -57,8 +93,8 @@ export function toLinkTarget(target: IndexTarget): LinkTarget {
     const [path, anchor] = target[1].split("#");
     return anchor ? { page: path, anchor } : { page: path };
   }
-  const [drawer, value, year] = target;
-  return year === undefined ? { drawer, value } : { drawer, value, year };
+  const [drawer, value] = target;
+  return { drawer, value };
 }
 
 /** The checks of one build profile (src/lib/featureFlags, navigation). */

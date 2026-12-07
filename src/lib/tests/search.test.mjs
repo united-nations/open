@@ -10,20 +10,24 @@ const { moduleAt } = await import("./moduleAt.mjs");
 const { buildSearchIndex, serialize, OUTPUT } =
   await import("../../../scripts/build-search-index.mjs");
 const { isRouteEnabled } = await moduleAt("src/lib/navigation.ts");
-const { UN_FUNCTIONS } = await moduleAt("src/lib/functions.ts");
 const { DRAWERS, DRAWER_KINDS, deepLinkHref } = await moduleAt(
   "src/lib/deepLinks.ts",
 );
-const { fold, prepare, search, toLinkTarget, SEARCH_TYPES } = await moduleAt(
-  "src/lib/search/index.ts",
-);
+const {
+  compactYears,
+  expandYears,
+  fold,
+  prepare,
+  search,
+  targetYears,
+  toLinkTarget,
+  SEARCH_TYPES,
+} = await moduleAt("src/lib/search/index.ts");
 
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const committedText = fs.readFileSync(OUTPUT, "utf8");
 const index = JSON.parse(committedText);
 const manifest = read("public/data/manifest.json");
-const defaultFile = (dataset, stem) =>
-  read(`public/data/${stem}-${manifest[dataset].default}.json`);
 
 test("the committed index is fresh and the build is deterministic", async () => {
   const first = serialize(await buildSearchIndex());
@@ -38,8 +42,9 @@ test("the committed index is fresh and the build is deterministic", async () => 
 
 test("the index stays small and ids are unique", () => {
   assert.ok(index.records.length <= 2500, `${index.records.length} records`);
+  // Loaded on the first open of the search dialog only.
   const gzip = gzipSync(committedText, { level: 9 }).length;
-  assert.ok(gzip <= 50 * 1024, `${gzip} bytes gzip`);
+  assert.ok(gzip <= 80 * 1024, `${gzip} bytes gzip`);
   const ids = index.records.map((record) => record.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const record of index.records) {
@@ -70,12 +75,13 @@ function reachableComponents(route) {
   return [...seen];
 }
 
+/** Hashes that components read through a constant: [file, constant]. */
 const HASH_CONSTANTS = {
-  "pko-mission": /PEACEKEEPING_SIDEBAR_HASH = "pko-mission"/,
+  "pko-mission": ["src/lib/peacekeepingBudget.ts", "PEACEKEEPING_SIDEBAR_HASH"],
+  assessment: ["src/lib/cebAssessments.ts", "CEB_ASSESSMENTS_HASH"],
 };
 
 test("every drawer kind is a hash that a component of its page reads", () => {
-  const peacekeeping = fs.readFileSync("src/lib/peacekeepingBudget.ts", "utf8");
   for (const kind of DRAWER_KINDS) {
     const { route, hash } = DRAWERS[kind];
     assert.ok(
@@ -89,93 +95,103 @@ test("every drawer kind is a hash that a component of its page reads", () => {
       return (
         literal.test(source) ||
         (HASH_CONSTANTS[hash] &&
-          HASH_CONSTANTS[hash].test(peacekeeping) &&
-          source.includes("PEACEKEEPING_SIDEBAR_HASH"))
+          fs
+            .readFileSync(HASH_CONSTANTS[hash][0], "utf8")
+            .includes(`${HASH_CONSTANTS[hash][1]} = "${hash}"`) &&
+          new RegExp(`hashPrefix: ${HASH_CONSTANTS[hash][1]}\\b`).test(source))
       );
     });
     assert.ok(found, `${kind}: no component of ${route} reads #${hash}=`);
   }
 });
 
-/** Independent check that the page can open each value with its default data. */
+/**
+ * Independent check that the page can open each value in a year: the value
+ * is in that year's data file. Peacekeeping years are the calendar years
+ * in which the cycle ends (data file key: year - 1).
+ */
 function resolvers() {
-  const names = (rows) => new Set(rows.map((row) => row.name));
-  const entitySpending = new Set(
-    defaultFile("entitySpending", "entity-spending").map((row) => row.entity),
-  );
-  const personnelOrgs = new Set(
-    defaultFile("personnel", "personnel").organizations.map((row) => row.org),
-  );
-  const donors = defaultFile("donors", "donors");
-  const countries = new Set(
-    defaultFile("countryExpenses", "country-expenses").map((row) => row.iso3),
-  );
+  const cache = new Map();
+  const file = (stem, year) => {
+    const name = `public/data/${stem}-${year}.json`;
+    if (!cache.has(name)) cache.set(name, read(name));
+    return cache.get(name);
+  };
+  const tryFile = (stem, year) =>
+    fs.existsSync(`public/data/${stem}-${year}.json`) ? file(stem, year) : null;
+  const names = (data) => new Set(data.contributors.map((row) => row.name));
+  const nodeIn = (stems, year, id) =>
+    stems.some((stem) =>
+      tryFile(stem, year)?.nodes.some((node) => node.id === id),
+    );
   const goals = new Set(
     read("public/data/sdgs.json").map((g) => String(g.number)),
   );
-  const functions = new Set(UN_FUNCTIONS.map((item) => item.key));
-  const funds = read("public/data/pooled-funds.json").funds;
-  const overview = new Set(
-    defaultFile("secretariatOverview", "secretariat-overview").entities.map(
-      (entity) => entity.code,
-    ),
-  );
-  const ppb = new Set(
-    defaultFile("budgetPpb", "budget-ppb-expenditure").nodes.map((n) => n.id),
-  );
-  const rb = names(
-    defaultFile("regularBudgetContributors", "regular-budget-contributors")
-      .contributors,
-  );
-  const pkoYear = manifest.budgetPko.default;
-  const missions = new Set(
-    defaultFile("budgetPko", "budget-pko-expenditure")
-      .nodes.filter((node) => node.kind === "mission")
-      .map((node) => node.id),
-  );
-  const pko = names(
-    defaultFile("peacekeepingContributors", "peacekeeping-contributors")
-      .contributors,
-  );
-  const trustFunds = new Set(
-    defaultFile("budgetTrustFunds", "budget-trust-funds").nodes.map(
-      (n) => n.id,
-    ),
-  );
-  const tf = names(
-    defaultFile("trustFundContributors", "trust-fund-contributors")
-      .contributors,
-  );
-  const yearOf = (dataset) => manifest[dataset].default;
+  const functionRows = read("public/data/function-expenses.json").data;
+  const ochaFunds = read("public/data/ocha-funds.json").funds;
   return {
     organization: (v, y) =>
-      entitySpending.has(v) && y === yearOf("entitySpending"),
-    // The value has no year; a year, if any, is in `?year=`.
+      file("entity-spending", y).some((row) => row.entity === v) ||
+      Object.hasOwn(file("entity-revenue", y), v),
     personnel: (v, y) => {
       const match = v.match(/^org\|(.+)\|all$/);
       return (
         Boolean(match) &&
-        personnelOrgs.has(match[1]) &&
-        (y === undefined || y === yearOf("personnel"))
+        file("personnel", y).organizations.some((row) => row.org === match[1])
       );
     },
-    donor: (v, y) => Object.hasOwn(donors, v) && y === yearOf("donors"),
-    country: (v, y) => countries.has(v) && y === yearOf("countryExpenses"),
-    goal: (v, y) => goals.has(v) && y === yearOf("sdgExpenses"),
-    function: (v) => functions.has(v),
-    pooledFund: (v) => Object.hasOwn(funds, v),
-    secretariatEntity: (v) => overview.has(v),
-    budget: (v) => ppb.has(v),
-    regularBudgetContributor: (v) => rb.has(v),
-    // ?year is the calendar year in which the cycle ends.
-    peacekeepingMission: (v, y) => missions.has(v) && y === pkoYear + 1,
-    peacekeepingContributor: (v) => pko.has(v),
-    trustFund: (v) => trustFunds.has(v),
-    trustFundContributor: (v) => tf.has(v),
+    staffInCountry: (v, y) => {
+      const match = v.match(/^duty\|([A-Z]{3})\|all$/);
+      return (
+        Boolean(match) &&
+        file("personnel", y).dutyStations.some((row) => row.iso3 === match[1])
+      );
+    },
+    donor: (v, y) => Object.hasOwn(file("donors", y), v),
+    assessment: (v, y) =>
+      file("ceb-assessments", y).contributors.some((row) => row.id === v),
+    country: (v, y) =>
+      file("country-expenses", y).some((row) => row.iso3 === v),
+    goal: (v, y) => goals.has(v) && manifest.sdgExpenses.years.includes(y),
+    function: (v, y) =>
+      functionRows.some((row) => row.year === y && v in row.functions),
+    pooledFund: (v, y) => Object.hasOwn(file("pooled-funds", y).funds, v),
+    ochaFund: (v, y) =>
+      Object.hasOwn(ochaFunds, v) &&
+      Object.hasOwn(file("ocha-funds", y).funds, v),
+    secretariatEntity: (v, y) =>
+      file("secretariat-overview", y).entities.some((e) => e.code === v),
+    budget: (v, y) =>
+      nodeIn(
+        [
+          "budget-ppb-expenditure",
+          "budget-ppb-approved",
+          "budget-ppb-proposed",
+        ],
+        y,
+        v,
+      ),
+    regularBudgetContributor: (v, y) =>
+      names(file("regular-budget-contributors", y)).has(v),
+    peacekeepingMission: (v, y) =>
+      nodeIn(
+        [
+          "budget-pko-expenditure",
+          "budget-pko-approved",
+          "budget-pko-proposed",
+        ],
+        y - 1,
+        v,
+      ),
+    peacekeepingContributor: (v, y) =>
+      names(file("peacekeeping-contributors", y - 1)).has(v),
+    trustFund: (v, y) => nodeIn(["budget-trust-funds"], y, v),
+    trustFundContributor: (v, y) =>
+      names(file("trust-fund-contributors", y)).has(v),
   };
 }
 
-test("every target resolves to an enabled page and an existing drawer value", () => {
+test("every target resolves to an enabled page and opens in its years", () => {
   const resolve = resolvers();
   const faqs = read("src/lib/notes/generated/notes.json");
   assert.deepEqual(Object.keys(resolve).sort(), [...DRAWER_KINDS].sort());
@@ -197,12 +213,41 @@ test("every target resolves to an enabled page and an existing drawer value", ()
         }
         continue;
       }
-      assert.ok(
-        resolve[link.drawer](link.value, link.year),
-        `${record.id}: ${link.drawer} cannot open ${link.value} (${link.year ?? "default year"})`,
-      );
+      const years = targetYears(target);
+      assert.equal(compactYears(years), target[2], `${record.id}: years`);
+      // The first and the latest year of each view.
+      for (const year of new Set([years[0], years.at(-1)]))
+        assert.ok(
+          resolve[link.drawer](link.value, year),
+          `${record.id}: ${link.drawer} cannot open ${link.value} in ${year}`,
+        );
     }
   }
+});
+
+test("years: compact form and back", () => {
+  assert.equal(
+    compactYears([2025, 2019, 2021, 2022, 2023]),
+    "2019,2021-2023,2025",
+  );
+  assert.deepEqual(expandYears("2019,2021-2023"), [2019, 2021, 2022, 2023]);
+  assert.throws(() => expandYears("2023-2021"));
+});
+
+test("one record for an actor: OCHA with its budgets and its contributions", () => {
+  const ocha = index.records.find((record) => record.id === "sec:OCHA");
+  const drawers = new Set(ocha.targets.map((target) => target[0]));
+  for (const drawer of [
+    "secretariatEntity",
+    "budget",
+    "trustFund",
+    "donor",
+    "trustFundContributor",
+  ])
+    assert.ok(drawers.has(drawer), drawer);
+  assert.ok(
+    !index.records.some((record) => record.id === "contributor:UN OCHA"),
+  );
 });
 
 test("deepLinkHref keeps the trailing slash and puts the year in ?year=", () => {
@@ -265,8 +310,8 @@ test("pages answer common words; questions never outrank real items", () => {
   assert.equal(top("regular budget")?.id, "page:/secretariat/programme-budget");
   assert.equal(top("arrears")?.type, "page");
   const ocha = search(prepared, "OCHA pooled funds").flatMap((g) => g.records);
-  assert.ok(ocha.some((r) => r.id === "page:/system/pooled-funds"));
-  assert.ok(ocha.some((r) => r.id === "fund:HCF10"));
+  assert.equal(ocha[0]?.id, "page:/system/pooled-funds/ocha");
+  assert.equal(top("CERF")?.id, "ocha:cerf");
   for (const query of ["regular budget", "pooled", "assessments", "trust"]) {
     const groups = search(prepared, query);
     assert.notEqual(groups[0].type, "question", query);

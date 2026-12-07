@@ -15,7 +15,7 @@
       "sha256": "ec5de5028697c4f5e2565f9a4a0fa15b95e22bce73e4d73ab94fc0dfaae5e211"
     }
   },
-  "aliasNote": "aliases: spellings in peacekeeping-contributors-2025.json; map them to the name, never sum by a guessed match.",
+  "aliasNote": "aliases: source spellings in peacekeeping-contributors and trust-fund-contributors files; map them to the name, never sum by a guessed match.",
   "memberStates": [
     {
       "name": "Afghanistan",
@@ -141,7 +141,7 @@
       "name": "Bolivia (Plurinational State of)",
       "iso2": "BO",
       "iso3": "BOL",
-      "aliases": []
+      "aliases": ["Bolivia"]
     },
     {
       "name": "Bosnia and Herzegovina",
@@ -249,7 +249,7 @@
       "name": "Congo",
       "iso2": "CG",
       "iso3": "COG",
-      "aliases": []
+      "aliases": ["Republic of Congo"]
     },
     {
       "name": "Costa Rica",
@@ -261,7 +261,7 @@
       "name": "Côte d'Ivoire",
       "iso2": "CI",
       "iso3": "CIV",
-      "aliases": []
+      "aliases": ["Cote D'Ivoire", "Cote d'Ivoire", "Côte D'Ivoire"]
     },
     {
       "name": "Croatia",
@@ -297,7 +297,7 @@
       "name": "Democratic Republic of the Congo",
       "iso2": "CD",
       "iso3": "COD",
-      "aliases": []
+      "aliases": ["Democratic Republic of Congo"]
     },
     {
       "name": "Denmark",
@@ -495,7 +495,7 @@
       "name": "Iran (Islamic Republic of)",
       "iso2": "IR",
       "iso3": "IRN",
-      "aliases": []
+      "aliases": ["Iran"]
     },
     {
       "name": "Iraq",
@@ -573,7 +573,7 @@
       "name": "Lao People's Democratic Republic",
       "iso2": "LA",
       "iso3": "LAO",
-      "aliases": []
+      "aliases": ["Lao People’s Democratic Republic", "Laos"]
     },
     {
       "name": "Latvia",
@@ -687,7 +687,7 @@
       "name": "Micronesia (Federated States of)",
       "iso2": "FM",
       "iso3": "FSM",
-      "aliases": []
+      "aliases": ["Micronesia"]
     },
     {
       "name": "Monaco",
@@ -915,7 +915,7 @@
       "name": "Sao Tome and Principe",
       "iso2": "ST",
       "iso3": "STP",
-      "aliases": []
+      "aliases": ["São Tomé and Príncipe"]
     },
     {
       "name": "Saudi Arabia",
@@ -1047,7 +1047,7 @@
       "name": "Timor-Leste",
       "iso2": "TL",
       "iso3": "TLS",
-      "aliases": []
+      "aliases": ["Timor - Leste"]
     },
     {
       "name": "Togo",
@@ -1077,7 +1077,7 @@
       "name": "Türkiye",
       "iso2": "TR",
       "iso3": "TUR",
-      "aliases": []
+      "aliases": ["Turkey"]
     },
     {
       "name": "Turkmenistan",
@@ -1149,7 +1149,7 @@
       "name": "Venezuela (Bolivarian Republic of)",
       "iso2": "VE",
       "iso3": "VEN",
-      "aliases": []
+      "aliases": ["Venezuela"]
     },
     {
       "name": "Viet Nam",

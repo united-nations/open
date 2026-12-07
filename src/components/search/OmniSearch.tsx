@@ -12,13 +12,12 @@ import {
   HandCoins,
   Landmark,
   Layers,
-  MoreHorizontal,
   PiggyBank,
   Shield,
   Target,
   type LucideIcon,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { decodePanelValue } from "@/lib/panelHistory";
 import { withQueryParam } from "@/lib/urlParams";
@@ -44,13 +43,21 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { deepLinkHref, targetLabel, type LinkTarget } from "@/lib/deepLinks";
+import {
+  deepLinkHref,
+  targetLabel,
+  targetRoute,
+  type LinkTarget,
+} from "@/lib/deepLinks";
+import { STAGE_PARAM, useGlobalYear } from "@/lib/globalYear";
+import { YEAR_PARAM } from "@/lib/yearParam";
 import { isDrawerEnabled, isNoteEnabled } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
 import {
   enabledRecords,
   prepare,
   search,
+  targetYears,
   toLinkTarget,
   type PreparedRecord,
   type SearchIndex,
@@ -79,9 +86,18 @@ const ICONS: Record<SearchType, LucideIcon> = {
   question: CircleHelp,
 };
 
+interface HitTarget {
+  target: LinkTarget;
+  label: string;
+  /** True if the target is on the page the reader is on. */
+  onPage: boolean;
+  /** Undefined: the target has data for the reader's year (or is a page). */
+  otherYear?: number;
+}
+
 interface Hit {
   record: SearchRecord;
-  targets: { target: LinkTarget; label: string }[];
+  targets: HitTarget[];
 }
 
 const GATES = {
@@ -95,15 +111,52 @@ function usableIndex(index: SearchIndex): PreparedRecord[] {
   return prepare(enabledRecords(index.records, GATES));
 }
 
-function hitOf(record: SearchRecord): Hit {
-  return {
-    record,
-    targets: record.targets.map((target) => ({
-      target: toLinkTarget(target),
-      label:
-        target[0] === "page" ? target[2] : targetLabel(toLinkTarget(target)),
-    })),
-  };
+/**
+ * The data views of a record for the reader's year and page. Targets with
+ * the same label (a name spelled differently in other years, a budget line
+ * with a new id) are one view: the target with data for the year, else the
+ * latest one. Views on the current page come first.
+ */
+function hitOf(record: SearchRecord, year: number, route: string): Hit {
+  const views = new Map<string, HitTarget & { latest: number }>();
+  for (const target of record.targets) {
+    const link = toLinkTarget(target);
+    const label =
+      target[0] === "page"
+        ? target[2]
+        : (target[3] ?? targetLabel(toLinkTarget(target)));
+    const key = `${target[0]}\u0000${label}`;
+    const years = targetYears(target);
+    const latest = years ? Math.max(...years) : Infinity;
+    const hasYear = !years || years.includes(year);
+    const view = {
+      target: link,
+      label,
+      onPage: targetRoute(link) === route,
+      otherYear: hasYear ? undefined : latest,
+      latest,
+    };
+    const current = views.get(key);
+    if (
+      !current ||
+      (current.otherYear !== undefined && (hasYear || latest > current.latest))
+    )
+      views.set(key, view);
+  }
+  const targets: HitTarget[] = [...views.values()].map((view) => ({
+    target: view.target,
+    label: view.label,
+    onPage: view.onPage,
+    otherYear: view.otherYear,
+  }));
+  // Stable: the index order stays within each group.
+  targets.sort((a, b) => Number(b.onPage) - Number(a.onPage));
+  return { record, targets };
+}
+
+/** "No data for 2025 · opens 2023". */
+function otherYearNote(year: number, otherYear: number): string {
+  return `No data for ${year} · opens ${otherYear}`;
 }
 
 type IndexState =
@@ -127,6 +180,8 @@ export function OmniSearch() {
   const [index, setIndex] = useState<IndexState>({ status: "idle" });
   const opener = useRef<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const year = useGlobalYear();
+  const route = (usePathname() ?? "/").replace(/\/+$/, "");
 
   const loading = useRef(false);
   const load = useCallback(() => {
@@ -212,8 +267,20 @@ export function OmniSearch() {
   );
   const total = groups.reduce((sum, group) => sum + group.total, 0);
 
-  const go = (target: LinkTarget) => {
-    const href = deepLinkHref(target);
+  /**
+   * Opens a data view in the reader's year, or in the latest year of the
+   * view when the reader's year has no data for it. The year and budget
+   * stage stay when the page changes.
+   */
+  const go = ({
+    target,
+    otherYear,
+  }: Pick<HitTarget, "target" | "otherYear">) => {
+    const href = deepLinkHref(
+      "drawer" in target && otherYear !== undefined
+        ? { ...target, year: otherYear }
+        : target,
+    );
     setOpen(false);
     const url = new URL(href, "http://x");
     const here = window.location.pathname.slice(basePath.length) || "/";
@@ -232,7 +299,15 @@ export function OmniSearch() {
         window.dispatchEvent(new HashChangeEvent("hashchange"));
       }
     } else {
-      router.push(href);
+      const carried = new URLSearchParams();
+      const current = new URLSearchParams(window.location.search);
+      for (const key of [YEAR_PARAM, STAGE_PARAM]) {
+        const value = current.get(key);
+        if (value !== null) carried.set(key, value);
+      }
+      for (const [key, value] of url.searchParams) carried.set(key, value);
+      const query = carried.toString();
+      router.push(`${url.pathname}${query ? `?${query}` : ""}${url.hash}`);
     }
   };
 
@@ -241,7 +316,8 @@ export function OmniSearch() {
     const records = allGroups.has(group.type)
       ? group.records
       : group.records.slice(0, PER_GROUP);
-    for (const record of records) hitsById.set(record.id, hitOf(record));
+    for (const record of records)
+      hitsById.set(record.id, hitOf(record, year, route));
     return { ...group, records };
   });
   const selectedId = value.startsWith("hit:") ? value.slice(4) : null;
@@ -371,67 +447,93 @@ export function OmniSearch() {
                   const Icon = ICONS[record.type];
                   const isOpen = expanded === record.id;
                   const more = hit.targets.length > 1;
+                  const single = hit.targets[0];
                   return (
                     <div key={record.id} className="contents">
-                      <div className="flex items-center gap-1 pe-2">
-                        <CommandItem
-                          value={`hit:${record.id}`}
-                          onSelect={() => go(hit.targets[0].target)}
-                          className="min-h-11 min-w-0 flex-1 gap-3 px-3 py-2"
-                        >
-                          <Icon aria-hidden className="size-4" />
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate">
-                              {record.label}
-                              {record.code && record.code !== record.label && (
-                                <span className="ms-2 text-xs text-muted-foreground">
-                                  {record.code}
-                                </span>
-                              )}
-                            </span>
-                            {record.context && (
-                              <span className="block truncate text-xs text-muted-foreground">
-                                {record.context}
+                      <CommandItem
+                        value={`hit:${record.id}`}
+                        onSelect={() => go(single)}
+                        className="min-h-11 gap-3 px-3 py-2"
+                      >
+                        <Icon aria-hidden className="size-4" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate">
+                            {record.label}
+                            {record.code && record.code !== record.label && (
+                              <span className="ms-2 text-xs text-muted-foreground">
+                                {record.code}
                               </span>
                             )}
                           </span>
-                        </CommandItem>
+                          {record.context && (
+                            <span className="block truncate text-xs text-muted-foreground">
+                              {record.context}
+                            </span>
+                          )}
+                          {!more && single.otherYear !== undefined && (
+                            <span className="block text-xs text-muted-foreground">
+                              {otherYearNote(year, single.otherYear)}
+                            </span>
+                          )}
+                        </span>
                         {more && (
-                          // Outside the option: keyboard users press →.
-                          <button
-                            type="button"
-                            tabIndex={-1}
-                            aria-expanded={isOpen}
-                            aria-label={`All data views for ${record.label}`}
-                            onClick={() =>
-                              setExpanded(isOpen ? null : record.id)
-                            }
-                            className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-accent"
-                          >
-                            {isOpen ? (
-                              <ChevronRight
-                                aria-hidden
-                                className="size-4 rotate-90"
-                              />
-                            ) : (
-                              <MoreHorizontal aria-hidden className="size-4" />
-                            )}
-                          </button>
+                          <span className="sr-only">
+                            {`Opens ${single.label}. Right arrow: ${hit.targets.length} data views.`}
+                          </span>
                         )}
-                      </div>
+                      </CommandItem>
+                      {more && !isOpen && (
+                        // Pointer and touch; keyboard users press →.
+                        <div className="ms-10 me-3 mb-1.5 flex flex-wrap gap-1.5">
+                          {hit.targets.map((item, position) => (
+                            <button
+                              key={`${record.id}:chip:${position}`}
+                              type="button"
+                              tabIndex={-1}
+                              onClick={() => go(item)}
+                              title={
+                                item.otherYear === undefined
+                                  ? undefined
+                                  : otherYearNote(year, item.otherYear)
+                              }
+                              className={`rounded-full border px-2.5 py-0.5 text-xs hover:bg-accent ${
+                                item.otherYear === undefined
+                                  ? "text-foreground"
+                                  : "border-dashed text-muted-foreground"
+                              }`}
+                            >
+                              {item.label}
+                              {item.otherYear !== undefined &&
+                                ` · ${item.otherYear}`}
+                              {item.onPage && (
+                                <span className="ms-1 text-muted-foreground">
+                                  · this page
+                                </span>
+                              )}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                       {isOpen &&
                         hit.targets.map((item, position) => (
                           <CommandItem
                             key={`${record.id}:${position}`}
                             value={`sub:${record.id}:${position}`}
-                            onSelect={() => go(item.target)}
+                            onSelect={() => go(item)}
                             className="ms-7 min-h-11 gap-2 px-3 py-2 text-sm"
                           >
                             <ChevronRight aria-hidden className="size-3.5" />
-                            <span className="flex-1">{item.label}</span>
-                            {position === 0 && (
+                            <span className="flex-1">
+                              {item.label}
+                              {item.otherYear !== undefined && (
+                                <span className="block text-xs text-muted-foreground">
+                                  {otherYearNote(year, item.otherYear)}
+                                </span>
+                              )}
+                            </span>
+                            {(item.onPage || position === 0) && (
                               <span className="text-xs text-muted-foreground">
-                                default
+                                {item.onPage ? "this page" : "default"}
                               </span>
                             )}
                           </CommandItem>
@@ -458,7 +560,7 @@ export function OmniSearch() {
           <p className="hidden border-t px-4 py-2 text-xs text-muted-foreground sm:block">
             <kbd className="font-sans">↑↓</kbd> move ·{" "}
             <kbd className="font-sans">Enter</kbd> open ·{" "}
-            <kbd className="font-sans">→</kbd> more data views ·{" "}
+            <kbd className="font-sans">→</kbd> all data views ·{" "}
             <kbd className="font-sans">Esc</kbd> close
           </p>
         </Command>

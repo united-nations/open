@@ -35,10 +35,20 @@ export const DRAWERS = {
     hash: "donor",
     label: "Contributions to UN System organizations",
   },
+  assessment: {
+    route: "/system/contributors/assessments",
+    hash: "assessment",
+    label: "Assessments by UN System organizations",
+  },
   country: {
     route: "/system/locations",
     hash: "country",
     label: "UN System expenditure in the country",
+  },
+  staffInCountry: {
+    route: "/system/locations",
+    hash: "personnel",
+    label: "UN System staff in the country",
   },
   goal: {
     route: "/system/goals",
@@ -55,6 +65,11 @@ export const DRAWERS = {
     hash: "fund",
     label: "Pooled fund",
   },
+  ochaFund: {
+    route: "/system/pooled-funds/ocha",
+    hash: "fund",
+    label: "OCHA pooled fund",
+  },
   secretariatEntity: {
     route: "/secretariat",
     hash: "secretariat-entity",
@@ -68,7 +83,7 @@ export const DRAWERS = {
   regularBudgetContributor: {
     route: "/secretariat/programme-budget/contributors",
     hash: "regular-budget-contributor",
-    label: "Regular budget assessment",
+    label: "Regular budget assessments",
   },
   peacekeepingMission: {
     route: "/secretariat/peacekeeping-budget",
@@ -78,17 +93,17 @@ export const DRAWERS = {
   peacekeepingContributor: {
     route: "/secretariat/peacekeeping-budget/contributors",
     hash: "peacekeeping-contributor",
-    label: "Peacekeeping assessment",
+    label: "Peacekeeping assessments",
   },
   trustFund: {
     route: "/secretariat/trust-funds",
     hash: "trust-fund",
-    label: "Trust funds",
+    label: "Secretariat trust funds",
   },
   trustFundContributor: {
     route: "/secretariat/trust-funds/contributors",
     hash: "trust-fund-contributor",
-    label: "Trust fund contributions",
+    label: "Contributions to Secretariat trust funds",
   },
 } as const satisfies Record<string, DrawerSpec>;
 
@@ -131,4 +146,9 @@ export function deepLinkHref(target: LinkTarget): string {
 /** `personnel` drawer value: one organization, all scopes (the page year applies). */
 export function personnelValue(org: string): string {
   return `org|${org}|all`;
+}
+
+/** Staff drawer on Locations: one country of duty station, all organizations. */
+export function staffCountryValue(iso3: string): string {
+  return `duty|${iso3}|all`;
 }
