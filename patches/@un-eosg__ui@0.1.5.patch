@@ -282,18 +282,30 @@ index 5733e471627d084f5c5dca821d73e7be826380cb..de78b7b994b6dabadfa641e24a6fc9a8
      return (
        <a
 diff --git a/components/financial-panel-parts.tsx b/components/financial-panel-parts.tsx
-index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac411f116b 100644
+index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8a71a8785 100644
 --- a/components/financial-panel-parts.tsx
 +++ b/components/financial-panel-parts.tsx
-@@ -93,6 +93,7 @@ export interface FinancialPanelYearSelectorProps {
+@@ -93,9 +93,18 @@ export interface FinancialPanelYearSelectorProps {
    label: string;
    pending?: boolean;
    pendingLabel?: string;
 +  formatLabel?: (year: number) => string;
++}
++export interface FinancialPanelPeriodOption {
++  value: string;
++  label: string;
++  /** Muted second line in the list, e.g. the months of a financial year or a status date. */
++  description?: string;
++  /** Shown in the list but not selectable, e.g. a year without data on this page. */
++  disabled?: boolean;
  }
  export interface FinancialPanelPeriodSelectorProps {
-   options: readonly { value: string; label: string }[];
-@@ -108,6 +109,7 @@ export function FinancialPanelYearSelector({
+-  options: readonly { value: string; label: string }[];
++  options: readonly FinancialPanelPeriodOption[];
+   selected: string;
+   onChange: (value: string) => void;
+   variant?: "underline" | "pill";
+@@ -108,6 +117,7 @@ export function FinancialPanelYearSelector({
    years,
    selected,
    onChange,
@@ -301,7 +313,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac
    ...props
  }: FinancialPanelYearSelectorProps) {
    return (
-@@ -115,7 +117,7 @@ export function FinancialPanelYearSelector({
+@@ -115,7 +125,7 @@ export function FinancialPanelYearSelector({
        {...props}
        options={years.map((year) => ({
          value: String(year),
@@ -310,7 +322,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac
        }))}
        selected={String(selected)}
        onChange={(value) => onChange(Number(value))}
-@@ -133,16 +135,26 @@ export function FinancialPanelPeriodSelector({
+@@ -133,16 +143,26 @@ export function FinancialPanelPeriodSelector({
    variant = "underline",
  }: FinancialPanelPeriodSelectorProps) {
    const [open, setOpen] = React.useState(false);
@@ -339,7 +351,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac
                variant === "pill"
                  ? "h-8 rounded-full bg-secondary px-3 text-muted-foreground hover:bg-muted hover:text-foreground"
                  : "border-b border-gray-400 text-gray-600 hover:text-foreground",
-@@ -160,11 +172,11 @@ export function FinancialPanelPeriodSelector({
+@@ -160,17 +180,18 @@ export function FinancialPanelPeriodSelector({
              />
            </button>
          </Popover.Trigger>
@@ -353,16 +365,44 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac
            >
              <div className="flex flex-col">
                {options.map((option) => (
-@@ -178,7 +190,7 @@ export function FinancialPanelPeriodSelector({
+                 <button
+                   key={option.value}
+                   type="button"
++                  disabled={option.disabled}
+                   aria-pressed={option.value === selected}
+                   onClick={() => {
+                     onChange(option.value);
+@@ -178,13 +199,26 @@ export function FinancialPanelPeriodSelector({
                    }}
                    className={cn(
                      typography.body,
 -                    "rounded px-3 py-1.5 text-start",
-+                    "min-h-11 rounded px-3 py-1.5 text-start sm:min-h-0",
++                    "flex min-h-11 flex-col justify-center rounded px-3 py-1.5 text-start sm:min-h-0",
                      option.value === selected
                        ? "bg-secondary font-medium text-foreground"
-                       : "text-gray-600 hover:bg-muted",
-@@ -211,8 +223,8 @@ export function FinancialPanelBar({
+-                      : "text-gray-600 hover:bg-muted",
++                      : option.disabled
++                        ? "cursor-not-allowed text-gray-400"
++                        : "text-gray-600 hover:bg-muted",
+                   )}
+                 >
+-                  {option.label}
++                  <span>{option.label}</span>
++                  {option.description && (
++                    <span
++                      className={cn(
++                        typography.caption,
++                        "font-normal",
++                        option.disabled && "text-gray-400",
++                      )}
++                    >
++                      {option.description}
++                    </span>
++                  )}
+                 </button>
+               ))}
+             </div>
+@@ -211,8 +245,8 @@ export function FinancialPanelBar({
    segments?: readonly { id: string; percent: number; color: string }[];
  }) {
    return (
@@ -373,7 +413,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac
          className="flex h-2 overflow-hidden rounded-sm"
          style={{
            width: `${Math.max(0, Math.min(100, percent))}%`,
-@@ -220,7 +232,7 @@ export function FinancialPanelBar({
+@@ -220,7 +254,7 @@ export function FinancialPanelBar({
          }}
        >
          {segments?.map((s) => (
@@ -382,7 +422,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac
              key={s.id}
              className="transition-all"
              style={{
-@@ -229,8 +241,8 @@ export function FinancialPanelBar({
+@@ -229,8 +263,8 @@ export function FinancialPanelBar({
              }}
            />
          ))}
@@ -393,7 +433,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..2506badf2beaf2066eb50fd677f213ac
    );
  }
  
-@@ -267,7 +279,7 @@ export function FinancialPanelRankedRow({
+@@ -267,7 +301,7 @@ export function FinancialPanelRankedRow({
            title={title ?? label}
            className={cn(
              typography.label,
