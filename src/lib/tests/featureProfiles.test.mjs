@@ -35,6 +35,7 @@ test("frontend resolves each build profile and its route visibility", () => {
       console.log(JSON.stringify({ variant: SITE_VARIANT, flags: FEATURES,
         nav: visibleSecretariatNav(), systemNav: visibleSystemNav(),
         pooledFunds: isRouteEnabled('/system/pooled-funds/'),
+        fundingCompact: isRouteEnabled('/system/funding-compact/'),
         peaceOperations: isRouteEnabled('/secretariat/peacekeeping-budget/peace-operations/') }));
     `,
         ],
@@ -50,6 +51,11 @@ test("frontend resolves each build profile and its route visibility", () => {
       variant !== "public",
     );
     assert.equal(actual.pooledFunds, variant !== "public");
+    assert.equal(actual.fundingCompact, variant !== "public");
+    assert.equal(
+      actual.systemNav.some((item) => item.href === "/system/funding-compact"),
+      variant !== "public",
+    );
     assert.deepEqual(actual.flags, profiles[variant]);
     if (variant === "public") {
       assert.deepEqual(actual.nav, []);

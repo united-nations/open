@@ -1,5 +1,6 @@
 {
   "public": {
+    "fundingCompact": false,
     "pooledFunds": false,
     "portal": false,
     "programmeBudget": false,
@@ -13,6 +14,7 @@
     "entityImpacts": false
   },
   "preview": {
+    "fundingCompact": true,
     "pooledFunds": true,
     "portal": true,
     "programmeBudget": true,
@@ -26,6 +28,7 @@
     "entityImpacts": false
   },
   "full": {
+    "fundingCompact": true,
     "pooledFunds": true,
     "portal": true,
     "programmeBudget": true,
@@ -39,6 +42,7 @@
     "entityImpacts": true
   },
   "routes": {
+    "/system/funding-compact": "fundingCompact",
     "/system/pooled-funds": "pooledFunds",
     "/system": "portal",
     "/secretariat": "portal",

@@ -1,3 +1,69 @@
+export interface FundingCompactObservation {
+  year: number | null;
+  value: number | null;
+  valueText?: string;
+  source: string;
+  label?: string;
+}
+
+export interface FundingCompactIndicator {
+  id: string;
+  pillar: string;
+  owner: "Member States" | "UNSDG entities" | "Joint implementation";
+  commitment: string;
+  title: string;
+  definition: string;
+  source: string;
+  unit: "percent" | "count" | "usdMillion" | "status";
+  direction: "up" | "down";
+  baseline: FundingCompactObservation;
+  latest: FundingCompactObservation;
+  target: { year: number | null; value: number | null; valueText?: string };
+  observations: FundingCompactObservation[];
+  notes: string[];
+  reportOnlyReason: string;
+  calculation?: {
+    relation: "cash-basis" | "broader-scope";
+    title: string;
+    label: string;
+    formula: string;
+    notes: string[];
+    source: string;
+    sourceDate: string | null;
+    observations: FundingCompactCalculatedPoint[];
+  };
+}
+
+export interface FundingCompactCalculatedPoint {
+  year: number;
+  value: number | null;
+  numerator: number | null;
+  denominator: number | null;
+  missingAmounts: number;
+  contributors?: number;
+  excludedContributors?: string[];
+  sourceDate?: string;
+  grossDeposits?: number;
+  feederDeposits?: number;
+  refunds?: number;
+}
+
+export interface FundingCompactData {
+  meta: {
+    frameworkUpdated: string;
+    reviewedAt: string;
+    renewedYear: number;
+    finalMonitoringYear: number;
+    finalPublication: string;
+    firstCompactYear: number;
+    calculatedSeries: number;
+  };
+  sources: Record<string, { title: string; url: string; date: string }>;
+  pillars: { id: string; title: string; description: string }[];
+  indicators: FundingCompactIndicator[];
+  inputs: { file: string; sha256: string }[];
+}
+
 export type PooledFundMetric = "deposits" | "netTransfers" | "expenditure";
 export interface PooledFundAmounts {
   deposits: number | null;

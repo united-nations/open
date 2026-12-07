@@ -19,6 +19,7 @@ import {
   SHOW_UNINFO,
 } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
+import { FundingCompactMethodology } from "@/components/FundingCompactMethodology";
 
 export const metadata: Metadata = {
   title: "About",
@@ -366,6 +367,18 @@ export default function AboutPage() {
             )}
           </div>
         </section>
+        {isRouteEnabled("/system/funding-compact") && (
+          <section
+            id="funding-compact-methodology"
+            className="mt-8 scroll-mt-32 space-y-3 border-t border-gray-200 pt-4"
+            aria-labelledby="funding-compact-methodology-title"
+          >
+            <SectionHeading id="funding-compact-methodology-title">
+              Funding Compact
+            </SectionHeading>
+            <FundingCompactMethodology />
+          </section>
+        )}
         <section
           id="secretariat-methodology"
           className="mt-8 scroll-mt-20 space-y-3 border-t border-gray-200 pt-4"

@@ -25,6 +25,9 @@ const portalChecks = [
   "locations-bubbles",
   "system-functions",
   "pooled-funds",
+  ...(profiles[process.env.SITE_VARIANT ?? "public"].fundingCompact
+    ? ["funding-compact"]
+    : []),
   "function-geography",
   "routes-and-financials",
   "uninfo-funding",

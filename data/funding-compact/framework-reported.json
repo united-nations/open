@@ -1,0 +1,1774 @@
+{
+  "meta": {
+    "frameworkUpdated": "2026-05-26",
+    "reviewedAt": "2026-11-25",
+    "renewedYear": 2024,
+    "finalMonitoringYear": 2028,
+    "finalPublication": "Q2 2029",
+    "firstCompactYear": 2019
+  },
+  "sources": {
+    "framework2026": {
+      "title": "Global monitoring framework · 26 May 2026",
+      "url": "https://unsdg.un.org/sites/default/files/2026-06/SGR26-Annex-FundingCompactFramework_2026.pdf",
+      "date": "2026-05-26"
+    },
+    "framework2025": {
+      "title": "Global monitoring framework · 28 April 2025",
+      "url": "https://unsdg.un.org/sites/default/files/2025-05/SGR25-Annex-FundingCompactFramework-updated_28April2025_FINAL.pdf",
+      "date": "2025-04-28"
+    }
+  },
+  "pillars": [
+    {
+      "id": "strategic",
+      "title": "A more strategic and responsive system",
+      "description": "Predictable core resources, flexible funding and clearer reporting of SDG results."
+    },
+    {
+      "id": "collaborative",
+      "title": "A more collaborative and integrated system",
+      "description": "Pooled resources, stronger partnerships and sustainable development coordination."
+    },
+    {
+      "id": "efficient",
+      "title": "A more efficient and streamlined system",
+      "description": "Shared services, reported efficiency gains and alignment with country priorities."
+    },
+    {
+      "id": "implementation",
+      "title": "Putting the Compact into practice",
+      "description": "Inclusive dialogue and mutual accountability at country level."
+    }
+  ],
+  "indicators": [
+    {
+      "id": "core-share",
+      "pillar": "strategic",
+      "owner": "Member States",
+      "commitment": "1 · Predictable core resources",
+      "title": "Core funding share",
+      "definition": "Member State voluntary core funding as a share of their total voluntary contributions for UN operational activities for development.",
+      "source": "CEB",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 11.8,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 11.6,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 30
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 11.8,
+          "source": "framework2026"
+        },
+        {
+          "year": 2023,
+          "value": 13,
+          "source": "framework2025"
+        },
+        {
+          "year": 2024,
+          "value": 11.6,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "core-member-states",
+      "pillar": "strategic",
+      "owner": "Member States",
+      "commitment": "1 · Predictable core resources",
+      "title": "Member States meeting the 30% core threshold",
+      "definition": "Member States whose voluntary core share for UN operational activities for development is at least 30%.",
+      "source": "CEB",
+      "unit": "count",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 47,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 45,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 47,
+          "source": "framework2026"
+        },
+        {
+          "year": 2023,
+          "value": 46,
+          "source": "framework2025"
+        },
+        {
+          "year": 2024,
+          "value": 45,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "core-growth",
+      "pillar": "strategic",
+      "owner": "Member States",
+      "commitment": "1 · Predictable core resources",
+      "title": "Core funding beyond the top ten",
+      "definition": "Change in voluntary core contributions to UN operational activities for development, excluding the ten largest Member State core contributors. The measure includes remaining Member State and non-Member State contributors.",
+      "source": "CEB",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": -7.7,
+        "source": "framework2026",
+        "label": "2022 versus 2021"
+      },
+      "latest": {
+        "year": 2024,
+        "value": -19.5,
+        "source": "framework2026",
+        "label": "2024 versus 2022"
+      },
+      "target": {
+        "year": 2027,
+        "value": 20
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": -25.7,
+          "source": "framework2025"
+        },
+        {
+          "year": 2024,
+          "value": -19.5,
+          "source": "framework2026",
+          "label": "2024 versus 2022"
+        }
+      ],
+      "notes": [
+        "The published baseline is a year-on-year change (2022 versus 2021). Trend observations and the target instead measure cumulative change from 2022; the baseline is therefore not plotted."
+      ],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "core-large-contributors",
+      "pillar": "strategic",
+      "owner": "Member States",
+      "commitment": "1 · Predictable core resources",
+      "title": "Core contributors above $10 million",
+      "definition": "Member States contributing more than $10 million in voluntary core funding to UN development system entities each year.",
+      "source": "CEB",
+      "unit": "count",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 20,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 29,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 40
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 20,
+          "source": "framework2026"
+        },
+        {
+          "year": 2023,
+          "value": 27,
+          "source": "framework2025"
+        },
+        {
+          "year": 2024,
+          "value": 29,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "thematic-share",
+      "pillar": "strategic",
+      "owner": "Member States",
+      "commitment": "2 · Flexible non-core funding",
+      "title": "Single-agency thematic funding",
+      "definition": "Share of Member State non-core contributions provided through single-agency thematic funds.",
+      "source": "CEB",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 5.2,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 4.4,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 15
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 5.2,
+          "source": "framework2026"
+        },
+        {
+          "year": 2023,
+          "value": 4.5,
+          "source": "framework2025"
+        },
+        {
+          "year": 2024,
+          "value": 4.4,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "sdg-results",
+      "pillar": "strategic",
+      "owner": "UNSDG entities",
+      "commitment": "I · Demonstrate SDG results",
+      "title": "Country teams reporting common results",
+      "definition": "Share of UN country teams reporting on the common indicators for the UN development system’s contribution to SDG progress.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 15,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 59,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 15,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 52,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 59,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "joint-work-plans",
+      "pillar": "strategic",
+      "owner": "UNSDG entities",
+      "commitment": "I · Demonstrate SDG results",
+      "title": "Published Joint Work Plans",
+      "definition": "Share of Cooperation Frameworks with Joint Work Plans published in UN INFO during the preceding 12 months.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 74,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 95,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 74,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 91,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 95,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "output-indicators",
+      "pillar": "strategic",
+      "owner": "UNSDG entities",
+      "commitment": "I · Demonstrate SDG results",
+      "title": "Output indicators supporting shared reporting",
+      "definition": "Average share of Cooperation Framework output indicators contributing to aggregated system-wide results reporting.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 32,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 59,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 75
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 32,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 21,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 59,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "multi-year-frameworks",
+      "pillar": "strategic",
+      "owner": "UNSDG entities",
+      "commitment": "II · Funding transparency",
+      "title": "Published multi-year funding frameworks",
+      "definition": "Share of Cooperation Frameworks with this funding framework published in UN INFO. The annual and multi-year measures are reported separately.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 42,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 41,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 42,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 61,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 41,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "annual-frameworks",
+      "pillar": "strategic",
+      "owner": "UNSDG entities",
+      "commitment": "II · Funding transparency",
+      "title": "Published annual funding frameworks",
+      "definition": "Share of Cooperation Frameworks with this funding framework published in UN INFO. The annual and multi-year measures are reported separately.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 82,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 95,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 82,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 91,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 95,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "pooled-share",
+      "pillar": "collaborative",
+      "owner": "Member States",
+      "commitment": "3 · Interagency pooled funding",
+      "title": "Interagency pooled funding share",
+      "definition": "Share of Member State non-core contributions for development activities channelled through interagency pooled funds.",
+      "source": "CEB",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 11.4,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 12.6,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 30
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 11.4,
+          "source": "framework2026"
+        },
+        {
+          "year": 2023,
+          "value": 11.1,
+          "source": "framework2025"
+        },
+        {
+          "year": 2024,
+          "value": 12.6,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "country-pooled-funds",
+      "pillar": "collaborative",
+      "owner": "Member States",
+      "commitment": "3 · Interagency pooled funding",
+      "title": "Country-level pooled fund contributions",
+      "definition": "Annual contributions to development-related country-level Multi-Partner Trust Funds supporting Cooperation Frameworks.",
+      "source": "MPTF Office",
+      "unit": "usdMillion",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 325,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 220,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 800
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 325,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 220,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The 2025 edition gives both a $325m baseline and a $193m latest value for 2023. The chart retains the 2026 edition’s $325m baseline; the conflicting earlier value is not treated as another year. The portal’s full Gateway portfolio has a broader scope."
+      ],
+      "reportOnlyReason": "The Gateway does not identify the exact set of funds supporting Cooperation Frameworks, including funds administered outside its portfolio."
+    },
+    {
+      "id": "joint-sdg-fund",
+      "pillar": "collaborative",
+      "owner": "Member States",
+      "commitment": "3 · Interagency pooled funding",
+      "title": "Joint SDG Fund contributions",
+      "definition": "Annual voluntary contributions to the Joint SDG Fund.",
+      "source": "DCO",
+      "unit": "usdMillion",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 56,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 51,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 500
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 56,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 90,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 51,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "These are the framework’s reported contributions. Gateway cash deposits can differ in timing, definition and later revisions."
+      ],
+      "reportOnlyReason": "The original Gateway ledger is available. Its cash deposits are shown separately from the framework’s contribution measure."
+    },
+    {
+      "id": "peacebuilding-fund",
+      "pillar": "collaborative",
+      "owner": "Member States",
+      "commitment": "3 · Interagency pooled funding",
+      "title": "Peacebuilding Fund contributions",
+      "definition": "Annual voluntary contributions to the Peacebuilding Fund.",
+      "source": "PBSO",
+      "unit": "usdMillion",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 132,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 141,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 500
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 132,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 143,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 141,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The framework compares voluntary contributions with a $500m overall resource mobilization target. From 2025, that target includes $50m in assessed regular-budget contributions. Voluntary contributions alone do not measure total target attainment."
+      ],
+      "reportOnlyReason": "The original Gateway ledger is available. Its cash deposits are shown separately from the framework’s contribution measure."
+    },
+    {
+      "id": "mptf-standards",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "III · Joint funding and partnerships",
+      "title": "Pooled funds applying common standards",
+      "definition": "Share applying the agreed UNSDG standards on common management features. Multi-Partner Trust Funds and joint programmes are separate populations.",
+      "source": "MPTF Office",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2021,
+        "value": 77,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 83,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2021,
+          "value": 77,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 81,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 83,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "joint-programme-standards",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "III · Joint funding and partnerships",
+      "title": "Joint programmes applying common standards",
+      "definition": "Share applying the agreed UNSDG standards on common management features. Multi-Partner Trust Funds and joint programmes are separate populations.",
+      "source": "MPTF Office",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2021,
+        "value": 69,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 81,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2021,
+          "value": 69,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 75,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 81,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "joint-mobilization",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "III · Joint funding and partnerships",
+      "title": "Joint resource mobilization strategies",
+      "definition": "Share of UN country teams with a joint strategy focused on joint programming and Cooperation Framework funding gaps.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 61,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 65,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 61,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 79,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 65,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "pooled-evaluations",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "III · Joint funding and partnerships",
+      "title": "Pooled funds with planned evaluations",
+      "definition": "Number of interagency Multi-Partner Trust Funds receiving over $5m annually with mid-term and final evaluations completed as scheduled.",
+      "source": "MPTF Office",
+      "unit": "count",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 10,
+        "source": "framework2026",
+        "label": "2022–2023"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 8,
+        "source": "framework2026",
+        "label": "2025 · 2 final, 6 mid-term"
+      },
+      "target": {
+        "year": 2027,
+        "value": 25
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 10,
+          "source": "framework2026",
+          "label": "2022–2023"
+        },
+        {
+          "year": 2025,
+          "value": 8,
+          "source": "framework2026",
+          "label": "2025 · 2 final, 6 mid-term"
+        }
+      ],
+      "notes": [
+        "The baseline covers 2022–2023; it is placed at the end of that period. The ambiguous, preliminary evaluation counts in the 2025 edition are not plotted."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "non-member-state-share",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "III · Joint funding and partnerships",
+      "title": "Non-Member State non-core funding",
+      "definition": "Share of non-core development funding mobilized from contributors other than Member States.",
+      "source": "CEB",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 34,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 39.5,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 45
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 34,
+          "source": "framework2026"
+        },
+        {
+          "year": 2023,
+          "value": 38.3,
+          "source": "framework2025"
+        },
+        {
+          "year": 2024,
+          "value": 39.5,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "rc-funding-gap",
+      "pillar": "collaborative",
+      "owner": "Member States",
+      "commitment": "4 · Sustainable coordination funding",
+      "title": "Resident Coordinator funding gap",
+      "definition": "Annual shortfall against the Resident Coordinator system budget. Lower values indicate a smaller gap.",
+      "source": "DCO",
+      "unit": "usdMillion",
+      "direction": "down",
+      "baseline": {
+        "year": 2023,
+        "value": 64,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 45.7,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2025,
+        "value": 0
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 64,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 79.7,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 45.7,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "levy-at-source",
+      "pillar": "collaborative",
+      "owner": "Member States",
+      "commitment": "4 · Sustainable coordination funding",
+      "title": "Member States administering the levy",
+      "definition": "Number of Member States providing the 1% coordination levy at source through the donor-administered option.",
+      "source": "DCO",
+      "unit": "count",
+      "direction": "up",
+      "baseline": {
+        "year": 2024,
+        "value": 2,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 2,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 10
+      },
+      "observations": [
+        {
+          "year": 2024,
+          "value": 2,
+          "source": "framework2026"
+        },
+        {
+          "year": 2025,
+          "value": 2,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "levy-compliance",
+      "pillar": "collaborative",
+      "owner": "Member States",
+      "commitment": "4 · Sustainable coordination funding",
+      "title": "Member States meeting estimated levy amounts",
+      "definition": "Share providing more than 80% of estimated levy amounts, using CEB-based estimates.",
+      "source": "DCO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 54,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 41,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 54,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 41,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The 2025 edition reported 52% for 2024. The 2026 edition revises that same year to 41%; only the newer value is plotted."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "reform-checklist",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "IV · Support development coordination",
+      "title": "Entities reporting on the reform checklist",
+      "definition": "Share of UNSDG entities reporting annually to their governing body on the complete UN development system reform checklist.",
+      "source": "UNSDG",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 0,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 68,
+        "source": "framework2026",
+        "label": "2025 · 17 of 25"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 0,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 55,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 68,
+          "source": "framework2026",
+          "label": "2025 · 17 of 25"
+        }
+      ],
+      "notes": [
+        "The 2024 figure covers 11 of 20 entities; the 2025 figure covers 17 of 25. The reporting population changes."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "rc-performance-input",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "IV · Support development coordination",
+      "title": "Resident Coordinator input to performance reviews",
+      "definition": "Share of UNSDG entities receiving Resident Coordinator input to country representative performance reviews in all countries.",
+      "source": "UNSDG",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2025,
+        "value": 14,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 14,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2024,
+          "value": 0,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 14,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The 2026 edition establishes a 2025 baseline. The earlier 2024 observation is retained from the 2025 edition."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "country-analysis",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "IV · Support development coordination",
+      "title": "Public annual country analysis updates",
+      "definition": "Share of UN country teams updating their Common Country Analysis each year and making it public.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 31,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 83,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 31,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 41,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 83,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "efficiency-gains",
+      "pillar": "efficient",
+      "owner": "UNSDG entities",
+      "commitment": "V · Demonstrate efficiencies",
+      "title": "Reported efficiency gains",
+      "definition": "Annual efficiency gains reported by UNSDG entities through their own and joint initiatives. These are reported gains, not an independently verified consolidated savings measure.",
+      "source": "UNSDG BIG",
+      "unit": "usdMillion",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 405,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 981.1,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 620
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 405,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 596,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 981.1,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "shared-services",
+      "pillar": "efficient",
+      "owner": "UNSDG entities",
+      "commitment": "V · Demonstrate efficiencies",
+      "title": "Entities per shared service",
+      "definition": "Average number of entities using each location-independent service, such as centralized back-office services.",
+      "source": "UNSDG BIG",
+      "unit": "count",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 6,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 14,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 16
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 6,
+          "source": "framework2026"
+        },
+        {
+          "year": 2025,
+          "value": 14,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "framework-funding-gap",
+      "pillar": "efficient",
+      "owner": "Member States",
+      "commitment": "6 · Align funding to priorities",
+      "title": "Cooperation Framework funding gap",
+      "definition": "Average annual funding gap as a share of budgeted resources in Cooperation Framework funding frameworks. This is the published indicator, not a ratio recomputed from portal project totals.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "down",
+      "baseline": {
+        "year": 2023,
+        "value": 32,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 30,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 5
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 32,
+          "source": "framework2026"
+        },
+        {
+          "year": 2024,
+          "value": 30,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 30,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "country-team-configuration",
+      "pillar": "efficient",
+      "owner": "UNSDG entities",
+      "commitment": "VI · Align programmes and capacities",
+      "title": "Country team configuration compliance",
+      "definition": "Share compliant with the country team configuration exercise under UNSDG guidance.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": null,
+        "value": 83,
+        "source": "framework2026",
+        "label": "Year not specified"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 100,
+        "source": "framework2026",
+        "label": "2025 · 10 of 10"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2024,
+          "value": 100,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 100,
+          "source": "framework2026",
+          "label": "2025 · 10 of 10"
+        }
+      ],
+      "notes": [
+        "The baseline year is not stated. The latest figure describes the ten country teams assessed, rather than all country teams."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "country-owned-frameworks",
+      "pillar": "efficient",
+      "owner": "UNSDG entities",
+      "commitment": "VI · Align programmes and capacities",
+      "title": "Use of country-owned results frameworks",
+      "definition": "Extent to which UN development entities use country-owned results frameworks and planning tools in country interventions (SDG 17.15.1).",
+      "source": "GPEDC / SDG 17.15.1",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": null,
+        "value": 56.2,
+        "source": "framework2026",
+        "label": "Year not specified"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 61,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 95
+      },
+      "observations": [
+        {
+          "year": 2024,
+          "value": 66,
+          "source": "framework2025"
+        },
+        {
+          "year": 2025,
+          "value": 61,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The latest round covers 27 UN development entities in 44 participating partner countries during 2023–2026. This is a monitoring-round measure, not an annual census. The baseline year is not specified."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "country-dialogues",
+      "pillar": "implementation",
+      "owner": "Joint implementation",
+      "commitment": "Mutual monitoring and reporting",
+      "title": "Country-level Funding Compact dialogues",
+      "definition": "Share of UN country teams holding an inclusive Funding Compact dialogue with partners in the preceding year.",
+      "source": "UN INFO",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 1,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2026,
+        "value": 71,
+        "source": "framework2026",
+        "label": "March 2026 · 92 of 130"
+      },
+      "target": {
+        "year": 2028,
+        "value": 90
+      },
+      "observations": [
+        {
+          "year": 2023,
+          "value": 1,
+          "source": "framework2026"
+        },
+        {
+          "year": 2025,
+          "value": 26,
+          "source": "framework2025"
+        },
+        {
+          "year": 2026,
+          "value": 71,
+          "source": "framework2026",
+          "label": "March 2026 · 92 of 130"
+        }
+      ],
+      "notes": [
+        "The earlier observation is 34 of 130 in 2025; the latest is 92 of 130 as of March 2026. Years refer to the reported observation dates."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "multi-year-core",
+      "pillar": "strategic",
+      "owner": "Member States",
+      "commitment": "1 · Predictable core resources",
+      "title": "Multi-year core commitments",
+      "definition": "Share of development entities reporting that at least half their core contributions are covered by multi-year commitments.",
+      "source": "DESA survey",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2023,
+        "value": 29,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2024,
+        "value": 40,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2027,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2024,
+          "value": 40,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "contributor-visibility",
+      "pillar": "strategic",
+      "owner": "UNSDG entities",
+      "commitment": "II · Funding transparency",
+      "title": "Visibility of core and flexible contributors",
+      "definition": "Entities with robust guidance on recognizing core and flexible contributions.",
+      "source": "DESA survey",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2025,
+        "value": 85,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 85,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2025,
+          "value": 85,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "In the absence of common visibility standards, the published 85% measures reporting that lets Member States identify outcomes attributable to core and loosely earmarked funding."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "evaluation-quality",
+      "pillar": "strategic",
+      "owner": "UNSDG entities",
+      "commitment": "I · Demonstrate SDG results",
+      "title": "Cooperation Framework evaluation quality",
+      "definition": "Share of evaluation quality checks graded good or very good.",
+      "source": "OIOS",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2021,
+        "value": 82,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "Not available"
+      },
+      "target": {
+        "year": 2027,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2021,
+          "value": 82,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The framework notes that there is currently no quality assessment of Cooperation Framework evaluations."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "softly-earmarked",
+      "pillar": "strategic",
+      "owner": "Member States",
+      "commitment": "2 · Flexible non-core funding",
+      "title": "Programme-level funding without further earmarking",
+      "definition": "Share of Member State non-core contributions to single-entity country or regional programmes without further earmarking.",
+      "source": "CEB",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "TBD"
+      },
+      "latest": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "TBD"
+      },
+      "target": {
+        "year": null,
+        "value": null,
+        "valueText": "TBD"
+      },
+      "observations": [],
+      "notes": [
+        "The required CEB disaggregation, baseline and target are not yet available."
+      ],
+      "reportOnlyReason": "Exact Compact scores need DESA’s development/humanitarian revenue breakdown. Public CEB revenue files cover all UN functions; those broader comparisons are shown separately."
+    },
+    {
+      "id": "joint-evaluations",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "IV · Support development coordination",
+      "title": "Offices participating in joint evaluations",
+      "definition": "Share of UNSDG evaluation offices engaging in this type of evaluation.",
+      "source": "UNEG",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 81,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "TBD"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 81,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The framework identifies SWEO as the only office conducting system-wide evaluations; no current percentage is supplied."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "system-wide-evaluations",
+      "pillar": "collaborative",
+      "owner": "UNSDG entities",
+      "commitment": "IV · Support development coordination",
+      "title": "Offices participating in system-wide evaluations",
+      "definition": "Share of UNSDG evaluation offices engaging in this type of evaluation.",
+      "source": "UNEG",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2022,
+        "value": 56,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "TBD"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2022,
+          "value": 56,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [
+        "The framework identifies SWEO as the only office conducting system-wide evaluations; no current percentage is supplied."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "visibility-standards",
+      "pillar": "efficient",
+      "owner": "Member States",
+      "commitment": "5 · Donor coordination",
+      "title": "Common contributor visibility standards",
+      "definition": "Develop and agree common recognition standards for development contributions.",
+      "source": "UNSDG / DCO",
+      "unit": "status",
+      "direction": "up",
+      "baseline": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "No standards"
+      },
+      "latest": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "No standards developed"
+      },
+      "target": {
+        "year": 2026,
+        "value": null,
+        "valueText": "Standards agreed"
+      },
+      "observations": [],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "mopan-assessments",
+      "pillar": "efficient",
+      "owner": "Member States",
+      "commitment": "5 · Donor coordination",
+      "title": "Additional bilateral assessments",
+      "definition": "Number of MOPAN members separately assessing UN entities already assessed by MOPAN within three years.",
+      "source": "DESA survey",
+      "unit": "count",
+      "direction": "up",
+      "baseline": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "TBD"
+      },
+      "latest": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "TBD"
+      },
+      "target": {
+        "year": 2028,
+        "value": 0
+      },
+      "observations": [],
+      "notes": [
+        "Internal desk reviews based on existing public data and assessments that do not significantly burden the entity are excluded."
+      ],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "member-country-frameworks",
+      "pillar": "efficient",
+      "owner": "Member States",
+      "commitment": "6 · Align funding to priorities",
+      "title": "Member State use of country-owned frameworks",
+      "definition": "Extent to which funding partners use country-owned results frameworks and planning tools (SDG 17.15.1).",
+      "source": "GPEDC / SDG 17.15.1",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": null,
+        "value": 57.1,
+        "source": "framework2026",
+        "label": "Year not specified"
+      },
+      "latest": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "TBD"
+      },
+      "target": {
+        "year": 2028,
+        "value": 95
+      },
+      "observations": [],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "compact-website",
+      "pillar": "implementation",
+      "owner": "Joint implementation",
+      "commitment": "Mutual monitoring and reporting",
+      "title": "Funding Compact website and dashboard",
+      "definition": "Establish a dashboard, entity and country-team reports library, and funding data.",
+      "source": "DCO",
+      "unit": "status",
+      "direction": "up",
+      "baseline": {
+        "year": null,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "No"
+      },
+      "latest": {
+        "year": 2026,
+        "value": null,
+        "source": "framework2026",
+        "valueText": "In progress"
+      },
+      "target": {
+        "year": 2025,
+        "value": null,
+        "valueText": "Established by ECOSOC OAS"
+      },
+      "observations": [],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    },
+    {
+      "id": "governing-body-dialogues",
+      "pillar": "implementation",
+      "owner": "Joint implementation",
+      "commitment": "Mutual monitoring and reporting",
+      "title": "Governing bodies holding funding dialogues",
+      "definition": "Share of relevant governing bodies holding a dialogue in the last year using a tailored monitoring framework.",
+      "source": "DESA survey",
+      "unit": "percent",
+      "direction": "up",
+      "baseline": {
+        "year": 2025,
+        "value": 79,
+        "source": "framework2026"
+      },
+      "latest": {
+        "year": 2025,
+        "value": 79,
+        "source": "framework2026"
+      },
+      "target": {
+        "year": 2028,
+        "value": 100
+      },
+      "observations": [
+        {
+          "year": 2025,
+          "value": 79,
+          "source": "framework2026"
+        }
+      ],
+      "notes": [],
+      "reportOnlyReason": "The underlying indicator-level records are not available in the retained sources; values come from the published monitoring frameworks."
+    }
+  ]
+}

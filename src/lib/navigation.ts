@@ -29,6 +29,7 @@ export const SYSTEM_NAV = [
   { href: "/system/functions", label: "Functions" },
   { href: "/system/goals", label: "Goals" },
   { href: "/system/pooled-funds", label: "Pooled Funds" },
+  { href: "/system/funding-compact", label: "Funding Compact" },
 ] as const satisfies readonly SectionNavItem[];
 
 export const SECRETARIAT_NAV = [
