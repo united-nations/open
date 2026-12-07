@@ -5,7 +5,6 @@ import { PageBody } from "@/components/PageBody";
 import { ResourceLink } from "@/components/ResourceLink";
 import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
 import { PortalHome } from "@/components/home/PortalHome";
-import { homeData } from "@/components/home/home-data";
 
 export const metadata: Metadata = {
   description: FEATURES.portal
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {FEATURES.portal ? <PortalHome data={homeData()} /> : <PublicTeaser />}
+      {FEATURES.portal ? <PortalHome /> : <PublicTeaser />}
       <PageBody className="pt-0 md:pb-16">
         <section aria-labelledby="further-resources">
           <HomeSectionHeading id="further-resources">
