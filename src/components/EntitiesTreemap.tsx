@@ -417,12 +417,22 @@ export function EntitiesTreemap({
       {},
     );
 
+    // Largest group first. With ordered bands (see `layout` below), a group
+    // too small for its own row sits beside the group above it instead of
+    // as a thin full-width strip (e.g. Research and Training beside Related
+    // Organizations).
+    const groupTotal = (members: Entity[]) =>
+      members.reduce(
+        (sum, entity) => sum + Math.max(0, budgetData[entity.entity] ?? 0),
+        0,
+      );
     return Object.entries(grouped)
-      .sort(([groupA], [groupB]) => {
-        const styleA = getSystemGroupingStyle(groupA);
-        const styleB = getSystemGroupingStyle(groupB);
-        return styleA.order - styleB.order || groupA.localeCompare(groupB);
-      })
+      .sort(
+        ([groupA, membersA], [groupB, membersB]) =>
+          groupTotal(membersB) - groupTotal(membersA) ||
+          getSystemGroupingStyle(groupA).order -
+            getSystemGroupingStyle(groupB).order,
+      )
       .map(([group, members]) => {
         const style = getSystemGroupingStyle(group);
         return {
@@ -502,6 +512,12 @@ export function EntitiesTreemap({
         requestKey={`${showRevenue}-${currentYear}`}
       />
       <GroupedTreemap<string, never, Entity, string>
+        layout={{
+          rowOrder: "input",
+          orderedBands: true,
+          minBandHeight: 28,
+          rowGap: 3,
+        }}
         secondaryControls={
           <div
             className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-500 motion-safe:ease-in-out ${showRevenue ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"}`}
