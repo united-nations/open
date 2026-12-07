@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { SectionHeading, SubsectionHeading } from "@/components/ContentHeading";
 import { FaqItem } from "@/components/notes/FaqItem";
-import { faqIdFromHash } from "@/lib/notes/faqAliases";
+import { faqIdFromHash } from "@/lib/notes/faqHash";
 import { faqMatches } from "@/lib/notes/filter";
 import type { FaqGroup, PublicFaq } from "@/lib/notes/public";
 

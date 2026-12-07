@@ -9,7 +9,6 @@ import {
 } from "@/components/Methodology";
 import { SectionHeading } from "@/components/ContentHeading";
 import { ExpandableCard } from "@/components/ExpandableCard";
-import { FaqBrowser } from "@/components/notes/FaqBrowser";
 import { StaffExpandableCard } from "@/components/StaffOnly";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageHeading";
@@ -22,39 +21,28 @@ import {
   SHOW_UNINFO,
 } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
-import { faqGroups } from "@/lib/notes/public";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Sources and methodology",
   description:
-    "Sources, methodology, questions and answers, and the data disclaimer for Open UN.",
+    "Sources and preparation of each dataset on Open UN, and the data disclaimer.",
 };
 
 export default function AboutPage() {
   return (
     <PageBody className="pt-8 md:pt-10">
       <div className="max-w-prose">
-        <PageTitle className="mb-2">About Open UN</PageTitle>
+        <PageTitle className="mb-2">Sources and methodology</PageTitle>
         <p className="mb-12 max-w-3xl leading-relaxed text-gray-700">
           Open UN brings together financial{SHOW_STAFF && " and staffing"}{" "}
-          information about the UN System and the UN Secretariat. Below are
-          answers to common questions, the sources and preparation of each
-          dataset, and the disclaimer.
-        </p>
-        <section
-          id="questions"
-          className="mb-12 scroll-mt-20"
-          aria-labelledby="questions-title"
-        >
-          <SectionHeading id="questions-title" anchor="questions">
+          information about the UN System and the UN Secretariat. Below are the
+          sources and preparation of each dataset, and the disclaimer. Short
+          answers to common questions are on{" "}
+          <Link href="/about/faq/" className="underline underline-offset-2">
             Questions and answers
-          </SectionHeading>
-          <p className="mt-2 mb-4 text-sm leading-relaxed text-gray-600">
-            Short explanations of the figures, grouped by topic. Each data page
-            shows the questions that relate to it.
-          </p>
-          <FaqBrowser groups={faqGroups()} nested />
-        </section>
+          </Link>
+          .
+        </p>
         <section
           id="ceb-methodology"
           className="scroll-mt-20 space-y-3 text-sm leading-relaxed text-gray-600"

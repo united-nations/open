@@ -20,7 +20,7 @@ export default function FaqPage() {
           Short answers to common questions about the figures on this portal.
           Each answer names its sources. For how each dataset is prepared, see{" "}
           <Link href="/about/" className="underline underline-offset-2">
-            Sources and methodology
+            Methodology
           </Link>
           .
         </p>

@@ -19,6 +19,11 @@ export const SYSTEM_POOLED_FUNDS_NAV = [
   { href: "/system/pooled-funds/ocha", label: "OCHA humanitarian funds" },
 ] as const satisfies readonly SectionNavItem[];
 
+export const ABOUT_NAV = [
+  { href: "/about", label: "Methodology" },
+  { href: "/about/faq", label: "Questions and answers" },
+] as const satisfies readonly SectionNavItem[];
+
 export const SYSTEM_NAV = [
   {
     href: "/system/organizations",
@@ -75,6 +80,10 @@ export function isRouteEnabled(pathname: string): boolean {
 
 export function visibleSecretariatNav(): SectionNavItem[] {
   return SECRETARIAT_NAV.filter((item) => isRouteEnabled(item.href));
+}
+
+export function visibleAboutNav(): SectionNavItem[] {
+  return ABOUT_NAV.filter((item) => isRouteEnabled(item.href));
 }
 
 export function visibleSystemNav(): SectionNavItem[] {

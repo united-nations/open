@@ -9,8 +9,8 @@ import { isRouteEnabled } from "@/lib/navigation";
 import type { PublicFaqId } from "@/lib/noteIds";
 import { getFaq } from "@/lib/notes/public";
 
-/** The About section that lists every question, grouped by topic. */
-export const ABOUT_QUESTIONS_HREF = "/about/#questions";
+/** The About tab that lists every question, grouped by topic. */
+export const ABOUT_QUESTIONS_HREF = "/about/faq/";
 
 const LINK_CLASS =
   "inline-flex items-center gap-1.5 text-sm font-medium text-un-blue-text underline underline-offset-2";

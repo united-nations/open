@@ -57,17 +57,16 @@ const faqs = all.filter(
     note.status === "current",
 );
 const aboutHtml = fs.readFileSync("out/about/index.html", "utf8");
-assert.ok(aboutHtml.includes('id="questions"'), "About has #questions");
+// Questions are on their own About tab, not on Methodology.
 for (const faq of faqs) {
   assert.equal(
     faqHtml.includes(`id="faq-${faq.id}"`),
     enabled(faq.id),
     `anchor faq-${faq.id}`,
   );
-  assert.equal(
-    aboutHtml.includes(`id="faq-${faq.id}"`),
-    enabled(faq.id),
-    `About: faq-${faq.id}`,
+  assert.ok(
+    !aboutHtml.includes(`id="faq-${faq.id}"`),
+    `Methodology: no faq-${faq.id}`,
   );
 }
 

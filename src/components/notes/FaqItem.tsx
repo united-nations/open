@@ -4,7 +4,7 @@ import { ChevronDown, Link as LinkIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EMBEDS } from "@/components/notes/embeds";
-import { faqIdFromHash } from "@/lib/notes/faqAliases";
+import { faqIdFromHash } from "@/lib/notes/faqHash";
 import { isRouteEnabled } from "@/lib/navigation";
 import type { PublicFaq } from "@/lib/notes/public";
 
@@ -21,8 +21,8 @@ export function faqAnchor(id: string) {
 
 /**
  * One question: a heading with a disclosure button (WAI-ARIA disclosure
- * pattern). Closed by default; `#faq-<id>` in the URL (or an old id from
- * FAQ_ALIASES) opens it and scrolls to it. The answer is in the static
+ * pattern). Closed by default; `#faq-<id>` in the URL opens it
+ * and scrolls to it. The answer is in the static
  * HTML, also when closed (`hidden`).
  */
 export function FaqItem({
@@ -40,11 +40,7 @@ export function FaqItem({
 
   useEffect(() => {
     const openOnHash = () => {
-      const { hash } = window.location;
-      if (faqIdFromHash(hash) !== faq.id) return;
-      // An old id (FAQ_ALIASES): show the current anchor in the address.
-      if (hash !== `#${anchor}`)
-        window.history.replaceState(window.history.state, "", `#${anchor}`);
+      if (faqIdFromHash(window.location.hash) !== faq.id) return;
       setOpen(true);
       ref.current?.scrollIntoView({ block: "start" });
     };
