@@ -944,3 +944,26 @@ export interface CebAssessmentsData {
   sha256: string;
   contributors: CebAssessmentContributor[];
 }
+
+/** Side-by-side context for the pooled funds overview; sources are never summed. */
+export interface PooledFundsOverviewData {
+  meta: {
+    mptfSnapshotAt: string;
+    ochaSnapshotAt: string;
+    sharedFunds: Record<string, string>;
+  };
+  portfolios: {
+    year: number;
+    mptfDeposits: number | null;
+    ochaPaid: number | null;
+    sharedDeposits: number | null;
+  }[];
+  ceb: {
+    year: number;
+    interAgencyPooled: number;
+    singleAgencyThematic: number;
+    globalVertical: number;
+    earmarked: number;
+    total: number;
+  }[];
+}

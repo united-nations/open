@@ -339,6 +339,34 @@ export default function AboutPage() {
                     applied.
                   </p>
                   <p>
+                    The{" "}
+                    <Link className="underline" href="/system/pooled-funds/">
+                      pooled funds overview
+                    </Link>{" "}
+                    shows the two portfolios side by side. Until 2023, the MPTF
+                    Office administered six OCHA country-based pooled funds:
+                    Afghanistan, Central African Republic, Democratic Republic
+                    of the Congo, Somalia, South Sudan and Sudan. A reviewed
+                    list identifies these funds; their MPTF deposits matched
+                    OCHA paid contributions within US$111,000 per fund and year
+                    in 2019–2022. The chart shows these amounts once, as
+                    reported by both sources. The overview also shows CEB
+                    revenue sub-types for UN inter-agency pooled funds,
+                    single-agency thematic funds and global vertical funds, as
+                    defined by the{" "}
+                    <a
+                      className="underline"
+                      href="https://www.unsceb.org/data-standards-united-nations-system-wide-reporting-financial-data/"
+                    >
+                      UN Data Standards
+                    </a>
+                    . The receiving organizations report this revenue. It
+                    includes transfers from both portfolios and from funds that
+                    other organizations administer, so it does not measure
+                    contributions to pooled funds. CEB reports these sub-types
+                    from 2018.
+                  </p>
+                  <p>
                     <Link
                       className="underline"
                       href="/system/pooled-funds/mptf/"
