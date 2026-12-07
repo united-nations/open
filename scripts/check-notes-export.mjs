@@ -74,6 +74,18 @@ for (const [page, entry] of Object.entries(PAGES)) {
   const file = path.join("out", entry.path, "index.html");
   if (!fs.existsSync(file)) continue; // route disabled in this variant
   const html = fs.readFileSync(file, "utf8");
+  // Home lists its questions as links to the Questions and answers tab.
+  if (entry.path === "/") {
+    for (const id of entry.faq)
+      assert.equal(
+        html.includes(`/about/faq/#faq-${id}"`),
+        enabled(id),
+        `home: link to faq-${id}`,
+      );
+    for (const faq of faqs)
+      assert.ok(!html.includes(`id="faq-${faq.id}"`), `home: faq-${faq.id}`);
+    continue;
+  }
   // Every enabled data page has the shared footer.
   assert.ok(html.includes("data-page-faq"), `${page}: page footer`);
   for (const id of entry.faq)

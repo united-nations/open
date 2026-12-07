@@ -15,9 +15,6 @@ export function HeaderSearchButton() {
     >
       <Search aria-hidden className="size-4" />
       <span className="max-lg:sr-only">Search</span>
-      <kbd className="hidden rounded border border-gray-300 px-1.5 font-sans text-xs text-gray-500 lg:inline">
-        /
-      </kbd>
     </button>
   );
 }
@@ -42,9 +39,6 @@ export function HomeSearchField({ className }: { className?: string }) {
       <span className="min-w-0 flex-1 truncate">
         Search countries, organizations, budget sections…
       </span>
-      <kbd className="hidden rounded border border-gray-300 px-1.5 font-sans text-xs sm:inline">
-        /
-      </kbd>
     </button>
   );
 }

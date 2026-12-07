@@ -26,28 +26,8 @@ export type VersionSet = {
   defaultId: string;
 };
 
-export const homeVersions = {
-  options: [
-    {
-      id: "current",
-      label: "Current",
-      description:
-        "The home page as it is, with search and three headline figures: two columns of pages with small charts.",
-    },
-    {
-      id: "editorial",
-      label: "Editorial",
-      description:
-        "The look of UN Results: a display title, two sourced figures, two ways in, search, small charts and common questions.",
-    },
-  ],
-  defaultId: "current",
-} as const satisfies VersionSet;
-
 /** The version sets by page (pathname without trailing slash, "/" for home). */
-export const versionSets: Record<string, VersionSet> = {
-  "/": homeVersions,
-};
+export const versionSets: Record<string, VersionSet> = {};
 
 /** The versions of a page; none in the `public` profile (SHOW_VERSIONS). */
 export function versionSetFor(pathname: string | null) {

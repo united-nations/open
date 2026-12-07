@@ -1,6 +1,6 @@
 /* Figures of the home versions, read from public/data at build time (server
  * only). Round-1 decision D13: UN System expenditure (Accounts) 2024,
- * UN Secretariat expenditure 2024 and the 193 Member States.
+ * and UN Secretariat expenditure 2024.
  *
  * The CEB total for the UN System contains the Secretariat. The two
  * totals are separate figures, each with its own source; they are never
@@ -30,7 +30,6 @@ export interface HomeFigure {
 export interface HomeData {
   system: HomeFigure & { organizations: number };
   secretariat: HomeFigure;
-  memberStates: HomeFigure & { document: string };
 }
 
 export function homeData(): HomeData {
@@ -48,15 +47,6 @@ export function homeData(): HomeData {
   );
   if (overview.meta.year !== year)
     throw new Error(`Home: secretariat-overview-${year}.json has another year`);
-
-  const rbYear = manifest.regularBudgetContributors.default;
-  const rb = readData<{
-    meta: {
-      member_state_count: number;
-      sources: { assessment_document: { symbol: string } };
-    };
-  }>(`regular-budget-contributors-${rbYear}.json`);
-  const document = rb.meta.sources.assessment_document.symbol;
 
   // CEB reports the UN Secretariat in two rows: "UN Secretariat" and
   // "Peacekeeping Operations". They are one organization.
@@ -79,12 +69,6 @@ export function homeData(): HomeData {
       year,
       from: `secretariat-overview-${year}.json · meta.total`,
       note: "Annual report data, all funding sources; part of the UN System figure",
-    },
-    memberStates: {
-      value: rb.meta.member_state_count,
-      year: rbYear,
-      document,
-      from: `regular-budget-contributors-${rbYear}.json · meta.member_state_count (${document})`,
     },
   };
 }
