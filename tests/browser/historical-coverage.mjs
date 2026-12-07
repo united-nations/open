@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseEarliestYear,
+  detailPanel,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+  yearsWithData,
+} from "./helpers.mjs";
 import profiles from "../../config/features.json" with { type: "json" };
 import manifest from "../../public/data/manifest.json" with { type: "json" };
 
@@ -22,8 +30,8 @@ try {
   });
   const flows = page.locator("#system-flows");
   await flows.scrollIntoViewIfNeeded();
-  const slider = flows.getByRole("slider");
-  assert.equal(await slider.getAttribute("aria-valuenow"), "2025");
+  const selector = yearSelector(page);
+  assert.equal(await selectedYearLabel(selector), "2025");
   await flows
     .getByRole("button", { name: "Expenditure by", exact: true })
     .click();
@@ -34,17 +42,9 @@ try {
       .first()
       .waitFor();
   }
-  await slider.press("Home");
-  await page.waitForFunction(
-    () =>
-      document
-        .querySelector("#system-flows [role=slider]")
-        ?.getAttribute("aria-valuenow") === "2011",
-  );
+  assert.equal(await chooseEarliestYear(selector), "2011");
   await flows.getByText(/Government donor detail is unavailable/).waitFor();
-  assert.equal(await slider.getAttribute("aria-valuemin"), "2011");
-  await slider.press("ArrowLeft");
-  assert.equal(await slider.getAttribute("aria-valuenow"), "2011");
+  assert.equal(await selectedYearLabel(selector), "2011");
   assert.match(await flows.innerText(), /Total revenue\s+\$39\.6B/);
   assert.match(await flows.innerText(), /Total expenditure\s+\$41\.5B/);
   await page.screenshot({
@@ -56,7 +56,7 @@ try {
     waitUntil: "networkidle",
   });
   const donors = page;
-  await donors.getByRole("slider").press("Home");
+  assert.equal(await chooseEarliestYear(yearSelector(donors)), "2011");
   assert.equal(
     await donors.getByText(/Government donor detail is unavailable/).count(),
     0,
@@ -71,19 +71,8 @@ try {
   });
   await about.locator("[data-ceb-methodology]").waitFor();
   await about.close();
-  assert.equal(
-    await donors.getByRole("slider").getAttribute("aria-valuenow"),
-    "2011",
-  );
-  assert.equal(
-    await donors.getByRole("slider").getAttribute("aria-valuemin"),
-    "2011",
-  );
-  await donors.getByRole("slider").press("ArrowLeft");
-  assert.equal(
-    await donors.getByRole("slider").getAttribute("aria-valuenow"),
-    "2011",
-  );
+  assert.equal(await selectedYearLabel(yearSelector(donors)), "2011");
+  assert.equal((await yearsWithData(yearSelector(donors))).at(-1), "2011");
   const contributorTrends = await page.evaluate(async () =>
     (await fetch("/data/contributor-trends.json")).json(),
   );
@@ -101,7 +90,7 @@ try {
   await page.goto(portalUrl + "/system/functions/", {
     waitUntil: "networkidle",
   });
-  await page.getByRole("slider").press("Home");
+  await chooseEarliestYear(yearSelector(page));
   await page
     .getByText(/Before 2018, CEB used a different classification/)
     .waitFor();
@@ -115,9 +104,9 @@ try {
   await page.goto(portalUrl + "/system/organizations/?year=2011#entity=UNDP", {
     waitUntil: "networkidle",
   });
-  await page.getByRole("dialog").waitFor();
+  await detailPanel(page).waitFor();
   assert.doesNotMatch(
-    await page.getByRole("dialog").innerText(),
+    await detailPanel(page).innerText(),
     /Data could not be loaded/,
   );
   {
@@ -125,7 +114,7 @@ try {
       waitUntil: "networkidle",
     });
     const cross = page.locator("#function-geography");
-    await cross.getByRole("slider").press("Home");
+    await chooseEarliestYear(yearSelector(page));
     await cross
       .getByRole("heading", {
         name: "Function not reported",
@@ -137,10 +126,8 @@ try {
     await page.goto(portalUrl + "/secretariat/programme-budget/", {
       waitUntil: "networkidle",
     });
-    const year = page.getByRole("slider").first();
-    await year.press("Home");
     assert.equal(
-      await year.getAttribute("aria-valuenow"),
+      await chooseEarliestYear(yearSelector(page)),
       String(manifest.budgetPpb.min),
     );
     const firstYear = await page.evaluate(

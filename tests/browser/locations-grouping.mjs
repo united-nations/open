@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseRegions,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 try {
@@ -25,10 +31,7 @@ try {
     await page.getByText("Grouped by region", { exact: true }).count(),
     0,
   );
-  const year = await page
-    .getByRole("slider")
-    .first()
-    .getAttribute("aria-valuenow");
+  const year = await selectedYearLabel(yearSelector(page));
   const records = JSON.parse(
     fs.readFileSync(`public/data/geographic-expenses-${year}.json`, "utf8"),
   );
@@ -49,26 +52,20 @@ try {
   assert.match(await description("South Sudan"), /Africa › Eastern Africa/);
   assert.match(await description("Nigeria"), /Africa › Western Africa/);
   assert.match(await description("Africa"), /Africa › Regional expenditure/);
-  const search = page.getByPlaceholder("Search by country or region...");
   await page.screenshot({
     path: "audits/browser/locations-subregions.png",
     fullPage: true,
   });
+  // Tiny records can have subpixel area in the full chart, but subgrouping
+  // must not lose them: every positive record keeps a tile.
   for (const name of new Set(
     records.filter((row) => row.total > 0).map((row) => row.name),
   )) {
-    // Tiny records can have subpixel area in the full chart; search must
-    // still expose them rather than losing them during subgrouping.
-    if ((await tile(name).count()) === 0) {
-      await search.fill(name);
-      await tile(name).waitFor();
-    }
     assert.equal(
       await tile(name).count(),
       records.filter((row) => row.total > 0 && row.name === name).length,
       name,
     );
-    await search.fill("");
   }
   const global = levels.getByRole("button", { name: "Global", exact: true });
   await global.click();
@@ -97,14 +94,14 @@ try {
       .innerText(),
     totalBefore,
   );
-  await search.fill("Eastern Africa");
+  // The Region filter keeps the countries of the selected M49 regions.
+  await chooseRegions(page.locator("main"), ["Americas"]);
   await page
     .getByRole("button", { name: "Nigeria", exact: true })
     .waitFor({ state: "detached" });
-  await page
-    .getByRole("button", { name: "South Sudan", exact: true })
-    .waitFor();
-  await search.fill("");
+  await page.getByRole("button", { name: "Haiti", exact: true }).waitFor();
+  await page.getByText("Total in selected regions", { exact: true }).waitFor();
+  await chooseRegions(page.locator("main"), []);
   await page.getByRole("button", { name: "Nigeria", exact: true }).waitFor();
   await page.screenshot({
     path: "audits/browser/locations-subregions.png",
@@ -121,7 +118,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Locations: neutral chart filters, nested subregions, preserved records/totals, cross-view selection and subregion search pass",
+    "Locations: neutral chart filters, nested subregions, preserved records/totals, cross-view selection and Region filter pass",
   );
 } finally {
   await browser.close();

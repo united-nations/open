@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+} from "./helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 try {
@@ -14,7 +20,7 @@ try {
     if (response.status() === 404 && response.url().includes("/data/"))
       missing.push(response.url());
   });
-  const dialog = page.getByRole("dialog");
+  const dialog = detailPanel(page);
   const close = async () => {
     await dialog
       .getByRole("button", { name: "Close modal", exact: true })
@@ -85,10 +91,7 @@ try {
     .getByRole("heading", { name: "Not specified", exact: true })
     .waitFor();
 
-  await dialog
-    .getByRole("button", { name: "Select year", exact: true })
-    .click();
-  await page.getByRole("button", { name: "2024", exact: true }).click();
+  await chooseYear(panelYearSelector(dialog), "2024");
   await dialog.getByText("ITU", { exact: true }).waitFor();
   assert.match(await dialog.innerText(), /Calculated balance\s+\$65M/);
   await close();

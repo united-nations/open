@@ -2,7 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  yearSelector,
+} from "./helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 try {
@@ -17,21 +24,18 @@ try {
     await page.goto(`${portalUrl}/system/${route}/#${hash}`, {
       waitUntil: "networkidle",
     });
-    const dialog = page.getByRole("dialog").first();
+    const dialog = detailPanel(page).first();
     await dialog.waitFor();
     return dialog;
   };
-  const choose = async (dialog, year) => {
-    await dialog
-      .getByRole("button", { name: "Select year", exact: true })
-      .click();
-    await page.getByRole("button", { name: String(year), exact: true }).click();
-  };
+  // The panel year control changes the page year.
+  const choose = (dialog, year) =>
+    chooseYear(panelYearSelector(dialog), String(year));
   const waitForExpenditure = async (value) => {
     await page.waitForFunction(
       (expected) =>
         new RegExp(`Total expenditure\\s+${expected}`).test(
-          document.querySelector('[role="dialog"]')?.innerText ?? "",
+          document.querySelector("[data-detail-drawer]")?.innerText ?? "",
         ),
       value,
     );
@@ -96,20 +100,12 @@ try {
   await page.goto(`${portalUrl}/system/locations/`, {
     waitUntil: "networkidle",
   });
-  const slider = page.getByRole("slider").first();
-  while (Number(await slider.getAttribute("aria-valuenow")) > 2022) {
-    const before = await slider.getAttribute("aria-valuenow");
-    await slider.focus();
-    await page.keyboard.press("ArrowLeft");
-    await page.waitForFunction(
-      (old) =>
-        document
-          .querySelector('[role="slider"]')
-          ?.getAttribute("aria-valuenow") !== old,
-      before,
-    );
-  }
-  await page.getByText("Chart", { exact: true }).click();
+  await chooseYear(yearSelector(page), "2022");
+  await page
+    .getByRole("group", { name: "Geographic view" })
+    .first()
+    .getByText("Chart", { exact: true })
+    .click();
   await page
     .getByText(/^Unresolved geographic classification/)
     .first()

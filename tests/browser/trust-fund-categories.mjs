@@ -1,4 +1,4 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import { browserOptions, detailPanel, portalUrl } from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -18,7 +18,6 @@ try {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(route);
-    await page.getByRole("searchbox").fill("Germany");
     await page
       .getByRole("region", { name: "Government", exact: true })
       .getByRole("button", { name: "Germany", exact: true })
@@ -54,7 +53,7 @@ try {
     await page.goto(
       `${route}#trust-fund-contributor=${encodeURIComponent(named.name)}`,
     );
-    const panel = page.getByRole("dialog", { name: named.name, exact: true });
+    const panel = detailPanel(page, { name: named.name, exact: true });
     await panel.getByText("Category not reported", { exact: true }).waitFor();
     await panel
       .getByText(

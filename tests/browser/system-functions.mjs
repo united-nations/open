@@ -5,25 +5,26 @@ import { moduleAt } from "../../src/lib/tests/moduleAt.mjs";
 import manifest from "../../public/data/manifest.json" with { type: "json" };
 import profiles from "../../config/features.json" with { type: "json" };
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 
 const { formatBudget } = await moduleAt(
   createRequire(import.meta.url).resolve("@un-eosg/ui/format-budget"),
 );
 async function selectGeometryYear(page) {
-  const slider = page.getByRole("slider");
-  while (Number(await slider.getAttribute("aria-valuenow")) !== 2024) {
-    const currentYear = Number(await slider.getAttribute("aria-valuenow"));
-    const loaded = page.waitForResponse((response) =>
-      response
-        .url()
-        .endsWith(
-          `/data/sdg-expenses-${currentYear > 2024 ? currentYear - 1 : currentYear + 1}.json`,
-        ),
-    );
-    await slider.press(currentYear > 2024 ? "ArrowLeft" : "ArrowRight");
-    await loaded;
-  }
+  const selector = yearSelector(page);
+  if ((await selectedYearLabel(selector)) === "2024") return;
+  const loaded = page.waitForResponse((response) =>
+    response.url().endsWith("/data/sdg-expenses-2024.json"),
+  );
+  await chooseYear(selector, "2024");
+  await loaded;
 }
 const browser = await chromium.launch(browserOptions);
 try {
@@ -63,14 +64,11 @@ try {
       exact: true,
     })
     .waitFor();
-  const slider = page.getByRole("slider");
-  assert.equal(await slider.count(), 1);
-  const originalYear = Number(await slider.getAttribute("aria-valuenow"));
-  await slider.press("ArrowLeft");
-  assert.equal(
-    Number(await slider.getAttribute("aria-valuenow")),
-    originalYear - 1,
-  );
+  const selector = yearSelector(page);
+  assert.equal(await selector.count(), 1);
+  const originalYear = Number(await selectedYearLabel(selector));
+  await chooseYear(selector, String(originalYear - 1));
+  assert.equal(Number(await selectedYearLabel(selector)), originalYear - 1);
   await page.screenshot({
     path: "audits/browser/system-functions.png",
     fullPage: true,
@@ -80,9 +78,10 @@ try {
     portalUrl + "/system/functions/?year=2023#function=development",
     { waitUntil: "networkidle" },
   );
-  await page
-    .getByRole("dialog", { name: "Development Assistance", exact: true })
-    .waitFor();
+  await detailPanel(page, {
+    name: "Development Assistance",
+    exact: true,
+  }).waitFor();
   await page
     .getByRole("button", { name: "Close function details", exact: true })
     .click();
@@ -92,9 +91,10 @@ try {
   await page.waitForURL(
     /\/system\/functions\/\?year=2023#function=development$/,
   );
-  await page
-    .getByRole("dialog", { name: "Development Assistance", exact: true })
-    .waitFor();
+  await detailPanel(page, {
+    name: "Development Assistance",
+    exact: true,
+  }).waitFor();
 
   const requests = [];
   page.on("request", (request) => requests.push(request.url()));

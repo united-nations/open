@@ -146,7 +146,7 @@ try {
       route.fulfill({ json: fixture }),
     );
     await page.goto(
-      `${portalUrl}/secretariat/programme-budget/contributors/#regular-budget-contributor=${encodeURIComponent(fixtureMember.name)}`,
+      `${portalUrl}/secretariat/programme-budget/contributors/?year=${year}#regular-budget-contributor=${encodeURIComponent(fixtureMember.name)}`,
       { waitUntil: "networkidle" },
     );
     const discrepancy = page.locator("[data-assessment-discrepancy]");

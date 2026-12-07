@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseRegions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  urlYear,
+  yearSelector,
+} from "./helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
@@ -15,7 +25,8 @@ const hoverFraction =
   (Math.max(...outstandingYears) - Math.min(...outstandingYears));
 const url = `${portalUrl}/secretariat/programme-budget/contributors/`;
 try {
-  await page.goto(url, { waitUntil: "networkidle" });
+  // The latest outstanding snapshot (2026); the site default year is 2025.
+  await page.goto(`${url}?year=2026`, { waitUntil: "networkidle" });
   const section = page.locator("#regular-budget-outstanding");
   await section
     .getByRole("heading", { name: "Outstanding contributions", exact: true })
@@ -63,7 +74,7 @@ try {
     /Balance \/ annual assessment/,
   );
   await section.getByRole("button", { name: "Mexico", exact: true }).click();
-  const dialog = page.getByRole("dialog");
+  const dialog = detailPanel(page);
   await dialog.locator("[data-country-outstanding]").waitFor();
   assert.match(
     await dialog.locator("[data-country-outstanding]").innerText(),
@@ -74,10 +85,9 @@ try {
     /Share of reported total|Historical balances and changes/,
   );
   assert.match(await dialog.innerText(), /Change \(%\)/);
-  await dialog
-    .getByRole("button", { name: "Select year", exact: true })
-    .click();
-  await page.getByRole("button", { name: "2025", exact: true }).click();
+  // The panel year control changes the page year.
+  await chooseYear(panelYearSelector(dialog), "2025");
+  assert.equal(await selectedYearLabel(yearSelector(page)), "2025");
   await page.waitForFunction(() =>
     document
       .querySelector("[data-country-outstanding]")
@@ -87,15 +97,16 @@ try {
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
 
-  const snapshotYear = section.getByRole("slider");
-  await snapshotYear.press("Home");
-  for (let i = 0; i < outstandingYears.indexOf(2021); i++)
-    await snapshotYear.press("ArrowRight");
+  await chooseYear(yearSelector(page), "2021");
   await section
     .locator("[data-outstanding-summary]")
     .getByText("$1.3B", { exact: true })
     .waitFor();
-  await snapshotYear.press("Home");
+  // 2018 has outstanding balances only: the page selector does not list it,
+  // so the year comes from the URL.
+  assert.equal(Math.min(...outstandingYears), 2018);
+  await page.goto(`${url}?year=2018`, { waitUntil: "networkidle" });
+  assert.equal(await selectedYearLabel(yearSelector(page)), "2018 · no data");
   await section.getByText("Sep 30", { exact: true }).waitFor();
   await section
     .getByRole("button", { name: "United States of America", exact: true })
@@ -106,32 +117,33 @@ try {
     /842/,
   );
   await dialog
-    .getByText("Assessment and honour-roll status unavailable for 2018.", {
-      exact: true,
+    .getByRole("status")
+    .filter({
+      hasText:
+        "The regular-budget assessment of United States of America is not available for 2018.",
     })
     .waitFor();
-  await dialog
-    .getByRole("button", { name: "Select year", exact: true })
-    .click();
-  await page.getByRole("button", { name: "2018", exact: true }).click();
+  assert.equal(urlYear(page), 2018);
   await dialog
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
-  await section.getByRole("slider").press("ArrowRight");
+  await chooseYear(yearSelector(page), "2019");
   await section.getByText("Oct 4", { exact: true }).waitFor();
   await section.getByRole("button", { name: "Mexico", exact: true }).click();
   await dialog.getByText("At 4 October 2019", { exact: true }).waitFor();
   await dialog
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
+  // A deep link shows the panel for the page year.
   await page.evaluate(() => {
     window.location.hash = "regular-budget-contributor=Japan";
   });
-  await dialog.getByText("At 30 September 2026", { exact: true }).waitFor();
+  await dialog.getByText("At 4 October 2019", { exact: true }).waitFor();
+  assert.equal(urlYear(page), 2019);
   await dialog
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
-  await section.getByRole("slider").press("End");
+  await chooseYear(yearSelector(page), "2026");
   await section.getByText("Sep 30", { exact: true }).waitFor();
   await section.getByText("Table", { exact: true }).click();
   const table = section.locator("[data-outstanding-table]");
@@ -197,16 +209,22 @@ try {
     .filter({ has: page.getByRole("button", { name: "Mexico", exact: true }) });
   assert.match(await mexico.innerText(), /2\.2%/);
   assert.match(await mexico.innerText(), /65%/);
-  const search = section.getByRole("searchbox", {
-    name: "Search Member States",
-  });
-  await search.fill("China");
-  assert.equal(await table.locator("tbody tr").count(), 1);
-  assert.match(await table.locator("tbody tr").innerText(), /0%/);
+  // The Region filter limits the table and the total to its Member States.
+  const allRows = await table.locator("tbody tr").count();
+  await chooseRegions(section, ["Asia"]);
+  await section
+    .getByText("Outstanding in selected regions", { exact: true })
+    .waitFor();
+  const asiaRows = await table.locator("tbody tr").count();
+  assert.ok(asiaRows > 1 && asiaRows < allRows);
   assert.equal(
-    await section.locator("[data-outstanding-summary] dd").last().innerText(),
-    "$0",
+    await table.getByRole("button", { name: "Mexico", exact: true }).count(),
+    0,
   );
+  const china = table
+    .getByRole("row")
+    .filter({ has: page.getByRole("button", { name: "China", exact: true }) });
+  assert.match(await china.innerText(), /0%/);
   await table.getByRole("button", { name: "China", exact: true }).click();
   await dialog.locator("[data-country-outstanding]").waitFor();
   assert.equal(
@@ -216,7 +234,7 @@ try {
   await dialog
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
-  await search.clear();
+  await chooseRegions(section, []);
   await section.getByRole("button", { name: /Change \(\$\)/ }).click();
 
   const comparison = section.locator("[data-outstanding-comparison]");
@@ -290,7 +308,7 @@ try {
       (axisRange.end - axisRange.start) * hoverFraction,
     chart.y + chart.height / 2,
   );
-  const tooltip = section.locator(".recharts-tooltip-wrapper");
+  const tooltip = plot.locator(".recharts-tooltip-wrapper");
   await tooltip
     .getByText("2025 · 30 September 2025", { exact: true })
     .waitFor();
@@ -359,7 +377,9 @@ try {
   });
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await section.getByRole("radio", { name: "Chart", exact: true }).check({ force: true });
+  await section
+    .getByRole("radio", { name: "Chart", exact: true })
+    .check({ force: true });
   await page.mouse.move(0, 0);
   await section.screenshot({
     path: "audits/browser/regular-budget-outstanding-mobile.png",
@@ -387,7 +407,8 @@ try {
       await route.fulfill({ response, json: snapshot });
     },
   );
-  await missing.goto(url, { waitUntil: "networkidle" });
+  // The latest year lists Mexico; the altered 2025 snapshot has a gap.
+  await missing.goto(`${url}?year=2026`, { waitUntil: "networkidle" });
   const missingComparison = missing.locator("[data-outstanding-comparison]");
   await missingComparison.getByRole("button", { name: /Select/ }).click();
   const missingDropdown = missing.getByRole("dialog");

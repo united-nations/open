@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  detailPanel,
+  portalUrl,
+  selectedYearLabel,
+  urlYear,
+  yearSelector,
+} from "./helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 try {
@@ -18,8 +25,8 @@ try {
     await page.goto(`${portalUrl}/system/${route}/`, {
       waitUntil: "networkidle",
     });
-    const slider = page.getByRole("slider").first();
-    assert.equal(await slider.getAttribute("aria-valuenow"), "2025");
+    assert.equal(await selectedYearLabel(yearSelector(page)), "2025");
+    assert.equal(urlYear(page), null);
     results.push(`${route}: defaults to 2025`);
   }
   await page.getByRole("button", { name: "All entities", exact: true }).click();
@@ -55,7 +62,7 @@ try {
   await page.goto(`${portalUrl}/system/organizations/#entity=UNICEF`, {
     waitUntil: "networkidle",
   });
-  const dialog = page.getByRole("dialog").first();
+  const dialog = detailPanel(page).first();
   await dialog.waitFor();
   await page.waitForTimeout(300);
   assert.match(
@@ -77,14 +84,18 @@ try {
     waitUntil: "networkidle",
   });
   await page.waitForFunction(() => window.location.hash === "");
-  assert.equal(await page.getByRole("dialog").count(), 0);
+  assert.equal(await detailPanel(page).count(), 0);
   results.push("Organizations: directory-only deep links rejected");
   await page.goto(`${portalUrl}/system/goals/`, { waitUntil: "networkidle" });
+  assert.equal(await selectedYearLabel(yearSelector(page)), "2025");
   assert.equal(
-    await page.getByRole("slider").first().getAttribute("aria-valuenow"),
-    "2024",
+    await page
+      .getByRole("status")
+      .filter({ hasText: "not available for" })
+      .count(),
+    0,
   );
-  results.push("Goals: retains 2024 latest available actuals");
+  results.push("Goals: defaults to 2025 with data");
   await page.goto(`${portalUrl}/system/locations/#country=HTI`, {
     waitUntil: "networkidle",
   });

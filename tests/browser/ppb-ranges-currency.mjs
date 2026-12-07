@@ -1,4 +1,14 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  urlYear,
+  yearOptions,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
@@ -12,45 +22,71 @@ try {
   await page.goto(`${portalUrl}/secretariat/programme-budget/`, {
     waitUntil: "networkidle",
   });
-  const slider = page.getByRole("slider").first();
+  // One year list for all stages; each stage keeps its own years with data.
+  const selector = yearSelector(page);
+  const stageRadio = (metric) =>
+    page.getByRole("radio", { name: new RegExp(`^${metric}( · no data)?$`) });
+  assert.deepEqual(
+    (await yearOptions(selector)).map((option) => option.label),
+    ["2027", "2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019"],
+  );
   for (const [metric, min, max] of [
     ["Expenditure", 2019, 2025],
     ["Approved", 2020, 2026],
     ["Proposed", 2021, 2027],
   ]) {
-    await page
-      .getByRole("radio", { name: metric, exact: true })
-      .check({ force: true });
-    assert.equal(Number(await slider.getAttribute("aria-valuemin")), min);
-    assert.equal(Number(await slider.getAttribute("aria-valuemax")), max);
-    await slider.press("Home");
-    assert.equal(Number(await slider.getAttribute("aria-valuenow")), min);
-    assert.equal(
-      await page.getByRole("radio", { name: metric, exact: true }).isChecked(),
-      true,
+    await stageRadio(metric).check({ force: true });
+    await page.waitForFunction(
+      (stage) =>
+        (new URL(location.href).searchParams.get("stage") ?? "expenditure") ===
+        stage,
+      metric.toLowerCase(),
     );
-    await slider.press("End");
-    assert.equal(Number(await slider.getAttribute("aria-valuenow")), max);
+    if (min > 2019) {
+      await chooseYear(selector, String(min - 1));
+      assert.equal(
+        await page
+          .getByRole("radio", { name: `${metric} · no data`, exact: true })
+          .isChecked(),
+        true,
+        `${metric} stays selected without data for ${min - 1}`,
+      );
+      await page
+        .getByRole("status")
+        .filter({ hasText: metric })
+        .first()
+        .waitFor();
+    }
+    for (const year of [min, max]) {
+      await chooseYear(selector, String(year));
+      assert.equal(
+        await page
+          .getByRole("radio", { name: metric, exact: true })
+          .isChecked(),
+        true,
+        `${metric} has data for ${year}`,
+      );
+    }
   }
+  // Pages never change the year or the stage by themselves.
+  await stageRadio("Expenditure").check({ force: true });
+  assert.equal(urlYear(page), 2027);
   await page
-    .getByRole("radio", { name: "Expenditure", exact: true })
-    .check({ force: true });
-  assert.equal(Number(await slider.getAttribute("aria-valuenow")), 2025);
+    .getByRole("status")
+    .filter({ hasText: "Expenditure figures for 2027 are not yet published." })
+    .waitFor();
+  await chooseYear(selector, "2025");
+  assert.equal(await selectedYearLabel(selector), "2025");
   await page
     .getByRole("group", { name: "Funding sources", exact: true })
     .getByRole("button", { name: "Extrabudgetary", exact: true })
     .click();
   await page.getByText("$8.4B", { exact: true }).first().waitFor();
-  const search = page.getByPlaceholder("Search sections and entities...");
-  await search.fill("International Trade Centre");
-  await page.getByText("$141M", { exact: true }).first().waitFor();
-  await search.fill("");
-  await page.getByText("$8.4B", { exact: true }).first().waitFor();
   await page.evaluate(() => {
     location.hash = "regular-budget=section-13~international-trade-centre";
   });
-  const sidebar = page.getByRole("dialog").filter({
-    has: page.getByRole("button", { name: "Select year", exact: true }),
+  const sidebar = detailPanel(page).filter({
+    has: panelYearSelector(page),
   });
   await sidebar.waitFor();
   await sidebar.getByText("$141M", { exact: true }).first().waitFor();
@@ -89,9 +125,7 @@ try {
     .click();
   await sidebar.waitFor({ state: "hidden" });
   // The tile and sums use USD; the tooltip preserves the original CHF evidence.
-  const itc = page
-    .getByRole("button", { name: "International Trade Centre", exact: true })
-    .first();
+  const itc = page.getByRole("button", { name: "ITC", exact: true }).first();
   await itc.waitFor();
   await itc.hover();
   await page.getByText("$164M", { exact: true }).last().waitFor();

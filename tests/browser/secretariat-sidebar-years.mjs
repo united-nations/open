@@ -1,5 +1,15 @@
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  urlYear,
+  yearOptions,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -19,42 +29,36 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
 const errors = [],
   results = [];
 page.on("pageerror", (error) => errors.push(error.message));
-const chartYear = async (year) => {
-  const slider = page.getByRole("slider").first();
-  await slider.press("End");
-  while (Number(await slider.getAttribute("aria-valuenow")) > year)
-    await slider.press("ArrowLeft");
-};
+const chartYear = (year) => chooseYear(yearSelector(page), String(year));
 const fiscalLabel = (year) => `${year}/${String(year + 1).slice(-2)}`;
-const choose = async (
-  dialog,
-  year,
-  { fiscal = false, assessment = false } = {},
-) => {
-  await dialog
-    .getByRole("button", {
-      name: assessment
-        ? "Select assessment cycle"
-        : fiscal
-          ? "Select fiscal year"
-          : "Select year",
-      exact: true,
-    })
-    .click();
-  if (fiscal || assessment)
-    assert.equal(
-      await page
-        .getByRole("button", { name: String(year), exact: true })
-        .count(),
-      0,
-      "Peacekeeping options must display fiscal cycles rather than calendar years",
-    );
-  await page
-    .getByRole("button", {
-      name: fiscal || assessment ? fiscalLabel(year) : String(year),
-      exact: true,
-    })
-    .click();
+/**
+ * Choose a year in a side panel. The panel has no year of its own: its
+ * control changes the page year, and the panel hash stays the same.
+ * Peacekeeping `year` is a data key (first year of the cycle); the page
+ * year is the calendar year in which the cycle ends.
+ */
+const choose = async (dialog, year, { fiscal = false } = {}) => {
+  const hash = new URL(page.url()).hash;
+  const selector = panelYearSelector(dialog);
+  if (fiscal)
+    for (const option of await yearOptions(selector))
+      assert.match(
+        option.label,
+        /^\d{4}\/\d{2}( · no data)?$/,
+        "Peacekeeping options must display fiscal cycles rather than calendar years",
+      );
+  const calendarYear = fiscal ? year + 1 : year;
+  await chooseYear(
+    selector,
+    fiscal ? fiscalLabel(year) : String(year),
+    calendarYear,
+  );
+  assert.equal(new URL(page.url()).hash, hash);
+  assert.equal(
+    await selectedYearLabel(yearSelector(page)),
+    fiscal ? fiscalLabel(year) : String(year),
+    "The panel year control changes the page year",
+  );
 };
 const total = (dialog, label) =>
   dialog
@@ -72,7 +76,7 @@ try {
     );
     // The current trust-fund release has no separately reported UNODC data.
     await chartYear(2024);
-    dialog = page.locator('[role="dialog"][aria-modal="true"]');
+    dialog = detailPanel(page);
     await dialog.waitFor();
     const expense = (year) =>
       data("budget-trust-funds", year).nodes.find(
@@ -90,16 +94,10 @@ try {
       await total(dialog, "Expenditure").innerText(),
       money(expense(2023)),
     );
-    assert.equal(
-      await page
-        .getByRole("slider", { includeHidden: true })
-        .first()
-        .getAttribute("aria-valuenow"),
-      "2024",
-    );
     await choose(dialog, 2022);
     await dialog
-      .getByText("No fund data is published for this year.", { exact: true })
+      .getByRole("status")
+      .filter({ hasText: /is not available for 2022\./ })
       .waitFor();
     assert.equal(
       await dialog.getByText("Expenditure", { exact: true }).count(),
@@ -118,7 +116,7 @@ try {
       money(expense(2024)),
     );
     results.push(
-      "Trust-fund expense sidebar changes year independently and hides unavailable-year figures",
+      "Trust-fund expense sidebar changes the page year and hides unavailable-year figures",
     );
 
     await page.goto(`${portalUrl}/secretariat/trust-funds/contributors/`, {
@@ -155,7 +153,7 @@ try {
       .locator('[data-xb-contributor-panel="ITC"]')
       .getByRole("button", { name: donor.name, exact: true })
       .click();
-    dialog = page.locator('[role="dialog"][aria-modal="true"]');
+    dialog = detailPanel(page);
     await dialog.waitFor();
     assert.equal(
       await total(dialog, series2023.measure).innerText(),
@@ -173,17 +171,10 @@ try {
       await total(dialog, series2022.measure).innerText(),
       money(series2022.rows.find((row) => row.name === donor.name).amount),
     );
-    assert.equal(
-      await page
-        .getByRole("slider", { includeHidden: true })
-        .getAttribute("aria-valuenow"),
-      "2023",
-    );
     await choose(dialog, 2024);
     await dialog
-      .getByText("No contributor data is published for this year.", {
-        exact: true,
-      })
+      .getByRole("status")
+      .filter({ hasText: /is not available for 2024\./ })
       .waitFor();
     assert.equal(
       await dialog.getByText(series2023.measure, { exact: true }).count(),
@@ -213,8 +204,8 @@ try {
     .getByRole("radio", { name: "Entities", exact: true })
     .check({ force: true });
   await page.getByRole("button", { name: "OCHA", exact: true }).first().click();
-  dialog = page.getByRole("dialog").filter({
-    has: page.getByRole("button", { name: "Select year", exact: true }),
+  dialog = detailPanel(page).filter({
+    has: panelYearSelector(page),
   });
   await dialog.waitFor();
   await dialog
@@ -239,13 +230,7 @@ try {
     await dialog.getByText(/No budget details are published/).count(),
     0,
   );
-  assert.equal(
-    await page
-      .getByRole("slider", { includeHidden: true })
-      .first()
-      .getAttribute("aria-valuenow"),
-    "2025",
-  );
+  assert.equal(new URL(page.url()).searchParams.get("stage"), "approved");
   await choose(dialog, 2025);
   await page.route("**/budget-ppb-approved-2024.json", (route) =>
     route.fulfill({ status: 503, body: "unavailable" }),
@@ -285,8 +270,8 @@ try {
     .getByRole("radio", { name: "Entities", exact: true })
     .check({ force: true });
   await page.getByRole("button", { name: "OCHA", exact: true }).first().click();
-  dialog = page.getByRole("dialog").filter({
-    has: page.getByRole("button", { name: "Select year", exact: true }),
+  dialog = detailPanel(page).filter({
+    has: panelYearSelector(page),
   });
   await dialog
     .getByText("Expenditure by funding source", { exact: true })
@@ -308,13 +293,6 @@ try {
       .filter({ visible: true })
       .first()
       .waitFor();
-  assert.equal(
-    await page
-      .getByRole("slider", { includeHidden: true })
-      .first()
-      .getAttribute("aria-valuenow"),
-    "2024",
-  );
   results.push(
     "Projected entity expenditure preserves the full published funding scope across sidebar years",
   );
@@ -323,18 +301,13 @@ try {
     `${portalUrl}/secretariat/peacekeeping-budget/#pko-mission=MINURSO`,
     { waitUntil: "networkidle" },
   );
-  dialog = page.getByRole("dialog", { name: "MINURSO", exact: true });
+  dialog = detailPanel(page, { name: "MINURSO", exact: true });
   await dialog.waitFor();
   const missionAmount = (year) =>
     data("budget-pko-expenditure", year).nodes.find(
       (node) => node.tier === "mission" && node.code === "MINURSO",
     ).amount;
-  assert.equal(
-    await dialog
-      .getByRole("button", { name: "Select fiscal year", exact: true })
-      .innerText(),
-    "2024/25",
-  );
+  assert.equal(await selectedYearLabel(panelYearSelector(dialog)), "2024/25");
   assert.equal(
     await total(dialog, "Expenditure").innerText(),
     money(missionAmount(2024)),
@@ -349,20 +322,13 @@ try {
     await total(dialog, "Expenditure").innerText(),
     money(missionAmount(2023)),
   );
-  assert.equal(
-    await page
-      .getByRole("slider", { includeHidden: true })
-      .first()
-      .getAttribute("aria-valuenow"),
-    "2024",
-  );
   await choose(dialog, 2024, { fiscal: true });
   assert.equal(
     await total(dialog, "Expenditure").innerText(),
     money(missionAmount(2024)),
   );
   results.push(
-    "Mission sidebar updates its fiscal-year total without changing the page year",
+    "Mission sidebar year control changes the page fiscal year and the total",
   );
   await dialog
     .getByRole("button", { name: "Close mission details", exact: true })
@@ -375,20 +341,18 @@ try {
   const missionYearLoaded = page.waitForResponse((response) =>
     response.url().includes("budget-pko-expenditure-2023.json"),
   );
-  await page.getByRole("slider").first().press("ArrowLeft");
+  await chooseYear(yearSelector(page), "2023/24", 2024);
   await page.evaluate(() => {
     history.pushState(null, "", "#pko-mission=MINURSO");
     dispatchEvent(new HashChangeEvent("hashchange"));
   });
   await (await missionYearLoaded).finished();
-  dialog = page.getByRole("dialog", { name: "MINURSO", exact: true });
+  dialog = detailPanel(page, { name: "MINURSO", exact: true });
   await total(dialog, "Expenditure")
     .filter({ hasText: money(missionAmount(2023)) })
     .waitFor();
   assert.equal(
-    await dialog
-      .getByRole("button", { name: "Select fiscal year", exact: true })
-      .innerText(),
+    await selectedYearLabel(panelYearSelector(dialog)),
     "2023/24",
     "Opening during a page-year load must resolve to the loaded mission year",
   );
@@ -400,49 +364,33 @@ try {
     `${portalUrl}/secretariat/peacekeeping-budget/contributors/#peacekeeping-contributor=Germany`,
     { waitUntil: "networkidle" },
   );
-  dialog = page.locator('[role="dialog"][aria-modal="true"]');
+  dialog = detailPanel(page);
   await dialog.waitFor();
-  const assessmentYear = Number(
-    await page
-      .getByRole("slider", { includeHidden: true })
-      .getAttribute("aria-valuenow"),
+  // Calendar 2025 (the default) selects the 2024/25 assessment cycle.
+  assert.equal(urlYear(page), null);
+  const assessmentYear = 2024;
+  assert.equal(
+    await selectedYearLabel(yearSelector(page)),
+    fiscalLabel(assessmentYear),
   );
   const assessment = (year) =>
     data("peacekeeping-contributors", year).contributors.find(
       (row) => row.name === "Germany",
     ).net_assessment;
   assert.equal(
-    await dialog
-      .getByRole("button", { name: "Select assessment cycle", exact: true })
-      .innerText(),
+    await selectedYearLabel(panelYearSelector(dialog)),
     fiscalLabel(assessmentYear),
   );
-  await choose(dialog, 2024, { assessment: true });
+  await choose(dialog, 2024, { fiscal: true });
   await total(dialog, "Net assessed amount")
     .filter({ hasText: money(assessment(2024)) })
     .waitFor();
-  assert.equal(
-    await dialog
-      .getByRole("button", { name: "Select assessment cycle", exact: true })
-      .innerText(),
-    "2024/25",
-  );
-  await choose(dialog, 2023, { assessment: true });
+  assert.equal(await selectedYearLabel(panelYearSelector(dialog)), "2024/25");
+  await choose(dialog, 2023, { fiscal: true });
   await total(dialog, "Net assessed amount")
     .filter({ hasText: money(assessment(2023)) })
     .waitFor();
-  assert.equal(
-    await dialog
-      .getByRole("button", { name: "Select assessment cycle", exact: true })
-      .innerText(),
-    "2023/24",
-  );
-  assert.equal(
-    await page
-      .getByRole("slider", { includeHidden: true })
-      .getAttribute("aria-valuenow"),
-    String(assessmentYear),
-  );
+  assert.equal(await selectedYearLabel(panelYearSelector(dialog)), "2023/24");
   results.push(
     "Peacekeeping contributor header and menu display complete assessment cycles while retaining numeric data keys",
   );

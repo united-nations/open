@@ -1,4 +1,11 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseEarliestYear,
+  chooseYear,
+  expandRankedList,
+  portalUrl,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -28,8 +35,8 @@ try {
     const grouped = page.getByRole("radio", { name: "By group", exact: true });
     const entity = page.getByRole("radio", { name: "By entity", exact: true });
     await grouped.waitFor();
-    const slider = page.getByRole("slider", { name: "Select year" });
-    await slider.press("ArrowLeft");
+    const selector = yearSelector(page);
+    await chooseYear(selector, "2024");
     const separateSource = page
       .getByRole("group", { name: "Reporting source" })
       .getByRole("button", {
@@ -97,28 +104,6 @@ try {
       );
       assert.ok(rect.height > 10, "Small groups have usable height");
     }
-    const search = page.getByRole("searchbox");
-    await search.fill("UN Secretariat");
-    await page.waitForFunction(
-      (expected) =>
-        document.querySelectorAll(
-          "section[aria-label] button[aria-describedby]",
-        ).length === expected,
-      funds.filter((fund) => fund.amount > 0).length,
-    );
-    assert.equal(
-      (await page.locator("dl dd").innerText()).trim(),
-      formatBudget(
-        data.meta.sourceGroups.find((group) => group.id === "volume_i").amount,
-      ),
-    );
-    await search.fill("ECA");
-    await page.waitForFunction(
-      () =>
-        document.querySelectorAll(
-          "section[aria-label] button[aria-describedby]",
-        ).length === 3,
-    );
     const selectedFund = funds.find((fund) => fund.code === "CFE");
     const common = page.locator(
       'section[aria-label="Common support and miscellaneous"]',
@@ -127,29 +112,16 @@ try {
       .getByRole("button", { name: selectedFund.label, exact: true })
       .waitFor();
     assert.equal(
-      await page
-        .locator('section[aria-label="Economic and social development"] button')
-        .count(),
-      2,
-    );
-    assert.equal(
       await page.locator('[aria-label="Schedule groups"]').count(),
       0,
     );
     await entity.locator("..").click();
     assert.equal(await entity.isChecked(), true);
-    await page.waitForFunction(
-      () =>
-        document.querySelectorAll(
-          "section[aria-label] button[aria-describedby]",
-        ).length === 3,
-    );
-    assert.equal(await sections().locator("button").count(), 3);
     await page
       .getByRole("button", { name: selectedFund.label, exact: true })
       .click();
     const panel = page.locator(
-      '[role="dialog"][aria-labelledby="trust-fund-title"]',
+      '[data-detail-drawer][aria-labelledby="trust-fund-title"]',
     );
     await panel.waitFor();
     const hash = new URL(page.url()).hash;
@@ -176,22 +148,6 @@ try {
       await sourceDisclosure.locator(`a[href="${headingUrl}"]`).count(),
     );
     await page.keyboard.press("Escape");
-    await search.fill("CFE");
-    await page.waitForFunction(
-      () =>
-        document.querySelectorAll(
-          "section[aria-label] button[aria-describedby]",
-        ).length === 1,
-    );
-    await common
-      .getByRole("button", { name: selectedFund.label, exact: true })
-      .waitFor();
-    assert.equal(await sections().locator("button").count(), 1);
-    assert.equal(
-      (await page.locator("dl dd").innerText()).trim(),
-      formatBudget(selectedFund.amount),
-    );
-    await search.fill("");
     const dataView = page.getByRole("group", { name: "Data view" });
     await dataView.getByRole("radio", { name: "List" }).locator("..").click();
     const rankedFunds = page.getByRole("group", { name: "Ranked chart data" });
@@ -238,7 +194,6 @@ try {
       Math.abs(emergencyBar.ratio - emergency.amount / largest.amount) < 0.001,
     );
     const nonpositive = funds.find((fund) => fund.amount <= 0);
-    await search.fill(nonpositive.label);
     const row = rankedFunds
       .getByRole("group", {
         name: nonpositive.scheduleGroup.label,
@@ -246,6 +201,8 @@ try {
       })
       .getByRole("button")
       .filter({ hasText: nonpositive.label });
+    // Charts have no free-text search: show all rows.
+    await expandRankedList(rankedFunds);
     assert.ok(
       (await row.innerText()).includes(formatBudget(nonpositive.amount)),
     );
@@ -259,19 +216,17 @@ try {
     await page.keyboard.press("Escape");
     await dataView.getByRole("radio", { name: "Chart" }).locator("..").click();
     // The annual heading follows the selected year, even for the same fund ID.
-    await search.fill("SIM");
-    await slider.press("Home");
+    await chooseEarliestYear(selector);
     await page
       .locator(
         'section[aria-label="Human rights and humanitarian affairs"] button',
       )
       .waitFor();
-    await slider.press("End");
+    await chooseYear(selector, "2025");
     await page
       .locator('section[aria-label="International justice and law"] button')
       .waitFor();
     assert.equal(await grouped.isChecked(), true);
-    await search.fill("");
     await page.mouse.move(0, 0);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(600); // Let the shared 500 ms layout transition finish.
@@ -286,7 +241,7 @@ try {
       ),
     );
     console.log(
-      `PASS ${viewport.width}px: small-group row, both lenses, search, unchanged fund links, heading citations and nonpositive navigation`,
+      `PASS ${viewport.width}px: small-group row, both lenses, unchanged fund links, heading citations and nonpositive navigation`,
     );
     await page.close();
   }

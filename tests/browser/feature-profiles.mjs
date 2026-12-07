@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  portalUrl,
+  yearSelector,
+} from "./helpers.mjs";
 import profiles from "../../config/features.json" with { type: "json" };
 
 const variant = process.env.SITE_VARIANT ?? "preview";
@@ -257,9 +263,9 @@ try {
     );
   }
   await regularBudget.press("Enter");
-  assert.equal(await page.getByRole("dialog").count(), 0);
+  assert.equal(await detailPanel(page).count(), 0);
   await page.keyboard.press("Escape");
-  await fundingFlows.getByRole("slider").press("ArrowLeft");
+  await chooseYear(yearSelector(page), "2024");
   await page.waitForFunction(
     () => !document.querySelector("#secretariat-flows [aria-busy=true]"),
   );

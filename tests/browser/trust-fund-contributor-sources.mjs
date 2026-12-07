@@ -1,4 +1,12 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+  yearsWithData,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -10,15 +18,14 @@ try {
   });
   const errors = [];
   const assertConsistentControls = async (contributorPanel) => {
-    assert.equal(await contributorPanel.getByRole("slider").count(), 1);
+    // The page year control is the only year control; the panel has none.
     assert.equal(
-      await contributorPanel.getByRole("slider").getAttribute("aria-valuemin"),
-      "2017",
+      await contributorPanel.getByRole("button", { name: /year/i }).count(),
+      0,
     );
-    assert.equal(
-      await contributorPanel.getByRole("slider").getAttribute("aria-valuemax"),
-      "2024",
-    );
+    const years = await yearsWithData(yearSelector(page));
+    assert.equal(years.at(-1), "2017");
+    assert.equal(years[0], "2025");
     assert.equal(await source.count(), 1);
     assert.equal(await source.getByRole("radio").count(), 5);
     assert.equal(await contributorPanel.getByRole("combobox").count(), 0);
@@ -30,11 +37,11 @@ try {
       "Reporting-source toggle must remain outside the chart controls",
     );
     const sourceBounds = await source.boundingBox();
-    const yearBounds = await contributorPanel.getByRole("slider").boundingBox();
-    assert.ok(sourceBounds && yearBounds);
+    const panelBounds = await contributorPanel.boundingBox();
+    assert.ok(sourceBounds && panelBounds);
     assert.ok(
-      sourceBounds.y + sourceBounds.height <= yearBounds.y,
-      "Source toggle must occupy a separate row above the year/search controls",
+      sourceBounds.y + sourceBounds.height <= panelBounds.y,
+      "Source toggle must occupy a separate row above the chart controls",
     );
     assert.equal(
       await contributorPanel
@@ -89,9 +96,12 @@ try {
   const data = JSON.parse(
     fs.readFileSync("public/data/secretariat-xb-contributors.json"),
   );
-  await page.goto(`${portalUrl}/secretariat/trust-funds/contributors/`, {
-    waitUntil: "networkidle",
-  });
+  await page.goto(
+    `${portalUrl}/secretariat/trust-funds/contributors/?year=2024`,
+    {
+      waitUntil: "networkidle",
+    },
+  );
   const source = page.getByRole("group", {
     name: "Contributor reporting source",
   });
@@ -142,8 +152,7 @@ try {
       { exact: true },
     )
     .waitFor();
-  await panel.getByRole("slider").press("End");
-  await panel.getByRole("slider").press("ArrowLeft");
+  await chooseYear(yearSelector(page), "2023");
   await assertConsistentControls(panel);
   await assertStandaloneSourceReferences(panel);
   assert.equal(await panel.getByText(/USD 68,100/).isVisible(), false);
@@ -155,22 +164,19 @@ try {
       { exact: true },
     )
     .waitFor();
-  assert.equal(
-    await panel.getByRole("slider").getAttribute("aria-valuenow"),
-    "2023",
-  );
-  await panel.getByRole("slider").press("End");
+  assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
+  await chooseYear(yearSelector(page), "2024");
   await panel
-    .getByText(/No contributor breakdown is available.*2024/)
-    .filter({ visible: true })
+    .getByRole("status")
+    .filter({
+      hasText: /The contributor breakdown of ITC is not available for 2024\./,
+    })
     .waitFor();
   await assertConsistentControls(panel);
-  const unavailableSummary = panel.locator("dl").filter({
-    has: page.locator("dt").getByText("Contributor data", { exact: true }),
-  });
+  // The year notice replaces the chart: no amount, so no zero amount.
   assert.equal(
-    await unavailableSummary.locator("dd").innerText(),
-    "Not available",
+    await panel.locator("dl").count(),
+    0,
     "Missing ITC2024 contributor data must not be presented as a zero amount",
   );
   assert.equal(
@@ -178,8 +184,7 @@ try {
     0,
     "Unavailable-year charts do not add a source expander",
   );
-  await panel.getByRole("slider").press("End");
-  await panel.getByRole("slider").press("ArrowLeft");
+  await chooseYear(yearSelector(page), "2023");
   await panel
     .getByText(
       "Reported funding received; not directly comparable with the other sources.",
@@ -252,7 +257,7 @@ try {
   });
   await assertCleanTooltip(itcTile, "XB funding received");
   await itcTile.click();
-  let dialog = page.locator('[role="dialog"][aria-modal="true"]');
+  let dialog = detailPanel(page);
   await dialog.waitFor();
   assert.match(await dialog.innerText(), /XB funding received/);
   await dialog.getByText("Source references", { exact: true }).click();
@@ -277,8 +282,6 @@ try {
     "https://www.unep.org/annualreport/2023",
   );
   assert.equal(await page.locator("[data-xb-contributor-panel]").count(), 0);
-  assert.equal(await page.getByRole("slider").count(), 0);
-  assert.equal(await page.getByRole("searchbox").count(), 0);
   assert.equal(
     data.series.filter((series) => series.entity === "UNEP").length,
     0,
@@ -287,11 +290,11 @@ try {
   await selectSource("UNODC");
   panel = page.locator('[data-xb-contributor-panel="UNODC"]');
   assert.equal(
-    await panel.getByRole("slider").getAttribute("aria-valuenow"),
+    await selectedYearLabel(yearSelector(page)),
     "2023",
     "Availability-only UNEP view must preserve the selected reporting year",
   );
-  await panel.getByRole("slider").press("End");
+  await chooseYear(yearSelector(page), "2024");
   await panel
     .getByText("Pledged contributions, rather than money received or spent.", {
       exact: true,
@@ -327,7 +330,7 @@ try {
   await panel
     .getByRole("button", { name: unodc2024.rows[0].name, exact: true })
     .click();
-  dialog = page.locator('[role="dialog"][aria-modal="true"]');
+  dialog = detailPanel(page);
   await dialog.waitFor();
   assert.equal(
     await dialog
@@ -352,8 +355,7 @@ try {
     .getByRole("button", { name: "Close contributor details" })
     .click();
   await dialog.waitFor({ state: "detached" });
-  await panel.getByRole("slider").press("End");
-  await panel.getByRole("slider").press("ArrowLeft");
+  await chooseYear(yearSelector(page), "2023");
   assert.equal(await panel.getByText(/USD 16,382.65/).isVisible(), false);
   await selectSource("UN-Habitat");
   panel = page.locator('[data-xb-contributor-panel="UN-HABITAT"]');
@@ -363,10 +365,7 @@ try {
       { exact: true },
     )
     .waitFor();
-  assert.equal(
-    await panel.getByRole("slider").getAttribute("aria-valuenow"),
-    "2023",
-  );
+  assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
   await assertConsistentControls(panel);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => scrollTo(0, 0));
@@ -387,7 +386,7 @@ try {
     "ITC funding windows and non-donor category separated",
     "UNEP availability view links the annual report without publishing contributor data",
     "UNODC shows one pledge view with contributor citations in the sidebar",
-    "Source segmented control, shared year slider, chart footer and source-free tooltips are consistent",
+    "Source segmented control, global year selector, chart footer and source-free tooltips are consistent",
     "Contributor details and mobile layout pass",
   ];
   fs.writeFileSync(

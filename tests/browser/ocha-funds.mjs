@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  urlYear,
+  yearSelector,
+} from "./helpers.mjs";
 
 const enabled = profiles[process.env.SITE_VARIANT ?? "public"].pooledFunds;
 const browser = await chromium.launch(browserOptions);
@@ -40,16 +49,9 @@ try {
         .getAttribute("aria-current"),
       "page",
     );
+    assert.equal(await selectedYearLabel(yearSelector(page)), "2024");
     assert.equal(
-      await page
-        .getByRole("slider", { includeHidden: true })
-        .getAttribute("aria-valuenow"),
-      "2024",
-    );
-    assert.equal(
-      await page
-        .locator('select:not([aria-label="Select year from list"])')
-        .count(),
+      await page.locator("select").count(),
       0,
       "Fund controls use the established styled components",
     );
@@ -62,16 +64,12 @@ try {
       .getByText(/Money paid to OCHA/)
       .waitFor();
     await page.mouse.move(0, 0);
-    await page
-      .getByRole("searchbox", { name: "Search OCHA pooled funds" })
-      .fill("Afghanistan");
     await page.evaluate(() => window.scrollTo(0, 180));
     const scrollBefore = await page.evaluate(() => window.scrollY);
-    await page
-      .getByRole("button", { name: /Afghanistan/ })
-      .first()
-      .click();
-    const dialog = page.getByRole("dialog", {
+    await page.evaluate(() => {
+      location.hash = "fund=cbpf-afghanistan";
+    });
+    const dialog = detailPanel(page, {
       name: "Afghanistan",
       exact: true,
     });
@@ -123,9 +121,6 @@ try {
       .locator("..")
       .click();
     await page
-      .getByRole("searchbox", { name: "Search OCHA pooled funds" })
-      .fill("");
-    await page
       .getByRole("radio", { name: "List", exact: true })
       .locator("..")
       .click();
@@ -137,45 +132,65 @@ try {
       fullPage: true,
     });
 
+    // The fund panel follows the page year; its year control changes the page year.
     await page.goto(
-      `${portalUrl}/system/pooled-funds/ocha/?year=2023#fund=cerf%402024`,
-      { waitUntil: "networkidle" },
+      `${portalUrl}/system/pooled-funds/ocha/?year=2024#fund=cerf`,
+      {
+        waitUntil: "networkidle",
+      },
     );
-    const cerf = page.getByRole("dialog", {
+    const cerf = detailPanel(page, {
       name: "Central Emergency Response Fund (CERF)",
       exact: true,
     });
     await cerf
       .getByRole("heading", { name: "Allocations by country", exact: true })
       .waitFor();
-    assert.equal(
-      await page
-        .getByRole("slider", { includeHidden: true })
-        .getAttribute("aria-valuenow"),
-      "2023",
-    );
+    assert.equal(await selectedYearLabel(yearSelector(page)), "2024");
+    assert.equal(await selectedYearLabel(panelYearSelector(cerf)), "2024");
     assert.match(await cerf.innerText(), /\$575M/);
     await page.screenshot({
       path: "audits/browser/ocha-fund-sidebar.png",
       fullPage: true,
     });
+    await chooseYear(panelYearSelector(cerf), "2023");
+    await cerf
+      .getByRole("heading", { name: "Allocations by country", exact: true })
+      .waitFor();
+    assert.equal(new URL(page.url()).hash, "#fund=cerf");
+    assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
     await page.goto(
-      `${portalUrl}/system/pooled-funds/ocha/?year=2018#fund=cerf%402018`,
-      { waitUntil: "networkidle" },
+      `${portalUrl}/system/pooled-funds/ocha/?year=2018#fund=cerf`,
+      {
+        waitUntil: "networkidle",
+      },
     );
     await page
-      .getByText("OCHA data is unavailable for 2018.", { exact: true })
+      .getByRole("status")
+      .filter({
+        hasText:
+          "OCHA pooled fund data is not available for 2018. It is available for 2019–2025.",
+      })
+      .first()
       .waitFor();
-    await page
-      .getByRole("dialog")
-      .getByText(/no reported observation for 2018/)
-      .waitFor();
+    const unavailable = detailPanel(page)
+      .getByRole("status")
+      .filter({ hasText: "OCHA pooled fund data is not available for 2018." });
+    await unavailable.waitFor();
+    // The notice never changes the year by itself; its buttons do.
+    assert.equal(urlYear(page), 2018);
+    await unavailable
+      .getByRole("button", { name: "Show 2019", exact: true })
+      .click();
+    await page.waitForFunction(
+      () => new URL(location.href).searchParams.get("year") === "2019",
+    );
+    assert.equal(new URL(page.url()).hash, "#fund=cerf");
     await page.goto(
-      `${portalUrl}/system/pooled-funds/ocha/?year=2025#fund=cbpf-pakistan%402025`,
+      `${portalUrl}/system/pooled-funds/ocha/?year=2025#fund=cbpf-pakistan`,
       { waitUntil: "networkidle" },
     );
-    await page
-      .getByRole("dialog", { name: "Pakistan", exact: true })
+    await detailPanel(page, { name: "Pakistan", exact: true })
       .getByText(/historical Pakistan fund resumed/)
       .waitFor();
     assert.ok(
@@ -185,23 +200,25 @@ try {
 
     for (const [route, hash] of [
       ["contributors", "donor=Norway"],
-      ["organizations", "entity=WFP%402024"],
+      ["organizations", "entity=WFP"],
     ]) {
       await page.goto(`${portalUrl}/system/${route}/?year=2024#${hash}`, {
         waitUntil: "networkidle",
       });
-      const section = page
-        .getByRole("dialog")
-        .locator("[data-ocha-funds-profile]");
+      const section = detailPanel(page).locator("[data-ocha-funds-profile]");
       await section
         .getByRole("heading", { name: "OCHA pooled funds", exact: true })
         .waitFor();
       await section
         .getByRole("heading", { name: "Funds", exact: true })
         .waitFor();
-      await section.getByRole("button").first().click();
+      await section
+        .getByRole("button")
+        .filter({ hasNotText: /^Show (all|more|less)/ })
+        .first()
+        .click();
       await page.waitForURL(/\/system\/pooled-funds\/ocha\/\?year=2024#fund=/);
-      await page.getByRole("dialog").waitFor();
+      await detailPanel(page).waitFor();
     }
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
@@ -226,11 +243,10 @@ try {
         fullPage: true,
       });
       await page.goto(
-        `${portalUrl}/system/pooled-funds/ocha/?year=2025#fund=cerf%402025`,
+        `${portalUrl}/system/pooled-funds/ocha/?year=2025#fund=cerf`,
         { waitUntil: "networkidle" },
       );
-      await page
-        .getByRole("dialog")
+      await detailPanel(page)
         .getByText("Annual financial figures", { exact: true })
         .waitFor();
       assert.ok(

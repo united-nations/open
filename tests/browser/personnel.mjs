@@ -3,7 +3,15 @@ import { moduleAt } from "../../src/lib/tests/moduleAt.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseRegions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  yearSelector,
+} from "./helpers.mjs";
 
 const require = createRequire(import.meta.url);
 const manifest = JSON.parse(
@@ -43,9 +51,14 @@ try {
   );
   const chart = page.locator("#personnel-organizations");
   assert.equal(
-    await chart.getByRole("slider").count(),
+    await yearSelector(page).count(),
     1,
-    "Year is grouped in the treemap header",
+    "One global year control in the section tab row",
+  );
+  assert.equal(
+    await chart.getByRole("button", { name: /Year/ }).count(),
+    0,
+    "The treemap has no year control of its own",
   );
   assert.equal(
     await chart
@@ -97,13 +110,10 @@ try {
   }
   await chart.getByRole("button", { name: "DPO", exact: true }).click();
   assert.ok(
-    (await page.getByRole("dialog").innerText()).includes(
-      "not the financial UN-DPO",
-    ),
+    (await detailPanel(page).innerText()).includes("not the financial UN-DPO"),
   );
   assert.equal(
-    await page
-      .getByRole("dialog")
+    await detailPanel(page)
       .getByRole("heading", { name: "Gender", exact: true })
       .count(),
     0,
@@ -113,18 +123,13 @@ try {
     () => document.activeElement?.getAttribute("aria-label") === "DPO",
   );
   await page.keyboard.press("Enter");
-  await page.getByRole("dialog", { name: "DPO personnel" }).waitFor();
+  await detailPanel(page, { name: "DPO personnel" }).waitFor();
   await page.keyboard.press("Escape");
-  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  await detailPanel(page).waitFor({ state: "hidden" });
   await page.waitForFunction(
     () => document.activeElement?.getAttribute("aria-label") === "DPO",
   );
-  const chartSearch = chart.getByRole("searchbox", {
-    name: "Search organizations and UN entities",
-  });
-  await chartSearch.fill(" UNICEF ");
   assert.ok((await chart.innerText()).includes(number(unicefStaff)));
-  await chartSearch.fill("");
   const selectOrg = async (label, value) => {
     await page.getByRole("button", { name: label, exact: true }).press("Enter");
     await page
@@ -140,26 +145,24 @@ try {
       .getByRole("radio", { name, exact: true })
       .locator("..")
       .click();
-  const expenseSearch = page.getByRole("searchbox", {
-    name: /Search by country or region/,
-  });
+  // Each measure keeps its own Region filter.
+  const regionButton = (scope) =>
+    scope.getByRole("button", { name: /^Region/ }).first();
   await page.getByTestId("locations-map").waitFor();
-  const searchWidth = (await expenseSearch.boundingBox()).width;
-  await expenseSearch.fill("Global");
+  await chooseRegions(page.locator("main"), ["Oceania"]);
   await switchMeasure("Staff");
   const geography = page.locator("#personnel-geography");
   await geography.getByTestId("personnel-map").waitFor();
-  const staffSearch = geography.getByRole("searchbox", {
-    name: "Search countries",
-  });
-  assert.ok(
-    Math.abs((await staffSearch.boundingBox()).width - searchWidth) < 2,
-  );
-  await staffSearch.fill("USA");
+  assert.equal((await regionButton(geography).innerText()).trim(), "Region");
+  await chooseRegions(geography, ["Americas"]);
+  await page.getByText("Staff in selected regions", { exact: true }).waitFor();
   await switchMeasure("Expenditure");
-  assert.equal(await expenseSearch.inputValue(), "Global");
+  assert.equal(
+    (await regionButton(page.locator("main")).innerText()).trim(),
+    "Region(1)",
+  );
   await switchMeasure("Staff");
-  assert.equal(await staffSearch.inputValue(), "USA");
+  assert.equal((await regionButton(geography).innerText()).trim(), "Region(1)");
   const staffView = geography.getByRole("group", { name: "Geographic view" });
   await staffView.getByRole("radio", { name: "Chart" }).locator("..").click();
   await geography
@@ -173,33 +176,37 @@ try {
   await geography.getByTestId("personnel-map").waitFor();
 
   // Opening, sharing and changing years inside the panel preserve page position.
-  const countrySearch = geography.getByPlaceholder("Search countries…");
-  await countrySearch.fill("USA");
-  await countrySearch.scrollIntoViewIfNeeded();
+  await geography.getByTestId("personnel-map").scrollIntoViewIfNeeded();
   const scroll = await page.evaluate(() => window.scrollY);
-  await countrySearch.press("Enter");
-  await page
-    .getByRole("dialog", { name: "United States of America personnel" })
-    .waitFor();
+  await page.evaluate(() => {
+    location.hash = `personnel=${encodeURIComponent("duty|USA|all")}`;
+  });
+  await detailPanel(page, {
+    name: "United States of America personnel",
+  }).waitFor();
   assert.ok(
     Math.abs((await page.evaluate(() => window.scrollY)) - scroll) < 5,
     `Open sidebar preserves ${scroll}; actual ${await page.evaluate(() => window.scrollY)}`,
   );
-  assert.ok(
-    decodeURIComponent(new URL(page.url()).hash).includes(
-      `duty|USA|all@${latest.year}`,
-    ),
+  assert.equal(
+    decodeURIComponent(new URL(page.url()).hash),
+    "#personnel=duty|USA|all",
   );
   assert.equal(
     await page.getByRole("button", { name: "Copy link to clipboard" }).count(),
     1,
   );
-  await page.getByRole("button", { name: "Select personnel year" }).click();
-  await page
-    .getByRole("button", { name: String(previous.year), exact: true })
-    .click();
-  await page
-    .getByRole("dialog")
+  await chooseYear(
+    panelYearSelector(
+      detailPanel(page, { name: "United States of America personnel" }),
+    ),
+    String(previous.year),
+  );
+  assert.equal(
+    decodeURIComponent(new URL(page.url()).hash),
+    "#personnel=duty|USA|all",
+  );
+  await detailPanel(page)
     .getByText(`Staff at 31 December ${previous.year}`, { exact: true })
     .waitFor();
   assert.ok(
@@ -210,33 +217,33 @@ try {
   assert.ok(Math.abs((await page.evaluate(() => window.scrollY)) - scroll) < 5);
 
   await page.goto(
-    `${portalUrl}/system/organizations/#personnel=${encodeURIComponent(`org|UNICEF|UNICEF@${previous.year}`)}`,
+    `${portalUrl}/system/organizations/?year=${previous.year}#personnel=${encodeURIComponent("org|UNICEF|UNICEF")}`,
   );
-  await page.getByRole("dialog", { name: "UNICEF personnel" }).waitFor();
+  await detailPanel(page, { name: "UNICEF personnel" }).waitFor();
   assert.ok(
-    (await page.getByRole("dialog").innerText()).includes(
+    (await detailPanel(page).innerText()).includes(
       number(
         previous.organizations.find((item) => item.org === "UNICEF").total,
       ),
     ),
   );
   // Invalid same-prefix hashes must close an already-open panel as well.
-  await page.evaluate((year) => {
+  await page.evaluate(() => {
     history.replaceState(
       null,
       "",
-      `#personnel=${encodeURIComponent(`org|UNICEF|unknown-organization@${year}`)}`,
+      `#personnel=${encodeURIComponent("org|UNICEF|unknown-organization")}`,
     );
     window.dispatchEvent(new HashChangeEvent("hashchange"));
-  }, previous.year);
-  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  });
+  await detailPanel(page).waitFor({ state: "hidden" });
   assert.equal(new URL(page.url()).hash, "");
 
   // A canceled in-flight deep link must stay canceled after its data arrives.
   await page.goto(
-    `${portalUrl}/system/organizations/#personnel=${encodeURIComponent(`org|UNICEF|all@${latest.year}`)}`,
+    `${portalUrl}/system/organizations/#personnel=${encodeURIComponent("org|UNICEF|all")}`,
   );
-  await page.getByRole("dialog", { name: "UNICEF personnel" }).waitFor();
+  await detailPanel(page, { name: "UNICEF personnel" }).waitFor();
   let releaseYear;
   let interceptYear;
   const heldYear = new Promise((resolve) => {
@@ -255,17 +262,19 @@ try {
       body: JSON.stringify(previous),
     });
   });
+  // A link to another panel and another year (the year is in ?year=).
   await page.evaluate((year) => {
     history.replaceState(
       null,
       "",
-      `#personnel=${encodeURIComponent(`org|WHO|all@${year}`)}`,
+      `?year=${year}#personnel=${encodeURIComponent("org|WHO|all")}`,
     );
+    window.dispatchEvent(new PopStateEvent("popstate"));
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   }, previous.year);
   await interceptedYear;
   await page.getByRole("button", { name: "Close personnel sidebar" }).click();
-  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  await detailPanel(page).waitFor({ state: "hidden" });
   releaseYear();
   await page
     .locator("#personnel-organizations")
@@ -277,7 +286,7 @@ try {
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
       ),
   );
-  assert.equal(await page.getByRole("dialog").count(), 0);
+  assert.equal(await detailPanel(page).count(), 0);
   assert.equal(new URL(page.url()).hash, "");
   await page.unroute(heldPattern);
 
@@ -287,15 +296,10 @@ try {
   await page.route(heldPattern, (route) =>
     route.fulfill({ status: 503, body: "Unavailable" }),
   );
-  await chart.getByRole("slider").focus();
-  await page.keyboard.press("ArrowLeft");
+  await chooseYear(yearSelector(page), String(previous.year));
   await page.getByTestId("personnel-dashboard").getByRole("alert").waitFor();
-  assert.equal(
-    await page.getByTestId("personnel-dashboard").getByRole("slider").count(),
-    1,
-  );
-  await page.getByTestId("personnel-dashboard").getByRole("slider").focus();
-  await page.keyboard.press("End");
+  assert.equal(await yearSelector(page).count(), 1);
+  await chooseYear(yearSelector(page), String(latest.year));
   await page
     .locator("#personnel-organizations")
     .getByText(`Staff at 31 December ${latest.year}`, { exact: true })
@@ -304,11 +308,11 @@ try {
 
   // Unreported organization-years retain the selection without inventing zeros.
   await page.goto(
-    `${portalUrl}/system/locations/#personnel=${encodeURIComponent(`duty|USA|UNICEF@${latest.year}`)}`,
+    `${portalUrl}/system/locations/#personnel=${encodeURIComponent("duty|USA|UNICEF")}`,
   );
-  await page
-    .getByRole("dialog", { name: "United States of America personnel" })
-    .waitFor();
+  await detailPanel(page, {
+    name: "United States of America personnel",
+  }).waitFor();
   await page.getByRole("button", { name: "Close personnel sidebar" }).click();
   assert.equal(
     await page.getByRole("button", { name: "UNICEF", exact: true }).innerText(),

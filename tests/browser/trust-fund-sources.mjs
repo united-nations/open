@@ -1,4 +1,14 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseEarliestYear,
+  chooseYear,
+  detailPanel,
+  expandRankedList,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -156,8 +166,8 @@ try {
   await page.goto(`${portalUrl}/secretariat/trust-funds/`, {
     waitUntil: "networkidle",
   });
-  const yearSlider = page.getByRole("slider", { name: "Select year" });
-  await yearSlider.press("ArrowLeft");
+  const yearSlider = yearSelector(page);
+  await chooseYear(yearSlider, "2024");
   await page.getByText("By entity", { exact: true }).click();
   const source = page.getByRole("group", { name: "Reporting source" });
   const selectSource = async (key) => {
@@ -183,9 +193,6 @@ try {
     "List includes signed funds without a duplicate negative-amount report",
   );
   const view = page.getByRole("group", { name: "Data view" });
-  const search = page.getByRole("searchbox", {
-    name: "Search groups, entities and trust funds",
-  });
   const list = page.getByRole("group", { name: "Ranked chart data" });
   await view.getByRole("radio", { name: "List" }).locator("..").click();
   for (const predicate of [(amount) => amount < 0, (amount) => amount === 0]) {
@@ -195,14 +202,14 @@ try {
         node.tier === "detail" &&
         predicate(node.amount),
     );
-    await search.fill(fund.label);
     const row = list.getByRole("button").filter({ hasText: fund.label });
+    // Charts have no free-text search: show all rows.
+    await expandRankedList(list);
     assert.ok((await row.innerText()).includes(formatBudget(fund.amount)));
     await selectSource("separate_entities");
     assert.equal(await row.count(), 0);
     await selectSource("all");
   }
-  await search.fill("");
   await view.getByRole("radio", { name: "Chart" }).locator("..").click();
   assert.equal(
     await source
@@ -398,7 +405,7 @@ try {
   await page
     .getByRole("button", { name: "Environment Fund segment", exact: true })
     .click();
-  let dialog = page.locator('[role="dialog"][aria-modal="true"]');
+  let dialog = detailPanel(page);
   await dialog.waitFor();
   await assertSidebarReferences(dialog);
   await dialog
@@ -540,27 +547,12 @@ try {
   );
   await dialog.getByRole("button", { name: "Close fund details" }).click();
   await dialog.waitFor({ state: "detached" });
-  await search.fill(detail.code);
   assert.equal(
     await page
       .getByRole("button", { name: "Environment Fund segment", exact: true })
       .count(),
     1,
   );
-  await search.fill("Cartagena");
-  await page
-    .getByRole("button", {
-      name: "Conventions and protocols segment",
-      exact: true,
-    })
-    .waitFor();
-  const matchingTotal = page.locator("dl").filter({
-    has: page
-      .locator("dt")
-      .getByText("Matching expenditure (unconsolidated)", { exact: true }),
-  });
-  assert.equal(await matchingTotal.locator("dd").innerText(), "$808M");
-  await search.fill("");
   for (const code of ["UNODC", "UN-HABITAT", "ITC"]) {
     await page
       .getByRole("button", {
@@ -720,18 +712,13 @@ try {
   const spending2023 = page.waitForResponse((response) =>
     response.url().includes("budget-trust-funds-2023.json"),
   );
-  await page.getByRole("slider").first().press("ArrowLeft");
+  await chooseYear(yearSlider, "2023");
   await (await spending2023).finished();
   await page.getByRole("button", { name: "ITC", exact: true }).click();
   await dialog
     .getByText("International Trade Centre", { exact: true })
     .waitFor();
-  assert.equal(
-    await dialog
-      .getByRole("button", { name: "Select year", exact: true })
-      .innerText(),
-    "2023",
-  );
+  assert.equal(await selectedYearLabel(panelYearSelector(dialog)), "2023");
   const itc2023 = dialog.locator('[data-xb-contributor-panel="ITC"]');
   await itc2023
     .getByText(
@@ -751,7 +738,7 @@ try {
   const spending2024 = page.waitForResponse((response) =>
     response.url().includes("budget-trust-funds-2024.json"),
   );
-  await yearSlider.press("ArrowRight");
+  await chooseYear(yearSlider, "2024");
   await (await spending2024).finished();
   results.push(
     "Source controls, inline hierarchy, same-year contributors and collapsed accounting/provenance work",
@@ -764,16 +751,15 @@ try {
       node.amount > 0,
   );
   await page.goto(
-    `${portalUrl}/secretariat/trust-funds/#trust-fund=${encodeURIComponent(legacy.id)}`,
+    `${portalUrl}/secretariat/trust-funds/?year=2024#trust-fund=${encodeURIComponent(legacy.id)}`,
     { waitUntil: "networkidle" },
   );
-  dialog = page.locator('[role="dialog"][aria-modal="true"]');
+  dialog = detailPanel(page);
   await dialog.waitFor();
   assert.ok((await dialog.innerText()).includes(legacy.label));
   await dialog.getByRole("button", { name: "Close fund details" }).click();
   await dialog.waitFor({ state: "detached" });
-  await page.getByRole("slider").first().focus();
-  await page.getByRole("slider").first().press("Home");
+  assert.equal(await chooseEarliestYear(yearSlider), "2017");
   await page
     .getByText("Separately reported entities: data is unavailable for 2017.")
     .waitFor();
@@ -785,9 +771,7 @@ try {
       .count(),
     0,
   );
-  const historyYear = page.getByRole("slider").first();
-  await historyYear.press("ArrowRight");
-  await historyYear.press("ArrowRight");
+  await chooseYear(yearSlider, "2019");
   await page
     .getByText("Separately reported entities: data is unavailable for 2019.")
     .waitFor();
@@ -797,9 +781,7 @@ try {
       .count(),
     0,
   );
-  await historyYear.press("ArrowRight");
-  await historyYear.press("ArrowRight");
-  await historyYear.press("ArrowRight");
+  await chooseYear(yearSlider, "2022");
   await page
     .getByText("Separately reported entities: data is unavailable for 2022.")
     .waitFor();
@@ -813,9 +795,7 @@ try {
     "Legacy fund deep links work; 2019–2022 are unavailable without ARWO substitution",
   );
   await selectSource("all");
-  await page.getByRole("slider").first().focus();
-  await page.getByRole("slider").first().press("End");
-  await page.getByRole("slider").first().press("ArrowLeft");
+  await chooseYear(yearSlider, "2024");
   await page
     .getByRole("button", { name: "Environment Fund segment", exact: true })
     .waitFor();

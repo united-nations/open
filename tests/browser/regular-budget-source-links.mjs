@@ -21,9 +21,12 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1100 },
   });
-  await page.goto(`${portalUrl}/secretariat/programme-budget/contributors/`, {
-    waitUntil: "networkidle",
-  });
+  await page.goto(
+    `${portalUrl}/secretariat/programme-budget/contributors/?year=${year}`,
+    {
+      waitUntil: "networkidle",
+    },
+  );
   const tile = page.getByRole("button", { name: "Germany", exact: true });
   await tile.focus();
   const triggerId = await tile.getAttribute("id");
