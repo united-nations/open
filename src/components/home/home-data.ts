@@ -1,6 +1,6 @@
 /* Figures of the home versions, read from public/data at build time (server
- * only). Round-1 decision D13: UN System expenditure (Accounts) 2024,
- * and UN Secretariat expenditure 2024.
+ * only). UN System expenditure (Accounts) 2025,
+ * and UN Secretariat expenditure 2025, the default year of the data pages.
  *
  * The CEB total for the UN System contains the Secretariat. The two
  * totals are separate figures, each with its own source; they are never
@@ -11,7 +11,7 @@ import manifest from "../../../public/data/manifest.json";
 import { cebFrom } from "@/lib/sources/cebSrc";
 
 /** The year of the two expenditure figures (D13). */
-export const HOME_FIGURE_YEAR = 2024;
+export const HOME_FIGURE_YEAR = 2025;
 
 function readData<T>(file: string): T {
   return JSON.parse(
