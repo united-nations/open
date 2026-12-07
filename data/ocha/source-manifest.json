@@ -1,0 +1,42 @@
+{
+  "publisher": "OCHA Pooled Funds Data Hub",
+  "landingPage": "https://pfdata.unocha.org/",
+  "downloadLinksSource": "https://pfdata.unocha.org/assets/js/buttons.js",
+  "sources": [
+    {
+      "file": "sector-allocations.csv",
+      "url": "https://pfbi-webjob-contribution-prod-g7b3h4b9ftfahnbk.eastus2-01.azurewebsites.net/download/loadAllocations/pfmb_allocations.csv",
+      "retrievedAt": "2026-11-26T00:21:55.674636+00:00",
+      "sha256": "93ec545af3bb4ec42868acda679339a34373df43e5cde7bb9e59c6da697d0fe9",
+      "bytes": 3641089
+    },
+    {
+      "file": "project-details.csv",
+      "url": "https://pfbi-webjob-contribution-prod-g7b3h4b9ftfahnbk.eastus2-01.azurewebsites.net/download/loadAllocations/full_pfmb_allocations.csv",
+      "retrievedAt": "2026-11-26T00:21:55.965946+00:00",
+      "sha256": "7d3b09bd6801195494d3a8160abf28184eb2f399320238dab14ebdc249f5cc95",
+      "bytes": 10719027
+    },
+    {
+      "file": "contributions.csv",
+      "url": "https://pfbi-webjob-contribution-prod-g7b3h4b9ftfahnbk.eastus2-01.azurewebsites.net/download/loadContribution/pfmb_contributions.csv",
+      "retrievedAt": "2026-11-26T00:21:55.480253+00:00",
+      "sha256": "cd0495783bd0b3130ec63ff12deceddd1091940c97222e261e8e074885a7e379",
+      "bytes": 1373584
+    },
+    {
+      "file": "allocation-controls.csv",
+      "url": "https://pfbi-webjob-contribution-prod-g7b3h4b9ftfahnbk.eastus2-01.azurewebsites.net/download/loadAllocations/sectorSummarybyOrg.csv",
+      "retrievedAt": "2026-11-26T00:21:55.345941+00:00",
+      "sha256": "95d699a9a29f3fbeca6d3699a444a7701ff889552b7b59f5de52e0928be22b91",
+      "bytes": 1269672
+    },
+    {
+      "file": "contribution-controls.csv",
+      "url": "https://pfbi-webjob-contribution-prod-g7b3h4b9ftfahnbk.eastus2-01.azurewebsites.net/download/loadContributionByCERFCBPFAll/contributionbycerfcbpfAll.csv",
+      "retrievedAt": "2026-11-26T00:21:54.948885+00:00",
+      "sha256": "e9fd8fd8c72bf8f17e38f8f81bbc8fc502dd65d756df644b5588871d9e37b70e",
+      "bytes": 212810
+    }
+  ]
+}

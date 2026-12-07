@@ -22,7 +22,7 @@ try {
   if (enabled) {
     assert.match(
       await card.innerText(),
-      /Contributors and recipients across the Multi-Partner Trust Fund Office portfolio/,
+      /Contributors and recipients across the Multi-Partner Trust Fund Office and OCHA portfolios/,
     );
     assert.equal(
       await card.locator('svg[viewBox^="0 0 320"]').count(),

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeading } from "@/components/PageHeading";
 import { PageBody } from "@/components/PageBody";
@@ -54,12 +55,12 @@ export default async function PooledFundsPage() {
       </PageBody>
       <PageBody className="pt-0">
         <p className="text-sm text-gray-600">
-          For humanitarian pooled funding, explore OCHA’s{" "}
-          <a className="underline" href="https://pfdata.unocha.org/">
-            CERF and Country-based Pooled Funds Data Hub
-          </a>
-          . Coverage and reporting periods differ from the MPTF Office
-          portfolio.
+          For humanitarian pooled funding, explore the{" "}
+          <Link className="underline" href="/system/pooled-funds/ocha/">
+            OCHA humanitarian funds
+          </Link>
+          . Some funds appear in both portfolios; their totals must not be added
+          together.
         </p>
       </PageBody>
       <PooledFundsMethodologyLink />

@@ -14,6 +14,11 @@ export const SYSTEM_CONTRIBUTOR_NAV = [
   { href: SYSTEM_ASSESSMENTS_PATH, label: "Assessed Contributions" },
 ] as const satisfies readonly SectionNavItem[];
 
+export const SYSTEM_POOLED_FUNDS_NAV = [
+  { href: "/system/pooled-funds", label: "MPTF Office" },
+  { href: "/system/pooled-funds/ocha", label: "OCHA humanitarian funds" },
+] as const satisfies readonly SectionNavItem[];
+
 export const SYSTEM_NAV = [
   {
     href: "/system/organizations",
@@ -28,7 +33,11 @@ export const SYSTEM_NAV = [
   { href: "/system/locations", label: "Locations" },
   { href: "/system/functions", label: "Functions" },
   { href: "/system/goals", label: "Goals" },
-  { href: "/system/pooled-funds", label: "Pooled Funds" },
+  {
+    href: "/system/pooled-funds",
+    label: "Pooled Funds",
+    aliases: ["/system/pooled-funds/ocha"],
+  },
 ] as const satisfies readonly SectionNavItem[];
 
 export const SECRETARIAT_NAV = [

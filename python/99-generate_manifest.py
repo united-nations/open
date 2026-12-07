@@ -11,6 +11,7 @@ def detect_years(pattern: str) -> list[int]:
 
 def generate_manifest():
     manifest = {
+        "ochaFunds": {"years": detect_years("ocha-funds"), "default": "latest"},
         "pooledFunds": {"years": detect_years("pooled-funds"), "default": "latest"},
         "personnel": {"years": detect_years("personnel"), "default": "latest"},
         "donors": {"years": detect_years("donors"), "default": "latest"},

@@ -373,6 +373,85 @@ export default function AboutPage() {
                 </div>
               </ExpandableCard>
             )}
+            {SHOW_POOLED_FUNDS && (
+              <ExpandableCard
+                id="ocha-pooled-funds-methodology"
+                title="Pooled funds — OCHA humanitarian funds"
+              >
+                <div className="space-y-3">
+                  <p>
+                    The{" "}
+                    <a className="underline" href="https://pfdata.unocha.org/">
+                      OCHA Pooled Funds Data Hub
+                    </a>{" "}
+                    supplies official downloadable contribution, sector
+                    allocation and project datasets for the Central Emergency
+                    Response Fund (CERF) and country-based and regional pooled
+                    funds (CBPFs). These include allocations to UN agencies,
+                    international and national NGOs, and other partners.
+                  </p>
+                  <p>
+                    Coverage is 2019–2025, the closed years for which both
+                    portfolios are checked against the Data Hub’s financial
+                    totals. Current and future years are excluded. Earlier years
+                    are not offered in this combined view. Amounts are nominal
+                    US dollars. Paid contributions and outstanding pledges use
+                    the source fiscal year; allocations use the source
+                    allocation year. Allocations are not expenditure or proof of
+                    cash transfer. Contributions and allocations in a year need
+                    not match.
+                  </p>
+                  <p>
+                    Sector allocation amounts determine all allocation totals,
+                    including recipient and project breakdowns. Project
+                    descriptions and recipient identities enrich these amounts;
+                    missing details remain visible as unspecified. Separately
+                    reported project budgets can differ from sector allocations
+                    and do not replace them. The Data Hub’s contribution charts
+                    truncate amounts to whole dollars; the contribution
+                    downloads retain cents. Signed adjustments, including
+                    negative pledges, are preserved.
+                  </p>
+                  <p>
+                    CERF is one global fund: country names in its allocation
+                    data are destinations, not separate funds. Regional
+                    contribution envelopes remain separate from their country
+                    allocation envelopes; their contributions are not
+                    apportioned to countries. Explicit equivalents reconcile
+                    fund labels across OCHA downloads, while older country funds
+                    remain separate from newer regional envelopes. Missing
+                    fund-year measures remain unavailable.
+                  </p>
+                  <p>
+                    Contributor and organization links use established portal
+                    identities with matching CEB coverage in the same year.
+                    Source contributor and recipient categories are retained;
+                    NGO and generic recipient buckets are not recast as UN
+                    organizations. Contributions do not establish
+                    donor-to-project funding flows.
+                  </p>
+                  <p>
+                    Several humanitarian funds also appear in the Multi-Partner
+                    Trust Fund Office portfolio. OCHA allocations, MPTF Office
+                    deposits and transfers, and CEB recognized revenue describe
+                    different stages of potentially overlapping financing. These
+                    totals must not be added together or added to Secretariat
+                    figures. No trust-fund account reconciliation is applied.
+                  </p>
+                  <p>
+                    <Link
+                      className="underline"
+                      href="/system/pooled-funds/ocha/"
+                    >
+                      Explore OCHA humanitarian funds
+                    </Link>{" "}
+                    or use the Data Hub’s CSV downloads for the original
+                    observations. Source URLs, retrieval dates, hashes and
+                    annual financial checks are retained with each import.
+                  </p>
+                </div>
+              </ExpandableCard>
+            )}
             {SHOW_UNINFO && (
               <section aria-labelledby="uninfo-methodology">
                 <ExpandableCard

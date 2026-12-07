@@ -25,6 +25,7 @@ const portalChecks = [
   "locations-bubbles",
   "system-functions",
   "pooled-funds",
+  "ocha-funds",
   "function-geography",
   "routes-and-financials",
   "uninfo-funding",
