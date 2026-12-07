@@ -2,35 +2,35 @@ import type { CSSProperties } from "react";
 import { HomeChartCards } from "@/components/HomeChartCards";
 import { HomeSearchField } from "@/components/search/SearchTriggers";
 import { visibleSecretariatNav, visibleSystemNav } from "@/lib/navigation";
-import { HeadlineFigure, figureSpecs } from "./HomeFigures";
+import { HomeFacts, boxFacts } from "./HomeFigures";
 import { HomeQuestions } from "./HomeQuestions";
 import type { HomeData } from "./home-data";
 
 /**
  * The home page of the portal profiles. Order of attention: title and
  * introduction, then search, then the two boxes (UN System, UN Secretariat),
- * then the quieter questions and further resources. Each box has one figure
- * (light weight, so it does not compete with the title) and the cards of
- * its pages. The two figures come from different sources and are never
- * added.
+ * then the quieter questions and further resources. Each box has its title,
+ * one muted line on what it covers, a row of equal facts (money and size)
+ * and the cards of its pages. The two money figures come from different
+ * sources and are never added.
  */
 export function PortalHome({ data }: { data: HomeData }) {
-  const [systemFigure, secretariatFigure] = figureSpecs(data);
+  const facts = boxFacts(data);
   const sections = [
     {
       key: "system",
       title: "UN System",
-      description:
-        "Funds and programmes, specialized agencies, the UN Secretariat and other entities.",
-      figure: systemFigure,
+      scope:
+        "Funds and programmes, specialized agencies, the UN Secretariat and other entities",
+      facts: facts.system,
       links: visibleSystemNav(),
     },
     {
       key: "secretariat",
       title: "UN Secretariat",
-      description:
-        "Departments and offices, peacekeeping operations and special political missions.",
-      figure: secretariatFigure,
+      scope:
+        "Departments and offices, peacekeeping operations and special political missions",
+      facts: facts.secretariat,
       links: visibleSecretariatNav(),
     },
   ];
@@ -66,11 +66,11 @@ export function PortalHome({ data }: { data: HomeData }) {
                 {section.title}
               </h2>
               <p className="mt-1 text-sm leading-6 text-gray-600">
-                {section.description}
+                {section.scope}
               </p>
-              <dl className="mt-5">
-                <HeadlineFigure spec={section.figure} />
-              </dl>
+              <div className="mt-5">
+                <HomeFacts facts={section.facts} />
+              </div>
             </div>
             <HomeChartCards links={section.links} />
           </section>

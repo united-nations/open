@@ -29,7 +29,7 @@ export interface HomeFigure {
 
 export interface HomeData {
   system: HomeFigure & { organizations: number };
-  secretariat: HomeFigure;
+  secretariat: HomeFigure & { entities: number };
 }
 
 export function homeData(): HomeData {
@@ -42,9 +42,10 @@ export function homeData(): HomeData {
   const spending = readData<{ entity: string; amount: number }[]>(
     `entity-spending-${year}.json`,
   );
-  const overview = readData<{ meta: { year: number; total: number } }>(
-    `secretariat-overview-${year}.json`,
-  );
+  const overview = readData<{
+    meta: { year: number; total: number };
+    entities: { group: string }[];
+  }>(`secretariat-overview-${year}.json`);
   if (overview.meta.year !== year)
     throw new Error(`Home: secretariat-overview-${year}.json has another year`);
 
@@ -55,6 +56,15 @@ export function homeData(): HomeData {
   ).length;
   if (organizations !== spending.length - 1)
     throw new Error(`Home: no "Peacekeeping Operations" row in ${year}`);
+
+  // Cost pools ("Staff Assessment", "Peacebuilding Fund", "Unallocated to
+  // an entity" …) are rows of the overview, not entities.
+  const COST_POOLS = new Set(["common", "unallocated"]);
+  const entities = overview.entities.filter(
+    (entity) => !COST_POOLS.has(entity.group),
+  ).length;
+  if (entities === 0)
+    throw new Error(`Home: no Secretariat entities in ${year}`);
 
   return {
     system: {
@@ -67,6 +77,7 @@ export function homeData(): HomeData {
     secretariat: {
       value: overview.meta.total,
       year,
+      entities,
       from: `secretariat-overview-${year}.json · meta.total`,
       note: "Annual report data, all funding sources; part of the UN System figure",
     },
