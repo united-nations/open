@@ -1,4 +1,6 @@
 "use client";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
@@ -57,8 +59,8 @@ function statusCount(
   return data.meta.not_paid_in_full_count;
 }
 
-function matchesContributor(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
+function inSelectedRegions(name: string, regions: readonly string[]) {
+  return inRegions(regions, memberStateRegion(name));
 }
 
 function ContributorTooltip({
@@ -116,7 +118,7 @@ export function RegularBudgetContributorsTreemap() {
   const selectedYear = useGlobalYear();
   const hasYear = years.years.includes(selectedYear);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [regions, setRegions] = useState<string[]>([]);
   const [loadedData, setLoadedData] =
     useState<RegularBudgetContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
@@ -134,7 +136,7 @@ export function RegularBudgetContributorsTreemap() {
   const matchingAssessments = (data?.contributors ?? []).filter(
     (item) =>
       !hiddenGroups.includes(item.payment_status) &&
-      matchesContributor(item.name, searchQuery),
+      inSelectedRegions(item.name, regions),
   );
   const matchingTotal = matchingAssessments.reduce(
     (sum, item) => sum + item.assessment_amount,
@@ -142,7 +144,7 @@ export function RegularBudgetContributorsTreemap() {
   );
   const printedTotal = data?.meta.assessment_source_control;
   const hasPrintedTotal =
-    !searchQuery.trim() &&
+    !regions.length &&
     !hiddenGroups.length &&
     printedTotal?.amount === matchingTotal;
   const error = loadError?.year === selectedYear ? loadError.message : null;
@@ -189,6 +191,7 @@ export function RegularBudgetContributorsTreemap() {
         .filter(
           (contributor) =>
             contributor.payment_status === status &&
+            inSelectedRegions(contributor.name, regions) &&
             Number.isFinite(contributor.assessment_amount) &&
             contributor.assessment_amount > 0,
         )
@@ -218,7 +221,7 @@ export function RegularBudgetContributorsTreemap() {
       RegularBudgetContributor,
       never
     >[];
-  }, [data, setPending]);
+  }, [data, regions, setPending]);
 
   return (
     <div
@@ -286,22 +289,23 @@ export function RegularBudgetContributorsTreemap() {
                   .filter(
                     (item) =>
                       item.payment_status === row.key &&
-                      matchesContributor(item.name, searchQuery),
+                      inSelectedRegions(item.name, regions),
                   )
                   .reduce((sum, item) => sum + item.assessment_amount, 0),
               }))}
-            search={{
-              value: searchQuery,
-              onChange: setSearchQuery,
-              label: "Search Member States",
-              placeholder: "Search Member States...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, query) =>
-                matchesContributor(leafLabel, query),
-            }}
+            searchAccessory={
+              <RegionFilter
+                options={regionOptions(
+                  data.contributors.map((item) => memberStateRegion(item.name)),
+                )}
+                selected={regions}
+                onChange={setRegions}
+              />
+            }
             summaries={[
               {
                 key: "net",
-                label: searchQuery ? "Matching total" : "Total",
+                label: regions.length ? "Total in selected regions" : "Total",
                 value: (
                   <Tooltip
                     interactive
@@ -336,7 +340,7 @@ export function RegularBudgetContributorsTreemap() {
                         "contributor-rows",
                         "regular-budget",
                         data.meta.year,
-                        searchQuery,
+                        regions.join("+"),
                         hiddenGroups.join("+"),
                       )}
                       from={`regular-budget-contributors-${data.meta.year}.json · contributors[].assessment_amount (sum)`}
@@ -352,7 +356,7 @@ export function RegularBudgetContributorsTreemap() {
                               data,
                             ),
                           })),
-                          !searchQuery.trim() && !hiddenGroups.length
+                          !regions.length && !hiddenGroups.length
                             ? {
                                 value: data.meta.assessment_total,
                                 from: `regular-budget-contributors-${data.meta.year}.json · meta.assessment_total`,
@@ -391,7 +395,7 @@ export function RegularBudgetContributorsTreemap() {
             emptyContent={
               <div className="flex h-full items-center justify-center">
                 <p className="text-sm text-gray-500">
-                  No Member States match the selected statuses and search.
+                  No Member States match the selected statuses and regions.
                 </p>
               </div>
             }

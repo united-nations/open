@@ -34,7 +34,12 @@ import {
   replaceToSidebar,
   clearSidebarHash,
 } from "@/hooks/useDeepLink";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
+import {
+  OrganizationHierarchySelect,
+  organizationHierarchyGroups,
+} from "@/components/OrganizationHierarchySelect";
+import { loadStaticData } from "@/lib/data";
+import type { Entity } from "@/types";
 import {
   Tooltip,
   TooltipContent,
@@ -184,7 +189,11 @@ export default function SDGsGrid({
   const [expensesData, setExpensesData] = useState<SDGExpensesData | null>(
     null,
   );
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  // "all", "group:<system grouping>" or one organization.
+  const [organization, setOrganization] = useState("all");
+  const [entityMetadata, setEntityMetadata] = useState<Entity[] | null>(null);
+  const [metadataError, setMetadataError] = useState<Error | null>(null);
+  if (metadataError) throw metadataError;
   const [loadedYear, setLoadedYear] = useState<number | null>(null);
   const selectedYear = useGlobalYear();
   const hasYearData = SDG_YEARS.includes(selectedYear);
@@ -267,27 +276,55 @@ export default function SDGsGrid({
     };
   }, [hasYearData, selectedYear]);
 
-  const searchTerm = searchQuery.toLowerCase().trim();
+  useEffect(() => {
+    let active = true;
+    loadStaticData<Entity[]>("entities.json").then(
+      (entities) => {
+        if (active) setEntityMetadata(entities);
+      },
+      (error: unknown) => {
+        if (active)
+          setMetadataError(
+            new Error("Organization data could not be loaded", {
+              cause: error,
+            }),
+          );
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const matchesSDG = (sdgNumber: number): boolean => {
-    if (!searchTerm) return true;
-    if (sdgNumber.toString().includes(searchTerm)) return true;
-    const shortTitle = getSDGLabel(sdgNumber);
-    return shortTitle?.toLowerCase().includes(searchTerm) ?? false;
-  };
+  // The organizations of the year, grouped as on the other UN System pages.
+  const organizationGroups =
+    expensesData && entityMetadata
+      ? organizationHierarchyGroups(
+          Object.values(expensesData).flatMap((goal) =>
+            Object.keys(goal?.entities ?? {}),
+          ),
+          entityMetadata,
+        )
+      : [];
+  const filterGroup = organizationGroups.find(
+    (group) => group.id === organization,
+  );
+  const filtering = organization !== "all";
+  const inFilter = (entity: string) =>
+    !filtering ||
+    entity === organization ||
+    Boolean(filterGroup?.children.includes(entity));
 
   const filterEntities = (entities: {
     [entity: string]: number;
-  }): { [entity: string]: number } => {
-    if (!searchTerm) return entities;
-    return Object.fromEntries(
-      Object.entries(entities).filter(([entity]) =>
-        entity.toLowerCase().includes(searchTerm),
-      ),
-    );
-  };
+  }): { [entity: string]: number } =>
+    filtering
+      ? Object.fromEntries(
+          Object.entries(entities).filter(([entity]) => inFilter(entity)),
+        )
+      : entities;
 
-  // Build filtered SDG data
+  // Each goal; with an organization filter, only its expenditure.
   const filteredSDGData: {
     sdgNumber: number;
     total: number;
@@ -297,8 +334,7 @@ export default function SDGsGrid({
     for (const i of [...Array.from({ length: 17 }, (_, n) => n + 1), 0, -1]) {
       const data = expensesData[getSDGKey(i)];
       if (!data) continue;
-      const sdgMatches = matchesSDG(i);
-      if (sdgMatches) {
+      if (!filtering) {
         filteredSDGData.push({
           sdgNumber: i,
           total: data.total,
@@ -325,18 +361,18 @@ export default function SDGsGrid({
   const sdgDataYear = loadedYear ?? selectedYear;
   const sdgTotalValue = (
     <SrcAggregate
-      partsId={partsId("ceb-sdgs", "total", sdgDataYear, searchQuery)}
+      partsId={partsId("ceb-sdgs", "total", sdgDataYear, organization)}
       from={cebFrom("sdg-expenses", sdgDataYear, "[goal].total (sum)")}
       build={() =>
         cebAggregate(
           "sdg-expenses",
           sdgDataYear,
-          `Expenditure ${sdgDataYear} by goal${searchQuery ? ` matching "${searchQuery}"` : ""}`,
+          `Expenditure ${sdgDataYear} by goal${filtering ? ` (organizations: ${organization})` : ""}`,
           sdgTotal,
           filteredSDGData.map((item) => [
             getSDGKey(item.sdgNumber),
             item.total,
-            `[${JSON.stringify(getSDGKey(item.sdgNumber))}].${searchQuery ? "entities (matching, sum)" : "total"}`,
+            `[${JSON.stringify(getSDGKey(item.sdgNumber))}].${filtering ? `entities (filtered: ${organization}, sum)` : "total"}`,
           ]),
         )
       }
@@ -435,6 +471,15 @@ export default function SDGsGrid({
     />
   );
 
+  const organizationControl = (
+    <OrganizationHierarchySelect
+      groups={organizationGroups}
+      selected={organization}
+      onChange={setOrganization}
+      allLabel="All organizations"
+    />
+  );
+
   const modal = selectedSDG && (
     <SDGModal
       key={selectedSDG.number}
@@ -470,18 +515,11 @@ export default function SDGsGrid({
         <div className="mb-3">
           <ChartHeader
             controls={viewControl}
-            search={
-              <ChartSearchInput
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder="Search by SDG or entity..."
-                label="Search by SDG or entity"
-              />
-            }
+            search={organizationControl}
             summaries={[
               {
                 key: "total",
-                label: searchQuery ? "Matching total" : "Total",
+                label: "Total",
                 value: sdgTotalValue,
               },
             ]}
@@ -492,7 +530,7 @@ export default function SDGsGrid({
           className={`flex w-full items-center justify-center bg-gray-100 ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
         >
           <p className="text-lg text-gray-500">
-            No SDGs match the search criteria
+            No goal expenditure for this selection
           </p>
         </div>
       </>
@@ -506,18 +544,11 @@ export default function SDGsGrid({
         header={
           <ChartHeader
             controls={viewControl}
-            search={
-              <ChartSearchInput
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder="Search by SDG or entity..."
-                label="Search by SDG or entity"
-              />
-            }
+            search={organizationControl}
             summaries={[
               {
                 key: "total",
-                label: searchQuery ? "Matching total" : "Total",
+                label: "Total",
                 value: sdgTotalValue,
               },
             ]}

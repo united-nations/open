@@ -20,7 +20,6 @@ export function PooledFundsOverview() {
   const { value: data, error } = usePooledFunds();
   const year = useGlobalYear();
   const [metric, setMetric] = useState<PooledFundMetric>("deposits");
-  const [search, setSearch] = useState("");
   const [typology, setTypology] = useState("all");
   const [pending, setPending] = useDeepLink({
     hashPrefix: "fund",
@@ -64,8 +63,6 @@ export function PooledFundsOverview() {
           data={data}
           annual={annual}
           metric={metric}
-          search={search}
-          onSearch={setSearch}
           typology={typology}
           onTypology={setTypology}
           onFund={(id) => navigateToSidebar("fund", id)}

@@ -37,8 +37,8 @@ export function LocationStaffMap({
   active,
   controls,
   view,
-  query,
-  onQueryChange,
+  regions,
+  onRegionsChange,
   metadata,
   organization,
   onOrganizationChange,
@@ -46,8 +46,8 @@ export function LocationStaffMap({
   active: boolean;
   controls: ReactNode;
   view: LocationView;
-  query: string;
-  onQueryChange: (value: string) => void;
+  regions: string[];
+  onRegionsChange: (regions: string[]) => void;
   metadata: Entity[] | null;
   organization: string;
   onOrganizationChange: (value: string) => void;
@@ -151,8 +151,8 @@ export function LocationStaffMap({
           org={organization}
           controls={controls}
           view={view}
-          query={query}
-          onQueryChange={onQueryChange}
+          regions={regions}
+          onRegionsChange={onRegionsChange}
           organizationCodes={organizationCodes}
           organizationControl={organizationControl}
           onOpen={(key) => {

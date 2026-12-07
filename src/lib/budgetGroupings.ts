@@ -96,22 +96,6 @@ export const ENTITY_RELATIONSHIP_NOTES: Record<string, string> =
   secretariatTaxonomies.entity_relationship_notes;
 
 /** Everything a tile can be searched by, including names it does not display. */
-export function unitSearchText(
-  unit: BudgetNode,
-  section: BudgetNode | undefined,
-): string {
-  return [
-    unit.label,
-    unit.code,
-    unit.entity?.name,
-    unit.entity?.acronym,
-    section?.label,
-    section?.code,
-  ]
-    .filter(Boolean)
-    .join(" ");
-}
-
 /** The three peacekeeping cost classes, in the order the fascicles print them. */
 const costClassVisuals: Record<
   string,

@@ -245,7 +245,6 @@ export function XBContributorPanel({
 }) {
   const [data, setData] = useState<XBContributorsData | null>(null);
   const [error, setError] = useState(false);
-  const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   useEffect(() => {
@@ -282,12 +281,7 @@ export function XBContributorPanel({
   useEffect(() => {
     onSourceSeriesChange?.(series ?? null);
   }, [onSourceSeriesChange, series]);
-  const rows =
-    series?.rows.filter(
-      (row) =>
-        row.amount !== 0 &&
-        row.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
-    ) ?? [];
+  const rows = series?.rows.filter((row) => row.amount !== 0) ?? [];
   const maximum = Math.max(0, ...rows.map((row) => row.amount));
   if (!data)
     return (
@@ -382,12 +376,6 @@ export function XBContributorPanel({
               showLeafValues
               plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
               formatValue={formatBudget}
-              search={{
-                value: query,
-                onChange: setQuery,
-                label: "Search contributors",
-                placeholder: "Search contributors...",
-              }}
               rows={[
                 {
                   key: "contributors",
@@ -407,11 +395,9 @@ export function XBContributorPanel({
               summaries={[
                 {
                   key: "listed",
-                  label: query
-                    ? "Matching contributor amounts"
-                    : isUNODC
-                      ? "Total pledged contributions"
-                      : "Listed contributor amounts",
+                  label: isUNODC
+                    ? "Total pledged contributions"
+                    : "Listed contributor amounts",
                   value: formatBudget(
                     rows.reduce((total, row) => total + row.amount, 0),
                   ),
@@ -434,7 +420,7 @@ export function XBContributorPanel({
               interactiveTooltip
               emptyContent={
                 <p className="p-4 text-sm text-gray-500">
-                  No positive contributor amounts match the search.
+                  No positive contributor amounts are reported.
                 </p>
               }
             />

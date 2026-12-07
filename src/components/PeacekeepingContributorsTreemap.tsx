@@ -1,4 +1,6 @@
 "use client";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
@@ -39,8 +41,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const currency = sharedFormatBudget;
 
-function matchesQuery(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
+function inSelectedRegions(name: string, regions: readonly string[]) {
+  return inRegions(regions, memberStateRegion(name));
 }
 
 function ContributorTooltip({
@@ -90,7 +92,7 @@ export function PeacekeepingContributorsTreemap() {
   const calendarYear = useGlobalYear();
   const year = peacekeepingKey(calendarYear);
   const hasYear = years.years.includes(year);
-  const [query, setQuery] = useState("");
+  const [regions, setRegions] = useState<string[]>([]);
   const [data, setData] = useState<PeacekeepingContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
     year: number;
@@ -146,9 +148,11 @@ export function PeacekeepingContributorsTreemap() {
   const positiveContributors = useMemo(
     () =>
       current?.contributors.filter(
-        (contributor) => contributor.net_assessment > 0,
+        (contributor) =>
+          contributor.net_assessment > 0 &&
+          inSelectedRegions(contributor.name, regions),
       ) ?? [],
-    [current],
+    [current, regions],
   );
   const rows = useMemo(
     () => [
@@ -190,11 +194,12 @@ export function PeacekeepingContributorsTreemap() {
     [open, positiveContributors],
   );
   const signedContributors = (current?.contributors ?? []).filter((item) =>
-    matchesQuery(item.name, query),
+    inSelectedRegions(item.name, regions),
   );
-  const visibleTotal = signedContributors
-    .filter((contributor) => matchesQuery(contributor.name, query))
-    .reduce((sum, contributor) => sum + contributor.net_assessment, 0);
+  const visibleTotal = signedContributors.reduce(
+    (sum, contributor) => sum + contributor.net_assessment,
+    0,
+  );
 
   const panel = openName && (
     <PeacekeepingContributorSidebar
@@ -241,18 +246,23 @@ export function PeacekeepingContributorsTreemap() {
             showRowLabels={false}
             selectedId={openName}
             rows={rows.map((row) => ({ ...row, value: visibleTotal }))}
-            search={{
-              value: query,
-              onChange: setQuery,
-              label: "Search Member States",
-              placeholder: "Search Member States...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, needle) =>
-                matchesQuery(leafLabel, needle),
-            }}
+            searchAccessory={
+              <RegionFilter
+                options={regionOptions(
+                  current.contributors.map((item) =>
+                    memberStateRegion(item.name),
+                  ),
+                )}
+                selected={regions}
+                onChange={setRegions}
+              />
+            }
             summaries={[
               {
                 key: "visible-total",
-                label: query ? "Matching total" : "Displayed total",
+                label: regions.length
+                  ? "Total in selected regions"
+                  : "Displayed total",
                 value: (
                   <Tooltip
                     interactive
@@ -261,8 +271,8 @@ export function PeacekeepingContributorsTreemap() {
                       <div className="space-y-2 text-start font-normal">
                         <p>
                           Calculated sum of signed net assessments
-                          {query
-                            ? " matching the current search"
+                          {regions.length
+                            ? " in the selected regions"
                             : " in this view"}
                           . Assessment sections are added and credits
                           subtracted; source pages show the component amounts.
@@ -286,7 +296,7 @@ export function PeacekeepingContributorsTreemap() {
                         "contributor-rows",
                         "peacekeeping",
                         current.meta.cycle_year,
-                        query,
+                        regions.join("+"),
                       )}
                       from={`peacekeeping-contributors-${current.meta.cycle_year}.json · contributors[].net_assessment (sum)`}
                       build={() =>
@@ -302,7 +312,7 @@ export function PeacekeepingContributorsTreemap() {
                               contributor.name,
                             ),
                           })),
-                          !query.trim()
+                          !regions.length
                             ? {
                                 value: current.meta.total_net_assessment,
                                 from: `peacekeeping-contributors-${current.meta.cycle_year}.json · meta.total_net_assessment`,
@@ -327,7 +337,7 @@ export function PeacekeepingContributorsTreemap() {
             )}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                No contributors match your search.
+                No contributors in the selected regions.
               </div>
             }
           />

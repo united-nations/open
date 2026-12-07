@@ -1,7 +1,6 @@
 "use client";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 
-import { useState } from "react";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
@@ -26,7 +25,6 @@ type PersonnelTile = {
   org: string;
   entity?: string;
   count: number;
-  search: string;
 };
 export function PersonnelTreemap({
   data,
@@ -41,7 +39,6 @@ export function PersonnelTreemap({
   onOpenEntity: (entity: string) => void;
   controls?: React.ReactNode;
 }) {
-  const [query, setQuery] = useState("");
   const personnelLink = usePanelHashValue("personnel");
   const organizations = data.organizations;
   const available = organizations.length > 0;
@@ -66,7 +63,6 @@ export function PersonnelTreemap({
           org: item.org,
           entity: child.entity,
           count: child.count,
-          search: `${child.entity} ${item.org}`,
         });
       }
     } else {
@@ -75,12 +71,9 @@ export function PersonnelTreemap({
         label: item.org,
         org: item.org,
         count: item.total,
-        search: `${item.org} ${meta.entity_long}`,
       });
     }
   }
-  const matches = (tile: PersonnelTile) =>
-    tile.search.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
   const rows: GroupedTreemapRow<string, string, PersonnelTile>[] = [
     ...groups.entries(),
   ]
@@ -125,9 +118,7 @@ export function PersonnelTreemap({
         ],
       };
     });
-  const matchingTotal = tiles
-    .filter(matches)
-    .reduce((sum, item) => sum + item.count, 0);
+  const total = tiles.reduce((sum, item) => sum + item.count, 0);
   const secretariat = organizations.find((item) => item.sourceOrg === "UN");
   // The panel lives in PersonnelDashboard; the URL says which tile is open.
   const [linkKind, linkKey] = personnelLink?.split("|") ?? [];
@@ -154,27 +145,11 @@ export function PersonnelTreemap({
         showLeafValues
         formatValue={formatPeople}
         formatAccessibleValue={(value) => `${formatPeople(value)} staff`}
-        search={{
-          value: query,
-          onChange: setQuery,
-          label: "Search organizations and UN entities",
-          placeholder: "Search organizations or entities…",
-          predicate: (label, _subgroup, _row, search) =>
-            tiles.some(
-              (tile) =>
-                tile.label === label &&
-                tile.search
-                  .toLocaleLowerCase()
-                  .includes(search.trim().toLocaleLowerCase()),
-            ),
-        }}
         summaries={[
           {
             key: "staff",
-            label: query.trim()
-              ? "Matching staff"
-              : `Staff at 31 December ${data.year}`,
-            value: available ? formatPeople(matchingTotal) : "Unavailable",
+            label: `Staff at 31 December ${data.year}`,
+            value: available ? formatPeople(total) : "Unavailable",
           },
         ]}
         emptyContent={
@@ -184,9 +159,7 @@ export function PersonnelTreemap({
           >
             {!available
               ? `Personnel data is unavailable for ${data.year}.`
-              : query.trim()
-                ? "No organizations or UN entities match this search."
-                : "No staff are recorded for this selection."}
+              : "No staff are recorded for this selection."}
           </p>
         }
         renderTooltip={({ leaf, row }) => (
@@ -199,8 +172,8 @@ export function PersonnelTreemap({
               {
                 label: "Share of chart",
                 value:
-                  matchingTotal > 0
-                    ? formatPercent((100 * leaf.value) / matchingTotal)
+                  total > 0
+                    ? formatPercent((100 * leaf.value) / total)
                     : "Unavailable",
               },
             ]}

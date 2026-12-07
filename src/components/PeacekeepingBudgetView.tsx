@@ -11,7 +11,6 @@ import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { RankedDetailList } from "@/components/RankedDetailList";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 
@@ -432,7 +431,6 @@ export function PeacekeepingBudgetView() {
       : null;
   const [view, setView] = useState("map");
   const showMap = view === "map";
-  const [query, setQuery] = useState("");
   const [hiddenKinds, setHiddenKinds] = useState<PointKind[]>([]);
   const [mapTooltip, setMapTooltip] = useState<{
     mission: MissionRow;
@@ -541,15 +539,8 @@ export function PeacekeepingBudgetView() {
   const panelData = hasData && !waitingForData && !error ? current : null;
 
   const visibleRows = useMemo(
-    () =>
-      rows.filter(
-        (row) =>
-          !hiddenKinds.includes(row.kind) &&
-          `${row.code} ${row.name}`
-            .toLocaleLowerCase()
-            .includes(query.trim().toLocaleLowerCase()),
-      ),
-    [rows, hiddenKinds, query],
+    () => rows.filter((row) => !hiddenKinds.includes(row.kind)),
+    [rows, hiddenKinds],
   );
   const missionFilters = (
     [...GEOGRAPHIC_KINDS, "support_account"] as const
@@ -681,21 +672,13 @@ export function PeacekeepingBudgetView() {
                   }}
                 />
               }
-              search={
-                <ChartSearchInput
-                  value={query}
-                  onChange={setQuery}
-                  placeholder="Search peacekeeping budget..."
-                  label="Search peacekeeping budget"
-                />
-              }
               summaries={[
                 {
                   key: "total",
                   label:
                     waitingForData && current
                       ? `${metricLabel} · ${cycleLabel(peacekeepingCalendarYear(current.meta.year))}`
-                      : query || hiddenKinds.length
+                      : hiddenKinds.length
                         ? `Matching ${metricLabel.toLowerCase()}`
                         : metricLabel,
                   value: current ? (
@@ -712,7 +695,7 @@ export function PeacekeepingBudgetView() {
                           </p>
                           <p>
                             Sum of the peacekeeping accounts
-                            {query || hiddenKinds.length
+                            {hiddenKinds.length
                               ? " matching the current filters"
                               : " in this view"}
                             . The source pages show the individual amounts.
@@ -751,7 +734,6 @@ export function PeacekeepingBudgetView() {
                           "pko-view",
                           metric,
                           current.meta.fiscalYear,
-                          query,
                           hiddenKinds.join("+"),
                         )}
                         from={`budget-pko-${metric} ${current.meta.fiscalYear} · sum of the shown accounts`}

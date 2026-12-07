@@ -16,9 +16,9 @@ sources:
   - { label: "CEB Financial Statistics", url: "https://unsceb.org/financial-statistics" }
 uses: [ceb-revenue-not-cash, ceb-assessments-vs-revenue]
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-07
 status: current
 ---
-The Contributors page shows what UN System organizations recorded from each government in a year, assessed and voluntary, for all reporting organizations together. Search for the country and open its panel.
+The Contributors page shows what UN System organizations recorded from each government in a year, assessed and voluntary, for all reporting organizations together. Use the search at the top of the page to open the country’s panel.
 
 This total already includes the regular-budget and peacekeeping assessments, so do not add the Secretariat contributor pages to it. It is revenue that the organizations recorded, not cash paid in the year; the Assessed Contributions page shows payments of assessed contributions.

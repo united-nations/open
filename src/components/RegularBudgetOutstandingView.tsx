@@ -8,7 +8,8 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
-import { SearchInput } from "@un-eosg/ui/components/search-input";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { TableHead } from "@un-eosg/ui/components/data-table";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { RankedDetailList } from "@/components/RankedDetailList";
@@ -62,7 +63,7 @@ export function RegularBudgetOutstandingView({
   const year = useGlobalYear();
   const hasYear = range.years.includes(year);
   const [view, setView] = useState("treemap");
-  const [query, setQuery] = useState("");
+  const [regions, setRegions] = useState<string[]>([]);
   const [selected, setSelected] = useState<Set<string>>(() => new Set(["all"]));
   const selectedCountries = [...selected].filter((name) => name !== "all");
   const vintageNames = useMemo(
@@ -106,9 +107,7 @@ export function RegularBudgetOutstandingView({
   const tableRows = useMemo(() => {
     if (!snapshot) return [];
     return snapshot.contributors
-      .filter((row) =>
-        row.name.toLowerCase().includes(query.trim().toLowerCase()),
-      )
+      .filter((row) => inRegions(regions, memberStateRegion(row.name)))
       .map((row) => {
         const change = outstandingChange(
           row.outstanding_amount,
@@ -143,7 +142,7 @@ export function RegularBudgetOutstandingView({
           a.name.localeCompare(b.name)
         );
       });
-  }, [snapshot, previous, assessments, year, query, sort]);
+  }, [snapshot, previous, assessments, year, regions, sort]);
   if (error)
     return (
       <section className="mt-12" role="alert">
@@ -288,17 +287,15 @@ export function RegularBudgetOutstandingView({
                   }).format(new Date(`${snapshot.meta.as_of}T00:00:00Z`))}
                 </span>
               </div>
-              <div className="w-full sm:w-56">
-                <SearchInput
-                  variant="border-bottom"
-                  aria-label="Search Member States"
-                  placeholder="Search Member States..."
-                  value={query}
-                  onChange={(event) => setQuery(event.currentTarget.value)}
-                  showClear
-                  onClear={() => setQuery("")}
-                />
-              </div>
+              <RegionFilter
+                options={regionOptions(
+                  snapshot.contributors.map((row) =>
+                    memberStateRegion(row.name),
+                  ),
+                )}
+                selected={regions}
+                onChange={setRegions}
+              />
               <dl
                 className="ml-auto flex items-center gap-6 text-right"
                 data-outstanding-summary
@@ -311,12 +308,12 @@ export function RegularBudgetOutstandingView({
                 </div>
                 <div>
                   <dt className="text-sm text-gray-600">
-                    {query.trim()
-                      ? "Matching outstanding balance"
+                    {regions.length
+                      ? "Outstanding in selected regions"
                       : "Reported total"}
                   </dt>
                   <dd className="text-2xl font-medium">
-                    {query.trim()
+                    {regions.length
                       ? money(
                           tableRows.reduce((sum, row) => sum + row.amount, 0),
                         )
@@ -367,8 +364,8 @@ export function RegularBudgetOutstandingView({
               }
               emptyContent={
                 <p className="p-6 text-sm text-gray-600">
-                  No positive outstanding balances match this search. Use the
-                  table to see zero balances.
+                  No positive outstanding balances in the selected regions. Use
+                  the table to see zero balances.
                 </p>
               }
             />
@@ -454,7 +451,7 @@ export function RegularBudgetOutstandingView({
               </table>
               {!tableRows.length && (
                 <p className="p-4 text-sm">
-                  No Member States match this search.
+                  No Member States in the selected regions.
                 </p>
               )}
             </div>

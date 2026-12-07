@@ -10,4 +10,4 @@ status: current
 ---
 Sources and checks behind the public answer `find-organization` (round 3 review, 6 December 2026):
 
-- Site behaviour: header search (OmniSearch), 'Search entities' in EntitiesTreemap.tsx, hash deep links.
+- Site behaviour: header search (OmniSearch, data views per result), hash deep links. Charts have no free-text search since 2026-12-07.

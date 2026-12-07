@@ -42,10 +42,6 @@ type ContributorTile = {
 
 const currency = sharedFormatBudget;
 
-function matchesQuery(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
-}
-
 function ContributorTooltip({
   context,
 }: {
@@ -89,7 +85,6 @@ export function TrustFundContributorsTreemap() {
   const year = useGlobalYear();
   const hasYear = years.years.includes(year);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
-  const [query, setQuery] = useState("");
   const [data, setData] = useState<TrustFundContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
     year: number;
@@ -198,9 +193,7 @@ export function TrustFundContributorsTreemap() {
       );
   }, [open, tiles]);
   const signedTiles = tiles.filter(
-    ({ contributor, flow }) =>
-      !hiddenGroups.includes(flow.group) &&
-      matchesQuery(contributor.name, query),
+    ({ flow }) => !hiddenGroups.includes(flow.group),
   );
   const visibleTotal = signedTiles.reduce(
     (sum, { flow }) => sum + flow.amount_usd,
@@ -278,19 +271,10 @@ export function TrustFundContributorsTreemap() {
                   .filter((item) => item.flow.group === row.key)
                   .reduce((sum, item) => sum + item.flow.amount_usd, 0),
               }))}
-            search={{
-              value: query,
-              onChange: setQuery,
-              label: "Search contributors",
-              placeholder: "Search contributors...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, needle) =>
-                matchesQuery(leafLabel, needle),
-            }}
             summaries={[
               {
                 key: "visible-total",
-                label:
-                  query || hiddenGroups.length ? "Matching total" : "Total",
+                label: hiddenGroups.length ? "Matching total" : "Total",
                 value: signedTiles.length ? (
                   <Tooltip
                     interactive
@@ -299,8 +283,8 @@ export function TrustFundContributorsTreemap() {
                       <div className="space-y-2 text-start font-normal">
                         <p>
                           Calculated sum of the signed contributor rows matching
-                          the selected categories and search. The source pages
-                          show the component amounts.
+                          the selected categories. The source pages show the
+                          component amounts.
                         </p>
                         <SourceReferenceLinks
                           references={signedTiles.flatMap(
@@ -315,7 +299,6 @@ export function TrustFundContributorsTreemap() {
                         "contributor-rows",
                         "trust-funds",
                         data.meta.year,
-                        query,
                         hiddenGroups.join("+"),
                       )}
                       from={`trust-fund-contributors-${data.meta.year}.json · contributors[].flows[].amount_usd (sum)`}
@@ -328,7 +311,7 @@ export function TrustFundContributorsTreemap() {
                             amount: flow.amount_usd,
                             references: flow.supportingSources ?? [],
                           })),
-                          !query.trim() && !hiddenGroups.length
+                          !hiddenGroups.length
                             ? {
                                 value: data.meta.contributor_total_usd,
                                 from: `trust-fund-contributors-${data.meta.year}.json · meta.contributor_total_usd`,
@@ -359,7 +342,7 @@ export function TrustFundContributorsTreemap() {
             )}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                No positive contributors match the selected groups and search.
+                No positive contributors match the selected groups.
               </div>
             }
           />

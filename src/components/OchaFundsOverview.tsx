@@ -20,7 +20,6 @@ export function OchaFundsOverview() {
   const { value: data, error } = useOchaFunds();
   const year = useGlobalYear();
   const [metric, setMetric] = useState<OchaMetric>("allocations");
-  const [search, setSearch] = useState("");
   const [fundType, setFundType] = useState("all");
   const [pending, setPending] = useDeepLink({
     hashPrefix: "fund",
@@ -60,8 +59,6 @@ export function OchaFundsOverview() {
           data={data}
           annual={annual}
           metric={metric}
-          search={search}
-          onSearch={setSearch}
           fundType={fundType}
           onFundType={setFundType}
           onFund={(id) => navigateToSidebar("fund", id)}

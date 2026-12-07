@@ -72,15 +72,6 @@ function fundingSegmentColor(
 
 const accessibleBudget = sharedFormatBudget;
 
-function matchesEntity(entity: Entity, query: string): boolean {
-  const term = query.trim().toLocaleLowerCase();
-  return (
-    !term ||
-    entity.entity.toLocaleLowerCase().includes(term) ||
-    entity.entity_long.toLocaleLowerCase().includes(term)
-  );
-}
-
 function EntityTooltip({
   context,
   showRevenue,
@@ -148,7 +139,6 @@ export function EntitiesTreemap({
   const [loadedRevenueYear, setLoadedRevenueYear] = useState<number | null>(
     null,
   );
-  const [searchQuery, setSearchQuery] = useState("");
   const currentYear = useGlobalYear();
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "entity",
@@ -285,12 +275,7 @@ export function EntitiesTreemap({
     ],
   );
 
-  const signedEntries = Object.entries(budgetData).filter(([code]) => {
-    const entity =
-      entities.find((item) => item.entity === code) ??
-      createUncategorizedEntity(code);
-    return matchesEntity(entity, searchQuery);
-  });
+  const signedEntries = Object.entries(budgetData);
 
   const activeEntities = useMemo(() => {
     const metadata = new Map(
@@ -386,11 +371,6 @@ export function EntitiesTreemap({
     setSelectedEntity(entity);
     replaceToSidebar("entity", entity.entity);
   }, []);
-
-  const entitiesByTileLabel = useMemo(
-    () => new Map(activeEntities.map((entity) => [entity.entity, entity])),
-    [activeEntities],
-  );
 
   const rows = useMemo(() => {
     const grouped = activeEntities.reduce<Record<string, Entity[]>>(
@@ -561,20 +541,10 @@ export function EntitiesTreemap({
             )
             .reduce((sum, [, amount]) => sum + amount, 0),
         }))}
-        search={{
-          value: searchQuery,
-          onChange: setSearchQuery,
-          label: "Search entities",
-          placeholder: "Search entities...",
-          predicate: (leafLabel, _subgroupLabel, _rowLabel, query) => {
-            const entity = entitiesByTileLabel.get(leafLabel);
-            return entity ? matchesEntity(entity, query) : false;
-          },
-        }}
         summaries={[
           {
             key: "net",
-            label: searchQuery ? "Matching total" : "Total",
+            label: "Total",
             value: !dataAvailable ? (
               "Unavailable"
             ) : loadError ? (
@@ -587,7 +557,6 @@ export function EntitiesTreemap({
                   "ceb-entities",
                   showRevenue ? "revenue" : "spending",
                   currentYear,
-                  searchQuery,
                 )}
                 from={cebFrom(
                   showRevenue ? "entity-revenue" : "entity-spending",

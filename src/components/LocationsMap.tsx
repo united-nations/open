@@ -23,8 +23,8 @@ export function LocationsMap() {
   const [expenditureOrg, setExpenditureOrg] = useState("all");
   const [staffOrg, setStaffOrg] = useState("all");
   const [view, setView] = useState<LocationView>("map");
-  const [expenditureQuery, setExpenditureQuery] = useState("");
-  const [staffQuery, setStaffQuery] = useState("");
+  const [expenditureRegions, setExpenditureRegions] = useState<string[]>([]);
+  const [staffRegions, setStaffRegions] = useState<string[]>([]);
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -105,8 +105,8 @@ export function LocationsMap() {
           active={measure === "expenditure"}
           controls={controls}
           view={view}
-          searchQuery={expenditureQuery}
-          setSearchQuery={setExpenditureQuery}
+          regions={expenditureRegions}
+          setRegions={setExpenditureRegions}
           entityMetadata={metadata ?? emptyMetadata}
           entityFilter={expenditureOrg}
           setEntityFilter={setExpenditureOrg}
@@ -118,8 +118,8 @@ export function LocationsMap() {
             active={measure === "staff"}
             controls={controls}
             view={view}
-            query={staffQuery}
-            onQueryChange={setStaffQuery}
+            regions={staffRegions}
+            onRegionsChange={setStaffRegions}
             metadata={metadata}
             organization={staffOrg}
             onOrganizationChange={setStaffOrg}

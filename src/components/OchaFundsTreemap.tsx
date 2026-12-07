@@ -12,8 +12,6 @@ export function OchaFundsTreemap({
   data,
   annual,
   metric,
-  search,
-  onSearch,
   fundType,
   onFundType,
   onFund,
@@ -21,8 +19,6 @@ export function OchaFundsTreemap({
   data: OchaIndex;
   annual: OchaAnnual;
   metric: OchaMetric;
-  search: string;
-  onSearch: (value: string) => void;
   fundType: string;
   onFundType: (value: string) => void;
   onFund: (id: string) => void;
@@ -30,13 +26,7 @@ export function OchaFundsTreemap({
   const definition = OCHA_METRICS[metric];
   const matching = Object.entries(annual.funds)
     .map(([id, amounts]) => ({ ...data.funds[id], ...amounts }))
-    .filter(
-      (fund) =>
-        (fundType === "all" || fund.type === fundType) &&
-        `${fund.name} ${fund.type}`
-          .toLowerCase()
-          .includes(search.trim().toLowerCase()),
-    );
+    .filter((fund) => fundType === "all" || fund.type === fundType);
   return (
     <GroupedTreemap
       className="[&>div:nth-child(2)]:flow-root"
@@ -82,13 +72,6 @@ export function OchaFundsTreemap({
       ]}
       formatValue={formatPooledAmount}
       formatAccessibleValue={formatPooledAmount}
-      search={{
-        value: search,
-        onChange: onSearch,
-        label: "Search OCHA pooled funds",
-        placeholder: "Search funds…",
-        predicate: () => true,
-      }}
       searchAccessory={
         <FinancialFlowColumnSelect
           label="OCHA fund type"

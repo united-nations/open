@@ -39,7 +39,8 @@ import {
   replaceToSidebar,
   clearSidebarHash,
 } from "@/hooks/useDeepLink";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, regionOptions } from "@/lib/regions";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import { formatBudget } from "@/lib/entities";
@@ -67,8 +68,8 @@ export function CountryMap({
   active,
   controls,
   view,
-  searchQuery,
-  setSearchQuery,
+  regions,
+  setRegions,
   entityMetadata,
   entityFilter,
   setEntityFilter,
@@ -76,8 +77,9 @@ export function CountryMap({
   active: boolean;
   controls: ReactNode;
   view: LocationView;
-  searchQuery: string;
-  setSearchQuery: (value: string) => void;
+  /** CEB regions of the rows; empty: all. */
+  regions: string[];
+  setRegions: (value: string[]) => void;
   entityMetadata: Entity[];
   entityFilter: string;
   setEntityFilter: (selection: string) => void;
@@ -240,21 +242,12 @@ export function CountryMap({
   const scopedData = entityScopedData.filter((row) =>
     levels.includes(row.level),
   );
-  const filteredData = searchQuery.trim()
-    ? scopedData.filter((country) => {
-        const term = searchQuery.trim().toLowerCase();
-        return (
-          country.name.toLowerCase().includes(term) ||
-          country.region.toLowerCase().includes(term) ||
-          (!showMap &&
-            geographicSubregion(country)?.toLowerCase().includes(term)) ||
-          country.iso3.toLowerCase().includes(term)
-        );
-      })
-    : scopedData;
+  const filteredData = scopedData.filter((country) =>
+    inRegions(regions, country.region),
+  );
 
   // Scale up a selected entity's geographic distribution using its share of
-  // all positive expenditure. Search and level toggles never change this base.
+  // all positive expenditure. Region and level filters never change this base.
   // Signed amounts remain unchanged in the data and financial summaries.
   const allPositiveTotal = countryData.reduce(
     (sum, row) => sum + Math.max(0, row.total),
@@ -380,19 +373,10 @@ export function CountryMap({
         header={
           <ChartHeader
             controls={controls}
-            search={
-              <ChartSearchInput
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder="Search by country or region..."
-                label="Search by country or region"
-                className="sm:w-48"
-              />
-            }
             summaries={[
               {
                 key: "total",
-                label: searchQuery ? "Matching total" : "Total",
+                label: regions.length ? "Total in selected regions" : "Total",
                 value: filteredData.some(
                   (row) => Object.keys(row.entities).length > 0,
                 )
@@ -409,7 +393,7 @@ export function CountryMap({
                             selectedYear,
                             entityFilter,
                             levels.join("+"),
-                            searchQuery,
+                            regions.join("+"),
                           )}
                           from={cebFrom(
                             "geographic-expenses",
@@ -446,6 +430,11 @@ export function CountryMap({
             selected={entityFilter}
             onChange={setEntityFilter}
             allLabel="All entities"
+          />
+          <RegionFilter
+            options={regionOptions(scopedData.map((row) => row.region))}
+            selected={regions}
+            onChange={setRegions}
           />
           {!showMap && reportingLevels}
         </div>
@@ -535,8 +524,6 @@ export function CountryMap({
             <CountryTreemap
               hideHeader
               data={filteredData}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
               onCountryClick={(country) =>
                 handleTreemapClick(country as GeographicExpense)
               }

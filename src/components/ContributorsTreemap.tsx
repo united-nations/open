@@ -93,10 +93,6 @@ function getContributionBreakdown(
   return breakdown;
 }
 
-function matchesQuery(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
-}
-
 function describeSignedBreakdown(
   breakdown: readonly (readonly [string, number])[],
   netTotal: number,
@@ -171,7 +167,6 @@ export function ContributorsTreemap() {
   const [selectedContributor, setSelectedContributor] =
     useState<Contributor | null>(null);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
   const [organization, setOrganization] = useState("all");
   const { value: metadata, loading: loadingMetadata } = useYearResource(
     "contributor-organization-metadata",
@@ -349,9 +344,6 @@ export function ContributorsTreemap() {
     [signedContributors],
   );
   const availableFunding = availableContributionTypes(contributors);
-  const visibleContributors = signedContributors.filter((item) =>
-    matchesQuery(item.name, searchQuery),
-  );
 
   const toLeaf = useCallback(
     (contributor: Contributor) => {
@@ -543,7 +535,7 @@ export function ContributorsTreemap() {
             }
             rows={rows.map((row) => ({
               ...row,
-              value: visibleContributors
+              value: signedContributors
                 .filter(
                   (item) =>
                     (isUnattributed(item)
@@ -558,24 +550,11 @@ export function ContributorsTreemap() {
                   0,
                 ),
             }))}
-            search={{
-              value: searchQuery,
-              onChange: setSearchQuery,
-              label: "Search contributors",
-              placeholder: "Search contributors...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, query) =>
-                positiveContributors.some(
-                  (contributor) =>
-                    getDisplayName(contributor.name) === leafLabel &&
-                    matchesQuery(contributor.name, query),
-                ),
-            }}
             summaries={[
               {
                 key: "net",
-                label: searchQuery
-                  ? "Matching revenue"
-                  : revenueCoverage(selectedYear)?.controls === false
+                label:
+                  revenueCoverage(selectedYear)?.controls === false
                     ? "Partial reported revenue"
                     : "Total revenue",
                 value: organizationUnavailable ? (
@@ -586,8 +565,7 @@ export function ContributorsTreemap() {
                       "ceb-contributors",
                       "treemap",
                       selectedYear,
-                      searchQuery,
-                      visibleContributors.length,
+                      signedContributors.length,
                     )}
                     from={cebFrom(
                       "donors",
@@ -599,12 +577,12 @@ export function ContributorsTreemap() {
                         "donors",
                         selectedYear,
                         `Revenue ${selectedYear} by contributor, as shown`,
-                        visibleContributors.reduce(
+                        signedContributors.reduce(
                           (sum, item) =>
                             sum + getTotalContributions(item.contributions),
                           0,
                         ),
-                        visibleContributors.map((item) => [
+                        signedContributors.map((item) => [
                           item.name,
                           getTotalContributions(item.contributions),
                           `[${JSON.stringify(item.name)}].contributions (filtered)`,
@@ -613,7 +591,7 @@ export function ContributorsTreemap() {
                     }
                   >
                     {formatBudget(
-                      visibleContributors.reduce(
+                      signedContributors.reduce(
                         (sum, item) =>
                           sum + getTotalContributions(item.contributions),
                         0,
@@ -652,7 +630,7 @@ export function ContributorsTreemap() {
                         selectedFunding.includes(type),
                       )
                     ? "Select a financing instrument to show revenue."
-                    : "No contributors match the selected organizations, financing instruments and search."}
+                    : "No contributors match the selected organizations, financing instruments."}
               </div>
             }
           />

@@ -31,21 +31,7 @@ interface CountryExpense {
 interface CountryTreemapProps {
   data: CountryExpense[];
   hideHeader?: boolean;
-  searchQuery: string;
-  onSearchChange: (value: string) => void;
   onCountryClick: (country: CountryExpense) => void;
-}
-
-function matchesCountry(country: CountryExpense, query: string): boolean {
-  const term = query.trim().toLocaleLowerCase();
-  return (
-    !term ||
-    country.name.toLocaleLowerCase().includes(term) ||
-    country.region.toLocaleLowerCase().includes(term) ||
-    (geographicSubregion(country)?.toLocaleLowerCase().includes(term) ??
-      false) ||
-    country.iso3.toLocaleLowerCase().includes(term)
-  );
 }
 
 const formatAccessibleBudget = sharedFormatBudget;
@@ -112,15 +98,10 @@ export function CountryFinancialTooltip({
 export function CountryTreemap({
   data,
   hideHeader,
-  searchQuery,
-  onSearchChange,
   onCountryClick,
 }: CountryTreemapProps) {
   const positiveCountries = data.filter(
     (country) => Number.isFinite(country.total) && country.total > 0,
-  );
-  const countriesByName = new Map(
-    positiveCountries.map((country) => [country.name, country]),
   );
   const regionGroups = positiveCountries.reduce<
     Record<string, CountryExpense[]>
@@ -180,38 +161,22 @@ export function CountryTreemap({
     });
   // The panel lives in CountryMap; the URL says which country is open.
   const selectedIso3 = usePanelHashValue("country");
-  const visibleTotal = data
-    .filter((country) => matchesCountry(country, searchQuery))
-    .reduce((sum, country) => sum + country.total, 0);
+  const visibleTotal = data.reduce((sum, country) => sum + country.total, 0);
 
   return (
     <GroupedTreemap<string, string, CountryExpense, never>
       rows={rows.map((row) => ({
         ...row,
         value: data
-          .filter(
-            (item) =>
-              (item.region || "Unknown") === row.key &&
-              matchesCountry(item, searchQuery),
-          )
+          .filter((item) => (item.region || "Unknown") === row.key)
           .reduce((sum, item) => sum + item.total, 0),
       }))}
       hideHeader={hideHeader}
       hideList={hideHeader}
-      search={{
-        value: searchQuery,
-        onChange: onSearchChange,
-        label: "Search countries",
-        placeholder: "Search by country or region...",
-        predicate: (leafLabel, _subgroupLabel, _rowLabel, query) => {
-          const country = countriesByName.get(leafLabel);
-          return country ? matchesCountry(country, query) : false;
-        },
-      }}
       summaries={[
         {
           key: "visible-total",
-          label: searchQuery.trim() ? "Matching total" : "Total",
+          label: "Total",
           value: formatBudget(visibleTotal),
         },
       ]}
@@ -228,7 +193,7 @@ export function CountryTreemap({
       renderTooltip={(context) => <CountryTooltip context={context} />}
       emptyContent={
         <div className="flex h-full items-center justify-center text-lg text-gray-500">
-          No countries match the search criteria
+          No countries match the selected filters
         </div>
       }
     />

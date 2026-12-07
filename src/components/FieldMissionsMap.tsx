@@ -10,7 +10,6 @@ import { SecretariatGroupBar } from "@/components/SecretariatStackedBar";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { SidebarControls } from "@/components/SidebarControls";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import { MapInteraction } from "@/components/MapInteraction";
 import {
@@ -90,7 +89,6 @@ export function FieldMissionsMap({
   const years = useYearRanges().secretariatOverview;
   const globalYear = useGlobalYear();
   const [showList, setShowList] = useState(false);
-  const [query, setQuery] = useState("");
   const [selectedMission, setMissionLink] = useDeepLink({
     hashPrefix: "field-mission",
   });
@@ -322,11 +320,6 @@ export function FieldMissionsMap({
 
   const showComposition = kinds.includes("spm") && kinds.includes("pko");
   const kindColors = kinds.map((group) => model.groups[group].color);
-  const missionList = [...model.points].filter((point) =>
-    `${point.label} ${point.data.location.name}`
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  );
 
   return (
     <div className="relative w-full">
@@ -342,14 +335,6 @@ export function FieldMissionsMap({
           value={showList ? "list" : "map"}
           onValueChange={(value) => setShowList(value === "list")}
         />
-        {showList && (
-          <ChartSearchInput
-            label="Search missions"
-            placeholder="Search missions…"
-            value={query}
-            onChange={setQuery}
-          />
-        )}
       </div>
 
       {showComposition && (
@@ -397,7 +382,7 @@ export function FieldMissionsMap({
       {showList ? (
         <RankedDetailList
           label="Field mission expenditure"
-          items={missionList.map((point) => ({
+          items={model.points.map((point) => ({
             id: point.label,
             label: point.data.location.name,
             description: point.label,

@@ -111,7 +111,6 @@ export function SecretariatOverview() {
   const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
   const [data, setData] = useState<SecretariatOverviewData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
   const [activeFunding, setActiveFunding] = useState<BudgetFundingSource[]>([
     ...BUDGET_FUNDING_SOURCES,
   ]);
@@ -173,32 +172,26 @@ export function SecretariatOverview() {
     [setPending],
   );
 
-  const signedAmounts = (current?.entities ?? [])
-    .filter((entity) =>
-      (entity.code + " " + entity.name)
-        .toLocaleLowerCase()
-        .includes(query.trim().toLocaleLowerCase()),
-    )
-    .flatMap((entity) => {
-      const cells = entity.cells.filter((cell) =>
-        fundingSet.has(cell.funding_source),
-      );
-      return entity.split_across_priorities
-        ? (current?.meta.priorities ?? []).map((priority) => ({
-            group: priority,
+  const signedAmounts = (current?.entities ?? []).flatMap((entity) => {
+    const cells = entity.cells.filter((cell) =>
+      fundingSet.has(cell.funding_source),
+    );
+    return entity.split_across_priorities
+      ? (current?.meta.priorities ?? []).map((priority) => ({
+          group: priority,
+          label: entity.code,
+          amount: sumCells(
+            cells.filter((cell) => cell.priority_area === priority),
+          ),
+        }))
+      : [
+          {
+            group: entity.primary_priority,
             label: entity.code,
-            amount: sumCells(
-              cells.filter((cell) => cell.priority_area === priority),
-            ),
-          }))
-        : [
-            {
-              group: entity.primary_priority,
-              label: entity.code,
-              amount: sumCells(cells),
-            },
-          ];
-    });
+            amount: sumCells(cells),
+          },
+        ];
+  });
   const tiles = useMemo<OverviewTile[]>(() => {
     if (!current) return [];
     const built: OverviewTile[] = [];
@@ -310,16 +303,6 @@ export function SecretariatOverview() {
     tiles.find(
       (tile) => tile.id === selectedTileId && tile.entity.code === openCode,
     )?.id ?? tiles.find((tile) => tile.entity.code === openCode)?.id;
-  const entityCodeByLabel = useMemo(
-    () =>
-      new Map(
-        tiles.map((tile) => [
-          tile.entity.code === "STA" ? "Staff Assessment" : tile.entity.code,
-          tile.entity.code,
-        ]),
-      ),
-    [tiles],
-  );
 
   const selectedCells = selectedEntity?.cells.filter((cell) =>
     fundingSet.has(cell.funding_source),
@@ -431,33 +414,16 @@ export function SecretariatOverview() {
         zoomPath={zoomPath}
         onZoomPathChange={onZoomPathChange}
         selectedId={selectedEntity ? selectedTileKey : null}
-        search={{
-          value: query,
-          onChange: setQuery,
-          label: "Search entities",
-          placeholder: "Search entities...",
-          predicate: (leafLabel, _subgroupLabel, _rowLabel, needle) =>
-            (
-              (entityCodeByLabel.get(leafLabel) ?? leafLabel) +
-              " " +
-              (current.entities.find(
-                (e) => e.code === entityCodeByLabel.get(leafLabel),
-              )?.name ?? "")
-            )
-              .toLocaleLowerCase()
-              .includes(needle.trim().toLocaleLowerCase()),
-        }}
         summaries={[
           {
             key: "net",
-            label: query ? "Matching total" : "Total",
+            label: "Total",
             value: (
               <SrcAggregate
                 partsId={partsId(
                   "secretariat-records",
                   "overview",
                   current?.meta.year,
-                  query,
                   activeFunding.join("+"),
                 )}
                 from={`secretariat-overview-${current?.meta.year}.json · records[].amount (sum, filters applied)`}
@@ -474,7 +440,6 @@ export function SecretariatOverview() {
                     ),
                     signedAmounts.reduce((sum, item) => sum + item.amount, 0),
                     current &&
-                      !query.trim() &&
                       activeFunding.length === BUDGET_FUNDING_SOURCES.length
                       ? {
                           value: current.meta.total,

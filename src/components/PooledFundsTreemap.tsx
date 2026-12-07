@@ -26,8 +26,6 @@ export function PooledFundsTreemap({
   data,
   annual,
   metric,
-  search,
-  onSearch,
   typology,
   onTypology,
   onFund,
@@ -35,8 +33,6 @@ export function PooledFundsTreemap({
   data: PooledFundsIndex;
   annual: PooledFundYearSummary;
   metric: PooledFundMetric;
-  search: string;
-  onSearch: (value: string) => void;
   typology: string;
   onTypology: (value: string) => void;
   onFund: (id: string) => void;
@@ -58,10 +54,7 @@ export function PooledFundsTreemap({
   }));
   const matching = entries.filter(
     (fund) =>
-      (typology === "all" || (fund.typology ?? "Not specified") === typology) &&
-      `${fund.name} ${fund.id} ${fund.category}`
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+      typology === "all" || (fund.typology ?? "Not specified") === typology,
   );
   // Annual source observations can be unavailable. Never turn their nulls into zero.
   const reported = matching.filter((fund) => fund[metric] !== null);
@@ -114,13 +107,7 @@ export function PooledFundsTreemap({
           label: definition.totalLabel,
           value: reported.length ? (
             <SrcAggregate
-              partsId={partsId(
-                "pooled-funds",
-                annual.year,
-                metric,
-                typology,
-                search,
-              )}
+              partsId={partsId("pooled-funds", annual.year, metric, typology)}
               from={`MPTF Office Gateway snapshot ${annual.snapshotAt} → pooled-funds-${annual.year}.json · funds[].${metric} (sum)`}
               build={() =>
                 pooledFundsAggregate(
@@ -133,9 +120,7 @@ export function PooledFundsTreemap({
                     amount: fund[metric] ?? 0,
                   })),
                   signedTotal,
-                  typology === "all" &&
-                    !search.trim() &&
-                    annual.totals[metric] != null
+                  typology === "all" && annual.totals[metric] != null
                     ? {
                         value: annual.totals[metric],
                         from: `pooled-funds-${annual.year}.json · totals.${metric}`,
@@ -153,13 +138,6 @@ export function PooledFundsTreemap({
       ]}
       formatValue={formatPooledAmount}
       formatAccessibleValue={formatPooledAmount}
-      search={{
-        value: search,
-        onChange: onSearch,
-        label: "Search pooled funds",
-        placeholder: "Search funds…",
-        predicate: () => true,
-      }}
       searchAccessory={
         <div role="group" aria-label="Fund typology">
           <FinancialFlowColumnSelect
