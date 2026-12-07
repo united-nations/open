@@ -111,9 +111,12 @@ if (flags.portal) {
     await checkPreview(page.getByRole("dialog").first());
 
     if (flags.pooledFunds) {
-      await page.goto(`${portalUrl}/system/pooled-funds/#fund=PB000%402024`, {
-        waitUntil: "networkidle",
-      });
+      await page.goto(
+        `${portalUrl}/system/pooled-funds/mptf/#fund=PB000%402024`,
+        {
+          waitUntil: "networkidle",
+        },
+      );
       const description = page.locator("[data-pooled-fund-description]");
       await description.waitFor();
       const section = description.locator("../../..");

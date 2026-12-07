@@ -38,7 +38,7 @@ try {
     enabled ? 1 : 0,
   );
   const response = await page.goto(
-    `${portalUrl}/system/pooled-funds/?year=2024`,
+    `${portalUrl}/system/pooled-funds/mptf/?year=2024`,
     { waitUntil: "networkidle" },
   );
   assert.equal(response.status(), enabled ? 200 : 404);
@@ -171,7 +171,7 @@ try {
 
     // Deep-linked fund year stays independent from page selection and survives history.
     await page.goto(
-      `${portalUrl}/system/pooled-funds/?year=2023#fund=PB000%402024`,
+      `${portalUrl}/system/pooled-funds/mptf/?year=2023#fund=PB000%402024`,
       { waitUntil: "networkidle" },
     );
     await page
@@ -188,7 +188,7 @@ try {
       .getByRole("button", { name: "Close pooled fund details" })
       .click();
     await page.goto(
-      `${portalUrl}/system/pooled-funds/?year=2015#fund=PB000%402015`,
+      `${portalUrl}/system/pooled-funds/mptf/?year=2015#fund=PB000%402015`,
       { waitUntil: "networkidle" },
     );
     assert.match(
@@ -214,11 +214,11 @@ try {
         .waitFor();
       const first = section.getByRole("button").first();
       await first.click();
-      await page.waitForURL(/\/system\/pooled-funds\/\?year=2024#fund=/);
+      await page.waitForURL(/\/system\/pooled-funds\/mptf\/\?year=2024#fund=/);
       await page.getByRole("dialog").waitFor();
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${portalUrl}/system/pooled-funds/`, {
+    await page.goto(`${portalUrl}/system/pooled-funds/mptf/`, {
       waitUntil: "networkidle",
     });
     assert.ok(

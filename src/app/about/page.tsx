@@ -339,7 +339,10 @@ export default function AboutPage() {
                     applied.
                   </p>
                   <p>
-                    <Link className="underline" href="/system/pooled-funds/">
+                    <Link
+                      className="underline"
+                      href="/system/pooled-funds/mptf/"
+                    >
                       Explore pooled funds
                     </Link>{" "}
                     or read the{" "}

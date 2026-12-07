@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
@@ -12,6 +13,10 @@ export const LINK_DESCRIPTIONS: Record<string, string> = {
   "/system/goals": "Expenditure across the 17 Sustainable Development Goals.",
   "/system/pooled-funds":
     "Contributors and recipients across the Multi-Partner Trust Fund Office and OCHA portfolios.",
+  "/system/pooled-funds/mptf":
+    "Multi-partner trust funds and joint programmes administered by the Multi-Partner Trust Fund Office.",
+  "/system/pooled-funds/ocha":
+    "The Central Emergency Response Fund and OCHA’s country-based and regional humanitarian pooled funds.",
   "/secretariat": "Overview of Secretariat expenditure across funding sources.",
   "/secretariat/programme-budget":
     "Allocations and expenditure by budget part, section and entity.",
@@ -33,12 +38,12 @@ export function SectionLinkCards({
   links,
   columns = 1,
 }: {
-  links: readonly { href: string; label: string }[];
-  columns?: 1 | 3;
+  links: readonly { href: string; label: string; detail?: ReactNode }[];
+  columns?: 1 | 2 | 3;
 }) {
   return (
     <ul
-      className={`mt-4 grid gap-2 ${columns === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1"}`}
+      className={`mt-4 grid gap-2 ${columns === 3 ? "grid-cols-1 sm:grid-cols-3" : columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}
     >
       {links.map((link) => (
         <li key={link.href} className="min-w-0">
@@ -51,6 +56,9 @@ export function SectionLinkCards({
               <span className="mt-0.5 block text-gray-600">
                 {LINK_DESCRIPTIONS[link.href]}
               </span>
+              {link.detail && (
+                <span className="mt-2 block text-gray-800">{link.detail}</span>
+              )}
             </span>
             <ArrowRight className="size-6 shrink-0" aria-hidden="true" />
           </Link>
