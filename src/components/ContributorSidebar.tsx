@@ -4,6 +4,7 @@ import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSectio
 import { revenueCoverage } from "@/lib/revenueCoverage";
 import { useSidebarSectionScroll } from "@/hooks/useSidebarSectionScroll";
 import { useYearResource } from "@/hooks/useYearResource";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import {
@@ -27,7 +28,6 @@ import {
 } from "@/lib/contributors";
 import { SidebarControls } from "@/components/SidebarControls";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useRouter } from "next/navigation";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelHeading,
@@ -112,7 +112,6 @@ export function ContributorSidebar({
   initialSection,
   onClose,
 }: ContributorSidebarProps) {
-  const router = useRouter();
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
@@ -440,8 +439,9 @@ export function ContributorSidebar({
                                 label={contrib.entity}
                                 value={formatBudgetFixed(contrib.total)}
                                 onClick={() =>
-                                  router.push(
-                                    `/system/organizations/?year=${selectedYear}#entity=${encodeURIComponent(`${contrib.entity}@${selectedYear}`)}`,
+                                  navigateToSidebar(
+                                    "entity",
+                                    `${contrib.entity}@${selectedYear}`,
                                   )
                                 }
                               >

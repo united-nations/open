@@ -6,7 +6,6 @@ import { useCallback, useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { formatBudget } from "@/lib/entities";
 import { SDG, SDGExpensesData, getSDGKey } from "@/lib/sdgs";
-import { useRouter } from "next/navigation";
 import { SidebarControls } from "@/components/SidebarControls";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
@@ -57,7 +56,6 @@ export default function SDGModal({
   entityExpenses,
   initialYear,
 }: SDGModalProps) {
-  const router = useRouter();
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
@@ -224,8 +222,9 @@ export default function SDGModal({
                         label={entity.name}
                         value={formatBudget(entity.amount)}
                         onClick={() =>
-                          router.push(
-                            `/system/organizations/?year=${selectedYear}#entity=${encodeURIComponent(entity.name)}`,
+                          navigateToSidebar(
+                            "entity",
+                            `${entity.name}@${selectedYear}`,
                           )
                         }
                       >

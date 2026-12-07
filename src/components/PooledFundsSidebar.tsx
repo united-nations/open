@@ -47,8 +47,8 @@ export function PooledFundsSidebar({
     id: `${row.id}:${row.sourceType}`,
     name: row.name,
     amount: row.deposit,
-    href: row.portalName
-      ? `/system/contributors/?year=${year}#donor=${encodeURIComponent(row.portalName)}`
+    panel: row.portalName
+      ? { kind: "donor" as const, value: `${row.portalName}@${year}` }
       : undefined,
   }));
   return (
@@ -218,8 +218,11 @@ export function PooledFundsSidebar({
                     row[
                       metric === "expenditure" ? "expenditure" : "netTransfers"
                     ],
-                  href: row.portalName
-                    ? `/system/organizations/?year=${year}#entity=${encodeURIComponent(`${row.portalName}@${year}`)}`
+                  panel: row.portalName
+                    ? {
+                        kind: "entity" as const,
+                        value: `${row.portalName}@${year}`,
+                      }
                     : undefined,
                 }))}
               />

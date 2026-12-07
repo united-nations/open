@@ -3,7 +3,7 @@ import { formatPercent } from "@un-eosg/ui/format-budget";
 import { ChartHeading, SubsectionHeading } from "@/components/ContentHeading";
 
 import { useCallback, useState } from "react";
-import Link from "next/link";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -122,12 +122,15 @@ export function FunctionGeographyChart() {
                     {column.key === "unreported" ? (
                       column.label
                     ) : (
-                      <Link
-                        href={`/system/functions/?year=${year}#function=${column.key}`}
-                        className="inline-flex min-h-11 items-center underline underline-offset-2"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          navigateToSidebar("function", `${column.key}@${year}`)
+                        }
+                        className="inline-flex min-h-11 items-center text-left underline underline-offset-2"
                       >
                         {column.label}
-                      </Link>
+                      </button>
                     )}
                   </SubsectionHeading>
                   <p className="mb-2 text-sm text-gray-600">
@@ -196,12 +199,18 @@ export function FunctionGeographyChart() {
                           {column.key === "unreported" ? (
                             column.label
                           ) : (
-                            <Link
-                              href={`/system/functions/?year=${year}#function=${column.key}`}
-                              className="hover:text-un-blue hover:underline"
+                            <button
+                              type="button"
+                              onClick={() =>
+                                navigateToSidebar(
+                                  "function",
+                                  `${column.key}@${year}`,
+                                )
+                              }
+                              className="text-left hover:text-un-blue hover:underline"
                             >
                               {column.label}
-                            </Link>
+                            </button>
                           )}
                         </h3>
                         <p className="mt-1 text-sm tabular-nums">

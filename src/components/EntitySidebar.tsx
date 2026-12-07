@@ -12,7 +12,6 @@ import {
 
 import { ArrowRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { SidebarControls } from "@/components/SidebarControls";
 import { ExpandableText } from "@/components/ExpandableText";
 import { useCallback, useEffect, useRef, useMemo, useState } from "react";
@@ -97,7 +96,6 @@ export function EntitySidebar({
   initialSection,
   onClose,
 }: EntitySidebarProps) {
-  const router = useRouter();
   const [impactResult, setImpactResult] = useState<{
     entity: string;
     data: Impact[];
@@ -642,8 +640,9 @@ export function EntitySidebar({
                         label={contrib.donor}
                         value={formatBudgetFixed(contrib.total)}
                         onClick={() =>
-                          router.push(
-                            `/system/contributors/?year=${selectedYear}#donor=${encodeURIComponent(contrib.donor)}`,
+                          navigateToSidebar(
+                            "donor",
+                            `${contrib.donor}@${selectedYear}`,
                           )
                         }
                       >
@@ -809,8 +808,9 @@ export function EntitySidebar({
                         label={getSDGLabel(item.sdg)}
                         value={formatBudgetFixed(item.amount)}
                         onClick={() =>
-                          router.push(
-                            `/system/goals/?year=${selectedYear}#sdg=${item.sdg}`,
+                          navigateToSidebar(
+                            "sdg",
+                            `${item.sdg}@${selectedYear}`,
                           )
                         }
                         badge={

@@ -34,6 +34,7 @@ import {
   type UnFunctionKey,
 } from "@/lib/functions";
 import { formatBudget } from "@/lib/entities";
+import { splitPanelYear } from "@/lib/panelHistory";
 
 export function FunctionsChart() {
   const { data, error } = useFunctionExpenses();
@@ -42,8 +43,9 @@ export function FunctionsChart() {
     hashPrefix: "function",
     onNavigateAway: (): void => setSelected(null),
   });
+  const link = pending ? splitPanelYear(pending) : null;
   const selected =
-    UN_FUNCTIONS.find((item) => item.key === pending)?.key ?? null;
+    UN_FUNCTIONS.find((item) => item.key === link?.value)?.key ?? null;
   const close = useCallback(() => {
     setSelected(null);
     clearSidebarHash();
@@ -59,8 +61,9 @@ export function FunctionsChart() {
           : "Loading expenditure by function…"}
       </div>
     );
-  const requestedYear = pending
-    ? Number(new URLSearchParams(window.location.search).get("year"))
+  const requestedYear = link
+    ? (link.year ??
+      Number(new URLSearchParams(window.location.search).get("year")))
     : null;
   const row =
     data.data.find((item) => item.year === (year ?? requestedYear)) ??
@@ -189,7 +192,7 @@ export function FunctionsTrendsChart() {
   );
 }
 
-function FunctionSidebar({
+export function FunctionSidebar({
   functionKey,
   initialYear,
   data,

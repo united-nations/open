@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { isRouteEnabled } from "@/lib/navigation";
 import { SectionChrome } from "@/components/SectionChrome";
+import { PanelHosts } from "@/components/PanelHosts";
 import { visibleSystemNav } from "@/lib/navigation";
 
 export default function SystemLayout({
@@ -14,6 +15,7 @@ export default function SystemLayout({
       showDisclaimer={false}
     >
       {children}
+      <PanelHosts />
     </SectionChrome>
   );
 }

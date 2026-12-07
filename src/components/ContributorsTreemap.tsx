@@ -1,5 +1,6 @@
 "use client";
 import { SrcAggregate } from "@/components/sources/Sourced";
+import { splitPanelYear } from "@/lib/panelHistory";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
@@ -204,9 +205,11 @@ export function ContributorsTreemap() {
 
   useEffect(() => {
     if (!loading && pendingDeepLink && contributors.length > 0) {
-      const requestedYear = Number(
-        new URLSearchParams(window.location.search).get("year"),
-      );
+      const { value: requestedName, year: hashYear } =
+        splitPanelYear(pendingDeepLink);
+      const requestedYear =
+        hashYear ??
+        Number(new URLSearchParams(window.location.search).get("year"));
       if (yearRanges.donors.years.includes(requestedYear)) {
         if (selectedYear !== requestedYear) {
           setSelectedYear(requestedYear);
@@ -215,7 +218,7 @@ export function ContributorsTreemap() {
         if (loadedYear !== requestedYear) return;
       }
       const contributor = contributors.find(
-        (candidate) => candidate.name === pendingDeepLink,
+        (candidate) => candidate.name === requestedName,
       );
       if (contributor) setSelectedContributor(contributor);
       setPendingDeepLink(null);

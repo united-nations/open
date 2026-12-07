@@ -1,5 +1,6 @@
 "use client";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import { splitPanelYear } from "@/lib/panelHistory";
 import { TreemapLabel } from "@/components/charts/TreemapLabel";
 import styles from "./SDGsGrid.module.css";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -226,13 +227,19 @@ export default function SDGsGrid({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [hasScrollRevealed, treemapOnly]);
 
-  const parseSDGNumber = useCallback((value: string) => {
+  const parseSDGNumber = useCallback((link: string) => {
+    const { value, year } = splitPanelYear(link);
     if (!value.trim()) return null;
     const num = getSDGNumber(value);
-    return Number.isInteger(num) && num >= -1 && num <= 17 ? num : null;
+    return Number.isInteger(num) && num >= -1 && num <= 17
+      ? { number: num, year }
+      : null;
   }, []);
 
-  const [pendingDeepLink, setPendingDeepLink] = useDeepLink<number | null>({
+  const [pendingDeepLink, setPendingDeepLink] = useDeepLink<{
+    number: number;
+    year?: number;
+  } | null>({
     hashPrefix: "sdg",
     transform: parseSDGNumber,
     onNavigateAway: () => setSelectedSDG(null),
@@ -241,9 +248,9 @@ export default function SDGsGrid({
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (pendingDeepLink !== null && sdgs.length > 0) {
-        const requestedYear = Number(
-          new URLSearchParams(window.location.search).get("year"),
-        );
+        const requestedYear =
+          pendingDeepLink.year ??
+          Number(new URLSearchParams(window.location.search).get("year"));
         if (yearRanges.sdgExpenses.years.includes(requestedYear)) {
           if (selectedYear !== requestedYear) {
             setSelectedYear(requestedYear);
@@ -251,7 +258,7 @@ export default function SDGsGrid({
           }
           if (loadedYear !== requestedYear) return;
         }
-        const sdg = getSDGDetail(pendingDeepLink, sdgs);
+        const sdg = getSDGDetail(pendingDeepLink.number, sdgs);
         if (sdg) setSelectedSDG(sdg);
         setPendingDeepLink(null);
       }

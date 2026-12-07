@@ -47,8 +47,8 @@ export function OchaFundsSidebar({
       id: row.name,
       name: row.name,
       amount: row.amount,
-      href: row.portalName
-        ? `/system/organizations/?year=${year}#entity=${encodeURIComponent(`${row.portalName}@${year}`)}`
+      panel: row.portalName
+        ? { kind: "entity" as const, value: `${row.portalName}@${year}` }
         : undefined,
     }));
   return (
@@ -156,8 +156,11 @@ export function OchaFundsSidebar({
                   id: `${row.name}:${row.sourceType}`,
                   name: row.name,
                   amount: row.paid,
-                  href: row.portalName
-                    ? `/system/contributors/?year=${year}#donor=${encodeURIComponent(row.portalName)}`
+                  panel: row.portalName
+                    ? {
+                        kind: "donor" as const,
+                        value: `${row.portalName}@${year}`,
+                      }
                     : undefined,
                 }))}
               />

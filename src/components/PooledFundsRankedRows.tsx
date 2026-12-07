@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import {
   FinancialPanelHeading,
   FinancialPanelRankedRow,
@@ -13,12 +13,13 @@ export interface PooledRankedRow {
   id: string;
   name: string;
   amount: number | null;
-  href?: string;
+  /** The panel this row opens on the current page. */
+  panel?: { kind: "entity" | "donor"; value: string };
 }
 export function groupPooledRows(rows: PooledRankedRow[]): PooledRankedRow[] {
   const groups = new Map<string, PooledRankedRow[]>();
   for (const row of rows) {
-    const key = `${row.id}:${row.href ?? ""}`;
+    const key = `${row.id}:${row.panel?.value ?? ""}`;
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
   return [...groups.values()]
@@ -42,7 +43,6 @@ export function PooledFundsRankedRows({
   color?: string;
 }) {
   const [showAll, setShowAll] = useState(false);
-  const router = useRouter();
   const visible = groupPooledRows(rows).filter((row) => row.amount !== 0);
   if (!visible.length) return null;
   const maximum = Math.max(
@@ -54,10 +54,14 @@ export function PooledFundsRankedRows({
       <FinancialPanelHeading subheading>{title}</FinancialPanelHeading>
       {(showAll ? visible : visible.slice(0, 10)).map((row) => (
         <FinancialPanelRankedRow
-          key={`${row.id}:${row.href ?? ""}`}
+          key={`${row.id}:${row.panel?.value ?? ""}`}
           label={row.name}
           value={formatPooledAmount(row.amount)}
-          onClick={row.href ? () => router.push(row.href!) : undefined}
+          onClick={
+            row.panel
+              ? () => navigateToSidebar(row.panel!.kind, row.panel!.value)
+              : undefined
+          }
         >
           <FinancialPanelBar
             percent={(Math.max(0, row.amount ?? 0) / maximum) * 100}
