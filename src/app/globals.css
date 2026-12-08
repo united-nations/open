@@ -269,6 +269,17 @@ svg[data-map-legend-circle] circle {
   border: 1px solid var(--border);
 }
 
+/* The tab list takes only the width of its tabs, so the "More" menu (in the
+ * trailing controls) follows the last tab and the year stays at the end.
+ * SectionSubnav moves the tabs that do not fit into that menu. */
+.section-subnav nav {
+  flex: 0 1 auto;
+}
+
+.section-subnav nav + div {
+  flex: 1 1 auto;
+}
+
 /* Fade the tab list where more tabs are scrolled out of view. The mask is
  * on the list, so a control at the end of the row stays clear. */
 .section-subnav nav[data-more-before] {
@@ -300,6 +311,20 @@ svg[data-map-legend-circle] circle {
 html:has([data-detail-drawer-layout="modal"]) {
   overflow: hidden;
   scrollbar-gutter: auto;
+}
+
+/* Main navigation that does not fit (e.g. beside the side panel): use the
+   mobile menu of the shared header at every width. SiteHeader measures. */
+[data-site-header][data-nav-collapsed] header nav {
+  display: none;
+}
+
+[data-site-header][data-nav-collapsed] header button[aria-haspopup="menu"] {
+  display: inline-flex;
+}
+
+[data-site-header][data-nav-collapsed] header div:has(> nav) {
+  padding-inline-end: 3rem;
 }
 
 /* Side detail panel (DetailDrawer layout "responsive", >= 1024px): the panel

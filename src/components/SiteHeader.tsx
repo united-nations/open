@@ -2,7 +2,7 @@
 
 import { SiteHeader as UiSiteHeader } from "@un-eosg/ui/components/site-header";
 import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 import { HeaderSearchButton } from "@/components/search/SearchTriggers";
@@ -46,6 +46,48 @@ export function SiteHeader() {
       document.documentElement.style.removeProperty("--site-header-height");
     };
   }, []);
+  // The main navigation shows in full only when all of it fits beside the
+  // side panel. Otherwise the header uses its mobile menu (globals.css).
+  const [collapsed, setCollapsed] = useState(false);
+  const needed = useRef(0);
+  useLayoutEffect(() => {
+    const header = wrapper.current?.querySelector("header");
+    const row = header?.firstElementChild;
+    const nav = header?.querySelector("nav");
+    const end = nav?.parentElement;
+    // The last link of the row is the home lockup; the first may be the
+    // emblem in the page margin.
+    const home = row
+      ? Array.from(row.querySelectorAll(":scope > a")).at(-1)
+      : undefined;
+    if (!row || !nav || !end || !home) return;
+    const update = () => {
+      const style = getComputedStyle(row);
+      const width =
+        row.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      // The full width is known only while the full navigation shows.
+      if (nav.offsetWidth > 0) {
+        needed.current =
+          home.getBoundingClientRect().width +
+          parseFloat(style.columnGap) +
+          end.scrollWidth;
+      }
+      setCollapsed(needed.current > 0 && width < needed.current);
+    };
+    update();
+    let mounted = true;
+    void document.fonts.ready.then(() => {
+      if (mounted) update();
+    });
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    return () => {
+      mounted = false;
+      observer.disconnect();
+    };
+  }, []);
   const pathname = usePathname();
   // The two data sections keep the year and stage the reader set.
   const carried = useCarriedQuery();
@@ -58,7 +100,12 @@ export function SiteHeader() {
   );
 
   return (
-    <div ref={wrapper} className="contents">
+    <div
+      ref={wrapper}
+      className="contents"
+      data-site-header
+      data-nav-collapsed={collapsed || undefined}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-un-blue focus:ring-2 focus:ring-un-blue focus:outline-none"
