@@ -376,7 +376,7 @@ export default function AboutPage() {
                   <p>
                     <Link
                       className="underline"
-                      href="/system/pooled-funds/mptf/"
+                      href="/system/pooled-funds/"
                     >
                       Explore pooled funds
                     </Link>{" "}
@@ -460,7 +460,7 @@ export default function AboutPage() {
                   <p>
                     <Link
                       className="underline"
-                      href="/system/pooled-funds/ocha/"
+                      href="/system/pooled-funds/"
                     >
                       Explore OCHA humanitarian funds
                     </Link>{" "}

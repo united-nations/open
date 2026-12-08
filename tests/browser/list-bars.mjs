@@ -13,7 +13,7 @@ const routes = [
   ["/system/locations/", "staff"],
   ["/system/functions/"],
   ["/system/goals/"],
-  ...(features.pooledFunds ? [["/system/pooled-funds/mptf/"]] : []),
+  ...(features.pooledFunds ? [["/system/pooled-funds/"]] : []),
   ["/secretariat/"],
   ...(features.programmeBudget
     ? [

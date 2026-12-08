@@ -65,7 +65,7 @@ export function PooledFundsSidebar({
           <>
             <PanelYearSelector years={data.meta.years} />
             <SidebarControls
-              shareHash={`fund=${encodeURIComponent(fundId)}`}
+              shareHash={`mptf-fund=${encodeURIComponent(fundId)}`}
               onClose={onClose}
               closeLabel="Close pooled fund details"
             />

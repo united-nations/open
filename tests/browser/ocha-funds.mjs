@@ -26,7 +26,7 @@ try {
   );
   page.on("request", (request) => requests.push(request.url()));
   const response = await page.goto(
-    `${portalUrl}/system/pooled-funds/ocha/?year=2024`,
+    `${portalUrl}/system/pooled-funds/?year=2024`,
     { waitUntil: "networkidle" },
   );
   assert.equal(response.status(), enabled ? 200 : 404);
@@ -134,7 +134,7 @@ try {
 
     // The fund panel follows the page year; its year control changes the page year.
     await page.goto(
-      `${portalUrl}/system/pooled-funds/ocha/?year=2024#fund=cerf`,
+      `${portalUrl}/system/pooled-funds/?year=2024#ocha-fund=cerf`,
       {
         waitUntil: "networkidle",
       },
@@ -157,10 +157,10 @@ try {
     await cerf
       .getByRole("heading", { name: "Allocations by country", exact: true })
       .waitFor();
-    assert.equal(new URL(page.url()).hash, "#fund=cerf");
+    assert.equal(new URL(page.url()).hash, "#ocha-fund=cerf");
     assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
     await page.goto(
-      `${portalUrl}/system/pooled-funds/ocha/?year=2018#fund=cerf`,
+      `${portalUrl}/system/pooled-funds/?year=2018#ocha-fund=cerf`,
       {
         waitUntil: "networkidle",
       },
@@ -185,9 +185,9 @@ try {
     await page.waitForFunction(
       () => new URL(location.href).searchParams.get("year") === "2019",
     );
-    assert.equal(new URL(page.url()).hash, "#fund=cerf");
+    assert.equal(new URL(page.url()).hash, "#ocha-fund=cerf");
     await page.goto(
-      `${portalUrl}/system/pooled-funds/ocha/?year=2025#fund=cbpf-pakistan`,
+      `${portalUrl}/system/pooled-funds/?year=2025#ocha-fund=cbpf-pakistan`,
       { waitUntil: "networkidle" },
     );
     await detailPanel(page, { name: "Pakistan", exact: true })
@@ -214,12 +214,12 @@ try {
         .filter({ hasNotText: /^Show (all|more|less)/ })
         .first()
         .click();
-      await page.waitForURL(/\/system\/pooled-funds\/ocha\/\?year=2024#fund=/);
+      await page.waitForURL(/\/system\/pooled-funds\/ocha\/\?year=2024#ocha-fund=/);
       await detailPanel(page).waitFor();
     }
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(`${portalUrl}/system/pooled-funds/ocha/?year=2025`, {
+      await page.goto(`${portalUrl}/system/pooled-funds/?year=2025`, {
         waitUntil: "networkidle",
       });
       await page
@@ -240,7 +240,7 @@ try {
         fullPage: true,
       });
       await page.goto(
-        `${portalUrl}/system/pooled-funds/ocha/?year=2025#fund=cerf`,
+        `${portalUrl}/system/pooled-funds/?year=2025#ocha-fund=cerf`,
         { waitUntil: "networkidle" },
       );
       await detailPanel(page)

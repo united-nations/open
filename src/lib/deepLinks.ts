@@ -61,13 +61,13 @@ export const DRAWERS = {
     label: "Expenditure by function",
   },
   pooledFund: {
-    route: "/system/pooled-funds/mptf",
-    hash: "fund",
+    route: "/system/pooled-funds",
+    hash: "mptf-fund",
     label: "Pooled fund",
   },
   ochaFund: {
-    route: "/system/pooled-funds/ocha",
-    hash: "fund",
+    route: "/system/pooled-funds",
+    hash: "ocha-fund",
     label: "OCHA pooled fund",
   },
   secretariatEntity: {

@@ -47,7 +47,7 @@ try {
     enabled ? 1 : 0,
   );
   const response = await page.goto(
-    `${portalUrl}/system/pooled-funds/mptf/?year=2024`,
+    `${portalUrl}/system/pooled-funds/?year=2024`,
     { waitUntil: "networkidle" },
   );
   assert.equal(response.status(), enabled ? 200 : 404);
@@ -171,7 +171,7 @@ try {
 
     // The fund panel follows the page year; its year control changes the page year.
     await page.goto(
-      `${portalUrl}/system/pooled-funds/mptf/?year=2024#fund=PB000`,
+      `${portalUrl}/system/pooled-funds/?year=2024#mptf-fund=PB000`,
       {
         waitUntil: "networkidle",
       },
@@ -189,14 +189,14 @@ try {
     assert.match(await fundDialog.innerText(), /\$126M/);
     await chooseYear(panelYearSelector(fundDialog), "2023");
     await fundDialog.waitFor();
-    assert.equal(new URL(page.url()).hash, "#fund=PB000");
+    assert.equal(new URL(page.url()).hash, "#mptf-fund=PB000");
     assert.equal(urlYear(page), 2023);
     assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
     await page
       .getByRole("button", { name: "Close pooled fund details" })
       .click();
     await page.goto(
-      `${portalUrl}/system/pooled-funds/mptf/?year=2015#fund=PB000`,
+      `${portalUrl}/system/pooled-funds/?year=2015#mptf-fund=PB000`,
       {
         waitUntil: "networkidle",
       },
@@ -230,11 +230,11 @@ try {
         .filter({ hasNotText: /^Show (all|more|less)/ })
         .first();
       await first.click();
-      await page.waitForURL(/\/system\/pooled-funds\/mptf\/\?year=2024#fund=/);
+      await page.waitForURL(/\/system\/pooled-funds\/mptf\/\?year=2024#mptf-fund=/);
       await detailPanel(page).waitFor();
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${portalUrl}/system/pooled-funds/mptf/`, {
+    await page.goto(`${portalUrl}/system/pooled-funds/`, {
       waitUntil: "networkidle",
     });
     assert.ok(

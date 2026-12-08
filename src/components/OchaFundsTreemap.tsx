@@ -3,10 +3,9 @@
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
-import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
-  TREEMAP_ROW_BAND_HEIGHT,
-} from "@/components/charts/treemapSizing";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
+import { SHARED_FUND_BORDER } from "@/lib/pooledFundsOverlap";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_TYPES, OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
 import type { OchaAnnual, OchaIndex, OchaMetric } from "@/types/ocha";
@@ -18,7 +17,13 @@ export function OchaFundsTreemap({
   fundType,
   onFundType,
   onFund,
+  plotHeight,
+  sharedIds,
 }: {
+  /** Plot height in pixels; the page scales it so areas compare. */
+  plotHeight: number;
+  /** Funds that the MPTF Office also reports. Their tiles get a marked border. */
+  sharedIds: ReadonlySet<string>;
   data: OchaIndex;
   annual: OchaAnnual;
   metric: OchaMetric;
@@ -26,6 +31,7 @@ export function OchaFundsTreemap({
   onFundType: (value: string) => void;
   onFund: (id: string) => void;
 }) {
+  const fundLink = usePanelHashValue("ocha-fund");
   const definition = OCHA_METRICS[metric];
   const matching = Object.entries(annual.funds)
     .map(([id, amounts]) => ({ ...data.funds[id], ...amounts }))
@@ -46,6 +52,7 @@ export function OchaFundsTreemap({
             label: fund.name,
             value: fund[metric]!,
             color: OCHA_TYPES[type].color,
+            ...(sharedIds.has(fund.id) ? SHARED_FUND_BORDER : {}),
             onActivate: () => onFund(fund.id),
           })),
       }))}
@@ -62,7 +69,8 @@ export function OchaFundsTreemap({
         }))}
       showRowLabels
       showLeafValues
-      plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+      plotStyle={{ height: plotHeight }}
+      selectedId={fundLink}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       totalLabel={definition.label}
       summaries={[
@@ -97,6 +105,11 @@ export function OchaFundsTreemap({
             label: definition.label,
             value: formatPooledAmount(leaf.value),
           }}
+          notes={
+            sharedIds.has(leaf.key)
+              ? "The MPTF Office also reports deposits to this fund."
+              : undefined
+          }
           actionHint="Click to explore details"
         />
       )}

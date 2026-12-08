@@ -35,7 +35,7 @@ test("frontend resolves each build profile and its route visibility", () => {
       console.log(JSON.stringify({ variant: SITE_VARIANT, flags: FEATURES,
         nav: visibleSecretariatNav(), systemNav: visibleSystemNav(),
         pooledFunds: isRouteEnabled('/system/pooled-funds/'),
-        ochaFunds: isRouteEnabled('/system/pooled-funds/ocha/'),
+        ochaFunds: isRouteEnabled('/system/pooled-funds/'),
         peaceOperations: isRouteEnabled('/secretariat/peacekeeping-budget/peace-operations/') }));
     `,
         ],

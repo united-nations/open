@@ -372,35 +372,13 @@ export function SecretariatMethodologyLink({
   );
 }
 
-/** The Pooled funds page footer: MPTF Office data, not CEB or Secretariat. */
+/** The pooled funds page footer: both portfolios and CEB revenue. */
 export function PooledFundsMethodologyLink() {
   return (
     <PageMethodologyLink
       href="/about/#pooled-funds-methodology"
       faq={PAGES["system-pooled-funds"].faq}
-      sources="This page uses data from the MPTF Office Gateway."
-    />
-  );
-}
-
-/** The pooled funds landing page footer: both portfolios and CEB revenue. */
-export function PooledFundsLandingMethodologyLink() {
-  return (
-    <PageMethodologyLink
-      href="/about/#pooled-funds-methodology"
-      faq={PAGES["system-pooled-funds"].faq}
       sources="This page uses data from the MPTF Office Gateway, the OCHA Pooled Funds Data Hub and CEB Financial Statistics."
-    />
-  );
-}
-
-/** The OCHA humanitarian pooled funds page footer: OCHA Data Hub data. */
-export function OchaFundsMethodologyLink() {
-  return (
-    <PageMethodologyLink
-      href="/about/#ocha-pooled-funds-methodology"
-      faq={PAGES["system-pooled-funds-ocha"].faq}
-      sources="This page uses data from the OCHA Pooled Funds Data Hub."
     />
   );
 }

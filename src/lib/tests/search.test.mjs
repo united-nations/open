@@ -310,7 +310,7 @@ test("pages answer common words; questions never outrank real items", () => {
   assert.equal(top("regular budget")?.id, "page:/secretariat/programme-budget");
   assert.equal(top("arrears")?.type, "page");
   const ocha = search(prepared, "OCHA pooled funds").flatMap((g) => g.records);
-  assert.equal(ocha[0]?.id, "page:/system/pooled-funds/ocha");
+  assert.equal(ocha[0]?.id, "page:/system/pooled-funds");
   assert.equal(top("CERF")?.id, "ocha:cerf");
   for (const query of ["regular budget", "pooled", "assessments", "trust"]) {
     const groups = search(prepared, query);

@@ -55,7 +55,6 @@ const SUBPAGE_LABELS = {
     "Peacekeeping budget contributors",
   "/secretariat/peacekeeping-budget/peace-operations": "Peace operations",
   "/secretariat/trust-funds/contributors": "Trust fund contributors",
-  "/system/pooled-funds/ocha": "OCHA humanitarian funds",
 };
 
 /** What people call a page; search aliases only. */
@@ -66,13 +65,11 @@ const PAGE_ALIASES = {
     "outstanding assessments",
     "arrears",
   ],
-  "/system/pooled-funds": ["pooled funds"],
-  "/system/pooled-funds/mptf": [
+  "/system/pooled-funds": [
+    "pooled funds",
     "MPTF",
     "Multi-Partner Trust Fund Office",
     "joint programmes",
-  ],
-  "/system/pooled-funds/ocha": [
     "OCHA pooled funds",
     "humanitarian pooled funds",
     "country-based pooled funds",
@@ -119,7 +116,6 @@ export async function buildSearchIndex() {
     SYSTEM_NAV,
     SECRETARIAT_NAV,
     SYSTEM_CONTRIBUTOR_NAV,
-    SYSTEM_POOLED_FUNDS_NAV,
   } = navigation;
   const { personnelValue, staffCountryValue } = deepLinks;
   const { compactYears } = searchLib;
@@ -673,9 +669,6 @@ export async function buildSearchIndex() {
     ...SYSTEM_CONTRIBUTOR_NAV.filter(
       (item) => item.href.split("/").length > 3,
     ).map((item) => [item.href, item.label, "UN System · Contributors"]),
-    ...SYSTEM_POOLED_FUNDS_NAV.filter(
-      (item) => item.href.split("/").length > 3,
-    ).map((item) => [item.href, item.label, "UN System · Pooled Funds"]),
     ...SECRETARIAT_NAV.map((item) => [item.href, item.label, "UN Secretariat"]),
     ...Object.entries(SUBPAGE_LABELS).map(([href, label]) => [
       href,

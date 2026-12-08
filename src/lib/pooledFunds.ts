@@ -62,7 +62,7 @@ export function formatPooledAmount(amount: number | null | undefined) {
   return amount == null ? "Not reported" : formatBudget(amount);
 }
 export function pooledFundHref(id: string, year: number) {
-  return `/system/pooled-funds/mptf/?year=${year}#fund=${encodeURIComponent(id)}`;
+  return `/system/pooled-funds/?year=${year}#mptf-fund=${encodeURIComponent(id)}`;
 }
 
 /** A missing input keeps the aggregate unknown; a reported zero stays zero. */
