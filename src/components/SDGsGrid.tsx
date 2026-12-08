@@ -60,7 +60,6 @@ import {
   getSDGNumber,
 } from "@/lib/sdgs";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 interface Rect {
   x: number;
@@ -192,8 +191,8 @@ export default function SDGsGrid({
   // "all", "group:<system grouping>" or one organization.
   const [organization, setOrganization] = useState("all");
   const [entityMetadata, setEntityMetadata] = useState<Entity[] | null>(null);
-  const [metadataError, setMetadataError] = useState<Error | null>(null);
-  if (metadataError) throw metadataError;
+  const [loadError, setLoadError] = useState<Error | null>(null);
+  if (loadError) throw loadError;
   const [loadedYear, setLoadedYear] = useState<number | null>(null);
   const selectedYear = useGlobalYear();
   const hasYearData = SDG_YEARS.includes(selectedYear);
@@ -256,21 +255,33 @@ export default function SDGsGrid({
   }, [pendingDeepLink, sdgs, setPendingDeepLink]);
 
   useEffect(() => {
-    fetch(`${basePath}/data/sdgs.json`)
-      .then((res) => res.json())
-      .then(setSdgs);
+    loadStaticData<SDG[]>("sdgs.json").then(setSdgs, (error: unknown) =>
+      setLoadError(
+        new Error("Goals data could not be loaded", { cause: error }),
+      ),
+    );
   }, []);
 
   useEffect(() => {
     if (!hasYearData) return;
     let cancelled = false;
-    fetch(`${basePath}/data/sdg-expenses-${selectedYear}.json`)
-      .then((res) => res.json())
-      .then((data: SDGExpensesData) => {
+    loadStaticData<SDGExpensesData>(
+      `sdg-expenses-${selectedYear}.json`,
+    ).then(
+      (data) => {
         if (cancelled) return;
         setExpensesData(data);
         setLoadedYear(selectedYear);
-      });
+      },
+      (error: unknown) => {
+        if (!cancelled)
+          setLoadError(
+            new Error(`Goals data for ${selectedYear} could not be loaded`, {
+              cause: error,
+            }),
+          );
+      },
+    );
     return () => {
       cancelled = true;
     };
@@ -284,7 +295,7 @@ export default function SDGsGrid({
       },
       (error: unknown) => {
         if (active)
-          setMetadataError(
+          setLoadError(
             new Error("Organization data could not be loaded", {
               cause: error,
             }),
