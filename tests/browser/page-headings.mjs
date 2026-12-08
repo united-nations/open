@@ -11,6 +11,13 @@ const routes = [
   "/system/locations/",
   "/system/functions/",
   "/system/goals/",
+  ...(profile.pooledFunds
+    ? [
+        "/system/pooled-funds/",
+        "/system/pooled-funds/mptf/",
+        "/system/pooled-funds/ocha/",
+      ]
+    : []),
   "/secretariat/",
   ...(profile.programmeBudget
     ? [
@@ -44,44 +51,56 @@ try {
       1,
       `${route}: one route title`,
     );
-    const sources = page.locator("main h1 + p + p");
+    // The introduction and the source sentence form one paragraph.
+    const intro = page.locator("main h1 + p");
     assert.ok(
-      (await sources.getByRole("link").count()) > 0,
-      `${route}: source links follow the page summary`,
+      (await intro.getByRole("link").count()) > 0,
+      `${route}: the page summary names its sources with links`,
     );
-    assert.equal(
-      await sources.evaluate((el) => getComputedStyle(el).fontSize),
-      await page
-        .locator("main h1 + p")
-        .evaluate((el) => getComputedStyle(el).fontSize),
-      `${route}: source text matches the page summary size`,
-    );
-    for (const link of await sources.getByRole("link").all()) {
+    for (const link of await intro.getByRole("link").all()) {
       assert.equal(
         await link.evaluate((el) => getComputedStyle(el).fontWeight),
         "600",
         `${route}: semibold source links`,
       );
     }
-    const aboutData = page.getByRole("region", { name: "About the data" });
-    const aboutHeading = aboutData.locator(":scope > h2");
-    assert.equal(await aboutHeading.textContent(), "About the data", route);
-    const aboutStyle = await aboutHeading.evaluate((el) => ({
-      fontSize: getComputedStyle(el).fontSize,
-      fontWeight: getComputedStyle(el).fontWeight,
-      background: getComputedStyle(el.parentElement).backgroundColor,
-      border: getComputedStyle(el.parentElement).borderTopWidth,
-    }));
-    assert.deepEqual(
-      aboutStyle,
-      {
-        fontSize: "24px",
-        fontWeight: "700",
-        background: "rgba(0, 0, 0, 0)",
-        border: "0px",
-      },
-      `${route}: About the data is an unboxed section`,
+    // Every data page ends with the shared footer and its methodology link.
+    const footer = page.locator("[data-page-faq]");
+    assert.equal(await footer.count(), 1, `${route}: one page footer`);
+    assert.equal(
+      await footer.locator("[data-methodology-link]").count(),
+      1,
+      `${route}: footer links to sources and methodology`,
     );
+    // Major sections (Financial flows, Questions about this page, Related
+    // pages) share one tier, one step above chart titles.
+    const sections = await page
+      .locator('main [data-content-heading="section"]')
+      .evaluateAll((items) =>
+        items.map((el) => ({
+          text: el.textContent.trim(),
+          size: getComputedStyle(el).fontSize,
+          weight: getComputedStyle(el).fontWeight,
+        })),
+      );
+    for (const { text, size, weight } of sections)
+      assert.deepEqual(
+        { size, weight },
+        { size: "20px", weight: "600" },
+        `${route}: section heading ${text}`,
+      );
+    // Related-page groups are quiet labels, not headings that compete.
+    for (const group of await page
+      .locator("[data-related-data-group] > h3")
+      .all())
+      assert.deepEqual(
+        await group.evaluate((el) => ({
+          size: getComputedStyle(el).fontSize,
+          weight: getComputedStyle(el).fontWeight,
+        })),
+        { size: "14px", weight: "500" },
+        `${route}: related-page group label`,
+      );
     const headings = await page
       .locator("main h1, main h2, main h3, main h4")
       .evaluateAll((items) =>
@@ -139,7 +158,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Route H1s, heading hierarchy, consistent chart titles, section anchors and mobile fit passed.",
+    "Route H1s, intro sources, page footers, heading hierarchy and tiers, section anchors and mobile fit passed.",
   );
 } finally {
   await browser.close();
