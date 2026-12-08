@@ -7,6 +7,7 @@ import type { PooledFundsOverviewData } from "@/types";
 
 const ONLY_COLOR = "#009edb";
 const SHARED_COLOR = "#9ca3af";
+const SIX_FUNDS_ALONE_COLOR = "#6b7280";
 
 export type PooledFundsOverlapRow = {
   year: number;
@@ -15,6 +16,8 @@ export type PooledFundsOverlapRow = {
   mptfShared: number | null;
   ochaPaid: number | null;
   ochaShared: number | null;
+  /** Per shared fund, the smaller of the two amounts: money both report. */
+  bothShared: number | null;
 };
 
 function minus(total: number | null, part: number | null) {
@@ -35,10 +38,10 @@ export function PooledFundsOverlapCharts({
   );
   const sharedSeries = {
     key: "shared",
-    label: "Six shared funds",
+    label: "Reported by both",
     color: SHARED_COLOR,
     tooltip:
-      "Afghanistan, Central African Republic, Democratic Republic of the Congo, Somalia, South Sudan and Sudan: OCHA country-based pooled funds that the MPTF Office administered until 2023. Each chart shows the amount that its own source reports.",
+      "Money paid into six OCHA country-based pooled funds that the MPTF Office administered until 2023: Afghanistan, Central African Republic, Democratic Republic of the Congo, Somalia, South Sudan and Sudan. Both sources report this money.",
   };
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -69,10 +72,18 @@ export function PooledFundsOverlapCharts({
           data={rows.map((row) => ({
             year: String(row.year),
             only: minus(row.ochaPaid, row.ochaShared),
-            shared: row.ochaShared,
+            sixAlone: minus(row.ochaShared, row.bothShared),
+            shared: row.bothShared,
           }))}
           series={[
             { key: "only", label: "Other OCHA funds", color: ONLY_COLOR },
+            {
+              key: "sixAlone",
+              label: "Six funds, OCHA only",
+              color: SIX_FUNDS_ALONE_COLOR,
+              tooltip:
+                "Money paid into the six funds that only OCHA reports. Most of it is from 2023, when OCHA took over their administration.",
+            },
             sharedSeries,
           ]}
           yAxisMax={yAxisMax}

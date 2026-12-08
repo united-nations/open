@@ -136,8 +136,11 @@ export function PooledFundsView({
     [...sharedMptf].map((mptfId) => sharedFunds[mptfId]),
   );
   const markShared = flow === "in";
-  const sharedAmount = sumPooledAmounts(
+  const sharedMptfAmount = sumPooledAmounts(
     [...sharedMptf].map((id) => mptfAnnual?.funds[id]?.[mptfMetric] ?? null),
+  );
+  const sharedOchaAmount = sumOchaAmounts(
+    [...sharedOcha].map((id) => ochaAnnual?.funds[id]?.[ochaMetric]),
   );
 
   // Tile areas compare only for money in, where both sides count paid cash.
@@ -174,19 +177,14 @@ export function PooledFundsView({
       : [maxHeight, maxHeight];
 
   // Trend charts share the y-axis only when the measures compare.
+  // Positive sums bound the stacked bars, also when one fund is unreported.
   const trendMax = comparable
     ? Math.max(
-        ...mptfData.annual.map(
-          (row) =>
-            sumPooledAmounts(
-              Object.values(row.funds).map((f) => f[mptfMetric]),
-            ) ?? 0,
+        ...mptfData.annual.map((row) =>
+          positive(Object.values(row.funds).map((f) => f[mptfMetric])),
         ),
-        ...ochaData.annual.map(
-          (row) =>
-            sumOchaAmounts(
-              Object.values(row.funds).map((f) => f[ochaMetric]),
-            ) ?? 0,
+        ...ochaData.annual.map((row) =>
+          positive(Object.values(row.funds).map((f) => f[ochaMetric])),
         ),
       )
     : undefined;
@@ -207,8 +205,9 @@ export function PooledFundsView({
         <p className="text-sm text-gray-700">
           {comparable ? (
             <>
-              The two treemaps use the same scale: tile areas compare closely,
-              but plot heights do not. The two trend charts share one axis.
+              Compare tile sizes between the two treemaps: they use the same
+              scale. The plot heights differ also because of the row labels. The
+              two trend charts share one axis.
             </>
           ) : (
             <>Each treemap and trend chart has its own scale.</>
@@ -216,17 +215,17 @@ export function PooledFundsView({
           <strong className="font-semibold">
             Do not add the two portfolios together.
           </strong>{" "}
-          {markShared && sharedAmount != null && sharedAmount > 0 && (
+          {markShared && sharedMptfAmount != null && sharedMptfAmount > 0 && (
             <>
-              In {year}, {formatPooledAmount(sharedAmount)} of MPTF Office
-              deposits went to funds that OCHA also reports. These tiles have a{" "}
+              Tiles with a{" "}
               <span
                 className="inline-block size-3 border-[3px] align-[-1px]"
                 style={{ borderColor: SHARED_FUND_COLOR }}
                 aria-hidden="true"
               />{" "}
-              dark outline in both treemaps. The amounts of the two sources can
-              differ.
+              dark outline are funds that both sources report. In {year}, the
+              MPTF Office reports {formatPooledAmount(sharedMptfAmount)} for
+              them and OCHA reports {formatPooledAmount(sharedOchaAmount)}.
             </>
           )}
         </p>

@@ -66,23 +66,40 @@ export default async function PooledFundsPage() {
     readData<PooledFundsOverviewData>("pooled-funds-overview.json"),
   ]);
   const sharedIds = Object.entries(overview.meta.sharedFunds);
+  // Funds without an annual row add nothing; a reported blank stays unknown.
   const overlapRows = [...new Set([...mptf.meta.years, ...ocha.meta.years])]
     .sort((a, b) => a - b)
     .map((year) => {
       const m = mptf.annual.find((row) => row.year === year);
       const o = ocha.annual.find((row) => row.year === year);
+      const pairs = sharedIds.map(([mptfId, ochaId]) => ({
+        mptf: m?.funds[mptfId] ? m.funds[mptfId].deposits : undefined,
+        ocha: o?.funds[ochaId] ? o.funds[ochaId].paid : undefined,
+      }));
+      const mptfValues = pairs
+        .map((pair) => pair.mptf)
+        .filter((value) => value !== undefined);
       return {
         year,
         mptfDeposits: m ? m.totals.deposits : null,
         mptfShared: m
-          ? sumPooledAmounts(
-              sharedIds.map(([id]) => m.funds[id]?.deposits ?? 0),
-            )
+          ? mptfValues.length
+            ? sumPooledAmounts(mptfValues)
+            : 0
           : null,
         ochaPaid: o ? o.totals.paid : null,
         ochaShared: o
-          ? sumOchaAmounts(sharedIds.map(([, id]) => o.funds[id]?.paid ?? 0))
+          ? (sumOchaAmounts(pairs.map((pair) => pair.ocha)) ?? 0)
           : null,
+        // Per fund, the smaller amount is money that both sources report.
+        bothShared:
+          m && o
+            ? pairs.reduce(
+                (sum, pair) =>
+                  sum + Math.max(Math.min(pair.mptf ?? 0, pair.ocha ?? 0), 0),
+                0,
+              )
+            : null,
       };
     });
   const cebLatest = overview.ceb.at(-1);
@@ -137,8 +154,9 @@ export default async function PooledFundsPage() {
         <PooledFundsOverlapCharts rows={overlapRows} />
         <p className="max-w-3xl text-sm text-gray-600">
           Each chart shows the amounts of its own source, on one scale. The grey
-          part is the same money in both charts, so do not add the two bars. The
-          MPTF Office counts a deposit in the year it arrives; OCHA counts a
+          part is money that both sources report, so do not add the two bars.
+          From 2023, OCHA reports most money for the six funds alone. The MPTF
+          Office counts a deposit in the year it arrives; OCHA counts a
           contribution in its fiscal year. OCHA data starts in 2019. Transfers
           and allocations of the six funds do not match year by year.
         </p>
