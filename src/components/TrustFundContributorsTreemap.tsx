@@ -3,7 +3,6 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
@@ -13,7 +12,6 @@ import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
-  type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TrustFundContributorSidebar } from "@/components/TrustFundContributorSidebar";
@@ -41,44 +39,6 @@ type ContributorTile = {
 };
 
 const currency = sharedFormatBudget;
-
-function ContributorTooltip({
-  context,
-}: {
-  context: GroupedTreemapTooltipContext<
-    ContributorGroup,
-    string,
-    ContributorTile,
-    never
-  >;
-}) {
-  const tile = context.leaf.data;
-  if (!tile) return null;
-  const { contributor, flow } = tile;
-  const isUnitemized = flow.group === "unitemized";
-  return (
-    <FinancialTooltip
-      title={contributor.name}
-      parents={[{ label: context.row.label, color: context.row.color }]}
-      total={{
-        label: isUnitemized
-          ? "Voluntary contributions"
-          : "Contributions and transfers",
-        value: currency(flow.amount_usd),
-      }}
-      notes={
-        flow.group === "category_unknown"
-          ? "The source names this contributor without reporting a contributor category."
-          : undefined
-      }
-      actionHint={
-        isUnitemized
-          ? "Click to explore recipient funds"
-          : "Click to explore all contributor categories"
-      }
-    />
-  );
-}
 
 export function TrustFundContributorsTreemap() {
   const years = useYearRanges().trustFundContributors;
@@ -337,9 +297,6 @@ export function TrustFundContributorsTreemap() {
             selectedId={openName}
             formatValue={(value) => currency(value)}
             formatAccessibleValue={(value) => currency(value)}
-            renderTooltip={(context) => (
-              <ContributorTooltip context={context} />
-            )}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
                 No positive contributors match the selected groups.

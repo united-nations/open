@@ -565,11 +565,14 @@ index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda
                    {row.label}
                  </span>
 diff --git a/components/grouped-treemap.tsx b/components/grouped-treemap.tsx
-index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf89d03f03 100644
+index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d75f807d94 100644
 --- a/components/grouped-treemap.tsx
 +++ b/components/grouped-treemap.tsx
-@@ -7,11 +7,16 @@ import * as React from "react";
+@@ -5,13 +5,19 @@ import { ChartFrame } from "./chart-frame";
+ 
+ import * as React from "react";
  import { createPortal } from "react-dom";
++import { ArrowRight } from "lucide-react";
  import {
    layoutGroupedTreemap,
 +  OTHER_ROWS_KEY,
@@ -585,7 +588,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
  import { ChartHeader } from "./chart-header";
  import { SearchInput } from "./search-input";
  import {
-@@ -23,9 +28,15 @@ import {
+@@ -23,9 +29,15 @@ import {
  } from "./treemap-tile-interaction";
  
  export {
@@ -601,7 +604,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    type GroupedTreemapLeafLayout,
    type GroupedTreemapRowLayout,
    type GroupedTreemapSubgroupLayout,
-@@ -44,6 +55,8 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
+@@ -44,6 +56,8 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
    key: string;
    label: string;
    value: number;
@@ -610,10 +613,12 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    color: string;
    data?: TSegment;
  }
-@@ -51,7 +64,12 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
+@@ -51,7 +65,14 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
  export interface GroupedTreemapLeaf<TLeaf = unknown, TSegment = unknown> {
    key: string;
    label: string;
++  /** Unabbreviated name. Shown on hover and focus when it differs from `label`. */
++  fullLabel?: string;
 +  listLabel?: string;
 +  listNote?: string;
 +  listValueLabel?: string;
@@ -623,7 +628,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    /** Optional area weight; displayed values remain the published value. */
    layoutValue?: number;
    color?: string;
-@@ -61,6 +79,10 @@ export interface GroupedTreemapLeaf<TLeaf = unknown, TSegment = unknown> {
+@@ -61,6 +82,10 @@ export interface GroupedTreemapLeaf<TLeaf = unknown, TSegment = unknown> {
    paleFill?: boolean;
    /** Optional inset outline for leaves with pale fills. */
    borderColor?: string;
@@ -634,7 +639,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    /** Localized context appended only to the assistive leaf description. */
    accessibleDescription?: string;
    data?: TLeaf;
-@@ -75,6 +97,8 @@ export interface GroupedTreemapSubgroup<
+@@ -75,6 +100,8 @@ export interface GroupedTreemapSubgroup<
  > {
    key: string;
    label: string;
@@ -643,7 +648,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    data?: TSubgroup;
    labelVisibility?: TreemapSubgroupLabelVisibility;
    leaves: readonly GroupedTreemapLeaf<TLeaf, TSegment>[];
-@@ -88,6 +112,8 @@ export interface GroupedTreemapRow<
+@@ -88,6 +115,8 @@ export interface GroupedTreemapRow<
  > {
    key: string;
    label: string;
@@ -652,7 +657,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    labelColor?: string;
    /** Published group total when it differs from the sum of displayed leaves. */
    value?: number;
-@@ -98,6 +124,32 @@ export interface GroupedTreemapRow<
+@@ -98,6 +127,32 @@ export interface GroupedTreemapRow<
    leaves?: readonly GroupedTreemapLeaf<TLeaf, TSegment>[];
  }
  
@@ -685,7 +690,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
  export interface GroupedTreemapSummary {
    key: string;
    label: string;
-@@ -166,14 +218,48 @@ export interface GroupedTreemapProps<
+@@ -166,14 +221,48 @@ export interface GroupedTreemapProps<
    /** Optional compact control rendered beside search in the plot toolbar. */
    searchAccessory?: React.ReactNode;
    yearControl?: React.ReactNode;
@@ -735,7 +740,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    summaries?: readonly GroupedTreemapSummary[];
    /** Label for the automatically derived total used when summaries are absent. */
    totalLabel: React.ReactNode;
-@@ -212,11 +298,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
+@@ -212,11 +301,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
  }
  
  function useElementSize<T extends HTMLElement>() {
@@ -748,19 +753,172 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
      if (!element) return;
      const update = (width: number, height: number) => {
        setSize((current) =>
-@@ -232,9 +317,9 @@ function useElementSize<T extends HTMLElement>() {
+@@ -232,9 +320,162 @@ function useElementSize<T extends HTMLElement>() {
      });
      observer.observe(element);
      return () => observer.disconnect();
 -  }, []);
 +  }, [element]);
++
++  return [setElement, size] as const;
++}
++
++// Desktop leaf text: 12px semibold, 15px lines, 8px padding per side.
++const TILE_CHAR_WIDTH = 6.8;
++const TILE_LINE_HEIGHT = 15;
++const TILE_PADDING = 16;
++// Room for the corner arrow (28px badge and its 6px inset).
++const TILE_ARROW_SPACE = 34;
++const MAGNIFIED_MIN_WIDTH = 128;
++const MAGNIFIED_MAX_WIDTH = 248;
++// Space between the pointer and the preview above it.
++const MAGNIFIED_POINTER_GAP = 14;
++
++/** Estimated line count of greedily wrapped text in a given width. */
++function estimateWrappedLines(text: string, width: number): number {
++  const perLine = Math.floor(width / TILE_CHAR_WIDTH);
++  if (perLine < 1) return Infinity;
++  let lines = 1;
++  let used = 0;
++  for (const word of text.split(/\s+/).filter(Boolean)) {
++    if (word.length > perLine) return Infinity;
++    const needed = used === 0 ? word.length : used + 1 + word.length;
++    if (needed <= perLine) {
++      used = needed;
++    } else {
++      lines += 1;
++      used = word.length;
++    }
++  }
++  return lines;
++}
++
++/**
++ * Hover treatment of an activatable leaf. "tile": the tile itself shows the
++ * full name and an arrow. "magnify": the tile is too small for that, so a
++ * larger copy of it opens in place.
++ */
++function leafHoverMode(
++  name: string,
++  rect: TreemapRect,
++  { labelShown, valueShown, compact }: {
++    labelShown: boolean;
++    valueShown: boolean;
++    compact: boolean;
++  },
++): "tile" | "magnify" {
++  if (!labelShown || rect.width < 64 || rect.height < 48) return "magnify";
++  const width = rect.width - TILE_PADDING;
++  if (compact) {
++    return estimateWrappedLines(name, width - TILE_ARROW_SPACE - 64) <= 1
++      ? "tile"
++      : "magnify";
++  }
++  // The name sits at the bottom. It may use the full width until it reaches
++  // the arrow at the top.
++  const nameHeight =
++    rect.height - TILE_PADDING - (valueShown ? TILE_LINE_HEIGHT : 0);
++  const fullWidthLines = Math.floor(
++    (nameHeight - TILE_ARROW_SPACE) / TILE_LINE_HEIGHT,
++  );
++  const lines = estimateWrappedLines(name, width);
++  if (lines <= fullWidthLines) return "tile";
++  return estimateWrappedLines(name, width - TILE_ARROW_SPACE) <=
++    Math.floor(nameHeight / TILE_LINE_HEIGHT)
++    ? "tile"
++    : "magnify";
++}
++
++/** The "opens details" cue on an activatable tile. */
++function TileArrow({ className, color }: { className?: string; color?: string }) {
++  return (
++    <span
++      aria-hidden="true"
++      className={cn(
++        "pointer-events-none flex size-7 shrink-0 items-center justify-center rounded-full bg-un-white shadow-md",
++        className,
++      )}
++      style={{ color: color ?? "var(--color-un-black)" }}
++    >
++      <ArrowRight className="size-4" strokeWidth={2.5} />
++    </span>
++  );
++}
  
 -  return [ref, size] as const;
-+  return [setElement, size] as const;
++interface MagnifiedLeaf {
++  key: string;
++  /** Viewport point the preview sits above: the pointer, or the focused tile. */
++  anchor: { x: number; y: number };
++  name: string;
++  value: React.ReactNode;
++  color: string;
++  textColor?: string;
++}
++
++/**
++ * A larger copy of a small tile, shown above the pointer like a tooltip, so
++ * the pointer and the tiles around it stay visible.
++ */
++function MagnifiedTile({ leaf }: { leaf: MagnifiedLeaf }) {
++  const ref = React.useRef<HTMLDivElement>(null);
++  const [height, setHeight] = React.useState<number | null>(null);
++  React.useLayoutEffect(() => {
++    if (ref.current) setHeight(ref.current.offsetHeight);
++  }, [leaf.key, leaf.name, leaf.value]);
++  if (typeof document === "undefined") return null;
++  const viewportWidth = document.documentElement.clientWidth;
++  const width = Math.min(
++    viewportWidth - 16,
++    MAGNIFIED_MAX_WIDTH,
++    Math.max(
++      MAGNIFIED_MIN_WIDTH,
++      Math.max(
++        leaf.name.length,
++        typeof leaf.value === "string" ? leaf.value.length : 8,
++      ) *
++        TILE_CHAR_WIDTH +
++        TILE_PADDING +
++        TILE_ARROW_SPACE,
++    ),
++  );
++  const left = Math.max(
++    8,
++    Math.min(leaf.anchor.x - width / 2, viewportWidth - width - 8),
++  );
++  const ownHeight = height ?? 0;
++  // Above the pointer; below it when there is no room above.
++  const above = leaf.anchor.y - MAGNIFIED_POINTER_GAP - ownHeight >= 8;
++  const top = above
++    ? leaf.anchor.y - MAGNIFIED_POINTER_GAP - ownHeight
++    : leaf.anchor.y + MAGNIFIED_POINTER_GAP + 8;
++  return createPortal(
++    <div
++      ref={ref}
++      aria-hidden="true"
++      data-treemap-magnified=""
++      className="pointer-events-none fixed z-50 flex flex-col gap-1 p-2 text-xs leading-tight text-white shadow-[0_0_0_2px_var(--color-un-white),0_8px_24px_rgba(0,0,0,0.28)]"
++      style={{
++        left,
++        top,
++        width,
++        backgroundColor: leaf.color,
++        color: leaf.textColor,
++        visibility: height === null ? "hidden" : undefined,
++      }}
++    >
++      <span className="flex items-start justify-between gap-2">
++        <span className="min-w-0 font-semibold break-words">{leaf.name}</span>
++        <TileArrow color={leaf.color} className="-me-0.5 -mt-0.5" />
++      </span>
++      <span className="tabular-nums">{leaf.value}</span>
++    </div>,
++    document.body,
++  );
  }
  
  function rectStyle(rect: TreemapRect): React.CSSProperties {
-@@ -283,9 +368,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
+@@ -283,9 +524,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
            ),
          }))
          .filter((subgroup) =>
@@ -774,7 +932,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
          );
        return { ...row, subgroups };
      })
-@@ -340,12 +426,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
+@@ -340,12 +582,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
            label,
            color: index === 0 ? context.row.color : undefined,
          }))}
@@ -789,7 +947,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
            color: segment.color,
            share:
              segment.value >= 0 && context.leaf.value > 0
-@@ -375,12 +461,23 @@ export function GroupedTreemap<
+@@ -375,12 +617,23 @@ export function GroupedTreemap<
    search,
    searchAccessory,
    yearControl,
@@ -813,7 +971,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    summaries,
    totalLabel,
    sources,
-@@ -398,6 +495,8 @@ export function GroupedTreemap<
+@@ -398,12 +651,24 @@ export function GroupedTreemap<
    leafValueMinHeight,
  }: GroupedTreemapProps<TRow, TSubgroup, TLeaf, TSegment>) {
    const componentId = React.useId();
@@ -822,7 +980,23 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    const [containerRef, size] = useElementSize<HTMLDivElement>();
    const [activeTooltip, setActiveTooltip] = React.useState<{
      key: string;
-@@ -456,43 +555,175 @@ export function GroupedTreemap<
+     target: DOMRect;
+     content: React.ReactNode;
+   } | null>(null);
++  /** The activatable leaf under the pointer or keyboard focus. */
++  const [hoveredLeaf, setHoveredLeaf] = React.useState<string | null>(null);
++  const [magnifiedLeaf, setMagnifiedLeaf] =
++    React.useState<MagnifiedLeaf | null>(null);
++  const clearLeafHover = React.useCallback((key?: string) => {
++    setHoveredLeaf((current) => (key === undefined || current === key ? null : current));
++    setMagnifiedLeaf((current) =>
++      key === undefined || current?.key === key ? null : current,
++    );
++  }, []);
+   const normalized = React.useMemo(
+     () => normalizeRows(rows, search),
+     [rows, search],
+@@ -456,43 +721,176 @@ export function GroupedTreemap<
        ),
      [normalized],
    );
@@ -935,10 +1109,11 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
 +    (next: string[], focus: NonNullable<typeof pendingZoomFocus.current>) => {
 +      pendingZoomFocus.current = focus;
 +      setActiveTooltip(null);
++      clearLeafHover();
 +      if (onZoomPathChange) onZoomPathChange(next);
 +      if (!controlledZoomPath) setOwnZoomPath(next);
 +    },
-+    [controlledZoomPath, onZoomPathChange],
++    [controlledZoomPath, onZoomPathChange, clearLeafHover],
 +  );
 +  const zoomIn = (key: string, byKeyboard: boolean) =>
 +    changeZoom([...zoom.path, key], byKeyboard ? { to: "tile" } : { to: "back" });
@@ -1028,7 +1203,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
  
    const showTooltip = React.useCallback(
      (
-@@ -504,6 +735,14 @@ export function GroupedTreemap<
+@@ -504,6 +902,14 @@ export function GroupedTreemap<
        context: GroupedTreemapTooltipContext<TRow, TSubgroup, TLeaf, TSegment>,
      ) => {
        if (interactiveTooltip) return;
@@ -1043,7 +1218,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
        setActiveTooltip({
          key,
          target: event.currentTarget.getBoundingClientRect(),
-@@ -517,6 +756,43 @@ export function GroupedTreemap<
+@@ -517,6 +923,44 @@ export function GroupedTreemap<
      [formatValue, renderTooltip, interactiveTooltip],
    );
  
@@ -1080,6 +1255,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
 +      onValueChange={(value) => {
 +        setView(value === "list" ? "list" : "chart");
 +        setActiveTooltip(null);
++        clearLeafHover();
 +      }}
 +    />
 +  );
@@ -1087,7 +1263,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
    return (
      <ChartFrame
        className={className}
-@@ -524,10 +800,14 @@ export function GroupedTreemap<
+@@ -524,10 +968,14 @@ export function GroupedTreemap<
        header={
          !hideHeader && (
            <>
@@ -1102,7 +1278,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                    {controls}
                    {searchAccessory}
                  </>
-@@ -545,7 +825,7 @@ export function GroupedTreemap<
+@@ -545,7 +993,7 @@ export function GroupedTreemap<
                      }
                      showClear
                      onClear={() => search.onChange("")}
@@ -1111,7 +1287,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                    />
                  ) : undefined
                }
-@@ -555,8 +835,13 @@ export function GroupedTreemap<
+@@ -555,8 +1003,13 @@ export function GroupedTreemap<
          )
        }
      >
@@ -1126,7 +1302,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
          className={cn(
            "relative h-[var(--grouped-treemap-height)] w-full overflow-hidden bg-un-white",
            plotClassName,
-@@ -569,67 +854,245 @@ export function GroupedTreemap<
+@@ -569,67 +1022,245 @@ export function GroupedTreemap<
            } as React.CSSProperties
          }
        >
@@ -1406,7 +1582,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                      const subgroupLabelVisibility =
                        subgroup.labelVisibility ?? "tooltip-only";
                      const showSubgroupLabel =
-@@ -638,7 +1101,7 @@ export function GroupedTreemap<
+@@ -638,7 +1269,7 @@ export function GroupedTreemap<
                          subgroupLayout.rect.width >= 130 &&
                          subgroupLayout.rect.height >= 72);
                      return (
@@ -1415,7 +1591,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                          {showSubgroupLabel && !subgroup.implicit && (
                            <div
                              className="pointer-events-none absolute start-0 top-0 z-20 max-w-[60%] truncate bg-white/90 px-1.5 py-1 text-xs font-bold shadow-sm"
-@@ -650,7 +1113,7 @@ export function GroupedTreemap<
+@@ -650,7 +1281,7 @@ export function GroupedTreemap<
                            >
                              {subgroup.label}{" "}
                              <span className="font-normal tabular-nums">
@@ -1424,7 +1600,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                                  subgroup.leaves.reduce(
                                    (sum, leaf) => sum + leaf.value,
                                    0,
-@@ -686,12 +1149,12 @@ export function GroupedTreemap<
+@@ -686,12 +1317,12 @@ export function GroupedTreemap<
                            const accessibleSegments = visibleSegments
                              .map(
                                (segment) =>
@@ -1439,7 +1615,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                              accessibleSegments || null,
                              leaf.accessibleDescription?.trim() || null,
                            ]
-@@ -701,6 +1164,9 @@ export function GroupedTreemap<
+@@ -701,6 +1332,9 @@ export function GroupedTreemap<
                              )
                              .join(" ");
                            const Element = leaf.onActivate ? "button" : "div";
@@ -1449,7 +1625,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                            const descriptionId = `${componentId}-${encodeURIComponent(row.key)}-${encodeURIComponent(subgroup.key)}-${encodeURIComponent(leaf.key)}`;
                            const canShowLabel =
                              leafLayout.rect.width >
-@@ -711,6 +1177,7 @@ export function GroupedTreemap<
+@@ -711,6 +1345,7 @@ export function GroupedTreemap<
                            // one bottom-aligned line for that tile's name and value.
                            // 72px accommodates the heading, two text lines and padding.
                            const compactLeadingLabel =
@@ -1457,7 +1633,63 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                              rowLayout.rect.height < 72 &&
                              Math.abs(leafLayout.rect.x - rowLayout.rect.x) <
                                1 &&
-@@ -733,11 +1200,26 @@ export function GroupedTreemap<
+@@ -726,6 +1361,55 @@ export function GroupedTreemap<
+                             leafLayout.rect.width > (leafValueMinWidth ?? 0) &&
+                             leafLayout.rect.height >=
+                               (leafValueMinHeight ?? valueLabelHeight);
++                          const fullName = leaf.fullLabel ?? leaf.label;
++                          const hoverMode = leaf.onActivate
++                            ? leafHoverMode(fullName, leafLayout.rect, {
++                                labelShown: canShowLabel,
++                                valueShown: canShowValue,
++                                compact: compactLeadingLabel,
++                              })
++                            : null;
++                          const expanded =
++                            hoverMode === "tile" &&
++                            hoveredLeaf === leafLayout.key;
++                          const tileColor =
++                            leaf.color ?? row.color ?? "var(--color-un-blue)";
++                          const startLeafHover = (
++                            event:
++                              | React.MouseEvent<HTMLElement>
++                              | React.FocusEvent<HTMLElement>,
++                          ) => {
++                            const bounds =
++                              event.currentTarget.getBoundingClientRect();
++                            const anchor =
++                              "clientX" in event
++                                ? { x: event.clientX, y: event.clientY }
++                                : {
++                                    x: bounds.left + bounds.width / 2,
++                                    y: bounds.top,
++                                  };
++                            // A tap opens the details at once: no preview.
++                            if (
++                              event.type === "mouseenter" &&
++                              lastPointerType.current === "touch"
++                            )
++                              return;
++                            setActiveTooltip(null);
++                            setHoveredLeaf(leafLayout.key);
++                            setMagnifiedLeaf(
++                              hoverMode === "magnify"
++                                ? {
++                                    key: leafLayout.key,
++                                    anchor,
++                                    name: fullName,
++                                    value:
++                                      leaf.valueLabel ?? formatValue(leaf.value),
++                                    color: tileColor,
++                                    textColor: leaf.textColor,
++                                  }
++                                : null,
++                            );
++                          };
+                           const tile = (
+                             <Element
+                               key={leafLayout.key}
+@@ -733,30 +1417,69 @@ export function GroupedTreemap<
                                tabIndex={leaf.onActivate ? undefined : 0}
                                aria-label={leaf.label}
                                aria-describedby={descriptionId}
@@ -1469,6 +1701,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
 -                                  ? () => leaf.onActivate?.(leaf)
 +                                  ? () => {
 +                                      setActiveTooltip(null);
++                                      clearLeafHover();
 +                                      leaf.onActivate?.(leaf);
 +                                    }
                                    : undefined
@@ -1483,9 +1716,63 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
 +                                lastPointerType.current = null;
 +                              }}
                                onMouseEnter={(event) =>
-                                 showTooltip(event, leafLayout.key, context)
+-                                showTooltip(event, leafLayout.key, context)
++                                hoverMode
++                                  ? startLeafHover(event)
++                                  : showTooltip(event, leafLayout.key, context)
++                              }
++                              onMouseMove={
++                                hoverMode === "magnify"
++                                  ? (event) => {
++                                      const anchor = {
++                                        x: event.clientX,
++                                        y: event.clientY,
++                                      };
++                                      setMagnifiedLeaf((current) =>
++                                        current?.key === leafLayout.key
++                                          ? { ...current, anchor }
++                                          : current,
++                                      );
++                                    }
++                                  : undefined
                                }
-@@ -778,10 +1260,15 @@ export function GroupedTreemap<
+                               onMouseLeave={() =>
+-                                setActiveTooltip((current) =>
+-                                  current?.key === leafLayout.key
+-                                    ? null
+-                                    : current,
+-                                )
++                                hoverMode
++                                  ? clearLeafHover(leafLayout.key)
++                                  : setActiveTooltip((current) =>
++                                      current?.key === leafLayout.key
++                                        ? null
++                                        : current,
++                                    )
+                               }
+                               onFocus={(event) =>
+-                                showTooltip(event, leafLayout.key, context)
++                                hoverMode
++                                  ? startLeafHover(event)
++                                  : showTooltip(event, leafLayout.key, context)
+                               }
+                               onBlur={() =>
+-                                setActiveTooltip((current) =>
+-                                  current?.key === leafLayout.key
+-                                    ? null
+-                                    : current,
+-                                )
++                                hoverMode
++                                  ? clearLeafHover(leafLayout.key)
++                                  : setActiveTooltip((current) =>
++                                      current?.key === leafLayout.key
++                                        ? null
++                                        : current,
++                                    )
+                               }
+                               onPointerUp={
+                                 !leaf.onActivate
+@@ -778,10 +1501,15 @@ export function GroupedTreemap<
                                    "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset",
                                  leaf.onActivate &&
                                    treemapTileInteractionClassName,
@@ -1502,15 +1789,20 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                                }}
                              >
                                <span
-@@ -796,6 +1283,7 @@ export function GroupedTreemap<
-                                     leaf.color ??
-                                     row.color ??
-                                     "var(--color-un-blue)",
+@@ -792,10 +1520,8 @@ export function GroupedTreemap<
+                                     treemapTileFillInteractionClassName,
+                                 )}
+                                 style={{
+-                                  backgroundColor:
+-                                    leaf.color ??
+-                                    row.color ??
+-                                    "var(--color-un-blue)",
++                                  backgroundColor: tileColor,
 +                                  opacity: dimmed ? 0.55 : undefined,
                                  }}
                                >
                                  {segmentDenominator > 0 &&
-@@ -815,15 +1303,17 @@ export function GroupedTreemap<
+@@ -815,15 +1541,17 @@ export function GroupedTreemap<
                                  className={cn(
                                    "pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]",
                                    leaf.onActivate &&
@@ -1535,7 +1827,25 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                                />
                                {canShowLabel && (
                                  <span
-@@ -850,7 +1340,7 @@ export function GroupedTreemap<
+@@ -838,8 +1566,15 @@ export function GroupedTreemap<
+                                         : "block",
+                                     )}
+                                   >
+-                                    <span className="block min-w-0 truncate font-semibold">
+-                                      {leaf.label}
++                                    <span
++                                      className={cn(
++                                        "block min-w-0 font-semibold",
++                                        expanded
++                                          ? "break-words"
++                                          : "truncate",
++                                      )}
++                                    >
++                                      {expanded ? fullName : leaf.label}
+                                     </span>
+                                     {canShowValue ? (
+                                       <span
+@@ -850,7 +1585,7 @@ export function GroupedTreemap<
                                              : "truncate",
                                          )}
                                        >
@@ -1544,10 +1854,16 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                                        </span>
                                      ) : null}
                                    </span>
-@@ -861,6 +1351,12 @@ export function GroupedTreemap<
+@@ -861,15 +1596,28 @@ export function GroupedTreemap<
                                    contrastingFocus={leaf.paleFill}
                                  />
                                )}
++                              {hoverMode === "tile" && (
++                                <TileArrow
++                                  color={tileColor}
++                                  className="absolute end-1.5 top-1.5 z-[3] opacity-0 group-hover/treemap-tile:opacity-100 group-focus-visible/treemap-tile:opacity-100 motion-safe:transition-opacity motion-safe:duration-150"
++                                />
++                              )}
 +                              {selected && (
 +                                <span
 +                                  aria-hidden="true"
@@ -1557,7 +1873,10 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                                <span id={descriptionId} className="sr-only">
                                  {description}
                                </span>
-@@ -870,6 +1366,7 @@ export function GroupedTreemap<
+                             </Element>
+                           );
+-                          return interactiveTooltip ? (
++                          return interactiveTooltip && !leaf.onActivate ? (
                              <SharedTooltip
                                key={leafLayout.key}
                                interactive
@@ -1565,15 +1884,17 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf
                                width={380}
                                content={
                                  renderTooltip ? (
-@@ -902,6 +1399,7 @@ export function GroupedTreemap<
+@@ -901,7 +1649,9 @@ export function GroupedTreemap<
+                 </section>
                );
              })}
++        {magnifiedLeaf && <MagnifiedTile leaf={magnifiedLeaf} />}
        </div>
 +      )}
        {sources?.length ? (
          <footer
            className={cn(
-@@ -942,6 +1440,11 @@ export function GroupedTreemap<
+@@ -942,6 +1692,11 @@ export function GroupedTreemap<
        {activeTooltip && (
          <Tooltip target={activeTooltip.target}>{activeTooltip.content}</Tooltip>
        )}

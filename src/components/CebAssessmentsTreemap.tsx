@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { RegionFilter } from "@/components/RegionFilter";
@@ -284,51 +283,6 @@ export function CebAssessmentsTreemap() {
         ]}
         showLeafValues
         formatValue={formatBudget}
-        renderTooltip={({ leaf }) => {
-          const contributor = leaf.data;
-          if (!contributor) return null;
-          const { assessed, current, prior, unknownCurrent } = contributor;
-          const paid = current.value;
-          const showShare =
-            !assessed.partial &&
-            !current.partial &&
-            paid !== null &&
-            paid >= 0 &&
-            leaf.value > 0 &&
-            paid <= leaf.value;
-          return (
-            <FinancialTooltip
-              title={contributor.name}
-              total={{
-                label: measures.assessed.label,
-                value: formatAssessmentAmount(assessed),
-              }}
-              rows={[
-                {
-                  label: measures.current.label,
-                  color: showCurrent ? colors.current : undefined,
-                  value: formatAssessmentAmount(current),
-                  share: showShare ? paid / leaf.value : undefined,
-                },
-                ...(unknownCurrent > 0
-                  ? [
-                      {
-                        label: "Payment status unknown",
-                        value: formatBudget(unknownCurrent),
-                        color: colors.unknown,
-                      },
-                    ]
-                  : []),
-                {
-                  label: measures.prior.label,
-                  value: formatAssessmentAmount(prior),
-                  color: showPrior ? colors.prior : undefined,
-                },
-              ]}
-              actionHint="Click to explore details"
-            />
-          );
-        }}
         footer={
           <div className="space-y-2">
             {data && (

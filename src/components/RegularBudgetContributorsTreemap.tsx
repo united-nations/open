@@ -7,11 +7,8 @@ import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import { SectionHeading } from "@/components/ContentHeading";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
-import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
-import { formatAssessmentRate } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { PaymentChartScaleProvider } from "@/components/PaymentChartScale";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
@@ -19,7 +16,6 @@ import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
-  type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useEffect, useMemo, useState } from "react";
 import { YearNotice } from "@/components/YearNotice";
@@ -37,7 +33,6 @@ import {
   REGULAR_BUDGET_STATUS_ORDER as STATUS_ORDER,
   REGULAR_BUDGET_STATUS_STYLES as STATUS_STYLES,
   formatAssessmentCurrency as formatCurrency,
-  formatAssessmentDate as formatDate,
   regularBudgetAssessmentSources,
 } from "@/lib/regularBudgetContributors";
 import { RegularBudgetContributorSidebar } from "@/components/RegularBudgetContributorSidebar";
@@ -61,56 +56,6 @@ function statusCount(
 
 function inSelectedRegions(name: string, regions: readonly string[]) {
   return inRegions(regions, memberStateRegion(name));
-}
-
-function ContributorTooltip({
-  context,
-  asOf,
-  data,
-}: {
-  context: GroupedTreemapTooltipContext<
-    RegularBudgetPaymentStatus,
-    never,
-    RegularBudgetContributor,
-    never
-  >;
-  asOf: string;
-  data: RegularBudgetContributorsData;
-}) {
-  const contributor = context.leaf.data;
-  if (!contributor) return null;
-  const status = STATUS_STYLES[contributor.payment_status];
-  const paymentDetail =
-    contributor.payment_status === "not_paid_in_full"
-      ? `Not listed as paid in full as of ${formatDate(asOf)}`
-      : contributor.payment_date
-        ? `${status.label} on ${formatDate(contributor.payment_date)}`
-        : status.label;
-
-  return (
-    <FinancialTooltip
-      title={contributor.name}
-      total={{
-        label: "Assessment",
-        value: formatCurrency(contributor.assessment_amount),
-      }}
-      rows={[
-        {
-          label: "Assessment rate",
-          value: formatAssessmentRate(contributor.assessment_rate),
-        },
-      ]}
-      notes={
-        <>
-          <p>{paymentDetail}</p>
-          <SourceReferenceLinks
-            references={regularBudgetAssessmentSources(contributor, data)}
-          />
-        </>
-      }
-      actionHint="Click to explore details"
-    />
-  );
 }
 
 export function RegularBudgetContributorsTreemap() {
@@ -254,7 +199,6 @@ export function RegularBudgetContributorsTreemap() {
             RegularBudgetContributor,
             never
           >
-            interactiveTooltip
             filterControls={
               <div
                 className="flex flex-wrap gap-2"
@@ -385,13 +329,6 @@ export function RegularBudgetContributorsTreemap() {
             formatValue={(value) => formatCurrency(value)}
             formatAccessibleValue={(value) => formatCurrency(value)}
             showLeafValues
-            renderTooltip={(context) => (
-              <ContributorTooltip
-                context={context}
-                asOf={data.meta.as_of}
-                data={data}
-              />
-            )}
             emptyContent={
               <div className="flex h-full items-center justify-center">
                 <p className="text-sm text-gray-500">

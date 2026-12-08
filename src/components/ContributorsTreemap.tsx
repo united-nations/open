@@ -7,7 +7,6 @@ import {
   SYSTEM_TREEMAP_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
 import { FinancingInstrumentLabel } from "@/components/FinancingInstrumentLabel";
@@ -22,7 +21,6 @@ import type { Entity } from "@/types";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
-  type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
@@ -35,14 +33,12 @@ import {
 import {
   contributorCategoryViews,
   availableContributionTypes,
-  contributorOriginLabel,
   CONTRIBUTION_TYPES,
   type Contributor,
   type ContributorData,
   formatBudget,
   getContributionTypeOrder,
   getDisplayName,
-  getStatusStyle,
   getTotalContributions,
   isGovernmentDonor,
   isUnattributed,
@@ -104,60 +100,6 @@ function describeSignedBreakdown(
     )
     .join("; ");
   return `Revenue including signed adjustments: ${formatBudget(netTotal)}. Financing instruments: ${instruments}.`;
-}
-
-function ContributorTooltip({
-  context,
-}: {
-  context: GroupedTreemapTooltipContext<
-    ContributorRow,
-    string,
-    Contributor,
-    string
-  >;
-}) {
-  const contributor = context.leaf.data;
-  if (!contributor) return null;
-
-  const styles = getStatusStyle(contributor.status);
-  const category = isUnattributed(contributor)
-    ? "Unattributed"
-    : isGovernmentDonor(contributor.status)
-      ? styles.label
-      : contributor.category || "Non-Government";
-  const breakdown = Object.entries(
-    getContributionBreakdown(contributor.contributions),
-  )
-    .filter(([, value]) => value !== 0)
-    .sort(
-      ([left], [right]) =>
-        getContributionTypeOrder(left) - getContributionTypeOrder(right),
-    );
-
-  return (
-    <FinancialTooltip
-      title={contributor.name}
-      parents={[{ label: category, color: context.row.color }]}
-      total={{
-        label: "Revenue",
-        value: formatBudget(context.leaf.value),
-      }}
-      rows={breakdown.map(([type, value]) => ({
-        label:
-          getFinancingInstrumentLabel(type) +
-          (value < 0 ? " (negative adjustment)" : ""),
-        value: formatBudget(value),
-        color: context.leaf.segments?.find((segment) => segment.key === type)
-          ?.color,
-        share:
-          value >= 0 && context.leaf.value > 0
-            ? value / context.leaf.value
-            : undefined,
-      }))}
-      notes={contributorOriginLabel(contributor.record_kind)}
-      actionHint="Click to explore details"
-    />
-  );
 }
 
 export function ContributorsTreemap() {
@@ -366,6 +308,7 @@ export function ContributorsTreemap() {
       return {
         key: `${contributor.name}:${contributor.category}`,
         label: getDisplayName(contributor.name),
+        fullLabel: contributor.name,
         value: netTotal,
         color: row.color,
         textColor: row.textColor,
@@ -619,9 +562,6 @@ export function ContributorsTreemap() {
             }
             formatValue={formatBudget}
             formatAccessibleValue={formatBudget}
-            renderTooltip={(context) => (
-              <ContributorTooltip context={context} />
-            )}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
                 {organizationUnavailable

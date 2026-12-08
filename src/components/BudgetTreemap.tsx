@@ -11,7 +11,6 @@ import {
   trustFundScheduleGroups,
   type TrustFundGrouping,
 } from "@/lib/trustFundReporting";
-import { orderFundingTooltipRows } from "@/lib/financingInstruments";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
@@ -50,7 +49,6 @@ import {
   GroupedTreemap,
   type GroupedTreemapLeaf,
   type GroupedTreemapRow,
-  type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import {
   ExternalLink,
@@ -2470,85 +2468,6 @@ export function BudgetTreemap({
           showLeafValues
           formatValue={(value) => formatBudget(value)}
           formatAccessibleValue={(value) => formatBudget(value)}
-          interactiveTooltip
-          renderTooltip={(
-            context: GroupedTreemapTooltipContext<
-              BudgetNode,
-              BudgetNode,
-              SharedBudgetLeafData,
-              BudgetFundingSource
-            >,
-          ) => (
-            <FinancialTooltip
-              title={context.leaf.data?.node.label ?? context.leaf.label}
-              parents={context.breadcrumb
-                .filter(
-                  (label) =>
-                    label !== context.leaf.label &&
-                    !(
-                      isTrustFund &&
-                      (label === "Individual trust funds" ||
-                        (trustFundGrouping === "entity" &&
-                          !context.row.key.startsWith("entity:") &&
-                          label === context.row.label))
-                    ),
-                )
-                .map((label, index) => ({
-                  label,
-                  color: index === 0 ? context.row.color : undefined,
-                }))}
-              total={{
-                label:
-                  metric === "expenditure"
-                    ? "Expenditure"
-                    : metric === "approved"
-                      ? "Approved budget"
-                      : "Proposed budget",
-                value: context.leaf.data?.node
-                  ? formatBudgetNode(context.leaf.data.node)
-                  : formatBudget(context.leaf.value),
-              }}
-              rows={orderFundingTooltipRows(context.leaf.segments)
-                .filter(() => !isTrustFund)
-                .map((segment) => ({
-                  label: segment.label,
-                  value: context.leaf.data?.node
-                    ? formatBudgetFunding(
-                        context.leaf.data.node,
-                        segment.key as BudgetFundingSource,
-                      )
-                    : formatBudget(segment.value),
-                  color: segment.color,
-                  share:
-                    context.leaf.value > 0 && segment.value >= 0
-                      ? segment.value / context.leaf.value
-                      : undefined,
-                }))}
-              notes={
-                <>
-                  {context.leaf.data?.note}
-                  {context.leaf.data?.node.chf && (
-                    <BudgetChfConversionDetails
-                      chf={context.leaf.data.node.chf}
-                    />
-                  )}
-                  {!isTrustFund && (
-                    <SourceReferenceLinks
-                      references={
-                        context.leaf.data?.node
-                          ? collectBudgetNodeSources(
-                              context.leaf.data.node,
-                              metric,
-                            )
-                          : []
-                      }
-                    />
-                  )}
-                </>
-              }
-              actionHint="Click to explore details"
-            />
-          )}
           emptyContent={
             <div className="flex h-full items-center justify-center text-sm text-gray-500">
               {usesSharedTrustFundExpenses && trustFundSources.length === 0

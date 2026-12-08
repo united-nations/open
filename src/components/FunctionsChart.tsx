@@ -9,7 +9,6 @@ import {
 } from "@/components/charts/treemapSizing";
 import { useCallback, useState } from "react";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelBar,
@@ -136,14 +135,6 @@ export function FunctionsChart() {
         ]}
         formatValue={formatBudget}
         formatAccessibleValue={formatBudget}
-        renderTooltip={({ row: group, leaf }) => (
-          <FinancialTooltip
-            title={leaf.label}
-            parents={[{ label: group.label, color: group.color }]}
-            total={{ label: "Expenditure", value: formatBudget(leaf.value) }}
-            actionHint="Click to explore details"
-          />
-        )}
       />
       {sidebar}
     </>

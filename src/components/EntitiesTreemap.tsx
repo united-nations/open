@@ -2,8 +2,6 @@
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
-import { orderFundingTooltipRows } from "@/lib/financingInstruments";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import {
@@ -15,7 +13,6 @@ import { FinancingInstrumentLabel } from "./FinancingInstrumentLabel";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
-  type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useGlobalYear } from "@/lib/globalYear";
@@ -36,7 +33,6 @@ import {
   normalizeEntityForDisplay,
 } from "@/lib/entities";
 import {
-  getFinancingInstrumentLabel,
   getFinancingInstrumentColor,
   FINANCING_INSTRUMENT_ORDER,
   type FinancingInstrumentType,
@@ -71,38 +67,6 @@ function fundingSegmentColor(
 }
 
 const accessibleBudget = sharedFormatBudget;
-
-function EntityTooltip({
-  context,
-  showRevenue,
-}: {
-  context: GroupedTreemapTooltipContext<string, never, Entity, string>;
-  showRevenue: boolean;
-}) {
-  const entity = context.leaf.data;
-  if (!entity) return null;
-
-  return (
-    <FinancialTooltip
-      title={entity.entity_long || entity.entity}
-      parents={[{ label: context.row.label, color: context.row.color }]}
-      total={{
-        label: showRevenue ? "Revenue" : "Expenditure",
-        value: accessibleBudget(context.leaf.value),
-      }}
-      rows={orderFundingTooltipRows(context.leaf.segments).map((segment) => ({
-        label: getFinancingInstrumentLabel(segment.label),
-        value: accessibleBudget(segment.value),
-        color: segment.color,
-        share:
-          segment.value >= 0 && context.leaf.value > 0
-            ? segment.value / context.leaf.value
-            : undefined,
-      }))}
-      actionHint="Click to explore details"
-    />
-  );
-}
 
 export function EntitiesTreemap({
   children,
@@ -414,6 +378,7 @@ export function EntitiesTreemap({
             .map((entity) => ({
               key: entity.entity,
               label: entity.entity,
+              fullLabel: entity.entity_long || undefined,
               listLabel:
                 entity.entity_long && entity.entity_long !== entity.entity
                   ? `${entity.entity_long} (${entity.entity})`
@@ -595,9 +560,6 @@ export function EntitiesTreemap({
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         formatValue={formatBudget}
         formatAccessibleValue={accessibleBudget}
-        renderTooltip={(context) => (
-          <EntityTooltip context={context} showRevenue={showRevenue} />
-        )}
         emptyContent={
           !dataAvailable ? (
             <div className="flex h-full items-center justify-center px-4">

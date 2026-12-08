@@ -6,7 +6,6 @@ import {
   GroupedTreemap,
   type GroupedTreemapRow,
 } from "@un-eosg/ui/components/grouped-treemap";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { RegionFilter } from "@/components/RegionFilter";
 import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
@@ -20,7 +19,6 @@ import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
 import {
   RegularBudgetOutstandingTrendsChart,
-  outstandingMetricRows,
   type AssessmentFiles,
 } from "@/components/RegularBudgetOutstandingTrendsChart";
 import {
@@ -341,27 +339,6 @@ export function RegularBudgetOutstandingView({
               hideList
               showRowLabels={false}
               layout={{ rowGap: 2, leafGap: 2 }}
-              renderTooltip={({ leaf }) =>
-                leaf.data ? (
-                  <FinancialTooltip
-                    title={leaf.data.name}
-                    total={{
-                      label: "Outstanding contributions",
-                      value: money(leaf.data.outstanding_amount),
-                    }}
-                    rows={outstandingMetricRows(
-                      snapshot,
-                      previous,
-                      [leaf.data.name],
-                      assessments,
-                      true,
-                      true,
-                    )}
-                    notes={`At ${date(snapshot.meta.as_of)}; includes previous years’ arrears.`}
-                    actionHint="Click to explore details"
-                  />
-                ) : null
-              }
               emptyContent={
                 <p className="p-6 text-sm text-gray-600">
                   No positive outstanding balances in the selected regions. Use

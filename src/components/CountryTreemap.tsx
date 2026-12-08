@@ -9,7 +9,6 @@ import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
-  type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { formatBudget } from "@/lib/entities";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
@@ -35,16 +34,6 @@ interface CountryTreemapProps {
 }
 
 const formatAccessibleBudget = sharedFormatBudget;
-
-function CountryTooltip({
-  context,
-}: {
-  context: GroupedTreemapTooltipContext<string, string, CountryExpense, never>;
-}) {
-  const country = context.leaf.data;
-  if (!country) return null;
-  return <CountryFinancialTooltip country={country} colorBy="region" />;
-}
 
 export function CountryFinancialTooltip({
   country,
@@ -190,7 +179,6 @@ export function CountryTreemap({
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       selectedId={selectedIso3}
       formatAccessibleValue={formatAccessibleBudget}
-      renderTooltip={(context) => <CountryTooltip context={context} />}
       emptyContent={
         <div className="flex h-full items-center justify-center text-lg text-gray-500">
           No countries match the selected filters

@@ -5,7 +5,6 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
@@ -13,7 +12,6 @@ import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
-  type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PeacekeepingContributorSidebar } from "@/components/PeacekeepingContributorSidebar";
@@ -43,47 +41,6 @@ const currency = sharedFormatBudget;
 
 function inSelectedRegions(name: string, regions: readonly string[]) {
   return inRegions(regions, memberStateRegion(name));
-}
-
-function ContributorTooltip({
-  context,
-  meta,
-}: {
-  meta: PeacekeepingContributorsData["meta"];
-  context: GroupedTreemapTooltipContext<
-    "member-states",
-    never,
-    PeacekeepingContributor,
-    never
-  >;
-}) {
-  const contributor = context.leaf.data;
-  if (!contributor) return null;
-  return (
-    <FinancialTooltip
-      title={contributor.name}
-      total={{
-        label: "Net assessment",
-        value: currency(contributor.net_assessment),
-      }}
-      notes={
-        <div className="space-y-2">
-          <p>
-            Calculated across missions by adding assessment sections and
-            subtracting credits. Source pages show the component amounts.
-          </p>
-          <SourceReferenceLinks
-            references={peacekeepingContributorSources(
-              contributor.missions,
-              meta,
-              contributor.name,
-            )}
-          />
-        </div>
-      }
-      actionHint="Click to explore details"
-    />
-  );
 }
 
 export function PeacekeepingContributorsTreemap() {
@@ -331,10 +288,6 @@ export function PeacekeepingContributorsTreemap() {
             plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
             formatValue={(value) => currency(value)}
             formatAccessibleValue={(value) => currency(value)}
-            interactiveTooltip
-            renderTooltip={(context) => (
-              <ContributorTooltip context={context} meta={data.meta} />
-            )}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
                 No contributors in the selected regions.

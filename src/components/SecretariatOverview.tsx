@@ -2,8 +2,6 @@
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { secretariatAggregate } from "@/lib/sources/secretariatSrc";
-import { orderFundingTooltipRows } from "@/lib/financingInstruments";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 
 import {
@@ -31,8 +29,6 @@ import {
   type BudgetFundingSource,
 } from "@/lib/budgetGroupings";
 import { priorityAreaColor } from "@/lib/secretariatGroupings";
-import { convertedAmount, cebPerimeterLine } from "@/lib/secretariatPerimeter";
-import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
 import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
@@ -155,14 +151,6 @@ export function SecretariatOverview() {
   );
 
   const fundingSet = useMemo(() => new Set(activeFunding), [activeFunding]);
-  const estimates = useMemo(() => {
-    const byCode = new Map<string, { amount: number; reference: string }>();
-    for (const entity of current?.entities ?? []) {
-      const estimate = convertedAmount(current?.records ?? [], entity.code);
-      if (estimate) byCode.set(entity.code, estimate);
-    }
-    return byCode;
-  }, [current]);
   const openEntity = useCallback(
     (entity: SecretariatOverviewEntity) => {
       setPending(null);
@@ -254,6 +242,8 @@ export function SecretariatOverview() {
         key: tile.id,
         label:
           tile.entity.code === "STA" ? "Staff Assessment" : tile.entity.code,
+        fullLabel:
+          tile.entity.name || entityNames[tile.entity.code] || undefined,
         listLabel:
           tile.entity.name && tile.entity.name !== tile.entity.code
             ? `${tile.entity.name} (${tile.entity.code})`
@@ -298,7 +288,7 @@ export function SecretariatOverview() {
       });
     }
     return builtRows;
-  }, [current, openEntity, tiles]);
+  }, [current, entityNames, openEntity, tiles]);
   const selectedTileKey =
     tiles.find(
       (tile) => tile.id === selectedTileId && tile.entity.code === openCode,
@@ -460,49 +450,6 @@ export function SecretariatOverview() {
         height={720}
         formatValue={formatBudget}
         formatAccessibleValue={formatBudget}
-        renderTooltip={({ row, leaf }) => (
-          <FinancialTooltip
-            title={
-              leaf.data?.entity.name ??
-              entityNames[leaf.data?.entity.code ?? ""] ??
-              leaf.label
-            }
-            parents={[{ label: row.label, color: row.color }]}
-            total={{ label: "Expenditure", value: formatBudget(leaf.value) }}
-            rows={orderFundingTooltipRows(leaf.segments).map((segment) => ({
-              label: segment.label,
-              value: formatBudget(segment.value),
-              color: segment.color,
-              share:
-                leaf.value > 0 && segment.value >= 0
-                  ? segment.value / leaf.value
-                  : undefined,
-            }))}
-            notes={(() => {
-              const code = leaf.data?.entity.code ?? "";
-              const perimeter =
-                cebPerimeterLine(code) ??
-                (leaf.data?.entity.group === "pko"
-                  ? `Peacekeeping fiscal year ${fiscalYearFromEnd(year).label}.`
-                  : undefined);
-              const estimate =
-                fundingSet.has("extrabudgetary") && estimates.get(code);
-              return perimeter || estimate ? (
-                <>
-                  {perimeter && <p>{perimeter}</p>}
-                  {estimate && (
-                    <p>
-                      Extrabudgetary: expenditure reported in Swiss francs in
-                      the budget document, converted at the budget exchange
-                      rate.
-                    </p>
-                  )}
-                </>
-              ) : undefined;
-            })()}
-            actionHint="Click to explore details"
-          />
-        )}
         emptyContent={
           <div className="flex h-full items-center justify-center text-sm text-gray-500">
             No entities match the active filters.

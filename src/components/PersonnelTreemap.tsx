@@ -1,11 +1,9 @@
 "use client";
-import { formatPercent } from "@un-eosg/ui/format-budget";
 
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
 } from "@un-eosg/ui/components/grouped-treemap";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import {
   SYSTEM_TREEMAP_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -162,23 +160,6 @@ export function PersonnelTreemap({
               : "No staff are recorded for this selection."}
           </p>
         }
-        renderTooltip={({ leaf, row }) => (
-          <FinancialTooltip
-            title={leaf.label}
-            actionHint="Click to explore personnel"
-            parents={[{ label: row.label }]}
-            total={{ label: "Staff", value: formatPeople(leaf.value) }}
-            rows={[
-              {
-                label: "Share of chart",
-                value:
-                  total > 0
-                    ? formatPercent((100 * leaf.value) / total)
-                    : "Unavailable",
-              },
-            ]}
-          />
-        )}
       />
       <p className="max-w-3xl text-sm text-gray-600">
         {secretariat && (

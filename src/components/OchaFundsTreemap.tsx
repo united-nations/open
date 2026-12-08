@@ -1,7 +1,6 @@
 "use client";
 
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
 import {
   SYSTEM_TREEMAP_HEIGHT_CLASS,
@@ -89,17 +88,6 @@ export function OchaFundsTreemap({
           ]}
         />
       }
-      renderTooltip={({ row, leaf }) => (
-        <FinancialTooltip
-          title={leaf.label}
-          parents={[{ label: row.label, color: row.color }]}
-          total={{
-            label: definition.label,
-            value: formatPooledAmount(leaf.value),
-          }}
-          actionHint="Click to explore details"
-        />
-      )}
       emptyContent="No positive reported amounts match these filters. Use List to inspect other observations."
     />
   );

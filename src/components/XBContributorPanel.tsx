@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { YearNotice } from "@/components/YearNotice";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelSection,
@@ -403,21 +402,6 @@ export function XBContributorPanel({
                   ),
                 },
               ]}
-              renderTooltip={({ leaf }) => (
-                <FinancialTooltip
-                  title={leaf.label}
-                  total={{
-                    label: series.measure,
-                    value: formatBudget(leaf.value),
-                  }}
-                  actionHint={
-                    isUNODC
-                      ? "Select for contributor details and sources"
-                      : "Select to see reported destinations and source pages"
-                  }
-                />
-              )}
-              interactiveTooltip
               emptyContent={
                 <p className="p-4 text-sm text-gray-500">
                   No positive contributor amounts are reported.
