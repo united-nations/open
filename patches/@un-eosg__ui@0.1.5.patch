@@ -281,11 +281,86 @@ index 5733e471627d084f5c5dca821d73e7be826380cb..de78b7b994b6dabadfa641e24a6fc9a8
    if (action.href !== undefined && !action.disabled) {
      return (
        <a
+diff --git a/components/financial-breakdown-row.tsx b/components/financial-breakdown-row.tsx
+index fea3194f2b5308a070ecd03661948f6f594f1982..16a388aacab1fffa9bc76273dd1b118730a0c5ac 100644
+--- a/components/financial-breakdown-row.tsx
++++ b/components/financial-breakdown-row.tsx
+@@ -3,7 +3,6 @@
+ import type { ReactNode } from "react";
+ import { ChevronRight } from "lucide-react";
+ import { Tooltip } from "./tooltip";
+-import { typography } from "../lib/typography";
+ import { cn } from "../lib/utils";
+ 
+ export interface FinancialBreakdownRowProps {
+@@ -43,7 +42,7 @@ export function FinancialBreakdownRow({
+             aria-expanded={onToggle ? expanded : undefined}
+             onClick={onToggle}
+             className={cn(
+-              typography.label,
++              "text-xs font-normal",
+               "group grid min-h-8 w-full min-w-0 grid-cols-[1.5rem_minmax(0,1fr)_4rem_5.5rem] items-center gap-x-2 rounded-sm px-1 py-0.5 text-start hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue sm:grid-cols-[1.5rem_minmax(0,1fr)_5rem_6rem] sm:gap-x-3",
+             )}
+           >
+@@ -66,10 +65,7 @@ export function FinancialBreakdownRow({
+             </span>
+             {bar}
+             <span
+-              className={cn(
+-                typography.numeric,
+-                "justify-self-end whitespace-nowrap text-foreground",
+-              )}
++              className="justify-self-end text-xs whitespace-nowrap text-foreground tabular-nums"
+             >
+               {value}
+             </span>
 diff --git a/components/financial-panel-parts.tsx b/components/financial-panel-parts.tsx
-index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8a71a8785 100644
+index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..7965eabe8b7db4bca9ed230fd5c98c4244173c51 100644
 --- a/components/financial-panel-parts.tsx
 +++ b/components/financial-panel-parts.tsx
-@@ -93,9 +93,18 @@ export interface FinancialPanelYearSelectorProps {
+@@ -23,7 +23,11 @@ export function FinancialPanelHeading({
+     <div className={cn("flex items-center justify-between gap-2", className)}>
+       <Tag
+         className={cn(
+-          subheading ? typography.subTitle : typography.sectionTitle,
++          // Panel sections stay below the drawer title; subsections stay
++          // below sections. Hierarchy comes from weight, not large sizes.
++          subheading
++            ? "text-sm font-semibold text-foreground"
++            : typography.subTitle,
+           "normal-case",
+         )}
+       >
+@@ -34,7 +38,7 @@ export function FinancialPanelHeading({
+   );
+ }
+ 
+-/** A headline metric uses the same type tier as a financial section heading. */
++/** A headline metric: a plain label and an emphasized figure, smaller than any heading. */
+ export function FinancialPanelTotalRow({
+   label,
+   value,
+@@ -43,14 +47,11 @@ export function FinancialPanelTotalRow({
+   value: React.ReactNode;
+ }) {
+   return (
+-    <div
+-      className={cn(
+-        typography.subTitle,
+-        "flex items-baseline justify-between gap-4",
+-      )}
+-    >
+-      <span className="min-w-0">{label}</span>
+-      <span className="shrink-0 text-end tabular-nums">{value}</span>
++    <div className="flex items-baseline justify-between gap-4 text-sm">
++      <span className="min-w-0 text-gray-700">{label}</span>
++      <span className="shrink-0 text-end font-semibold tabular-nums text-foreground">
++        {value}
++      </span>
+     </div>
+   );
+ }
+@@ -93,9 +94,18 @@ export interface FinancialPanelYearSelectorProps {
    label: string;
    pending?: boolean;
    pendingLabel?: string;
@@ -305,7 +380,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
    selected: string;
    onChange: (value: string) => void;
    variant?: "underline" | "pill";
-@@ -108,6 +117,7 @@ export function FinancialPanelYearSelector({
+@@ -108,6 +118,7 @@ export function FinancialPanelYearSelector({
    years,
    selected,
    onChange,
@@ -313,7 +388,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
    ...props
  }: FinancialPanelYearSelectorProps) {
    return (
-@@ -115,7 +125,7 @@ export function FinancialPanelYearSelector({
+@@ -115,7 +126,7 @@ export function FinancialPanelYearSelector({
        {...props}
        options={years.map((year) => ({
          value: String(year),
@@ -322,7 +397,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
        }))}
        selected={String(selected)}
        onChange={(value) => onChange(Number(value))}
-@@ -133,16 +143,26 @@ export function FinancialPanelPeriodSelector({
+@@ -133,16 +144,26 @@ export function FinancialPanelPeriodSelector({
    variant = "underline",
  }: FinancialPanelPeriodSelectorProps) {
    const [open, setOpen] = React.useState(false);
@@ -351,7 +426,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
                variant === "pill"
                  ? "h-8 rounded-full bg-secondary px-3 text-muted-foreground hover:bg-muted hover:text-foreground"
                  : "border-b border-gray-400 text-gray-600 hover:text-foreground",
-@@ -160,17 +180,18 @@ export function FinancialPanelPeriodSelector({
+@@ -160,17 +181,18 @@ export function FinancialPanelPeriodSelector({
              />
            </button>
          </Popover.Trigger>
@@ -372,7 +447,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
                    aria-pressed={option.value === selected}
                    onClick={() => {
                      onChange(option.value);
-@@ -178,13 +199,26 @@ export function FinancialPanelPeriodSelector({
+@@ -178,13 +200,26 @@ export function FinancialPanelPeriodSelector({
                    }}
                    className={cn(
                      typography.body,
@@ -402,7 +477,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
                  </button>
                ))}
              </div>
-@@ -211,8 +245,8 @@ export function FinancialPanelBar({
+@@ -211,8 +246,8 @@ export function FinancialPanelBar({
    segments?: readonly { id: string; percent: number; color: string }[];
  }) {
    return (
@@ -413,7 +488,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
          className="flex h-2 overflow-hidden rounded-sm"
          style={{
            width: `${Math.max(0, Math.min(100, percent))}%`,
-@@ -220,7 +254,7 @@ export function FinancialPanelBar({
+@@ -220,7 +255,7 @@ export function FinancialPanelBar({
          }}
        >
          {segments?.map((s) => (
@@ -422,7 +497,7 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
              key={s.id}
              className="transition-all"
              style={{
-@@ -229,8 +263,8 @@ export function FinancialPanelBar({
+@@ -229,8 +264,8 @@ export function FinancialPanelBar({
              }}
            />
          ))}
@@ -433,15 +508,26 @@ index 15a81070a3deaa303853d54c3f6577e8dfe8c29a..07baf82166f2706e78c8fb45bd7592c8
    );
  }
  
-@@ -267,7 +301,7 @@ export function FinancialPanelRankedRow({
+@@ -266,8 +301,8 @@ export function FinancialPanelRankedRow({
+           onClick={onClick}
            title={title ?? label}
            className={cn(
-             typography.label,
+-            typography.label,
 -            "w-24 shrink-0 truncate text-start text-foreground hover:text-un-blue-text hover:underline",
++            "text-xs font-normal",
 +            "min-h-11 w-24 shrink-0 break-words text-start text-foreground hover:text-un-blue-text hover:underline sm:min-h-0 sm:truncate",
              labelClassName,
            )}
          >
+@@ -277,7 +312,7 @@ export function FinancialPanelRankedRow({
+         <span
+           title={title ?? label}
+           className={cn(
+-            typography.label,
++            "text-xs font-normal",
+             "w-24 shrink-0 truncate text-start text-foreground group-hover:text-un-blue-text group-hover:underline",
+             labelClassName,
+           )}
 diff --git a/components/financial-tooltip.tsx b/components/financial-tooltip.tsx
 index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda0a851844 100644
 --- a/components/financial-tooltip.tsx
@@ -478,7 +564,7 @@ index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda
                    {row.label}
                  </span>
 diff --git a/components/grouped-treemap.tsx b/components/grouped-treemap.tsx
-index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a87172173f 100644
+index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..22a0e6f4d1d79ada1a17dd803d4378cf89d03f03 100644
 --- a/components/grouped-treemap.tsx
 +++ b/components/grouped-treemap.tsx
 @@ -7,11 +7,16 @@ import * as React from "react";
@@ -1039,7 +1125,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
          className={cn(
            "relative h-[var(--grouped-treemap-height)] w-full overflow-hidden bg-un-white",
            plotClassName,
-@@ -569,67 +854,224 @@ export function GroupedTreemap<
+@@ -569,67 +854,245 @@ export function GroupedTreemap<
            } as React.CSSProperties
          }
        >
@@ -1150,6 +1236,21 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
 +                geometry.length > 1 &&
 +                rowLayout.key !== zoomedRowKey;
 +              const BandElement = bandZooms ? "button" : "div";
++              // Narrow bands (a small group beside a larger one) step down:
++              // name and total, then the name alone, then only the colour
++              // bar. The title and accessible name always keep both.
++              const bandWidth = rowLayout.band?.width ?? 0;
++              const estimatedText = (text: React.ReactNode) =>
++                (typeof text === "string" ? text.length : 6) * 7.5;
++              const bandMode =
++                bandWidth >=
++                estimatedText(rowLabel) +
++                  estimatedText(rowTotalLabel) +
++                  (bandZooms ? 44 : 24)
++                  ? "full"
++                  : bandWidth >= 64
++                    ? "name"
++                    : "bar";
                return (
                  <section
 -                  key={row.key}
@@ -1206,6 +1307,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
 +                      <span
 +                        className={cn(
 +                          "min-w-0 truncate font-semibold text-un-black",
++                          bandMode === "bar" && "sr-only",
 +                          bandZooms &&
 +                            "decoration-1 underline-offset-2 group-hover/treemap-band:underline",
 +                        )}
@@ -1218,10 +1320,15 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
 +                          </span>
 +                        )}
 +                      </span>
-+                      <span className="shrink-0 text-shuttle-gray tabular-nums">
++                      <span
++                        className={cn(
++                          "shrink-0 text-shuttle-gray tabular-nums",
++                          bandMode !== "full" && "sr-only",
++                        )}
++                      >
 +                        {rowTotalLabel}
 +                      </span>
-+                      {bandZooms && (
++                      {bandZooms && bandMode === "full" && (
 +                        <svg
 +                          aria-hidden="true"
 +                          viewBox="0 0 16 16"
@@ -1298,7 +1405,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                      const subgroupLabelVisibility =
                        subgroup.labelVisibility ?? "tooltip-only";
                      const showSubgroupLabel =
-@@ -638,7 +1080,7 @@ export function GroupedTreemap<
+@@ -638,7 +1101,7 @@ export function GroupedTreemap<
                          subgroupLayout.rect.width >= 130 &&
                          subgroupLayout.rect.height >= 72);
                      return (
@@ -1307,7 +1414,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                          {showSubgroupLabel && !subgroup.implicit && (
                            <div
                              className="pointer-events-none absolute start-0 top-0 z-20 max-w-[60%] truncate bg-white/90 px-1.5 py-1 text-xs font-bold shadow-sm"
-@@ -650,7 +1092,7 @@ export function GroupedTreemap<
+@@ -650,7 +1113,7 @@ export function GroupedTreemap<
                            >
                              {subgroup.label}{" "}
                              <span className="font-normal tabular-nums">
@@ -1316,7 +1423,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                  subgroup.leaves.reduce(
                                    (sum, leaf) => sum + leaf.value,
                                    0,
-@@ -686,12 +1128,12 @@ export function GroupedTreemap<
+@@ -686,12 +1149,12 @@ export function GroupedTreemap<
                            const accessibleSegments = visibleSegments
                              .map(
                                (segment) =>
@@ -1331,7 +1438,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                              accessibleSegments || null,
                              leaf.accessibleDescription?.trim() || null,
                            ]
-@@ -701,6 +1143,9 @@ export function GroupedTreemap<
+@@ -701,6 +1164,9 @@ export function GroupedTreemap<
                              )
                              .join(" ");
                            const Element = leaf.onActivate ? "button" : "div";
@@ -1341,7 +1448,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                            const descriptionId = `${componentId}-${encodeURIComponent(row.key)}-${encodeURIComponent(subgroup.key)}-${encodeURIComponent(leaf.key)}`;
                            const canShowLabel =
                              leafLayout.rect.width >
-@@ -711,6 +1156,7 @@ export function GroupedTreemap<
+@@ -711,6 +1177,7 @@ export function GroupedTreemap<
                            // one bottom-aligned line for that tile's name and value.
                            // 72px accommodates the heading, two text lines and padding.
                            const compactLeadingLabel =
@@ -1349,7 +1456,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                              rowLayout.rect.height < 72 &&
                              Math.abs(leafLayout.rect.x - rowLayout.rect.x) <
                                1 &&
-@@ -733,11 +1179,26 @@ export function GroupedTreemap<
+@@ -733,11 +1200,26 @@ export function GroupedTreemap<
                                tabIndex={leaf.onActivate ? undefined : 0}
                                aria-label={leaf.label}
                                aria-describedby={descriptionId}
@@ -1377,7 +1484,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                onMouseEnter={(event) =>
                                  showTooltip(event, leafLayout.key, context)
                                }
-@@ -778,10 +1239,15 @@ export function GroupedTreemap<
+@@ -778,10 +1260,15 @@ export function GroupedTreemap<
                                    "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset",
                                  leaf.onActivate &&
                                    treemapTileInteractionClassName,
@@ -1394,7 +1501,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                }}
                              >
                                <span
-@@ -796,6 +1262,7 @@ export function GroupedTreemap<
+@@ -796,6 +1283,7 @@ export function GroupedTreemap<
                                      leaf.color ??
                                      row.color ??
                                      "var(--color-un-blue)",
@@ -1402,7 +1509,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                  }}
                                >
                                  {segmentDenominator > 0 &&
-@@ -815,15 +1282,17 @@ export function GroupedTreemap<
+@@ -815,15 +1303,17 @@ export function GroupedTreemap<
                                  className={cn(
                                    "pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]",
                                    leaf.onActivate &&
@@ -1427,7 +1534,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                />
                                {canShowLabel && (
                                  <span
-@@ -850,7 +1319,7 @@ export function GroupedTreemap<
+@@ -850,7 +1340,7 @@ export function GroupedTreemap<
                                              : "truncate",
                                          )}
                                        >
@@ -1436,7 +1543,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                        </span>
                                      ) : null}
                                    </span>
-@@ -861,6 +1330,12 @@ export function GroupedTreemap<
+@@ -861,6 +1351,12 @@ export function GroupedTreemap<
                                    contrastingFocus={leaf.paleFill}
                                  />
                                )}
@@ -1449,7 +1556,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                <span id={descriptionId} className="sr-only">
                                  {description}
                                </span>
-@@ -870,6 +1345,7 @@ export function GroupedTreemap<
+@@ -870,6 +1366,7 @@ export function GroupedTreemap<
                              <SharedTooltip
                                key={leafLayout.key}
                                interactive
@@ -1457,7 +1564,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
                                width={380}
                                content={
                                  renderTooltip ? (
-@@ -902,6 +1378,7 @@ export function GroupedTreemap<
+@@ -902,6 +1399,7 @@ export function GroupedTreemap<
                );
              })}
        </div>
@@ -1465,7 +1572,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0681e7a11d7aa32a6ee174f0d7af15a8
        {sources?.length ? (
          <footer
            className={cn(
-@@ -942,6 +1419,11 @@ export function GroupedTreemap<
+@@ -942,6 +1440,11 @@ export function GroupedTreemap<
        {activeTooltip && (
          <Tooltip target={activeTooltip.target}>{activeTooltip.content}</Tooltip>
        )}
@@ -1577,10 +1684,18 @@ index 4f94bd62cf614965f641d32aed63d7931b6bdeb0..517778c3fd682a224bb5a16abbe8286c
  
                      {/* Children (expandable) */}
 diff --git a/components/legend-label.tsx b/components/legend-label.tsx
-index 6f01a4697b06d32ac601f0c8a5d27fae05930549..d54d332b121f114dce5f8b3292e982d64fdb2ea9 100644
+index 6f01a4697b06d32ac601f0c8a5d27fae05930549..61ceb25e0bf173d611cace23906b4aa7473701f8 100644
 --- a/components/legend-label.tsx
 +++ b/components/legend-label.tsx
-@@ -9,6 +9,7 @@ import { typography } from "../lib/typography";
+@@ -1,6 +1,7 @@
+ "use client";
+ 
+ import * as React from "react";
++import { Info } from "lucide-react";
+ import { Tooltip } from "./tooltip";
+ import { cn } from "../lib/utils";
+ import { pillStyles } from "../lib/pill-styles";
+@@ -9,6 +10,7 @@ import { typography } from "../lib/typography";
  export interface LegendLabelProps {
    color: string;
    showMarker?: boolean;
@@ -1588,7 +1703,7 @@ index 6f01a4697b06d32ac601f0c8a5d27fae05930549..d54d332b121f114dce5f8b3292e982d6
    /** Optional patterned swatch, such as a striped CSS gradient. */
    swatchBackground?: string;
    label: string;
-@@ -26,6 +27,7 @@ export interface LegendLabelProps {
+@@ -26,6 +28,7 @@ export interface LegendLabelProps {
  export function LegendLabel({
    color,
    showMarker = true,
@@ -1596,7 +1711,7 @@ index 6f01a4697b06d32ac601f0c8a5d27fae05930549..d54d332b121f114dce5f8b3292e982d6
    swatchBackground,
    label,
    explanation,
-@@ -47,17 +49,18 @@ export function LegendLabel({
+@@ -47,25 +50,27 @@ export function LegendLabel({
    );
    const content = (
      <>
@@ -1611,6 +1726,13 @@ index 6f01a4697b06d32ac601f0c8a5d27fae05930549..d54d332b121f114dce5f8b3292e982d6
 -          style={{ backgroundColor: color, backgroundImage: swatchBackground }}
 -        />
 -      )}
+-      <span
+-        className={cn(
+-          variant === "inline" &&
+-            explanation &&
+-            "underline decoration-dotted underline-offset-4",
+-        )}
+-      >
 +      {showMarker &&
 +        (marker ?? (
 +          <span
@@ -1623,9 +1745,18 @@ index 6f01a4697b06d32ac601f0c8a5d27fae05930549..d54d332b121f114dce5f8b3292e982d6
 +            style={{ backgroundColor: color, backgroundImage: swatchBackground }}
 +          />
 +        ))}
-       <span
-         className={cn(
-           variant === "inline" &&
++      <span>
+         {label}
++        {variant === "inline" && explanation && (
++          // A quiet cue that the label explains itself on hover or focus.
++          <Info
++            aria-hidden="true"
++            className="ms-1 inline size-3.5 align-[-0.15em] text-gray-400"
++          />
++        )}
+       </span>
+     </>
+   );
 diff --git a/components/ranked-detail-list.tsx b/components/ranked-detail-list.tsx
 new file mode 100644
 index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000334b52e0

@@ -78,7 +78,7 @@ export function GeographicSidebar({
               </p>
             ))}
             <div>
-              <FinancialPanelHeading>
+              <FinancialPanelHeading subheading className="mb-2">
                 Expenditure by entity
               </FinancialPanelHeading>
               {entries.map(([entity, amount]) => (

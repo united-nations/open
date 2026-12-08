@@ -1,4 +1,5 @@
 "use client";
+import { InfoHint } from "@/components/InfoHint";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { formatAssessmentRate } from "@un-eosg/ui/format-budget";
 
@@ -119,12 +120,9 @@ export function RegularBudgetContributorSidebar({
                       />
                     }
                   >
-                    <span
-                      tabIndex={0}
-                      className="cursor-help underline decoration-dotted underline-offset-4"
-                    >
+                    <InfoHint>
                       {formatAssessmentCurrency(member.assessment_amount)}
-                    </span>
+                    </InfoHint>
                   </Tooltip>
                 ),
               }
@@ -179,12 +177,9 @@ export function RegularBudgetContributorSidebar({
                     />
                   }
                 >
-                  <span
-                    tabIndex={0}
-                    className="cursor-help underline decoration-dotted underline-offset-4"
-                  >
+                  <InfoHint>
                     {formatAssessmentRate(member.assessment_rate)}
-                  </span>
+                  </InfoHint>
                 </Tooltip>
               </dd>
               <dt>Payment status</dt>

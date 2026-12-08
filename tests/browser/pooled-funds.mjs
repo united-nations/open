@@ -207,12 +207,17 @@ try {
       await page.goto(`${portalUrl}/system/${route}/?year=2024#${hash}`, {
         waitUntil: "networkidle",
       });
-      const section = detailPanel(page).locator("[data-pooled-funds-profile]");
-      await section
+      // One "Pooled funds" section; the MPTF Office is one of its subsections.
+      await detailPanel(page)
+        .locator("[data-pooled-funds-section]")
         .getByRole("heading", { name: "Pooled funds", exact: true })
         .waitFor();
+      const section = detailPanel(page).locator("[data-pooled-funds-profile]");
       await section
-        .getByRole("heading", { name: "Funds", exact: true })
+        .getByRole("heading", {
+          name: "Multi-Partner Trust Fund Office",
+          exact: true,
+        })
         .waitFor();
       const first = section
         .getByRole("button")

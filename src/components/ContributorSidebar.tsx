@@ -331,7 +331,7 @@ export function ContributorSidebar({
                 displayContributor.category !== "Non-Government" &&
                 displayContributor.category !== "Multiple categories" && (
                   <div>
-                    <span className="text-base font-semibold text-gray-900">
+                    <span className="text-sm font-semibold text-gray-900">
                       Category
                     </span>
                     <div className="mt-0.5">

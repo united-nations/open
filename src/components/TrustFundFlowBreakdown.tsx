@@ -3,6 +3,7 @@ import {
   FinancialPanelRankedRow,
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
+import { InfoHint } from "@/components/InfoHint";
 import { formatBudget } from "@un-eosg/ui/format-budget";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceCalculation } from "@/components/SourceCalculation";
@@ -48,12 +49,7 @@ export function TrustFundFlowBreakdown({ flows }: { flows: TrustFundFlow[] }) {
                   </div>
                 }
               >
-                <span
-                  tabIndex={0}
-                  className="cursor-help underline decoration-dotted underline-offset-4"
-                >
-                  {formatBudget(row.amount_usd)}
-                </span>
+                <InfoHint>{formatBudget(row.amount_usd)}</InfoHint>
               </Tooltip>
             }
           >

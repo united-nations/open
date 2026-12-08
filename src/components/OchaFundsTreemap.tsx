@@ -3,7 +3,10 @@
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_TYPES, OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
 import type { OchaAnnual, OchaIndex, OchaMetric } from "@/types/ocha";
@@ -60,6 +63,7 @@ export function OchaFundsTreemap({
       showRowLabels
       showLeafValues
       plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+      rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       totalLabel={definition.label}
       summaries={[
         {

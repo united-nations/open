@@ -1,4 +1,5 @@
 "use client";
+import { InfoHint } from "@/components/InfoHint";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
 import {
@@ -405,7 +406,7 @@ export function BudgetPanelShell({
           <div className="flex-1">
             <h2
               id={titleId}
-              className="text-xl leading-tight font-bold text-gray-900 sm:text-2xl"
+              className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
             >
               <DrawerTitle>{title}</DrawerTitle>
             </h2>
@@ -546,7 +547,7 @@ function BudgetDetailSidebar({
           <div className="flex-1">
             <h2
               id={titleId}
-              className="text-xl leading-tight font-bold text-gray-900 sm:text-2xl"
+              className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
             >
               <DrawerTitle>
                 {node.tier === "mission" ? (node.code ?? node.label) : heading}
@@ -647,9 +648,8 @@ function BudgetDetailSidebar({
                               )
                             }
                           >
-                            <span
-                              tabIndex={0}
-                              className="cursor-help text-gray-900 underline decoration-dotted underline-offset-4"
+                            <InfoHint
+                              className="text-gray-900"
                               {...partsAttrs(
                                 partsId(
                                   "budget-calculation",
@@ -668,7 +668,7 @@ function BudgetDetailSidebar({
                               )}
                             >
                               {formatBudgetFunding(node, key)}
-                            </span>
+                            </InfoHint>
                           </Tooltip>
                           {provisionalSource && provisionalPages && (
                             <a

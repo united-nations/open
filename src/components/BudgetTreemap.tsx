@@ -2439,11 +2439,10 @@ export function BudgetTreemap({
           }))}
           additionalListItems={signedFundListItems}
           showRowLabels
-          // Trust funds: group labels above the tiles (row bands), largest
+          // Group labels sit above the tiles (row bands). Trust funds: largest
           // group first; small groups merge into "Other (n)", which zooms in.
-          rowLabelSpace={
-            usesSharedTrustFundExpenses ? TREEMAP_ROW_BAND_HEIGHT : undefined
-          }
+          // Programme budget: budget parts keep their order in ordered bands.
+          rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
           selectedId={usesSharedTrustFundExpenses ? selectedId : undefined}
           layout={
             usesSharedTrustFundExpenses

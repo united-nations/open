@@ -210,9 +210,6 @@ try {
         .getByRole("heading", { name: "OCHA pooled funds", exact: true })
         .waitFor();
       await section
-        .getByRole("heading", { name: "Funds", exact: true })
-        .waitFor();
-      await section
         .getByRole("button")
         .filter({ hasNotText: /^Show (all|more|less)/ })
         .first()

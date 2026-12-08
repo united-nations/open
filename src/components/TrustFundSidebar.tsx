@@ -1,4 +1,5 @@
 "use client";
+import { InfoHint } from "@/components/InfoHint";
 import Link from "next/link";
 import {
   XBContributorPanel,
@@ -117,12 +118,7 @@ function PositionValue({ metric }: { metric: PositionMetric }) {
         </div>
       }
     >
-      <span
-        tabIndex={0}
-        className="cursor-help underline decoration-dotted underline-offset-4"
-      >
-        {formatBudget(metric.amount)}
-      </span>
+      <InfoHint>{formatBudget(metric.amount)}</InfoHint>
     </Tooltip>
   );
 }
@@ -688,9 +684,7 @@ function TrustFundDetails({
                 />
               }
             >
-              <span
-                tabIndex={0}
-                className="cursor-help underline decoration-dotted underline-offset-4"
+              <InfoHint
                 {...partsAttrs(
                   partsId("budget-node", "trust-funds", node.id, node.amount),
                   () =>
@@ -702,7 +696,7 @@ function TrustFundDetails({
                 )}
               >
                 {formatBudget(node.amount)}
-              </span>
+              </InfoHint>
             </Tooltip>
           ),
         }}

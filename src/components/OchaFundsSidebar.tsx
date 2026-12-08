@@ -220,7 +220,7 @@ export function OchaFundsSidebar({
                   {fund.projects.length > 10 && (
                     <button
                       type="button"
-                      className="min-h-10 text-sm text-un-blue hover:underline"
+                      className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
                       onClick={() =>
                         setAllProjectsYear(showAllProjects ? null : year)
                       }

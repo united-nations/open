@@ -355,7 +355,7 @@ export default function SDGModal({
                                     className="group flex w-full items-center gap-2 rounded hover:bg-gray-50"
                                   >
                                     <span
-                                      className="w-20 flex-shrink-0 truncate text-left text-xs font-medium text-gray-700 group-hover:text-un-blue group-hover:underline"
+                                      className="w-20 flex-shrink-0 truncate text-left text-xs font-normal text-gray-700 group-hover:text-un-blue group-hover:underline"
                                       title={name}
                                     >
                                       {name}

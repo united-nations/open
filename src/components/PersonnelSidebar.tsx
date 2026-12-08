@@ -142,7 +142,9 @@ export function PersonnelSidebar({
             ) : (
               view.sections.map((section) => (
                 <section key={section.title}>
-                  <FinancialPanelHeading>{section.title}</FinancialPanelHeading>
+                  <FinancialPanelHeading subheading className="mb-2">
+                    {section.title}
+                  </FinancialPanelHeading>
                   {section.rows.slice(0, 8).map((row) => (
                     <FinancialPanelRankedRow
                       key={row.label}

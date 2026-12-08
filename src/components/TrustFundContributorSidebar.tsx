@@ -1,4 +1,5 @@
 "use client";
+import { InfoHint } from "@/components/InfoHint";
 import { TrustFundFlowBreakdown } from "@/components/TrustFundFlowBreakdown";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
@@ -248,12 +249,7 @@ function TrustFundContributorDetails({
                 />
               }
             >
-              <span
-                tabIndex={0}
-                className="cursor-help underline decoration-dotted underline-offset-4"
-              >
-                {currency(contributor.amount_usd)}
-              </span>
+              <InfoHint>{currency(contributor.amount_usd)}</InfoHint>
             </Tooltip>
           ),
         }}
@@ -302,12 +298,7 @@ function TrustFundContributorDetails({
                             />
                           }
                         >
-                          <span
-                            tabIndex={0}
-                            className="cursor-help underline decoration-dotted underline-offset-4"
-                          >
-                            {currency(amount)}
-                          </span>
+                          <InfoHint>{currency(amount)}</InfoHint>
                         </Tooltip>
                       ) : (
                         currency(amount)
