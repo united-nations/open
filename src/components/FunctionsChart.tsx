@@ -4,7 +4,7 @@ import { partsId } from "@/lib/sources/parts";
 import { cebFrom, functionsAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeading } from "@/components/ContentHeading";
 import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
 import { useCallback, useState } from "react";
@@ -53,7 +53,7 @@ export function FunctionsChart() {
     return (
       <div
         role="status"
-        className={`flex items-center justify-center text-sm ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
+        className={`flex items-center justify-center text-sm ${BIG_CHART_HEIGHT_CLASS}`}
       >
         {error
           ? "Function expenditure could not be loaded. Please reload to try again."
@@ -111,7 +111,7 @@ export function FunctionsChart() {
         showRowLabels
         showLeafValues
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-        plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+        plotClassName={BIG_CHART_HEIGHT_CLASS}
         plotStyle={{ marginTop: 10 }}
         totalLabel="Total expenditure"
         summaries={[

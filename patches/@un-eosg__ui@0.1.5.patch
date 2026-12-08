@@ -31,7 +31,7 @@ index 2b2fb47858ab3bec4f0986038fe8c2343b33752e..71524b7ad5d3dce5a64ff306cf5bd5fb
          {yearControl}
          {search}
 diff --git a/components/detail-drawer.tsx b/components/detail-drawer.tsx
-index d7baedec05e78b483cc1c5bde951f2859d568107..093d208c28e6db8e2e95b1b7979ccd73b41b9a7b 100644
+index d7baedec05e78b483cc1c5bde951f2859d568107..976bdff644724e9552f56d4b707cfa86a8a25aac 100644
 --- a/components/detail-drawer.tsx
 +++ b/components/detail-drawer.tsx
 @@ -2,7 +2,14 @@
@@ -565,14 +565,14 @@ index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda
                    {row.label}
                  </span>
 diff --git a/components/grouped-treemap.tsx b/components/grouped-treemap.tsx
-index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d75f807d94 100644
+index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b93c44a86c 100644
 --- a/components/grouped-treemap.tsx
 +++ b/components/grouped-treemap.tsx
 @@ -5,13 +5,19 @@ import { ChartFrame } from "./chart-frame";
  
  import * as React from "react";
  import { createPortal } from "react-dom";
-+import { ArrowRight } from "lucide-react";
++import { ArrowRight, LayoutDashboard, List } from "lucide-react";
  import {
    layoutGroupedTreemap,
 +  OTHER_ROWS_KEY,
@@ -690,7 +690,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
  export interface GroupedTreemapSummary {
    key: string;
    label: string;
-@@ -166,14 +221,48 @@ export interface GroupedTreemapProps<
+@@ -166,14 +221,54 @@ export interface GroupedTreemapProps<
    /** Optional compact control rendered beside search in the plot toolbar. */
    searchAccessory?: React.ReactNode;
    yearControl?: React.ReactNode;
@@ -704,6 +704,12 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
    secondaryControls?: React.ReactNode;
    hideHeader?: boolean;
 +  hideList?: boolean;
++  /**
++   * "start": the Chart / List choice is a small icon toggle first in the
++   * toolbar, before the content controls. "toolbar" (default): a text toggle
++   * after `leadingControls`.
++   */
++  viewControlPlacement?: "toolbar" | "start";
 +  /** Filtered records without chart geometry, such as nonpositive amounts. */
 +  additionalListItems?: readonly RankedDetailItem[];
    footer?: React.ReactNode;
@@ -740,7 +746,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
    summaries?: readonly GroupedTreemapSummary[];
    /** Label for the automatically derived total used when summaries are absent. */
    totalLabel: React.ReactNode;
-@@ -212,11 +301,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
+@@ -212,11 +307,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
  }
  
  function useElementSize<T extends HTMLElement>() {
@@ -753,7 +759,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
      if (!element) return;
      const update = (width: number, height: number) => {
        setSize((current) =>
-@@ -232,9 +320,162 @@ function useElementSize<T extends HTMLElement>() {
+@@ -232,9 +326,162 @@ function useElementSize<T extends HTMLElement>() {
      });
      observer.observe(element);
      return () => observer.disconnect();
@@ -918,7 +924,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
  }
  
  function rectStyle(rect: TreemapRect): React.CSSProperties {
-@@ -283,9 +524,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
+@@ -283,9 +530,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
            ),
          }))
          .filter((subgroup) =>
@@ -932,7 +938,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
          );
        return { ...row, subgroups };
      })
-@@ -340,12 +582,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
+@@ -340,12 +588,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
            label,
            color: index === 0 ? context.row.color : undefined,
          }))}
@@ -947,7 +953,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
            color: segment.color,
            share:
              segment.value >= 0 && context.leaf.value > 0
-@@ -375,12 +617,23 @@ export function GroupedTreemap<
+@@ -375,12 +623,24 @@ export function GroupedTreemap<
    search,
    searchAccessory,
    yearControl,
@@ -958,6 +964,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
    secondaryControls,
    hideHeader = false,
 +  hideList = false,
++  viewControlPlacement = "toolbar",
 +  additionalListItems = [],
    footer,
    rowLabelSpace = 0,
@@ -971,7 +978,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
    summaries,
    totalLabel,
    sources,
-@@ -398,12 +651,24 @@ export function GroupedTreemap<
+@@ -398,12 +658,24 @@ export function GroupedTreemap<
    leafValueMinHeight,
  }: GroupedTreemapProps<TRow, TSubgroup, TLeaf, TSegment>) {
    const componentId = React.useId();
@@ -996,7 +1003,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
    const normalized = React.useMemo(
      () => normalizeRows(rows, search),
      [rows, search],
-@@ -456,43 +721,176 @@ export function GroupedTreemap<
+@@ -456,43 +728,176 @@ export function GroupedTreemap<
        ),
      [normalized],
    );
@@ -1203,7 +1210,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
  
    const showTooltip = React.useCallback(
      (
-@@ -504,6 +902,14 @@ export function GroupedTreemap<
+@@ -504,6 +909,14 @@ export function GroupedTreemap<
        context: GroupedTreemapTooltipContext<TRow, TSubgroup, TLeaf, TSegment>,
      ) => {
        if (interactiveTooltip) return;
@@ -1218,7 +1225,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
        setActiveTooltip({
          key,
          target: event.currentTarget.getBoundingClientRect(),
-@@ -517,6 +923,44 @@ export function GroupedTreemap<
+@@ -517,6 +930,49 @@ export function GroupedTreemap<
      [formatValue, renderTooltip, interactiveTooltip],
    );
  
@@ -1247,10 +1254,15 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
 +        ),
 +      )
 +    : [];
++  const viewAtStart = viewControlPlacement === "start" && !hideHeader;
 +  const viewControl = !hideList && (
 +    <SegmentedControl
 +      label="Data view"
-+      options={[{ value: "chart", label: "Chart" }, { value: "list", label: "List" }]}
++      iconOnly={viewAtStart}
++      options={[
++        { value: "chart", label: "Chart", icon: <LayoutDashboard aria-hidden="true" /> },
++        { value: "list", label: "List", icon: <List aria-hidden="true" /> },
++      ]}
 +      value={view}
 +      onValueChange={(value) => {
 +        setView(value === "list" ? "list" : "chart");
@@ -1263,7 +1275,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
    return (
      <ChartFrame
        className={className}
-@@ -524,10 +968,14 @@ export function GroupedTreemap<
+@@ -524,10 +980,15 @@ export function GroupedTreemap<
        header={
          !hideHeader && (
            <>
@@ -1273,12 +1285,13 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
 +              controlsClassName={controlsClassName}
                controls={
                  <>
++                  {viewAtStart && viewControl}
 +                  {leadingControls}
-+                  {viewControl}
++                  {!viewAtStart && viewControl}
                    {controls}
                    {searchAccessory}
                  </>
-@@ -545,7 +993,7 @@ export function GroupedTreemap<
+@@ -545,7 +1006,7 @@ export function GroupedTreemap<
                      }
                      showClear
                      onClear={() => search.onChange("")}
@@ -1287,7 +1300,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                    />
                  ) : undefined
                }
-@@ -555,8 +1003,13 @@ export function GroupedTreemap<
+@@ -555,8 +1016,13 @@ export function GroupedTreemap<
          )
        }
      >
@@ -1302,7 +1315,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
          className={cn(
            "relative h-[var(--grouped-treemap-height)] w-full overflow-hidden bg-un-white",
            plotClassName,
-@@ -569,67 +1022,245 @@ export function GroupedTreemap<
+@@ -569,67 +1035,245 @@ export function GroupedTreemap<
            } as React.CSSProperties
          }
        >
@@ -1582,7 +1595,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                      const subgroupLabelVisibility =
                        subgroup.labelVisibility ?? "tooltip-only";
                      const showSubgroupLabel =
-@@ -638,7 +1269,7 @@ export function GroupedTreemap<
+@@ -638,7 +1282,7 @@ export function GroupedTreemap<
                          subgroupLayout.rect.width >= 130 &&
                          subgroupLayout.rect.height >= 72);
                      return (
@@ -1591,7 +1604,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                          {showSubgroupLabel && !subgroup.implicit && (
                            <div
                              className="pointer-events-none absolute start-0 top-0 z-20 max-w-[60%] truncate bg-white/90 px-1.5 py-1 text-xs font-bold shadow-sm"
-@@ -650,7 +1281,7 @@ export function GroupedTreemap<
+@@ -650,7 +1294,7 @@ export function GroupedTreemap<
                            >
                              {subgroup.label}{" "}
                              <span className="font-normal tabular-nums">
@@ -1600,7 +1613,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                  subgroup.leaves.reduce(
                                    (sum, leaf) => sum + leaf.value,
                                    0,
-@@ -686,12 +1317,12 @@ export function GroupedTreemap<
+@@ -686,12 +1330,12 @@ export function GroupedTreemap<
                            const accessibleSegments = visibleSegments
                              .map(
                                (segment) =>
@@ -1615,7 +1628,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                              accessibleSegments || null,
                              leaf.accessibleDescription?.trim() || null,
                            ]
-@@ -701,6 +1332,9 @@ export function GroupedTreemap<
+@@ -701,6 +1345,9 @@ export function GroupedTreemap<
                              )
                              .join(" ");
                            const Element = leaf.onActivate ? "button" : "div";
@@ -1625,7 +1638,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                            const descriptionId = `${componentId}-${encodeURIComponent(row.key)}-${encodeURIComponent(subgroup.key)}-${encodeURIComponent(leaf.key)}`;
                            const canShowLabel =
                              leafLayout.rect.width >
-@@ -711,6 +1345,7 @@ export function GroupedTreemap<
+@@ -711,6 +1358,7 @@ export function GroupedTreemap<
                            // one bottom-aligned line for that tile's name and value.
                            // 72px accommodates the heading, two text lines and padding.
                            const compactLeadingLabel =
@@ -1633,7 +1646,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                              rowLayout.rect.height < 72 &&
                              Math.abs(leafLayout.rect.x - rowLayout.rect.x) <
                                1 &&
-@@ -726,6 +1361,55 @@ export function GroupedTreemap<
+@@ -726,6 +1374,55 @@ export function GroupedTreemap<
                              leafLayout.rect.width > (leafValueMinWidth ?? 0) &&
                              leafLayout.rect.height >=
                                (leafValueMinHeight ?? valueLabelHeight);
@@ -1689,7 +1702,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                            const tile = (
                              <Element
                                key={leafLayout.key}
-@@ -733,30 +1417,69 @@ export function GroupedTreemap<
+@@ -733,30 +1430,69 @@ export function GroupedTreemap<
                                tabIndex={leaf.onActivate ? undefined : 0}
                                aria-label={leaf.label}
                                aria-describedby={descriptionId}
@@ -1772,7 +1785,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                }
                                onPointerUp={
                                  !leaf.onActivate
-@@ -778,10 +1501,15 @@ export function GroupedTreemap<
+@@ -778,10 +1514,15 @@ export function GroupedTreemap<
                                    "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset",
                                  leaf.onActivate &&
                                    treemapTileInteractionClassName,
@@ -1789,7 +1802,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                }}
                              >
                                <span
-@@ -792,10 +1520,8 @@ export function GroupedTreemap<
+@@ -792,10 +1533,8 @@ export function GroupedTreemap<
                                      treemapTileFillInteractionClassName,
                                  )}
                                  style={{
@@ -1802,7 +1815,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                  }}
                                >
                                  {segmentDenominator > 0 &&
-@@ -815,15 +1541,17 @@ export function GroupedTreemap<
+@@ -815,15 +1554,17 @@ export function GroupedTreemap<
                                  className={cn(
                                    "pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]",
                                    leaf.onActivate &&
@@ -1827,7 +1840,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                />
                                {canShowLabel && (
                                  <span
-@@ -838,8 +1566,15 @@ export function GroupedTreemap<
+@@ -838,8 +1579,15 @@ export function GroupedTreemap<
                                          : "block",
                                      )}
                                    >
@@ -1845,7 +1858,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                      </span>
                                      {canShowValue ? (
                                        <span
-@@ -850,7 +1585,7 @@ export function GroupedTreemap<
+@@ -850,7 +1598,7 @@ export function GroupedTreemap<
                                              : "truncate",
                                          )}
                                        >
@@ -1854,7 +1867,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                        </span>
                                      ) : null}
                                    </span>
-@@ -861,15 +1596,28 @@ export function GroupedTreemap<
+@@ -861,15 +1609,28 @@ export function GroupedTreemap<
                                    contrastingFocus={leaf.paleFill}
                                  />
                                )}
@@ -1884,7 +1897,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
                                width={380}
                                content={
                                  renderTooltip ? (
-@@ -901,7 +1649,9 @@ export function GroupedTreemap<
+@@ -901,7 +1662,9 @@ export function GroupedTreemap<
                  </section>
                );
              })}
@@ -1894,7 +1907,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b92a723066ab62f39b655974364bb3d7
        {sources?.length ? (
          <footer
            className={cn(
-@@ -942,6 +1692,11 @@ export function GroupedTreemap<
+@@ -942,6 +1705,11 @@ export function GroupedTreemap<
        {activeTooltip && (
          <Tooltip target={activeTooltip.target}>{activeTooltip.content}</Tooltip>
        )}
@@ -2435,17 +2448,18 @@ index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000
 +  );
 +}
 diff --git a/components/sankey-diagram.tsx b/components/sankey-diagram.tsx
-index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6d63784aa 100644
+index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..ebde11a44610f704be9726e5b0d94cced1a582ee 100644
 --- a/components/sankey-diagram.tsx
 +++ b/components/sankey-diagram.tsx
-@@ -1,29 +1,151 @@
+@@ -1,29 +1,193 @@
  "use client";
 -import { useEffect, useMemo, useState, type ReactNode } from "react";
 +import { typography } from "../lib/typography";
 +import { cn } from "../lib/utils";
 +import { useEffect, useLayoutEffect, useMemo, useRef, useState, useId, type ReactNode } from "react";
  import { layoutSankey, columnPosition, ribbon, selectionKey as flowSelectionKey,
-   type SankeySelection as FlowSelection, type SankeyGraph as FlowGraph } from "../lib/sankey";
+-  type SankeySelection as FlowSelection, type SankeyGraph as FlowGraph } from "../lib/sankey";
++  type SankeySelection as FlowSelection, type SankeyGraph as FlowGraph, type SankeyNode } from "../lib/sankey";
  export interface SankeyDiagramProps {
    graph: FlowGraph; columnControls: readonly ReactNode[];
 +  columnNotes?: readonly ReactNode[];
@@ -2468,13 +2482,19 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
    /** Space for full, wrapped labels after the final column, in SVG units. */
    endLabelWidth?: number;
    highlightedValue?: (selection: FlowSelection, source: string, target: string) => number;
++  /**
++   * Maximum height in CSS pixels of the column controls and the diagram
++   * together. The flows get thinner until the diagram fits; text keeps its
++   * size, so many labelled nodes can still need more.
++   */
++  maxHeight?: number;
  }
  export function SankeyDiagram({
 -  graph, columnControls, ariaLabel, selectionLabel, clearLabel,
 +  graph, columnControls, columnNotes, ariaLabel, selectionLabel, clearLabel,
    formatValue: formatBudget, describeNode: nodeDescription, describeLink,
 -  renderDetails, highlightedValue, linkOpacity, linkGap = 0, endLabelWidth,
-+  renderDetails, renderSelection, highlightedValue, linkOpacity, linkGap = 0, endLabelWidth, wrapLabels = false, responsiveControls = false, showTooltips = true,
++  renderDetails, renderSelection, highlightedValue, linkOpacity, linkGap = 0, endLabelWidth, wrapLabels = false, responsiveControls = false, showTooltips = true, maxHeight,
  }: SankeyDiagramProps) {
 -  const chartWidth = Math.max(1200, columnPosition(columnControls.length - 1, columnControls.length) + 48 + (endLabelWidth ?? 0) + 24);
 -  const layout = useMemo(() => layoutSankey(graph, columnControls.length), [graph, columnControls.length]);
@@ -2531,14 +2551,50 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
 +      ? columnPosition(0, columnControls.length) - 24
 +      : node.column === lastColumn ? endLabelWidth : undefined;
 +    return [node.id, width
-+      ? wrapLabel(node.label, Math.max(1, Math.floor(width / 8)))
++      // About 6.5 units per character at 12px labels.
++      ? wrapLabel(node.label, Math.max(1, Math.floor(width / 6.5)))
 +      : [node.label.length > 26 ? `${node.label.slice(0, 24)}…` : node.label]];
 +  })), [graph, columnControls.length, lastColumn, wrapLabels, endLabelWidth]);
-+  const layout = useMemo(() => layoutSankey(
-+    graph,
-+    columnControls.length,
-+    node => labels.get(node.id)!.length * 16 + 14,
-+  ), [graph, columnControls.length, labels]);
++  // CSS pixels per SVG unit and the height of the column controls.
++  const [fit, setFit] = useState<{ pixelsPerUnit: number; controls: number } | null>(null);
++  useLayoutEffect(() => {
++    if (!maxHeight) return;
++    const container = containerRef.current;
++    const controls = controlsRef.current;
++    if (!container || !controls) return;
++    const measure = () => {
++      if (!container.clientWidth) return;
++      const next = {
++        pixelsPerUnit: container.clientWidth / chartWidth,
++        controls: controls.offsetHeight,
++      };
++      setFit((previous) =>
++        previous &&
++        Math.abs(previous.pixelsPerUnit - next.pixelsPerUnit) < 0.005 &&
++        previous.controls === next.controls
++          ? previous
++          : next,
++      );
++    };
++    measure();
++    const observer = new ResizeObserver(measure);
++    observer.observe(container);
++    observer.observe(controls);
++    return () => observer.disconnect();
++  }, [maxHeight, chartWidth]);
++  const layout = useMemo(() => {
++    const minimum = (node: SankeyNode) => labels.get(node.id)!.length * 14 + 12;
++    let flowHeight = 640;
++    let result = layoutSankey(graph, columnControls.length, minimum, flowHeight);
++    if (!maxHeight || !fit) return result;
++    const limit = (maxHeight - fit.controls) / fit.pixelsPerUnit;
++    // Thinner flows also shrink the tallest column; a few steps converge.
++    for (let step = 0; step < 6 && result.height > limit + 1 && flowHeight > 120; step++) {
++      flowHeight = Math.max(120, flowHeight - (result.height - limit));
++      result = layoutSankey(graph, columnControls.length, minimum, flowHeight);
++    }
++    return result;
++  }, [graph, columnControls.length, labels, maxHeight, fit]);
 +  const focusColumn = () => {
 +    const nodes = layout.nodes.filter((node) => node.column === columns[activeColumn]);
 +    const top = nodes.sort((a, b) => a.y - b.y)[0];
@@ -2595,7 +2651,7 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
    const [hoverState, setHover] = useState<{
      graph: FlowGraph;
      selection: FlowSelection;
-@@ -53,8 +175,13 @@ export function SankeyDiagram({
+@@ -53,8 +217,13 @@ export function SankeyDiagram({
    const highlight =
      highlightState?.graph === graph ? highlightState.selection : null;
    const active = pinned ?? highlight;
@@ -2611,7 +2667,7 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
    const pin = (selection: FlowSelection) => {
      setPinned(
        pinned && flowSelectionKey(pinned) === flowSelectionKey(selection)
-@@ -87,30 +214,83 @@ export function SankeyDiagram({
+@@ -87,30 +256,83 @@ export function SankeyDiagram({
      <div
        className="space-y-3"
        onKeyDown={(event) => {
@@ -2703,7 +2759,7 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
              className="w-full"
              role="group"
              aria-label={ariaLabel}
-@@ -142,7 +322,7 @@ export function SankeyDiagram({
+@@ -142,7 +364,7 @@ export function SankeyDiagram({
                    tabIndex={0}
                    aria-pressed={isPinned}
                    aria-label={describeLink(link.source, link.target, link.value, pinned ?? undefined)}
@@ -2712,7 +2768,7 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
                    onKeyDown={(event) => {
                      if (event.key === "Enter" || event.key === " ") {
                        event.preventDefault();
-@@ -169,38 +349,34 @@ export function SankeyDiagram({
+@@ -169,38 +391,34 @@ export function SankeyDiagram({
                    }
                    onMouseLeave={() => setHover(null)}
                  >
@@ -2759,7 +2815,7 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
                    onKeyDown={(event) => {
                      if (event.key === "Enter" || event.key === " ") {
                        event.preventDefault();
-@@ -254,7 +430,7 @@ export function SankeyDiagram({
+@@ -254,7 +472,7 @@ export function SankeyDiagram({
                    <text
                      x={x}
                      y={node.y + 11}
@@ -2768,16 +2824,23 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
                      fontSize={14}
                      fill="currentColor"
                      stroke="var(--background)"
-@@ -267,7 +443,7 @@ export function SankeyDiagram({
+@@ -262,12 +480,12 @@ export function SankeyDiagram({
+                     paintOrder="stroke"
+                     strokeLinejoin="round"
+                   >
+-                    {labelLines.map((line, index) => <tspan key={index} x={x} dy={index ? 16 : 0}>{line}</tspan>)}
++                    {labelLines.map((line, index) => <tspan key={index} x={x} dy={index ? 14 : 0}>{line}</tspan>)}
+                   </text>
                    <text
                      x={x}
-                     y={node.y + 25 + (labelLines.length - 1) * 16}
+-                    y={node.y + 25 + (labelLines.length - 1) * 16}
 -                    textAnchor={node.column === 0 ? "end" : "start"}
++                    y={node.y + 24 + (labelLines.length - 1) * 14}
 +                    textAnchor={node.column === firstColumn ? "end" : "start"}
                      fontSize={12}
                      fill="currentColor"
                      stroke="var(--background)"
-@@ -275,13 +451,14 @@ export function SankeyDiagram({
+@@ -275,13 +493,14 @@ export function SankeyDiagram({
                      paintOrder="stroke"
                    >
                      {formatBudget(
@@ -2793,7 +2856,7 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
          </div>
        </div>
        {hover && tooltip && (
-@@ -295,6 +472,7 @@ export function SankeyDiagram({
+@@ -295,6 +514,7 @@ export function SankeyDiagram({
            {tooltip}
          </div>
        )}
@@ -2801,7 +2864,7 @@ index 2c259d4bfd29aa9ca5b926efc33b1100daa1da1e..22f83f9c806e0e356267b085a8a49cd6
        {details && (
          <section
            aria-label={selectionLabel}
-@@ -320,16 +498,22 @@ export function SankeyDiagram({
+@@ -320,16 +540,22 @@ export function SankeyDiagram({
      </div>
    );
  }
@@ -2895,6 +2958,74 @@ index 4470aa5ecbd33fe5b32207a021ac4bdfc0305738..ce180e835e9e6121a545fcff1fce5401
      </div>
    );
  }
+diff --git a/components/segmented-control.tsx b/components/segmented-control.tsx
+index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..0b1a41ce76a94e1975da767696c03966fef6acb3 100644
+--- a/components/segmented-control.tsx
++++ b/components/segmented-control.tsx
+@@ -12,11 +12,15 @@ export interface SegmentedControlProps {
+     label: string;
+     disabled?: boolean;
+     description?: string;
++    /** Shown instead of the label with `iconOnly`; the label stays the accessible name and tooltip. */
++    icon?: React.ReactNode;
+   }[];
+   value: string;
+   onValueChange: (value: string) => void;
+   disabled?: boolean;
+   borderless?: boolean;
++  /** Icons only, for choices of presentation (such as Chart / List) rather than content. */
++  iconOnly?: boolean;
+ }
+ 
+ /** Shared single-choice presentation for two or more options. */
+@@ -27,13 +31,16 @@ export function SegmentedControl({
+   onValueChange,
+   disabled = false,
+   borderless = false,
++  iconOnly = false,
+ }: SegmentedControlProps) {
+   const name = React.useId();
+   return (
+     <fieldset
+       disabled={disabled}
+       className={cn(
+-        "m-0 inline-flex min-w-0 flex-wrap rounded-md bg-secondary p-0.5",
++        "m-0 inline-flex min-w-0 flex-wrap rounded-md p-0.5",
++        // Presentation choices (icons) are quieter than content choices.
++        iconOnly ? "bg-transparent" : "bg-secondary",
+         !borderless && "border border-border",
+       )}
+     >
+@@ -53,15 +60,25 @@ export function SegmentedControl({
+             <span
+               className={cn(
+                 typography.caption,
+-                "block rounded-sm px-3 py-1 text-muted-foreground peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
++                "block rounded-sm px-3 py-1 text-gray-600 peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
++                // After the base classes, so that `flex` and the size win.
++                iconOnly && "flex size-7 items-center justify-center px-0 py-0 [&_svg]:size-4",
+               )}
+             >
+-              {option.label}
++              {iconOnly && option.icon ? (
++                <>
++                  {option.icon}
++                  <span className="sr-only">{option.label}</span>
++                </>
++              ) : (
++                option.label
++              )}
+             </span>
+           </label>
+         );
+-        return option.description ? (
+-          <Tooltip key={option.value} content={option.description}>
++        const tip = option.description ?? (iconOnly ? option.label : undefined);
++        return tip ? (
++          <Tooltip key={option.value} content={tip}>
+             {choice}
+           </Tooltip>
+         ) : (
 diff --git a/components/site-header.tsx b/components/site-header.tsx
 index d1772aa4e2a99a0656d7d085057a5a06ddeac9a2..dde3c121a3872dcce8bdf97c09ffb9f03f292c94 100644
 --- a/components/site-header.tsx
@@ -3426,7 +3557,7 @@ index feb2e3acd037dd6064810c603a575b71fea779c9..466d0456738c27327c83009a810a0088
 +  };
 +}
 diff --git a/lib/sankey.ts b/lib/sankey.ts
-index e464f4a5521b4201691e53190ff0a57b0d866d55..8940eb55016377f7783ce0634ba780ff07d6a5a2 100644
+index e464f4a5521b4201691e53190ff0a57b0d866d55..1273a3b960f9a8d7db3a6a73f10e1ed76eed5d50 100644
 --- a/lib/sankey.ts
 +++ b/lib/sankey.ts
 @@ -5,7 +5,7 @@ export interface SankeyNode {
@@ -3438,7 +3569,7 @@ index e464f4a5521b4201691e53190ff0a57b0d866d55..8940eb55016377f7783ce0634ba780ff
    color?: string;
    /** Gross positive activity before signed corrections. */
    positiveValue?: number;
-@@ -21,8 +21,14 @@ export function ribbon(x: number, end: number, sy: number, ty: number, h: number
+@@ -21,8 +21,16 @@ export function ribbon(x: number, end: number, sy: number, ty: number, h: number
    const c = (x + end) / 2;
    return "M"+x+","+sy+" C"+c+","+sy+" "+c+","+ty+" "+end+","+ty+" L"+end+","+(ty+h)+" C"+c+","+(ty+h)+" "+c+","+(sy+h)+" "+x+","+(sy+h)+" Z";
  }
@@ -3449,13 +3580,15 @@ index e464f4a5521b4201691e53190ff0a57b0d866d55..8940eb55016377f7783ce0634ba780ff
 +  graph: SankeyGraph,
 +  columnCount = 3,
 +  minimumNodeHeight: (node: SankeyNode) => number = () => 22,
++  /** Height of the tallest column's flows, in SVG units. */
++  flowHeight = 640,
 +) {
 +  const firstColumn = Math.min(...graph.nodes.map(node => node.column));
 +  const lastColumn = Math.max(...graph.nodes.map(node => node.column));
    const nodes = graph.nodes.map((node) => {
      const incoming = graph.links.filter((link) => link.target === node.id);
      const outgoing = graph.links.filter((link) => link.source === node.id);
-@@ -32,10 +38,10 @@ export function layoutSankey(graph: SankeyGraph, columnCount = 3) {
+@@ -32,10 +40,10 @@ export function layoutSankey(graph: SankeyGraph, columnCount = 3) {
            value + (positive ? (link.positiveValue ?? Math.max(0, link.value)) : link.value),
          0,
        );
@@ -3470,7 +3603,16 @@ index e464f4a5521b4201691e53190ff0a57b0d866d55..8940eb55016377f7783ce0634ba780ff
      return {
        ...node,
        revenue,
-@@ -74,7 +80,7 @@ export function layoutSankey(graph: SankeyGraph, columnCount = 3) {
+@@ -62,7 +70,7 @@ export function layoutSankey(graph: SankeyGraph, columnCount = 3) {
+   const scale = Math.min(
+     ...columns.map(
+       (column) =>
+-        640 /
++        flowHeight /
+         (column.reduce(
+           (sum, node) => sum + Math.max(node.left, node.right),
+           0,
+@@ -74,7 +82,7 @@ export function layoutSankey(graph: SankeyGraph, columnCount = 3) {
      let y = 24;
      for (const node of column) {
        node.y = y;
@@ -3479,7 +3621,7 @@ index e464f4a5521b4201691e53190ff0a57b0d866d55..8940eb55016377f7783ce0634ba780ff
      }
      height = Math.max(height, y + 12);
    }
-@@ -104,7 +110,7 @@ export function layoutSankey(graph: SankeyGraph, columnCount = 3) {
+@@ -104,7 +112,7 @@ export function layoutSankey(graph: SankeyGraph, columnCount = 3) {
          control = (x + end) / 2;
        return {
          ...link, x, end, sy, ty, h,

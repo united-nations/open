@@ -53,7 +53,16 @@ export interface SystemFlowInput {
   >;
   spending: FlowSpendingData["data"][number];
   functions: Record<string, Partial<Record<string, number>>>;
-  entities: Record<string, { label: string; category: string; color: string }>;
+  entities: Record<
+    string,
+    {
+      label: string;
+      category: string;
+      /** Display name of the category, as in the treemaps. */
+      categoryLabel?: string;
+      color: string;
+    }
+  >;
 }
 export interface FlowChoices {
   funding: FundingDimension;
@@ -102,8 +111,10 @@ export function buildSystemFlows(
     const middle = addNode({
       id: `1:${category ? metadata.category : entity}`,
       column: 1,
-      label: category ? metadata.category : entity,
-      fullLabel: category ? metadata.category : metadata.label,
+      label: category ? (metadata.categoryLabel ?? metadata.category) : entity,
+      fullLabel: category
+        ? (metadata.categoryLabel ?? metadata.category)
+        : metadata.label,
       color: metadata.color,
       category: category ? "Organization category" : metadata.category,
       detail: category ? undefined : { kind: "entity", value: entity },

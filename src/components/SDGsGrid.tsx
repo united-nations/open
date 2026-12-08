@@ -1,5 +1,5 @@
 "use client";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { TreemapLabel } from "@/components/charts/TreemapLabel";
 import styles from "./SDGsGrid.module.css";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -59,7 +59,6 @@ import {
   getSDGDetail,
   getSDGNumber,
 } from "@/lib/sdgs";
-
 
 interface Rect {
   x: number;
@@ -265,9 +264,7 @@ export default function SDGsGrid({
   useEffect(() => {
     if (!hasYearData) return;
     let cancelled = false;
-    loadStaticData<SDGExpensesData>(
-      `sdg-expenses-${selectedYear}.json`,
-    ).then(
+    loadStaticData<SDGExpensesData>(`sdg-expenses-${selectedYear}.json`).then(
       (data) => {
         if (cancelled) return;
         setExpensesData(data);
@@ -538,7 +535,7 @@ export default function SDGsGrid({
         </div>
         <div
           ref={gridRef}
-          className={`flex w-full items-center justify-center bg-gray-100 ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
+          className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
           <p className="text-lg text-gray-500">
             No goal expenditure for this selection
@@ -595,7 +592,7 @@ export default function SDGsGrid({
         ) : (
           <div
             ref={gridRef}
-            className={`relative w-full ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
+            className={`relative w-full ${BIG_CHART_HEIGHT_CLASS}`}
           >
             {filteredSDGData.map((sdgData) => {
               const sdgNumber = sdgData.sdgNumber;

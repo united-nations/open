@@ -36,8 +36,8 @@ export function PortalHome() {
         Understand the financing of the UN.
       </h1>
       <p className="text-base leading-7 text-gray-700 md:text-lg">
-        Explore revenue and expenditure across the UN System, and drill down
-        into the budget of the UN Secretariat.
+        See where the money comes from and where it goes, for the UN System and
+        for the budgets of the UN Secretariat.
       </p>
       <HomeSearchField className="mt-6" />
 

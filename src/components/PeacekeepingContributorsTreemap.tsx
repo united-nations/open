@@ -8,6 +8,7 @@ import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
+import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 
 import {
   GroupedTreemap,
@@ -285,7 +286,7 @@ export function PeacekeepingContributorsTreemap() {
               },
             ]}
             totalLabel="Total"
-            plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+            plotClassName={BIG_CHART_HEIGHT_CLASS}
             formatValue={(value) => currency(value)}
             formatAccessibleValue={(value) => currency(value)}
             emptyContent={
@@ -298,7 +299,7 @@ export function PeacekeepingContributorsTreemap() {
       )}
 
       {!current && !error && (
-        <div className="flex h-[560px] items-center justify-center bg-gray-100 text-sm text-gray-500">
+        <div className="flex h-[650px] items-center justify-center bg-gray-100 text-sm text-gray-500">
           Loading peacekeeping assessments…
         </div>
       )}

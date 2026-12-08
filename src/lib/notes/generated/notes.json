@@ -511,12 +511,13 @@
       "assessed",
       "voluntary",
       "core",
+      "unearmarked",
       "un-earmarked",
       "earmarked",
       "non-core"
     ],
     "short": "Assessed contributions are amounts that members must pay; voluntary contributions are either core, for any use, or earmarked, for one purpose.",
-    "html": "<p>Assessed contributions are amounts that members must pay; voluntary contributions are either core, for any use, or earmarked, for one purpose.</p>\n<ul>\n<li><strong>Assessed:</strong> amounts that members must pay under an organization’s rules, calculated by an agreed formula.</li>\n<li><strong>Voluntary un-earmarked (core):</strong> voluntary money that the organization can use for any of its work.</li>\n<li><strong>Voluntary earmarked (non-core):</strong> voluntary money for a specific purpose, place or project.</li>\n</ul>",
+    "html": "<p>Assessed contributions are amounts that members must pay; voluntary contributions are either core, for any use, or earmarked, for one purpose.</p>\n<ul>\n<li><strong>Assessed:</strong> amounts that members must pay under an organization’s rules, calculated by an agreed formula.</li>\n<li><strong>Voluntary core (unearmarked):</strong> voluntary money that the organization can use for any of its work.</li>\n<li><strong>Voluntary earmarked (non-core):</strong> voluntary money for a specific purpose, place or project.</li>\n</ul>",
     "moreHtml": "",
     "sources": [
       {

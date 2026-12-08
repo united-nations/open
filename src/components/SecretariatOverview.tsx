@@ -31,7 +31,10 @@ import {
 import { priorityAreaColor } from "@/lib/secretariatGroupings";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
-import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import {
+  BIG_CHART_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import type {
   Entity,
   SecretariatGroup,
@@ -346,7 +349,7 @@ export function SecretariatOverview() {
   if (!current && !error) {
     return (
       <>
-        <div className="flex h-[720px] items-center justify-center bg-gray-50 text-gray-500">
+        <div className="flex h-[650px] items-center justify-center bg-gray-50 text-gray-500">
           Loading Secretariat expenditure…
         </div>
         {panel}
@@ -447,7 +450,7 @@ export function SecretariatOverview() {
           },
         ]}
         totalLabel="Total"
-        height={720}
+        plotClassName={BIG_CHART_HEIGHT_CLASS}
         formatValue={formatBudget}
         formatAccessibleValue={formatBudget}
         emptyContent={

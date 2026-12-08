@@ -5,6 +5,7 @@ import {
   SankeyDiagram,
   type SankeyDiagramProps,
 } from "@un-eosg/ui/components/sankey-diagram";
+import { BIG_CHART_HEIGHT } from "@/components/charts/treemapSizing";
 import styles from "./FinancialFlowDiagram.module.css";
 
 /** Shared layout and highlighting for both financial datasets. */
@@ -43,6 +44,8 @@ export function FinancialFlowDiagram(
       <SankeyDiagram
         wrapLabels
         responsiveControls
+        // Column controls and diagram share the height of the big charts.
+        maxHeight={BIG_CHART_HEIGHT}
         {...props}
         showTooltips={false}
         renderDetails={() => null}

@@ -22,7 +22,7 @@ export function DataExtractionNotice({
 
 export function ChartDataDisclaimer() {
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-12 md:px-12 lg:px-16">
+    <div className="order-last mx-auto w-full max-w-6xl px-6 pb-12 md:px-12 lg:px-16">
       <aside
         aria-label="Data disclaimer"
         className="rounded-lg border border-border bg-muted/30 px-4 py-3"

@@ -465,10 +465,10 @@ try {
   assert.equal(
     await page
       .locator("[data-page-references] + section")
-      .getByRole("heading", { name: "Further Resources", exact: true })
+      .getByRole("heading", { name: "More UN resources", exact: true })
       .count(),
     1,
-    "About the data appears before Further Resources",
+    "About the data appears before More UN resources",
   );
   console.log(
     "Assessed Contributions: contributor subtabs, layout, contextual combined sidebars, year-specific share links, preserved scroll, mobile fit and links from revenue pages passed.",

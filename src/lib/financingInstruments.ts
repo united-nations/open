@@ -15,11 +15,15 @@ export const FINANCING_SOURCE_KEYS: Record<string, FundingSource> = {
   "Other assessed": "other_assessed",
   Extrabudgetary: "extrabudgetary",
 };
-/** Display copy only; source keys remain unchanged for data lookups. */
+/**
+ * Display copy only; source keys remain unchanged for data lookups. Labels
+ * are short ("Voluntary core"); the hover text (FINANCING_INSTRUMENT_TOOLTIPS)
+ * starts with the full term, which names both common phrases.
+ */
 export const FINANCING_INSTRUMENT_LABELS: Record<string, string> = {
-  Assessed: "Assessed contributions",
-  "Voluntary un-earmarked": "Voluntary core (un-earmarked) contributions",
-  "Voluntary earmarked": "Voluntary non-core (earmarked) contributions",
+  Assessed: "Assessed",
+  "Voluntary un-earmarked": "Voluntary core",
+  "Voluntary earmarked": "Voluntary earmarked",
   Other: "Revenue from other activities",
   Unresolved: "Other financing instruments",
 };
@@ -49,11 +53,11 @@ export const FINANCING_INSTRUMENT_TOOLTIPS: Record<string, string> = {
     ]),
   ),
   Assessed:
-    "Mandatory contributions from Member States, calculated using an agreed scale of assessments.",
+    "Assessed contributions: mandatory contributions from Member States, calculated using an agreed scale of assessments.",
   "Voluntary un-earmarked":
-    "Voluntary contributions without restrictions on use (core contributions).",
+    "Voluntary core (unearmarked) contributions: voluntary contributions without restrictions on use.",
   "Voluntary earmarked":
-    "Voluntary contributions designated for specific purposes or programmes (non-core contributions).",
+    "Voluntary earmarked (non-core) contributions: voluntary contributions for specific purposes or programmes.",
   Other:
     "Revenue classified by CEB as other revenue. This financing instrument is distinct from aggregated contributor categories such as Other Foundations and from revenue with an unidentified contributor.",
   Unresolved:

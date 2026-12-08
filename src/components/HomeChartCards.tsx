@@ -75,7 +75,7 @@ type FundingYear = {
 };
 const FUNDING_SERIES = [
   { key: "assessed", label: "Assessed" },
-  { key: "voluntary_unearmarked", label: "Voluntary un-earmarked" },
+  { key: "voluntary_unearmarked", label: "Voluntary core" },
   { key: "voluntary_earmarked", label: "Voluntary earmarked" },
   { key: "other", label: "Other" },
 ] as const;
@@ -845,18 +845,22 @@ function MiniGoals() {
 export async function HomeChartCards({
   links,
   layout = "home",
+  listClassName,
 }: {
   links: readonly { href: string; label: string; scope?: string }[];
   layout?: "home" | "related";
+  /** Replaces the grid classes of the card list. */
+  listClassName?: string;
 }) {
   const previews = await loadPreviews();
   const compact = layout === "related";
   return (
     <ul
       className={
-        compact
+        listClassName ??
+        (compact
           ? "grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"
-          : "grid grid-cols-1 gap-3 md:row-span-[var(--card-rows)] md:grid-rows-subgrid"
+          : "grid grid-cols-1 gap-3 md:row-span-[var(--card-rows)] md:grid-rows-subgrid")
       }
     >
       {links.map((link) => {
@@ -887,30 +891,32 @@ export async function HomeChartCards({
                 </div>
               )}
               <div
-                className={`flex min-w-0 flex-1 flex-col ${compact ? "p-2" : "p-3"}`}
+                className={`flex min-w-0 flex-1 items-start gap-2 ${compact ? "p-2" : "p-3"}`}
               >
-                {link.scope && (
-                  <span className="mb-1 text-xs font-medium text-gray-500">
-                    {link.scope}
-                  </span>
-                )}
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 flex-1 flex-col">
+                  {link.scope && (
+                    <span className="mb-1 text-xs font-medium text-gray-500">
+                      {link.scope}
+                    </span>
+                  )}
                   <span
                     className={`${compact ? "text-base leading-5" : "text-lg"} font-semibold text-gray-900 group-hover:text-un-blue-dark group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4`}
                   >
                     {link.label}
                   </span>
                   <span
-                    className={`flex ${compact ? "size-6" : "size-7"} shrink-0 items-center justify-center rounded-full bg-un-blue/10 text-un-blue-dark transition-colors group-hover:bg-un-blue-dark group-hover:text-white`}
-                    aria-hidden="true"
+                    className={`mt-1 ${compact ? "text-xs" : "text-sm leading-5"} text-gray-600`}
                   >
-                    <ArrowRight className="size-4" />
+                    {LINK_DESCRIPTIONS[link.href]}
                   </span>
                 </div>
+                {/* Always at the top right corner, above the scope line when
+                    there is one. */}
                 <span
-                  className={`mt-1 ${compact ? "text-xs" : "text-sm leading-5"} text-gray-600`}
+                  className={`flex ${compact ? "size-6" : "size-7"} shrink-0 items-center justify-center rounded-full bg-un-blue/10 text-un-blue-dark transition-colors group-hover:bg-un-blue-dark group-hover:text-white`}
+                  aria-hidden="true"
                 >
-                  {LINK_DESCRIPTIONS[link.href]}
+                  <ArrowRight className="size-4" />
                 </span>
               </div>
             </YearLink>

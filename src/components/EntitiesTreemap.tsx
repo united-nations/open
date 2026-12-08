@@ -5,10 +5,9 @@ import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
-import { FinancingInstrumentLabel } from "./FinancingInstrumentLabel";
 
 import {
   GroupedTreemap,
@@ -18,6 +17,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useGlobalYear } from "@/lib/globalYear";
 import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
 import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
+import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
+import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
 import type { ReactNode } from "react";
 import { EntitySidebar } from "@/components/EntitySidebar";
 import { YearNotice } from "@/components/YearNotice";
@@ -33,7 +34,9 @@ import {
   normalizeEntityForDisplay,
 } from "@/lib/entities";
 import {
+  getFinancingInstrumentLabel,
   getFinancingInstrumentColor,
+  FINANCING_INSTRUMENT_TOOLTIPS,
   FINANCING_INSTRUMENT_ORDER,
   type FinancingInstrumentType,
 } from "@/lib/financingInstruments";
@@ -45,28 +48,10 @@ import cebSource from "../../public/data/ceb-source.json";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// Preserve each system group's hue while distinguishing its funding sources.
-const FUNDING_SHADE_STRENGTH: Record<FinancingInstrumentType, number> = {
-  Assessed: 0,
-  "Voluntary un-earmarked": 1,
-  "Voluntary earmarked": 2,
-  Other: 3,
-  Unresolved: 0,
-};
-
-function fundingSegmentColor(
-  baseColor: string,
-  type: FinancingInstrumentType,
-  darkText: boolean,
-): string {
-  if (type === "Unresolved") return getFinancingInstrumentColor(type);
-  const shade = FUNDING_SHADE_STRENGTH[type];
-  // Light groups keep dark labels; dark groups keep light labels.
-  const percentage = darkText ? 100 - shade * 20 : 64 + shade * 12;
-  return `color-mix(in srgb, ${baseColor} ${percentage}%, ${darkText ? "white" : "black"})`;
-}
-
 const accessibleBudget = sharedFormatBudget;
+
+/** Financing-instrument fills that need dark labels (the lightest blue). */
+const LIGHT_FINANCING_INSTRUMENTS = ["Other"];
 
 export function EntitiesTreemap({
   children,
@@ -87,6 +72,10 @@ export function EntitiesTreemap({
     {},
   );
   const [showRevenue, setShowRevenue] = useState(false);
+  // While the financing key is open or pointed at, tiles are colored by
+  // financing instrument instead of by group (see ColorKeyDisclosure).
+  const [fundingKeyActive, setFundingKeyActive] = useState(false);
+  const byFunding = showRevenue && fundingKeyActive;
   const [hiddenFunding, setHiddenFunding] = useState<FinancingInstrumentType[]>(
     [],
   );
@@ -366,7 +355,7 @@ export function EntitiesTreemap({
         return {
           key: group,
           label: style.label,
-          color: style.hexColor,
+          color: byFunding ? KEY_ACTIVE_GROUP_COLOR : style.hexColor,
           data: group,
           leaves: members
             .slice()
@@ -384,10 +373,20 @@ export function EntitiesTreemap({
                   ? `${entity.entity_long} (${entity.entity})`
                   : undefined,
               value: budgetData[entity.entity] ?? 0,
-              color: style.hexColor,
-              paleFill: style.textColor === "text-black",
-              textColor:
-                style.textColor === "text-black"
+              color: byFunding ? KEY_ACTIVE_GROUP_COLOR : style.hexColor,
+              paleFill: !byFunding && style.textColor === "text-black",
+              textColor: byFunding
+                ? keyLabelColor(
+                    // The label sits on the last drawn segment (the
+                    // first in FINANCING_INSTRUMENT_ORDER).
+                    FINANCING_INSTRUMENT_ORDER.find(
+                      (type) =>
+                        !hiddenFunding.includes(type) &&
+                        (revenueData[entity.entity]?.by_type[type] ?? 0) > 0,
+                    ),
+                    LIGHT_FINANCING_INSTRUMENTS,
+                  )
+                : style.textColor === "text-black"
                   ? "var(--color-un-black)"
                   : "var(--color-un-white)",
               data: entity,
@@ -399,11 +398,11 @@ export function EntitiesTreemap({
                       key: type,
                       label: type,
                       value: revenueData[entity.entity]?.by_type[type] ?? 0,
-                      color: fundingSegmentColor(
-                        style.hexColor ?? "var(--color-un-blue)",
-                        type,
-                        style.textColor === "text-black",
-                      ),
+                      // By default the tile keeps its group hue; the split
+                      // shows only while the financing key is active.
+                      color: byFunding
+                        ? getFinancingInstrumentColor(type)
+                        : (style.hexColor ?? "var(--color-un-blue)"),
                       data: type,
                     }))
                     .filter((segment) => segment.value > 0)
@@ -419,6 +418,7 @@ export function EntitiesTreemap({
     revenueData,
     showRevenue,
     hiddenFunding,
+    byFunding,
   ]);
 
   if (loading) {
@@ -426,7 +426,7 @@ export function EntitiesTreemap({
       <div>
         {overviewControl}
         <div
-          className={`flex w-full items-center justify-center bg-gray-100 ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
+          className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
           <p className="text-lg text-gray-500">Loading entities...</p>
         </div>
@@ -447,6 +447,10 @@ export function EntitiesTreemap({
           minBandHeight: 28,
           rowGap: 3,
         }}
+        // Site-wide controls (pilot): Chart / List is a small icon toggle at
+        // the very left, then the measures as segmented controls; filters
+        // sit one row below.
+        viewControlPlacement="start"
         secondaryControls={
           <div
             className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-500 motion-safe:ease-in-out ${showRevenue ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"}`}
@@ -454,30 +458,33 @@ export function EntitiesTreemap({
             inert={!showRevenue}
           >
             <div className="min-h-0 overflow-hidden">
-              <div className="flex flex-wrap gap-2 pt-3">
-                {FINANCING_INSTRUMENT_ORDER.filter(
+              <ColorKeyDisclosure
+                className="pt-3"
+                title="Financing instruments"
+                showLabel="Color by financing instrument"
+                hideLabel="Back to organization groups"
+                note="Organizations are colored by financing instrument while this key is open. Close it to color them by their group in the UN System Chart again."
+                onActiveChange={setFundingKeyActive}
+                items={FINANCING_INSTRUMENT_ORDER.filter(
                   (type) =>
                     type !== "Unresolved" ||
                     Object.values(revenueData).some(
                       (value) => "Unresolved" in value.by_type,
                     ),
-                ).map((type) => (
-                  <FinancingInstrumentLabel
-                    neutral
-                    key={type}
-                    type={type}
-                    variant="pill"
-                    selected={!hiddenFunding.includes(type)}
-                    onToggle={() =>
-                      setHiddenFunding((current) =>
-                        current.includes(type)
-                          ? current.filter((item) => item !== type)
-                          : [...current, type],
-                      )
-                    }
-                  />
-                ))}
-              </div>
+                ).map((type) => ({
+                  key: type,
+                  label: getFinancingInstrumentLabel(type),
+                  explanation: FINANCING_INSTRUMENT_TOOLTIPS[type],
+                  color: getFinancingInstrumentColor(type),
+                  selected: !hiddenFunding.includes(type),
+                  onToggle: () =>
+                    setHiddenFunding((current) =>
+                      current.includes(type)
+                        ? current.filter((item) => item !== type)
+                        : [...current, type],
+                    ),
+                }))}
+              />
             </div>
           </div>
         }
@@ -553,11 +560,11 @@ export function EntitiesTreemap({
         ]}
         totalLabel="Total"
         showLeafValues
+        plotClassName={BIG_CHART_HEIGHT_CLASS}
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         selectedId={active && selectedEntity ? selectedEntity.entity : null}
         zoomPath={zoomPath}
         onZoomPathChange={onZoomPathChange}
-        plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         formatValue={formatBudget}
         formatAccessibleValue={accessibleBudget}
         emptyContent={

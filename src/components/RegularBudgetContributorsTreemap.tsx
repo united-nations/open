@@ -4,7 +4,10 @@ import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
-import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import {
+  BIG_CHART_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { SectionHeading } from "@/components/ContentHeading";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
@@ -323,7 +326,7 @@ export function RegularBudgetContributorsTreemap() {
               consolidateSmallRows: false,
               leafGap: 2,
             }}
-            plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+            plotClassName={BIG_CHART_HEIGHT_CLASS}
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
             selectedId={activeName}
             formatValue={(value) => formatCurrency(value)}
@@ -341,7 +344,7 @@ export function RegularBudgetContributorsTreemap() {
       )}
 
       {hasYear && loading && (
-        <div className="flex h-[560px] items-center justify-center bg-gray-100 sm:h-[680px] lg:h-[780px]">
+        <div className="flex h-[650px] items-center justify-center bg-gray-100">
           <p className="text-sm text-gray-500">
             Loading regular-budget assessments...
           </p>

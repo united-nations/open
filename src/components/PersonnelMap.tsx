@@ -13,7 +13,7 @@ import {
 } from "@/components/FinancialBubbleMap";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
 import { RegionFilter } from "@/components/RegionFilter";
@@ -60,7 +60,7 @@ export function PersonnelMap({
   // The panel lives in LocationStaffMap; the URL says which country is open.
   const [linkKind, linkKey] = usePanelHashValue("personnel")?.split("|") ?? [];
   const selectedIso3 = linkKind === "duty" ? linkKey : null;
-  const emptyHeight = view === "chart" ? SYSTEM_TREEMAP_HEIGHT_CLASS : "h-80";
+  const emptyHeight = view === "chart" ? BIG_CHART_HEIGHT_CLASS : "h-80";
   const allCountries = useMemo(() => {
     const grouped = new Map<
       string,
@@ -218,7 +218,7 @@ export function PersonnelMap({
               };
             })}
             totalLabel="Staff"
-            plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+            plotClassName={BIG_CHART_HEIGHT_CLASS}
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
             selectedId={selectedIso3}
             showLeafValues

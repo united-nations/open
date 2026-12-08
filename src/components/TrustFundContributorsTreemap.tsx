@@ -2,7 +2,10 @@
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
-import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import {
+  BIG_CHART_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
@@ -292,7 +295,7 @@ export function TrustFundContributorsTreemap() {
             ]}
             totalLabel="Total"
             showLeafValues
-            plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+            plotClassName={BIG_CHART_HEIGHT_CLASS}
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
             selectedId={openName}
             formatValue={(value) => currency(value)}
@@ -307,7 +310,7 @@ export function TrustFundContributorsTreemap() {
       )}
 
       {!current && !error && (
-        <div className="flex h-[560px] items-center justify-center bg-gray-100 text-sm text-gray-500">
+        <div className="flex h-[650px] items-center justify-center bg-gray-100 text-sm text-gray-500">
           Loading trust-fund contributions…
         </div>
       )}

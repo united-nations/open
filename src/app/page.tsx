@@ -3,7 +3,7 @@ import { PublicTeaser } from "@/components/PublicTeaser";
 import type { Metadata } from "next";
 import { PageBody } from "@/components/PageBody";
 import { ResourceLink } from "@/components/ResourceLink";
-import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
+import { SectionHeading } from "@/components/ContentHeading";
 import { PortalHome } from "@/components/home/PortalHome";
 
 export const metadata: Metadata = {
@@ -18,9 +18,9 @@ export default function HomePage() {
       {FEATURES.portal ? <PortalHome /> : <PublicTeaser />}
       <PageBody className="pt-0 md:pb-16">
         <section aria-labelledby="further-resources">
-          <HomeSectionHeading id="further-resources">
-            Further Resources
-          </HomeSectionHeading>
+          <SectionHeading id="further-resources">
+            More UN resources
+          </SectionHeading>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <ResourceLink
               title="CEB Financial Statistics"

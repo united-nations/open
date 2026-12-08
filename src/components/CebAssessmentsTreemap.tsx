@@ -8,7 +8,7 @@ import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { YearNotice } from "@/components/YearNotice";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { navigateToSidebar, usePanelHashValue } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
@@ -242,7 +242,7 @@ export function CebAssessmentsTreemap() {
         selectedId={selectedId}
         // Reverse decorative fills only; keep tooltips in measure order. The
         // fractional assessment outline follows the fill up from the bottom.
-        plotClassName={`${SYSTEM_TREEMAP_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}
+        plotClassName={`${BIG_CHART_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}
         totalLabel={measures.assessed.label}
         controls={
           organizationView ? undefined : (

@@ -137,6 +137,7 @@ export function SystemFlows() {
               entity.entity,
               {
                 category,
+                categoryLabel: getSystemGroupingStyle(category).label,
                 label: entity.entity_long || entity.entity,
                 color: getSystemGroupingStyle(category).hexColor || "#6b7280",
               },

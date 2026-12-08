@@ -1,6 +1,6 @@
 "use client";
 import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -174,7 +174,7 @@ export function CountryTreemap({
         rowOrder: "value-desc",
         consolidateSmallRows: true,
       }}
-      plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+      plotClassName={BIG_CHART_HEIGHT_CLASS}
       formatValue={formatBudget}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       selectedId={selectedIso3}

@@ -7,7 +7,7 @@ import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
 import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
 import {
@@ -96,7 +96,7 @@ export function PooledFundsTreemap({
         }))}
       showRowLabels
       showLeafValues
-      plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+      plotClassName={BIG_CHART_HEIGHT_CLASS}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       selectedId={fundLink}
       totalLabel={definition.totalLabel}

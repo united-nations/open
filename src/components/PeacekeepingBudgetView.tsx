@@ -1,5 +1,8 @@
 "use client";
-import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import {
+  BIG_CHART_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { missionLocationLabel } from "@/lib/missionLocations";
@@ -389,7 +392,7 @@ function MissionCostClassTreemap({
         hideList
         rows={treemapRows}
         totalLabel="Total"
-        plotClassName="h-[34rem] sm:h-[42rem] lg:h-[48rem]"
+        plotClassName={BIG_CHART_HEIGHT_CLASS}
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         formatValue={(value) => formatBudget(value)}
         formatAccessibleValue={(value) => formatBudget(value)}

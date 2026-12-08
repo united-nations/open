@@ -1,7 +1,16 @@
+/* Labels are one step below body text: 12px names, 11px values. */
 .diagram svg[role="group"] g[role="button"] > text {
-  font-size: calc(var(--text-xs) * var(--label-scale, 1));
+  font-size: calc(0.6875rem * var(--label-scale, 1));
 }
 
 .diagram svg[role="group"] g[role="button"] > text:first-of-type {
-  font-size: calc(var(--text-sm) * var(--label-scale, 1));
+  font-size: calc(var(--text-xs) * var(--label-scale, 1));
+}
+
+/* Labels can sit on a ribbon: a white halo keeps them readable. */
+.diagram svg[role="group"] g[role="button"] > text {
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }

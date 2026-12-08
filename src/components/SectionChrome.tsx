@@ -16,8 +16,12 @@ export function SectionChrome({
   return (
     <>
       <SectionSubnav items={items} label={navLabel} />
-      {children}
-      {showDisclaimer && <ChartDataDisclaimer />}
+      {/* One flex column, so that the page disclaimer (`order-last`, see
+          PageFaq) sits at the very bottom, below Related pages. */}
+      <div className="flex flex-col">
+        {children}
+        {showDisclaimer && <ChartDataDisclaimer />}
+      </div>
     </>
   );
 }

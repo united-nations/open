@@ -174,12 +174,18 @@ export const BUDGET_FUNDING_SOURCES = secretariatTaxonomies.funding_sources
   .toSorted((a, b) => a.order - b.order)
   .map(({ key }) => key) as BudgetFundingSource[];
 
-/** Funding-source shades used within a budget unit's base colour. */
+/** Funding-source shades used within a budget unit's base color. */
 export const FUNDING_SHADE_OPACITY: Record<BudgetFundingSource, number> = {
   regular_budget: 1,
   other_assessed: 1,
   extrabudgetary: 0.85,
 };
+
+/** The fill of one funding source within a budget unit's base color. */
+export function fundingShade(color: string, source: BudgetFundingSource) {
+  const opacity = FUNDING_SHADE_OPACITY[source] ?? 0.35;
+  return `color-mix(in srgb, ${color} ${Math.round(opacity * 100)}%, white)`;
+}
 
 const fundingSourceVisuals: Record<BudgetFundingSource, string> = {
   regular_budget: "bg-open-funding-assessed",

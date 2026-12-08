@@ -7,7 +7,7 @@ import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import type { LocationView } from "@/components/LocationViewControl";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 
 import { GeographicSidebar } from "./GeographicSidebar";
 import {
@@ -108,7 +108,7 @@ export function CountryMap({
   const [errorYear, setErrorYear] = useState<number | null>(null);
   const showMap = view === "map";
   const mapHeight = useViewportMapHeight(650);
-  const emptyHeight = view === "chart" ? SYSTEM_TREEMAP_HEIGHT_CLASS : "h-80";
+  const emptyHeight = view === "chart" ? BIG_CHART_HEIGHT_CLASS : "h-80";
   const emptyStyle = showMap ? { height: mapHeight } : undefined;
   const loadError = errorYear === selectedYear;
   const countryData = useMemo(

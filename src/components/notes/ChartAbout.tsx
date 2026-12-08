@@ -179,7 +179,13 @@ export function ChartAbout({
           </p>
         </PopoverContent>
       </Popover>
-      {term && <span className="text-xs text-gray-600">{term.definition}</span>}
+      {/* The popover leads with the same definition; on narrow screens the
+          chip alone keeps the control row short. */}
+      {term && (
+        <span className="hidden text-xs text-gray-600 sm:inline">
+          {term.definition}
+        </span>
+      )}
     </span>
   );
 }

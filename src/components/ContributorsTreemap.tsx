@@ -4,7 +4,7 @@ import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
 import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
@@ -552,7 +552,7 @@ export function ContributorsTreemap() {
                 ? "Total revenue"
                 : "Selected revenue"
             }
-            plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+            plotClassName={BIG_CHART_HEIGHT_CLASS}
             showLeafValues
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
             selectedId={
@@ -579,7 +579,7 @@ export function ContributorsTreemap() {
 
       {loading && contributors.length === 0 && (
         <div
-          className={`flex w-full items-center justify-center bg-gray-100 ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
+          className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
           <p className="text-lg text-gray-500">Loading contributors...</p>
         </div>
@@ -587,7 +587,7 @@ export function ContributorsTreemap() {
 
       {hasYearData && !loading && contributors.length === 0 && (
         <div
-          className={`flex w-full items-center justify-center bg-gray-100 ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
+          className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
           <p className="text-lg text-gray-500">No revenue data available</p>
         </div>

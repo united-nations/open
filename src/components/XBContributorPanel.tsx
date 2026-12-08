@@ -22,6 +22,7 @@ import type {
   XBContributorSeries,
   BudgetNodeSource,
 } from "@/types";
+import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 
 const UNODC_MEASURE_NOTE =
   "Pledged contributions, rather than money received or spent.";
@@ -373,7 +374,7 @@ export function XBContributorPanel({
               totalLabel="Listed amounts"
               showRowLabels={false}
               showLeafValues
-              plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+              plotClassName={BIG_CHART_HEIGHT_CLASS}
               formatValue={formatBudget}
               rows={[
                 {

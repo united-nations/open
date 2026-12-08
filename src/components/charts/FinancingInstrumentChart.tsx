@@ -574,9 +574,7 @@ export function FinancingInstrumentChart({
                 <th>Year</th>
                 {visibleSeries.map((item) => (
                   <th key={item.key}>
-                    {item.key === "Unresolved"
-                      ? getFinancingInstrumentLabel(item.key)
-                      : item.label}
+                    {getFinancingInstrumentLabel(item.label)}
                   </th>
                 ))}
                 <th>Total{tooltipSources && " (sum of displayed series)"}</th>

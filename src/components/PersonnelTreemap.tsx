@@ -5,7 +5,7 @@ import {
   type GroupedTreemapRow,
 } from "@un-eosg/ui/components/grouped-treemap";
 import {
-  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
 import {
@@ -133,9 +133,13 @@ export function PersonnelTreemap({
       id="personnel-organizations"
     >
       <GroupedTreemap<string, string, PersonnelTile>
+        // Site-wide controls (pilot): Chart / List is a small icon toggle at
+        // the very left, then the measures as segmented controls; filters
+        // sit one row below.
+        viewControlPlacement="start"
         leadingControls={controls}
         rows={rows}
-        plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+        plotClassName={BIG_CHART_HEIGHT_CLASS}
         layout={{ rowGap: 0, subgroupGap: 0, leafGap: 0 }}
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         selectedId={selectedId}

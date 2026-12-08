@@ -23,7 +23,10 @@ import {
   treemapTileFillInteractionClassName,
   treemapTileInteractionClassName,
 } from "@un-eosg/ui/components/treemap-tile-interaction";
-import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import {
+  BIG_CHART_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
@@ -44,7 +47,13 @@ import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list
 // Data: public/data/budget-*.json. Python/11 writes the audited trees and
 // python/12 writes the programme-budget-data trees. Both use one node contract.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   GroupedTreemap,
   type GroupedTreemapLeaf,
@@ -82,6 +91,9 @@ import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { YearNotice } from "@/components/YearNotice";
 import { StageNotice } from "@/components/StageNotice";
+import { GroupBySelect } from "@/components/GroupBySelect";
+import { fundingSources } from "@un-eosg/ui/funding-sources";
+import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
 import { useYearRanges } from "@/lib/useYearRanges";
 import {
   peacekeepingCalendarYear,
@@ -103,6 +115,7 @@ import {
   fiscalYearLabel,
   FUNDING_SHADE_OPACITY,
   FUNDING_SOURCES,
+  fundingShade,
   unitExplanation,
   type BudgetFundingSource,
   type PpbGrouping,
@@ -200,6 +213,49 @@ type SharedBudgetRow = GroupedTreemapRow<
   BudgetFundingSource
 >;
 
+/**
+ * Programme budget: by default every tile keeps the hue of its budget part,
+ * also under its funding split. While the funding-source key is active, all
+ * parts turn neutral and each segment takes its funding-source color (see
+ * ColorKeyDisclosure).
+ */
+function colorForFundingKey(
+  row: SharedBudgetRow,
+  active: boolean,
+): SharedBudgetRow {
+  const leaf = (
+    item: GroupedTreemapLeaf<SharedBudgetLeafData, BudgetFundingSource>,
+  ) => {
+    const hue = item.color ?? row.color ?? KEY_ACTIVE_GROUP_COLOR;
+    return {
+      ...item,
+      color: active ? KEY_ACTIVE_GROUP_COLOR : hue,
+      // The label sits on the last drawn segment.
+      textColor: active
+        ? keyLabelColor(
+            item.segments?.findLast((segment) => segment.value > 0)?.key,
+            ["extrabudgetary"],
+          )
+        : item.textColor,
+      segments: item.segments?.map((segment) => ({
+        ...segment,
+        color: active
+          ? fundingSources[segment.key as BudgetFundingSource].color
+          : hue,
+      })),
+    };
+  };
+  return {
+    ...row,
+    color: active ? KEY_ACTIVE_GROUP_COLOR : row.color,
+    leaves: row.leaves?.map(leaf),
+    subgroups: row.subgroups?.map((group) => ({
+      ...group,
+      leaves: group.leaves.map(leaf),
+    })),
+  };
+}
+
 const EMPTY_ENTITY_PROJECTION: EntityProjection = {
   nodes: [],
   sidebarNodes: [],
@@ -276,14 +332,6 @@ function remainderNode(
     isRemainder: true,
     note: "Published parent amount not assigned to the displayed lower-level source placements.",
   };
-}
-
-function sharedTreemapColor(
-  color: string,
-  source: BudgetFundingSource,
-): string {
-  const opacity = FUNDING_SHADE_OPACITY[source] ?? 0.35;
-  return `color-mix(in srgb, ${color} ${Math.round(opacity * 100)}%, white)`;
 }
 
 /**
@@ -767,6 +815,15 @@ interface BudgetTreemapProps {
   onPpbGroupingChange?: (grouping: PpbGrouping) => void;
   /** Programme budget: leave out the XB of the entities with separate budgets (s.17, 25, 26). */
   excludeSeparateBudgets?: boolean;
+  /** Filters of the chart, in one row below its toolbar. */
+  filterRow?: ReactNode;
+  /**
+   * Measure controls first in the toolbar (the budget stage). Also shown
+   * above a missing-year notice and while loading, so they stay reachable.
+   */
+  toolbarControls?: ReactNode;
+  /** Programme budget: color the tiles by funding source (key open or pointed at). */
+  fundingKeyActive?: boolean;
 }
 
 export function BudgetTreemap({
@@ -784,6 +841,9 @@ export function BudgetTreemap({
   ppbGrouping = "section",
   onPpbGroupingChange,
   excludeSeparateBudgets = false,
+  filterRow,
+  toolbarControls,
+  fundingKeyActive = false,
 }: BudgetTreemapProps) {
   const yearRanges = useYearRanges();
   const isAudited = dataset.startsWith("budget-audited-");
@@ -1634,7 +1694,7 @@ export function BudgetTreemap({
         label: fundingLabel(source),
         valueLabel: formatBudgetFunding(node, source),
         value,
-        color: sharedTreemapColor(color, source),
+        color: fundingShade(color, source),
         data: source,
       })),
       onActivate: () => openSidebar(sidebarNodeId),
@@ -2267,9 +2327,16 @@ export function BudgetTreemap({
     </div>
   );
 
+  const standaloneControls = toolbarControls && (
+    <div className="mb-4 flex flex-wrap items-center gap-3">
+      {toolbarControls}
+    </div>
+  );
+
   if (!hasYear) {
     return (
       <>
+        {standaloneControls}
         {missingNotice}
         {panel}
       </>
@@ -2283,6 +2350,7 @@ export function BudgetTreemap({
           pending={loadedRequest !== `${dataset}-${year}`}
           requestKey={`${dataset}-${year}`}
         />
+        {standaloneControls}
         {controls}
         <div
           className="flex w-full items-center justify-center bg-gray-50"
@@ -2340,7 +2408,7 @@ export function BudgetTreemap({
             <LegendLabel
               key={group.id}
               label={group.label}
-              color={sharedTreemapColor(
+              color={fundingShade(
                 TRUST_FUND_SOURCE_COLORS[group.id],
                 "extrabudgetary",
               )}
@@ -2369,20 +2437,21 @@ export function BudgetTreemap({
           setTrustFundGrouping(value === "entity" ? "entity" : "group")
         }
       />
-    ) : isAlignedPpb && onPpbGroupingChange ? (
-      <BinaryToggle
-        variant="segmented"
-        label="Budget grouping"
-        options={[
-          { value: "entity", label: "Entities" },
-          { value: "section", label: "Sections" },
-        ]}
-        value={ppbGrouping}
-        onValueChange={(value) =>
-          onPpbGroupingChange(value === "section" ? "section" : "entity")
-        }
-      />
     ) : undefined;
+    // Programme budget (pilot of the site-wide controls): grouping is a
+    // "Group by" dropdown first in the toolbar, filters are one row below
+    // it, and Chart / List is a small icon toggle at the very left.
+    const ppbGroupingControl =
+      isAlignedPpb && onPpbGroupingChange ? (
+        <GroupBySelect<PpbGrouping>
+          value={ppbGrouping}
+          options={[
+            { value: "entity", label: "Entities" },
+            { value: "section", label: "Sections" },
+          ]}
+          onChange={onPpbGroupingChange}
+        />
+      ) : undefined;
 
     return (
       <div className="relative w-full">
@@ -2427,14 +2496,24 @@ export function BudgetTreemap({
               </p>
             ) : undefined
           }
-          rows={sharedRows.map((row) => ({
-            ...row,
-            valueLabel: row.data ? formatBudgetNode(row.data) : row.valueLabel,
-            subgroups: row.subgroups?.map((group) => ({
-              ...group,
-              valueLabel: group.data ? formatBudgetNode(group.data) : undefined,
-            })),
-          }))}
+          rows={sharedRows
+            .map((row) =>
+              usesSharedProgrammeBudget
+                ? colorForFundingKey(row, fundingKeyActive)
+                : row,
+            )
+            .map((row) => ({
+              ...row,
+              valueLabel: row.data
+                ? formatBudgetNode(row.data)
+                : row.valueLabel,
+              subgroups: row.subgroups?.map((group) => ({
+                ...group,
+                valueLabel: group.data
+                  ? formatBudgetNode(group.data)
+                  : undefined,
+              })),
+            }))}
           additionalListItems={signedFundListItems}
           showRowLabels
           // Group labels sit above the tiles (row bands). Trust funds: largest
@@ -2456,15 +2535,21 @@ export function BudgetTreemap({
           }
           filterControls={reportingSourceFilters}
           searchAccessory={groupingControl}
+          leadingControls={
+            toolbarControls || ppbGroupingControl ? (
+              <>
+                {toolbarControls}
+                {ppbGroupingControl}
+              </>
+            ) : undefined
+          }
+          viewControlPlacement={isAlignedPpb ? "start" : "toolbar"}
+          secondaryControls={
+            filterRow ? <div className="mt-3">{filterRow}</div> : undefined
+          }
           summaries={sharedProgrammeSummaries}
           totalLabel="Total"
-          plotClassName={
-            // The shared heading sums gross leaf values; separate-entity labels
-            // already include the net total, so hide only that generated sum.
-            usesSharedTrustFundExpenses
-              ? "h-[620px] sm:h-[720px] lg:h-[820px]"
-              : "h-[720px] sm:h-[900px] lg:h-[1200px]"
-          }
+          plotClassName={BIG_CHART_HEIGHT_CLASS}
           showLeafValues
           formatValue={(value) => formatBudget(value)}
           formatAccessibleValue={(value) => formatBudget(value)}
