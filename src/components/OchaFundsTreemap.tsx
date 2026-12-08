@@ -1,11 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
-import {
-  BIG_CHART_HEIGHT_CLASS,
-  TREEMAP_ROW_BAND_HEIGHT,
-} from "@/components/charts/treemapSizing";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
+import { SHARED_FUND_BORDER } from "@/lib/pooledFundsOverlap";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_TYPES, OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
 import type { OchaAnnual, OchaIndex, OchaMetric } from "@/types/ocha";
@@ -17,7 +17,16 @@ export function OchaFundsTreemap({
   fundType,
   onFundType,
   onFund,
+  plotHeight,
+  sharedIds,
+  measureControl,
 }: {
+  /** The measure switch, first in the toolbar after the view toggle. */
+  measureControl?: ReactNode;
+  /** Plot height in pixels; the page scales it so areas compare. */
+  plotHeight: number;
+  /** Funds that the MPTF Office also reports. Their tiles get a marked border. */
+  sharedIds: ReadonlySet<string>;
   data: OchaIndex;
   annual: OchaAnnual;
   metric: OchaMetric;
@@ -25,6 +34,7 @@ export function OchaFundsTreemap({
   onFundType: (value: string) => void;
   onFund: (id: string) => void;
 }) {
+  const fundLink = usePanelHashValue("ocha-fund");
   const definition = OCHA_METRICS[metric];
   const matching = Object.entries(annual.funds)
     .map(([id, amounts]) => ({ ...data.funds[id], ...amounts }))
@@ -45,6 +55,13 @@ export function OchaFundsTreemap({
             label: fund.name,
             value: fund[metric]!,
             color: OCHA_TYPES[type].color,
+            ...(sharedIds.has(fund.id)
+              ? {
+                  ...SHARED_FUND_BORDER,
+                  accessibleDescription: "Also reported by the MPTF Office",
+                  listNote: "Also reported by the MPTF Office",
+                }
+              : {}),
             onActivate: () => onFund(fund.id),
           })),
       }))}
@@ -61,7 +78,12 @@ export function OchaFundsTreemap({
         }))}
       showRowLabels
       showLeafValues
-      plotClassName={BIG_CHART_HEIGHT_CLASS}
+      plotStyle={{ height: plotHeight }}
+      // Site-wide controls: Chart / List as a small icon toggle at the very
+      // left, then the measure; the fund-type filter sits one row below.
+      viewControlPlacement="start"
+      leadingControls={measureControl}
+      selectedId={fundLink}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       totalLabel={definition.label}
       summaries={[
@@ -75,18 +97,20 @@ export function OchaFundsTreemap({
       ]}
       formatValue={formatPooledAmount}
       formatAccessibleValue={formatPooledAmount}
-      searchAccessory={
-        <FinancialFlowColumnSelect
-          label="OCHA fund type"
-          value={fundType}
-          onChange={onFundType}
-          compact
-          options={[
-            { value: "all", label: "All fund types" },
-            { value: "CERF", label: "CERF" },
-            { value: "CBPF", label: "Country-based and regional funds" },
-          ]}
-        />
+      secondaryControls={
+        <div className="mt-3">
+          <FinancialFlowColumnSelect
+            label="OCHA fund type"
+            value={fundType}
+            onChange={onFundType}
+            compact
+            options={[
+              { value: "all", label: "All fund types" },
+              { value: "CERF", label: "CERF" },
+              { value: "CBPF", label: "Country-based and regional funds" },
+            ]}
+          />
+        </div>
       }
       emptyContent="No positive reported amounts match these filters. Use List to inspect other observations."
     />

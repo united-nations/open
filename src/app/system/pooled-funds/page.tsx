@@ -3,79 +3,61 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageBody } from "@/components/PageBody";
-import { PooledFundsLandingMethodologyLink } from "@/components/Methodology";
-import { PageHeading } from "@/components/PageHeading";
-import { PooledFundsLandingCharts } from "@/components/PooledFundsLandingCharts";
-import { RelatedDataPages } from "@/components/RelatedDataPages";
-import { SectionLinkCards } from "@/components/SectionLinkCards";
-import {
-  isRouteEnabled,
-  SYSTEM_MPTF_PATH,
-  SYSTEM_OCHA_FUNDS_PATH,
-  SYSTEM_POOLED_FUNDS_PATH,
-} from "@/lib/navigation";
-import { formatPooledAmount } from "@/lib/pooledFunds";
 import { formatPercent } from "@un-eosg/ui/format-budget";
+import { PageBody } from "@/components/PageBody";
+import { PageHeading } from "@/components/PageHeading";
+import { SectionHeading } from "@/components/ContentHeading";
+import { PooledFundsMethodologyLink } from "@/components/Methodology";
+import { PooledFundsView } from "@/components/PooledFundsView";
+import { CebFundRevenueChart } from "@/components/PooledFundsContextCharts";
+import { RelatedDataPages } from "@/components/RelatedDataPages";
+import { isRouteEnabled, SYSTEM_POOLED_FUNDS_PATH } from "@/lib/navigation";
+import { formatPooledAmount } from "@/lib/pooledFunds";
 import type { PooledFundsIndex, PooledFundsOverviewData } from "@/types";
 import type { OchaIndex } from "@/types/ocha";
 
 export const metadata: Metadata = {
   title: "UN Pooled Funds",
   description:
-    "Explore UN pooled funds through the Multi-Partner Trust Fund Office portfolio and OCHA's humanitarian pooled funds.",
+    "Compare the Multi-Partner Trust Fund Office portfolio with OCHA's humanitarian pooled funds, and see how UN organizations report revenue from funds.",
 };
 
-async function readIndex<T>(filename: string): Promise<T> {
+async function readData<T>(filename: string): Promise<T> {
   return JSON.parse(
     await readFile(path.join(process.cwd(), "public/data", filename), "utf8"),
   ) as T;
 }
 
-export default async function PooledFundsLandingPage() {
+function formatDate(iso: string) {
+  const date = iso.slice(0, 10);
+  return {
+    date,
+    label: new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${date}T00:00:00Z`)),
+  };
+}
+
+export default async function PooledFundsPage() {
   if (!isRouteEnabled(SYSTEM_POOLED_FUNDS_PATH)) notFound();
   const [mptf, ocha, overview] = await Promise.all([
-    readIndex<PooledFundsIndex>("pooled-funds.json"),
-    readIndex<OchaIndex>("ocha-funds.json"),
-    readIndex<PooledFundsOverviewData>("pooled-funds-overview.json"),
+    readData<PooledFundsIndex>("pooled-funds.json"),
+    readData<OchaIndex>("ocha-funds.json"),
+    readData<PooledFundsOverviewData>("pooled-funds-overview.json"),
   ]);
   const cebLatest = overview.ceb.at(-1);
-  const mptfLatest = mptf.annual.at(-1);
-  const ochaLatest = ocha.annual.at(-1);
-  if (!mptfLatest || !ochaLatest || !cebLatest)
-    throw new Error("Pooled fund indexes contain no annual totals");
-  const links = [
-    {
-      href: SYSTEM_MPTF_PATH,
-      label: "Multi-Partner Trust Fund Office",
-      detail: (
-        <>
-          <span className="font-semibold">
-            {formatPooledAmount(mptfLatest.totals.deposits)}
-          </span>{" "}
-          deposits in {mptfLatest.year}
-        </>
-      ),
-    },
-    {
-      href: SYSTEM_OCHA_FUNDS_PATH,
-      label: "OCHA humanitarian funds",
-      detail: (
-        <>
-          <span className="font-semibold">
-            {formatPooledAmount(ochaLatest.totals.paid)}
-          </span>{" "}
-          paid contributions in {ochaLatest.year}
-        </>
-      ),
-    },
-  ];
+  if (!cebLatest) throw new Error("Pooled funds overview has no CEB years");
+  const mptfUpdated = formatDate(mptf.meta.snapshotAt);
+  const ochaUpdated = formatDate(ocha.meta.snapshotAt);
   return (
     <>
       <PageHeading
         id="pooled-funds"
         title="How do pooled funds support joint action?"
-        description="Pooled funds combine resources from many contributors. A common governance body then allocates them to several UN organizations and partners. Explore two large portfolios of UN pooled funds and how they relate to the revenue of UN organizations."
+        description="Pooled funds combine money from many contributors. The fund’s governance then decides which organizations receive it. Compare two major pooled fund portfolios side by side: the Multi-Partner Trust Fund Office (MPTF Office) and OCHA’s humanitarian pooled funds."
         sources={
           <>
             Figures come from the{" "}
@@ -85,59 +67,64 @@ export default async function PooledFundsLandingPage() {
             >
               MPTF Office Gateway
             </a>{" "}
-            and the{" "}
+            (updated{" "}
+            <time dateTime={mptfUpdated.date}>{mptfUpdated.label}</time>) and
+            the{" "}
             <a
               href="https://pfdata.unocha.org/"
               className="underline underline-offset-2"
             >
               OCHA Pooled Funds Data Hub
-            </a>
-            .
+            </a>{" "}
+            (updated{" "}
+            <time dateTime={ochaUpdated.date}>{ochaUpdated.label}</time>).
           </>
         }
       />
       <PageBody>
-        <SectionLinkCards links={links} columns={2} />
-        <p className="mt-8 max-w-3xl">
-          In {cebLatest.year}, UN organizations reported{" "}
+        <PooledFundsView sharedFunds={overview.meta.sharedFunds} />
+      </PageBody>
+      <PageBody className="space-y-4">
+        <SectionHeading id="ceb-fund-revenue" anchor="ceb-fund-revenue">
+          How UN organizations report money from funds
+        </SectionHeading>
+        <p className="max-w-3xl">
+          The organizations that receive money from funds report it to the UN
+          System Chief Executives Board (CEB). Much of it is earmarked revenue
+          in three sub-types. In {cebLatest.year}, revenue from UN inter-agency
+          pooled funds was{" "}
           <span className="font-semibold">
             {formatPooledAmount(cebLatest.interAgencyPooled)}
-          </span>{" "}
-          in revenue from UN inter-agency pooled funds:{" "}
+          </span>
+          , or{" "}
           {formatPercent(
             (100 * cebLatest.interAgencyPooled) / cebLatest.earmarked,
           )}{" "}
-          of their earmarked revenue and{" "}
-          {formatPercent((100 * cebLatest.interAgencyPooled) / cebLatest.total)}{" "}
-          of their total revenue. Funds that other UN organizations administer
-          are not part of the two portfolios below.
+          of all earmarked revenue.
         </p>
-        <PooledFundsLandingCharts data={overview} />
-        <div className="mt-6 max-w-3xl space-y-2 text-sm text-gray-600">
-          <p>
-            The two portfolios overlap: until 2023 the Multi-Partner Trust Fund
-            Office administered six of OCHA’s country-based pooled funds
-            (Afghanistan, Central African Republic, Democratic Republic of the
-            Congo, Somalia, South Sudan and Sudan). Both sources report deposits
-            to these funds. Their portfolio totals must not be added together.
-          </p>
-          <p>
-            CEB figures show revenue as the receiving organizations report it,
-            including transfers from both portfolios and from funds that other
-            UN organizations administer. They are not contributions, and
-            transfers between UN organizations are not netted out. CEB reports
-            these fund types from 2018. ITC did not report for 2025. Read the{" "}
-            <Link
-              href="/about/#pooled-funds-methodology"
-              className="underline underline-offset-2"
-            >
-              pooled funds methodology
-            </Link>
-            .
-          </p>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="min-w-0">
+            <CebFundRevenueChart data={overview} />
+          </div>
         </div>
+        <p className="max-w-3xl text-sm text-gray-600">
+          These figures are revenue of the receiving organizations, not money
+          paid into the funds. They include money from the two portfolios above,
+          from thematic funds of single UN organizations and from funds outside
+          the UN. Transfers between UN organizations are not netted out. Thus
+          they do not add up to, and must not be added to, the portfolio
+          figures. CEB reports these types from 2018. ITC did not report for
+          2025. Read the{" "}
+          <Link
+            href="/about/#pooled-funds-methodology"
+            className="underline underline-offset-2"
+          >
+            pooled funds methodology
+          </Link>
+          .
+        </p>
       </PageBody>
-      <PooledFundsLandingMethodologyLink />
+      <PooledFundsMethodologyLink />
       <RelatedDataPages page={SYSTEM_POOLED_FUNDS_PATH} />
     </>
   );

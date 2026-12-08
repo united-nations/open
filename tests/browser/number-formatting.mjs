@@ -59,7 +59,7 @@ try {
     "/system/locations/",
     "/system/functions/",
     "/system/goals/",
-    ...(flags.pooledFunds ? ["/system/pooled-funds/mptf/"] : []),
+    ...(flags.pooledFunds ? ["/system/pooled-funds/"] : []),
     "/secretariat/",
     ...(flags.programmeBudget
       ? [

@@ -70,7 +70,7 @@ export function OchaFundsSidebar({
           <>
             <PanelYearSelector years={data.meta.years} />
             <SidebarControls
-              shareHash={`fund=${encodeURIComponent(fundId)}`}
+              shareHash={`ocha-fund=${encodeURIComponent(fundId)}`}
               onClose={onClose}
               closeLabel="Close OCHA fund details"
             />

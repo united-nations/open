@@ -111,7 +111,7 @@ if (flags.portal) {
 
     if (flags.pooledFunds) {
       await page.goto(
-        `${portalUrl}/system/pooled-funds/mptf/?year=2024#fund=PB000`,
+        `${portalUrl}/system/pooled-funds/?year=2024#mptf-fund=PB000`,
         {
           waitUntil: "networkidle",
         },

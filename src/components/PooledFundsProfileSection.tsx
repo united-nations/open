@@ -78,7 +78,7 @@ export function PooledFundsProfileSection({
               </p>
               <Link
                 className="text-sm text-un-blue underline"
-                href="/system/pooled-funds/mptf/"
+                href="/system/pooled-funds/"
               >
                 Explore available years
               </Link>
@@ -191,7 +191,7 @@ function MptfFundsProfile({
       <div className="space-y-1">
         <Link
           className="inline-flex min-h-10 items-center text-sm text-un-blue underline"
-          href={`/system/pooled-funds/mptf/?year=${year}`}
+          href={`/system/pooled-funds/?year=${year}`}
         >
           Explore pooled funds
         </Link>

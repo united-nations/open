@@ -62,7 +62,7 @@ export function formatPooledAmount(amount: number | null | undefined) {
   return amount == null ? "Not reported" : formatBudget(amount);
 }
 export function pooledFundHref(id: string, year: number) {
-  return `/system/pooled-funds/mptf/?year=${year}#fund=${encodeURIComponent(id)}`;
+  return `/system/pooled-funds/?year=${year}#mptf-fund=${encodeURIComponent(id)}`;
 }
 
 /** A missing input keeps the aggregate unknown; a reported zero stays zero. */
@@ -73,3 +73,28 @@ export function sumPooledAmounts(
     ? null
     : values.reduce<number>((sum, value) => sum + (value ?? 0), 0);
 }
+
+/** CEB earmarked revenue sub-types (R03A–C) that come from funds. */
+export const CEB_FUND_TYPES = [
+  {
+    key: "interAgencyPooled",
+    label: "UN inter-agency pooled funds",
+    color: "#009edb",
+    tooltip:
+      "Funds that combine contributions for several UN organizations, such as many funds of the MPTF Office and OCHA. CEB code R03A.",
+  },
+  {
+    key: "singleAgencyThematic",
+    label: "Single-agency thematic funds",
+    color: "#2d6a7e",
+    tooltip:
+      "Flexible funds of one UN organization for a broad theme, such as UNICEF Humanitarian Action or UNFPA Supplies. CEB code R03B.",
+  },
+  {
+    key: "globalVertical",
+    label: "Global vertical funds",
+    color: "#72bf44",
+    tooltip:
+      "Large international funds outside the UN for one issue, such as Gavi, the Global Fund, the Global Environment Facility and the Global Partnership for Education. CEB code R03C.",
+  },
+] as const;

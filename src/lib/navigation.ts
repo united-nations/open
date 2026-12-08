@@ -15,14 +15,6 @@ export const SYSTEM_CONTRIBUTOR_NAV = [
 ] as const satisfies readonly SectionNavItem[];
 
 export const SYSTEM_POOLED_FUNDS_PATH = "/system/pooled-funds";
-export const SYSTEM_MPTF_PATH = `${SYSTEM_POOLED_FUNDS_PATH}/mptf`;
-export const SYSTEM_OCHA_FUNDS_PATH = `${SYSTEM_POOLED_FUNDS_PATH}/ocha`;
-export const SYSTEM_POOLED_FUNDS_NAV = [
-  { href: SYSTEM_POOLED_FUNDS_PATH, label: "Overview" },
-  { href: SYSTEM_MPTF_PATH, label: "MPTF Office" },
-  { href: SYSTEM_OCHA_FUNDS_PATH, label: "OCHA humanitarian funds" },
-] as const satisfies readonly SectionNavItem[];
-
 export const ABOUT_NAV = [
   { href: "/about", label: "Methodology" },
   { href: "/about/faq", label: "Questions and answers" },
@@ -42,11 +34,7 @@ export const SYSTEM_NAV = [
   { href: "/system/locations", label: "Locations" },
   { href: "/system/functions", label: "Functions" },
   { href: "/system/goals", label: "Goals" },
-  {
-    href: SYSTEM_POOLED_FUNDS_PATH,
-    label: "Pooled Funds",
-    aliases: [SYSTEM_MPTF_PATH, SYSTEM_OCHA_FUNDS_PATH],
-  },
+  { href: SYSTEM_POOLED_FUNDS_PATH, label: "Pooled Funds" },
 ] as const satisfies readonly SectionNavItem[];
 
 export const SECRETARIAT_NAV = [

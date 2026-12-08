@@ -55,9 +55,10 @@ const PAGE_YEARS: Record<string, PageYears> = {
   ),
   "/system/functions": calendar(manifest.entitySpending.years),
   "/system/goals": calendar(manifest.sdgExpenses.years),
-  "/system/pooled-funds": calendar(manifest.pooledFunds.years),
-  "/system/pooled-funds/mptf": calendar(manifest.pooledFunds.years),
-  "/system/pooled-funds/ocha": calendar(manifest.ochaFunds.years),
+  "/system/pooled-funds": calendar(
+    manifest.pooledFunds.years,
+    manifest.ochaFunds.years,
+  ),
   "/secretariat": calendar(manifest.secretariatOverview.years),
   "/secretariat/programme-budget": budget("calendar", {
     expenditure: manifest.budgetPpb.years,

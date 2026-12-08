@@ -101,7 +101,7 @@ export function OchaFundsProfileSection({
       <div className="space-y-1">
         <Link
           className="inline-flex min-h-10 items-center text-sm text-un-blue underline"
-          href={`/system/pooled-funds/ocha/?year=${year}`}
+          href={`/system/pooled-funds/?year=${year}`}
         >
           Explore OCHA pooled funds
         </Link>

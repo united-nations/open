@@ -15,8 +15,8 @@ test("pooled amounts preserve missing, zero and signed adjustments", () => {
 test("pooled fund links preserve exact fund and selected year", () => {
   const href = pooledFundHref("PB000", 2023);
   const url = new URL(href, "https://example.org");
-  assert.equal(url.pathname, "/system/pooled-funds/mptf/");
+  assert.equal(url.pathname, "/system/pooled-funds/");
   assert.equal(url.searchParams.get("year"), "2023");
   // The year is in the query only; the hash names the fund.
-  assert.equal(url.hash, "#fund=PB000");
+  assert.equal(url.hash, "#mptf-fund=PB000");
 });

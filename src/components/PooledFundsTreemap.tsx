@@ -1,4 +1,6 @@
 "use client";
+
+import type { ReactNode } from "react";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { pooledFundsAggregate } from "@/lib/sources/pooledSrc";
@@ -6,10 +8,8 @@ import { pooledFundsAggregate } from "@/lib/sources/pooledSrc";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
-import {
-  BIG_CHART_HEIGHT_CLASS,
-  TREEMAP_ROW_BAND_HEIGHT,
-} from "@/components/charts/treemapSizing";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
+import { SHARED_FUND_BORDER } from "@/lib/pooledFundsOverlap";
 import {
   formatPooledAmount,
   pooledFundColor,
@@ -28,7 +28,16 @@ export function PooledFundsTreemap({
   typology,
   onTypology,
   onFund,
+  plotHeight,
+  sharedIds,
+  measureControl,
 }: {
+  /** The measure switch, first in the toolbar after the view toggle. */
+  measureControl?: ReactNode;
+  /** Plot height in pixels; the page scales it so areas compare. */
+  plotHeight: number;
+  /** Funds that OCHA also reports. Their tiles get a marked border. */
+  sharedIds: ReadonlySet<string>;
   data: PooledFundsIndex;
   annual: PooledFundYearSummary;
   metric: PooledFundMetric;
@@ -37,7 +46,7 @@ export function PooledFundsTreemap({
   onFund: (id: string) => void;
 }) {
   // The panel lives in PooledFundsOverview; the URL says which fund is open.
-  const fundLink = usePanelHashValue("fund");
+  const fundLink = usePanelHashValue("mptf-fund");
   const definition = POOLED_FUND_METRICS[metric];
   const types = [
     ...new Set(
@@ -80,6 +89,13 @@ export function PooledFundsTreemap({
             label: fund.name,
             value: fund[metric]!,
             color: pooledFundColor(category),
+            ...(sharedIds.has(fund.id)
+              ? {
+                  ...SHARED_FUND_BORDER,
+                  accessibleDescription: "Also reported by OCHA",
+                  listNote: "Also reported by OCHA",
+                }
+              : {}),
             onActivate: () => onFund(fund.id),
           })),
       }))}
@@ -96,7 +112,11 @@ export function PooledFundsTreemap({
         }))}
       showRowLabels
       showLeafValues
-      plotClassName={BIG_CHART_HEIGHT_CLASS}
+      plotStyle={{ height: plotHeight }}
+      // Site-wide controls: Chart / List as a small icon toggle at the very
+      // left, then the measure; the fund-type filter sits one row below.
+      viewControlPlacement="start"
+      leadingControls={measureControl}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       selectedId={fundLink}
       totalLabel={definition.totalLabel}
@@ -137,27 +157,29 @@ export function PooledFundsTreemap({
       ]}
       formatValue={formatPooledAmount}
       formatAccessibleValue={formatPooledAmount}
-      searchAccessory={
-        <div role="group" aria-label="Fund typology">
-          <FinancialFlowColumnSelect
-            label="Fund typology"
-            value={typology}
-            onChange={onTypology}
-            compact
-            contentClassName="w-72 max-w-[calc(100vw-2rem)]"
-            options={[
-              { value: "all", label: "All fund types" },
-              ...(typology !== "all" && !types.includes(typology)
-                ? [
-                    {
-                      value: typology,
-                      label: `${typology} (unavailable in ${annual.year})`,
-                    },
-                  ]
-                : []),
-              ...types.map((type) => ({ value: type, label: type })),
-            ]}
-          />
+      secondaryControls={
+        <div className="mt-3">
+          <div role="group" aria-label="Fund typology">
+            <FinancialFlowColumnSelect
+              label="Fund typology"
+              value={typology}
+              onChange={onTypology}
+              compact
+              contentClassName="w-72 max-w-[calc(100vw-2rem)]"
+              options={[
+                { value: "all", label: "All fund types" },
+                ...(typology !== "all" && !types.includes(typology)
+                  ? [
+                      {
+                        value: typology,
+                        label: `${typology} (unavailable in ${annual.year})`,
+                      },
+                    ]
+                  : []),
+                ...types.map((type) => ({ value: type, label: type })),
+              ]}
+            />
+          </div>
         </div>
       }
       emptyContent="No positive reported amounts match these filters. Use List to inspect other observations."

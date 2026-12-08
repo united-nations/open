@@ -32,6 +32,15 @@ SOURCE_METRICS = {"grossDeposits": "DEPOSIT", "commitments": "COMMITMENT", "netT
 FEEDER_TYPE = "MULTILATERAL_FEEDER_FUND"
 
 
+# Reviewed display corrections of literal source fund names: spelling of
+# Member State names, capitals and punctuation only. Fund codes stay as sourced.
+FUND_DISPLAY_NAMES = {
+    "FUND - DIRECT COST BUDGETS": "Fund – Direct Cost Budgets",
+    "JP Timor Leste LGSP": "JP Timor-Leste LGSP",
+    "JP Timor Leste INFUSE": "JP Timor-Leste INFUSE",
+    "Promoting women and girls’ leadership in the socio-economic and health response to COVID-19 in Tunisia.": "Promoting women and girls’ leadership in the socio-economic and health response to COVID-19 in Tunisia",
+}
+
 def amount(value):
     if value is None or str(value).strip() == "":
         return None
@@ -93,6 +102,7 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
             # '-' is the literal source placeholder, never a fabricated fund code.
             fund = funds.setdefault(code, {"contributors": [], "organizations": [], "countries": []})
             name = row.get("FUND_header") or row.get("FUND")
+            name = FUND_DISPLAY_NAMES.get(name.strip(), name.strip()) if name else name
             meta = registry.setdefault(code, {"id": code, "name": name or "Unidentified in MPTF source", "category": "Not specified", "typology": "Not specified", "scope": "Not specified"})
             if name:
                 meta["name"] = name

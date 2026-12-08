@@ -13,10 +13,6 @@ export const LINK_DESCRIPTIONS: Record<string, string> = {
   "/system/goals": "Expenditure across the 17 Sustainable Development Goals.",
   "/system/pooled-funds":
     "Contributors and recipients across the Multi-Partner Trust Fund Office and OCHA portfolios.",
-  "/system/pooled-funds/mptf":
-    "Multi-partner trust funds and joint programmes administered by the Multi-Partner Trust Fund Office.",
-  "/system/pooled-funds/ocha":
-    "The Central Emergency Response Fund and OCHA’s country-based and regional humanitarian pooled funds.",
   "/secretariat": "Overview of Secretariat expenditure across funding sources.",
   "/secretariat/programme-budget":
     "Allocations and expenditure by budget part, section and entity.",
