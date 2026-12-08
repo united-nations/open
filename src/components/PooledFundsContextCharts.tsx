@@ -2,6 +2,7 @@
 
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { SHARED_FUND_COLOR } from "@/lib/pooledFundsOverlap";
+import { CEB_FUND_TYPES } from "@/lib/pooledFunds";
 import type { PooledFundsOverviewData } from "@/types";
 
 const OVERLAP_SERIES = [
@@ -27,30 +28,6 @@ const OVERLAP_SERIES = [
       "Paid contributions to CERF and to OCHA country-based and regional pooled funds that the MPTF Office does not report.",
   },
 ];
-
-export const CEB_FUND_TYPES = [
-  {
-    key: "interAgencyPooled",
-    label: "UN inter-agency pooled funds",
-    color: "#009edb",
-    tooltip:
-      "Funds that combine contributions for several UN organizations, such as the funds of the MPTF Office and OCHA. CEB code R03A.",
-  },
-  {
-    key: "singleAgencyThematic",
-    label: "Single-agency thematic funds",
-    color: "#2d6a7e",
-    tooltip:
-      "Flexible funds of one UN organization for a broad theme, such as UNICEF Humanitarian Action or UNFPA Supplies. CEB code R03B.",
-  },
-  {
-    key: "globalVertical",
-    label: "Global vertical funds",
-    color: "#72bf44",
-    tooltip:
-      "Large international funds outside the UN for one issue, such as Gavi, the Global Fund, the Global Environment Facility, the Green Climate Fund and the Global Partnership for Education. CEB code R03C.",
-  },
-] as const;
 
 function minus(total: number | null, part: number | null) {
   return total == null || part == null ? null : total - part;

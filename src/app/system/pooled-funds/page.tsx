@@ -10,13 +10,12 @@ import { SectionHeading } from "@/components/ContentHeading";
 import { PooledFundsMethodologyLink } from "@/components/Methodology";
 import { PooledFundsView } from "@/components/PooledFundsView";
 import {
-  CEB_FUND_TYPES,
   CebFundRevenueChart,
   PooledFundsOverlapChart,
 } from "@/components/PooledFundsContextCharts";
 import { RelatedDataPages } from "@/components/RelatedDataPages";
 import { isRouteEnabled, SYSTEM_POOLED_FUNDS_PATH } from "@/lib/navigation";
-import { formatPooledAmount } from "@/lib/pooledFunds";
+import { CEB_FUND_TYPES, formatPooledAmount } from "@/lib/pooledFunds";
 import type { PooledFundsIndex, PooledFundsOverviewData } from "@/types";
 import type { OchaIndex } from "@/types/ocha";
 
