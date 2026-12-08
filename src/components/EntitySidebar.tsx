@@ -12,10 +12,12 @@ import {
 
 import { ArrowRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { SidebarControls } from "@/components/SidebarControls";
 import { ExpandableText } from "@/components/ExpandableText";
 import { useCallback, useEffect, useRef, useMemo, useState } from "react";
+import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { YearNotice } from "@/components/YearNotice";
 import {
   Entity,
   Impact,
@@ -70,9 +72,14 @@ interface EntityTrendsData {
 
 interface EntitySidebarProps {
   entity: Entity | null;
-  spending: number | null;
-  revenue: EntityRevenue | null;
-  initialYear: number;
+  /** Expenditure of the entity in the page year, when the caller has it. */
+  spending?: number | null;
+  /** Revenue of the entity in the page year, when the caller has it. */
+  revenue?: EntityRevenue | null;
+  /**
+   * True only when `spending` and `revenue` are the data of the page year.
+   * Otherwise the panel loads the year itself.
+   */
   initialDataComplete?: boolean;
   initialSection?: "assessments" | "outstanding";
   onClose: () => void;
@@ -80,6 +87,9 @@ interface EntitySidebarProps {
 
 import { SHOW_ENTITY_IMPACTS, SHOW_POOLED_FUNDS } from "@/lib/featureFlags";
 import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSection";
+import { Src, SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, entityRevenueAggregate } from "@/lib/sources/cebSrc";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -87,14 +97,12 @@ const formatBudgetFixed = sharedFormatBudget;
 
 export function EntitySidebar({
   entity,
-  spending,
-  revenue,
-  initialYear,
-  initialDataComplete = true,
+  spending = null,
+  revenue = null,
+  initialDataComplete = false,
   initialSection,
   onClose,
 }: EntitySidebarProps) {
-  const router = useRouter();
   const [impactResult, setImpactResult] = useState<{
     entity: string;
     data: Impact[];
@@ -127,7 +135,8 @@ export function EntitySidebar({
           ]),
     ]),
   ].sort((a, b) => b - a);
-  const [selectedYear, setSelectedYear] = useState(initialYear);
+  const selectedYear = useGlobalYear();
+  const hasYearData = availableYears.includes(selectedYear);
   const assessmentHistory = useCebAssessmentHistory(
     undefined,
     undefined,
@@ -179,7 +188,7 @@ export function EntitySidebar({
   } = useYearResource(
     `${entity?.entity}-${selectedYear}`,
     initialYearData,
-    !entity || (selectedYear === initialYear && initialDataComplete),
+    !entity || !hasYearData || initialDataComplete,
     loadYear,
     emptyYearData,
   );
@@ -402,21 +411,15 @@ export function EntitySidebar({
         subtitle={entity.entity_long}
         titleId={sidebarTitleId}
         className="sm:w-full"
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: availableYears,
-          selected: selectedYear,
-          onChange: setSelectedYear,
-          label: "Select year",
-          pending: loadingYear,
-          pendingLabel: "Loading...",
-        }}
         controls={
-          <SidebarControls
-            shareHash={`entity=${encodeURIComponent(`${entity.entity}@${selectedYear}${initialSection === "outstanding" ? "@outstanding" : ""}`)}`}
-            onClose={onClose}
-            closeLabel="Close sidebar"
-          />
+          <>
+            <PanelYearSelector years={availableYears} />
+            <SidebarControls
+              shareHash={`entity=${encodeURIComponent(`${entity.entity}${initialSection === "outstanding" ? "@outstanding" : ""}`)}`}
+              onClose={onClose}
+              closeLabel="Close sidebar"
+            />
+          </>
         }
       >
         {/* Content */}
@@ -465,196 +468,257 @@ export function EntitySidebar({
             </div>
           </div>
 
-          {/* Financials Section */}
-          <div>
-            <FinancialPanelTotalRow
-              label="Total expenditure"
-              value={
-                loadingYear
-                  ? "Loading…"
-                  : yearError || didNotReport || yearSpending === null
-                    ? "Unavailable"
-                    : formatBudget(yearSpending)
+          {!hasYearData && (
+            <YearNotice
+              year={selectedYear}
+              years={availableYears}
+              what={
+                initialSection
+                  ? "Assessment data"
+                  : "Expenditure and revenue data"
               }
             />
-            {!loadingYear &&
-              !yearError &&
-              !didNotReport &&
-              yearSpending === null && (
-                <p className="mt-2 text-sm text-gray-500" role="status">
-                  Expenditure data unavailable for this entity and year.
-                </p>
-              )}
-            <div className="mt-3">
+          )}
+
+          {/* Financials Section */}
+          {hasYearData && (
+            <div>
               <FinancialPanelTotalRow
-                label="Total revenue"
-                value={yearRevenue ? formatBudget(yearRevenue.total) : "—"}
+                label="Total expenditure"
+                value={
+                  loadingYear ? (
+                    "Loading…"
+                  ) : yearError || didNotReport || yearSpending === null ? (
+                    "Unavailable"
+                  ) : (
+                    <Src
+                      kind="data"
+                      from={cebFrom(
+                        "entity-spending",
+                        selectedYear,
+                        `[entity=${entity.entity}].amount`,
+                      )}
+                    >
+                      {formatBudget(yearSpending)}
+                    </Src>
+                  )
+                }
               />
-              {!yearRevenue && (
-                <p className="mt-1 text-sm text-gray-500">
-                  {didNotReport
-                    ? `CEB reports that ${entity.entity} did not submit data for ${selectedYear}.`
-                    : "Revenue data unavailable for this entity and year."}
-                </p>
-              )}
-            </div>
-            {/* Revenue by financing instrument */}
-            {(yearRevenue && revenueByType.length > 0) ||
-            financingTrendData.length > 0 ? (
-              <div className="mt-4">
-                <FinancialPanelHeading subheading>
-                  Revenue by financing instrument
-                </FinancialPanelHeading>
-                {yearRevenue && revenueByType.length > 0 && (
-                  <div className="mt-2 space-y-2">
-                    {revenueByType.map(([type, amount]) => (
-                      <FinancialPanelBreakdownRow
-                        key={type}
-                        label={
-                          <FinancingInstrumentLabel
-                            type={type}
-                            showMarker={false}
-                          />
-                        }
-                        value={formatBudget(amount)}
-                        color={getFinancingInstrumentColor(type)}
-                        percent={
-                          (Math.max(0, amount) /
-                            Math.max(
-                              1,
-                              ...revenueByType.map(([, value]) =>
-                                Math.max(0, value),
-                              ),
-                            )) *
-                          100
-                        }
-                      />
-                    ))}
-                  </div>
+              {!loadingYear &&
+                !yearError &&
+                !didNotReport &&
+                yearSpending === null && (
+                  <p className="mt-2 text-sm text-gray-500" role="status">
+                    Expenditure data unavailable for this entity and year.
+                  </p>
                 )}
-                {financingTrendData.length > 0 && (
-                  <div className="mt-3">
-                    <FinancingInstrumentChart
-                      data={financingTrendData}
-                      compact
-                      showLegend={false}
-                    />
-                  </div>
-                )}
-              </div>
-            ) : null}
-
-            {/* Revenue and expenditure Trend */}
-            {trendData.length > 0 && (
-              <div className="mt-4">
-                <FinancialPanelHeading subheading>
-                  Revenue and expenditure
-                </FinancialPanelHeading>
-                <div className="mt-2">
-                  <EntityTrendChart data={trendData} compact />
-                </div>
-              </div>
-            )}
-
-            {/* Revenue by contributor */}
-            {yearRevenue && donorContributions.length > 0 && (
-              <div className="mt-4">
-                <FinancialPanelHeading subheading>
-                  Revenue by contributor
-                </FinancialPanelHeading>
-                <div className="mt-2 space-y-1.5">
-                  {displayedDonors.map((contrib) => {
-                    const typeEntries = Object.entries(contrib)
-                      .filter(
-                        ([key, value]) =>
-                          [
-                            "Assessed",
-                            "Voluntary un-earmarked",
-                            "Voluntary earmarked",
-                            "Other",
-                            "Unresolved",
-                          ].includes(key) && typeof value === "number",
-                      )
-                      .sort(
-                        (a, b) =>
-                          getContributionTypeOrder(a[0]) -
-                          getContributionTypeOrder(b[0]),
-                      ) as [string, number][];
-                    const normalizedWidth =
-                      (contrib.total / maxDonorTotal) * 100;
-
-                    return (
-                      <FinancialPanelRankedRow
-                        key={contrib.donor}
-                        title={contrib.donor}
-                        label={contrib.donor}
-                        value={formatBudgetFixed(contrib.total)}
-                        onClick={() =>
-                          router.push(
-                            `/system/contributors/?year=${selectedYear}#donor=${encodeURIComponent(contrib.donor)}`,
+              <div className="mt-3">
+                <FinancialPanelTotalRow
+                  label="Total revenue"
+                  value={
+                    yearRevenue ? (
+                      <SrcAggregate
+                        partsId={partsId(
+                          "ceb-entities",
+                          "revenue",
+                          entity.entity,
+                          selectedYear,
+                        )}
+                        from={cebFrom(
+                          "entity-revenue",
+                          selectedYear,
+                          `[${JSON.stringify(entity.entity)}].total`,
+                        )}
+                        build={() =>
+                          entityRevenueAggregate(
+                            entity.entity,
+                            selectedYear,
+                            yearRevenue,
                           )
                         }
                       >
-                        <Tooltip delayDuration={200}>
-                          <TooltipTrigger asChild>
-                            <div className="flex flex-1 cursor-help flex-col gap-px">
-                              <FinancialPanelBar
-                                percent={normalizedWidth}
-                                segments={typeEntries
-                                  .filter(([, amount]) => amount > 0)
-                                  .map(([type, amount]) => ({
-                                    id: type,
-                                    percent: (amount / contrib.total) * 100,
-                                    color: getFinancingInstrumentColor(type),
-                                  }))}
-                              />
-                            </div>
-                          </TooltipTrigger>
-                          <TooltipContent
-                            side="top"
-                            className="border border-slate-200 bg-white text-slate-800 shadow-lg"
-                          >
-                            <div className="space-y-1 text-xs">
-                              <p className="font-medium">{contrib.donor}</p>
-                              {typeEntries.map(([type, amount]) => (
-                                <div
-                                  key={type}
-                                  className="flex items-center justify-between gap-4"
-                                >
-                                  <span className="flex items-center gap-1.5">
-                                    <span
-                                      className="h-2 w-2 rounded-full"
-                                      style={{
-                                        backgroundColor:
-                                          getFinancingInstrumentColor(type),
-                                      }}
-                                    />
-                                    {getFinancingInstrumentLabel(type)}
-                                  </span>
-                                  <span className="font-medium">
-                                    {formatBudgetFixed(amount)}
-                                  </span>
-                                </div>
-                              ))}
-                            </div>
-                          </TooltipContent>
-                        </Tooltip>
-                      </FinancialPanelRankedRow>
-                    );
-                  })}
-
-                  {!showAllDonors && donorContributions.length > 10 && (
-                    <button
-                      onClick={() => setShowAllDonors(true)}
-                      className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
-                    >
-                      Show all {donorContributions.length} contributors
-                    </button>
+                        {formatBudget(yearRevenue.total)}
+                      </SrcAggregate>
+                    ) : (
+                      "—"
+                    )
+                  }
+                />
+                {!yearRevenue && (
+                  <p className="mt-1 text-sm text-gray-500">
+                    {didNotReport
+                      ? `CEB reports that ${entity.entity} did not submit data for ${selectedYear}.`
+                      : "Revenue data unavailable for this entity and year."}
+                  </p>
+                )}
+              </div>
+              {/* Revenue by financing instrument */}
+              {(yearRevenue && revenueByType.length > 0) ||
+              financingTrendData.length > 0 ? (
+                <div className="mt-4">
+                  <FinancialPanelHeading subheading>
+                    Revenue by financing instrument
+                  </FinancialPanelHeading>
+                  {yearRevenue && revenueByType.length > 0 && (
+                    <div className="mt-2 space-y-2">
+                      {revenueByType.map(([type, amount]) => (
+                        <FinancialPanelBreakdownRow
+                          key={type}
+                          label={
+                            <FinancingInstrumentLabel
+                              type={type}
+                              showMarker={false}
+                            />
+                          }
+                          value={
+                            <Src
+                              kind="data"
+                              from={cebFrom(
+                                "entity-revenue",
+                                selectedYear,
+                                `[${JSON.stringify(entity.entity)}].by_type[${JSON.stringify(type)}]`,
+                              )}
+                            >
+                              {formatBudget(amount)}
+                            </Src>
+                          }
+                          color={getFinancingInstrumentColor(type)}
+                          percent={
+                            (Math.max(0, amount) /
+                              Math.max(
+                                1,
+                                ...revenueByType.map(([, value]) =>
+                                  Math.max(0, value),
+                                ),
+                              )) *
+                            100
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
+                  {financingTrendData.length > 0 && (
+                    <div className="mt-3">
+                      <FinancingInstrumentChart
+                        data={financingTrendData}
+                        compact
+                        showLegend={false}
+                      />
+                    </div>
                   )}
                 </div>
-              </div>
-            )}
-          </div>
+              ) : null}
+
+              {/* Revenue and expenditure Trend */}
+              {trendData.length > 0 && (
+                <div className="mt-4">
+                  <FinancialPanelHeading subheading>
+                    Revenue and expenditure
+                  </FinancialPanelHeading>
+                  <div className="mt-2">
+                    <EntityTrendChart data={trendData} compact />
+                  </div>
+                </div>
+              )}
+
+              {/* Revenue by contributor */}
+              {yearRevenue && donorContributions.length > 0 && (
+                <div className="mt-4">
+                  <FinancialPanelHeading subheading>
+                    Revenue by contributor
+                  </FinancialPanelHeading>
+                  <div className="mt-2 space-y-1.5">
+                    {displayedDonors.map((contrib) => {
+                      const typeEntries = Object.entries(contrib)
+                        .filter(
+                          ([key, value]) =>
+                            [
+                              "Assessed",
+                              "Voluntary un-earmarked",
+                              "Voluntary earmarked",
+                              "Other",
+                              "Unresolved",
+                            ].includes(key) && typeof value === "number",
+                        )
+                        .sort(
+                          (a, b) =>
+                            getContributionTypeOrder(a[0]) -
+                            getContributionTypeOrder(b[0]),
+                        ) as [string, number][];
+                      const normalizedWidth =
+                        (contrib.total / maxDonorTotal) * 100;
+
+                      return (
+                        <FinancialPanelRankedRow
+                          key={contrib.donor}
+                          title={contrib.donor}
+                          label={contrib.donor}
+                          value={formatBudgetFixed(contrib.total)}
+                          onClick={() =>
+                            navigateToSidebar("donor", contrib.donor)
+                          }
+                        >
+                          <Tooltip delayDuration={200}>
+                            <TooltipTrigger asChild>
+                              <div className="flex flex-1 cursor-help flex-col gap-px">
+                                <FinancialPanelBar
+                                  percent={normalizedWidth}
+                                  segments={typeEntries
+                                    .filter(([, amount]) => amount > 0)
+                                    .map(([type, amount]) => ({
+                                      id: type,
+                                      percent: (amount / contrib.total) * 100,
+                                      color: getFinancingInstrumentColor(type),
+                                    }))}
+                                />
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent
+                              side="top"
+                              className="border border-slate-200 bg-white text-slate-800 shadow-lg"
+                            >
+                              <div className="space-y-1 text-xs">
+                                <p className="font-medium">{contrib.donor}</p>
+                                {typeEntries.map(([type, amount]) => (
+                                  <div
+                                    key={type}
+                                    className="flex items-center justify-between gap-4"
+                                  >
+                                    <span className="flex items-center gap-1.5">
+                                      <span
+                                        className="h-2 w-2 rounded-full"
+                                        style={{
+                                          backgroundColor:
+                                            getFinancingInstrumentColor(type),
+                                        }}
+                                      />
+                                      {getFinancingInstrumentLabel(type)}
+                                    </span>
+                                    <span className="font-medium">
+                                      {formatBudgetFixed(amount)}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </TooltipContent>
+                          </Tooltip>
+                        </FinancialPanelRankedRow>
+                      );
+                    })}
+
+                    {!showAllDonors && donorContributions.length > 10 && (
+                      <button
+                        onClick={() => setShowAllDonors(true)}
+                        className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
+                      >
+                        Show all {donorContributions.length} contributors
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Spending by Country Section */}
           {spendingBreakdown && spendingBreakdown.byCountry.length > 0 && (
@@ -757,9 +821,7 @@ export function EntitySidebar({
                         label={getSDGLabel(item.sdg)}
                         value={formatBudgetFixed(item.amount)}
                         onClick={() =>
-                          router.push(
-                            `/system/goals/?year=${selectedYear}#sdg=${item.sdg}`,
-                          )
+                          navigateToSidebar("sdg", String(item.sdg))
                         }
                         badge={
                           <FinancialPanelGoalBadge

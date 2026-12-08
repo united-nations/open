@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 const browser = await chromium.launch(browserOptions);
 try {
   const page = await browser.newPage({
@@ -15,8 +21,8 @@ try {
   });
   const section = page.locator("#function-geography");
   assert.equal(await section.count(), 1);
-  const slider = section.getByRole("slider");
-  const year = Number(await slider.getAttribute("aria-valuenow"));
+  const selector = yearSelector(page);
+  const year = Number(await selectedYearLabel(selector));
   const data = JSON.parse(
     fs.readFileSync(`public/data/function-geography-${year}.json`),
   );
@@ -72,7 +78,7 @@ try {
     path: "audits/browser/function-geography.png",
     animations: "disabled",
   });
-  await slider.press("ArrowLeft");
+  await chooseYear(selector, String(year - 1));
   await section
     .getByRole("group", {
       name: `Expenditure by function and geographic level in ${year - 1}`,

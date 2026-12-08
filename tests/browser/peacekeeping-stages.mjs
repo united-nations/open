@@ -1,4 +1,12 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  portalUrl,
+  selectedYearLabel,
+  urlYear,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,12 +15,14 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
 const errors = [],
   results = [];
 page.on("pageerror", (e) => errors.push(e.message));
-const selectYear = async (year) => {
-  const slider = page.getByRole("slider").first();
-  await slider.focus();
-  await slider.press("Home");
-  for (let y = 2022; y < year; y++) await slider.press("ArrowRight");
-};
+// `key` is the first year of the July–June cycle (2024 → 2024/25), which
+// the global year selects by the calendar year in which the cycle ends.
+const cycle = (key) => `${key}/${String(key + 1).slice(2)}`;
+const selectYear = (key) => chooseYear(yearSelector(page), cycle(key), key + 1);
+const stageRadio = (stage) =>
+  page.getByRole("radio", {
+    name: new RegExp(`^${stage}( · no data)?$`),
+  });
 try {
   await page.goto(portalUrl + "/secretariat/peacekeeping-budget/", {
     waitUntil: "networkidle",
@@ -22,6 +32,8 @@ try {
       .getByRole("radio", { name: "Expenditure", exact: true })
       .isChecked(),
   );
+  assert.equal(await selectedYearLabel(yearSelector(page)), "2024/25");
+  assert.equal(urlYear(page), null);
   assert.match(await page.locator("body").innerText(), /2024\/25/);
   assert.match(await page.locator("body").innerText(), /\$5.4B/);
   const map = page.locator(".pko-dot-map");
@@ -63,7 +75,7 @@ try {
     "0.28 1.5px",
   );
   await supportMarker.click();
-  const supportDetails = page.getByRole("dialog", {
+  const supportDetails = detailPanel(page, {
     name: "Peacekeeping support account",
   });
   await supportDetails.waitFor();
@@ -101,7 +113,7 @@ try {
       exact: true,
     })
     .click();
-  const liquidation = page.getByRole("dialog", {
+  const liquidation = detailPanel(page, {
     name: /Stabilization Mission in Mali/,
   });
   await liquidation.waitFor();
@@ -151,23 +163,29 @@ try {
     ["Expenditure", 2024, "$5.4B"],
   ]) {
     await selectYear(year);
-    await page
-      .getByRole("radio", { name: metric, exact: true })
-      .check({ force: true });
+    await stageRadio(metric).check({ force: true });
     await page.waitForTimeout(400);
     assert.ok((await page.locator("body").innerText()).includes(total));
     results.push(`${metric} ${year}/${year + 1}`);
   }
   await selectYear(2026);
   await page.waitForTimeout(400);
+  // A stage without figures stays selectable and shows a notice; the page
+  // never changes the year or the stage by itself.
   assert.ok(
     await page
-      .getByRole("radio", { name: "Expenditure", exact: true })
-      .isDisabled(),
+      .getByRole("radio", { name: "Expenditure · no data", exact: true })
+      .isChecked(),
   );
   await page
-    .getByRole("radio", { name: "Proposed", exact: true })
-    .check({ force: true });
+    .getByRole("status")
+    .filter({
+      hasText: "Expenditure figures for 2026/27 are not yet published.",
+    })
+    .waitFor();
+  assert.equal(urlYear(page), 2027);
+  assert.equal(new URL(page.url()).searchParams.get("stage"), "expenditure");
+  await stageRadio("Proposed").check({ force: true });
   await supportMarker.click();
   await supportDetails.getByText("$383M", { exact: true }).first().waitFor();
   await supportDetails
@@ -177,7 +195,7 @@ try {
     history.pushState(null, "", "#pko-mission=MINURSO");
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   });
-  const dialog = page.getByRole("dialog", { name: "MINURSO", exact: true });
+  const dialog = detailPanel(page, { name: "MINURSO", exact: true });
   await dialog.waitFor();
   assert.match(await dialog.innerText(), /Proposed budget/);
   await page.getByRole("button", { name: "Close mission details" }).click();
@@ -214,6 +232,7 @@ try {
   await page.route("**/budget-pko-approved-2025.json", (route) =>
     route.fulfill({ status: 503, body: "unavailable" }),
   );
+  await stageRadio("Approved").check({ force: true });
   await selectYear(2025);
   await page.waitForTimeout(400);
   assert.match(
@@ -223,9 +242,7 @@ try {
   assert.match(await page.locator("body").innerText(), /Unavailable/);
   await page.unroute("**/budget-pko-approved-2025.json");
   await selectYear(2024);
-  await page
-    .getByRole("radio", { name: "Expenditure", exact: true })
-    .check({ force: true });
+  await stageRadio("Expenditure").check({ force: true });
   await page.waitForTimeout(400);
   assert.match(await page.locator("body").innerText(), /\$5.4B/);
   results.push("Failure disclosure and recovery");
@@ -250,11 +267,12 @@ try {
   );
 
   await page.goto(
-    `${portalUrl}/secretariat/peacekeeping-budget/#pko-mission=MINUSMA%7Cexpenditure%7C2022`,
+    `${portalUrl}/secretariat/peacekeeping-budget/?year=2023#pko-mission=MINUSMA`,
   );
-  const minusmaTrend = page
-    .getByRole("dialog", { name: "MINUSMA", exact: true })
-    .getByRole("table", { name: /Expenditure by budget group/ });
+  const minusmaTrend = detailPanel(page, {
+    name: "MINUSMA",
+    exact: true,
+  }).getByRole("table", { name: /Expenditure by budget group/ });
   await minusmaTrend.waitFor({ state: "attached" });
   for (const [fiscalYear, total] of [
     ["2023/24", "$834M"],
@@ -269,23 +287,23 @@ try {
 
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(
-    `${portalUrl}/secretariat/peacekeeping-budget/#pko-mission=UNSOH%7Capproved%7C2025`,
+    `${portalUrl}/secretariat/peacekeeping-budget/?year=2026&stage=approved#pko-mission=UNSOH`,
   );
-  const haiti = page.getByRole("dialog", {
+  const haiti = detailPanel(page, {
     name: "United Nations Support Office in Haiti",
   });
   await haiti.getByText("$269M", { exact: true }).waitFor();
   await haiti.getByRole("button", { name: "Copy link to clipboard" }).click();
   await haiti.getByRole("status").filter({ hasText: "Link copied!" }).waitFor();
   const sharedLink = await page.evaluate(() => navigator.clipboard.readText());
-  assert.equal(
-    new URL(sharedLink).hash,
-    "#pko-mission=UNSOH%7Capproved%7C2025",
-  );
+  assert.equal(new URL(sharedLink).hash, "#pko-mission=UNSOH");
+  assert.equal(new URL(sharedLink).searchParams.get("year"), "2026");
+  assert.equal(new URL(sharedLink).searchParams.get("stage"), "approved");
   const recipient = await browser.newPage();
   await recipient.goto(sharedLink);
-  await recipient
-    .getByRole("dialog", { name: "United Nations Support Office in Haiti" })
+  await detailPanel(recipient, {
+    name: "United Nations Support Office in Haiti",
+  })
     .getByText("$269M", { exact: true })
     .waitFor();
   await recipient.close();

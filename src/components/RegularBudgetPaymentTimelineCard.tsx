@@ -5,8 +5,9 @@ import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { useEffect, useState } from "react";
 import { RegularBudgetPaymentTimeline } from "@/components/RegularBudgetPaymentTimeline";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { loadYearData } from "@/lib/data";
+import { useGlobalYear } from "@/lib/globalYear";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { RegularBudgetContributorsData } from "@/types";
 
@@ -17,15 +18,23 @@ export function RegularBudgetPaymentTimelineCard({
 }) {
   const [measure, setMeasure] = useState("amount");
   const range = useYearRanges().regularBudgetContributors;
-  const [selectedYear, setSelectedYear] = useState(range.default);
+  // The chart follows the global year, like the page.
+  const selectedYear = useGlobalYear();
+  const hasYear = range.years.includes(selectedYear);
   const [loaded, setLoaded] = useState<RegularBudgetContributorsData | null>(
     null,
   );
-  const [failedYear, setFailedYear] = useState<number | null>(null);
+  const [failure, setFailure] = useState<{
+    year: number;
+    message: string;
+  } | null>(null);
   const data = loaded?.meta.year === selectedYear ? loaded : null;
-  const loading = data === null && failedYear !== selectedYear;
+  const error = failure?.year === selectedYear ? failure.message : null;
+  const loading = hasYear && data === null && error === null;
 
   useEffect(() => {
+    // A year without a file shows a notice instead; nothing to load.
+    if (!hasYear) return;
     let active = true;
     loadYearData<RegularBudgetContributorsData>(
       "regular-budget-contributors",
@@ -34,14 +43,20 @@ export function RegularBudgetPaymentTimelineCard({
       .then((payload) => {
         if (active) setLoaded(payload);
       })
-      .catch((error: unknown) => {
-        console.error("Failed to load regular-budget payment timeline:", error);
-        if (active) setFailedYear(selectedYear);
+      .catch((reason: unknown) => {
+        if (active)
+          setFailure({
+            year: selectedYear,
+            message:
+              reason instanceof Error
+                ? reason.message
+                : `Failed to load the payment status for ${selectedYear}.`,
+          });
       });
     return () => {
       active = false;
     };
-  }, [selectedYear]);
+  }, [selectedYear, hasYear]);
 
   return (
     <section className="relative min-w-0 lg:row-span-4 lg:grid lg:grid-rows-subgrid">
@@ -52,16 +67,8 @@ export function RegularBudgetPaymentTimelineCard({
             Payment status within the year
           </ChartHeading>
         </div>
-
-        <div className="mb-3 flex items-start">
-          <YearSlider
-            compact
-            years={range.years}
-            selectedYear={selectedYear}
-            onChange={setSelectedYear}
-            disabled={loading}
-          />
-        </div>
+        {/* Keeps the rows aligned with the payment-status card beside it. */}
+        <div aria-hidden="true" />
         <div className="mb-3 flex items-start">
           {loaded && (
             <BinaryToggle
@@ -89,9 +96,19 @@ export function RegularBudgetPaymentTimelineCard({
             Loading payment status…
           </div>
         )}
-        {failedYear === selectedYear && (
-          <div className="flex h-80 items-center justify-center text-sm text-red-700">
-            Payment status is unavailable for {selectedYear}.
+        {!hasYear && (
+          <YearNotice
+            year={selectedYear}
+            years={range.years}
+            what="Payment status data"
+          />
+        )}
+        {error && (
+          <div
+            role="alert"
+            className="flex h-80 items-center justify-center text-sm text-red-700"
+          >
+            {error}
           </div>
         )}
       </div>

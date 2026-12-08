@@ -4,39 +4,45 @@
     "portal": false,
     "programmeBudget": false,
     "regularBudgetOutstanding": false,
+    "regularBudgetOutstandingEstimate": false,
     "peacekeepingBudget": false,
     "trustFunds": false,
     "additionalTrustFunds": false,
     "peaceOperations": false,
     "uninfo": false,
     "uninfoSortControls": false,
-    "entityImpacts": false
+    "entityImpacts": false,
+    "staff": false
   },
   "preview": {
     "pooledFunds": true,
     "portal": true,
     "programmeBudget": true,
     "regularBudgetOutstanding": true,
+    "regularBudgetOutstandingEstimate": false,
     "peacekeepingBudget": true,
     "trustFunds": true,
     "additionalTrustFunds": false,
     "peaceOperations": false,
     "uninfo": false,
     "uninfoSortControls": false,
-    "entityImpacts": false
+    "entityImpacts": false,
+    "staff": false
   },
   "full": {
     "pooledFunds": true,
     "portal": true,
     "programmeBudget": true,
     "regularBudgetOutstanding": true,
+    "regularBudgetOutstandingEstimate": true,
     "peacekeepingBudget": true,
     "trustFunds": true,
     "additionalTrustFunds": true,
     "peaceOperations": true,
     "uninfo": true,
     "uninfoSortControls": true,
-    "entityImpacts": true
+    "entityImpacts": true,
+    "staff": true
   },
   "routes": {
     "/system/pooled-funds": "pooledFunds",
@@ -47,5 +53,22 @@
     "/secretariat/peacekeeping-budget": "peacekeepingBudget",
     "/secretariat/trust-funds": "trustFunds",
     "/secretariat/peacekeeping-budget/peace-operations": "peaceOperations"
+  },
+  "drawers": {
+    "personnel": "staff",
+    "staffInCountry": "staff"
+  },
+  "notes": {
+    "hr-staff-definition": "staff",
+    "hr-dpo-not-un-dpo": "staff"
+  },
+  "dataFiles": {
+    "staff": ["data/personnel-*.json"],
+    "regularBudgetOutstandingEstimate": [
+      "data/regular-budget-vintage-estimate.json"
+    ]
+  },
+  "manifestKeys": {
+    "staff": ["personnel"]
   }
 }

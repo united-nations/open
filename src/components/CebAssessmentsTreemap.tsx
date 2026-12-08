@@ -4,12 +4,13 @@ import { useCallback, useState } from "react";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
-import { SearchInput } from "@un-eosg/ui/components/search-input";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatPercent } from "@un-eosg/ui/format-budget";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { navigateToSidebar, usePanelHashValue } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS,
@@ -25,33 +26,28 @@ import {
 } from "@/lib/cebAssessments";
 import { formatBudget } from "@/lib/contributors";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { useGlobalYear } from "@/lib/globalYear";
 
 const colors = CEB_ASSESSMENT_COLORS;
 
 export function CebAssessmentsTreemap() {
-  const { years, default: defaultYear } = useYearRanges().cebAssessments;
-  const [year, setYear] = useState(defaultYear);
+  const { years } = useYearRanges().cebAssessments;
+  const year = useGlobalYear();
+  const hasYearData = years.includes(year);
   const [view, setView] = useState<"contributors" | "organizations">(
     "contributors",
   );
-  const [queries, setQueries] = useState({
-    contributors: "",
-    organizations: "",
-  });
+  // Contributors view only: the M49 regions of Member States.
+  const [regions, setRegions] = useState<string[]>([]);
   const [showCurrent, setShowCurrent] = useState(true);
   const [showPrior, setShowPrior] = useState(true);
-  const query = queries[view];
-  const setQuery = (value: string) =>
-    setQueries((current) => ({ ...current, [view]: value }));
-  const searchLabel =
-    view === "organizations" ? "Search organizations" : "Search contributors";
   const measures = assessmentMeasures(year);
   const load = useCallback(() => loadCebAssessments(year), [year]);
   const {
     value: data,
     loading,
     error,
-  } = useYearResource(String(year), null, false, load, null);
+  } = useYearResource(String(year), null, !hasYearData, load, null);
   const sourceContributors = data?.contributors ?? [];
   const organizationView = view === "organizations";
   const groups = organizationView
@@ -61,9 +57,11 @@ export function CebAssessmentsTreemap() {
         name: contributor.name,
         contributors: [contributor],
       }));
-  const searchTerm = query.trim().toLocaleLowerCase();
   const matches = groups
-    .filter(({ name }) => name.toLocaleLowerCase().includes(searchTerm))
+    .filter(
+      ({ name }) =>
+        organizationView || inRegions(regions, memberStateRegion(name)),
+    )
     .map((group) => ({ ...group, ...assessmentTotals(group.contributors) }));
   const contributors = matches.flatMap((group) => group.contributors);
   const sourceRows = sourceContributors.flatMap(({ rows }) => rows);
@@ -73,10 +71,15 @@ export function CebAssessmentsTreemap() {
   const totals = assessmentTotals(contributors);
   const unknown = totals.unknownCurrent;
   const open = (id: string) =>
-    navigateToSidebar(
-      organizationView ? "entity" : CEB_ASSESSMENTS_HASH,
-      `${id}@${year}`,
-    );
+    navigateToSidebar(organizationView ? "entity" : CEB_ASSESSMENTS_HASH, id);
+  // The panels live in CebAssessmentSidebars; the URL says which is open.
+  const link = usePanelHashValue(
+    organizationView ? "entity" : CEB_ASSESSMENTS_HASH,
+  );
+  // An organization link can end in `@outstanding` (a section marker).
+  const selectedId = link?.split("@")[0] || null;
+  if (!hasYearData)
+    return <YearNotice year={year} years={years} what="Assessment data" />;
   const hasArea = (group: (typeof matches)[number]) =>
     (group.assessed.value ?? 0) > 0 ||
     (showPrior && (group.prior.value ?? 0) > 0);
@@ -178,9 +181,6 @@ export function CebAssessmentsTreemap() {
             )
           }
         />
-        <div className="max-sm:[&_[role=slider]]:hidden">
-          <YearSlider years={years} selectedYear={year} onChange={setYear} />
-        </div>
       </div>
       <div
         role="group"
@@ -240,24 +240,21 @@ export function CebAssessmentsTreemap() {
           }))}
         layout={{ leafGap: 1.5 }}
         showRowLabels={false}
+        selectedId={selectedId}
         // Reverse decorative fills only; keep tooltips in measure order. The
         // fractional assessment outline follows the fill up from the bottom.
         plotClassName={`${SYSTEM_TREEMAP_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}
         totalLabel={measures.assessed.label}
-        controlsClassName="sm:min-w-[19.5rem]"
         controls={
-          <div className="min-w-0 flex-1 sm:flex-none">
-            <SearchInput
-              variant="border-bottom"
-              aria-label={searchLabel}
-              placeholder="Search…"
-              value={query}
-              onChange={(event) => setQuery(event.currentTarget.value)}
-              showClear
-              onClear={() => setQuery("")}
-              className="h-11 w-full text-base sm:h-9 sm:w-48 sm:text-sm"
+          organizationView ? undefined : (
+            <RegionFilter
+              options={regionOptions(
+                sourceContributors.map(({ name }) => memberStateRegion(name)),
+              )}
+              selected={regions}
+              onChange={setRegions}
             />
-          </div>
+          )
         }
         summaries={[
           {
@@ -370,8 +367,8 @@ export function CebAssessmentsTreemap() {
               : error
                 ? "Assessments could not be loaded."
                 : showPrior
-                  ? "No positive assessments or earlier-year payments match the search."
-                  : "No positive assessments match the search."}
+                  ? "No positive assessments or earlier-year payments in the selected regions."
+                  : "No positive assessments in the selected regions."}
           </div>
         }
       />

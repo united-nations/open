@@ -6,7 +6,6 @@ import { useCallback, useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { formatBudget } from "@/lib/entities";
 import { SDG, SDGExpensesData, getSDGKey } from "@/lib/sdgs";
-import { useRouter } from "next/navigation";
 import { SidebarControls } from "@/components/SidebarControls";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
@@ -17,8 +16,12 @@ import {
   FinancialPanelRankedRow,
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import { useYearRanges, generateYearRange } from "@/lib/useYearRanges";
+import { useYearRanges } from "@/lib/useYearRanges";
+import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { YearNotice } from "@/components/YearNotice";
 import {
+  loadYearData,
   loadUninfoSdgs,
   loadUninfoCountryIndex,
   UninfoSdgData,
@@ -40,14 +43,12 @@ const UNINFO_SORT_OPTIONS: SortOption[] = [
   { value: "spending_gap", label: "Available resources less expenditure" },
 ];
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 interface SDGModalProps {
   sdg: SDG | null;
   onClose: () => void;
   color: string;
+  /** Expenditure by entity in the page year, when the caller has it. */
   entityExpenses?: { [entity: string]: number };
-  initialYear: number;
 }
 
 export default function SDGModal({
@@ -55,27 +56,21 @@ export default function SDGModal({
   onClose,
   color,
   entityExpenses,
-  initialYear,
 }: SDGModalProps) {
-  const router = useRouter();
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
   const yearRanges = useYearRanges();
-  const availableYears = generateYearRange(
-    yearRanges.sdgExpenses.min,
-    yearRanges.sdgExpenses.max,
-  ).reverse();
-  const [selectedYear, setSelectedYear] = useState(initialYear);
+  const availableYears = yearRanges.sdgExpenses.years;
+  const selectedYear = useGlobalYear();
+  const hasYearData = yearRanges.sdgExpenses.years.includes(selectedYear);
   const loadYear = useCallback(async (): Promise<
     { [entity: string]: number } | undefined
   > => {
-    const data = await fetch(
-      `${basePath}/data/sdg-expenses-${selectedYear}.json`,
-    ).then((res) => {
-      if (!res.ok) throw new Error(String(res.status));
-      return res.json() as Promise<SDGExpensesData>;
-    });
+    const data = await loadYearData<SDGExpensesData>(
+      "sdg-expenses",
+      selectedYear,
+    );
     return sdg ? data[getSDGKey(sdg.number)]?.entities : undefined;
   }, [selectedYear, sdg]);
   const {
@@ -85,7 +80,7 @@ export default function SDGModal({
   } = useYearResource<{ [entity: string]: number } | undefined>(
     `${sdg?.number}-${selectedYear}`,
     entityExpenses,
-    !sdg || (selectedYear === initialYear && entityExpenses !== undefined),
+    !sdg || !hasYearData || entityExpenses !== undefined,
     loadYear,
     undefined,
   );
@@ -159,21 +154,15 @@ export default function SDGModal({
           </DrawerTitle>
         }
         subtitle={sdg.title}
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: availableYears,
-          selected: selectedYear,
-          onChange: setSelectedYear,
-          label: "Select year",
-          pending: loadingYear,
-          pendingLabel: "Loading...",
-        }}
         controls={
-          <SidebarControls
-            shareHash={`sdg=${sdg.number}`}
-            onClose={onClose}
-            closeLabel="Close modal"
-          />
+          <>
+            <PanelYearSelector years={availableYears} />
+            <SidebarControls
+              shareHash={`sdg=${sdg.number}`}
+              onClose={onClose}
+              closeLabel="Close modal"
+            />
+          </>
         }
       >
         <div className="relative space-y-6">
@@ -186,8 +175,15 @@ export default function SDGModal({
               Data could not be loaded for {selectedYear}.
             </p>
           )}
+          {!hasYearData && (
+            <YearNotice
+              year={selectedYear}
+              years={availableYears}
+              what="Goals expenditure data"
+            />
+          )}
           {/* Entity Spending Breakdown */}
-          {(yearEntityExpenses !== undefined || loadingYear) && (
+          {hasYearData && (yearEntityExpenses !== undefined || loadingYear) && (
             <div>
               <FinancialPanelHeading className="mb-3">
                 System-wide financials
@@ -223,11 +219,7 @@ export default function SDGModal({
                         key={entity.name}
                         label={entity.name}
                         value={formatBudget(entity.amount)}
-                        onClick={() =>
-                          router.push(
-                            `/system/organizations/?year=${selectedYear}#entity=${encodeURIComponent(entity.name)}`,
-                          )
-                        }
+                        onClick={() => navigateToSidebar("entity", entity.name)}
                       >
                         <FinancialPanelBar
                           percent={normalizedWidth}
@@ -363,7 +355,7 @@ export default function SDGModal({
                                     className="group flex w-full items-center gap-2 rounded hover:bg-gray-50"
                                   >
                                     <span
-                                      className="w-20 flex-shrink-0 truncate text-left text-xs font-medium text-gray-700 group-hover:text-un-blue group-hover:underline"
+                                      className="w-20 flex-shrink-0 truncate text-left text-xs font-normal text-gray-700 group-hover:text-un-blue group-hover:underline"
                                       title={name}
                                     >
                                       {name}

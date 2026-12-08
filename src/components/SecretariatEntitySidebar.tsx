@@ -1,11 +1,10 @@
 "use client";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   FinancialDetailPanel,
   type FinancialDetailPanelFundingBreakdown,
-  type FinancialDetailPanelNotice,
 } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelBar,
@@ -19,7 +18,11 @@ import {
 } from "@/components/SidebarStackedTrend";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { loadYearData } from "@/lib/data";
+import { SecretariatBudgetBreakdown } from "@/components/SecretariatBudgetBreakdown";
+import { Src } from "@/components/sources/Sourced";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { useYearFiles } from "@/hooks/useYearFiles";
+import { YearNotice } from "@/components/YearNotice";
 import { formatBudget } from "@/lib/entities";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FundingSourceLabel } from "@un-eosg/ui/components/funding-source-label";
@@ -27,6 +30,12 @@ import {
   PRIORITY_AREA_DISPLAY_ORDER,
   priorityAreaColor,
 } from "@/lib/secretariatGroupings";
+import {
+  convertedAmount,
+  cebPerimeterLine,
+  type AmountRecord,
+} from "@/lib/secretariatPerimeter";
+import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type {
   SecretariatFundingSource,
@@ -41,11 +50,20 @@ const FUNDING_SOURCES: readonly SecretariatFundingSource[] = [
 ];
 
 interface SecretariatEntitySidebarProps {
-  entity: SecretariatOverviewEntity;
+  code: string;
+  /** The global year; the panel has no year of its own. */
   year: number;
-  source: SecretariatOverviewData["meta"]["source"];
+  /** The entity in the page data of `year`; null while it loads or when it has none. */
+  entity: SecretariatOverviewEntity | null;
+  source: SecretariatOverviewData["meta"]["source"] | null;
+  /** The page data of `year` failed to load. */
+  error?: string | null;
   selectedPriority: string | null;
   selectionScope?: string;
+  /** The funding sources in `entity` (the treemap pills). */
+  activeFundingSources?: readonly SecretariatFundingSource[];
+  /** The year's overview records of this entity: they say where amounts come from. */
+  records?: readonly AmountRecord[];
   showFundingBreakdown?: boolean;
   onClose: () => void;
 }
@@ -54,6 +72,7 @@ interface DisplayedEntity {
   entity: SecretariatOverviewEntity;
   year: number;
   source: SecretariatOverviewData["meta"]["source"];
+  records: readonly AmountRecord[];
 }
 
 function amountRows(
@@ -79,26 +98,147 @@ function fundingAmounts(entity: SecretariatOverviewEntity) {
 }
 
 export function SecretariatEntitySidebar({
-  entity,
+  code,
   year,
+  entity,
   source,
+  error,
   selectedPriority,
   selectionScope,
+  activeFundingSources = FUNDING_SOURCES,
+  records = [],
   showFundingBreakdown = true,
   onClose,
 }: SecretariatEntitySidebarProps) {
-  const [displayed, setDisplayed] = useState<DisplayedEntity>({
-    entity,
-    year,
-    source,
-  });
-  const [requestedYear, setRequestedYear] = useState<number | null>(null);
-  const [yearError, setYearError] = useState<string | null>(null);
-  const [fundingTrend, setFundingTrend] = useState<
-    FinancingInstrumentDataPoint[] | null
-  >(null);
-  const [trendIncomplete, setTrendIncomplete] = useState(false);
   const years = useYearRanges().secretariatOverview.years;
+  const hasYear = years.includes(year);
+  const files = useYearFiles<SecretariatOverviewData>(
+    "secretariat-overview",
+    years,
+  );
+  const itemYears = files.files
+    ?.filter(({ data }) => data.entities.some((item) => item.code === code))
+    .map(({ key }) => key);
+  const anyEntity = files.files
+    ?.flatMap(({ data }) => data.entities)
+    .find((item) => item.code === code);
+  const titleId = "secretariat-entity-sidebar-title";
+  const controls = (
+    <>
+      {!selectionScope && <PanelYearSelector years={itemYears ?? years} />}
+      <SidebarControls
+        shareHash={
+          selectionScope
+            ? undefined
+            : `secretariat-entity=${encodeURIComponent(code)}`
+        }
+        onClose={onClose}
+        closeLabel="Close entity details"
+      />
+    </>
+  );
+  if (hasYear && !error && entity && source)
+    return (
+      <SecretariatEntityDetails
+        displayed={{ entity, year, source, records }}
+        trendFiles={files}
+        selectedPriority={selectedPriority}
+        selectionScope={selectionScope}
+        activeFundingSources={activeFundingSources}
+        showFundingBreakdown={showFundingBreakdown}
+        controls={controls}
+        onClose={onClose}
+      />
+    );
+  const loading = hasYear && !error && !files.error && (!entity || !itemYears);
+  const waitingForPage = hasYear && !error && !entity && !source;
+  return (
+    <DetailDrawer titleId={titleId} onClose={onClose} className="sm:w-[32rem]">
+      <FinancialDetailPanel
+        title={<DrawerTitle>{anyEntity?.name || code}</DrawerTitle>}
+        titleId={titleId}
+        controls={controls}
+        busy={loading}
+        notice={
+          !hasYear
+            ? undefined
+            : error || files.error
+              ? { tone: "error", description: error ?? files.error }
+              : waitingForPage || !itemYears
+                ? { tone: "empty", description: "Loading entity details…" }
+                : itemYears.length === 0
+                  ? {
+                      tone: "empty",
+                      description: `No expenditure is published for ${code} in any year.`,
+                    }
+                  : undefined
+        }
+        className="bg-white sm:w-full"
+      >
+        {!hasYear && (
+          <YearNotice
+            year={year}
+            years={years}
+            what="Secretariat expenditure data"
+          />
+        )}
+        {hasYear &&
+          !error &&
+          !waitingForPage &&
+          itemYears &&
+          itemYears.length > 0 && (
+            <YearNotice
+              year={year}
+              years={itemYears}
+              what={`Expenditure of ${anyEntity?.name || code}`}
+            />
+          )}
+      </FinancialDetailPanel>
+    </DetailDrawer>
+  );
+}
+
+function SecretariatEntityDetails({
+  displayed,
+  trendFiles,
+  selectedPriority,
+  selectionScope,
+  activeFundingSources,
+  showFundingBreakdown,
+  controls,
+  onClose,
+}: {
+  displayed: DisplayedEntity;
+  trendFiles: {
+    files: { key: number; data: SecretariatOverviewData }[] | null;
+    error: string | null;
+  };
+  selectedPriority: string | null;
+  selectionScope?: string;
+  activeFundingSources: readonly SecretariatFundingSource[];
+  showFundingBreakdown: boolean;
+  controls: React.ReactNode;
+  onClose: () => void;
+}) {
+  const entityCode = displayed.entity.code;
+  const fundingTrend: FinancingInstrumentDataPoint[] | null =
+    trendFiles.files?.map(({ key, data }) => {
+      const match = data.entities.find((item) => item.code === entityCode);
+      return {
+        year: String(key),
+        ...(match
+          ? fundingAmounts(match)
+          : {
+              regular_budget: null,
+              other_assessed: null,
+              extrabudgetary: null,
+            }),
+      };
+    }) ?? null;
+  const trendIncomplete =
+    trendFiles.files?.some(
+      ({ data }) => !data.entities.some((item) => item.code === entityCode),
+    ) ?? false;
 
   const priorities = useMemo(() => {
     const values = new Map(amountRows(displayed.entity, "priority_area"));
@@ -130,82 +270,6 @@ export function SecretariatEntitySidebar({
   const selectedAmount = selectedPriority
     ? (priorities.find(([label]) => label === selectedPriority)?.[1] ?? 0)
     : null;
-
-  useEffect(() => {
-    if (requestedYear === null) return;
-    let active = true;
-    loadYearData<SecretariatOverviewData>("secretariat-overview", requestedYear)
-      .then((data) => {
-        if (!active) return;
-        const match = data.entities.find((item) => item.code === entity.code);
-        if (!match) {
-          throw new Error(
-            `${entity.code} is not available in the ${requestedYear} data.`,
-          );
-        }
-        setDisplayed({
-          entity: match,
-          year: requestedYear,
-          source: data.meta.source,
-        });
-        setYearError(null);
-      })
-      .catch((reason: unknown) => {
-        if (!active) return;
-        setYearError(
-          reason instanceof Error
-            ? reason.message
-            : `Failed to load ${requestedYear} data.`,
-        );
-      })
-      .finally(() => {
-        if (active) setRequestedYear(null);
-      });
-    return () => {
-      active = false;
-    };
-  }, [entity.code, requestedYear]);
-
-  useEffect(() => {
-    if (selectionScope) return;
-    let active = true;
-    Promise.all(
-      years.map((trendYear) =>
-        loadYearData<SecretariatOverviewData>("secretariat-overview", trendYear)
-          .then((data) => ({ year: trendYear, data, failed: false }))
-          .catch(() => ({ year: trendYear, data: null, failed: true })),
-      ),
-    ).then((rows) => {
-      if (!active) return;
-      setTrendIncomplete(
-        rows.some(
-          (row) =>
-            row.failed ||
-            !row.data?.entities.some((item) => item.code === entity.code),
-        ),
-      );
-      setFundingTrend(
-        rows.map(({ year: trendYear, data }) => {
-          const match = data?.entities.find(
-            (item) => item.code === entity.code,
-          );
-          return {
-            year: String(trendYear),
-            ...(match
-              ? fundingAmounts(match)
-              : {
-                  regular_budget: null,
-                  other_assessed: null,
-                  extrabudgetary: null,
-                }),
-          };
-        }),
-      );
-    });
-    return () => {
-      active = false;
-    };
-  }, [entity, years, selectionScope]);
 
   const titleId = "secretariat-entity-sidebar-title";
   const hasTrend =
@@ -274,13 +338,15 @@ export function SecretariatEntitySidebar({
               : "mt-2 text-sm text-gray-500"
           }
         >
-          {fundingTrend === null
-            ? "Loading funding-source trend."
-            : !hasTrend
-              ? "No multi-year funding-source trend is available."
-              : trendIncomplete
-                ? "Some years are unavailable; gaps do not represent zero spending."
-                : "Funding-source trend is ready."}
+          {trendFiles.error
+            ? trendFiles.error
+            : fundingTrend === null
+              ? "Loading funding-source trend."
+              : !hasTrend
+                ? "No multi-year funding-source trend is available."
+                : trendIncomplete
+                  ? "Some years are unavailable; gaps do not represent zero expenditure."
+                  : "Funding-source trend is ready."}
         </p>
       </div>
     ),
@@ -289,13 +355,14 @@ export function SecretariatEntitySidebar({
       : `The published total and funding-source rows differ by ${formatBudget(Math.abs(breakdownDifference))}; the total is shown as published.`,
   };
 
-  const notice: FinancialDetailPanelNotice | undefined = yearError
-    ? {
-        tone: "error",
-        title: "Year unavailable",
-        description: `${yearError} Showing ${displayed.year} instead.`,
-      }
-    : undefined;
+  const perimeter = cebPerimeterLine(displayed.entity.code);
+  const fiscalYear =
+    displayed.entity.group === "pko"
+      ? `Peacekeeping fiscal year ${fiscalYearFromEnd(displayed.year).label} (July to June).`
+      : undefined;
+  const estimate = activeFundingSources.includes("extrabudgetary")
+    ? convertedAmount(displayed.records, displayed.entity.code)
+    : null;
 
   return (
     <DetailDrawer titleId={titleId} onClose={onClose} className="sm:w-[32rem]">
@@ -307,17 +374,7 @@ export function SecretariatEntitySidebar({
         }
         titleId={titleId}
         subtitle={showFundingBreakdown ? undefined : selectionScope}
-        controls={
-          <SidebarControls
-            shareHash={
-              selectionScope
-                ? undefined
-                : `secretariat-entity=${encodeURIComponent(displayed.entity.code)}`
-            }
-            onClose={onClose}
-            closeLabel="Close entity details"
-          />
-        }
+        controls={controls}
         total={{
           label: selectionScope ? "Selected expenditure" : "Total expenditure",
           value: formatBudget(displayed.entity.total),
@@ -334,37 +391,32 @@ export function SecretariatEntitySidebar({
               </>
             ) : undefined,
         }}
-        yearSelectorPlacement="header"
-        yearSelector={
-          selectionScope
-            ? undefined
-            : {
-                years: [...years].sort((a, b) => b - a),
-                selected: displayed.year,
-                label: "Select year",
-                onChange: (nextYear) => {
-                  if (nextYear !== displayed.year) {
-                    setYearError(null);
-                    setRequestedYear(nextYear);
-                  }
-                },
-                pending: requestedYear !== null,
-                pendingLabel:
-                  requestedYear === null
-                    ? undefined
-                    : `Loading ${requestedYear}…`,
-              }
-        }
         fundingBreakdown={showFundingBreakdown ? fundingBreakdown : undefined}
-        busy={requestedYear !== null}
-        statusMessage={
-          requestedYear === null
-            ? undefined
-            : `Loading ${requestedYear} data. Showing ${displayed.year} until it is ready.`
-        }
-        notice={notice}
         className="bg-white sm:w-full"
       >
+        {(perimeter || estimate || fiscalYear) && (
+          <ul className="mt-4 space-y-1 text-sm text-gray-600">
+            {fiscalYear && <li>{fiscalYear}</li>}
+            {perimeter && <li>{perimeter}</li>}
+            {estimate && (
+              <li>
+                <span className="font-medium text-gray-800">
+                  Converted amount:
+                </span>{" "}
+                the extrabudgetary amount,{" "}
+                <Src
+                  kind="data"
+                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · A/80/6 (Sect. 13) table 13.4`}
+                >
+                  {formatBudget(estimate.amount)}
+                </Src>
+                , is the expenditure that the budget document reports in Swiss
+                francs, converted at the budget exchange rate. The
+                organization’s own report in US dollars can differ.
+              </li>
+            )}
+          </ul>
+        )}
         <FinancialPanelSection heading="Priority areas">
           <div className="space-y-3">
             {priorities.map(([label, amount]) => (
@@ -386,6 +438,12 @@ export function SecretariatEntitySidebar({
             ))}
           </div>
         </FinancialPanelSection>
+        <SecretariatBudgetBreakdown
+          code={displayed.entity.code}
+          year={displayed.year}
+          fundingSources={activeFundingSources}
+          expenditureTotal={displayed.entity.total}
+        />
       </FinancialDetailPanel>
     </DetailDrawer>
   );

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import { browserOptions, detailPanel, portalUrl } from "./helpers.mjs";
 
 const flags = profiles[process.env.SITE_VARIANT ?? "public"];
 if (flags.portal) {
@@ -56,7 +56,7 @@ if (flags.portal) {
           `${portalUrl}/secretariat/trust-funds/#trust-fund=${encodeURIComponent("trust-fund-entity:OCHA:fund:DDN")}`,
           { waitUntil: "networkidle" },
         );
-        const dialog = page.getByRole("dialog", {
+        const dialog = detailPanel(page, {
           name: /Trust Fund for the Strengthening/,
         });
         const { content, more } = await checkPreview(dialog);
@@ -97,8 +97,7 @@ if (flags.portal) {
           window.location.hash =
             "trust-fund=trust-fund-entity%3ADPO%3Afund%3ACPK";
         });
-        await page
-          .getByRole("dialog")
+        await detailPanel(page)
           .getByRole("button", { name: "Show more", exact: true })
           .waitFor();
       }
@@ -108,11 +107,11 @@ if (flags.portal) {
     await page.goto(`${portalUrl}/system/organizations/#entity=UNCDF`, {
       waitUntil: "networkidle",
     });
-    await checkPreview(page.getByRole("dialog").first());
+    await checkPreview(detailPanel(page).first());
 
     if (flags.pooledFunds) {
       await page.goto(
-        `${portalUrl}/system/pooled-funds/mptf/#fund=PB000%402024`,
+        `${portalUrl}/system/pooled-funds/mptf/?year=2024#fund=PB000`,
         {
           waitUntil: "networkidle",
         },

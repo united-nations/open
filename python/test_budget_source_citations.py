@@ -229,5 +229,55 @@ class MetricCitationTests(unittest.TestCase):
         self.assertEqual(exporter.citation_source(source)["pdfPageScope"], "table")
 
 
+class PdfPageIndexTests(unittest.TestCase):
+    """A missing page index fails loudly unless the step is switched off."""
+
+    def setUp(self):
+        import json
+        import tempfile
+
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.saved = exporter.PROGRAMME_BUDGET_DATA, exporter.SRC
+        exporter.PROGRAMME_BUDGET_DATA = root / "programme-budget-data"
+        exporter.SRC = root / "release"
+        (exporter.SRC / "financial").mkdir(parents=True)
+        (exporter.SRC / "financial" / "2027.json").write_text(json.dumps({"citations": []}))
+
+    def tearDown(self):
+        exporter.PROGRAMME_BUDGET_DATA, exporter.SRC = self.saved
+        self.tmp.cleanup()
+
+    def view(self):
+        return {"citations": [{"citationId": "c1", "pdfPage": None}]}
+
+    def test_missing_index_names_the_file_and_the_producer_command(self):
+        with self.assertRaises(FileNotFoundError) as caught:
+            exporter.apply_pdf_page_index(self.view(), 2027)
+        message = str(caught.exception)
+        self.assertIn("ppb2027/extracted/financial_pages.json", message)
+        self.assertIn("python -m pipeline.extract.financial_pages --edition 2027", message)
+        self.assertIn("--no-pdf-page-index", message)
+
+    def test_switched_off_index_keeps_citations_without_pages(self):
+        view = self.view()
+        self.assertEqual(exporter.apply_pdf_page_index(view, 2027, required=False), (0, 1))
+        self.assertIsNone(view["citations"][0]["pdfPage"])
+
+    def test_present_index_fills_pages(self):
+        import json
+
+        sidecar = exporter.pdf_page_index_path(2027)
+        sidecar.parent.mkdir(parents=True)
+        sidecar.write_text(json.dumps({
+            "edition": 2027,
+            "inputSha256": exporter.sha256(exporter.SRC / "financial" / "2027.json"),
+            "citations": {"c1": {"pdfPage": 7, "pagePrecision": "row"}},
+        }))
+        view = self.view()
+        self.assertEqual(exporter.apply_pdf_page_index(view, 2027), (1, 1))
+        self.assertEqual(view["citations"][0]["pdfPage"], 7)
+
+
 if __name__ == "__main__":
     unittest.main()

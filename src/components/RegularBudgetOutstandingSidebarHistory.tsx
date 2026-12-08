@@ -42,7 +42,10 @@ export function RegularBudgetOutstandingSidebarHistory({
         <>
           {snapshot && amount !== null ? (
             <>
-              <p className="text-2xl font-medium" data-country-outstanding>
+              <p
+                className="text-base font-semibold tabular-nums"
+                data-country-outstanding
+              >
                 {money(amount)}
               </p>
               <p className="mt-1 text-sm text-gray-600">

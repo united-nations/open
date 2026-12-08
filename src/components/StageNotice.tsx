@@ -1,0 +1,98 @@
+"use client";
+
+import { yearLabel } from "@/components/GlobalYearSelector";
+import {
+  BUDGET_STAGES,
+  STAGE_LABELS,
+  nearestYears,
+  setBudgetStage,
+  setGlobalYear,
+  type BudgetStage,
+} from "@/lib/globalYear";
+import type { YearKind } from "@/lib/pageYears";
+
+/** "2019–2025", or a list when the years have gaps. */
+function describeYears(years: readonly number[], kind: YearKind): string {
+  const sorted = [...years].sort((a, b) => a - b);
+  const label = (year: number) => yearLabel(year, kind);
+  const continuous = sorted.every(
+    (year, index) => index === 0 || year === sorted[index - 1] + 1,
+  );
+  if (sorted.length === 1) return label(sorted[0]);
+  return continuous
+    ? `${label(sorted[0])}–${label(sorted.at(-1)!)}`
+    : sorted.map(label).join(", ");
+}
+
+const BUTTON_CLASS =
+  "rounded-full bg-white px-3 py-1 font-medium text-un-blue-text ring-1 ring-gray-300 hover:ring-un-blue focus-visible:outline-2 focus-visible:outline-un-blue";
+
+/**
+ * In place of a budget chart when the selected stage has no figures for the
+ * selected year. It offers the other stages of this year first, then the
+ * same stage at the nearest years. It never changes the stage or the year by
+ * itself.
+ */
+export function StageNotice({
+  year,
+  stage,
+  stages,
+  kind = "calendar",
+}: {
+  /** Calendar year (peacekeeping: the year in which the cycle ends). */
+  year: number;
+  stage: BudgetStage;
+  /** Calendar years with figures, per stage. */
+  stages: Record<BudgetStage, readonly number[]>;
+  kind?: YearKind;
+}) {
+  const years = stages[stage];
+  if (years.length === 0)
+    throw new Error(`StageNotice: no years with ${stage} figures`);
+  const label = yearLabel(year, kind);
+  const otherStages = BUDGET_STAGES.filter(
+    (other) => other !== stage && stages[other].includes(year),
+  );
+  const message =
+    year > Math.max(...years)
+      ? `${STAGE_LABELS[stage]} figures for ${label} are not yet published.`
+      : `No ${STAGE_LABELS[stage]} figures for ${label}.`;
+  return (
+    <div
+      role="status"
+      className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"
+    >
+      <p>{message}</p>
+      <p className="mt-2 flex flex-wrap gap-2">
+        {otherStages.map((other) => (
+          <button
+            key={other}
+            type="button"
+            onClick={() => setBudgetStage(other)}
+            className={BUTTON_CLASS}
+          >
+            Show {STAGE_LABELS[other]} {label}
+          </button>
+        ))}
+        {nearestYears(years, year).map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setGlobalYear(item)}
+            className={BUTTON_CLASS}
+          >
+            Show {STAGE_LABELS[stage]} {yearLabel(item, kind)}
+          </button>
+        ))}
+      </p>
+      <p className="mt-2 text-gray-600">
+        {BUDGET_STAGES.filter((item) => stages[item].length > 0)
+          .map(
+            (item) =>
+              `${STAGE_LABELS[item]} ${describeYears(stages[item], kind)}`,
+          )
+          .join(" · ")}
+      </p>
+    </div>
+  );
+}

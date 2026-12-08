@@ -1,4 +1,11 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  expandRankedList,
+  portalUrl,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -29,7 +36,7 @@ try {
         exact: true,
       })
       .press("Enter");
-    const contributions = page.getByRole("dialog", {
+    const contributions = detailPanel(page, {
       name: "MPTF voluntary contributions",
       exact: true,
     });
@@ -49,7 +56,7 @@ try {
       waitUntil: "networkidle",
     });
     await page.getByRole("radio", { name: "By group", exact: true }).waitFor();
-    await page.getByRole("slider", { name: "Select year" }).press("ArrowLeft");
+    await chooseYear(yearSelector(page), "2024");
     const separateSource = page
       .getByRole("group", { name: "Reporting source" })
       .getByRole("button", {
@@ -70,17 +77,10 @@ try {
     const group = page.locator(`section[aria-label="${heading}"]`);
     await group.locator("button").first().waitFor();
     assert.equal(await group.locator("button").count(), 4);
-    // Group-name search includes the signed amounts from the entire group.
-    const search = page.getByRole("searchbox");
-    await search.fill(heading);
-    await page
-      .locator("dl dd")
-      .getByText(formatBudget(163733038), { exact: true })
-      .waitFor();
     const peace = funds.find((node) => node.label === "UN Peacebuilding Fund");
     await group.getByRole("button", { name: peace.label, exact: true }).click();
     const panel = page.locator(
-      '[role="dialog"][aria-labelledby="trust-fund-title"]',
+      '[data-detail-drawer][aria-labelledby="trust-fund-title"]',
     );
     await panel.waitFor();
     await panel
@@ -104,7 +104,6 @@ try {
     await disclosure.locator(":scope > summary").click();
     assert.ok(await disclosure.locator('a[href$="#page=431"]').count());
     await page.keyboard.press("Escape");
-    await search.fill("");
     await page
       .getByRole("radio", { name: "By entity", exact: true })
       .locator("..")
@@ -124,16 +123,18 @@ try {
       .click();
     const list = page.getByRole("group", { name: "Ranked chart data" });
     for (const fund of funds.filter((node) => node.amount <= 0)) {
-      await search.fill(fund.label);
       const row = list.getByRole("button").filter({ hasText: fund.label });
+      // Charts have no free-text search: show all rows.
+      await expandRankedList(list);
       assert.ok((await row.innerText()).includes(formatBudget(fund.amount)));
       assert.equal(await row.count(), 1);
     }
     const haiti = funds.find((node) =>
       node.id.endsWith("mptf:haiti-cholera-response-fund"),
     );
-    await search.fill(haiti.label);
-    await list.getByRole("button").filter({ hasText: haiti.label }).click();
+    await page.evaluate((id) => {
+      location.hash = `trust-fund=${encodeURIComponent(id)}`;
+    }, haiti.id);
     await panel.waitFor();
     assert.equal(
       decodeURIComponent(new URL(page.url()).hash.split("=")[1]),
@@ -187,7 +188,7 @@ try {
       ),
     );
     console.log(
-      `PASS ${width}px: MPTF group search, signed totals, both grouping views, row citations, balance scope, contributor limits and negative accounts`,
+      `PASS ${width}px: MPTF group, both grouping views, row citations, balance scope, contributor limits and negative accounts`,
     );
     await page.close();
   }

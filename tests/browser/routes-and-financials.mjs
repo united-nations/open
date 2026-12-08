@@ -1,5 +1,12 @@
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import fs from "fs";
 import assert from "assert";
@@ -123,20 +130,19 @@ import assert from "assert";
   await page.goto(base + "/system/organizations/", {
     waitUntil: "networkidle",
   });
-  const fundingYear = page.getByRole("slider").first();
-  await fundingYear.focus();
-  await fundingYear.press("End");
-  while (Number(await fundingYear.getAttribute("aria-valuenow")) > 2024)
-    await fundingYear.press("ArrowLeft");
+  await chooseYear(yearSelector(page), "2024");
   await page.waitForTimeout(500);
   await page
     .getByRole("radio", { name: "Revenue", exact: true })
     .check({ force: true });
-  await page.getByRole("searchbox", { name: "Search entities" }).fill("PAHO");
-  await page.waitForTimeout(500);
+  await page.evaluate(() => {
+    location.hash = "entity=PAHO";
+  });
+  const paho = detailPanel(page, { name: /PAHO/ });
+  await paho.getByText("Total revenue", { exact: true }).waitFor();
   results.push({
     case: "PAHO-funding",
-    pass: (await page.locator("body").innerText()).includes("$1.2B"),
+    pass: /Total revenue\s+\$1\.2B/.test(await paho.innerText()),
   });
   await page.goto(base + "/system/contributors/", { waitUntil: "networkidle" });
   const body = await page.locator("body").innerText();
@@ -149,11 +155,7 @@ import assert from "assert";
   await page.goto(base + "/secretariat/?year=2023", {
     waitUntil: "networkidle",
   });
-  const slider = page.getByRole("slider").first();
-  await slider.focus();
-  await slider.press("End");
-  await slider.press("ArrowLeft");
-  await slider.press("ArrowLeft");
+  assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
   await page.waitForTimeout(500);
   const text = await page.locator("body").innerText();
   results.push({
@@ -169,13 +171,10 @@ import assert from "assert";
     await new Promise((resolve) => setTimeout(resolve, 800));
     await r.continue();
   });
-  const s = page.getByRole("slider").first();
-  await s.focus();
-  await s.press("End");
-  while (Number(await s.getAttribute("aria-valuenow")) > 2024)
-    await s.press("ArrowLeft");
-  await s.press("ArrowLeft");
-  await s.press("ArrowRight");
+  const s = yearSelector(page);
+  await chooseYear(s, "2024");
+  await chooseYear(s, "2023");
+  await chooseYear(s, "2024");
   await page.waitForTimeout(1300);
   const t = await page.locator("body").innerText();
   results.push({

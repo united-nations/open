@@ -10,7 +10,6 @@ import { SecretariatGroupBar } from "@/components/SecretariatStackedBar";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { SidebarControls } from "@/components/SidebarControls";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import { MapInteraction } from "@/components/MapInteraction";
 import {
@@ -19,7 +18,9 @@ import {
   useDeepLink,
 } from "@/hooks/useDeepLink";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -86,18 +87,15 @@ export function FieldMissionsMap({
 }) {
   const mapHeight = useViewportMapHeight(520);
   const years = useYearRanges().secretariatOverview;
-  const [chartYear, setYear] = useState(years.default);
+  const globalYear = useGlobalYear();
   const [showList, setShowList] = useState(false);
-  const [query, setQuery] = useState("");
-  const [missionLink, setMissionLink] = useDeepLink({
+  const [selectedMission, setMissionLink] = useDeepLink({
     hashPrefix: "field-mission",
   });
-  const [selectedMission, linkedYear] = missionLink?.split("@") ?? [];
-  const year = years.years.includes(Number(linkedYear))
-    ? Number(linkedYear)
-    : chartYear;
+  // The map and its panel show the global year; the hash names only the mission.
+  const year = globalYear;
+  const hasYear = years.years.includes(year);
   const closeMission = () => {
-    setYear(year);
     setMissionLink(null);
     clearSidebarHash();
   };
@@ -108,10 +106,23 @@ export function FieldMissionsMap({
   );
   const hasSelectedYear = overview?.meta.year === year;
   const openMission = (code: string) => {
-    if (hasSelectedYear) navigateToSidebar("field-mission", `${code}@${year}`);
+    if (hasSelectedYear) navigateToSidebar("field-mission", code);
   };
+  // Years in which the open mission is on the map, for the panel's year
+  // control and for its notice when the selected year does not have it.
+  const [missionYears, setMissionYears] = useState<{
+    code: string;
+    years: number[];
+  } | null>(null);
+  const [missionYearsError, setMissionYearsError] = useState<string | null>(
+    null,
+  );
   const [locationsError, setLocationsError] = useState<string | null>(null);
-  const [overviewError, setOverviewError] = useState<string | null>(null);
+  const [overviewFailure, setOverviewFailure] = useState<number | null>(null);
+  const overviewError =
+    overviewFailure === year
+      ? `Failed to load ${year} mission expenditure.`
+      : null;
 
   useEffect(() => {
     let active = true;
@@ -129,19 +140,57 @@ export function FieldMissionsMap({
   }, []);
 
   useEffect(() => {
+    if (!hasYear) return;
     let active = true;
     loadYearData<SecretariatOverviewData>("secretariat-overview", year)
       .then((data) => {
         if (active) setOverview(data);
       })
       .catch(() => {
-        if (active)
-          setOverviewError(`Failed to load ${year} mission expenditure.`);
+        if (active) setOverviewFailure(year);
       });
     return () => {
       active = false;
     };
-  }, [year]);
+  }, [year, hasYear]);
+
+  useEffect(() => {
+    if (!selectedMission || !entitiesData) return;
+    let active = true;
+    Promise.all(
+      years.years.map((item) =>
+        loadYearData<SecretariatOverviewData>("secretariat-overview", item),
+      ),
+    ).then(
+      (files) => {
+        if (!active) return;
+        setMissionYearsError(null);
+        setMissionYears({
+          code: selectedMission,
+          years: files
+            .filter((file) =>
+              buildFieldMissionModel(
+                file,
+                entitiesData,
+                kinds,
+              ).locatedMissions.some(
+                (mission) => mission.location.code === selectedMission,
+              ),
+            )
+            .map((file) => file.meta.year),
+        });
+      },
+      () => {
+        if (active)
+          setMissionYearsError("Failed to load the years of this mission.");
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [selectedMission, entitiesData, kinds, years.years]);
+  const selectedMissionYears =
+    missionYears?.code === selectedMission ? missionYears.years : null;
 
   const current = overview;
   const model = useMemo<FieldMissionModel | null>(() => {
@@ -162,24 +211,115 @@ export function FieldMissionsMap({
     return { ...financial, points };
   }, [current, entitiesData, kinds]);
 
+  const selectedPoint =
+    hasSelectedYear && model
+      ? model.points.find((point) => point.label === selectedMission)
+      : undefined;
+  const selectedLocation = entitiesData?.locations.find(
+    (location) => location.code === selectedMission,
+  );
+  const missionBody = (code: string) => {
+    if (!hasYear)
+      return (
+        <YearNotice
+          year={year}
+          years={years.years}
+          what="Field mission expenditure data"
+        />
+      );
+    if (selectedPoint && overview && model)
+      return (
+        <>
+          <p className="mt-2 text-sm text-gray-600">
+            {model.groups[selectedPoint.data.group].label}
+          </p>
+          <p className="mt-2 text-sm">
+            {missionLocationLabel(selectedPoint.data.location)}
+          </p>
+          <dl className="mt-4">
+            <dt>Expenditure in {overview.meta.year}</dt>
+            <dd className="text-xl font-bold tabular-nums">
+              {formatBudget(selectedPoint.data.amount)}
+            </dd>
+          </dl>
+        </>
+      );
+    const error = missionYearsError ?? locationsError ?? overviewError;
+    if (error) return <p className="text-sm text-red-700">{error}</p>;
+    if (!model || !hasSelectedYear || !selectedMissionYears)
+      return (
+        <p role="status" className="text-sm text-gray-600">
+          Loading mission details…
+        </p>
+      );
+    if (selectedMissionYears.length === 0)
+      return (
+        <p role="status" className="text-sm text-gray-600">
+          No expenditure is shown for {code} in any year.
+        </p>
+      );
+    return (
+      <YearNotice
+        year={year}
+        years={selectedMissionYears}
+        what={`Expenditure of ${code}`}
+      />
+    );
+  };
+  const missionPanel = selectedMission && (
+    <DetailDrawer
+      titleId="field-mission-title"
+      onClose={closeMission}
+      className="overflow-y-auto sm:w-[32rem]"
+    >
+      <div className="p-6">
+        <div className="flex items-start justify-between gap-3">
+          <h2 id="field-mission-title" className="text-xl font-bold">
+            <DrawerTitle>
+              {selectedLocation
+                ? `${selectedMission} · ${selectedLocation.name}`
+                : selectedMission}
+            </DrawerTitle>
+          </h2>
+          <div className="flex items-center gap-2">
+            <PanelYearSelector years={selectedMissionYears ?? years.years} />
+            <SidebarControls
+              onClose={closeMission}
+              closeLabel="Close mission details"
+              shareHash={`field-mission=${encodeURIComponent(selectedMission)}`}
+            />
+          </div>
+        </div>
+        <div className="mt-2">{missionBody(selectedMission)}</div>
+      </div>
+    </DetailDrawer>
+  );
+
+  if (!hasYear) {
+    return (
+      <>
+        <YearNotice
+          year={year}
+          years={years.years}
+          what="Field mission expenditure data"
+        />
+        {missionPanel}
+      </>
+    );
+  }
   if (!model || !entitiesData) {
     return (
-      <div className="flex h-[36rem] items-center justify-center bg-gray-50 text-gray-500">
-        {locationsError ?? overviewError ?? "Loading field mission data…"}
-      </div>
+      <>
+        <div className="flex h-[36rem] items-center justify-center bg-gray-50 text-gray-500">
+          {locationsError ?? overviewError ?? "Loading field mission data…"}
+        </div>
+        {missionPanel}
+      </>
     );
   }
 
   const showComposition = kinds.includes("spm") && kinds.includes("pko");
   const kindColors = kinds.map((group) => model.groups[group].color);
-  const selectedPoint = hasSelectedYear
-    ? model.points.find((point) => point.label === selectedMission)
-    : undefined;
-  const missionList = [...model.points].filter((point) =>
-    `${point.label} ${point.data.location.name}`
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  );
 
   return (
     <div className="relative w-full">
@@ -195,22 +335,6 @@ export function FieldMissionsMap({
           value={showList ? "list" : "map"}
           onValueChange={(value) => setShowList(value === "list")}
         />
-        <YearSlider
-          years={years.years}
-          selectedYear={year}
-          onChange={(nextYear) => {
-            setOverviewError(null);
-            setYear(nextYear);
-          }}
-        />
-        {showList && (
-          <ChartSearchInput
-            label="Search missions"
-            placeholder="Search missions…"
-            value={query}
-            onChange={setQuery}
-          />
-        )}
       </div>
 
       {showComposition && (
@@ -258,7 +382,7 @@ export function FieldMissionsMap({
       {showList ? (
         <RankedDetailList
           label="Field mission expenditure"
-          items={missionList.map((point) => ({
+          items={model.points.map((point) => ({
             id: point.label,
             label: point.data.location.name,
             description: point.label,
@@ -348,40 +472,7 @@ export function FieldMissionsMap({
         </MapInteraction>
       )}
 
-      {selectedPoint && overview && (
-        <DetailDrawer
-          titleId="field-mission-title"
-          onClose={closeMission}
-          className="overflow-y-auto sm:w-[32rem]"
-        >
-          <div className="p-6">
-            <div className="flex items-start justify-between gap-3">
-              <h2 id="field-mission-title" className="text-xl font-bold">
-                <DrawerTitle>
-                  {selectedPoint.label} · {selectedPoint.data.location.name}
-                </DrawerTitle>
-              </h2>
-              <SidebarControls
-                onClose={closeMission}
-                closeLabel="Close mission details"
-                shareHash={`field-mission=${encodeURIComponent(missionLink ?? "")}`}
-              />
-            </div>
-            <p className="mt-2 text-sm text-gray-600">
-              {model.groups[selectedPoint.data.group].label}
-            </p>
-            <p className="mt-2 text-sm">
-              {missionLocationLabel(selectedPoint.data.location)}
-            </p>
-            <dl className="mt-4">
-              <dt>Expenditure in {overview.meta.year}</dt>
-              <dd className="text-xl font-bold tabular-nums">
-                {formatBudget(selectedPoint.data.amount)}
-              </dd>
-            </dl>
-          </div>
-        </DetailDrawer>
-      )}
+      {missionPanel}
 
       <div className="mt-3 text-xs leading-relaxed text-gray-500">
         <p className="mb-2 max-w-2xl">

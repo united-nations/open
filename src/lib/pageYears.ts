@@ -1,0 +1,96 @@
+/**
+ * The calendar years that each data page has (global year plan v4). The
+ * selector in the section tab row lists these years; a page shows a notice
+ * for any other year. Peacekeeping datasets are converted from their
+ * cycle key to the calendar year in which the cycle ends.
+ */
+import manifest from "../../public/data/manifest.json";
+import { peacekeepingCalendarYear, type BudgetStage } from "@/lib/globalYear";
+
+export type YearKind = "calendar" | "peacekeeping";
+
+export interface PageYears {
+  years: number[];
+  kind: YearKind;
+  /** Budget pages: the years of each stage. `years` is their union. */
+  stages?: Record<BudgetStage, number[]>;
+}
+
+const union = (...lists: readonly (readonly number[])[]) =>
+  [...new Set(lists.flat())].sort((a, b) => a - b);
+
+const toCalendar = (keys: readonly number[]) =>
+  keys.map(peacekeepingCalendarYear);
+
+function calendar(...lists: readonly (readonly number[])[]): PageYears {
+  return { years: union(...lists), kind: "calendar" };
+}
+
+function budget(
+  kind: YearKind,
+  stages: Record<BudgetStage, number[]>,
+): PageYears {
+  return {
+    years: union(stages.expenditure, stages.approved, stages.proposed),
+    kind,
+    stages,
+  };
+}
+
+const organizations = calendar(
+  manifest.entitySpending.years,
+  manifest.entityRevenue.years,
+);
+
+const PAGE_YEARS: Record<string, PageYears> = {
+  "/system": organizations,
+  "/system/organizations": organizations,
+  "/system/contributors": calendar(manifest.donors.years),
+  "/system/contributors/assessments": calendar(
+    manifest.cebAssessments.years.filter((year) => year >= 2024),
+  ),
+  "/system/locations": calendar(
+    manifest.countryExpenses.years,
+    manifest.geographicExpenses.years,
+  ),
+  "/system/functions": calendar(manifest.entitySpending.years),
+  "/system/goals": calendar(manifest.sdgExpenses.years),
+  "/system/pooled-funds": calendar(manifest.pooledFunds.years),
+  "/system/pooled-funds/mptf": calendar(manifest.pooledFunds.years),
+  "/system/pooled-funds/ocha": calendar(manifest.ochaFunds.years),
+  "/secretariat": calendar(manifest.secretariatOverview.years),
+  "/secretariat/programme-budget": budget("calendar", {
+    expenditure: manifest.budgetPpb.years,
+    approved: manifest.budgetPpbApproved.years,
+    proposed: manifest.budgetPpbProposed.years,
+  }),
+  "/secretariat/programme-budget/contributors": calendar(
+    manifest.regularBudgetContributors.years,
+  ),
+  "/secretariat/peacekeeping-budget": budget("peacekeeping", {
+    expenditure: toCalendar(manifest.budgetPko.years),
+    approved: toCalendar(manifest.budgetPkoApproved.years),
+    proposed: toCalendar(manifest.budgetPkoProposed.years),
+  }),
+  "/secretariat/peacekeeping-budget/contributors": {
+    years: toCalendar(manifest.peacekeepingContributors.years),
+    kind: "peacekeeping",
+  },
+  "/secretariat/peacekeeping-budget/peace-operations": calendar(
+    manifest.secretariatOverview.years,
+  ),
+  "/secretariat/trust-funds": calendar(manifest.budgetTrustFunds.years),
+  "/secretariat/trust-funds/contributors": calendar(
+    manifest.trustFundContributors.years,
+  ),
+};
+
+/** The years of a route (pathname without a trailing slash); undefined off data pages. */
+export function pageYears(pathname: string): PageYears | undefined {
+  return PAGE_YEARS[pathname.replace(/\/+$/, "") || "/"];
+}
+
+/** The years of a budget page for one stage, or all its years. */
+export function stageYears(page: PageYears, stage: BudgetStage): number[] {
+  return page.stages?.[stage] ?? page.years;
+}

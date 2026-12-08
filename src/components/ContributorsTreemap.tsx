@@ -1,6 +1,12 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
@@ -10,7 +16,7 @@ import {
   organizationHierarchyGroups,
 } from "@/components/OrganizationHierarchySelect";
 import { useYearResource } from "@/hooks/useYearResource";
-import { loadStaticData } from "@/lib/data";
+import { loadStaticData, loadYearData } from "@/lib/data";
 import type { Entity } from "@/types";
 
 import {
@@ -20,7 +26,7 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -45,7 +51,8 @@ import {
   getFinancingInstrumentLabel,
   getFinancingInstrumentColor,
 } from "@/lib/financingInstruments";
-import { generateYearRange, useYearRanges } from "@/lib/useYearRanges";
+import { useYearRanges } from "@/lib/useYearRanges";
+import { useGlobalYear } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const emptyMetadata: Entity[] = [];
@@ -84,10 +91,6 @@ function getContributionBreakdown(
     });
   });
   return breakdown;
-}
-
-function matchesQuery(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
 }
 
 function describeSignedBreakdown(
@@ -159,12 +162,11 @@ function ContributorTooltip({
 
 export function ContributorsTreemap() {
   const yearRanges = useYearRanges();
-  const years = generateYearRange(yearRanges.donors.min, yearRanges.donors.max);
+  const years = yearRanges.donors.years;
   const [contributors, setContributors] = useState<Contributor[]>([]);
   const [selectedContributor, setSelectedContributor] =
     useState<Contributor | null>(null);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
   const [organization, setOrganization] = useState("all");
   const { value: metadata, loading: loadingMetadata } = useYearResource(
     "contributor-organization-metadata",
@@ -176,7 +178,8 @@ export function ContributorsTreemap() {
   const [selectedFunding, setSelectedFunding] = useState<string[]>(() =>
     CONTRIBUTION_TYPES.map(({ type }) => type),
   );
-  const [selectedYear, setSelectedYear] = useState(yearRanges.donors.default);
+  const selectedYear = useGlobalYear();
+  const hasYearData = years.includes(selectedYear);
   const [loadedYear, setLoadedYear] = useState<number | null>(null);
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "donor",
@@ -185,29 +188,39 @@ export function ContributorsTreemap() {
   const [assessmentLink, setAssessmentLink] = useDeepLink({
     hashPrefix: CEB_ASSESSMENTS_HASH,
   });
-  const [requestedAssessmentId, assessmentYear] =
-    assessmentLink?.split("@") ?? [];
-  const assessmentYears = yearRanges.cebAssessments;
-  const assessmentInitialYear =
-    assessmentYear === undefined
-      ? assessmentYears.default
-      : Number(assessmentYear);
-  const assessmentId = assessmentYears.years.includes(assessmentInitialYear)
-    ? requestedAssessmentId
-    : undefined;
+  const assessmentId = assessmentLink ?? undefined;
+
+  // Without data for the page year, the panel still opens (it shows a year
+  // notice); the contributor's identity comes from the latest year.
+  useEffect(() => {
+    if (hasYearData || !pendingDeepLink) return;
+    let current = true;
+    loadYearData<Record<string, ContributorData>>(
+      "donors",
+      Math.max(...years),
+    ).then((data) => {
+      if (!current) return;
+      const info = Object.hasOwn(data, pendingDeepLink)
+        ? data[pendingDeepLink]
+        : undefined;
+      if (info)
+        setSelectedContributor({
+          ...info,
+          name: pendingDeepLink,
+          category:
+            info.category ||
+            (isGovernmentDonor(info.status) ? "Government" : "Non-Government"),
+        });
+      setPendingDeepLink(null);
+    });
+    return () => {
+      current = false;
+    };
+  }, [hasYearData, pendingDeepLink, setPendingDeepLink, years]);
 
   useEffect(() => {
     if (!loading && pendingDeepLink && contributors.length > 0) {
-      const requestedYear = Number(
-        new URLSearchParams(window.location.search).get("year"),
-      );
-      if (yearRanges.donors.years.includes(requestedYear)) {
-        if (selectedYear !== requestedYear) {
-          setSelectedYear(requestedYear);
-          return;
-        }
-        if (loadedYear !== requestedYear) return;
-      }
+      if (loadedYear !== selectedYear) return;
       const contributor = contributors.find(
         (candidate) => candidate.name === pendingDeepLink,
       );
@@ -221,10 +234,14 @@ export function ContributorsTreemap() {
     setPendingDeepLink,
     selectedYear,
     loadedYear,
-    yearRanges.donors.years,
   ]);
 
   useEffect(() => {
+    if (!hasYearData) {
+      setContributors([]);
+      setLoading(false);
+      return;
+    }
     const controller = new AbortController();
     setLoading(true);
     fetch(`${basePath}/data/donors-${selectedYear}.json`, {
@@ -262,7 +279,7 @@ export function ContributorsTreemap() {
         setLoading(false);
       });
     return () => controller.abort();
-  }, [selectedYear]);
+  }, [hasYearData, selectedYear]);
 
   const open = useCallback(
     (contributor: Contributor) => {
@@ -327,9 +344,6 @@ export function ContributorsTreemap() {
     [signedContributors],
   );
   const availableFunding = availableContributionTypes(contributors);
-  const visibleContributors = signedContributors.filter((item) =>
-    matchesQuery(item.name, searchQuery),
-  );
 
   const toLeaf = useCallback(
     (contributor: Contributor) => {
@@ -473,6 +487,9 @@ export function ContributorsTreemap() {
   return (
     <div className="relative w-full" aria-busy={loading}>
       <DelayedChartLoading pending={loading} requestKey={selectedYear} />
+      {!hasYearData && (
+        <YearNotice year={selectedYear} years={years} what="Contributor data" />
+      )}
       {contributors.length > 0 && (
         <>
           <GroupedTreemap<ContributorRow, string, Contributor, string>
@@ -482,22 +499,15 @@ export function ContributorsTreemap() {
               minBandHeight: 28,
               rowGap: 3,
             }}
-            yearControl={
-              <>
-                <YearSlider
-                  years={years}
-                  selectedYear={selectedYear}
-                  onChange={setSelectedYear}
+            leadingControls={
+              !loadingMetadata && (
+                <OrganizationHierarchySelect
+                  groups={organizationGroups}
+                  selected={organization}
+                  onChange={setOrganization}
+                  allLabel="All organizations"
                 />
-                {!loadingMetadata && (
-                  <OrganizationHierarchySelect
-                    groups={organizationGroups}
-                    selected={organization}
-                    onChange={setOrganization}
-                    allLabel="All organizations"
-                  />
-                )}
-              </>
+              )
             }
             filterControls={
               <div
@@ -525,7 +535,7 @@ export function ContributorsTreemap() {
             }
             rows={rows.map((row) => ({
               ...row,
-              value: visibleContributors
+              value: signedContributors
                 .filter(
                   (item) =>
                     (isUnattributed(item)
@@ -540,35 +550,55 @@ export function ContributorsTreemap() {
                   0,
                 ),
             }))}
-            search={{
-              value: searchQuery,
-              onChange: setSearchQuery,
-              label: "Search contributors",
-              placeholder: "Search contributors...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, query) =>
-                positiveContributors.some(
-                  (contributor) =>
-                    getDisplayName(contributor.name) === leafLabel &&
-                    matchesQuery(contributor.name, query),
-                ),
-            }}
             summaries={[
               {
                 key: "net",
-                label: searchQuery
-                  ? "Matching revenue"
-                  : revenueCoverage(selectedYear)?.controls === false
+                label:
+                  revenueCoverage(selectedYear)?.controls === false
                     ? "Partial reported revenue"
                     : "Total revenue",
-                value: organizationUnavailable
-                  ? "Unavailable"
-                  : formatBudget(
-                      visibleContributors.reduce(
+                value: organizationUnavailable ? (
+                  "Unavailable"
+                ) : (
+                  <SrcAggregate
+                    partsId={partsId(
+                      "ceb-contributors",
+                      "treemap",
+                      selectedYear,
+                      signedContributors.length,
+                    )}
+                    from={cebFrom(
+                      "donors",
+                      selectedYear,
+                      "[contributor].contributions (sum, filters applied)",
+                    )}
+                    build={() =>
+                      cebAggregate(
+                        "donors",
+                        selectedYear,
+                        `Revenue ${selectedYear} by contributor, as shown`,
+                        signedContributors.reduce(
+                          (sum, item) =>
+                            sum + getTotalContributions(item.contributions),
+                          0,
+                        ),
+                        signedContributors.map((item) => [
+                          item.name,
+                          getTotalContributions(item.contributions),
+                          `[${JSON.stringify(item.name)}].contributions (filtered)`,
+                        ]),
+                      )
+                    }
+                  >
+                    {formatBudget(
+                      signedContributors.reduce(
                         (sum, item) =>
                           sum + getTotalContributions(item.contributions),
                         0,
                       ),
-                    ),
+                    )}
+                  </SrcAggregate>
+                ),
               },
             ]}
             totalLabel={
@@ -581,6 +611,12 @@ export function ContributorsTreemap() {
             }
             plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
             showLeafValues
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={
+              selectedContributor && !assessmentId
+                ? `${selectedContributor.name}:${selectedContributor.category}`
+                : null
+            }
             formatValue={formatBudget}
             formatAccessibleValue={formatBudget}
             renderTooltip={(context) => (
@@ -594,7 +630,7 @@ export function ContributorsTreemap() {
                         selectedFunding.includes(type),
                       )
                     ? "Select a financing instrument to show revenue."
-                    : "No contributors match the selected organizations, financing instruments and search."}
+                    : "No contributors match the selected organizations, financing instruments."}
               </div>
             }
           />
@@ -609,7 +645,7 @@ export function ContributorsTreemap() {
         </div>
       )}
 
-      {!loading && contributors.length === 0 && (
+      {hasYearData && !loading && contributors.length === 0 && (
         <div
           className={`flex w-full items-center justify-center bg-gray-100 ${SYSTEM_TREEMAP_HEIGHT_CLASS}`}
         >
@@ -625,7 +661,6 @@ export function ContributorsTreemap() {
           }
           assessmentId={assessmentId}
           initialSection={assessmentId ? "assessments" : undefined}
-          initialYear={assessmentId ? assessmentInitialYear : selectedYear}
           onClose={() => {
             setSelectedContributor(null);
             setAssessmentLink(null);

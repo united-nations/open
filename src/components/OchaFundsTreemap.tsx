@@ -3,8 +3,10 @@
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
-import { YearSlider } from "@/components/YearSlider";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_TYPES, OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
 import type { OchaAnnual, OchaIndex, OchaMetric } from "@/types/ocha";
@@ -13,33 +15,21 @@ export function OchaFundsTreemap({
   data,
   annual,
   metric,
-  search,
-  onSearch,
   fundType,
   onFundType,
-  onYear,
   onFund,
 }: {
   data: OchaIndex;
   annual: OchaAnnual;
   metric: OchaMetric;
-  search: string;
-  onSearch: (value: string) => void;
   fundType: string;
   onFundType: (value: string) => void;
-  onYear: (year: number) => void;
   onFund: (id: string) => void;
 }) {
   const definition = OCHA_METRICS[metric];
   const matching = Object.entries(annual.funds)
     .map(([id, amounts]) => ({ ...data.funds[id], ...amounts }))
-    .filter(
-      (fund) =>
-        (fundType === "all" || fund.type === fundType) &&
-        `${fund.name} ${fund.type}`
-          .toLowerCase()
-          .includes(search.trim().toLowerCase()),
-    );
+    .filter((fund) => fundType === "all" || fund.type === fundType);
   return (
     <GroupedTreemap
       className="[&>div:nth-child(2)]:flow-root"
@@ -73,6 +63,7 @@ export function OchaFundsTreemap({
       showRowLabels
       showLeafValues
       plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+      rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       totalLabel={definition.label}
       summaries={[
         {
@@ -85,13 +76,6 @@ export function OchaFundsTreemap({
       ]}
       formatValue={formatPooledAmount}
       formatAccessibleValue={formatPooledAmount}
-      search={{
-        value: search,
-        onChange: onSearch,
-        label: "Search OCHA pooled funds",
-        placeholder: "Search funds…",
-        predicate: () => true,
-      }}
       searchAccessory={
         <FinancialFlowColumnSelect
           label="OCHA fund type"
@@ -103,13 +87,6 @@ export function OchaFundsTreemap({
             { value: "CERF", label: "CERF" },
             { value: "CBPF", label: "Country-based and regional funds" },
           ]}
-        />
-      }
-      yearControl={
-        <YearSlider
-          years={data.meta.years}
-          selectedYear={annual.year}
-          onChange={onYear}
         />
       }
       renderTooltip={({ row, leaf }) => (

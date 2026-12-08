@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import {
   FinancialPanelHeading,
   FinancialPanelRankedRow,
@@ -13,12 +14,15 @@ export interface PooledRankedRow {
   id: string;
   name: string;
   amount: number | null;
+  /** The panel this row opens on the current page. */
+  panel?: { kind: "entity" | "donor"; value: string };
+  /** A page this row opens (a fund on its own page), when it has no panel here. */
   href?: string;
 }
 export function groupPooledRows(rows: PooledRankedRow[]): PooledRankedRow[] {
   const groups = new Map<string, PooledRankedRow[]>();
   for (const row of rows) {
-    const key = `${row.id}:${row.href ?? ""}`;
+    const key = `${row.id}:${row.panel?.value ?? row.href ?? ""}`;
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
   return [...groups.values()]
@@ -37,7 +41,8 @@ export function PooledFundsRankedRows({
   rows,
   color = "#009edb",
 }: {
-  title: string;
+  /** Omit when the surrounding subsection heading already names the list. */
+  title?: string;
   rows: PooledRankedRow[];
   color?: string;
 }) {
@@ -51,13 +56,21 @@ export function PooledFundsRankedRows({
   );
   return (
     <section className="space-y-2">
-      <FinancialPanelHeading subheading>{title}</FinancialPanelHeading>
+      {title && (
+        <FinancialPanelHeading subheading>{title}</FinancialPanelHeading>
+      )}
       {(showAll ? visible : visible.slice(0, 10)).map((row) => (
         <FinancialPanelRankedRow
-          key={`${row.id}:${row.href ?? ""}`}
+          key={`${row.id}:${row.panel?.value ?? row.href ?? ""}`}
           label={row.name}
           value={formatPooledAmount(row.amount)}
-          onClick={row.href ? () => router.push(row.href!) : undefined}
+          onClick={
+            row.panel
+              ? () => navigateToSidebar(row.panel!.kind, row.panel!.value)
+              : row.href
+                ? () => router.push(row.href!)
+                : undefined
+          }
         >
           <FinancialPanelBar
             percent={(Math.max(0, row.amount ?? 0) / maximum) * 100}
@@ -67,7 +80,7 @@ export function PooledFundsRankedRows({
       ))}
       {visible.length > 10 && (
         <button
-          className="min-h-10 text-sm text-un-blue hover:underline"
+          className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
           onClick={() => setShowAll(!showAll)}
         >
           {showAll ? "Show fewer" : `Show all ${visible.length}`}

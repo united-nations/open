@@ -23,6 +23,16 @@ SOURCES = {"Regular assessed": "regular_budget", "Other Assessed": "other_assess
 MISSION = {"A/74/736", "A/75/786", "A/76/717", "A/77/779", "A/78/726", "A/79/788", "A/80/643"}
 SUPPORT = {"A/74/743", "A/75/656", "A/76/596", "A/77/631", "A/78/638", "A/79/680", "A/80/631"}
 IRMCT = {"A/75/383", "ST/ADM/SER.B/1010", "ST/ADM/SER.B/1025", "A/77/528", "A/79/555", "A/80/505"}
+# Reviewed rows whose amount is expenditure that a budget document prints in
+# Swiss francs, converted at the budget rate:
+# (entity code, year, SOURCE_TYPE) -> (REFERENCE as the input cites it, source).
+# ITC 2024 extrabudgetary, $125.3m: the 2024 expenditure in A/80/6 (Sect. 13),
+# table 13.4 (SwF 102,991.9 thousand at SwF 0.8220 = $1, para. 13.33). The input
+# row cites A/79/6, whose 2024 figure is an estimate (SwF 91,959.0 thousand), so
+# that citation is not the source of the amount.
+CONVERTED_EXPENDITURE = {
+    ("ITC", 2024, "Voluntary"): ("A/79/6", "A/80/6 (Sect. 13), table 13.4"),
+}
 
 
 def read_json(path: str) -> dict:
@@ -43,6 +53,24 @@ def funding(row: dict, arrangements: dict) -> dict:
         raise ValueError(f"Unclassified financing: {source} / {reference}")
     return {"id": family, "family": family, "label": FAMILIES[family],
             "subtype": "budget", "evidence": f"Annual-report source: {source}; {reference}"}
+
+
+def amount_basis(code: str, year: int, raw: dict) -> dict:
+    rule = CONVERTED_EXPENDITURE.get((code, year, raw["SOURCE_TYPE"]))
+    if rule is None:
+        return {}
+    cited, source = rule
+    if raw["REFERENCE"] != cited:
+        raise ValueError(f"{code} {year}: input cites {raw['REFERENCE']}, reviewed {cited}; review the rule")
+    return {"amountBasis": "converted_expenditure", "basisSource": source}
+
+
+def cell_basis(rows: list[dict]) -> dict:
+    bases = {(r.get("amountBasis"), r.get("basisSource")) for r in rows}
+    if len(bases) != 1:
+        raise ValueError(f"Cell mixes amount bases: {sorted(map(str, bases))}")
+    basis, document = bases.pop()
+    return {"amountBasis": basis, "basisSource": document} if basis else {}
 
 
 def resolve_records() -> tuple[list[dict], dict, dict]:
@@ -91,8 +119,12 @@ def resolve_records() -> tuple[list[dict], dict, dict]:
                 "reference": raw["REFERENCE"], "note": raw["NOTE"],
                 "amount_exact": raw["AMOUNT"], "amount": float(Decimal(raw["AMOUNT"])),
                 "arrangement": arrangement,
+                **amount_basis(code, year, raw),
             })
     assert len({r["id"] for r in records}) == len(records)
+    for (code, year, source), (_, document) in CONVERTED_EXPENDITURE.items():
+        if not any(r["code"] == code and r["year"] == year and r["source_type"] == source for r in records):
+            raise ValueError(f"Converted-expenditure rule matches no row: {code} {year} {source} ({document})")
     return records, taxonomy, snapshots
 
 
@@ -110,7 +142,8 @@ def build_overview(year: int, records: list[dict], taxonomy: dict, snapshots: di
         for row in rows:
             grouped[(row["priority_area"], row["funding_source"])].append(row)
         cells = [{"priority_area": p, "funding_source": s, "amount": float(exact_total(rs)),
-                  "amount_exact": str(exact_total(rs)), "record_ids": [r["id"] for r in rs]}
+                  "amount_exact": str(exact_total(rs)), "record_ids": [r["id"] for r in rs],
+                  **cell_basis(rs)}
                  for (p, s), rs in sorted(grouped.items())]
         total = exact_total(rows)
         priorities = {p: exact_total([r for r in rows if r["priority_area"] == p]) for p, _ in grouped}

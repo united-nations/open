@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  yearOptions,
+} from "./helpers.mjs";
 
 assert.equal(profiles.public.regularBudgetOutstanding, false);
 assert.equal(profiles.preview.regularBudgetOutstanding, false);
@@ -18,7 +24,7 @@ if (flags.programmeBudget && !flags.regularBudgetOutstanding) {
       `${portalUrl}/secretariat/programme-budget/contributors/#regular-budget-contributor=Germany`,
       { waitUntil: "networkidle" },
     );
-    const sidebar = page.getByRole("dialog", { name: "Germany", exact: true });
+    const sidebar = detailPanel(page, { name: "Germany", exact: true });
     await sidebar.waitFor();
     await sidebar
       .getByRole("heading", { name: "Payment status history", exact: true })
@@ -47,12 +53,10 @@ if (flags.programmeBudget && !flags.regularBudgetOutstanding) {
       await page.locator("body").textContent(),
       /outstanding balances|autumn debtor|debtor list|Balance \/ annual assessment/i,
     );
-    await sidebar
-      .getByRole("button", { name: "Select year", exact: true })
-      .click();
-    assert.equal(
-      await page.getByRole("button", { name: "2018", exact: true }).count(),
-      0,
+    assert.ok(
+      !(await yearOptions(panelYearSelector(sidebar))).some((option) =>
+        option.label.startsWith("2018"),
+      ),
     );
     assert.ok(
       !requests.some((url) => /regular-budget-outstanding-\d+\.json/.test(url)),

@@ -8,26 +8,34 @@ import {
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { SidebarControls } from "./SidebarControls";
+import { PanelYearSelector } from "./PanelYearSelector";
+import { YearNotice } from "./YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import { formatBudget } from "@/lib/entities";
 import {
   geographicStyle,
   type GeographicExpense,
 } from "@/lib/geographicExpenses";
 
+/**
+ * A region or other reporting level that is not a country. The panel shows
+ * the page year; `row` is the location's data in that year, if any.
+ */
 export function GeographicSidebar({
+  location,
   row,
-  year,
   years,
-  onYearChange,
   onClose,
 }: {
-  row: GeographicExpense;
-  year: number;
+  location: Pick<GeographicExpense, "name" | "level">;
+  row: GeographicExpense | undefined;
   years: number[];
-  onYearChange: (year: number) => void;
   onClose: () => void;
 }) {
-  const entries = Object.entries(row.entities).sort((a, b) => b[1] - a[1]);
+  const year = useGlobalYear();
+  const entries = Object.entries(row?.entities ?? {}).sort(
+    (a, b) => b[1] - a[1],
+  );
   const max = Math.max(1, ...entries.map(([, value]) => value));
   return (
     <DetailDrawer
@@ -36,47 +44,58 @@ export function GeographicSidebar({
       className="sm:w-2/3 lg:w-1/3 lg:min-w-[500px]"
     >
       <FinancialDetailPanel
-        title={<DrawerTitle>{row.name}</DrawerTitle>}
+        title={<DrawerTitle>{location.name}</DrawerTitle>}
         titleId="geographic-sidebar-title"
-        subtitle={geographicStyle(row.level).label}
+        subtitle={geographicStyle(location.level).label}
         className="sm:w-full"
-        yearSelectorPlacement="header"
-        yearSelector={{
-          label: "Select year",
-          years,
-          selected: year,
-          onChange: onYearChange,
-        }}
         controls={
-          <SidebarControls onClose={onClose} closeLabel="Close sidebar" />
+          <>
+            <PanelYearSelector years={years} />
+            <SidebarControls onClose={onClose} closeLabel="Close sidebar" />
+          </>
         }
       >
-        <div className="space-y-5">
-          <FinancialPanelTotalRow
-            label="Total expenditure"
-            value={formatBudget(row.total)}
+        {!years.includes(year) ? (
+          <YearNotice
+            year={year}
+            years={years}
+            what="Geographic expenditure data"
           />
-          {row.notes.map((note) => (
-            <p key={note} className="text-sm">
-              {note}
-            </p>
-          ))}
-          <div>
-            <FinancialPanelHeading>Expenditure by entity</FinancialPanelHeading>
-            {entries.map(([entity, amount]) => (
-              <FinancialPanelRankedRow
-                key={entity}
-                label={entity}
-                value={formatBudget(amount)}
-              >
-                <FinancialPanelBar
-                  percent={(Math.max(0, amount) / max) * 100}
-                  color={geographicStyle(row.level).color}
-                />
-              </FinancialPanelRankedRow>
+        ) : !row ? (
+          <p role="status" className="text-sm text-gray-500">
+            No expenditure is shown for {location.name} in {year} with the
+            selected organizations and reporting levels.
+          </p>
+        ) : (
+          <div className="space-y-5">
+            <FinancialPanelTotalRow
+              label="Total expenditure"
+              value={formatBudget(row.total)}
+            />
+            {row.notes.map((note) => (
+              <p key={note} className="text-sm">
+                {note}
+              </p>
             ))}
+            <div>
+              <FinancialPanelHeading subheading className="mb-2">
+                Expenditure by entity
+              </FinancialPanelHeading>
+              {entries.map(([entity, amount]) => (
+                <FinancialPanelRankedRow
+                  key={entity}
+                  label={entity}
+                  value={formatBudget(amount)}
+                >
+                  <FinancialPanelBar
+                    percent={(Math.max(0, amount) / max) * 100}
+                    color={geographicStyle(row.level).color}
+                  />
+                </FinancialPanelRankedRow>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </FinancialDetailPanel>
     </DetailDrawer>
   );

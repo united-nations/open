@@ -84,24 +84,6 @@ export function trustFundScheduleGroups(data: BudgetData) {
   return [...groups.values()].sort((a, b) => Number(a.code) - Number(b.code));
 }
 
-export function trustFundSearchText(
-  node: BudgetNode,
-  parent?: BudgetNode,
-  grouping: TrustFundGrouping = "entity",
-) {
-  return [
-    node.label,
-    node.code,
-    node.entity?.acronym,
-    parent?.label,
-    parent?.code,
-    parent?.entity?.acronym,
-    grouping === "group" ? node.scheduleGroup?.label : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
-}
-
 /** Keep source scope consistent across tiles, totals, deep links and year changes. */
 export function trustFundReportingData(
   data: BudgetData,

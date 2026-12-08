@@ -1,4 +1,10 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
@@ -23,14 +29,11 @@ try {
     location.hash =
       "regular-budget=section-1~executive-office-of-the-secretary-general";
   });
-  const sidebar = page.getByRole("dialog").filter({
-    has: page.getByRole("button", { name: "Select year", exact: true }),
+  const sidebar = detailPanel(page).filter({
+    has: panelYearSelector(page),
   });
   await sidebar.waitFor();
-  await sidebar
-    .getByRole("button", { name: "Select year", exact: true })
-    .click();
-  await page.getByRole("button", { name: "2025", exact: true }).click();
+  await chooseYear(panelYearSelector(sidebar), "2025");
   await sidebar.getByText("$34.2M", { exact: true }).first().waitFor();
   for (const amount of ["$17.6M", "$1.2M", "$34.2M"]) {
     assert.ok((await sidebar.innerText()).includes(amount));

@@ -1,25 +1,31 @@
 "use client";
+
+import { useYearFiles } from "@/hooks/useYearFiles";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelHeading,
   FinancialPanelSection,
 } from "@un-eosg/ui/components/financial-panel-parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
 import { SidebarControls } from "@/components/SidebarControls";
-import { FiscalYearSelector } from "@/components/FiscalYearSelector";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { StageNotice } from "@/components/StageNotice";
+import { YearNotice } from "@/components/YearNotice";
 import {
   SidebarStackedTrend,
   type FinancingInstrumentDataPoint,
   type FinancingSeries,
 } from "@/components/SidebarStackedTrend";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useContributorSidebarYear } from "@/hooks/useContributorSidebarYear";
 import {
   COST_CLASS_BAND_COLORS,
   COST_CLASS_KEYS,
@@ -29,14 +35,14 @@ import {
   type CostClassKey,
 } from "@/lib/budgetGroupings";
 import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
-import { loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
+import { cycleLabel, peacekeepingCalendarYear } from "@/lib/globalYear";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { BudgetData, BudgetNodeSource } from "@/types";
 
 import {
   PEACEKEEPING_METRICS,
-  peacekeepingSidebarHash,
+  PEACEKEEPING_SIDEBAR_HASH,
   type PeacekeepingMetric,
 } from "@/lib/peacekeepingBudget";
 
@@ -59,11 +65,8 @@ interface CostItem {
   amount: number;
 }
 
-export interface PeacekeepingMissionSidebarProps {
-  metric: PeacekeepingMetric;
-  code: string;
-  name: string;
-  locationLabel: string | null;
+/** Figures of one mission in the selected stage and cycle, from the page data. */
+export interface PeacekeepingMissionFigures {
   fiscalYear: string;
   total: number | null;
   classes: Record<CostClassKey, number | null> | null;
@@ -71,14 +74,52 @@ export interface PeacekeepingMissionSidebarProps {
   items: Record<CostClassKey, CostItem[]> | null;
   source?: BudgetNodeSource;
   references?: BudgetNodeSource[];
+}
+
+export interface PeacekeepingMissionSidebarProps {
+  metric: PeacekeepingMetric;
+  /** Calendar year in which the selected July–June cycle ends. */
+  calendarYear: number;
+  /** Calendar years with figures, per stage (for the stage notice). */
+  stageYears: Record<PeacekeepingMetric, readonly number[]>;
+  code: string;
+  name: string;
+  locationLabel: string | null;
+  /** Null while the page data for the selected stage and cycle loads. */
+  figures: PeacekeepingMissionFigures | null;
+  /** The page data for the selected stage and cycle failed to load. */
+  error?: string | null;
   onClose: () => void;
 }
 
-function missionTrendYear(data: BudgetData | null, code: string, year: number) {
-  const account = data?.peacekeepingSupplement?.accounts.find(
+/** Every budget-pko file of one stage, keyed by dataset key (first year of the cycle). */
+export function usePeacekeepingStageFiles(metric: PeacekeepingMetric) {
+  const ranges = useYearRanges();
+  const keys = (
+    metric === "approved"
+      ? ranges.budgetPkoApproved
+      : metric === "proposed"
+        ? ranges.budgetPkoProposed
+        : ranges.budgetPko
+  ).years;
+  return useYearFiles<BudgetData>(`budget-pko-${metric}`, keys);
+}
+
+/** Calendar years (the year the cycle ends) in which a mission or account has figures. */
+export function peacekeepingItemYears(
+  files: readonly { key: number; data: BudgetData }[],
+  code: string,
+): number[] {
+  return files
+    .filter(({ data }) => missionTrendYear(data, code, 0).hasTotal)
+    .map(({ key }) => peacekeepingCalendarYear(key));
+}
+
+function missionTrendYear(data: BudgetData, code: string, year: number) {
+  const account = data.peacekeepingSupplement?.accounts.find(
     (row) => row.code === code,
   );
-  const nodes = data?.nodes.filter((node) => node.mission === code) ?? [];
+  const nodes = data.nodes.filter((node) => node.mission === code);
   const hasTotal = !!account || nodes.some((node) => node.tier === "mission");
   const point: FinancingInstrumentDataPoint = { year: fiscalYearLabel(year) };
   const sources: Record<string, BudgetNodeSource[]> = {};
@@ -105,7 +146,7 @@ function missionTrendYear(data: BudgetData | null, code: string, year: number) {
   );
   point[ADDITIONAL_AUTHORITY.key] = authority?.amount ?? (hasTotal ? 0 : null);
   sources[ADDITIONAL_AUTHORITY.key] = authority ? [authority.source] : [];
-  return { point, sources };
+  return { point, sources, hasTotal };
 }
 
 function CostClassBreakdownRow({
@@ -189,130 +230,40 @@ function CostClassBreakdownRow({
 
 export function PeacekeepingMissionSidebar({
   metric,
+  calendarYear,
+  stageYears,
   code,
   name,
   locationLabel,
-  fiscalYear: initialFiscalYear,
-  total: initialTotal,
-  classes: initialClasses,
-  classReferences: initialClassReferences,
-  items: initialItems,
-  source: initialSource,
-  references: initialReferences,
+  figures,
+  error,
   onClose,
 }: PeacekeepingMissionSidebarProps) {
-  const ranges = useYearRanges();
-  const years = (
-    metric === "approved"
-      ? ranges.budgetPkoApproved
-      : metric === "proposed"
-        ? ranges.budgetPkoProposed
-        : ranges.budgetPko
-  ).years;
   const metricLabel = PEACEKEEPING_METRICS[metric];
-  const selection = useContributorSidebarYear<BudgetData>(
-    `budget-pko-${metric}`,
-    Number.parseInt(initialFiscalYear, 10),
-  );
-  const missionNodes =
-    selection.data?.nodes.filter((node) => node.mission === code) ?? [];
-  const mission = selection.data?.nodes.find(
-    (node) =>
-      node.tier === "mission" &&
-      (node.code === code || node.mission === code) &&
-      node.costClass === "total",
-  );
-  const account = selection.data?.peacekeepingSupplement?.accounts.find(
-    (row) => row.code === code,
-  );
-  const ready =
-    !selection.loading &&
-    !selection.error &&
-    (selection.isInitialYear || !!mission || !!account);
-  const fiscalYear = selection.isInitialYear
-    ? initialFiscalYear
-    : (selection.data?.meta.fiscalYear ?? fiscalYearLabel(selection.year));
-  const total = ready
-    ? selection.isInitialYear
-      ? initialTotal
-      : (account?.amount ?? mission?.amount ?? null)
+  const hasStage = stageYears[metric].includes(calendarYear);
+  const stageFiles = usePeacekeepingStageFiles(metric);
+  const itemYears = stageFiles.files
+    ? peacekeepingItemYears(stageFiles.files, code)
     : null;
-  const classes = selection.isInitialYear
-    ? initialClasses
-    : (Object.fromEntries(
-        COST_CLASS_KEYS.map((key) => [
-          key,
-          missionNodes.find(
-            (node) => node.tier === "class" && node.costClass === key,
-          )?.amount ?? null,
-        ]),
-      ) as Record<CostClassKey, number | null>);
-  const classReferences = selection.isInitialYear
-    ? initialClassReferences
-    : (Object.fromEntries(
-        COST_CLASS_KEYS.map((key) => [
-          key,
-          missionNodes
-            .filter((node) => node.tier === "class" && node.costClass === key)
-            .flatMap((node) => collectBudgetNodeSources(node)),
-        ]),
-      ) as Partial<Record<CostClassKey, BudgetNodeSource[]>>);
-  const items = selection.isInitialYear
-    ? initialItems
-    : (Object.fromEntries(
-        COST_CLASS_KEYS.map((key) => [
-          key,
-          missionNodes
-            .filter((node) => node.tier === "item" && node.costClass === key)
-            .map((node) => ({
-              label: node.label,
-              amount: node.amount,
-              references: collectBudgetNodeSources(node),
-            }))
-            .sort(
-              (a, b) => b.amount - a.amount || a.label.localeCompare(b.label),
-            ),
-        ]),
-      ) as Record<CostClassKey, CostItem[]>);
-  const source = selection.isInitialYear
-    ? initialSource
-    : (account?.source ?? mission?.source);
-  const references = selection.isInitialYear
-    ? initialReferences
-    : account
-      ? [account.source, ...account.breakdown.map((row) => row.source)]
-      : missionNodes.flatMap((node) => collectBudgetNodeSources(node));
-  const [trendSources, setTrendSources] = useState<
-    Record<string, Record<string, BudgetNodeSource[]>>
-  >({});
-  const [trend, setTrend] = useState<FinancingInstrumentDataPoint[] | null>(
-    null,
+  const fiscalYear = figures?.fiscalYear ?? cycleLabel(calendarYear);
+  const total = hasStage ? (figures?.total ?? null) : null;
+  const classes = figures?.classes ?? null;
+  const classReferences = figures?.classReferences;
+  const items = figures?.items ?? null;
+  const source = figures?.source;
+  const references = figures?.references;
+  const ready = hasStage && !error && total !== null;
+  const trendRows = stageFiles.files?.map(({ key, data }) =>
+    missionTrendYear(data, code, key),
   );
-
-  useEffect(() => {
-    let active = true;
-    Promise.all(
-      years.map((trendYear) =>
-        loadYearData<BudgetData>(`budget-pko-${metric}`, trendYear)
-          .then((data) => ({ year: trendYear, data }))
-          .catch(() => ({ year: trendYear, data: null })),
-      ),
-    ).then((rows) => {
-      if (!active) return;
-      const trendYears = rows.map(({ year, data }) =>
-        missionTrendYear(data, code, year),
-      );
-      setTrendSources(
-        Object.fromEntries(
-          trendYears.map(({ point, sources }) => [point.year, sources]),
-        ),
-      );
-      setTrend(trendYears.map(({ point }) => point));
-    });
-    return () => {
-      active = false;
-    };
-  }, [code, years, metric]);
+  const trendSources: Record<
+    string,
+    Record<string, BudgetNodeSource[]>
+  > = Object.fromEntries(
+    (trendRows ?? []).map(({ point, sources }) => [point.year, sources]),
+  );
+  const trend: FinancingInstrumentDataPoint[] | null =
+    trendRows?.map(({ point }) => point) ?? null;
 
   const classRows = COST_CLASS_KEYS.map((key) => {
     const amount = classes?.[key] ?? null;
@@ -332,7 +283,7 @@ export function PeacekeepingMissionSidebar({
       <FinancialDetailPanel
         title={<DrawerTitle>{code}</DrawerTitle>}
         titleId={titleId}
-        busy={selection.loading}
+        busy={hasStage && !figures && !error}
         subtitle={
           <>
             {name}
@@ -343,23 +294,19 @@ export function PeacekeepingMissionSidebar({
         }
         controls={
           <>
-            <FiscalYearSelector
-              years={years}
-              selected={selection.year}
-              onChange={selection.setYear}
-              label="Select fiscal year"
-              pending={selection.loading}
-              pendingLabel="Loading…"
+            <PanelYearSelector
+              years={itemYears ?? stageYears[metric]}
+              kind="peacekeeping"
             />
             <SidebarControls
-              shareHash={peacekeepingSidebarHash(code, metric, selection.year)}
+              shareHash={`${PEACEKEEPING_SIDEBAR_HASH}=${encodeURIComponent(code)}`}
               onClose={onClose}
               closeLabel="Close mission details"
             />
           </>
         }
         total={
-          total !== null
+          ready
             ? {
                 label: metricLabel,
                 value: (
@@ -378,47 +325,86 @@ export function PeacekeepingMissionSidebar({
                       />
                     }
                   >
-                    <span tabIndex={0}>{formatBudget(total)}</span>
+                    <SrcAggregate
+                      partsId={partsId(
+                        "budget-node",
+                        "pko",
+                        metric,
+                        code,
+                        fiscalYear,
+                        total,
+                      )}
+                      from={`${metricLabel} ${fiscalYear}, ${code}: sum of cost classes`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `${code} · ${metricLabel} · ${fiscalYear}`,
+                          total,
+                          classRows.flatMap((row) =>
+                            row.amount === null
+                              ? []
+                              : [
+                                  {
+                                    label: row.key,
+                                    amount: row.amount,
+                                    references:
+                                      classReferences?.[row.key] ?? [],
+                                  },
+                                ],
+                          ),
+                          {
+                            value: total,
+                            from: `budget-pko-${metric} · mission node amount (costClass total)`,
+                          },
+                        )
+                      }
+                    >
+                      <span tabIndex={0}>{formatBudget(total)}</span>
+                    </SrcAggregate>
                   </Tooltip>
                 ),
               }
             : undefined
         }
         notice={
-          !ready || total === null
-            ? {
-                tone: selection.error ? "error" : "empty",
-                description:
-                  selection.error ??
-                  (selection.loading
-                    ? "Loading mission details…"
-                    : `No published ${metricLabel.toLowerCase()} for ${fiscalYear}.`),
-              }
-            : undefined
+          ready || !hasStage
+            ? undefined
+            : error || stageFiles.error
+              ? { tone: "error", description: error ?? stageFiles.error }
+              : !figures || !itemYears
+                ? { tone: "empty", description: "Loading mission details…" }
+                : itemYears.length === 0
+                  ? {
+                      tone: "empty",
+                      description: `No published ${metricLabel.toLowerCase()} for ${code} in any year.`,
+                    }
+                  : undefined
         }
         className="bg-white sm:w-full"
       >
+        {!hasStage && (
+          <StageNotice
+            year={calendarYear}
+            stage={metric}
+            stages={stageYears}
+            kind="peacekeeping"
+          />
+        )}
+        {hasStage &&
+          !ready &&
+          !error &&
+          figures &&
+          itemYears &&
+          itemYears.length > 0 && (
+            <YearNotice
+              year={calendarYear}
+              years={itemYears}
+              kind="peacekeeping"
+              what={`${metricLabel} of ${code}`}
+            />
+          )}
         {ready && (
           <>
-            {account && account.breakdown.length > 0 && (
-              <FinancialPanelSection heading="Cost breakdown">
-                <ul className="mt-3 space-y-1">
-                  {account.breakdown.map((row) => (
-                    <CostClassBreakdownRow
-                      key={row.label}
-                      metricLabel={metricLabel}
-                      label={row.label}
-                      amount={row.amount}
-                      lines={[]}
-                      references={[row.source]}
-                      color="var(--color-un-blue)"
-                      maximum={account.amount}
-                    />
-                  ))}
-                </ul>
-              </FinancialPanelSection>
-            )}
-            {!account && classRows.length > 0 && (
+            {classRows.length > 0 && (
               <FinancialPanelSection
                 heading={`${metricLabel} by budget group and class`}
               >

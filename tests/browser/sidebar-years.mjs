@@ -1,4 +1,10 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -17,11 +23,10 @@ import fs from "node:fs";
     await p.goto(`${portalUrl}/system/${path}/#${hash}`, {
       waitUntil: "networkidle",
     });
-    const d = p.getByRole("dialog").first();
+    const d = detailPanel(p).first();
     await d.waitFor();
     const choose = async (year) => {
-      await d.getByRole("button", { name: "Select year", exact: true }).click();
-      await p.getByRole("button", { name: String(year), exact: true }).click();
+      await chooseYear(panelYearSelector(d), String(year));
     };
     await choose(2024);
     await p.waitForTimeout(300);

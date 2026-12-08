@@ -2,6 +2,9 @@
 import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import type { LocationView } from "@/components/LocationViewControl";
 import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
@@ -30,17 +33,20 @@ import {
   CountryTreemap,
   CountryFinancialTooltip,
 } from "@/components/CountryTreemap";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import {
   useDeepLink,
   replaceToSidebar,
   clearSidebarHash,
 } from "@/hooks/useDeepLink";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, regionOptions } from "@/lib/regions";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import { formatBudget } from "@/lib/entities";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { useGlobalYear } from "@/lib/globalYear";
+import { loadYearData } from "@/lib/data";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 
 type CountryExpense = GeographicExpense;
@@ -62,33 +68,33 @@ export function CountryMap({
   active,
   controls,
   view,
-  searchQuery,
-  setSearchQuery,
+  regions,
+  setRegions,
   entityMetadata,
   entityFilter,
   setEntityFilter,
-  selectedYear,
-  setSelectedYear,
 }: {
   active: boolean;
   controls: ReactNode;
   view: LocationView;
-  searchQuery: string;
-  setSearchQuery: (value: string) => void;
+  /** CEB regions of the rows; empty: all. */
+  regions: string[];
+  setRegions: (value: string[]) => void;
   entityMetadata: Entity[];
   entityFilter: string;
   setEntityFilter: (selection: string) => void;
-  selectedYear: number;
-  setSelectedYear: (year: number) => void;
 }) {
+  const selectedYear = useGlobalYear();
   const [levels, setLevels] = useState<GeographicLevel[]>(
     GEOGRAPHIC_LEVELS.map((item) => item.key),
   );
-  const [selectedGeography, setSelectedGeography] = useState<string | null>(
-    null,
-  );
+  const [selectedGeography, setSelectedGeography] = useState<Pick<
+    GeographicExpense,
+    "iso3" | "name" | "level"
+  > | null>(null);
   const yearRanges = useYearRanges();
   const COUNTRY_YEARS = yearRanges.geographicExpenses.years;
+  const hasYearData = COUNTRY_YEARS.includes(selectedYear);
 
   const [loadedCountryData, setCountryData] = useState<CountryExpense[]>([]);
   const [selectedCountry, setSelectedCountry] = useState<{
@@ -117,21 +123,40 @@ export function CountryMap({
     },
   });
 
+  // Without page data for the year, the panel still opens (it shows a year
+  // notice); the country name comes from the latest country data.
+  useEffect(() => {
+    if (!active || hasYearData || !pendingDeepLink) return;
+    let current = true;
+    const latest = Math.max(...yearRanges.countryExpenses.years);
+    loadYearData<CountryExpense[]>("country-expenses", latest).then((rows) => {
+      if (!current) return;
+      const country = rows.find((row) => row.iso3 === pendingDeepLink);
+      if (country)
+        setSelectedCountry({
+          iso3: country.iso3,
+          name: country.name,
+          total: country.total,
+          entities: country.entities,
+        });
+      setPendingDeepLink(null);
+    });
+    return () => {
+      current = false;
+    };
+  }, [
+    active,
+    hasYearData,
+    pendingDeepLink,
+    setPendingDeepLink,
+    yearRanges.countryExpenses.years,
+  ]);
+
   // Open sidebar when data is loaded and there's a pending deep link
   useEffect(() => {
-    if (!active) return;
+    if (!active || !hasYearData) return;
     const frame = requestAnimationFrame(() => {
       if (pendingDeepLink) {
-        const requestedYear = Number(
-          new URLSearchParams(window.location.search).get("year"),
-        );
-        if (yearRanges.geographicExpenses.years.includes(requestedYear)) {
-          if (selectedYear !== requestedYear) {
-            setSelectedYear(requestedYear);
-            return;
-          }
-          if (loadedYear !== requestedYear) return;
-        }
         if (loading || loadedYear !== selectedYear || countryData.length === 0)
           return;
         const country = countryData.find((c) => c.iso3 === pendingDeepLink);
@@ -149,17 +174,17 @@ export function CountryMap({
     return () => cancelAnimationFrame(frame);
   }, [
     active,
+    hasYearData,
     loading,
     pendingDeepLink,
     countryData,
     setPendingDeepLink,
     selectedYear,
-    setSelectedYear,
     loadedYear,
-    yearRanges.geographicExpenses.years,
   ]);
 
   useEffect(() => {
+    if (!hasYearData) return;
     let cancelled = false;
     fetch(`${basePath}/data/geographic-expenses-${selectedYear}.json`)
       .then((res) => {
@@ -184,7 +209,7 @@ export function CountryMap({
     return () => {
       cancelled = true;
     };
-  }, [selectedYear]);
+  }, [hasYearData, selectedYear]);
 
   const entityGroups = useMemo(
     () =>
@@ -217,21 +242,12 @@ export function CountryMap({
   const scopedData = entityScopedData.filter((row) =>
     levels.includes(row.level),
   );
-  const filteredData = searchQuery.trim()
-    ? scopedData.filter((country) => {
-        const term = searchQuery.trim().toLowerCase();
-        return (
-          country.name.toLowerCase().includes(term) ||
-          country.region.toLowerCase().includes(term) ||
-          (!showMap &&
-            geographicSubregion(country)?.toLowerCase().includes(term)) ||
-          country.iso3.toLowerCase().includes(term)
-        );
-      })
-    : scopedData;
+  const filteredData = scopedData.filter((country) =>
+    inRegions(regions, country.region),
+  );
 
   // Scale up a selected entity's geographic distribution using its share of
-  // all positive expenditure. Search and level toggles never change this base.
+  // all positive expenditure. Region and level filters never change this base.
   // Signed amounts remain unchanged in the data and financial summaries.
   const allPositiveTotal = countryData.reduce(
     (sum, row) => sum + Math.max(0, row.total),
@@ -267,7 +283,11 @@ export function CountryMap({
   const handleClick = (d: GeographicMapPoint | undefined) => {
     if (d && d.data) {
       if (d.data.level !== "country" || !/^[A-Z]{3}$/.test(d.data.iso3)) {
-        setSelectedGeography(d.data.iso3);
+        setSelectedGeography({
+          iso3: d.data.iso3,
+          name: d.data.name,
+          level: d.data.level,
+        });
         return;
       }
       setSelectedCountry({
@@ -282,7 +302,11 @@ export function CountryMap({
 
   const handleTreemapClick = (country: CountryExpense) => {
     if (country.level !== "country" || !/^[A-Z]{3}$/.test(country.iso3)) {
-      setSelectedGeography(country.iso3);
+      setSelectedGeography({
+        iso3: country.iso3,
+        name: country.name,
+        level: country.level,
+      });
       return;
     }
     setSelectedCountry({
@@ -342,42 +366,58 @@ export function CountryMap({
   return (
     <div className="relative w-full">
       <DelayedChartLoading
-        pending={loadedYear !== selectedYear}
+        pending={hasYearData && loadedYear !== selectedYear}
         requestKey={selectedYear}
       />
       <ChartFrame
         header={
           <ChartHeader
-            yearControl={
-              <YearSlider
-                years={COUNTRY_YEARS}
-                selectedYear={selectedYear}
-                onChange={setSelectedYear}
-              />
-            }
             controls={controls}
-            search={
-              <ChartSearchInput
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder="Search by country or region..."
-                label="Search by country or region"
-                className="sm:w-48"
-              />
-            }
             summaries={[
               {
                 key: "total",
-                label: searchQuery ? "Matching total" : "Total",
+                label: regions.length ? "Total in selected regions" : "Total",
                 value: filteredData.some(
                   (row) => Object.keys(row.entities).length > 0,
                 )
-                  ? formatBudget(
-                      filteredData.reduce(
+                  ? (() => {
+                      const total = filteredData.reduce(
                         (sum, country) => sum + country.total,
                         0,
-                      ),
-                    )
+                      );
+                      return (
+                        <SrcAggregate
+                          partsId={partsId(
+                            "ceb-countries",
+                            "map",
+                            selectedYear,
+                            entityFilter,
+                            levels.join("+"),
+                            regions.join("+"),
+                          )}
+                          from={cebFrom(
+                            "geographic-expenses",
+                            selectedYear,
+                            "[*].entities (sum)",
+                          )}
+                          build={() =>
+                            cebAggregate(
+                              "geographic-expenses",
+                              selectedYear,
+                              `Expenditure ${selectedYear} by location (organizations: ${entityFilter}; levels: ${levels.join(", ")})`,
+                              total,
+                              filteredData.map((country) => [
+                                country.name,
+                                country.total,
+                                `[iso3=${country.iso3}].entities (${entityFilter === "all" ? "sum" : `filtered: ${entityFilter}`})`,
+                              ]),
+                            )
+                          }
+                        >
+                          {formatBudget(total)}
+                        </SrcAggregate>
+                      );
+                    })()
                   : "Unavailable",
               },
             ]}
@@ -391,10 +431,21 @@ export function CountryMap({
             onChange={setEntityFilter}
             allLabel="All entities"
           />
+          <RegionFilter
+            options={regionOptions(scopedData.map((row) => row.region))}
+            selected={regions}
+            onChange={setRegions}
+          />
           {!showMap && reportingLevels}
         </div>
         {/* Map or Treemap View */}
-        {!countryData.length ? (
+        {!hasYearData ? (
+          <YearNotice
+            year={selectedYear}
+            years={COUNTRY_YEARS}
+            what="Geographic expenditure data"
+          />
+        ) : !countryData.length ? (
           <p
             className={`flex ${emptyHeight} items-center justify-center text-lg text-gray-500`}
             style={emptyStyle}
@@ -473,8 +524,6 @@ export function CountryMap({
             <CountryTreemap
               hideHeader
               data={filteredData}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
               onCountryClick={(country) =>
                 handleTreemapClick(country as GeographicExpense)
               }
@@ -484,23 +533,16 @@ export function CountryMap({
       </ChartFrame>
       {showMap && mapData.length > 0 && <MapBoundaryDisclaimer />}
 
-      {active &&
-        selectedGeography &&
-        scopedData.find((row) => row.iso3 === selectedGeography) && (
-          <GeographicSidebar
-            row={scopedData.find((row) => row.iso3 === selectedGeography)!}
-            year={loadedYear ?? selectedYear}
-            years={COUNTRY_YEARS}
-            onYearChange={setSelectedYear}
-            onClose={() => setSelectedGeography(null)}
-          />
-        )}
-      {active && selectedCountry && (
-        <CountrySidebar
-          country={selectedCountry}
-          initialYear={selectedYear}
-          onClose={handleClose}
+      {active && selectedGeography && (
+        <GeographicSidebar
+          location={selectedGeography}
+          row={scopedData.find((row) => row.iso3 === selectedGeography.iso3)}
+          years={COUNTRY_YEARS}
+          onClose={() => setSelectedGeography(null)}
         />
+      )}
+      {active && selectedCountry && (
+        <CountrySidebar country={selectedCountry} onClose={handleClose} />
       )}
     </div>
   );

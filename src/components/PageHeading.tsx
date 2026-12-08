@@ -36,14 +36,16 @@ export function PageHeading({
     <section id={id} className="w-full scroll-mt-40">
       <div className="mx-auto max-w-6xl px-6 pt-8 pb-4 md:px-12 md:pt-10 md:pb-5 lg:px-16">
         <PageTitle className="mb-2">{title}</PageTitle>
+        {/* Introduction and source sentence form one paragraph. */}
         <p className="max-w-3xl text-base leading-relaxed text-gray-700">
           {description}
+          {sources && (
+            <>
+              {" "}
+              <span className="[&_a]:font-semibold">{sources}</span>
+            </>
+          )}
         </p>
-        {sources && (
-          <p className="mt-2 max-w-3xl text-base leading-relaxed text-gray-700 [&_a]:font-semibold">
-            {sources}
-          </p>
-        )}
       </div>
     </section>
   );

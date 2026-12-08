@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { YearSlider } from "@/components/YearSlider";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { YearNotice } from "@/components/YearNotice";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -140,26 +141,29 @@ function ContributorDetails({ row }: { row: XBContributorRow }) {
 }
 
 function ContributorDialog({
-  row: initialRow,
-  series: initialSeries,
+  name,
+  entity,
+  scope,
+  year,
   data,
-  years,
   onClose,
 }: {
-  row: XBContributorRow;
-  series: XBContributorSeries;
+  name: string;
+  entity: string;
+  scope: string;
+  /** The global year; the dialog has no year of its own. */
+  year: number;
   data: XBContributorsData;
-  years: number[];
   onClose: () => void;
 }) {
-  const [year, setYear] = useState(initialSeries.year);
-  const series = data.series.find(
-    (item) =>
-      item.entity === initialSeries.entity &&
-      item.scope === initialSeries.scope &&
-      item.year === year,
+  const seriesOfScope = data.series.filter(
+    (item) => item.entity === entity && item.scope === scope,
   );
-  const row = series?.rows.find((item) => item.name === initialRow.name);
+  const series = seriesOfScope.find((item) => item.year === year);
+  const row = series?.rows.find((item) => item.name === name);
+  const itemYears = seriesOfScope
+    .filter((item) => item.rows.some((candidate) => candidate.name === name))
+    .map((item) => item.year);
   return (
     <DetailDrawer
       titleId="xb-contributor-title"
@@ -168,29 +172,26 @@ function ContributorDialog({
     >
       <FinancialDetailPanel
         className="sm:w-full"
-        title={<DrawerTitle>{initialRow.name}</DrawerTitle>}
+        title={<DrawerTitle>{name}</DrawerTitle>}
         titleId="xb-contributor-title"
-        subtitle={`${initialSeries.entity} · ${year}`}
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years,
-          selected: year,
-          onChange: setYear,
-          label: "Select year",
-        }}
+        subtitle={`${entity} · ${year}`}
         notice={
-          !row
+          !row && itemYears.length === 0
             ? {
                 tone: "empty",
-                description: "No contributor data is published for this year.",
+                description:
+                  "No contributor data is published for this contributor in any year.",
               }
             : undefined
         }
         controls={
-          <SidebarControls
-            onClose={onClose}
-            closeLabel="Close contributor details"
-          />
+          <>
+            <PanelYearSelector years={itemYears} />
+            <SidebarControls
+              onClose={onClose}
+              closeLabel="Close contributor details"
+            />
+          </>
         }
         total={
           series && row
@@ -198,6 +199,13 @@ function ContributorDialog({
             : undefined
         }
       >
+        {!row && itemYears.length > 0 && (
+          <YearNotice
+            year={year}
+            years={itemYears}
+            what={`Contributor data for ${name}`}
+          />
+        )}
         {series && row && (
           <>
             <p className="mb-3 text-sm">{measureNote(series)}</p>
@@ -227,21 +235,16 @@ export function XBContributorPanel({
   scope = "entity",
   compact = false,
   onSourceSeriesChange,
-  onYearChange,
-  yearOptions,
 }: {
   entity: string;
+  /** The global year (the panel and its dialog have no year of their own). */
   year: number;
   scope?: string;
   compact?: boolean;
   onSourceSeriesChange?: (series: XBContributorSeries | null) => void;
-  onYearChange?: (year: number) => void;
-  yearOptions?: number[];
 }) {
   const [data, setData] = useState<XBContributorsData | null>(null);
   const [error, setError] = useState(false);
-  const [yearOverride, setYearOverride] = useState<number | null>(null);
-  const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   useEffect(() => {
@@ -263,30 +266,23 @@ export function XBContributorPanel({
       (series) =>
         series.entity === entity && (!isUNODC || series.scope === "entity"),
     ) ?? [];
-  const selectedYear = compact || onYearChange ? year : (yearOverride ?? year);
-  const years =
-    yearOptions ??
-    [...new Set([year, ...records.map((series) => series.year)])].sort();
+  const selectedYear = year;
   const effectiveScope = isUNODC || !compact ? "entity" : scope;
+  const years = [
+    ...new Set(
+      records
+        .filter((item) => item.scope === effectiveScope)
+        .map((item) => item.year),
+    ),
+  ].sort((a, b) => a - b);
   const series = records.find(
     (item) => item.year === selectedYear && item.scope === effectiveScope,
   );
   useEffect(() => {
     onSourceSeriesChange?.(series ?? null);
   }, [onSourceSeriesChange, series]);
-  const rows =
-    series?.rows.filter(
-      (row) =>
-        row.amount !== 0 &&
-        row.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
-    ) ?? [];
+  const rows = series?.rows.filter((row) => row.amount !== 0) ?? [];
   const maximum = Math.max(0, ...rows.map((row) => row.amount));
-  const chosen = rows.find((row) => row.name === selected);
-  const changeYear = (value: number) => {
-    if (onYearChange) onYearChange(value);
-    else setYearOverride(value);
-    setSelected(null);
-  };
   if (!data)
     return (
       <p role="status" className="text-sm text-gray-500">
@@ -304,39 +300,16 @@ export function XBContributorPanel({
             {scope === "entity" ? "entity" : "account or fund group"} in{" "}
             {selectedYear}.
           </p>
-        ) : (
-          <GroupedTreemap<never, never, XBContributorRow, never>
-            totalLabel="Listed amounts"
-            rows={[]}
-            summaries={[
-              {
-                key: "unavailable",
-                label: "Contributor data",
-                value: "Not available",
-              },
-            ]}
-            search={{
-              value: query,
-              onChange: setQuery,
-              label: "Search contributors",
-              placeholder: "Search contributors...",
-            }}
-            yearControl={
-              <YearSlider
-                years={years}
-                selectedYear={selectedYear}
-                onChange={changeYear}
-              />
-            }
-            plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
-            emptyContent={
-              <p className="text-sm text-gray-600">
-                No contributor breakdown is available for this{" "}
-                {scope === "entity" ? "entity" : "account or fund group"} in{" "}
-                {selectedYear}.
-              </p>
-            }
+        ) : years.length > 0 ? (
+          <YearNotice
+            year={selectedYear}
+            years={years}
+            what={`The contributor breakdown of ${entity}`}
           />
+        ) : (
+          <p className="text-sm text-gray-600">
+            No contributor breakdown is available for {entity} in any year.
+          </p>
         )
       ) : (
         <>
@@ -398,24 +371,11 @@ export function XBContributorPanel({
             </>
           ) : (
             <GroupedTreemap<never, never, XBContributorRow, never>
-              yearControl={
-                <YearSlider
-                  years={years}
-                  selectedYear={selectedYear}
-                  onChange={changeYear}
-                />
-              }
               totalLabel="Listed amounts"
               showRowLabels={false}
               showLeafValues
               plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
               formatValue={formatBudget}
-              search={{
-                value: query,
-                onChange: setQuery,
-                label: "Search contributors",
-                placeholder: "Search contributors...",
-              }}
               rows={[
                 {
                   key: "contributors",
@@ -435,11 +395,9 @@ export function XBContributorPanel({
               summaries={[
                 {
                   key: "listed",
-                  label: query
-                    ? "Matching contributor amounts"
-                    : isUNODC
-                      ? "Total pledged contributions"
-                      : "Listed contributor amounts",
+                  label: isUNODC
+                    ? "Total pledged contributions"
+                    : "Listed contributor amounts",
                   value: formatBudget(
                     rows.reduce((total, row) => total + row.amount, 0),
                   ),
@@ -462,7 +420,7 @@ export function XBContributorPanel({
               interactiveTooltip
               emptyContent={
                 <p className="p-4 text-sm text-gray-500">
-                  No positive contributor amounts match the search.
+                  No positive contributor amounts are reported.
                 </p>
               }
             />
@@ -470,16 +428,17 @@ export function XBContributorPanel({
           {compact && !onSourceSeriesChange && (
             <ContributorSourceReferences series={series} />
           )}
-          {!compact && chosen && (
-            <ContributorDialog
-              row={chosen}
-              series={series}
-              data={data}
-              years={years}
-              onClose={() => setSelected(null)}
-            />
-          )}
         </>
+      )}
+      {!compact && selected && (
+        <ContributorDialog
+          name={selected}
+          entity={entity}
+          scope={effectiveScope}
+          year={selectedYear}
+          data={data}
+          onClose={() => setSelected(null)}
+        />
       )}
     </div>
   );

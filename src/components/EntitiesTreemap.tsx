@@ -1,9 +1,15 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { orderFundingTooltipRows } from "@/lib/financingInstruments";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { FinancingInstrumentLabel } from "./FinancingInstrumentLabel";
 
 import {
@@ -12,10 +18,12 @@ import {
   type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useGlobalYear } from "@/lib/globalYear";
+import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
 import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
 import type { ReactNode } from "react";
 import { EntitySidebar } from "@/components/EntitySidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import {
   clearSidebarHash,
@@ -63,15 +71,6 @@ function fundingSegmentColor(
 }
 
 const accessibleBudget = sharedFormatBudget;
-
-function matchesEntity(entity: Entity, query: string): boolean {
-  const term = query.trim().toLocaleLowerCase();
-  return (
-    !term ||
-    entity.entity.toLocaleLowerCase().includes(term) ||
-    entity.entity_long.toLocaleLowerCase().includes(term)
-  );
-}
 
 function EntityTooltip({
   context,
@@ -140,18 +139,14 @@ export function EntitiesTreemap({
   const [loadedRevenueYear, setLoadedRevenueYear] = useState<number | null>(
     null,
   );
-  const [searchQuery, setSearchQuery] = useState("");
-  const [currentYear, setCurrentYear] = useState(
-    yearRanges.entitySpending.default,
-  );
+  const currentYear = useGlobalYear();
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "entity",
     onNavigateAway: () => setSelectedEntity(null),
   });
 
-  const currentYears = Array.from(
-    new Set([...spendingYears, ...revenueYears]),
-  ).sort((a, b) => a - b);
+  // ?group= zooms the chart into one group (read before paint).
+  const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
 
   useEffect(() => {
     fetch(`${basePath}/data/entities.json`)
@@ -280,12 +275,7 @@ export function EntitiesTreemap({
     ],
   );
 
-  const signedEntries = Object.entries(budgetData).filter(([code]) => {
-    const entity =
-      entities.find((item) => item.entity === code) ??
-      createUncategorizedEntity(code);
-    return matchesEntity(entity, searchQuery);
-  });
+  const signedEntries = Object.entries(budgetData);
 
   const activeEntities = useMemo(() => {
     const metadata = new Map(
@@ -300,6 +290,22 @@ export function EntitiesTreemap({
       );
   }, [budgetData, entities]);
 
+  // Without data for the page year, the panel opens with a year notice.
+  useEffect(() => {
+    if (!active || !pendingDeepLink || dataAvailable || entities.length === 0)
+      return;
+    const timer = window.setTimeout(() => {
+      setSelectedEntity(
+        normalizeEntityForDisplay(
+          entities.find((candidate) => candidate.entity === pendingDeepLink) ??
+            createUncategorizedEntity(pendingDeepLink),
+        ),
+      );
+      setPendingDeepLink(null);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [active, pendingDeepLink, dataAvailable, entities, setPendingDeepLink]);
+
   useEffect(() => {
     if (
       !active ||
@@ -312,17 +318,7 @@ export function EntitiesTreemap({
       return;
     let currentRequest = true;
     const timer = window.setTimeout(async () => {
-      const [requestedEntity, linkedYear] = pendingDeepLink.split("@");
-      const requestedYear = Number(
-        linkedYear ?? new URLSearchParams(window.location.search).get("year"),
-      );
-      if (yearRanges.entitySpending.years.includes(requestedYear)) {
-        if (currentYear !== requestedYear) {
-          setCurrentYear(requestedYear);
-          return;
-        }
-        if (loadedSpendingYear !== requestedYear) return;
-      }
+      const requestedEntity = pendingDeepLink;
       // A directory entry alone is not evidence of CEB financial coverage.
       // Keep CEB's explicit non-reporting disclosures reachable as well.
       const nonReporting: Record<string, string[]> = cebSource.nonReporting;
@@ -368,8 +364,6 @@ export function EntitiesTreemap({
     pendingDeepLink,
     setPendingDeepLink,
     currentYear,
-    loadedSpendingYear,
-    yearRanges.entitySpending.years,
     yearRanges.cebAssessmentOutstanding.years,
   ]);
 
@@ -377,11 +371,6 @@ export function EntitiesTreemap({
     setSelectedEntity(entity);
     replaceToSidebar("entity", entity.entity);
   }, []);
-
-  const entitiesByTileLabel = useMemo(
-    () => new Map(activeEntities.map((entity) => [entity.entity, entity])),
-    [activeEntities],
-  );
 
   const rows = useMemo(() => {
     const grouped = activeEntities.reduce<Record<string, Entity[]>>(
@@ -392,12 +381,22 @@ export function EntitiesTreemap({
       {},
     );
 
+    // Largest group first. With ordered bands (see `layout` below), a group
+    // too small for its own row sits beside the group above it instead of
+    // as a thin full-width strip (e.g. Research and Training beside Related
+    // Organizations).
+    const groupTotal = (members: Entity[]) =>
+      members.reduce(
+        (sum, entity) => sum + Math.max(0, budgetData[entity.entity] ?? 0),
+        0,
+      );
     return Object.entries(grouped)
-      .sort(([groupA], [groupB]) => {
-        const styleA = getSystemGroupingStyle(groupA);
-        const styleB = getSystemGroupingStyle(groupB);
-        return styleA.order - styleB.order || groupA.localeCompare(groupB);
-      })
+      .sort(
+        ([groupA, membersA], [groupB, membersB]) =>
+          groupTotal(membersB) - groupTotal(membersA) ||
+          getSystemGroupingStyle(groupA).order -
+            getSystemGroupingStyle(groupB).order,
+      )
       .map(([group, members]) => {
         const style = getSystemGroupingStyle(group);
         return {
@@ -477,6 +476,12 @@ export function EntitiesTreemap({
         requestKey={`${showRevenue}-${currentYear}`}
       />
       <GroupedTreemap<string, never, Entity, string>
+        layout={{
+          rowOrder: "input",
+          orderedBands: true,
+          minBandHeight: 28,
+          rowGap: 3,
+        }}
         secondaryControls={
           <div
             className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-500 motion-safe:ease-in-out ${showRevenue ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"}`}
@@ -511,13 +516,6 @@ export function EntitiesTreemap({
             </div>
           </div>
         }
-        yearControl={
-          <YearSlider
-            years={currentYears}
-            selectedYear={currentYear}
-            onChange={setCurrentYear}
-          />
-        }
         leadingControls={
           <>
             {overviewControl}
@@ -543,36 +541,57 @@ export function EntitiesTreemap({
             )
             .reduce((sum, [, amount]) => sum + amount, 0),
         }))}
-        search={{
-          value: searchQuery,
-          onChange: setSearchQuery,
-          label: "Search entities",
-          placeholder: "Search entities...",
-          predicate: (leafLabel, _subgroupLabel, _rowLabel, query) => {
-            const entity = entitiesByTileLabel.get(leafLabel);
-            return entity ? matchesEntity(entity, query) : false;
-          },
-        }}
         summaries={[
           {
             key: "net",
-            label: searchQuery ? "Matching total" : "Total",
-            value: !dataAvailable
-              ? "Unavailable"
-              : loadError
-                ? "Unavailable"
-                : !dataReady
-                  ? "Loading…"
-                  : formatBudget(
-                      signedEntries.reduce(
-                        (sum, [, amount]) => sum + amount,
-                        0,
-                      ),
-                    ),
+            label: "Total",
+            value: !dataAvailable ? (
+              "Unavailable"
+            ) : loadError ? (
+              "Unavailable"
+            ) : !dataReady ? (
+              "Loading…"
+            ) : (
+              <SrcAggregate
+                partsId={partsId(
+                  "ceb-entities",
+                  showRevenue ? "revenue" : "spending",
+                  currentYear,
+                )}
+                from={cebFrom(
+                  showRevenue ? "entity-revenue" : "entity-spending",
+                  currentYear,
+                  showRevenue ? "[*].total (sum)" : "[*].amount (sum)",
+                )}
+                build={() =>
+                  cebAggregate(
+                    showRevenue ? "entity-revenue" : "entity-spending",
+                    currentYear,
+                    `${showRevenue ? "Revenue" : "Expenditure"} ${currentYear}, organizations shown`,
+                    signedEntries.reduce((sum, [, amount]) => sum + amount, 0),
+                    signedEntries.map(([code, amount]) => [
+                      code,
+                      amount,
+                      showRevenue
+                        ? `[${JSON.stringify(code)}].total`
+                        : `[entity=${code}].amount`,
+                    ]),
+                  )
+                }
+              >
+                {formatBudget(
+                  signedEntries.reduce((sum, [, amount]) => sum + amount, 0),
+                )}
+              </SrcAggregate>
+            ),
           },
         ]}
         totalLabel="Total"
         showLeafValues
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+        selectedId={active && selectedEntity ? selectedEntity.entity : null}
+        zoomPath={zoomPath}
+        onZoomPathChange={onZoomPathChange}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         formatValue={formatBudget}
         formatAccessibleValue={accessibleBudget}
@@ -580,14 +599,22 @@ export function EntitiesTreemap({
           <EntityTooltip context={context} showRevenue={showRevenue} />
         )}
         emptyContent={
-          <div className="flex h-full items-center justify-center text-lg text-gray-500">
-            {loadError ||
-              (!dataAvailable
-                ? `No ${showRevenue ? "revenue" : "expenditure"} data available for ${currentYear}.`
-                : !dataReady
+          !dataAvailable ? (
+            <div className="flex h-full items-center justify-center px-4">
+              <YearNotice
+                year={currentYear}
+                years={showRevenue ? revenueYears : spendingYears}
+                what={showRevenue ? "Revenue data" : "Expenditure data"}
+              />
+            </div>
+          ) : (
+            <div className="flex h-full items-center justify-center text-lg text-gray-500">
+              {loadError ||
+                (!dataReady
                   ? "Loading data…"
                   : "No entities match the selected filters")}
-          </div>
+            </div>
+          )
         }
       />
 
@@ -596,9 +623,9 @@ export function EntitiesTreemap({
         {children}
       </div>
 
-      {active && selectedEntity && dataReady && dataAvailable && !loadError && (
+      {active && selectedEntity && (
         <EntitySidebar
-          key={`${selectedEntity.entity}@${currentYear}`}
+          key={selectedEntity.entity}
           entity={selectedEntity}
           spending={
             loadedSpendingYear === currentYear
@@ -610,8 +637,8 @@ export function EntitiesTreemap({
               ? revenueData[selectedEntity.entity] || null
               : null
           }
-          initialYear={currentYear}
           initialDataComplete={
+            !loadError &&
             loadedSpendingYear === currentYear &&
             loadedRevenueYear === currentYear
           }

@@ -4,6 +4,7 @@ import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSectio
 import { revenueCoverage } from "@/lib/revenueCoverage";
 import { useSidebarSectionScroll } from "@/hooks/useSidebarSectionScroll";
 import { useYearResource } from "@/hooks/useYearResource";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import {
@@ -13,6 +14,13 @@ import {
 import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useGlobalYear } from "@/lib/globalYear";
+import { loadYearData } from "@/lib/data";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { YearNotice } from "@/components/YearNotice";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, contributorAggregate } from "@/lib/sources/cebSrc";
 import {
   contributorOriginLabel,
   contributorFinancingPoint,
@@ -24,7 +32,6 @@ import {
 } from "@/lib/contributors";
 import { SidebarControls } from "@/components/SidebarControls";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useRouter } from "next/navigation";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelHeading,
@@ -33,7 +40,7 @@ import {
   FinancialPanelRankedRow,
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import { useYearRanges, generateYearRange } from "@/lib/useYearRanges";
+import { useYearRanges } from "@/lib/useYearRanges";
 import {
   FinancingInstrumentChart,
   FinancingInstrumentDataPoint,
@@ -81,9 +88,9 @@ interface ContributorTrendsData {
 }
 
 interface ContributorSidebarProps {
+  /** Names the contributor; the panel loads the data of the page year. */
   contributor?: Contributor;
   assessmentId?: string;
-  initialYear: number;
   initialSection?: "assessments";
   onClose: () => void;
 }
@@ -105,11 +112,9 @@ const formatBudgetFixed = sharedFormatBudget;
 export function ContributorSidebar({
   contributor,
   assessmentId,
-  initialYear,
   initialSection,
   onClose,
 }: ContributorSidebarProps) {
-  const router = useRouter();
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
@@ -117,11 +122,10 @@ export function ContributorSidebar({
   const availableYears =
     initialSection === "assessments"
       ? [...yearRanges.cebAssessments.years].reverse()
-      : generateYearRange(
-          yearRanges.donors.min,
-          yearRanges.donors.max,
-        ).reverse();
-  const [selectedYear, setSelectedYear] = useState(initialYear);
+      : [...yearRanges.donors.years].reverse();
+  const selectedYear = useGlobalYear();
+  const hasYearData = availableYears.includes(selectedYear);
+  const hasDonorYear = yearRanges.donors.years.includes(selectedYear);
   const assessmentHistory = useCebAssessmentHistory(
     assessmentId,
     contributor?.record_kind === "reported_aggregate" ||
@@ -136,12 +140,10 @@ export function ContributorSidebar({
   const revenueAliases = assessmentContributor?.aliases;
   const title = revenueName ?? "Assessed contributor";
   const loadYear = useCallback(async (): Promise<Contributor | null> => {
-    const data = await fetch(
-      `${basePath}/data/donors-${selectedYear}.json`,
-    ).then((res) => {
-      if (!res.ok) throw new Error(String(res.status));
-      return res.json() as Promise<Record<string, Contributor>>;
-    });
+    const data = await loadYearData<Record<string, Contributor>>(
+      "donors",
+      selectedYear,
+    );
     const name = [revenueName, ...(revenueAliases ?? [])].find(
       (candidate) => candidate && Object.hasOwn(data, candidate),
     );
@@ -153,8 +155,8 @@ export function ContributorSidebar({
     error: yearError,
   } = useYearResource<Contributor | null>(
     `${revenueName}-${selectedYear}`,
-    contributor ?? null,
-    !revenueName || (!!contributor && selectedYear === initialYear),
+    null,
+    !revenueName || !hasDonorYear,
     loadYear,
     null,
   );
@@ -252,28 +254,33 @@ export function ContributorSidebar({
         title={<DrawerTitle>{title}</DrawerTitle>}
         titleId={sidebarTitleId}
         className="sm:w-full"
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: availableYears,
-          selected: selectedYear,
-          onChange: setSelectedYear,
-          label: "Select year",
-          pending: loadingYear,
-          pendingLabel: "Loading...",
-        }}
         controls={
-          <SidebarControls
-            shareHash={
-              assessmentId
-                ? `${CEB_ASSESSMENTS_HASH}=${encodeURIComponent(`${assessmentId}@${selectedYear}`)}`
-                : `donor=${encodeURIComponent(title)}`
-            }
-            onClose={onClose}
-            closeLabel="Close sidebar"
-          />
+          <>
+            <PanelYearSelector years={availableYears} />
+            <SidebarControls
+              shareHash={
+                assessmentId
+                  ? `${CEB_ASSESSMENTS_HASH}=${encodeURIComponent(assessmentId)}`
+                  : `donor=${encodeURIComponent(title)}`
+              }
+              onClose={onClose}
+              closeLabel="Close sidebar"
+            />
+          </>
         }
       >
         <div className="relative space-y-6">
+          {!hasYearData && (
+            <YearNotice
+              year={selectedYear}
+              years={availableYears}
+              what={
+                initialSection === "assessments"
+                  ? "Assessment data"
+                  : "Contribution data"
+              }
+            />
+          )}
           {displayContributor &&
             (displayContributor.record_kind === "reported_aggregate" ||
               displayContributor.record_kind === "calculated_balance") && (
@@ -308,7 +315,7 @@ export function ContributorSidebar({
             pending={loadingYear && !initialSection}
             requestKey={selectedYear}
           />
-          {revenueName && !displayContributor && (
+          {revenueName && hasDonorYear && !displayContributor && (
             <p className="text-sm text-gray-500 italic">
               {loadingYear
                 ? "Loading…"
@@ -324,7 +331,7 @@ export function ContributorSidebar({
                 displayContributor.category !== "Non-Government" &&
                 displayContributor.category !== "Multiple categories" && (
                   <div>
-                    <span className="text-base font-semibold text-gray-900">
+                    <span className="text-sm font-semibold text-gray-900">
                       Category
                     </span>
                     <div className="mt-0.5">
@@ -338,7 +345,30 @@ export function ContributorSidebar({
               <div>
                 <FinancialPanelTotalRow
                   label="Contributions"
-                  value={formatBudget(totalContributions)}
+                  value={
+                    <SrcAggregate
+                      partsId={partsId(
+                        "ceb-contributors",
+                        displayContributor.name,
+                        selectedYear,
+                      )}
+                      from={cebFrom(
+                        "donors",
+                        selectedYear,
+                        `[${JSON.stringify(displayContributor.name)}].contributions (sum)`,
+                      )}
+                      build={() =>
+                        contributorAggregate(
+                          selectedYear,
+                          displayContributor,
+                          displayContributor.contributions,
+                          totalContributions,
+                        )
+                      }
+                    >
+                      {formatBudget(totalContributions)}
+                    </SrcAggregate>
+                  }
                 />
 
                 <div className="mt-4">
@@ -414,9 +444,7 @@ export function ContributorSidebar({
                                 label={contrib.entity}
                                 value={formatBudgetFixed(contrib.total)}
                                 onClick={() =>
-                                  router.push(
-                                    `/system/organizations/?year=${selectedYear}#entity=${encodeURIComponent(`${contrib.entity}@${selectedYear}`)}`,
-                                  )
+                                  navigateToSidebar("entity", contrib.entity)
                                 }
                               >
                                 <Tooltip delayDuration={200}>

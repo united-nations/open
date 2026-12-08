@@ -1,4 +1,7 @@
 "use client";
+import { Src, SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, countryAggregate } from "@/lib/sources/cebSrc";
 import { useYearResource } from "@/hooks/useYearResource";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
@@ -18,6 +21,9 @@ import {
   FinancialPanelGoalBadge,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { YearNotice } from "@/components/YearNotice";
 import { loadUninfoCountry, loadYearData, UninfoCountryFull } from "@/lib/data";
 import { UninfoFundingBar } from "@/components/UninfoFundingBar";
 import { UninfoProjectTable } from "@/components/UninfoProjectTable";
@@ -67,18 +73,14 @@ interface CountryData {
 }
 
 interface CountrySidebarProps {
-  country: CountryData;
-  initialYear: number;
+  /** Names the country; the panel loads the data of the page year. */
+  country: Pick<CountryData, "iso3" | "name">;
   onClose: () => void;
 }
 
 const formatBudgetFixed = sharedFormatBudget;
 
-export function CountrySidebar({
-  country,
-  initialYear,
-  onClose,
-}: CountrySidebarProps) {
+export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
@@ -86,7 +88,8 @@ export function CountrySidebar({
   const availableYears = [...yearRanges.countryExpenses.years].sort(
     (a, b) => b - a,
   );
-  const [selectedYear, setSelectedYear] = useState(initialYear);
+  const selectedYear = useGlobalYear();
+  const hasYearData = availableYears.includes(selectedYear);
   const loadYear = useCallback(async (): Promise<CountryData | null> => {
     const data = await loadYearData<CountryData[]>(
       "country-expenses",
@@ -100,8 +103,8 @@ export function CountrySidebar({
     error: yearError,
   } = useYearResource<CountryData | null>(
     `${country.iso3}-${selectedYear}`,
-    country,
-    selectedYear === initialYear,
+    null,
+    !hasYearData,
     loadYear,
     null,
   );
@@ -153,21 +156,15 @@ export function CountrySidebar({
         title={<DrawerTitle>{country.name}</DrawerTitle>}
         titleId={sidebarTitleId}
         className="sm:w-full"
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: availableYears,
-          selected: selectedYear,
-          onChange: setSelectedYear,
-          label: "Select year",
-          pending: loadingYear,
-          pendingLabel: "Loading...",
-        }}
         controls={
-          <SidebarControls
-            shareHash={`country=${encodeURIComponent(country.iso3)}`}
-            onClose={onClose}
-            closeLabel="Close sidebar"
-          />
+          <>
+            <PanelYearSelector years={availableYears} />
+            <SidebarControls
+              shareHash={`country=${encodeURIComponent(country.iso3)}`}
+              onClose={onClose}
+              closeLabel="Close sidebar"
+            />
+          </>
         }
       >
         <div className="relative space-y-6">
@@ -180,67 +177,109 @@ export function CountrySidebar({
               Data could not be loaded for {selectedYear}.
             </p>
           )}
+          {!hasYearData && (
+            <YearNotice
+              year={selectedYear}
+              years={availableYears}
+              what="Country expenditure data"
+            />
+          )}
           {/* Summary stats */}
-          <div>
-            <FinancialPanelHeading className="mb-3">
-              System-wide financials
-            </FinancialPanelHeading>
-            <div className="space-y-3">
-              <FinancialPanelTotalRow
-                label="Total expenditure"
-                value={
-                  loadingYear
-                    ? "Loading…"
-                    : yearError || yearCountry === null
-                      ? "Unavailable"
-                      : formatBudget(yearCountry.total)
-                }
-              />
-              <FinancialPanelTotalRow
-                label="Entities active"
-                value={
-                  loadingYear || yearError || yearCountry === null
-                    ? "—"
-                    : sortedEntities.length
-                }
-              />
-            </div>
-            {!loadingYear && !yearError && yearCountry === null && (
-              <p className="mt-2 text-sm text-gray-500" role="status">
-                Expenditure data unavailable for this country and year.
-              </p>
-            )}
-            <FinancialPanelHeading subheading className="mt-4">
-              Expenditure by entity
-            </FinancialPanelHeading>
-            <div className="mt-2 space-y-2">
-              {displayedEntities.map(([entity, amount]) => {
-                const normalizedWidth = (amount / maxEntityTotal) * 100;
-                return (
-                  <FinancialPanelRankedRow
-                    key={entity}
-                    label={entity}
-                    value={formatBudgetFixed(amount)}
-                    onClick={() => navigateToSidebar("entity", entity)}
-                  >
-                    <FinancialPanelBar
-                      percent={normalizedWidth}
-                      color="var(--color-un-blue)"
-                    />
-                  </FinancialPanelRankedRow>
-                );
-              })}
-
-              {!showAllEntities && sortedEntities.length > 10 && (
-                <button
-                  onClick={() => setShowAllEntities(true)}
-                  className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
-                >
-                  Show all {sortedEntities.length} entities
-                </button>
+          {hasYearData && (
+            <div>
+              <FinancialPanelHeading className="mb-3">
+                System-wide financials
+              </FinancialPanelHeading>
+              <div className="space-y-3">
+                <FinancialPanelTotalRow
+                  label="Total expenditure"
+                  value={
+                    loadingYear ? (
+                      "Loading…"
+                    ) : yearError || yearCountry === null ? (
+                      "Unavailable"
+                    ) : (
+                      <SrcAggregate
+                        partsId={partsId(
+                          "ceb-countries",
+                          yearCountry.iso3,
+                          selectedYear,
+                        )}
+                        from={cebFrom(
+                          "country-expenses",
+                          selectedYear,
+                          `[iso3=${yearCountry.iso3}].total`,
+                        )}
+                        build={() =>
+                          countryAggregate(selectedYear, yearCountry)
+                        }
+                      >
+                        {formatBudget(yearCountry.total)}
+                      </SrcAggregate>
+                    )
+                  }
+                />
+                <FinancialPanelTotalRow
+                  label="Entities active"
+                  value={
+                    loadingYear || yearError || yearCountry === null
+                      ? "—"
+                      : sortedEntities.length
+                  }
+                />
+              </div>
+              {!loadingYear && !yearError && yearCountry === null && (
+                <p className="mt-2 text-sm text-gray-500" role="status">
+                  Expenditure data unavailable for this country and year.
+                </p>
               )}
+              <FinancialPanelHeading subheading className="mt-4">
+                Expenditure by entity
+              </FinancialPanelHeading>
+              <div className="mt-2 space-y-2">
+                {displayedEntities.map(([entity, amount]) => {
+                  const normalizedWidth = (amount / maxEntityTotal) * 100;
+                  return (
+                    <FinancialPanelRankedRow
+                      key={entity}
+                      label={entity}
+                      value={
+                        yearCountry ? (
+                          <Src
+                            kind="data"
+                            from={cebFrom(
+                              "country-expenses",
+                              selectedYear,
+                              `[iso3=${yearCountry.iso3}].entities[${JSON.stringify(entity)}]`,
+                            )}
+                          >
+                            {formatBudgetFixed(amount)}
+                          </Src>
+                        ) : (
+                          formatBudgetFixed(amount)
+                        )
+                      }
+                      onClick={() => navigateToSidebar("entity", entity)}
+                    >
+                      <FinancialPanelBar
+                        percent={normalizedWidth}
+                        color="var(--color-un-blue)"
+                      />
+                    </FinancialPanelRankedRow>
+                  );
+                })}
+
+                {!showAllEntities && sortedEntities.length > 10 && (
+                  <button
+                    onClick={() => setShowAllEntities(true)}
+                    className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
+                  >
+                    Show all {sortedEntities.length} entities
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* UN Cooperation Framework Section */}
           {SHOW_UNINFO && (

@@ -12,6 +12,13 @@ overlay or sibling checkout is needed for release consumption.
     uv run python/12-export_budget_json.py --release <tmp>/financial-data-v1.8
     uv run python/12-export_budget_json.py
 
+The export reads one PDF page index per PPB edition from the sibling
+programme-budget-data checkout
+(`data/processed/ppb{edition}/extracted/financial_pages.json`, made by
+`python -m pipeline.extract.financial_pages`). A missing index is an error that
+names the command. `--no-pdf-page-index` switches the step off on purpose (for
+example on a machine without the PDFs); the citations then have no page.
+
 The import verifies every PPB and PKO file against the release's SHA256SUMS.
 For development only, `--local-financial` can refresh the PPB cache from a
 sibling checkout.
@@ -102,11 +109,10 @@ from peacekeeping_budget_supplement import (
 SRC = Path("data/references/programme-budget-data-financial-v1.8")
 OUT = Path("public/data")
 
-# The immutable v1.6 views already carry a source citation for every numeric
-# lens, but that release predates the producer's PDF-page join.  When the
-# sibling checkout is available, use its independently generated document
-# outline to fill those still-null page fields.  A future release with pages
-# embedded remains authoritative and does not need this fallback.
+# The immutable release views carry a source citation for every numeric lens,
+# but the release predates the producer's PDF-page join. The sibling checkout's
+# hash-bound page index fills those null page fields (`apply_pdf_page_index`).
+# It is required unless `--no-pdf-page-index` is given.
 PROGRAMME_BUDGET_DATA = Path("../programme-budget-data")
 
 RELEASE = {
@@ -286,16 +292,26 @@ def inherit_metric_sources(nodes: list[dict]) -> None:
                 collect(node, metric, funding)
 
 
-def apply_pdf_page_index(view: dict, edition: int) -> tuple[int, int]:
-    """Apply a hash-bound producer PDF evidence sidecar to immutable citations.
+PDF_PAGE_INDEX_OFF_FLAG = "--no-pdf-page-index"
 
-    Bare DOCX table ordinals cannot be joined across source revisions. Without
-    a matching sidecar preserve released citations; never guess from an outline.
-    """
-    sidecar = (
+
+def pdf_page_index_path(edition: int) -> Path:
+    return (
         PROGRAMME_BUDGET_DATA / "data" / "processed" / f"ppb{edition}"
         / "extracted" / "financial_pages.json"
     )
+
+
+def apply_pdf_page_index(view: dict, edition: int, *, required: bool = True) -> tuple[int, int]:
+    """Apply a hash-bound producer PDF evidence sidecar to immutable citations.
+
+    Bare DOCX table ordinals cannot be joined across source revisions, so the
+    page numbers come only from the producer's sidecar; never guess from an
+    outline. A missing sidecar is an error. Only an explicit
+    `--no-pdf-page-index` run (`required=False`) keeps the released citations
+    without pages, and it says so on stdout.
+    """
+    sidecar = pdf_page_index_path(edition)
     citations = view.get("citations") or []
     if sidecar.is_file():
         page_data = json.loads(sidecar.read_text())
@@ -305,6 +321,18 @@ def apply_pdf_page_index(view: dict, edition: int) -> tuple[int, int]:
         for citation in citations:
             if citation.get("citationId") in evidence:
                 citation.update(evidence[citation["citationId"]])
+    elif required:
+        raise FileNotFoundError(
+            f"PPB {edition}: missing PDF page index {sidecar.resolve()}.\n"
+            f"Make it in the programme-budget-data checkout ({PROGRAMME_BUDGET_DATA.resolve()}):\n"
+            f"    uv run python -m pipeline.extract.financial_pages --edition {edition} \\\n"
+            f"        --input {(SRC / 'financial' / f'{edition}.json').resolve()} \\\n"
+            f"        --output data/processed/ppb{edition}/extracted/financial_pages.json\n"
+            f"The PDFs must be in data/downloads/ppb{edition}/ (see D27 in its docs/DECISIONS.md).\n"
+            f"To export without PDF page citations, run with {PDF_PAGE_INDEX_OFF_FLAG}."
+        )
+    else:
+        print(f"  PPB {edition}: PDF page index switched off ({PDF_PAGE_INDEX_OFF_FLAG}); citations keep no page")
     correct_verified_pdf_pages(citations)
     return sum(c.get("pdfPage") is not None for c in citations), len(citations)
 
@@ -1287,6 +1315,7 @@ def build_pko(cycle: dict, view: dict) -> dict:
             "measure": view["lens"]["measure"],
             "year": int(fiscal_year.split("/")[0]),
             "fiscalYear": fiscal_year,
+            "fiscalYearEnd": int(fiscal_year.split("/")[0]) + 1,
             "currency": view["lens"]["currency"],
             "total": root["amount"],
             "costClasses": COST_CLASS_LABELS,
@@ -1475,7 +1504,7 @@ def prepare_local_financial() -> None:
         print(f"cached local PKO {cycle} with PDF citations")
 
 
-def export() -> None:
+def export(*, pdf_page_index: bool = True) -> None:
     assert SRC.is_dir(), (
         f"{SRC} is missing. Download the release and run:\n"
         f"    uv run python/12-export_budget_json.py --release <unpacked-release>"
@@ -1505,8 +1534,8 @@ def export() -> None:
         financial_path = SRC / "financial" / f"{edition}.json"
         assert financial_path.is_file(), f"PPB {edition}: missing released financial source"
         financial = json.loads(financial_path.read_text())
-        pages, citations = apply_pdf_page_index(view, edition)
-        apply_pdf_page_index(financial, edition)
+        pages, citations = apply_pdf_page_index(view, edition, required=pdf_page_index)
+        apply_pdf_page_index(financial, edition, required=pdf_page_index)
         payload = build_ppb(view, financial)
         for metric in ("proposed", "approved", "expenditure"):
             annual = annual_metric_payload(payload, metric)
@@ -1578,4 +1607,4 @@ if __name__ == "__main__":
     elif "--release" in args:
         prepare(Path(args[args.index("--release") + 1]))
     else:
-        export()
+        export(pdf_page_index=PDF_PAGE_INDEX_OFF_FLAG not in args)

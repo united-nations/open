@@ -1,8 +1,8 @@
 "use client";
+import { InfoHint } from "@/components/InfoHint";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { formatAssessmentRate } from "@un-eosg/ui/format-budget";
 
-import { useEffect, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -16,7 +16,10 @@ import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumen
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { loadYearData } from "@/lib/data";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { useYearFiles } from "@/hooks/useYearFiles";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { RegularBudgetContributorsData } from "@/types";
 import {
@@ -28,55 +31,25 @@ import {
 
 export function RegularBudgetContributorSidebar({
   name,
-  initialData,
-  initialYear,
   years,
   onClose,
 }: {
   name: string;
-  initialData: RegularBudgetContributorsData;
-  initialYear?: number;
+  /** Years of the regular-budget assessment files. */
   years: number[];
   onClose: () => void;
 }) {
   const outstandingYears = useYearRanges().regularBudgetOutstanding.years;
-  const [year, setYear] = useState(initialYear ?? initialData.meta.year);
-  const [files, setFiles] = useState<
-    Record<number, RegularBudgetContributorsData | null>
-  >({ [initialData.meta.year]: initialData });
-  const [loading, setLoading] = useState(true);
-  const yearKey = years.join(",");
-  useEffect(() => {
-    let active = true;
-    Promise.all(
-      yearKey
-        .split(",")
-        .map(Number)
-        .map(async (value) => {
-          try {
-            return [
-              value,
-              await loadYearData<RegularBudgetContributorsData>(
-                "regular-budget-contributors",
-                value,
-              ),
-            ] as const;
-          } catch {
-            return [value, null] as const;
-          }
-        }),
-    ).then((entries) => {
-      if (!active) return;
-      setFiles((current) => ({
-        ...Object.fromEntries(entries.filter(([, file]) => file !== null)),
-        ...current,
-      }));
-      setLoading(false);
-    });
-    return () => {
-      active = false;
-    };
-  }, [yearKey]);
+  const year = useGlobalYear();
+  const loaded = useYearFiles<RegularBudgetContributorsData>(
+    "regular-budget-contributors",
+    years,
+  );
+  const loading = !loaded.files && !loaded.error;
+  const files: Record<number, RegularBudgetContributorsData> =
+    Object.fromEntries(
+      (loaded.files ?? []).map(({ key, data }) => [key, data] as const),
+    );
   const file = files[year];
   const member = file?.contributors.find((item) => item.name === name);
   const history = [...years]
@@ -86,12 +59,15 @@ export function RegularBudgetContributorSidebar({
       file: files[value],
       member: files[value]?.contributors.find((item) => item.name === name),
     }));
+  const memberYears = history
+    .filter((item) => item.member)
+    .map((item) => item.year);
   const availableYears = [
     ...new Set([
-      ...history.filter((item) => item.member).map((item) => item.year),
+      ...memberYears,
       ...(SHOW_REGULAR_BUDGET_OUTSTANDING ? outstandingYears : []),
     ]),
-  ].sort((a, b) => b - a);
+  ];
   const status = member
     ? REGULAR_BUDGET_STATUS_STYLES[member.payment_status]
     : null;
@@ -106,19 +82,27 @@ export function RegularBudgetContributorSidebar({
         titleId="regular-budget-contributor-title"
         subtitle="Regular budget assessed contributions"
         controls={
-          <SidebarControls
-            shareHash={`regular-budget-contributor=${encodeURIComponent(name)}`}
-            onClose={onClose}
-            closeLabel="Close contributor details"
-          />
+          <>
+            <PanelYearSelector years={loading ? years : availableYears} />
+            <SidebarControls
+              shareHash={`regular-budget-contributor=${encodeURIComponent(name)}`}
+              onClose={onClose}
+              closeLabel="Close contributor details"
+            />
+          </>
         }
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: availableYears,
-          selected: year,
-          label: "Select year",
-          onChange: setYear,
-        }}
+        busy={loading}
+        notice={
+          loaded.error
+            ? { tone: "error", description: loaded.error }
+            : !loading && !member && memberYears.length === 0
+              ? {
+                  tone: "empty",
+                  description:
+                    "No regular-budget assessment is published for this Member State in any year.",
+                }
+              : undefined
+        }
         total={
           member && file
             ? {
@@ -136,12 +120,9 @@ export function RegularBudgetContributorSidebar({
                       />
                     }
                   >
-                    <span
-                      tabIndex={0}
-                      className="cursor-help underline decoration-dotted underline-offset-4"
-                    >
+                    <InfoHint>
                       {formatAssessmentCurrency(member.assessment_amount)}
-                    </span>
+                    </InfoHint>
                   </Tooltip>
                 ),
               }
@@ -149,10 +130,12 @@ export function RegularBudgetContributorSidebar({
         }
         className="bg-white sm:w-full"
       >
-        {!member && !loading && (
-          <p className="mt-3 text-sm text-gray-600">
-            Assessment and honour-roll status unavailable for {year}.
-          </p>
+        {!member && !loading && !loaded.error && memberYears.length > 0 && (
+          <YearNotice
+            year={year}
+            years={memberYears}
+            what={`The regular-budget assessment of ${name}`}
+          />
         )}
         {member && file && status && (
           <>
@@ -194,12 +177,9 @@ export function RegularBudgetContributorSidebar({
                     />
                   }
                 >
-                  <span
-                    tabIndex={0}
-                    className="cursor-help underline decoration-dotted underline-offset-4"
-                  >
+                  <InfoHint>
                     {formatAssessmentRate(member.assessment_rate)}
-                  </span>
+                  </InfoHint>
                 </Tooltip>
               </dd>
               <dt>Payment status</dt>

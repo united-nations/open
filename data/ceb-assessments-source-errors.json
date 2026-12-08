@@ -1,0 +1,24 @@
+{
+  "note": "Rows of the CEB workbook 'Assessments voted, assessments received' that fail the build checks of scripts/ceb-assessment-checks.mjs (Member States, latest year: received for the year <= 1.5 x assessed; one organization's assessment <= the Member State's total 'Assessed' revenue in donors-<year>.json). Each row was read in the workbook itself: the values are in the source, they are not made by the export or the join. The build fails on any other row that fails a check, and on any row below that no longer fails (for example after CEB corrects it). The CEB assessments sidebar shows these rows with a note and no payment percentage. Report them to CEB. Ported from origin/redesign/versions 5ed4f3f.",
+  "workbookSha256": "1dcb5f88ebd59f85cf20046907a20511b836ec560850ea96fc190947e4c655a6",
+  "rows": [
+    {
+      "year": 2025,
+      "contributor": "Tuvalu",
+      "code": "Peacekeeping Operations",
+      "sourceEntity": "UN-DPO",
+      "sheetRow": 24115,
+      "check": "received",
+      "reason": "The source gives USD 8,181,165 received for 2025 against USD 5,546 assessed (rate 0.0001%)."
+    },
+    {
+      "year": 2025,
+      "contributor": "Tuvalu",
+      "code": "UNFCCC",
+      "sourceEntity": "UNFCCC",
+      "sheetRow": 25467,
+      "check": "assessed",
+      "reason": "The source gives USD 292,605 assessed (rate 0.001%), more than the USD 209,906 of all assessed revenue that CEB reports from Tuvalu for 2025; the CEB revenue data give UNFCCC USD 378 from Tuvalu."
+    }
+  ]
+}

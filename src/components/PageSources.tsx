@@ -1,5 +1,6 @@
-import { SHOW_UNINFO } from "@/lib/featureFlags";
+import { SHOW_STAFF, SHOW_UNINFO } from "@/lib/featureFlags";
 import { CEB_ASSESSMENTS_SOURCE } from "@/lib/cebAssessments";
+import { srcAttrs } from "@/lib/sources/attrs";
 
 const PAGE_SOURCES = {
   personnel: {
@@ -68,6 +69,7 @@ export function PageSourceLink({
       target="_blank"
       rel="noopener noreferrer"
       className="underline underline-offset-2"
+      {...srcAttrs("repo", href, "Page-level source link (PageSources.tsx)")}
     >
       {label ?? defaultLabel}
     </a>
@@ -84,7 +86,7 @@ export function SystemPageSources({
   return (
     <>
       Financial data comes from <PageSourceLink source="ceb" />
-      {personnel && (
+      {personnel && SHOW_STAFF && (
         <>
           , and staff data comes from <PageSourceLink source="personnel" />
         </>

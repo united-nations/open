@@ -4,7 +4,7 @@ import { ChartHeading } from "@/components/ContentHeading";
 import { useCallback, useState } from "react";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatPercent } from "@un-eosg/ui/format-budget";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { CebAssessmentOutstandingNotes } from "@/components/CebAssessmentOutstandingNotes";
 import {
   Tooltip,
@@ -25,11 +25,19 @@ import { loadCebAssessments } from "@/lib/cebAssessments";
 import { formatBudget } from "@/lib/contributors";
 import { OUTSTANDING_TOTAL_COLOR } from "@/lib/regularBudgetOutstanding";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { useGlobalYear } from "@/lib/globalYear";
 
 export function CebAssessmentOutstandingChart() {
-  const { years, default: latest } = useYearRanges().cebAssessmentOutstanding;
-  const [year, setYear] = useState(latest);
+  const { years } = useYearRanges().cebAssessmentOutstanding;
+  const year = useGlobalYear();
+  const hasYearData = years.includes(year);
   const [showAll, setShowAll] = useState(false);
+  const [shownYear, setShownYear] = useState(year);
+  if (shownYear !== year) {
+    // A new year starts with the short list.
+    setShownYear(year);
+    setShowAll(false);
+  }
   const load = useCallback(async () => {
     const [outstanding, assessments] = await Promise.all([
       loadCebAssessmentOutstanding(year),
@@ -46,7 +54,7 @@ export function CebAssessmentOutstandingChart() {
     value: loaded,
     loading,
     error,
-  } = useYearResource(String(year), null, false, load, null);
+  } = useYearResource(String(year), null, !hasYearData, load, null);
   const data = loaded?.outstanding;
   const rows = data
     ? outstandingRows(data).sort((a, b) =>
@@ -70,19 +78,16 @@ export function CebAssessmentOutstandingChart() {
       className="min-w-0 space-y-3"
       aria-busy={loading}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <ChartHeading as="h3" id="ceb-outstanding-title">
-          Reported outstanding assessments
-        </ChartHeading>
-        <YearSlider
+      <ChartHeading as="h3" id="ceb-outstanding-title">
+        Reported outstanding assessments
+      </ChartHeading>
+      {!hasYearData && (
+        <YearNotice
+          year={year}
           years={years}
-          selectedYear={year}
-          onChange={(next) => {
-            setYear(next);
-            setShowAll(false);
-          }}
+          what="Outstanding assessment data"
         />
-      </div>
+      )}
       {loading && (
         <p role="status" className="text-sm text-gray-600">
           Loading outstanding assessments…
@@ -129,7 +134,7 @@ export function CebAssessmentOutstandingChart() {
                         onClick={() =>
                           navigateToSidebar(
                             "entity",
-                            `${record.entity}@${year}@outstanding`,
+                            `${record.entity}@outstanding`,
                           )
                         }
                         className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_4.5rem_4rem] items-center gap-2 rounded-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue sm:min-h-0 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"

@@ -1,4 +1,10 @@
 "use client";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import { SectionHeading } from "@/components/ContentHeading";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -16,7 +22,8 @@ import {
   type GroupedTreemapTooltipContext,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useEffect, useMemo, useState } from "react";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import { RegularBudgetPaymentTimelineCard } from "@/components/RegularBudgetPaymentTimelineCard";
 import { RegularBudgetPaymentStatusTrends } from "@/components/RegularBudgetPaymentStatusTrends";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -52,8 +59,8 @@ function statusCount(
   return data.meta.not_paid_in_full_count;
 }
 
-function matchesContributor(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
+function inSelectedRegions(name: string, regions: readonly string[]) {
+  return inRegions(regions, memberStateRegion(name));
 }
 
 function ContributorTooltip({
@@ -108,9 +115,10 @@ function ContributorTooltip({
 
 export function RegularBudgetContributorsTreemap() {
   const years = useYearRanges().regularBudgetContributors;
-  const [selectedYear, setSelectedYear] = useState(years.default);
+  const selectedYear = useGlobalYear();
+  const hasYear = years.years.includes(selectedYear);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [regions, setRegions] = useState<string[]>([]);
   const [loadedData, setLoadedData] =
     useState<RegularBudgetContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
@@ -118,23 +126,17 @@ export function RegularBudgetContributorsTreemap() {
     message: string;
   } | null>(null);
   const [selectedName, setSelectedName] = useState<string | null>(null);
-  const [sidebarYear, setSidebarYear] = useState<number | undefined>();
   const [pending, setPending] = useDeepLink({
     hashPrefix: "regular-budget-contributor",
-    onNavigateAway: () => {
-      setSelectedName(null);
-      setSidebarYear(undefined);
-    },
+    onNavigateAway: () => setSelectedName(null),
   });
-  const activeName =
-    pending && loadedData?.contributors.some((item) => item.name === pending)
-      ? pending
-      : selectedName;
+  // The panel shows the global year; it stays open without figures.
+  const activeName = pending ?? selectedName;
   const data = loadedData;
   const matchingAssessments = (data?.contributors ?? []).filter(
     (item) =>
       !hiddenGroups.includes(item.payment_status) &&
-      matchesContributor(item.name, searchQuery),
+      inSelectedRegions(item.name, regions),
   );
   const matchingTotal = matchingAssessments.reduce(
     (sum, item) => sum + item.assessment_amount,
@@ -142,13 +144,14 @@ export function RegularBudgetContributorsTreemap() {
   );
   const printedTotal = data?.meta.assessment_source_control;
   const hasPrintedTotal =
-    !searchQuery.trim() &&
+    !regions.length &&
     !hiddenGroups.length &&
     printedTotal?.amount === matchingTotal;
   const error = loadError?.year === selectedYear ? loadError.message : null;
   const loading = data === null && error === null;
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/regular-budget-contributors-${selectedYear}.json`, {
       signal: controller.signal,
@@ -174,7 +177,7 @@ export function RegularBudgetContributorsTreemap() {
         });
       });
     return () => controller.abort();
-  }, [selectedYear]);
+  }, [selectedYear, hasYear]);
 
   const rows = useMemo(() => {
     if (!data) return [];
@@ -188,6 +191,7 @@ export function RegularBudgetContributorsTreemap() {
         .filter(
           (contributor) =>
             contributor.payment_status === status &&
+            inSelectedRegions(contributor.name, regions) &&
             Number.isFinite(contributor.assessment_amount) &&
             contributor.assessment_amount > 0,
         )
@@ -206,7 +210,6 @@ export function RegularBudgetContributorsTreemap() {
           borderColor: STATUS_STYLES[contributor.payment_status].borderColor,
           data: contributor,
           onActivate: () => {
-            setSidebarYear(data.meta.year);
             setPending(null);
             setSelectedName(contributor.name);
             replaceToSidebar("regular-budget-contributor", contributor.name);
@@ -218,7 +221,7 @@ export function RegularBudgetContributorsTreemap() {
       RegularBudgetContributor,
       never
     >[];
-  }, [data, setPending]);
+  }, [data, regions, setPending]);
 
   return (
     <div
@@ -230,11 +233,20 @@ export function RegularBudgetContributorsTreemap() {
           Assessed contributions
         </SectionHeading>
       )}
-      <DelayedChartLoading
-        pending={loadedData?.meta.year !== selectedYear}
-        requestKey={selectedYear}
-      />
-      {data && (
+      {!hasYear && (
+        <YearNotice
+          year={selectedYear}
+          years={years.years}
+          what="Regular budget assessment data"
+        />
+      )}
+      {hasYear && (
+        <DelayedChartLoading
+          pending={loadedData?.meta.year !== selectedYear}
+          requestKey={selectedYear}
+        />
+      )}
+      {hasYear && data && (
         <>
           <GroupedTreemap<
             RegularBudgetPaymentStatus,
@@ -243,14 +255,6 @@ export function RegularBudgetContributorsTreemap() {
             never
           >
             interactiveTooltip
-            yearControl={
-              <YearSlider
-                years={years.years}
-                selectedYear={selectedYear}
-                onChange={setSelectedYear}
-                disabled={loading}
-              />
-            }
             filterControls={
               <div
                 className="flex flex-wrap gap-2"
@@ -285,22 +289,23 @@ export function RegularBudgetContributorsTreemap() {
                   .filter(
                     (item) =>
                       item.payment_status === row.key &&
-                      matchesContributor(item.name, searchQuery),
+                      inSelectedRegions(item.name, regions),
                   )
                   .reduce((sum, item) => sum + item.assessment_amount, 0),
               }))}
-            search={{
-              value: searchQuery,
-              onChange: setSearchQuery,
-              label: "Search Member States",
-              placeholder: "Search Member States...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, query) =>
-                matchesContributor(leafLabel, query),
-            }}
+            searchAccessory={
+              <RegionFilter
+                options={regionOptions(
+                  data.contributors.map((item) => memberStateRegion(item.name)),
+                )}
+                selected={regions}
+                onChange={setRegions}
+              />
+            }
             summaries={[
               {
                 key: "net",
-                label: searchQuery ? "Matching total" : "Total",
+                label: regions.length ? "Total in selected regions" : "Total",
                 value: (
                   <Tooltip
                     interactive
@@ -330,9 +335,40 @@ export function RegularBudgetContributorsTreemap() {
                       />
                     }
                   >
-                    <span tabIndex={0} className="cursor-help">
-                      {formatCurrency(matchingTotal)}
-                    </span>
+                    <SrcAggregate
+                      partsId={partsId(
+                        "contributor-rows",
+                        "regular-budget",
+                        data.meta.year,
+                        regions.join("+"),
+                        hiddenGroups.join("+"),
+                      )}
+                      from={`regular-budget-contributors-${data.meta.year}.json · contributors[].assessment_amount (sum)`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `Regular budget assessments ${data.meta.year}, as shown`,
+                          matchingTotal,
+                          matchingAssessments.map((item) => ({
+                            label: item.name,
+                            amount: item.assessment_amount,
+                            references: regularBudgetAssessmentSources(
+                              item,
+                              data,
+                            ),
+                          })),
+                          !regions.length && !hiddenGroups.length
+                            ? {
+                                value: data.meta.assessment_total,
+                                from: `regular-budget-contributors-${data.meta.year}.json · meta.assessment_total`,
+                              }
+                            : undefined,
+                        )
+                      }
+                    >
+                      <span tabIndex={0} className="cursor-help">
+                        {formatCurrency(matchingTotal)}
+                      </span>
+                    </SrcAggregate>
                   </Tooltip>
                 ),
               },
@@ -344,6 +380,8 @@ export function RegularBudgetContributorsTreemap() {
               leafGap: 2,
             }}
             plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={activeName}
             formatValue={(value) => formatCurrency(value)}
             formatAccessibleValue={(value) => formatCurrency(value)}
             showLeafValues
@@ -357,7 +395,7 @@ export function RegularBudgetContributorsTreemap() {
             emptyContent={
               <div className="flex h-full items-center justify-center">
                 <p className="text-sm text-gray-500">
-                  No Member States match the selected statuses and search.
+                  No Member States match the selected statuses and regions.
                 </p>
               </div>
             }
@@ -365,28 +403,25 @@ export function RegularBudgetContributorsTreemap() {
         </>
       )}
 
-      {loading && (
+      {hasYear && loading && (
         <div className="flex h-[560px] items-center justify-center bg-gray-100 sm:h-[680px] lg:h-[780px]">
           <p className="text-sm text-gray-500">
             Loading regular-budget assessments...
           </p>
         </div>
       )}
-      {!loading && error && (
+      {hasYear && !loading && error && (
         <div className="flex h-80 items-center justify-center bg-gray-100 px-6 text-center">
           <p className="text-sm text-red-700">{error}</p>
         </div>
       )}
-      {activeName && data && (
+      {activeName && (
         <RegularBudgetContributorSidebar
-          key={`${activeName}-${pending ? selectedYear : (sidebarYear ?? selectedYear)}`}
+          key={activeName}
           name={activeName}
-          initialData={data}
-          initialYear={pending ? selectedYear : sidebarYear}
           years={years.years}
           onClose={() => {
             setSelectedName(null);
-            setSidebarYear(undefined);
             setPending(null);
             clearSidebarHash();
           }}
@@ -404,9 +439,8 @@ export function RegularBudgetContributorsTreemap() {
       </PaymentChartScaleProvider>
       {SHOW_REGULAR_BUDGET_OUTSTANDING && (
         <RegularBudgetOutstandingView
-          onSelect={(name, year) => {
+          onSelect={(name) => {
             setPending(null);
-            setSidebarYear(year);
             setSelectedName(name);
             replaceToSidebar("regular-budget-contributor", name);
           }}

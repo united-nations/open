@@ -1,4 +1,11 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const browser = await chromium.launch(browserOptions);
@@ -185,7 +192,7 @@ const checkInteractions = async (section) => {
       "Selection still highlights flows",
     );
     assert.equal(
-      await page.getByRole("dialog").count(),
+      await detailPanel(page).count(),
       0,
       "Selection opens no sidebar",
     );
@@ -272,8 +279,8 @@ try {
       .innerText(),
     total,
   );
-  const slider = section.getByRole("slider");
-  const previousYear = Number(await slider.getAttribute("aria-valuenow"));
+  const selector = yearSelector(page);
+  const previousYear = Number(await selectedYearLabel(selector));
   await page.route(
     `**/secretariat-overview-${previousYear - 1}.json`,
     async (route) => {
@@ -282,7 +289,7 @@ try {
     },
   );
   const savedSvg = await section.locator("svg[role=group]").elementHandle();
-  await slider.press("ArrowLeft");
+  await chooseYear(selector, String(previousYear - 1));
   await section.getByText(/until ready/).waitFor();
   assert.ok(await savedSvg.evaluate((svg) => svg.isConnected));
   await page.waitForFunction(

@@ -1,4 +1,9 @@
 "use client";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
@@ -12,7 +17,12 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PeacekeepingContributorSidebar } from "@/components/PeacekeepingContributorSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import {
+  peacekeepingCalendarYear,
+  peacekeepingKey,
+  useGlobalYear,
+} from "@/lib/globalYear";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -31,12 +41,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const currency = sharedFormatBudget;
 
-function cycleLabel(year: number): string {
-  return `${year}/${String(year + 1).slice(-2)}`;
-}
-
-function matchesQuery(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
+function inSelectedRegions(name: string, regions: readonly string[]) {
+  return inRegions(regions, memberStateRegion(name));
 }
 
 function ContributorTooltip({
@@ -82,8 +88,11 @@ function ContributorTooltip({
 
 export function PeacekeepingContributorsTreemap() {
   const years = useYearRanges().peacekeepingContributors;
-  const [year, setYear] = useState(years.default);
-  const [query, setQuery] = useState("");
+  // The global calendar year selects the cycle that ends in it.
+  const calendarYear = useGlobalYear();
+  const year = peacekeepingKey(calendarYear);
+  const hasYear = years.years.includes(year);
+  const [regions, setRegions] = useState<string[]>([]);
   const [data, setData] = useState<PeacekeepingContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
     year: number;
@@ -96,6 +105,7 @@ export function PeacekeepingContributorsTreemap() {
   });
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/peacekeeping-contributors-${year}.json`, {
       signal: controller.signal,
@@ -119,36 +129,30 @@ export function PeacekeepingContributorsTreemap() {
         });
       });
     return () => controller.abort();
-  }, [year]);
+  }, [year, hasYear]);
 
   const current = data;
   const error = loadError?.year === year ? loadError.message : null;
-  const selected = current?.contributors.find(
-    (contributor) => contributor.name === selectedName,
-  );
+  // The panel follows the global cycle; it stays open without figures.
+  const openName = pending ?? selectedName;
+  const panelData = current?.meta.cycle_year === year ? current : null;
 
-  useEffect(() => {
-    if (!pending || !current) return;
-    const id = window.setTimeout(() => {
-      const match = current.contributors.find(
-        (contributor) => contributor.name === pending,
-      );
-      if (match) setSelectedName(match.name);
+  const open = useCallback(
+    (contributor: PeacekeepingContributor) => {
       setPending(null);
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [current, pending, setPending]);
-
-  const open = useCallback((contributor: PeacekeepingContributor) => {
-    setSelectedName(contributor.name);
-    replaceToSidebar("peacekeeping-contributor", contributor.name);
-  }, []);
+      setSelectedName(contributor.name);
+      replaceToSidebar("peacekeeping-contributor", contributor.name);
+    },
+    [setPending],
+  );
   const positiveContributors = useMemo(
     () =>
       current?.contributors.filter(
-        (contributor) => contributor.net_assessment > 0,
+        (contributor) =>
+          contributor.net_assessment > 0 &&
+          inSelectedRegions(contributor.name, regions),
       ) ?? [],
-    [current],
+    [current, regions],
   );
   const rows = useMemo(
     () => [
@@ -190,12 +194,40 @@ export function PeacekeepingContributorsTreemap() {
     [open, positiveContributors],
   );
   const signedContributors = (current?.contributors ?? []).filter((item) =>
-    matchesQuery(item.name, query),
+    inSelectedRegions(item.name, regions),
   );
-  const visibleTotal = signedContributors
-    .filter((contributor) => matchesQuery(contributor.name, query))
-    .reduce((sum, contributor) => sum + contributor.net_assessment, 0);
+  const visibleTotal = signedContributors.reduce(
+    (sum, contributor) => sum + contributor.net_assessment,
+    0,
+  );
 
+  const panel = openName && (
+    <PeacekeepingContributorSidebar
+      key={openName}
+      name={openName}
+      calendarYear={calendarYear}
+      data={hasYear ? panelData : null}
+      error={error}
+      onClose={() => {
+        setSelectedName(null);
+        setPending(null);
+        clearSidebarHash();
+      }}
+    />
+  );
+
+  if (!hasYear)
+    return (
+      <>
+        <YearNotice
+          year={calendarYear}
+          years={years.years.map(peacekeepingCalendarYear)}
+          kind="peacekeeping"
+          what="Peacekeeping assessment data"
+        />
+        {panel}
+      </>
+    );
   return (
     <div className="relative w-full">
       <DelayedChartLoading
@@ -210,29 +242,27 @@ export function PeacekeepingContributorsTreemap() {
             PeacekeepingContributor,
             never
           >
-            yearControl={
-              <YearSlider
-                years={years.years}
-                selectedYear={year}
-                onChange={setYear}
-                formatLabel={cycleLabel}
-              />
-            }
             controls={undefined}
             showRowLabels={false}
+            selectedId={openName}
             rows={rows.map((row) => ({ ...row, value: visibleTotal }))}
-            search={{
-              value: query,
-              onChange: setQuery,
-              label: "Search Member States",
-              placeholder: "Search Member States...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, needle) =>
-                matchesQuery(leafLabel, needle),
-            }}
+            searchAccessory={
+              <RegionFilter
+                options={regionOptions(
+                  current.contributors.map((item) =>
+                    memberStateRegion(item.name),
+                  ),
+                )}
+                selected={regions}
+                onChange={setRegions}
+              />
+            }
             summaries={[
               {
                 key: "visible-total",
-                label: query ? "Matching total" : "Displayed total",
+                label: regions.length
+                  ? "Total in selected regions"
+                  : "Displayed total",
                 value: (
                   <Tooltip
                     interactive
@@ -241,8 +271,8 @@ export function PeacekeepingContributorsTreemap() {
                       <div className="space-y-2 text-start font-normal">
                         <p>
                           Calculated sum of signed net assessments
-                          {query
-                            ? " matching the current search"
+                          {regions.length
+                            ? " in the selected regions"
                             : " in this view"}
                           . Assessment sections are added and credits
                           subtracted; source pages show the component amounts.
@@ -261,7 +291,38 @@ export function PeacekeepingContributorsTreemap() {
                       </div>
                     }
                   >
-                    <span tabIndex={0}>{currency(visibleTotal)}</span>
+                    <SrcAggregate
+                      partsId={partsId(
+                        "contributor-rows",
+                        "peacekeeping",
+                        current.meta.cycle_year,
+                        regions.join("+"),
+                      )}
+                      from={`peacekeeping-contributors-${current.meta.cycle_year}.json · contributors[].net_assessment (sum)`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `Peacekeeping net assessments ${current.meta.fiscal_year}, as shown`,
+                          visibleTotal,
+                          signedContributors.map((contributor) => ({
+                            label: contributor.name,
+                            amount: contributor.net_assessment,
+                            references: peacekeepingContributorSources(
+                              contributor.missions,
+                              current.meta,
+                              contributor.name,
+                            ),
+                          })),
+                          !regions.length
+                            ? {
+                                value: current.meta.total_net_assessment,
+                                from: `peacekeeping-contributors-${current.meta.cycle_year}.json · meta.total_net_assessment`,
+                              }
+                            : undefined,
+                        )
+                      }
+                    >
+                      <span tabIndex={0}>{currency(visibleTotal)}</span>
+                    </SrcAggregate>
                   </Tooltip>
                 ),
               },
@@ -276,7 +337,7 @@ export function PeacekeepingContributorsTreemap() {
             )}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                No contributors match your search.
+                No contributors in the selected regions.
               </div>
             }
           />
@@ -293,16 +354,7 @@ export function PeacekeepingContributorsTreemap() {
           {error}
         </div>
       )}
-      {selected && current && (
-        <PeacekeepingContributorSidebar
-          contributor={selected}
-          meta={current.meta}
-          onClose={() => {
-            setSelectedName(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

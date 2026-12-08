@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import { browserOptions, detailPanel, portalUrl } from "./helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 try {
@@ -9,7 +9,7 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   const contributorUrl = `${portalUrl}/secretariat/trust-funds/contributors/#trust-fund-contributor=Germany`;
   await page.goto(contributorUrl, { waitUntil: "networkidle" });
-  const contributor = page.getByRole("dialog", {
+  const contributor = detailPanel(page, {
     name: "Germany",
     exact: true,
   });
@@ -38,12 +38,12 @@ try {
       (url) =>
         url.pathname.endsWith("/secretariat/trust-funds/") && url.hash === hash,
     );
-    await page.getByRole("dialog", { name, exact: true }).waitFor();
+    await detailPanel(page, { name, exact: true }).waitFor();
     assert.equal(await contributor.count(), 0);
 
     // A copied link must also resolve the office on a fresh page load.
     await page.reload({ waitUntil: "networkidle" });
-    await page.getByRole("dialog", { name, exact: true }).waitFor();
+    await detailPanel(page, { name, exact: true }).waitFor();
     await page.goBack({ waitUntil: "networkidle" });
     await contributor.waitFor();
   }

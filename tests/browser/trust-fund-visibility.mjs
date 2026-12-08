@@ -2,7 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  yearSelector,
+} from "./helpers.mjs";
 
 const flags = profiles[process.env.SITE_VARIANT ?? "public"];
 if (flags.trustFunds && !flags.additionalTrustFunds) {
@@ -69,7 +76,7 @@ if (flags.trustFunds && !flags.additionalTrustFunds) {
           .getByText(compactUSD.format(control), { exact: true })
           .waitFor();
       } else {
-        await page.getByRole("slider").waitFor();
+        await yearSelector(page).waitFor();
       }
     }
     const fund = data.nodes.find(
@@ -82,7 +89,7 @@ if (flags.trustFunds && !flags.additionalTrustFunds) {
       `${portalUrl}/secretariat/trust-funds/#trust-fund=${encodeURIComponent(fund.id)}`,
       { waitUntil: "networkidle" },
     );
-    const fundSidebar = page.getByRole("dialog", {
+    const fundSidebar = detailPanel(page, {
       name: fund.label,
       exact: true,
     });
@@ -104,10 +111,7 @@ if (flags.trustFunds && !flags.additionalTrustFunds) {
           .count()) > 0,
       );
     }
-    await fundSidebar
-      .getByRole("button", { name: "Select year", exact: true })
-      .click();
-    await page.getByRole("button", { name: "2023", exact: true }).click();
+    await chooseYear(panelYearSelector(fundSidebar), "2023");
     const earlier = JSON.parse(
       fs.readFileSync("public/data/budget-trust-funds-2023.json", "utf8"),
     ).nodes.find((node) => node.id === fund.id);
@@ -130,11 +134,12 @@ if (flags.trustFunds && !flags.additionalTrustFunds) {
     await page.goto(
       `${portalUrl}/secretariat/trust-funds/#trust-fund=${encodeURIComponent(listedFund.id)}`,
     );
-    const listDescription = page
-      .getByRole("dialog", { name: listedFund.label, exact: true })
-      .locator("[data-fund-description]");
+    const listDescription = detailPanel(page, {
+      name: listedFund.label,
+      exact: true,
+    }).locator("[data-fund-description]");
     await listDescription.waitFor();
-    const listedSidebar = page.getByRole("dialog", {
+    const listedSidebar = detailPanel(page, {
       name: listedFund.label,
       exact: true,
     });
@@ -197,9 +202,10 @@ if (flags.trustFunds && !flags.additionalTrustFunds) {
       await page.goto(
         `${portalUrl}/secretariat/trust-funds/#trust-fund=${encodeURIComponent(citedFund.id)}`,
       );
-      const description = page
-        .getByRole("dialog", { name: citedFund.label, exact: true })
-        .locator("[data-fund-description]");
+      const description = detailPanel(page, {
+        name: citedFund.label,
+        exact: true,
+      }).locator("[data-fund-description]");
       const citation = description.getByRole("link", {
         name: label,
         exact: true,
@@ -219,15 +225,13 @@ if (flags.trustFunds && !flags.additionalTrustFunds) {
     await page
       .locator("dl")
       .filter({
-        has: page
-          .locator("dt")
-          .getByText("Expenditure", { exact: true }),
+        has: page.locator("dt").getByText("Expenditure", { exact: true }),
       })
       .locator("dd")
       .getByText(compactUSD.format(control), { exact: true })
       .waitFor();
     assert.equal(
-      await page.getByRole("dialog").count(),
+      await detailPanel(page).count(),
       0,
       "Disabled entity deep links cannot expose an additional report",
     );

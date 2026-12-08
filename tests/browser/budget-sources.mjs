@@ -1,4 +1,10 @@
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
@@ -19,14 +25,11 @@ try {
     location.hash =
       "regular-budget=section-1~executive-office-of-the-secretary-general";
   });
-  const sidebar = page.getByRole("dialog").filter({
-    has: page.getByRole("button", { name: "Select year", exact: true }),
+  const sidebar = detailPanel(page).filter({
+    has: panelYearSelector(page),
   });
   await sidebar.waitFor();
-  await sidebar
-    .getByRole("button", { name: "Select year", exact: true })
-    .click();
-  await page.getByRole("button", { name: "2024", exact: true }).click();
+  await chooseYear(panelYearSelector(sidebar), "2024");
   const disclosure = sidebar.locator("details").filter({
     has: page.locator("summary").filter({ hasText: /^Source references$/ }),
   });

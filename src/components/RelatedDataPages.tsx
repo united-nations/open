@@ -1,4 +1,4 @@
-import { SectionHeading, SubsectionHeading } from "@/components/ContentHeading";
+import { GroupHeading, SectionHeading } from "@/components/ContentHeading";
 import { HomeChartCards } from "@/components/HomeChartCards";
 import { PageBody } from "@/components/PageBody";
 import { relatedDataGroups } from "@/lib/relatedDataPages";
@@ -15,14 +15,14 @@ export function RelatedDataPages({ page }: { page: string }) {
       <SectionHeading id="related-data-pages-heading">
         Related pages
       </SectionHeading>
-      <div className="mt-3 space-y-8">
+      <div className="mt-4 space-y-6">
         {groups.map((group) => (
           <div
             key={group.heading}
-            className="space-y-3"
+            className="space-y-2"
             data-related-data-group
           >
-            <SubsectionHeading>{group.heading}</SubsectionHeading>
+            <GroupHeading>{group.heading}</GroupHeading>
             <HomeChartCards links={group.links} layout="related" />
           </div>
         ))}

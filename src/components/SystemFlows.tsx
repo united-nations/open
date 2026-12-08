@@ -5,10 +5,14 @@ import { revenueCoverage } from "@/lib/revenueCoverage";
 
 import { useEffect, useMemo, useState } from "react";
 import { FinancialFlowColumnSelect } from "./FinancialFlowColumnSelect";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { SystemFlowDiagram } from "./SystemFlowDiagram";
 import { useNearViewport } from "@/hooks/useNearViewport";
-import { YearSlider } from "./YearSlider";
+import { YearNotice } from "./YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import {
   buildSystemFlows,
@@ -59,7 +63,8 @@ export function SystemFlows() {
     functions: FunctionExpenses;
     entities: Entity[];
   } | null>(null);
-  const [year, setYear] = useState<number | null>(null);
+  const year = useGlobalYear();
+  const [shownYear, setShownYear] = useState(year);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [error, setError] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -70,6 +75,15 @@ export function SystemFlows() {
     spending: "function",
     limit: 12,
   });
+  // 2010 has no complete flow data.
+  const years = sources?.spending.years.filter((item) => item !== 2010);
+  const hasYearData = years?.includes(year) ?? false;
+  if (shownYear !== year) {
+    // A new year: clear the state of the previous request.
+    setShownYear(year);
+    setSlow(false);
+    if (sources) setError(false);
+  }
   useEffect(() => {
     if (!ready || sources) return;
     let cancelled = false;
@@ -83,7 +97,6 @@ export function SystemFlows() {
       .then(([spending, functions, entities]) => {
         if (!cancelled) {
           setSources({ spending, functions, entities });
-          setYear((current) => current ?? spending.years.at(-1)!);
           setError(false);
         }
       })
@@ -95,7 +108,7 @@ export function SystemFlows() {
     };
   }, [ready, retry, sources]);
   useEffect(() => {
-    if (!sources || year === null) return;
+    if (!sources || !hasYearData) return;
     let cancelled = false;
     const timer = window.setTimeout(() => {
       if (!cancelled) setSlow(true);
@@ -174,7 +187,7 @@ export function SystemFlows() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [sources, year, retry, yearRanges]);
+  }, [sources, hasYearData, year, retry, yearRanges]);
   const graph = useMemo(
     () =>
       loaded
@@ -245,120 +258,178 @@ export function SystemFlows() {
           Load financial flows
         </button>
       )}
-      <ChartHeader
-        yearControl={
-          sources && year !== null ? (
-            <YearSlider
-              years={sources.spending.years.filter((year) => year !== 2010)}
-              selectedYear={year}
-              onChange={(value) => {
-                setSlow(false);
-                setError(false);
-                setYear(value);
-              }}
-            />
-          ) : undefined
-        }
-        summaries={
-          loaded && !error && !(pending && slow)
-            ? [
-                {
-                  key: "revenue",
-                  label: "Total revenue",
-                  value:
-                    loaded.input.revenueAvailable === false
-                      ? "Unavailable"
-                      : formatBudget(
-                          Object.values(loaded.input.revenue).reduce(
-                            (sum, row) => sum + row.total,
-                            0,
-                          ),
-                        ),
-                },
-                {
-                  key: "expenditure",
-                  label: "Total expenditure",
-                  value:
-                    loaded.input.spending.availability?.total === false
-                      ? "Unavailable"
-                      : formatBudget(
-                          Object.values(loaded.input.spending.entities).reduce(
-                            (sum, row) => sum + (row.total ?? 0),
-                            0,
-                          ),
-                        ),
-                },
-              ]
-            : []
-        }
-      />
-      {loaded && !pending && (
-        <p role="note" className="text-sm text-gray-600">
-          {revenueCoverage(loaded.year)?.note}
-          {loaded.input.spending.availability?.total === false &&
-            " Organization expenditure totals are unavailable; geography is a separate reported series."}
-          {loaded.input.spending.availability?.goals === false &&
-            " Goal breakdown unavailable for this year; no SDG allocation is inferred."}
-          {sources &&
-            !sources.functions.meta.years.includes(loaded.year) &&
-            " Function breakdown unavailable for this year."}
-          {loaded.year >= 2011 &&
-            loaded.year < 2018 &&
-            " Function data uses the legacy classification before 2018."}
-        </p>
-      )}
-      {!ready ? null : error ? (
-        <p role="alert">
-          The flows could not be loaded.{" "}
-          <button
-            className="underline"
-            onClick={() => {
-              setError(false);
-              setSlow(false);
-              setRetry((value) => value + 1);
-            }}
-          >
-            Try again
-          </button>
-        </p>
-      ) : !graph || (pending && slow) ? (
-        <div className="min-h-96 py-12" role="status">
-          Loading flows{year ? ` for ${year}` : ""}…
-        </div>
+      {years && !hasYearData ? (
+        <YearNotice year={year} years={years} what="Financial flow data" />
       ) : (
-        <div aria-busy={pending}>
-          {pending && (
-            <p role="status" className="mb-2 text-sm">
-              Loading {year}; showing {loaded?.year} until ready…
+        <>
+          <ChartHeader
+            summaries={
+              loaded && !error && !(pending && slow)
+                ? [
+                    {
+                      key: "revenue",
+                      label: "Total revenue",
+                      value:
+                        loaded.input.revenueAvailable === false
+                          ? "Unavailable"
+                          : (() => {
+                              const rows = Object.entries(loaded.input.revenue);
+                              const total = rows.reduce(
+                                (sum, [, row]) => sum + row.total,
+                                0,
+                              );
+                              return (
+                                <SrcAggregate
+                                  partsId={partsId(
+                                    "ceb-entities",
+                                    "flows-revenue",
+                                    loaded.year,
+                                  )}
+                                  from={cebFrom(
+                                    "entity-revenue",
+                                    loaded.year,
+                                    "[*].total (sum)",
+                                  )}
+                                  build={() =>
+                                    cebAggregate(
+                                      "entity-revenue",
+                                      loaded.year,
+                                      `Revenue ${loaded.year}, all organizations`,
+                                      total,
+                                      rows.map(([entity, row]) => [
+                                        entity,
+                                        row.total,
+                                        `[${JSON.stringify(entity)}].total`,
+                                      ]),
+                                    )
+                                  }
+                                >
+                                  {formatBudget(total)}
+                                </SrcAggregate>
+                              );
+                            })(),
+                    },
+                    {
+                      key: "expenditure",
+                      label: "Total expenditure",
+                      value:
+                        loaded.input.spending.availability?.total === false
+                          ? "Unavailable"
+                          : (() => {
+                              const rows = Object.entries(
+                                loaded.input.spending.entities,
+                              );
+                              const total = rows.reduce(
+                                (sum, [, row]) => sum + (row.total ?? 0),
+                                0,
+                              );
+                              return (
+                                <SrcAggregate
+                                  partsId={partsId(
+                                    "ceb-entities",
+                                    "flows-spending",
+                                    loaded.year,
+                                  )}
+                                  from={cebFrom(
+                                    "system-flow-spending",
+                                    loaded.year,
+                                    "entities[*].total (sum)",
+                                  )}
+                                  build={() =>
+                                    cebAggregate(
+                                      "system-flow-spending",
+                                      loaded.year,
+                                      `Expenditure ${loaded.year}, all organizations`,
+                                      total,
+                                      rows.map(([entity, row]) => [
+                                        entity,
+                                        row.total ?? 0,
+                                        `entities[${JSON.stringify(entity)}].total`,
+                                      ]),
+                                    )
+                                  }
+                                >
+                                  {formatBudget(total)}
+                                </SrcAggregate>
+                              );
+                            })(),
+                    },
+                  ]
+                : []
+            }
+          />
+          {loaded && !pending && (
+            <p role="note" className="text-sm text-gray-600">
+              {revenueCoverage(loaded.year)?.note}
+              {loaded.input.spending.availability?.total === false &&
+                " Organization expenditure totals are unavailable; geography is a separate reported series."}
+              {loaded.input.spending.availability?.goals === false &&
+                " Goal breakdown unavailable for this year; no SDG allocation is inferred."}
+              {sources &&
+                !sources.functions.meta.years.includes(loaded.year) &&
+                " Function breakdown unavailable for this year."}
+              {loaded.year >= 2011 &&
+                loaded.year < 2018 &&
+                " Function data uses the legacy classification before 2018."}
             </p>
           )}
-          <SystemFlowDiagram
-            graph={graph}
-            columnControls={(
-              ["funding", "organization", "spending"] as const
-            ).map((dimension) => (
-              <FinancialFlowColumnSelect
-                key={dimension}
-                compact
-                label={
-                  dimension === "funding"
-                    ? "Revenue by"
-                    : dimension === "organization"
-                      ? "Through"
-                      : "Expenditure by"
-                }
-                value={choices[dimension]}
-                options={options[dimension].map(([value, label]) => ({
-                  value,
-                  label,
-                }))}
-                onChange={(value) =>
-                  setChoices((current) => ({ ...current, [dimension]: value }))
-                }
+          {!ready ? null : error ? (
+            <p role="alert">
+              The flows could not be loaded.{" "}
+              <button
+                className="underline"
+                onClick={() => {
+                  setError(false);
+                  setSlow(false);
+                  setRetry((value) => value + 1);
+                }}
+              >
+                Try again
+              </button>
+            </p>
+          ) : !graph || (pending && slow) ? (
+            <div className="min-h-96 py-12" role="status">
+              Loading flows for {year}…
+            </div>
+          ) : (
+            <div aria-busy={pending}>
+              {pending && (
+                <p role="status" className="mb-2 text-sm">
+                  Loading {year}; showing {loaded?.year} until ready…
+                </p>
+              )}
+              <SystemFlowDiagram
+                graph={graph}
+                columnControls={(
+                  ["funding", "organization", "spending"] as const
+                ).map((dimension) => (
+                  <FinancialFlowColumnSelect
+                    key={dimension}
+                    compact
+                    label={
+                      dimension === "funding"
+                        ? "Revenue by"
+                        : dimension === "organization"
+                          ? "Through"
+                          : "Expenditure by"
+                    }
+                    value={choices[dimension]}
+                    options={options[dimension].map(([value, label]) => ({
+                      value,
+                      label,
+                    }))}
+                    onChange={(value) =>
+                      setChoices((current) => ({
+                        ...current,
+                        [dimension]: value,
+                      }))
+                    }
+                  />
+                ))}
               />
-            ))}
-          />
-        </div>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

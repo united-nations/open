@@ -22,6 +22,20 @@ export function ChartHeading({
   );
 }
 
+/** A quiet label that groups items in a list, such as related-page cards. */
+export function GroupHeading({
+  as: Heading = "h3",
+  className,
+  ...props
+}: HTMLAttributes<HTMLHeadingElement> & { as?: "h3" | "h4" }) {
+  return (
+    <Heading
+      {...props}
+      className={cn("text-sm font-medium text-gray-600", className)}
+    />
+  );
+}
+
 export function SubsectionHeading({
   as: Heading = "h3",
   className,
@@ -35,7 +49,11 @@ export function SubsectionHeading({
   );
 }
 
-/** Major sections share typography and an optional link to their existing anchor. */
+/**
+ * Major page sections (Financial flows, Questions about this page, Related
+ * pages) share one tier: one step above chart titles, well below the page
+ * title. An optional link points to their existing anchor.
+ */
 export function SectionHeading({
   anchor,
   children,
@@ -50,8 +68,8 @@ export function SectionHeading({
       {...props}
       data-content-heading="section"
       className={cn(
-        typography.cardTitle,
-        "font-bold text-gray-900",
+        typography.sectionTitle,
+        "text-gray-900",
         anchor && "group",
         className,
       )}
@@ -64,7 +82,7 @@ export function SectionHeading({
           {children}
           <LinkIcon
             aria-hidden="true"
-            className="ml-2 inline size-5 align-baseline text-gray-400 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+            className="ml-2 inline size-4 align-baseline text-gray-400 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
           />
         </a>
       ) : (

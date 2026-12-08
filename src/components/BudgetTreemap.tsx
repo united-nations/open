@@ -1,10 +1,14 @@
 "use client";
+import {
+  budgetFundingAggregate,
+  budgetRowsAggregate,
+} from "@/lib/sources/budgetSrc";
+import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { SHOW_ADDITIONAL_TRUST_FUNDS } from "@/lib/featureFlags";
 import {
   trustFundReportingData,
   trustFundScheduleGroups,
-  trustFundSearchText,
   type TrustFundGrouping,
 } from "@/lib/trustFundReporting";
 import { orderFundingTooltipRows } from "@/lib/financingInstruments";
@@ -20,6 +24,7 @@ import {
   treemapTileFillInteractionClassName,
   treemapTileInteractionClassName,
 } from "@un-eosg/ui/components/treemap-tile-interaction";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
@@ -75,11 +80,17 @@ import {
 } from "@/lib/budgetSourceCollection";
 import { BudgetSidebar } from "@/components/BudgetSidebar";
 import { BudgetChfConversionDetails } from "@/components/BudgetChfConversionDetails";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { StageNotice } from "@/components/StageNotice";
 import { useYearRanges } from "@/lib/useYearRanges";
+import {
+  peacekeepingCalendarYear,
+  peacekeepingKey,
+  useGlobalYear,
+  type BudgetStage,
+} from "@/lib/globalYear";
 import {
   layoutGroups,
   squarifyDense,
@@ -95,11 +106,11 @@ import {
   FUNDING_SHADE_OPACITY,
   FUNDING_SOURCES,
   unitExplanation,
-  unitSearchText,
   type BudgetFundingSource,
   type PpbGrouping,
   type PkoLens,
 } from "@/lib/budgetGroupings";
+import { withoutSeparateBudgets } from "@/lib/separateBudgets";
 import {
   BAND_PALETTE,
   budgetPartStyles,
@@ -731,13 +742,21 @@ interface BudgetTreemapProps {
   activeFundingSources: BudgetFundingSource[];
   /** PPB value lens; other budget streams continue to use expenditure. */
   metric?: BudgetMetricKey;
-  /** Optional year controlled by a parent-level selector. */
+  /**
+   * Year key of the dataset file, when a parent decides it. Without it, the
+   * global year selects the file (peacekeeping budget: the cycle that ends
+   * in that year).
+   */
   selectedYear?: number;
   /** Years that exist for the selected dataset. */
   availableYears?: number[];
-  /** Keep the shared internal year slider for other budget views. */
-  showYearSelector?: boolean;
-  yearControl?: React.ReactNode;
+  /**
+   * Budget stage pages: the stage of `dataset` and the calendar years of
+   * every stage. Without data for the year, the chart and its panel then
+   * show a StageNotice instead of a YearNotice.
+   */
+  stage?: BudgetStage;
+  stages?: Record<BudgetStage, number[]>;
   /** Reports the filtered root total to the budget selector. */
   onTotalChange?: (total: number) => void;
   /** Show one source as the only headline total, even when other sources are drawn. */
@@ -748,6 +767,8 @@ interface BudgetTreemapProps {
   ppbGrouping?: PpbGrouping;
   /** Changes the Programme Budget leaf display without changing its section hierarchy. */
   onPpbGroupingChange?: (grouping: PpbGrouping) => void;
+  /** Programme budget: leave out the XB of the entities with separate budgets (s.17, 25, 26). */
+  excludeSeparateBudgets?: boolean;
 }
 
 export function BudgetTreemap({
@@ -757,13 +778,14 @@ export function BudgetTreemap({
   metric: requestedMetric = "expenditure",
   selectedYear,
   availableYears,
-  showYearSelector = true,
-  yearControl,
+  stage,
+  stages,
   onTotalChange,
   headlineFundingSource,
   trustFundLevel = "entity",
   ppbGrouping = "section",
   onPpbGroupingChange,
+  excludeSeparateBudgets = false,
 }: BudgetTreemapProps) {
   const yearRanges = useYearRanges();
   const isAudited = dataset.startsWith("budget-audited-");
@@ -786,16 +808,35 @@ export function BudgetTreemap({
           ? yearRanges.budgetPko
           : yearRanges.budgetPpb;
 
-  const [internalYear, setInternalYear] = useState<number>(range.default);
-  const year = selectedYear ?? internalYear;
+  const globalYear = useGlobalYear();
+  // Only the budget-document PKO files are keyed by the first year of the
+  // cycle; the audited PKO files are keyed by the calendar year it ends in.
+  const keyedByCycleStart = isPko && !isAudited;
+  const year =
+    selectedYear ??
+    (keyedByCycleStart ? peacekeepingKey(globalYear) : globalYear);
   const years = availableYears ?? range.years;
-  const [data, setData] = useState<BudgetData | null>(null);
+  const hasYear = years.includes(year);
+  const [loadedData, setData] = useState<BudgetData | null>(null);
   // The year before, for the change figures beside the band names.
-  const [previous, setPrevious] = useState<BudgetData | null>(null);
+  const [loadedPrevious, setPrevious] = useState<BudgetData | null>(null);
+  const data = useMemo(
+    () =>
+      loadedData && excludeSeparateBudgets && isAlignedPpb
+        ? withoutSeparateBudgets(loadedData)
+        : loadedData,
+    [excludeSeparateBudgets, isAlignedPpb, loadedData],
+  );
+  const previous = useMemo(
+    () =>
+      loadedPrevious && excludeSeparateBudgets && isAlignedPpb
+        ? withoutSeparateBudgets(loadedPrevious)
+        : loadedPrevious,
+    [excludeSeparateBudgets, isAlignedPpb, loadedPrevious],
+  );
   const [lens, setLens] = useState<PkoLens>("mission");
   const [hovered, setHovered] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
   const [trustFundGrouping, setTrustFundGrouping] =
     useState<TrustFundGrouping>("group");
   const [trustFundSources, setTrustFundSources] = useState<
@@ -829,12 +870,18 @@ export function BudgetTreemap({
     tile: Tile;
   } | null>(null);
 
+  const [loadError, setLoadError] = useState<Error | null>(null);
+  // A failed load is an error of the page, not an empty chart.
+  if (loadError) throw loadError;
+
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix,
     onNavigateAway: () => setSelectedId(null),
   });
 
   useEffect(() => {
+    // A year without a file shows a notice instead; nothing to load.
+    if (!hasYear) return;
     let current = true;
     setLoading(true);
     // The year before stays on screen until the new one arrives, so that moving
@@ -850,16 +897,19 @@ export function BudgetTreemap({
           setLoadedRequest(`${dataset}-${year}`);
         }
       })
-      .catch((err) =>
-        console.error(`Failed to load ${dataset}-${year}.json:`, err),
-      )
+      .catch((err: unknown) => {
+        if (current)
+          setLoadError(
+            new Error(`Failed to load ${dataset}-${year}.json`, { cause: err }),
+          );
+      })
       .finally(() => {
         if (current) setLoading(false);
       });
     return () => {
       current = false;
     };
-  }, [dataset, isAlignedPpb, year]);
+  }, [dataset, hasYear, isAlignedPpb, year]);
 
   useEffect(() => {
     if (loadedRequest !== `${dataset}-${year}` || !years.includes(year - 1)) {
@@ -1143,31 +1193,15 @@ export function BudgetTreemap({
       setPendingDeepLink(null);
       return;
     }
-    // Signed adjustments and printed zeros have inspectable source evidence,
-    // even though they cannot occupy positive treemap area.
-    if (sidebarById[pendingDeepLink]) {
-      setSelectedId(pendingDeepLink);
-      setPendingDeepLink(null);
-    }
-  }, [pendingDeepLink, setPendingDeepLink, sidebarById, hashPrefix]);
-
-  // A section, mission or component that the chosen year does not print has no
-  // node: close the sidebar rather than leave the year before on screen.
-  useEffect(() => {
-    if (selectedId && filteredData && !sidebarById[selectedId]) {
-      setSelectedId(null);
-      clearSidebarHash();
-    }
-  }, [selectedId, filteredData, sidebarById]);
+    // The panel opens at once and follows the global year: an item that the
+    // year does not print keeps its panel open with a notice.
+    setSelectedId(pendingDeepLink);
+    setPendingDeepLink(null);
+  }, [pendingDeepLink, setPendingDeepLink, hashPrefix]);
 
   const { bands } = useMemo(() => {
     const empty = { bands: [] as Band[], drawnTotal: 0 };
     if (!filteredData) return empty;
-
-    const query = searchQuery.trim().toLowerCase();
-    const keep = (node: BudgetNode, extra = "") =>
-      !query ||
-      `${node.label} ${node.code ?? ""} ${extra}`.toLowerCase().includes(query);
 
     const tileOf = (node: BudgetNode, caption: string): Tile => ({
       node,
@@ -1208,15 +1242,7 @@ export function BudgetTreemap({
         );
         for (const [index, part] of parts.entries()) {
           const groups = entityProjection.nodes
-            .filter(
-              (node) =>
-                node.parentId === part.id &&
-                node.amount > 0 &&
-                keep(
-                  node,
-                  `${node.entity?.acronym ?? ""} ${node.entity?.name ?? ""} ${part.code ?? ""} ${part.label}`,
-                ),
-            )
+            .filter((node) => node.parentId === part.id && node.amount > 0)
             .map((node) => {
               const tile = tileOf(
                 node,
@@ -1252,12 +1278,7 @@ export function BudgetTreemap({
         const groups = entityNodes
           .map((entityNode) => {
             const tiles = (childrenOf[entityNode.id] ?? [])
-              .filter(
-                (node) =>
-                  node.tier === "detail" &&
-                  node.amount > 0 &&
-                  keep(node, `${entityNode.code ?? ""} ${entityNode.label}`),
-              )
+              .filter((node) => node.tier === "detail" && node.amount > 0)
               .map((node) => tileOf(node, node.label))
               .sort((a, b) => b.node.amount - a.node.amount);
             return {
@@ -1316,15 +1337,7 @@ export function BudgetTreemap({
         }
         for (const section of childrenOf[part.id] ?? []) {
           const tiles =
-            section.amount > 0 &&
-            keep(
-              section,
-              (childrenOf[section.id] ?? [])
-                .map((child) => unitSearchText(child, section))
-                .join(" "),
-            )
-              ? [tileOf(section, section.label)]
-              : [];
+            section.amount > 0 ? [tileOf(section, section.label)] : [];
           if (tiles.length === 0) continue;
           groups.push({
             key: section.id,
@@ -1360,7 +1373,6 @@ export function BudgetTreemap({
     if (detailedItems.length === 0) {
       const missions = filteredData.nodes
         .filter((n) => n.kind === "mission" && n.amount > 0)
-        .filter((n) => keep(n))
         .sort((a, b) => b.amount - a.amount);
       for (const [index, mission] of missions.entries()) {
         const tile = tileOf(mission, mission.code ?? mission.label);
@@ -1393,8 +1405,6 @@ export function BudgetTreemap({
 
     const nest: Record<string, Record<string, Tile[]>> = {};
     for (const item of items) {
-      if (!keep(item, `${item.mission ?? ""} ${item.costClass ?? ""}`))
-        continue;
       const bandKey = lens === "mission" ? item.mission : item.costClass;
       const groupKey = lens === "mission" ? item.costClass : item.mission;
       if (!bandKey || !groupKey) continue;
@@ -1449,7 +1459,6 @@ export function BudgetTreemap({
     isTrustFund,
     trustFundLevel,
     lens,
-    searchQuery,
     childrenOf,
     previousAmounts,
     entityPlacements,
@@ -1506,6 +1515,74 @@ export function BudgetTreemap({
   // older group hash is encountered; they do not open standalone sidebars.
   while (selected?.detailGrouping && selected.parentId)
     selected = sidebarById[selected.parentId];
+  const usesSharedProgrammeBudget = !isPko && !isTrustFund;
+  const resolveYearNodes = useCallback(
+    (yearData: BudgetData) => [
+      ...yearData.nodes,
+      ...buildEntityProjection(yearData).sidebarNodes,
+    ],
+    [],
+  );
+  const calendarYear = keyedByCycleStart
+    ? peacekeepingCalendarYear(year)
+    : year;
+  const calendarYears = keyedByCycleStart
+    ? years.map(peacekeepingCalendarYear)
+    : years;
+  const yearKind = isPko ? "peacekeeping" : "calendar";
+  // Never substitute another year: name the years (or stages) with data.
+  const missingNotice = hasYear ? undefined : stage && stages ? (
+    <StageNotice
+      year={calendarYear}
+      stage={stage}
+      stages={stages}
+      kind={yearKind}
+    />
+  ) : (
+    <YearNotice
+      year={calendarYear}
+      years={calendarYears}
+      kind={yearKind}
+      what={
+        isTrustFund
+          ? "Trust fund data"
+          : isPko
+            ? "Peacekeeping budget data"
+            : "Programme budget data"
+      }
+    />
+  );
+  const panelReady = hasYear && !waitingForData && !!filteredData;
+  const closePanel = () => {
+    setSelectedId(null);
+    setPendingDeepLink(null);
+    clearSidebarHash();
+  };
+  const panel = selectedId && (
+    <BudgetSidebar
+      id={selected?.id ?? selectedId}
+      view={usesSharedProgrammeBudget ? ppbGrouping : undefined}
+      node={panelReady ? (selected ?? null) : null}
+      parent={
+        panelReady && selected?.parentId ? sidebarById[selected.parentId] : null
+      }
+      childrenByParent={sidebarChildrenOf}
+      meta={panelReady ? filteredData.meta : null}
+      unavailable={missingNotice}
+      hashPrefix={hashPrefix}
+      dataset={dataset}
+      years={years}
+      kind={yearKind}
+      toCalendarYear={keyedByCycleStart ? peacekeepingCalendarYear : undefined}
+      calendarYear={calendarYear}
+      resolveYearNodes={
+        usesSharedProgrammeBudget && ppbGrouping === "entity"
+          ? resolveYearNodes
+          : undefined
+      }
+      onClose={closePanel}
+    />
+  );
   const hasCostClassDetail =
     filteredData?.nodes.some((node) => node.kind === "item") ?? !isAudited;
   const hasSplitEntities = Object.values(entityPlacements).some(
@@ -1520,35 +1597,9 @@ export function BudgetTreemap({
   );
   const metricDefinition = meta?.metrics?.[metric];
 
-  const usesSharedProgrammeBudget = !isPko && !isTrustFund;
   const usesSharedTrustFundExpenses = isTrustFund && trustFundLevel === "fund";
   const usesSharedTreemap =
     usesSharedProgrammeBudget || usesSharedTrustFundExpenses;
-  const trustFundNodeSearchText = useCallback(
-    (node: BudgetNode) => {
-      const labels = [
-        trustFundSearchText(
-          node,
-          node.parentId ? byId[node.parentId] : undefined,
-          trustFundGrouping,
-        ),
-      ];
-      labels.push(
-        filteredData?.meta.sourceGroups?.find(
-          (group) => group.id === (node.sourceGroup ?? "volume_i"),
-        )?.label ?? "",
-      );
-      let parent = node.parentId ? byId[node.parentId] : undefined;
-      const visited = new Set<string>();
-      while (parent && !visited.has(parent.id)) {
-        visited.add(parent.id);
-        labels.push(parent.label);
-        parent = parent.parentId ? byId[parent.parentId] : undefined;
-      }
-      return labels.join(" ");
-    },
-    [byId, filteredData, trustFundGrouping],
-  );
   const scheduleGroups = useMemo(
     () =>
       filteredData && usesSharedTrustFundExpenses
@@ -1608,14 +1659,10 @@ export function BudgetTreemap({
           if (group.id === "volume_i" && trustFundGrouping === "group") {
             return scheduleGroups.map((heading) => {
               const color = TRUST_FUND_GROUP_COLORS[heading.code] ?? "#495057";
-              const query = searchQuery.trim().toLocaleLowerCase();
-              const amount = heading.funds
-                .filter((fund) =>
-                  trustFundNodeSearchText(fund)
-                    .toLocaleLowerCase()
-                    .includes(query),
-                )
-                .reduce((sum, fund) => sum + fund.amount, 0);
+              const amount = heading.funds.reduce(
+                (sum, fund) => sum + fund.amount,
+                0,
+              );
               return {
                 key: `schedule-group:${heading.code}`,
                 label: heading.label,
@@ -1697,7 +1744,7 @@ export function BudgetTreemap({
                   : (entity.entity?.acronym ?? entity.code ?? entity.label),
                 data: entity,
                 // Let small entity headings appear when their displayed group
-                // has room (including after search). Keep meaningful groups
+                // has room. Keep meaningful groups
                 // labelled on desktop even when their shape is short.
                 labelVisibility:
                   !isMobile && entity.amount >= (group.amount ?? 0) * 0.0125
@@ -1713,6 +1760,19 @@ export function BudgetTreemap({
                   a.leaves.reduce((sum, item) => sum + item.value, 0) ||
                 a.label.localeCompare(b.label),
             );
+          // By entity: each Secretariat entity is a group with its label
+          // above its funds, as on the other treemaps. Small entities merge
+          // into "Other (n)", which zooms in.
+          if (group.id === "volume_i") {
+            return subgroups.map((subgroup) => ({
+              key: `entity:${subgroup.key}`,
+              label: subgroup.label,
+              value: subgroup.data.amount,
+              color,
+              data: subgroup.data,
+              leaves: subgroup.leaves,
+            }));
+          }
           return [
             {
               key: group.id,
@@ -1894,69 +1954,8 @@ export function BudgetTreemap({
     trustFundSources,
     trustFundGrouping,
     scheduleGroups,
-    trustFundNodeSearchText,
-    searchQuery,
     isMobile,
   ]);
-
-  const sharedSearchMatches = useCallback(
-    (
-      leafLabel: string,
-      subgroupLabel: string,
-      rowLabel: string,
-      query: string,
-    ) => {
-      const normalized = query.trim().toLocaleLowerCase();
-      if (
-        `${leafLabel} ${subgroupLabel} ${rowLabel}`
-          .toLocaleLowerCase()
-          .includes(normalized)
-      )
-        return true;
-      if (!usesSharedTrustFundExpenses) return false;
-      if (
-        filteredData?.nodes.some(
-          (node) =>
-            node.tier === "detail" &&
-            node.label === leafLabel &&
-            trustFundNodeSearchText(node)
-              .toLocaleLowerCase()
-              .includes(normalized),
-        )
-      )
-        return true;
-      const entity = filteredData?.nodes.find((node) => {
-        const label = node.entity?.acronym ?? node.code ?? node.label;
-        return (
-          node.chartAsAggregate &&
-          (subgroupLabel === label ||
-            subgroupLabel === `${label} ${formatBudget(node.amount)}`)
-        );
-      });
-      if (!entity) return false;
-      const pending = [entity];
-      const visited = new Set<string>();
-      while (pending.length) {
-        const node = pending.pop()!;
-        if (visited.has(node.id)) continue;
-        visited.add(node.id);
-        if (
-          `${node.code ?? ""} ${node.label}`
-            .toLocaleLowerCase()
-            .includes(normalized)
-        )
-          return true;
-        pending.push(...(childrenOf[node.id] ?? []));
-      }
-      return false;
-    },
-    [
-      trustFundNodeSearchText,
-      childrenOf,
-      filteredData,
-      usesSharedTrustFundExpenses,
-    ],
-  );
 
   // One accounting frontier: a net entity total or its additive fund rows.
   const isTrustFundAccountingNode = (node: BudgetNode) =>
@@ -1970,51 +1969,9 @@ export function BudgetTreemap({
         ? node.tier === "section"
         : node.kind === "mission",
   );
-  const matchesAccountingNode = (node: BudgetNode) => {
-    const labels = [node.label, node.code ?? "", node.entity?.acronym ?? ""];
-    if (usesSharedTrustFundExpenses) {
-      if (!node.chartAsAggregate)
-        return trustFundNodeSearchText(node)
-          .toLocaleLowerCase()
-          .includes(searchQuery.trim().toLocaleLowerCase());
-      labels.push(
-        trustFundSearchText(
-          node,
-          node.parentId ? byId[node.parentId] : undefined,
-          trustFundGrouping,
-        ),
-      );
-      labels.push(
-        meta?.sourceGroups?.find(
-          (group) => group.id === (node.sourceGroup ?? "volume_i"),
-        )?.label ?? "",
-      );
-      if (
-        node.chartAsAggregate &&
-        sharedSearchMatches(
-          node.label,
-          node.entity?.acronym ?? node.label,
-          "",
-          searchQuery,
-        )
-      )
-        return true;
-    }
-    let parent = node.parentId ? byId[node.parentId] : undefined;
-    const visited = new Set<string>();
-    while (parent && !visited.has(parent.id)) {
-      visited.add(parent.id);
-      labels.push(parent.label);
-      parent = parent.parentId ? byId[parent.parentId] : undefined;
-    }
-    return labels
-      .join(" ")
-      .toLocaleLowerCase()
-      .includes(searchQuery.trim().toLocaleLowerCase());
-  };
   const signedFundListItems: RankedDetailItem[] = usesSharedTrustFundExpenses
     ? accountingNodes
-        .filter((node) => node.amount <= 0 && matchesAccountingNode(node))
+        .filter((node) => node.amount <= 0)
         .map((node) => {
           const source = node.sourceGroup ?? "volume_i";
           const parent = node.parentId ? sidebarById[node.parentId] : undefined;
@@ -2023,14 +1980,21 @@ export function BudgetTreemap({
             source === "volume_i" && trustFundGrouping === "group"
               ? node.scheduleGroup
               : undefined;
+          const entityRow =
+            !schedule && source === "volume_i" && entity
+              ? {
+                  key: `entity:${entity.id}`,
+                  label: entity.entity?.acronym ?? entity.code ?? entity.label,
+                }
+              : undefined;
           const group = schedule
             ? { key: `schedule-group:${schedule.code}`, label: schedule.label }
-            : {
+            : (entityRow ?? {
                 key: source,
                 label:
                   meta?.sourceGroups?.find((item) => item.id === source)
                     ?.label ?? "UN Secretariat trust-fund schedules",
-              };
+              });
           return {
             id: node.id,
             label: node.label,
@@ -2039,7 +2003,7 @@ export function BudgetTreemap({
             description: schedule ? parent?.label : undefined,
             group,
             subgroup:
-              !schedule && entity
+              !schedule && !entityRow && entity
                 ? {
                     key: entity.id,
                     label:
@@ -2053,12 +2017,9 @@ export function BudgetTreemap({
           };
         })
     : [];
-  const signedBudgetTotal =
-    !usesSharedTrustFundExpenses && !searchQuery.trim()
-      ? (filteredData?.meta.total ?? 0)
-      : accountingNodes
-          .filter(matchesAccountingNode)
-          .reduce((sum, node) => sum + node.amount, 0);
+  const signedBudgetTotal = !usesSharedTrustFundExpenses
+    ? (filteredData?.meta.total ?? 0)
+    : accountingNodes.reduce((sum, node) => sum + node.amount, 0);
 
   const sharedProgrammeSummaries = (() => {
     if (usesSharedTrustFundExpenses) {
@@ -2073,14 +2034,12 @@ export function BudgetTreemap({
       ).filter((group) =>
         trustFundSources.includes(group.id as TrustFundSourceGroup),
       );
-      const total = accountingNodes
-        .filter(matchesAccountingNode)
-        .reduce((sum, node) => sum + node.amount, 0);
+      const total = accountingNodes.reduce((sum, node) => sum + node.amount, 0);
       return [
         {
           key: "total",
           label:
-            (searchQuery.trim() ? "Matching expenditure" : "Expenditure") +
+            "Expenditure" +
             (SHOW_ADDITIONAL_TRUST_FUNDS ? " (unconsolidated)" : ""),
           value:
             groups.length > 0 &&
@@ -2093,21 +2052,36 @@ export function BudgetTreemap({
                 content={
                   <div className="space-y-2 text-start font-normal">
                     <p>
-                      Calculated sum of the fund expenses
-                      {searchQuery.trim()
-                        ? " matching the search"
-                        : " in this view"}
-                      . The source pages show the individual amounts.
+                      Calculated sum of the fund expenses in this view. The
+                      source pages show the individual amounts.
                     </p>
                     <SourceReferenceLinks
-                      references={accountingNodes
-                        .filter(matchesAccountingNode)
-                        .flatMap((node) => collectBudgetNodeSources(node))}
+                      references={accountingNodes.flatMap((node) =>
+                        collectBudgetNodeSources(node),
+                      )}
                     />
                   </div>
                 }
               >
-                <span tabIndex={0} className="cursor-help">
+                <span
+                  tabIndex={0}
+                  className="cursor-help"
+                  {...partsAttrs(
+                    partsId("budget-node", "trust-fund-view", year, total),
+                    () =>
+                      budgetRowsAggregate(
+                        `Trust fund expenditure ${year}`,
+                        total,
+                        accountingNodes.map((node) => ({
+                          label: node.code
+                            ? `${node.code} · ${node.label}`
+                            : node.label,
+                          amount: node.amount,
+                          references: collectBudgetNodeSources(node),
+                        })),
+                      ),
+                  )}
+                >
                   {formatBudget(total)}
                 </span>
               </Tooltip>
@@ -2116,9 +2090,7 @@ export function BudgetTreemap({
       ];
     }
     if (!usesSharedProgrammeBudget) return undefined;
-    const query = searchQuery.trim().toLocaleLowerCase();
     return activeFundingSources.map((source) => {
-      let drawnChf: BudgetNode["chf"];
       const drawnSourceTotal = sharedRows.reduce(
         (rowSum, row) =>
           rowSum +
@@ -2134,20 +2106,6 @@ export function BudgetTreemap({
             (subgroupSum, subgroup) =>
               subgroupSum +
               subgroup.leaves.reduce((leafSum, item) => {
-                if (
-                  query &&
-                  !sharedSearchMatches(
-                    item.label,
-                    subgroup.label,
-                    row.label,
-                    query,
-                  )
-                ) {
-                  return leafSum;
-                }
-                if (source === "extrabudgetary" && item.data?.node.chf) {
-                  drawnChf = addChf(drawnChf, item.data.node.chf);
-                }
                 return (
                   leafSum +
                   (item.data?.node.values?.[source] ??
@@ -2161,66 +2119,45 @@ export function BudgetTreemap({
         0,
       );
       const root = filteredData?.nodes.find((node) => node.parentId === null);
-      const evidence =
-        !query && root
-          ? budgetTrendSources(filteredData!.nodes, root, metric, [source])
-          : uniqueBudgetSources([
-              ...sharedRows.flatMap((row) =>
-                (
-                  row.subgroups ?? [
-                    {
-                      key: row.key,
-                      label: row.label,
-                      leaves: row.leaves ?? [],
-                    },
-                  ]
-                ).flatMap((subgroup) =>
-                  subgroup.leaves.flatMap((item) =>
-                    item.data?.node &&
-                    sharedSearchMatches(
-                      item.label,
-                      subgroup.label,
-                      row.label,
-                      query,
-                    )
-                      ? budgetTrendSources(
-                          filteredData?.nodes ?? [],
-                          item.data.node,
-                          metric,
-                          [source],
-                        )
-                      : [],
-                  ),
+      const evidence = root
+        ? budgetTrendSources(filteredData!.nodes, root, metric, [source])
+        : uniqueBudgetSources([
+            ...sharedRows.flatMap((row) =>
+              (
+                row.subgroups ?? [
+                  {
+                    key: row.key,
+                    label: row.label,
+                    leaves: row.leaves ?? [],
+                  },
+                ]
+              ).flatMap((subgroup) =>
+                subgroup.leaves.flatMap((item) =>
+                  item.data?.node
+                    ? budgetTrendSources(
+                        filteredData?.nodes ?? [],
+                        item.data.node,
+                        metric,
+                        [source],
+                      )
+                    : [],
                 ),
               ),
-              ...accountingNodes
-                .filter(
-                  (node) => node.amount <= 0 && matchesAccountingNode(node),
-                )
-                .flatMap((node) =>
-                  budgetTrendSources(filteredData?.nodes ?? [], node, metric, [
-                    source,
-                  ]),
-                ),
-            ]);
-      const amount = !query
-        ? (root?.values?.[source] ?? drawnSourceTotal)
-        : drawnSourceTotal +
-          accountingNodes
-            .filter((node) => node.amount <= 0 && matchesAccountingNode(node))
-            .reduce((sum, node) => sum + (node.values?.[source] ?? 0), 0);
-      const chf =
-        source === "extrabudgetary"
-          ? query
-            ? drawnChf
-            : root?.chf
-          : undefined;
+            ),
+            ...accountingNodes
+              .filter((node) => node.amount <= 0)
+              .flatMap((node) =>
+                budgetTrendSources(filteredData?.nodes ?? [], node, metric, [
+                  source,
+                ]),
+              ),
+          ]);
+      const amount = root?.values?.[source] ?? drawnSourceTotal;
+      const chf = source === "extrabudgetary" ? root?.chf : undefined;
       const value = !evidence.length ? "Not available" : formatBudget(amount);
       return {
         key: source,
-        label: query
-          ? `Matching ${fundingLabel(source).toLocaleLowerCase()}`
-          : fundingLabel(source),
+        label: fundingLabel(source),
         value: (
           <Tooltip
             interactive
@@ -2234,14 +2171,12 @@ export function BudgetTreemap({
                   <p>
                     No page-specific evidence is available for this selection.
                   </p>
-                ) : query ||
-                  evidence.some((reference) =>
+                ) : evidence.some((reference) =>
                     reference.label?.includes("calculated total"),
                   ) ? (
                   <p>
-                    Calculated sum
-                    {query ? " matching the search" : " of the reported rows"}.
-                    The source pages show the component amounts.
+                    Calculated sum of the reported rows. The source pages show
+                    the component amounts.
                   </p>
                 ) : null}
                 <SourceCalculation
@@ -2260,7 +2195,24 @@ export function BudgetTreemap({
               </div>
             }
           >
-            <span tabIndex={0} className="cursor-help">
+            <span
+              tabIndex={0}
+              className="cursor-help"
+              {...(!evidence.length || !root
+                ? {}
+                : partsAttrs(
+                    partsId(
+                      "budget-calculation",
+                      "ppb-view",
+                      metric,
+                      year,
+                      source,
+                      amount,
+                    ),
+                    () =>
+                      budgetFundingAggregate(root, source, evidence, amount),
+                  ))}
+            >
               {value}
             </span>
           </Tooltip>
@@ -2274,35 +2226,13 @@ export function BudgetTreemap({
       className={`${usesOverviewGroupLayout ? "mb-6" : "mb-3"} flex flex-col flex-wrap gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3`}
     >
       <div className="flex flex-wrap items-center gap-4">
-        <ChartSearchInput
-          value={searchQuery}
-          onChange={setSearchQuery}
-          label={
-            isPko
-              ? "Search missions and cost items"
-              : isTrustFund
-                ? "Search entities and trust funds"
-                : isAlignedPpb && ppbGrouping === "entity"
-                  ? "Search entities"
-                  : "Search budget sections"
-          }
-          placeholder={
-            isPko
-              ? "Search missions and cost items..."
-              : isTrustFund
-                ? "Search entities and trust funds..."
-                : isAlignedPpb && ppbGrouping === "entity"
-                  ? "Search entities..."
-                  : "Search budget sections..."
-          }
-        />
         {isAlignedPpb && onPpbGroupingChange && (
           <BinaryToggle
             variant="segmented"
             label="Budget grouping"
             options={[
-              { value: "section", label: "Sections" },
               { value: "entity", label: "Entities" },
+              { value: "section", label: "Sections" },
             ]}
             value={ppbGrouping}
             onValueChange={(value) =>
@@ -2320,16 +2250,6 @@ export function BudgetTreemap({
               (yearLabel ? yearLabel(year) : year)}{" "}
             · USD
           </span>
-        )}
-        {/* One year is not a range: a slider that cannot be moved only invites
-            the reader to look for years that are not there. */}
-        {showYearSelector && years.length > 1 && (
-          <YearSlider
-            years={years}
-            selectedYear={year}
-            onChange={setInternalYear}
-            formatLabel={yearLabel}
-          />
         )}
         {isPko && hasCostClassDetail && (
           <BinaryToggle
@@ -2349,6 +2269,15 @@ export function BudgetTreemap({
     </div>
   );
 
+  if (!hasYear) {
+    return (
+      <>
+        {missingNotice}
+        {panel}
+      </>
+    );
+  }
+
   if (!mounted || (loading && !data)) {
     return (
       <div className="relative w-full">
@@ -2363,12 +2292,18 @@ export function BudgetTreemap({
         >
           <p className="text-lg text-gray-500">Loading…</p>
         </div>
+        {panel}
       </div>
     );
   }
 
   if (!data || !meta) {
-    return <p className="text-sm text-gray-500">No budget data available.</p>;
+    return (
+      <>
+        <p className="text-sm text-gray-500">No budget data available.</p>
+        {panel}
+      </>
+    );
   }
 
   const withheldBreakdowns = filteredData.nodes.filter(
@@ -2441,8 +2376,8 @@ export function BudgetTreemap({
         variant="segmented"
         label="Budget grouping"
         options={[
-          { value: "section", label: "Sections" },
           { value: "entity", label: "Entities" },
+          { value: "section", label: "Sections" },
         ]}
         value={ppbGrouping}
         onValueChange={(value) =>
@@ -2496,26 +2431,23 @@ export function BudgetTreemap({
           }
           rows={sharedRows.map((row) => ({
             ...row,
-            valueLabel: row.data
-              ? `${usesSharedProgrammeBudget && searchQuery.trim() ? "Entire part · " : ""}${formatBudgetNode(row.data)}`
-              : row.valueLabel,
+            valueLabel: row.data ? formatBudgetNode(row.data) : row.valueLabel,
             subgroups: row.subgroups?.map((group) => ({
               ...group,
               valueLabel: group.data ? formatBudgetNode(group.data) : undefined,
             })),
           }))}
           additionalListItems={signedFundListItems}
-          showRowLabels={
-            !usesSharedTrustFundExpenses || trustFundGrouping === "group"
-          }
+          showRowLabels
+          // Group labels sit above the tiles (row bands). Trust funds: largest
+          // group first; small groups merge into "Other (n)", which zooms in.
+          // Programme budget: budget parts keep their order in ordered bands.
+          rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+          selectedId={usesSharedTrustFundExpenses ? selectedId : undefined}
           layout={
-            usesSharedTrustFundExpenses && trustFundGrouping === "group"
-              ? {
-                  rowOrder: "value-desc",
-                  consolidateSmallRows: true,
-                  rowGap: 3,
-                }
-              : usesSharedProgrammeBudget || usesSharedTrustFundExpenses
+            usesSharedTrustFundExpenses
+              ? { rowOrder: "value-desc", rowGap: 3 }
+              : usesSharedProgrammeBudget
                 ? {
                     rowOrder: "input",
                     orderedBands: true,
@@ -2523,32 +2455,6 @@ export function BudgetTreemap({
                     rowGap: 3,
                   }
                 : undefined
-          }
-          search={{
-            value: searchQuery,
-            onChange: setSearchQuery,
-            label: usesSharedTrustFundExpenses
-              ? "Search groups, entities and trust funds"
-              : ppbGrouping === "entity"
-                ? "Search entities"
-                : "Search budget sections",
-            placeholder: usesSharedTrustFundExpenses
-              ? "Search groups, entities and trust funds..."
-              : ppbGrouping === "entity"
-                ? "Search entities..."
-                : "Search budget sections...",
-            predicate: sharedSearchMatches,
-          }}
-          yearControl={
-            yearControl ??
-            (showYearSelector && years.length > 1 ? (
-              <YearSlider
-                years={years}
-                selectedYear={year}
-                onChange={setInternalYear}
-                formatLabel={yearLabel}
-              />
-            ) : undefined)
           }
           filterControls={reportingSourceFilters}
           searchAccessory={groupingControl}
@@ -2558,7 +2464,7 @@ export function BudgetTreemap({
             // The shared heading sums gross leaf values; separate-entity labels
             // already include the net total, so hide only that generated sum.
             usesSharedTrustFundExpenses
-              ? "h-[620px] sm:h-[720px] lg:h-[820px] [&_section[aria-label='Separately_reported_entities']_.z-20>span]:hidden"
+              ? "h-[620px] sm:h-[720px] lg:h-[820px]"
               : "h-[720px] sm:h-[900px] lg:h-[1200px]"
           }
           showLeafValues
@@ -2583,6 +2489,7 @@ export function BudgetTreemap({
                       isTrustFund &&
                       (label === "Individual trust funds" ||
                         (trustFundGrouping === "entity" &&
+                          !context.row.key.startsWith("entity:") &&
                           label === context.row.label))
                     ),
                 )
@@ -2648,38 +2555,12 @@ export function BudgetTreemap({
                 ? "Select at least one reporting source."
                 : activeFundingSources.length === 0
                   ? "Select at least one funding source."
-                  : searchQuery.trim()
-                    ? `Nothing matches “${searchQuery}”.`
-                    : "No budget value is available for the selected controls."}
+                  : "No budget value is available for the selected controls."}
             </div>
           }
         />
 
-        {selected && (
-          <BudgetSidebar
-            view={usesSharedProgrammeBudget ? ppbGrouping : undefined}
-            node={selected}
-            parent={selected.parentId ? sidebarById[selected.parentId] : null}
-            childrenByParent={sidebarChildrenOf}
-            meta={filteredData.meta}
-            hashPrefix={hashPrefix}
-            dataset={dataset}
-            years={years}
-            resolveYearNodes={
-              usesSharedProgrammeBudget && ppbGrouping === "entity"
-                ? (yearData) => [
-                    ...yearData.nodes,
-                    ...buildEntityProjection(yearData).sidebarNodes,
-                  ]
-                : undefined
-            }
-            onClose={() => {
-              setSelectedId(null);
-              setPendingDeepLink(null);
-              clearSidebarHash();
-            }}
-          />
-        )}
+        {panel}
       </div>
     );
   }
@@ -2696,11 +2577,10 @@ export function BudgetTreemap({
           <p className="text-sm text-gray-500">
             {activeFundingSources.length === 0
               ? "Select at least one funding source."
-              : searchQuery.trim()
-                ? `Nothing matches “${searchQuery}”.`
-                : `No ${metricDefinition?.label.toLowerCase() ?? "budget value"} is available for the selected funding sources.`}
+              : `No ${metricDefinition?.label.toLowerCase() ?? "budget value"} is available for the selected funding sources.`}
           </p>
         </div>
+        {panel}
       </div>
     );
   }
@@ -3122,10 +3002,9 @@ export function BudgetTreemap({
         <div className="mt-3 space-y-1 text-xs text-gray-500">
           <p>
             {meta.title} · {meta.scopeLabel}: {formatBudget(signedBudgetTotal)}
-            {searchQuery.trim() === "" &&
-              Math.abs(signedBudgetTotal - meta.total) > 1000 && (
-                <> of {formatBudget(meta.total)} in the published total</>
-              )}
+            {Math.abs(signedBudgetTotal - meta.total) > 1000 && (
+              <> of {formatBudget(meta.total)} in the published total</>
+            )}
             {filteredPrevious && " · the change is against the year before"}
           </p>
 
@@ -3296,21 +3175,7 @@ export function BudgetTreemap({
         </div>
       )}
 
-      {selected && (
-        <BudgetSidebar
-          node={selected}
-          parent={selected.parentId ? sidebarById[selected.parentId] : null}
-          childrenByParent={sidebarChildrenOf}
-          meta={filteredData.meta}
-          hashPrefix={hashPrefix}
-          dataset={dataset}
-          years={years}
-          onClose={() => {
-            setSelectedId(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

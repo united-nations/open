@@ -1,4 +1,8 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
@@ -13,7 +17,8 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TrustFundContributorSidebar } from "@/components/TrustFundContributorSidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -36,10 +41,6 @@ type ContributorTile = {
 };
 
 const currency = sharedFormatBudget;
-
-function matchesQuery(name: string, query: string): boolean {
-  return name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
-}
 
 function ContributorTooltip({
   context,
@@ -79,19 +80,11 @@ function ContributorTooltip({
   );
 }
 
-export function TrustFundContributorsTreemap({
-  selectedYear,
-  onYearChange,
-}: {
-  selectedYear?: number;
-  onYearChange?: (year: number) => void;
-}) {
+export function TrustFundContributorsTreemap() {
   const years = useYearRanges().trustFundContributors;
-  const [localYear, setLocalYear] = useState(years.default);
-  const year = selectedYear ?? localYear;
-  const setYear = onYearChange ?? setLocalYear;
+  const year = useGlobalYear();
+  const hasYear = years.years.includes(year);
   const [hiddenGroups, setHiddenGroups] = useState<string[]>([]);
-  const [query, setQuery] = useState("");
   const [data, setData] = useState<TrustFundContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
     year: number;
@@ -104,6 +97,7 @@ export function TrustFundContributorsTreemap({
   });
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/trust-fund-contributors-${year}.json`, {
       signal: controller.signal,
@@ -125,30 +119,22 @@ export function TrustFundContributorsTreemap({
         });
       });
     return () => controller.abort();
-  }, [year]);
+  }, [year, hasYear]);
 
   const current = data;
   const error = loadError?.year === year ? loadError.message : null;
-  const selected = current?.contributors.find(
-    (contributor) => contributor.name === selectedName,
-  );
+  // The panel follows the global year; it stays open without figures.
+  const openName = pending ?? selectedName;
+  const panelData = current?.meta.year === year ? current : null;
 
-  useEffect(() => {
-    if (!pending || !current) return;
-    const id = window.setTimeout(() => {
-      const match = current.contributors.find(
-        (contributor) => contributor.name === pending,
-      );
-      if (match) setSelectedName(match.name);
+  const open = useCallback(
+    (contributor: TrustFundContributor) => {
       setPending(null);
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [current, pending, setPending]);
-
-  const open = useCallback((contributor: TrustFundContributor) => {
-    setSelectedName(contributor.name);
-    replaceToSidebar("trust-fund-contributor", contributor.name);
-  }, []);
+      setSelectedName(contributor.name);
+      replaceToSidebar("trust-fund-contributor", contributor.name);
+    },
+    [setPending],
+  );
   const tiles = useMemo(
     () =>
       (current?.contributors ?? []).flatMap((contributor) =>
@@ -178,7 +164,9 @@ export function TrustFundContributorsTreemap({
             data: contributor.name,
             leaves: [
               {
-                key: `${key}:${contributor.name}`,
+                // One contributor can have tiles in several groups; the same
+                // leaf key marks all of them as selected.
+                key: contributor.name,
                 label: contributor.name,
                 value: flow.amount_usd,
                 color: GROUP_STYLES[key].color,
@@ -205,15 +193,38 @@ export function TrustFundContributorsTreemap({
       );
   }, [open, tiles]);
   const signedTiles = tiles.filter(
-    ({ contributor, flow }) =>
-      !hiddenGroups.includes(flow.group) &&
-      matchesQuery(contributor.name, query),
+    ({ flow }) => !hiddenGroups.includes(flow.group),
   );
   const visibleTotal = signedTiles.reduce(
     (sum, { flow }) => sum + flow.amount_usd,
     0,
   );
 
+  const panel = openName && (
+    <TrustFundContributorSidebar
+      key={openName}
+      name={openName}
+      data={hasYear ? panelData : null}
+      error={error}
+      onClose={() => {
+        setSelectedName(null);
+        setPending(null);
+        clearSidebarHash();
+      }}
+    />
+  );
+
+  if (!hasYear)
+    return (
+      <>
+        <YearNotice
+          year={year}
+          years={years.years}
+          what="Trust fund contributor data"
+        />
+        {panel}
+      </>
+    );
   return (
     <div className="relative w-full">
       <DelayedChartLoading
@@ -223,13 +234,6 @@ export function TrustFundContributorsTreemap({
       {current && (
         <>
           <GroupedTreemap<ContributorGroup, string, ContributorTile, never>
-            yearControl={
-              <YearSlider
-                years={years.years}
-                selectedYear={year}
-                onChange={setYear}
-              />
-            }
             filterControls={
               <div
                 className="flex flex-wrap gap-2"
@@ -267,19 +271,10 @@ export function TrustFundContributorsTreemap({
                   .filter((item) => item.flow.group === row.key)
                   .reduce((sum, item) => sum + item.flow.amount_usd, 0),
               }))}
-            search={{
-              value: query,
-              onChange: setQuery,
-              label: "Search contributors",
-              placeholder: "Search contributors...",
-              predicate: (leafLabel, _subgroupLabel, _rowLabel, needle) =>
-                matchesQuery(leafLabel, needle),
-            }}
             summaries={[
               {
                 key: "visible-total",
-                label:
-                  query || hiddenGroups.length ? "Matching total" : "Total",
+                label: hiddenGroups.length ? "Matching total" : "Total",
                 value: signedTiles.length ? (
                   <Tooltip
                     interactive
@@ -288,8 +283,8 @@ export function TrustFundContributorsTreemap({
                       <div className="space-y-2 text-start font-normal">
                         <p>
                           Calculated sum of the signed contributor rows matching
-                          the selected categories and search. The source pages
-                          show the component amounts.
+                          the selected categories. The source pages show the
+                          component amounts.
                         </p>
                         <SourceReferenceLinks
                           references={signedTiles.flatMap(
@@ -299,9 +294,36 @@ export function TrustFundContributorsTreemap({
                       </div>
                     }
                   >
-                    <span tabIndex={0} className="cursor-help">
-                      {currency(visibleTotal)}
-                    </span>
+                    <SrcAggregate
+                      partsId={partsId(
+                        "contributor-rows",
+                        "trust-funds",
+                        data.meta.year,
+                        hiddenGroups.join("+"),
+                      )}
+                      from={`trust-fund-contributors-${data.meta.year}.json · contributors[].flows[].amount_usd (sum)`}
+                      build={() =>
+                        budgetRowsAggregate(
+                          `Trust fund contributions ${data.meta.year}, as shown`,
+                          visibleTotal,
+                          signedTiles.map(({ contributor, flow }) => ({
+                            label: `${contributor.name} · ${flow.label}`,
+                            amount: flow.amount_usd,
+                            references: flow.supportingSources ?? [],
+                          })),
+                          !hiddenGroups.length
+                            ? {
+                                value: data.meta.contributor_total_usd,
+                                from: `trust-fund-contributors-${data.meta.year}.json · meta.contributor_total_usd`,
+                              }
+                            : undefined,
+                        )
+                      }
+                    >
+                      <span tabIndex={0} className="cursor-help">
+                        {currency(visibleTotal)}
+                      </span>
+                    </SrcAggregate>
                   </Tooltip>
                 ) : (
                   "Not available"
@@ -311,6 +333,8 @@ export function TrustFundContributorsTreemap({
             totalLabel="Total"
             showLeafValues
             plotClassName="h-[560px] sm:h-[680px] lg:h-[780px]"
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={openName}
             formatValue={(value) => currency(value)}
             formatAccessibleValue={(value) => currency(value)}
             renderTooltip={(context) => (
@@ -318,7 +342,7 @@ export function TrustFundContributorsTreemap({
             )}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                No positive contributors match the selected groups and search.
+                No positive contributors match the selected groups.
               </div>
             }
           />
@@ -335,17 +359,7 @@ export function TrustFundContributorsTreemap({
           {error}
         </div>
       )}
-      {selected && current && (
-        <TrustFundContributorSidebar
-          key={selected.name}
-          contributor={selected}
-          meta={current.meta}
-          onClose={() => {
-            setSelectedName(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

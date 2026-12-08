@@ -1,10 +1,16 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { pooledFundsAggregate } from "@/lib/sources/pooledSrc";
 
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
-import { YearSlider } from "@/components/YearSlider";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import {
   formatPooledAmount,
   pooledFundColor,
@@ -20,23 +26,19 @@ export function PooledFundsTreemap({
   data,
   annual,
   metric,
-  search,
-  onSearch,
   typology,
   onTypology,
-  onYear,
   onFund,
 }: {
   data: PooledFundsIndex;
   annual: PooledFundYearSummary;
   metric: PooledFundMetric;
-  search: string;
-  onSearch: (value: string) => void;
   typology: string;
   onTypology: (value: string) => void;
-  onYear: (year: number) => void;
   onFund: (id: string) => void;
 }) {
+  // The panel lives in PooledFundsOverview; the URL says which fund is open.
+  const fundLink = usePanelHashValue("fund");
   const definition = POOLED_FUND_METRICS[metric];
   const types = [
     ...new Set(
@@ -52,10 +54,7 @@ export function PooledFundsTreemap({
   }));
   const matching = entries.filter(
     (fund) =>
-      (typology === "all" || (fund.typology ?? "Not specified") === typology) &&
-      `${fund.name} ${fund.id} ${fund.category}`
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+      typology === "all" || (fund.typology ?? "Not specified") === typology,
   );
   // Annual source observations can be unavailable. Never turn their nulls into zero.
   const reported = matching.filter((fund) => fund[metric] !== null);
@@ -99,23 +98,46 @@ export function PooledFundsTreemap({
       showRowLabels
       showLeafValues
       plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+      rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+      selectedId={fundLink}
       totalLabel={definition.totalLabel}
       summaries={[
         {
           key: "total",
           label: definition.totalLabel,
-          value: formatPooledAmount(reported.length ? signedTotal : null),
+          value: reported.length ? (
+            <SrcAggregate
+              partsId={partsId("pooled-funds", annual.year, metric, typology)}
+              from={`MPTF Office Gateway snapshot ${annual.snapshotAt} → pooled-funds-${annual.year}.json · funds[].${metric} (sum)`}
+              build={() =>
+                pooledFundsAggregate(
+                  annual.year,
+                  metric,
+                  annual.snapshotAt,
+                  reported.map((fund) => ({
+                    id: fund.id,
+                    name: fund.name,
+                    amount: fund[metric] ?? 0,
+                  })),
+                  signedTotal,
+                  typology === "all" && annual.totals[metric] != null
+                    ? {
+                        value: annual.totals[metric],
+                        from: `pooled-funds-${annual.year}.json · totals.${metric}`,
+                      }
+                    : undefined,
+                )
+              }
+            >
+              {formatPooledAmount(signedTotal)}
+            </SrcAggregate>
+          ) : (
+            formatPooledAmount(null)
+          ),
         },
       ]}
       formatValue={formatPooledAmount}
       formatAccessibleValue={formatPooledAmount}
-      search={{
-        value: search,
-        onChange: onSearch,
-        label: "Search pooled funds",
-        placeholder: "Search funds…",
-        predicate: () => true,
-      }}
       searchAccessory={
         <div role="group" aria-label="Fund typology">
           <FinancialFlowColumnSelect
@@ -138,13 +160,6 @@ export function PooledFundsTreemap({
             ]}
           />
         </div>
-      }
-      yearControl={
-        <YearSlider
-          years={data.meta.years}
-          selectedYear={annual.year}
-          onChange={onYear}
-        />
       }
       renderTooltip={({ row, leaf }) => (
         <FinancialTooltip

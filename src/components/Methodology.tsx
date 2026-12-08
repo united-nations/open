@@ -1,19 +1,21 @@
 import { formatBudget } from "@un-eosg/ui/format-budget";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { Fragment } from "react";
 import {
   SHOW_ADDITIONAL_TRUST_FUNDS,
   SHOW_REGULAR_BUDGET_OUTSTANDING,
   SHOW_UNINFO,
+  SHOW_STAFF,
 } from "@/lib/featureFlags";
 import cebSource from "../../public/data/ceb-source.json";
 import cebMethodology from "../../data/ceb-methodology.json";
 import { ExpandableCard } from "@/components/ExpandableCard";
 import { PageSourceLink } from "@/components/PageSources";
-import { DataExtractionNotice } from "@/components/ChartDataDisclaimer";
-import { SectionHeading, SubsectionHeading } from "@/components/ContentHeading";
-import { PageBody } from "@/components/PageBody";
+import { SubsectionHeading } from "@/components/ContentHeading";
+import { PageFaq } from "@/components/notes/PageFaq";
+import { PageFaqForPath } from "@/components/notes/PageFaqForPath";
+import type { PublicFaqId } from "@/lib/noteIds";
+import { getNote } from "@/lib/notes/public";
+import { PAGES, type PageId } from "../../content/pages";
 
 /** The complete CEB note is rendered only on About. */
 export function CebMethodology() {
@@ -140,45 +142,65 @@ export function CebMethodology() {
   );
 }
 
-/** Data pages link to the central source and scope notes on About. */
+/**
+ * The page footer (see PageFaq): the questions that relate to this page
+ * (content/pages.ts), the sources line and the disclaimer sentence in a
+ * box, and the links to the page's methodology and to all questions.
+ */
 function PageMethodologyLink({
   href,
-  disclaimer,
+  faq,
+  sources,
   extracted = false,
+  showDisclaimer = true,
 }: {
   href: string;
-  disclaimer?: string;
+  faq: readonly PublicFaqId[];
+  sources?: string;
   extracted?: boolean;
+  showDisclaimer?: boolean;
 }) {
   return (
-    <PageBody
-      className="pt-0"
-      aria-labelledby="about-the-data-heading"
-      data-page-references
-    >
-      <SectionHeading id="about-the-data-heading">
-        About the data
-      </SectionHeading>
-      {extracted ? (
-        <DataExtractionNotice
-          text={disclaimer}
-          className="max-w-3xl text-gray-600"
-        />
-      ) : (
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">
-          {disclaimer ?? "See where the data comes from and how we present it."}
-        </p>
-      )}
-      <Link
-        href={href}
-        className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-un-blue-text underline underline-offset-2"
-        data-methodology-link
-      >
-        Sources and methodology
-        <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-      </Link>
-    </PageBody>
+    <PageFaq
+      ids={faq}
+      methodologyHref={href}
+      notice={
+        showDisclaimer && (
+          <p
+            className="text-sm leading-relaxed text-gray-600"
+            data-extraction-disclaimer={extracted ? "" : undefined}
+          >
+            {sources && `${sources} `}
+            {extracted && `${getNote("extraction-notice").short} `}
+            {getNote("disclaimer").short}
+          </p>
+        )
+      }
+    />
   );
+}
+
+/**
+ * Round 1 does not edit pages, so the CEB footer infers its page from its
+ * props. Only Contributors and Functions share props; they pick by route.
+ */
+function cebPages({
+  showDisclaimer,
+  extractedOutstanding,
+  uninfo,
+  personnel,
+}: {
+  showDisclaimer: boolean;
+  extractedOutstanding: boolean;
+  uninfo: boolean;
+  personnel: boolean;
+}): PageId[] {
+  if (!showDisclaimer) return ["home"];
+  if (extractedOutstanding) return ["system-assessments"];
+  if (uninfo && personnel) return ["system-locations"];
+  if (uninfo) return ["system-goals"];
+  if (personnel) return ["system-organizations"];
+  return ["system-contributors", "system-functions"];
 }
 
 export function CebMethodologyLink({
@@ -192,22 +214,35 @@ export function CebMethodologyLink({
   uninfo?: boolean;
   personnel?: boolean;
 }) {
-  const sources = [
+  const datasets = new Intl.ListFormat("en", { type: "conjunction" }).format([
     "CEB Financial Statistics",
-    ...(personnel ? ["CEB Human Resources Statistics"] : []),
+    ...(personnel && SHOW_STAFF ? ["CEB Human Resources Statistics"] : []),
     ...(uninfo && SHOW_UNINFO ? ["UNINFO"] : []),
-  ];
-  const datasets = new Intl.ListFormat("en", { type: "conjunction" }).format(
-    sources,
-  );
-  const disclaimer = extractedOutstanding
-    ? "Assessments and payments are compiled from CEB Financial Statistics. Only the reported outstanding balances were automatically extracted from CEB’s financial-situation reports. The portal’s figures are not authoritative. Consult the original dataset and reports for official figures."
-    : `This page uses data from ${datasets}. The portal’s figures are not authoritative. Consult the cited sources for the original figures.`;
-  return (
+  ]);
+  const sources = extractedOutstanding
+    ? "Assessments and payments come from CEB Financial Statistics; outstanding balances come from CEB’s financial-situation reports."
+    : `This page uses data from ${datasets}.`;
+  const block = (page: PageId) => (
     <PageMethodologyLink
       href="/about/#ceb-methodology"
-      disclaimer={showDisclaimer ? disclaimer : undefined}
+      faq={PAGES[page].faq}
+      sources={sources}
       extracted={extractedOutstanding}
+      showDisclaimer={showDisclaimer}
+    />
+  );
+  const pages = cebPages({
+    showDisclaimer,
+    extractedOutstanding,
+    uninfo,
+    personnel,
+  });
+  if (pages.length === 1) return block(pages[0]);
+  return (
+    <PageFaqForPath
+      blocks={Object.fromEntries(
+        pages.map((page) => [PAGES[page].path, block(page)]),
+      )}
     />
   );
 }
@@ -240,26 +275,26 @@ export const SECRETARIAT_METHODOLOGY_PAGES = [
     id: "overview",
     href: "/secretariat",
     title: "Overview",
-    source: "UN Secretariat programme budget and financial statements",
+    source: "Secretariat annual report data",
   },
   {
     id: "programme-budget",
     href: "/secretariat/programme-budget",
     title: "Programme Budget",
-    source: "Proposed Programme Budget documents",
+    source: "proposed programme budget documents",
   },
   {
     id: "programme-budget-contributors",
     href: "/secretariat/programme-budget/contributors",
     title: "Programme Budget — Contributors",
     source:
-      "UN assessment circulars, regular-budget honour roll and financial situation presentations",
+      "UN assessment circulars, the regular-budget honour roll and UN financial situation presentations",
   },
   {
     id: "peacekeeping-budget",
     href: "/secretariat/peacekeeping-budget",
     title: "Peacekeeping Budget",
-    source: "Peacekeeping budget and performance reports",
+    source: "peacekeeping budget and performance reports",
   },
   {
     id: "peacekeeping-contributors",
@@ -272,22 +307,22 @@ export const SECRETARIAT_METHODOLOGY_PAGES = [
     href: "/secretariat/trust-funds",
     title: "Extrabudgetary",
     source: SHOW_ADDITIONAL_TRUST_FUNDS
-      ? "UN Secretariat trust-fund schedules and separate entity reports"
-      : "UN Secretariat trust-fund schedules",
+      ? "the audited schedules of individual trust funds and separate entity reports"
+      : "the audited schedules of individual trust funds",
   },
   {
     id: "trust-fund-contributors",
     href: "/secretariat/trust-funds/contributors",
     title: "Extrabudgetary — Contributors",
     source: SHOW_ADDITIONAL_TRUST_FUNDS
-      ? "UN Secretariat trust-fund schedules and separate contributor reports"
-      : "UN Secretariat trust-fund schedules",
+      ? "the audited schedules of individual trust funds and separate contributor reports"
+      : "the audited schedules of individual trust funds",
   },
   {
     id: "peace-operations",
     href: "/secretariat/peacekeeping-budget/peace-operations",
     title: "Peace Operations",
-    source: "UN Secretariat field-mission data",
+    source: "Secretariat annual report data",
   },
 ] as const;
 
@@ -324,16 +359,48 @@ export function SecretariatMethodologyLink({
 }: {
   page: SecretariatMethodologyPage;
 }) {
+  const entry = SECRETARIAT_METHODOLOGY_PAGES.find((item) => item.id === page);
+  if (!entry) throw new Error(`Unknown Secretariat page: ${page}`);
   const usesAnnualReport = page === "overview" || page === "peace-operations";
   return (
     <PageMethodologyLink
       href={`/about/#secretariat-${page}`}
-      disclaimer={
-        usesAnnualReport
-          ? "This page uses the financial compilation prepared for the Secretary-General’s annual report. The portal’s figures are not authoritative. Consult the original budget and financial documents for official figures."
-          : undefined
-      }
+      faq={PAGES[`secretariat-${page}`].faq}
+      sources={`This page uses ${entry.source}.`}
       extracted={!usesAnnualReport}
+    />
+  );
+}
+
+/** The Pooled funds page footer: MPTF Office data, not CEB or Secretariat. */
+export function PooledFundsMethodologyLink() {
+  return (
+    <PageMethodologyLink
+      href="/about/#pooled-funds-methodology"
+      faq={PAGES["system-pooled-funds"].faq}
+      sources="This page uses data from the MPTF Office Gateway."
+    />
+  );
+}
+
+/** The pooled funds landing page footer: both portfolios and CEB revenue. */
+export function PooledFundsLandingMethodologyLink() {
+  return (
+    <PageMethodologyLink
+      href="/about/#pooled-funds-methodology"
+      faq={PAGES["system-pooled-funds"].faq}
+      sources="This page uses data from the MPTF Office Gateway, the OCHA Pooled Funds Data Hub and CEB Financial Statistics."
+    />
+  );
+}
+
+/** The OCHA humanitarian pooled funds page footer: OCHA Data Hub data. */
+export function OchaFundsMethodologyLink() {
+  return (
+    <PageMethodologyLink
+      href="/about/#ocha-pooled-funds-methodology"
+      faq={PAGES["system-pooled-funds-ocha"].faq}
+      sources="This page uses data from the OCHA Pooled Funds Data Hub."
     />
   );
 }

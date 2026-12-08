@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+} from "./helpers.mjs";
 import profiles from "../../config/features.json" with { type: "json" };
 const flags = profiles[process.env.SITE_VARIANT ?? "public"];
 const enabled = (route) =>
@@ -152,15 +158,14 @@ try {
       encodeURIComponent("United Nations Development Programme"),
     { waitUntil: "networkidle" },
   );
-  await page.getByRole("dialog").waitFor();
+  await detailPanel(page).waitFor();
   assert.equal(await page.locator("[data-unresolved-financing]").count(), 0);
-  await page
-    .getByRole("dialog")
+  await detailPanel(page)
     .getByText("Other financing instruments", { exact: true })
     .first()
     .waitFor();
   assert.doesNotMatch(
-    await page.getByRole("dialog").innerText(),
+    await detailPanel(page).innerText(),
     /Source records with unresolved financing/,
   );
   results.push(
@@ -172,21 +177,16 @@ try {
       encodeURIComponent("Private Donors / Private Sector"),
     { waitUntil: "networkidle" },
   );
-  await page.getByRole("dialog").waitFor();
+  await detailPanel(page).waitFor();
   assert.ok(
-    (await page.getByRole("dialog").innerText()).includes("Reported aggregate"),
+    (await detailPanel(page).innerText()).includes("Reported aggregate"),
   );
-  assert.ok(
-    (await page.getByRole("dialog").innerText()).includes("Foundations"),
-  );
+  assert.ok((await detailPanel(page).innerText()).includes("Foundations"));
   results.push(
     "2024 private reported aggregate: one identity with source categories and details",
   );
-  const dialog = page.getByRole("dialog");
-  await dialog
-    .getByRole("button", { name: "Select year", exact: true })
-    .click();
-  await page.getByRole("button", { name: "2011", exact: true }).click();
+  const dialog = detailPanel(page);
+  await chooseYear(panelYearSelector(dialog), "2011");
   await page
     .getByText(
       "No contribution data available for Private Donors / Private Sector in 2011.",

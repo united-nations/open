@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeading } from "@/components/PageHeading";
 import { PageBody } from "@/components/PageBody";
+import { PooledFundsMethodologyLink } from "@/components/Methodology";
 import { PooledFundsOverview } from "@/components/PooledFundsOverview";
 import { RelatedDataPages } from "@/components/RelatedDataPages";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -52,7 +53,6 @@ export default async function PooledFundsPage() {
       <PageBody>
         <PooledFundsOverview />
       </PageBody>
-      <RelatedDataPages page="/system/pooled-funds" />
       <PageBody className="pt-0">
         <p className="text-sm text-gray-600">
           For humanitarian pooled funding, explore the{" "}
@@ -60,16 +60,11 @@ export default async function PooledFundsPage() {
             OCHA humanitarian funds
           </Link>
           . Some funds appear in both portfolios; their totals must not be added
-          together. See the{" "}
-          <Link
-            href="/about/#pooled-funds-methodology"
-            className="underline underline-offset-2"
-          >
-            pooled funds methodology
-          </Link>
-          .
+          together.
         </p>
       </PageBody>
+      <PooledFundsMethodologyLink />
+      <RelatedDataPages page="/system/pooled-funds" />
     </>
   );
 }

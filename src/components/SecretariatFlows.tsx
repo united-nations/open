@@ -5,9 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import { FinancialFlowDiagram } from "./FinancialFlowDiagram";
 import { FinancialFlowColumnSelect } from "./FinancialFlowColumnSelect";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { secretariatAggregate } from "@/lib/sources/secretariatSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { useNearViewport } from "@/hooks/useNearViewport";
-import { YearSlider } from "./YearSlider";
+import { YearNotice } from "./YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import { DelayedChartLoading } from "./DelayedChartLoading";
 import { useYearRanges } from "@/lib/useYearRanges";
 import {
@@ -44,12 +48,13 @@ export function SecretariatFlows() {
   });
   const dimensions = secretariatFlowDimensions(choices);
   const years = useYearRanges().secretariatOverview;
-  const [year, setYear] = useState(years.default);
+  const year = useGlobalYear();
+  const hasYear = years.years.includes(year);
   const [data, setData] = useState<SecretariatOverviewData | null>(null);
   const [failure, setFailure] = useState<number | null>(null);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/secretariat-overview-${year}.json`, {
       signal: controller.signal,
@@ -68,7 +73,7 @@ export function SecretariatFlows() {
         if (!controller.signal.aborted) setFailure(year);
       });
     return () => controller.abort();
-  }, [ready, year, retry]);
+  }, [ready, hasYear, year, retry]);
   const error = failure === year;
   const current = error ? null : data;
   const pending = !error && data?.meta.year !== year;
@@ -98,17 +103,17 @@ export function SecretariatFlows() {
           Load financial flows
         </button>
       )}
-      {ready && (
+      {ready && !hasYear && (
+        <YearNotice
+          year={year}
+          years={years.years}
+          what="Secretariat expenditure data"
+        />
+      )}
+      {ready && hasYear && (
         <ChartFrame
           header={
             <ChartHeader
-              yearControl={
-                <YearSlider
-                  years={years.years}
-                  selectedYear={year}
-                  onChange={setYear}
-                />
-              }
               summaries={[
                 {
                   key: "expenditure",
@@ -116,11 +121,33 @@ export function SecretariatFlows() {
                     pending && current
                       ? `Total expenditure · ${current.meta.year}`
                       : "Total expenditure",
-                  value: current
-                    ? formatBudget(total)
-                    : error
-                      ? "Unavailable"
-                      : "Loading…",
+                  value: current ? (
+                    <SrcAggregate
+                      partsId={partsId(
+                        "secretariat-records",
+                        "flows",
+                        current.meta.year,
+                      )}
+                      from={`secretariat-overview-${current.meta.year}.json · records[].amount (sum) · ${current.meta.source.label}`}
+                      build={() =>
+                        secretariatAggregate(
+                          `Secretariat expenditure ${current.meta.year}`,
+                          current.records,
+                          total,
+                          {
+                            value: current.meta.total,
+                            from: `secretariat-overview-${current.meta.year}.json · meta.total`,
+                          },
+                        )
+                      }
+                    >
+                      {formatBudget(total)}
+                    </SrcAggregate>
+                  ) : error ? (
+                    "Unavailable"
+                  ) : (
+                    "Loading…"
+                  ),
                 },
               ]}
             />

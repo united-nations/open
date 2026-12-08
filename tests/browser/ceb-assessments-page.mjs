@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseRegions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+  yearsWithData,
+} from "./helpers.mjs";
 
 async function assertSidebarPosition(page, section) {
   await page.waitForFunction(
@@ -85,24 +95,12 @@ try {
     const byOrganization = grouping.getByRole("radio", {
       name: "By organization",
     });
-    const years = chart
-      .getByRole("combobox", { name: "Select year from list" })
-      .first();
-    const initialYear = await years.inputValue();
-    assert.deepEqual(
-      await years
-        .locator("option")
-        .evaluateAll((options) => options.map((option) => option.value).sort()),
-      ["2024", "2025"],
-    );
+    const years = yearSelector(page);
+    const initialYear = await selectedYearLabel(years);
+    assert.deepEqual(await yearsWithData(years), ["2025", "2024"]);
     const legend = chart.getByRole("group", { name: "Assessment measures" });
     const display = chart.getByRole("group", { name: "Data view" });
-    const memberSearch = chart.getByRole("searchbox", {
-      name: "Search contributors",
-    });
-    const organizationSearch = chart.getByRole("searchbox", {
-      name: "Search organizations",
-    });
+    const regionFilter = chart.getByRole("button", { name: /^Region/ });
     const sourceParagraph = page.locator("p + p").filter({
       has: page.getByRole("link", {
         name: "CEB Financial Statistics",
@@ -129,28 +127,17 @@ try {
         exact: true,
       })
       .waitFor();
-    const [groupBox, yearBox, legendBox, displayBox, searchBox, totalsBox] =
-      await Promise.all(
-        [
-          grouping,
-          years,
-          legend,
-          display,
-          memberSearch,
-          chart.locator("dl").first(),
-        ].map((control) => control.boundingBox()),
-      );
+    // The year control is the global selector in the tab row.
+    const [groupBox, legendBox, displayBox, regionBox] = await Promise.all(
+      [grouping, legend, display, regionFilter].map((control) =>
+        control.boundingBox(),
+      ),
+    );
     const centerY = ({ y, height }) => y + height / 2;
-    assert.ok(Math.abs(centerY(groupBox) - centerY(yearBox)) < 2);
     assert.ok(groupBox.y + groupBox.height <= legendBox.y);
-    assert.ok(legendBox.y + legendBox.height <= searchBox.y);
-    assert.ok(Math.abs(centerY(displayBox) - centerY(searchBox)) < 2);
-    if (!mobile)
-      assert.ok(
-        totalsBox.x >= searchBox.x + searchBox.width - 1 ||
-          totalsBox.y >= searchBox.y + searchBox.height - 1,
-      );
-    await years.selectOption("2025");
+    assert.ok(legendBox.y + legendBox.height <= displayBox.y);
+    assert.ok(Math.abs(centerY(displayBox) - centerY(regionBox)) < 2);
+    await chooseYear(years, "2025");
     await chart
       .getByText(/This view covers 28 organizations in 2025/)
       .waitFor();
@@ -173,7 +160,7 @@ try {
       await chart.getByText("Payment status unknown", { exact: true }).count(),
       0,
     );
-    await years.selectOption("2024");
+    await chooseYear(years, "2024");
     await chart
       .getByText(/This view covers 28 organizations in 2024/)
       .waitFor();
@@ -223,7 +210,7 @@ try {
     assert.doesNotMatch(await tileDescription(), /Paid in 2024 towards 2024:/);
     await prior.click();
     assert.equal(await prior.getAttribute("aria-pressed"), "false");
-    await memberSearch.fill("China");
+    await chooseRegions(chart, ["Asia"]);
     await display.getByRole("radio", { name: "List" }).locator("..").click();
     const list = chart.getByRole("group", { name: "Ranked chart data" });
     const chinaListItem = list.getByRole("button", { name: /^China / });
@@ -233,28 +220,28 @@ try {
       /paid in 2024 towards 2024/i,
     );
     await byOrganization.locator("..").click();
-    assert.equal(await years.inputValue(), "2024");
+    assert.equal(await selectedYearLabel(years), "2024");
     assert.equal(await current.getAttribute("aria-pressed"), "false");
     assert.equal(await prior.getAttribute("aria-pressed"), "false");
-    assert.equal(await organizationSearch.inputValue(), "");
-    for (const excluded of ["IRMCT", "ICAO"]) {
-      await organizationSearch.fill(excluded);
-      assert.equal(await list.getByRole("button").count(), 0);
-    }
-    await organizationSearch.fill("UNITAID");
-    await list.getByText("UNITAID", { exact: true }).waitFor();
-    await organizationSearch.fill("UN Secretariat");
+    // The Region filter is in the contributors view only.
+    assert.equal(await regionFilter.count(), 0);
     await list.getByText("UN Secretariat", { exact: true }).waitFor();
+    for (const excluded of ["IRMCT", "ICAO"])
+      assert.equal(
+        await list.getByText(excluded, { exact: true }).count(),
+        0,
+        `${excluded} is excluded in 2024`,
+      );
     await byMemberState.locator("..").click();
-    assert.equal(await memberSearch.inputValue(), "China");
+    assert.equal((await regionFilter.innerText()).trim(), "Region(1)");
     await current.click();
     assert.equal(await current.getAttribute("aria-pressed"), "true");
     await chinaListItem.getByText(/paid in 2024 towards 2024/i).waitFor();
-    await memberSearch.fill("");
+    await chooseRegions(chart, []);
     await prior.click();
     assert.equal(await prior.getAttribute("aria-pressed"), "true");
     await display.getByRole("radio", { name: "Chart" }).locator("..").click();
-    await years.selectOption(initialYear);
+    await chooseYear(years, initialYear);
     const trend = chart.getByRole("region", {
       name: "Reported assessments and payments over time",
       exact: true,
@@ -283,7 +270,7 @@ try {
     await china.scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => scrollY);
     await china.click();
-    const dialog = page.getByRole("dialog");
+    const dialog = detailPanel(page);
     const assessment = dialog.getByRole("region", {
       name: "Assessments and payments",
       exact: true,
@@ -297,7 +284,7 @@ try {
           !!(
             document
               .querySelector(
-                '[role="dialog"] [aria-label="Assessments and payments"]',
+                '[data-detail-drawer] [aria-label="Assessments and payments"]',
               )
               .compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING
           ),
@@ -309,10 +296,7 @@ try {
       new URL(page.url()).pathname,
       "/system/contributors/assessments/",
     );
-    await dialog
-      .getByRole("button", { name: "Select year", exact: true })
-      .click();
-    await page.getByRole("button", { name: "2024", exact: true }).click();
+    await chooseYear(panelYearSelector(dialog), "2024");
     const currentPayment = assessment.getByText("Paid in 2024 towards 2024", {
       exact: true,
     });
@@ -328,30 +312,30 @@ try {
       .getByRole("button", { name: "Copy link to clipboard", exact: true })
       .click();
     const share = await page.evaluate(() => window.copiedSidebarLink);
-    assert.ok(share.includes("/system/contributors/assessments/#assessment="));
-    assert.ok(share.endsWith("%402024"));
+    // Copied links carry the year in the query, not in the hash.
+    assert.ok(
+      share.includes("/system/contributors/assessments/?year=2024#assessment="),
+    );
+    assert.ok(!new URL(share).hash.includes("%40"));
     await page.goto(share, { waitUntil: "networkidle" });
-    await page
-      .getByRole("dialog")
+    await detailPanel(page)
       .getByRole("region", { name: "Assessments and payments", exact: true })
       .getByText("Paid in 2024 towards 2024", { exact: true })
       .waitFor();
-    await page
-      .getByRole("dialog")
+    await detailPanel(page)
       .getByRole("button", { name: "Close sidebar", exact: true })
       .click();
-    await page.getByRole("dialog").waitFor({ state: "hidden" });
+    await detailPanel(page).waitFor({ state: "hidden" });
     await byOrganization.locator("..").click();
     await un.scrollIntoViewIfNeeded();
     await un.click();
-    await page
-      .getByRole("dialog")
+    await detailPanel(page)
       .getByRole("region", { name: "Assessments and payments", exact: true })
       .getByText("By contributor", { exact: true })
       .waitFor();
-    const expenditure = page
-      .getByRole("dialog")
-      .getByText("Total expenditure", { exact: true });
+    const expenditure = detailPanel(page).getByText("Total expenditure", {
+      exact: true,
+    });
     await expenditure.waitFor();
     assert.ok(
       await expenditure.evaluate(
@@ -359,7 +343,7 @@ try {
           !!(
             document
               .querySelector(
-                '[role="dialog"] [aria-label="Assessments and payments"]',
+                '[data-detail-drawer] [aria-label="Assessments and payments"]',
               )
               .compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING
           ),
@@ -367,11 +351,12 @@ try {
     );
     await assertSidebarPosition(
       page,
-      page
-        .getByRole("dialog")
-        .getByRole("region", { name: "Assessments and payments", exact: true }),
+      detailPanel(page).getByRole("region", {
+        name: "Assessments and payments",
+        exact: true,
+      }),
     );
-    assert.equal(await page.getByRole("dialog").count(), 1);
+    assert.equal(await detailPanel(page).count(), 1);
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -457,28 +442,19 @@ try {
     }
   }
   await page.goto(
-    `${portalUrl}/system/contributors/assessments/#assessment=C01%3ACN%402024`,
+    `${portalUrl}/system/contributors/assessments/?year=2024#assessment=C01%3ACN`,
     { waitUntil: "networkidle" },
   );
-  await page
-    .getByRole("dialog")
+  await detailPanel(page)
     .getByRole("button", { name: /^Show all \d+ entities$/ })
     .click();
-  await page
-    .getByRole("dialog")
+  await detailPanel(page)
     .getByRole("button", { name: "UNDP", exact: true })
     .click();
-  await page.waitForURL(
-    /\/system\/organizations\/\?year=2024#entity=UNDP%402024$/,
-  );
-  const recipient = page.getByRole("dialog");
+  await page.waitForURL(/\/system\/organizations\/\?year=2024#entity=UNDP$/);
+  const recipient = detailPanel(page);
   await recipient.getByRole("heading", { name: "UNDP", exact: true }).waitFor();
-  assert.equal(
-    await recipient
-      .getByRole("button", { name: "Select year", exact: true })
-      .innerText(),
-    "2024",
-  );
+  assert.equal(await selectedYearLabel(panelYearSelector(recipient)), "2024");
   await page.goto(`${portalUrl}/`, { waitUntil: "networkidle" });
   assert.equal(
     await page.locator('a[href="/system/contributors/assessments/"]').count(),

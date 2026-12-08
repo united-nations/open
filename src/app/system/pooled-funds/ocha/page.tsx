@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeading } from "@/components/PageHeading";
 import { PageBody } from "@/components/PageBody";
+import { OchaFundsMethodologyLink } from "@/components/Methodology";
 import { OchaFundsOverview } from "@/components/OchaFundsOverview";
 import { RelatedDataPages } from "@/components/RelatedDataPages";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -46,30 +46,16 @@ export default async function OchaFundsPage() {
             >
               OCHA Pooled Funds Data Hub
             </a>
-            . Last updated: <time dateTime={updatedDate}>{updatedLabel}</time>.
+            . Annual coverage: {meta.years[0]}–{meta.years.at(-1)}. Last
+            updated: <time dateTime={updatedDate}>{updatedLabel}</time>.
           </>
         }
       />
       <PageBody>
         <OchaFundsOverview />
       </PageBody>
-      <PageBody className="pt-0">
-        <p className="text-sm text-gray-600">
-          Annual coverage: {meta.years[0]}–{meta.years.at(-1)}. Read the{" "}
-          <Link
-            className="underline underline-offset-2"
-            href="/about/#ocha-pooled-funds-methodology"
-          >
-            OCHA pooled funds methodology
-          </Link>{" "}
-          or explore further detail in the{" "}
-          <a className="underline" href="https://pfdata.unocha.org/">
-            OCHA Data Hub
-          </a>
-          .
-        </p>
-      </PageBody>
-      <RelatedDataPages page="/system/pooled-funds" />
+      <OchaFundsMethodologyLink />
+      <RelatedDataPages page="/system/pooled-funds/ocha" />
     </>
   );
 }

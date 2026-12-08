@@ -3,7 +3,7 @@ import { moduleAt } from "../../src/lib/tests/moduleAt.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import { browserOptions, detailPanel, portalUrl } from "./helpers.mjs";
 import profiles from "../../config/features.json" with { type: "json" };
 import manifest from "../../public/data/manifest.json" with { type: "json" };
 const flags = profiles[process.env.SITE_VARIANT ?? "public"];
@@ -154,10 +154,10 @@ try {
     const discrepancy = data.meta.amount_reconciliation.discrepancies[0];
     assert.ok(discrepancy);
     await page.goto(
-      `${portalUrl}/secretariat/programme-budget/contributors/#regular-budget-contributor=${encodeURIComponent(discrepancy.name)}`,
+      `${portalUrl}/secretariat/programme-budget/contributors/?year=${year}#regular-budget-contributor=${encodeURIComponent(discrepancy.name)}`,
       { waitUntil: "networkidle" },
     );
-    const dialog = page.getByRole("dialog");
+    const dialog = detailPanel(page);
     await dialog.waitFor();
     const note = dialog.locator("[data-assessment-discrepancy]");
     await note.waitFor();

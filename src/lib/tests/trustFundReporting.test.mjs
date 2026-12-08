@@ -6,7 +6,6 @@ import { moduleAt } from "./moduleAt.mjs";
 const {
   trustFundReportingData,
   trustFundScheduleGroups,
-  trustFundSearchText,
   findTrustFundYearNode,
 } = await moduleAt("src/lib/trustFundReporting.ts");
 const profiles = JSON.parse(fs.readFileSync("config/features.json", "utf8"));
@@ -127,15 +126,7 @@ test("schedule grouping preserves every signed fund and its original sidebar ide
       year < 2020 ? "4" : "2",
     );
     assert.equal(JSON.stringify(data), before);
-    const byId = new Map(data.nodes.map((node) => [node.id, node]));
     const sna = funds.find((fund) => fund.code === "SNA");
-    const parent = byId.get(sna.parentId);
-    assert.match(trustFundSearchText(sna, parent, "group"), /DGC/);
-    assert.match(
-      trustFundSearchText(sna, parent, "group"),
-      /Common support and miscellaneous/,
-    );
-    assert.match(trustFundSearchText(sna, parent, "entity"), /SNA/);
     assert.equal(
       groups
         .find((group) => group.code === "5")

@@ -1,12 +1,21 @@
 "use client";
 
 import { SiteHeader as UiSiteHeader } from "@un-eosg/ui/components/site-header";
+import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+import { HeaderSearchButton } from "@/components/search/SearchTriggers";
 import { FEATURES } from "@/lib/featureFlags";
+import { useCarriedQuery } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+// Own chunk: the public teaser never loads search.
+const OmniSearch = dynamic(
+  () => import("@/components/search/OmniSearch").then((m) => m.OmniSearch),
+  { ssr: false },
+);
 
 const navItems = [
   { href: "/system", label: "UN System Financials" },
@@ -38,6 +47,10 @@ export function SiteHeader() {
     };
   }, []);
   const pathname = usePathname();
+  // The two data sections keep the year and stage the reader set.
+  const carried = useCarriedQuery();
+  const sectionHref = (href: string) =>
+    withBase(href === "/about" ? href : `${href}${carried}`);
   const activePath = pathname.replace(/\/$/, "") || "/";
   const activeItem = navItems.find(
     (item) =>
@@ -53,20 +66,30 @@ export function SiteHeader() {
         Skip to main content
       </a>
       <UiSiteHeader
-        brand="United Nations"
-        descriptor="Transparency Portal"
+        // One name, "Open UN" (owner decision; ported from 720e146). The
+        // shared header hides the brand half on phones and keeps the
+        // descriptor, so the name is the descriptor and the brand stays empty.
+        brand=""
+        descriptor="Open UN"
         href={withBase("/")}
-        homeLabel="UN Transparency Portal — home"
+        homeLabel="Open UN home"
         navItems={(FEATURES.portal ? navItems : []).map((item) => ({
           ...item,
-          href: withBase(item.href),
+          href: sectionHref(item.href),
         }))}
-        activeHref={activeItem ? withBase(activeItem.href) : undefined}
+        activeHref={activeItem ? sectionHref(activeItem.href) : undefined}
         mobileMenuLabel="Open navigation menu"
         emblemPlacement="outboard"
         transparency="low"
         containerClassName="max-w-6xl px-6 md:px-12 lg:px-16"
-      />
+      >
+        {FEATURES.portal && (
+          <>
+            <HeaderSearchButton />
+            <OmniSearch />
+          </>
+        )}
+      </UiSiteHeader>
     </div>
   );
 }

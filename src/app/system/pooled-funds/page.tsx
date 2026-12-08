@@ -4,6 +4,7 @@ import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageBody } from "@/components/PageBody";
+import { PooledFundsLandingMethodologyLink } from "@/components/Methodology";
 import { PageHeading } from "@/components/PageHeading";
 import { PooledFundsLandingCharts } from "@/components/PooledFundsLandingCharts";
 import { RelatedDataPages } from "@/components/RelatedDataPages";
@@ -136,6 +137,7 @@ export default async function PooledFundsLandingPage() {
           </p>
         </div>
       </PageBody>
+      <PooledFundsLandingMethodologyLink />
       <RelatedDataPages page={SYSTEM_POOLED_FUNDS_PATH} />
     </>
   );

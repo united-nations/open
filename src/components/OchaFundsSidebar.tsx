@@ -13,7 +13,9 @@ import { ExpandableText } from "@/components/ExpandableText";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { PooledFundsRankedRows } from "@/components/PooledFundsRankedRows";
 import { useOchaFundYear } from "@/hooks/useOchaFunds";
-import { replaceToSidebar } from "@/hooks/useDeepLink";
+import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { YearNotice } from "@/components/YearNotice";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_SOURCE, OCHA_METRICS } from "@/lib/ochaFunds";
 import type { OchaIndex, OchaMetric } from "@/types/ocha";
@@ -21,25 +23,21 @@ import type { OchaIndex, OchaMetric } from "@/types/ocha";
 export function OchaFundsSidebar({
   data,
   fundId,
-  initialYear,
   onClose,
 }: {
   data: OchaIndex;
   fundId: string;
-  initialYear: number;
   onClose: () => void;
 }) {
-  const [year, setYear] = useState(initialYear);
-  const [showAllProjects, setShowAllProjects] = useState(false);
+  const year = useGlobalYear();
+  const hasYearData = data.meta.years.includes(year);
+  // "Show all" holds for the year in which the reader chose it.
+  const [allProjectsYear, setAllProjectsYear] = useState<number | null>(null);
+  const showAllProjects = allProjectsYear === year;
   const [trendMetric, setTrendMetric] = useState<OchaMetric>("allocations");
   const resource = useOchaFundYear(year);
   const identity = data.funds[fundId];
   const fund = resource.value?.funds[fundId];
-  const changeYear = (value: number) => {
-    setYear(value);
-    setShowAllProjects(false);
-    replaceToSidebar("fund", `${fundId}@${value}`);
-  };
   const allocationRows = (
     rows: { name: string; amount: number; portalName?: string | null }[],
   ) =>
@@ -47,8 +45,8 @@ export function OchaFundsSidebar({
       id: row.name,
       name: row.name,
       amount: row.amount,
-      href: row.portalName
-        ? `/system/organizations/?year=${year}#entity=${encodeURIComponent(`${row.portalName}@${year}`)}`
+      panel: row.portalName
+        ? { kind: "entity" as const, value: row.portalName }
         : undefined,
     }));
   return (
@@ -68,22 +66,15 @@ export function OchaFundsSidebar({
             ? "OCHA · Global fund"
             : "OCHA · Country-based or regional fund"
         }
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: [...new Set([...data.meta.years, initialYear])].sort(
-            (a, b) => b - a,
-          ),
-          selected: year,
-          onChange: changeYear,
-          label: "Select OCHA fund year",
-          pending: resource.loading,
-        }}
         controls={
-          <SidebarControls
-            shareHash={`fund=${encodeURIComponent(`${fundId}@${year}`)}`}
-            onClose={onClose}
-            closeLabel="Close OCHA fund details"
-          />
+          <>
+            <PanelYearSelector years={data.meta.years} />
+            <SidebarControls
+              shareHash={`fund=${encodeURIComponent(fundId)}`}
+              onClose={onClose}
+              closeLabel="Close OCHA fund details"
+            />
+          </>
         }
       >
         <div className="space-y-6">
@@ -106,7 +97,13 @@ export function OchaFundsSidebar({
               <ExternalLink className="size-3.5" aria-hidden="true" />
             </a>
           </div>
-          {resource.loading ? (
+          {!hasYearData ? (
+            <YearNotice
+              year={year}
+              years={data.meta.years}
+              what="OCHA pooled fund data"
+            />
+          ) : resource.loading ? (
             <p role="status" className="text-sm">
               Loading OCHA fund data for {year}…
             </p>
@@ -156,8 +153,11 @@ export function OchaFundsSidebar({
                   id: `${row.name}:${row.sourceType}`,
                   name: row.name,
                   amount: row.paid,
-                  href: row.portalName
-                    ? `/system/contributors/?year=${year}#donor=${encodeURIComponent(row.portalName)}`
+                  panel: row.portalName
+                    ? {
+                        kind: "donor" as const,
+                        value: row.portalName,
+                      }
                     : undefined,
                 }))}
               />
@@ -220,8 +220,10 @@ export function OchaFundsSidebar({
                   {fund.projects.length > 10 && (
                     <button
                       type="button"
-                      className="min-h-10 text-sm text-un-blue hover:underline"
-                      onClick={() => setShowAllProjects(!showAllProjects)}
+                      className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
+                      onClick={() =>
+                        setAllProjectsYear(showAllProjects ? null : year)
+                      }
                     >
                       {showAllProjects
                         ? "Show fewer projects"

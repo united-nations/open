@@ -1,4 +1,7 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { secretariatAggregate } from "@/lib/sources/secretariatSrc";
 import { orderFundingTooltipRows } from "@/lib/financingInstruments";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
@@ -14,7 +17,9 @@ import {
   toggleFundingSource,
 } from "@/components/FundingSourcePills";
 import { SecretariatEntitySidebar } from "@/components/SecretariatEntitySidebar";
-import { YearSlider } from "@/components/YearSlider";
+import { ChartAbout } from "@/components/notes/ChartAbout";
+import { YearNotice } from "@/components/YearNotice";
+import { useGlobalYear } from "@/lib/globalYear";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -26,7 +31,11 @@ import {
   type BudgetFundingSource,
 } from "@/lib/budgetGroupings";
 import { priorityAreaColor } from "@/lib/secretariatGroupings";
+import { convertedAmount, cebPerimeterLine } from "@/lib/secretariatPerimeter";
+import { fiscalYearFromEnd } from "@/lib/fiscalYears";
 import { useYearRanges } from "@/lib/useYearRanges";
+import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
+import { TREEMAP_ROW_BAND_HEIGHT } from "@/components/charts/treemapSizing";
 import type {
   Entity,
   SecretariatGroup,
@@ -39,6 +48,28 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 function sumCells(cells: SecretariatOverviewCell[]) {
   return cells.reduce((sum, cell) => sum + cell.amount, 0);
+}
+
+const OVERVIEW_LAYOUT = {
+  rowOrder: "input",
+  orderedBands: true,
+  minBandHeight: 28,
+  rowGap: 3,
+} as const;
+
+/** Sum of the positive tiles of a row: its drawn area. */
+function drawnValue(
+  row: GroupedTreemapRow<string, SecretariatGroup, OverviewTile, never>,
+) {
+  return (row.subgroups ?? []).reduce(
+    (sum, subgroup) =>
+      sum +
+      subgroup.leaves.reduce(
+        (leafSum, leaf) => leafSum + (leaf.value > 0 ? leaf.value : 0),
+        0,
+      ),
+    0,
+  );
 }
 
 interface OverviewTile {
@@ -74,20 +105,26 @@ export function SecretariatOverview() {
   }, []);
 
   const years = useYearRanges().secretariatOverview;
-  const [year, setYear] = useState(years.default);
+  const year = useGlobalYear();
+  const hasYear = years.years.includes(year);
+  // ?group= zooms the chart into one priority area.
+  const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
   const [data, setData] = useState<SecretariatOverviewData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
   const [activeFunding, setActiveFunding] = useState<BudgetFundingSource[]>([
     ...BUDGET_FUNDING_SOURCES,
   ]);
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  // An entity split across priority areas has one tile per area: outline
+  // the tile that was used.
+  const [selectedTileId, setSelectedTileId] = useState<string | null>(null);
   const [pending, setPending] = useDeepLink({
     hashPrefix: "secretariat-entity",
     onNavigateAway: () => setSelectedCode(null),
   });
 
   useEffect(() => {
+    if (!hasYear) return;
     const controller = new AbortController();
     fetch(`${basePath}/data/secretariat-overview-${year}.json`, {
       signal: controller.signal,
@@ -108,55 +145,53 @@ export function SecretariatOverview() {
         );
       });
     return () => controller.abort();
-  }, [year]);
+  }, [year, hasYear]);
 
   const current = data?.meta.year === year ? data : null;
+  // The panel follows the global year; it stays open without figures.
+  const openCode = pending ?? selectedCode;
   const selectedEntity = current?.entities.find(
-    (entity) => entity.code === selectedCode,
+    (entity) => entity.code === openCode,
   );
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      if (!pending || !current) return;
-      const match = current.entities.find((entity) => entity.code === pending);
-      if (match) setSelectedCode(match.code);
-      setPending(null);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [current, pending, setPending]);
-
   const fundingSet = useMemo(() => new Set(activeFunding), [activeFunding]);
-  const openEntity = useCallback((entity: SecretariatOverviewEntity) => {
-    setSelectedCode(entity.code);
-    replaceToSidebar("secretariat-entity", entity.code);
-  }, []);
+  const estimates = useMemo(() => {
+    const byCode = new Map<string, { amount: number; reference: string }>();
+    for (const entity of current?.entities ?? []) {
+      const estimate = convertedAmount(current?.records ?? [], entity.code);
+      if (estimate) byCode.set(entity.code, estimate);
+    }
+    return byCode;
+  }, [current]);
+  const openEntity = useCallback(
+    (entity: SecretariatOverviewEntity) => {
+      setPending(null);
+      setSelectedCode(entity.code);
+      replaceToSidebar("secretariat-entity", entity.code);
+    },
+    [setPending],
+  );
 
-  const signedAmounts = (current?.entities ?? [])
-    .filter((entity) =>
-      (entity.code + " " + entity.name)
-        .toLocaleLowerCase()
-        .includes(query.trim().toLocaleLowerCase()),
-    )
-    .flatMap((entity) => {
-      const cells = entity.cells.filter((cell) =>
-        fundingSet.has(cell.funding_source),
-      );
-      return entity.split_across_priorities
-        ? (current?.meta.priorities ?? []).map((priority) => ({
-            group: priority,
+  const signedAmounts = (current?.entities ?? []).flatMap((entity) => {
+    const cells = entity.cells.filter((cell) =>
+      fundingSet.has(cell.funding_source),
+    );
+    return entity.split_across_priorities
+      ? (current?.meta.priorities ?? []).map((priority) => ({
+          group: priority,
+          label: entity.code,
+          amount: sumCells(
+            cells.filter((cell) => cell.priority_area === priority),
+          ),
+        }))
+      : [
+          {
+            group: entity.primary_priority,
             label: entity.code,
-            amount: sumCells(
-              cells.filter((cell) => cell.priority_area === priority),
-            ),
-          }))
-        : [
-            {
-              group: entity.primary_priority,
-              label: entity.code,
-              amount: sumCells(cells),
-            },
-          ];
-    });
+            amount: sumCells(cells),
+          },
+        ];
+  });
   const tiles = useMemo<OverviewTile[]>(() => {
     if (!current) return [];
     const built: OverviewTile[] = [];
@@ -225,7 +260,10 @@ export function SecretariatOverview() {
             : undefined,
         value: tile.value,
         data: tile,
-        onActivate: () => openEntity(tile.entity),
+        onActivate: () => {
+          setSelectedTileId(tile.id);
+          openEntity(tile.entity);
+        },
       });
       const base = {
         key: name,
@@ -261,29 +299,78 @@ export function SecretariatOverview() {
     }
     return builtRows;
   }, [current, openEntity, tiles]);
-  const entityCodeByLabel = useMemo(
-    () =>
-      new Map(
-        tiles.map((tile) => [
-          tile.entity.code === "STA" ? "Staff Assessment" : tile.entity.code,
-          tile.entity.code,
-        ]),
-      ),
-    [tiles],
+  const selectedTileKey =
+    tiles.find(
+      (tile) => tile.id === selectedTileId && tile.entity.code === openCode,
+    )?.id ?? tiles.find((tile) => tile.entity.code === openCode)?.id;
+
+  const selectedCells = selectedEntity?.cells.filter((cell) =>
+    fundingSet.has(cell.funding_source),
+  );
+  const panel = openCode && (
+    <SecretariatEntitySidebar
+      key={openCode}
+      code={openCode}
+      year={year}
+      entity={
+        hasYear && selectedEntity && selectedCells
+          ? {
+              ...selectedEntity,
+              cells: selectedCells,
+              total: sumCells(selectedCells),
+            }
+          : null
+      }
+      error={hasYear ? error : null}
+      selectionScope={
+        activeFunding.length < BUDGET_FUNDING_SOURCES.length
+          ? "Treemap expenditure selection · " + year
+          : undefined
+      }
+      activeFundingSources={activeFunding}
+      records={
+        current?.records.filter((record) => record.code === openCode) ?? []
+      }
+      source={hasYear ? (current?.meta.source ?? null) : null}
+      selectedPriority={null}
+      onClose={() => {
+        setSelectedCode(null);
+        setPending(null);
+        clearSidebarHash();
+      }}
+    />
   );
 
+  if (!hasYear) {
+    return (
+      <>
+        <YearNotice
+          year={year}
+          years={years.years}
+          what="Secretariat expenditure data"
+        />
+        {panel}
+      </>
+    );
+  }
   if (!current && !error) {
     return (
-      <div className="flex h-[720px] items-center justify-center bg-gray-50 text-gray-500">
-        Loading Secretariat expenditure…
-      </div>
+      <>
+        <div className="flex h-[720px] items-center justify-center bg-gray-50 text-gray-500">
+          Loading Secretariat expenditure…
+        </div>
+        {panel}
+      </>
     );
   }
   if (!current) {
     return (
-      <div className="flex h-80 items-center justify-center bg-red-50 text-red-700">
-        {error}
-      </div>
+      <>
+        <div className="flex h-80 items-center justify-center bg-red-50 text-red-700">
+          {error}
+        </div>
+        {panel}
+      </>
     );
   }
 
@@ -294,52 +381,78 @@ export function SecretariatOverview() {
         requestKey={year}
       />
       <GroupedTreemap<string, SecretariatGroup, OverviewTile, never>
-        yearControl={
-          <YearSlider
-            years={years.years}
-            selectedYear={year}
-            onChange={setYear}
-          />
-        }
         filterControls={
-          <FundingSourcePills
-            neutral
-            selected={activeFunding}
-            onToggle={(source) =>
-              setActiveFunding((currentSources) =>
-                toggleFundingSource(currentSources, source),
-              )
-            }
-          />
+          <>
+            <FundingSourcePills
+              neutral
+              selected={activeFunding}
+              onToggle={(source) =>
+                setActiveFunding((currentSources) =>
+                  toggleFundingSource(currentSources, source),
+                )
+              }
+            />
+            <ChartAbout chart="secretariat-overview" year={year} />
+          </>
         }
-        rows={rows.map((row) => ({
-          ...row,
-          value: signedAmounts
-            .filter((item) => item.group === row.key)
-            .reduce((sum, item) => sum + item.amount, 0),
-        }))}
-        search={{
-          value: query,
-          onChange: setQuery,
-          label: "Search entities",
-          placeholder: "Search entities...",
-          predicate: (leafLabel, _subgroupLabel, _rowLabel, needle) =>
-            (
-              (entityCodeByLabel.get(leafLabel) ?? leafLabel) +
-              " " +
-              (current.entities.find(
-                (e) => e.code === entityCodeByLabel.get(leafLabel),
-              )?.name ?? "")
-            )
-              .toLocaleLowerCase()
-              .includes(needle.trim().toLocaleLowerCase()),
-        }}
+        rows={rows
+          .map((row) => ({
+            ...row,
+            value: signedAmounts
+              .filter((item) => item.group === row.key)
+              .reduce((sum, item) => sum + item.amount, 0),
+          }))
+          // Largest area first; the small areas share the last strip.
+          .sort(
+            (a, b) =>
+              drawnValue(b) - drawnValue(a) || a.key.localeCompare(b.key),
+          )}
+        // Group labels sit above the tiles, as on the other treemaps. The
+        // small priority areas keep their own labels side by side.
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+        layout={OVERVIEW_LAYOUT}
+        zoomPath={zoomPath}
+        onZoomPathChange={onZoomPathChange}
+        selectedId={selectedEntity ? selectedTileKey : null}
         summaries={[
           {
             key: "net",
-            label: query ? "Matching total" : "Total",
-            value: formatBudget(
-              signedAmounts.reduce((sum, item) => sum + item.amount, 0),
+            label: "Total",
+            value: (
+              <SrcAggregate
+                partsId={partsId(
+                  "secretariat-records",
+                  "overview",
+                  current?.meta.year,
+                  activeFunding.join("+"),
+                )}
+                from={`secretariat-overview-${current?.meta.year}.json · records[].amount (sum, filters applied)`}
+                build={() => {
+                  const codes = new Set(
+                    signedAmounts.map((item) => item.label),
+                  );
+                  return secretariatAggregate(
+                    `Secretariat expenditure ${current?.meta.year}, as shown`,
+                    (current?.records ?? []).filter(
+                      (record) =>
+                        codes.has(record.code) &&
+                        fundingSet.has(record.funding_source),
+                    ),
+                    signedAmounts.reduce((sum, item) => sum + item.amount, 0),
+                    current &&
+                      activeFunding.length === BUDGET_FUNDING_SOURCES.length
+                      ? {
+                          value: current.meta.total,
+                          from: `secretariat-overview-${current.meta.year}.json · meta.total`,
+                        }
+                      : undefined,
+                  );
+                }}
+              >
+                {formatBudget(
+                  signedAmounts.reduce((sum, item) => sum + item.amount, 0),
+                )}
+              </SrcAggregate>
             ),
           },
         ]}
@@ -365,6 +478,28 @@ export function SecretariatOverview() {
                   ? segment.value / leaf.value
                   : undefined,
             }))}
+            notes={(() => {
+              const code = leaf.data?.entity.code ?? "";
+              const perimeter =
+                cebPerimeterLine(code) ??
+                (leaf.data?.entity.group === "pko"
+                  ? `Peacekeeping fiscal year ${fiscalYearFromEnd(year).label}.`
+                  : undefined);
+              const estimate =
+                fundingSet.has("extrabudgetary") && estimates.get(code);
+              return perimeter || estimate ? (
+                <>
+                  {perimeter && <p>{perimeter}</p>}
+                  {estimate && (
+                    <p>
+                      Extrabudgetary: expenditure reported in Swiss francs in
+                      the budget document, converted at the budget exchange
+                      rate.
+                    </p>
+                  )}
+                </>
+              ) : undefined;
+            })()}
             actionHint="Click to explore details"
           />
         )}
@@ -375,34 +510,7 @@ export function SecretariatOverview() {
         }
       />
 
-      {selectedEntity && (
-        <SecretariatEntitySidebar
-          key={`${selectedEntity.code}-${year}`}
-          entity={{
-            ...selectedEntity,
-            cells: selectedEntity.cells.filter((cell) =>
-              fundingSet.has(cell.funding_source),
-            ),
-            total: sumCells(
-              selectedEntity.cells.filter((cell) =>
-                fundingSet.has(cell.funding_source),
-              ),
-            ),
-          }}
-          selectionScope={
-            activeFunding.length < BUDGET_FUNDING_SOURCES.length
-              ? "Treemap expenditure selection · " + year
-              : undefined
-          }
-          year={year}
-          source={current.meta.source}
-          selectedPriority={null}
-          onClose={() => {
-            setSelectedCode(null);
-            clearSidebarHash();
-          }}
-        />
-      )}
+      {panel}
     </div>
   );
 }

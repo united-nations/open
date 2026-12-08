@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  urlYear,
+  yearSelector,
+} from "./helpers.mjs";
 import profiles from "../../config/features.json" with { type: "json" };
 
 const enabled = profiles[process.env.SITE_VARIANT ?? "public"].pooledFunds;
@@ -67,15 +76,7 @@ try {
       .getByText(/Money paid into a fund/)
       .waitFor();
     await page.mouse.move(0, 0);
-    assert.equal(
-      await page
-        .getByRole("slider", { includeHidden: true })
-        .getAttribute("aria-valuenow"),
-      "2024",
-    );
-    await page
-      .getByRole("searchbox", { name: "Search pooled funds" })
-      .fill("PB000");
+    assert.equal(await selectedYearLabel(yearSelector(page)), "2024");
     const tile = page
       .getByRole("button", { name: /Peacebuilding Fund/ })
       .first();
@@ -83,7 +84,7 @@ try {
     await page.evaluate(() => window.scrollTo(0, 200));
     const scrollBefore = await page.evaluate(() => window.scrollY);
     await tile.click();
-    const dialog = page.getByRole("dialog", {
+    const dialog = detailPanel(page, {
       name: "Peacebuilding Fund",
       exact: true,
     });
@@ -141,7 +142,6 @@ try {
       .getByRole("radio", { name: "Expenditure", exact: true })
       .locator("..")
       .click();
-    await page.getByRole("searchbox", { name: "Search pooled funds" }).fill("");
     await page
       .getByRole("radio", { name: "List", exact: true })
       .locator("..")
@@ -169,53 +169,69 @@ try {
       fullPage: true,
     });
 
-    // Deep-linked fund year stays independent from page selection and survives history.
+    // The fund panel follows the page year; its year control changes the page year.
     await page.goto(
-      `${portalUrl}/system/pooled-funds/mptf/?year=2023#fund=PB000%402024`,
-      { waitUntil: "networkidle" },
+      `${portalUrl}/system/pooled-funds/mptf/?year=2024#fund=PB000`,
+      {
+        waitUntil: "networkidle",
+      },
     );
-    await page
-      .getByRole("dialog", { name: "Peacebuilding Fund", exact: true })
-      .waitFor();
+    const fundDialog = detailPanel(page, {
+      name: "Peacebuilding Fund",
+      exact: true,
+    });
+    await fundDialog.waitFor();
+    assert.equal(await selectedYearLabel(yearSelector(page)), "2024");
     assert.equal(
-      await page
-        .getByRole("slider", { includeHidden: true })
-        .getAttribute("aria-valuenow"),
-      "2023",
+      await selectedYearLabel(panelYearSelector(fundDialog)),
+      "2024",
     );
-    assert.match(await page.getByRole("dialog").innerText(), /\$126M/);
+    assert.match(await fundDialog.innerText(), /\$126M/);
+    await chooseYear(panelYearSelector(fundDialog), "2023");
+    await fundDialog.waitFor();
+    assert.equal(new URL(page.url()).hash, "#fund=PB000");
+    assert.equal(urlYear(page), 2023);
+    assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
     await page
       .getByRole("button", { name: "Close pooled fund details" })
       .click();
     await page.goto(
-      `${portalUrl}/system/pooled-funds/mptf/?year=2015#fund=PB000%402015`,
-      { waitUntil: "networkidle" },
+      `${portalUrl}/system/pooled-funds/mptf/?year=2015#fund=PB000`,
+      {
+        waitUntil: "networkidle",
+      },
     );
     assert.match(
-      await page.getByRole("dialog").innerText(),
-      /no reported observation for 2015/,
+      await detailPanel(page).innerText(),
+      /Pooled fund data is not available for 2015/,
     );
 
     for (const [route, hash] of [
       ["contributors", "donor=Norway"],
-      ["organizations", "entity=UNDP%402024"],
+      ["organizations", "entity=UNDP"],
     ]) {
       await page.goto(`${portalUrl}/system/${route}/?year=2024#${hash}`, {
         waitUntil: "networkidle",
       });
-      const section = page
-        .getByRole("dialog")
-        .locator("[data-pooled-funds-profile]");
-      await section
+      // One "Pooled funds" section; the MPTF Office is one of its subsections.
+      await detailPanel(page)
+        .locator("[data-pooled-funds-section]")
         .getByRole("heading", { name: "Pooled funds", exact: true })
         .waitFor();
+      const section = detailPanel(page).locator("[data-pooled-funds-profile]");
       await section
-        .getByRole("heading", { name: "Funds", exact: true })
+        .getByRole("heading", {
+          name: "Multi-Partner Trust Fund Office",
+          exact: true,
+        })
         .waitFor();
-      const first = section.getByRole("button").first();
+      const first = section
+        .getByRole("button")
+        .filter({ hasNotText: /^Show (all|more|less)/ })
+        .first();
       await first.click();
       await page.waitForURL(/\/system\/pooled-funds\/mptf\/\?year=2024#fund=/);
-      await page.getByRole("dialog").waitFor();
+      await detailPanel(page).waitFor();
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${portalUrl}/system/pooled-funds/mptf/`, {
@@ -239,7 +255,7 @@ try {
       `${portalUrl}/system/contributors/?year=2024#donor=Norway`,
       { waitUntil: "networkidle" },
     );
-    await page.getByRole("dialog").waitFor();
+    await detailPanel(page).waitFor();
     assert.equal(await page.locator("[data-pooled-funds-profile]").count(), 0);
     assert.ok(
       !requests.some((url) => /\/data\/pooled-funds/.test(url)),

@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import profiles from "../../config/features.json" with { type: "json" };
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseYear,
+  detailPanel,
+  expandRankedList,
+  panelYearSelector,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 
 const flags = profiles[process.env.SITE_VARIANT ?? "public"];
 const browser = await chromium.launch(browserOptions);
@@ -80,12 +89,14 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await goto("/system/goals/#sdg=1");
   await page.reload({ waitUntil: "networkidle" });
-  const dialog = page.getByRole("dialog");
+  const dialog = detailPanel(page);
   await dialog.waitFor();
   await page.waitForFunction(() =>
-    document.querySelector('[role="dialog"]').contains(document.activeElement),
+    document
+      .querySelector("[data-detail-drawer]")
+      .contains(document.activeElement),
   );
-  await dialog.getByRole("button", { name: "Select year", exact: true }).tap();
+  await panelYearSelector(dialog).tap();
   await page
     .getByRole("button", { name: /^20\d\d$/, exact: false })
     .first()
@@ -103,43 +114,26 @@ try {
   );
 
   await goto("/system/contributors/");
-  const slider = page.getByRole("slider").first();
-  const track = await place(slider, 230);
-  assert.ok(track);
-  const year = await slider.getAttribute("aria-valuenow");
-  const start = await scrollY();
-  await swipe(track.x + 20, track.y + 20, 0, -105);
-  await page.waitForFunction((y) => window.scrollY > y + 35, start);
-  assert.equal(await slider.getAttribute("aria-valuenow"), year);
-  const repositioned = await place(slider, 230);
-  await swipe(
-    repositioned.x + repositioned.width - 4,
-    repositioned.y + 20,
-    -65,
-    0,
-  );
-  await page.waitForFunction(
-    (previous) =>
-      document
-        .querySelector('[role="slider"]')
-        .getAttribute("aria-valuenow") !== previous,
-    year,
-  );
-
-  await goto("/system/contributors/");
   const chart = page.getByRole("group", { name: "Data view" }).first();
   await page.setViewportSize({ width: 1107, height: 844 });
-  const [filters, toggle, yearControl, search] = await Promise.all([
+  const [filters, organizationFilter, toggle] = await Promise.all([
     page.getByRole("group", { name: "Financing instruments" }).boundingBox(),
+    page
+      .getByRole("button", { name: "All organizations", exact: true })
+      .boundingBox(),
     chart.boundingBox(),
-    page.getByRole("slider").first().boundingBox(),
-    page.getByRole("searchbox", { name: "Search contributors" }).boundingBox(),
   ]);
-  assert.ok(filters && toggle && yearControl && search);
+  assert.ok(filters && organizationFilter && toggle);
   assert.ok(filters.y + filters.height <= toggle.y);
-  assert.ok(toggle.x < yearControl.x && yearControl.x < search.x);
+  // The organization filter starts the chart toolbar, in one row.
+  assert.ok(organizationFilter.x < toggle.x);
   assert.ok(
-    Math.abs(toggle.y + toggle.height / 2 - search.y - search.height / 2) < 2,
+    Math.abs(
+      toggle.y +
+        toggle.height / 2 -
+        organizationFilter.y -
+        organizationFilter.height / 2,
+    ) < 2,
   );
   await page.setViewportSize({ width: 390, height: 844 });
   await chart
@@ -202,9 +196,8 @@ try {
     .getByRole("radio", { name: "List", exact: true })
     .locator("..")
     .tap();
-  await page
-    .getByRole("searchbox", { name: "Search contributors" })
-    .fill("Switzerland");
+  // Charts have no free-text search: show all rows.
+  await expandRankedList(list);
   const donor = list.getByRole("button", { name: /^Switzerland/ });
   const donorBox = await place(donor, 220);
   assert.ok(
@@ -228,7 +221,7 @@ try {
 
   await page.setViewportSize({ width: 667, height: 375 });
   await goto("/system/contributors/#donor=Switzerland");
-  await dialog.getByRole("button", { name: "Select year", exact: true }).tap();
+  await panelYearSelector(dialog).tap();
   const yearPopup = page
     .getByRole("dialog")
     .filter({ has: page.getByRole("button", { name: "2011", exact: true }) })
@@ -244,10 +237,10 @@ try {
     0,
     -170,
   );
-  await page.waitForFunction(() => {
-    const popup = [...document.querySelectorAll('[role="dialog"]')].at(-1);
-    return popup.scrollTop > 50;
-  });
+  await page.waitForFunction(
+    (popup) => popup.scrollTop > 50,
+    await yearPopup.elementHandle(),
+  );
   await yearPopup.getByRole("button", { name: "2011", exact: true }).tap();
   await dialog.waitFor();
   await page.keyboard.press("Escape");
@@ -286,13 +279,7 @@ try {
   await page.getByRole("button", { name: "All entities", exact: true }).tap();
   await page.getByPlaceholder("Search...", { exact: true }).fill("WIPO");
   await page.getByText("WIPO", { exact: true }).tap();
-  await page
-    .getByRole("searchbox", { name: "Search by country or region" })
-    .fill(" Kenya ");
-  await page
-    .getByText("No records match the selected filters.", { exact: true })
-    .waitFor();
-  assert.equal(await geographicList.count(), 0);
+  await geographicList.getByRole("group").first().waitFor();
 
   const requests = [];
   page.on("request", (request) =>
@@ -417,7 +404,7 @@ try {
     await listView.tap();
     await firstMission.tap();
     await dialog.waitFor();
-    assert.match(new URL(page.url()).hash, /^#field-mission=.+%40\d{4}$/);
+    assert.match(new URL(page.url()).hash, /^#field-mission=[^%@]+$/);
     await page.reload({ waitUntil: "networkidle" });
     await dialog.waitFor();
     await dialog.getByRole("button", { name: "Close mission details" }).tap();
@@ -425,9 +412,8 @@ try {
     assert.equal(new URL(page.url()).hash, "");
 
     await listView.tap();
-    const missionYear = page.getByRole("slider").first();
-    const previousYear =
-      Number(await missionYear.getAttribute("aria-valuenow")) - 1;
+    const missionYear = yearSelector(page);
+    const previousYear = Number(await selectedYearLabel(missionYear)) - 1;
     const previousFile = `/data/secretariat-overview-${previousYear}.json`;
     let unblock;
     const delay = new Promise((resolve) => {
@@ -441,7 +427,7 @@ try {
       const requested = page.waitForRequest((request) =>
         request.url().endsWith(previousFile),
       );
-      await missionYear.press("ArrowLeft");
+      await chooseYear(missionYear, String(previousYear));
       await requested;
       await firstMission.tap();
       assert.equal(new URL(page.url()).hash, "");

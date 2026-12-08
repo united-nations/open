@@ -277,6 +277,8 @@ export interface PeacekeepingContributorsData {
     title: string;
     cycle_year: number;
     fiscal_year: string;
+    /** Calendar year in which the July-June cycle ends (see lib/fiscalYears). */
+    fiscal_year_end: number;
     period: string;
     currency: "USD";
     measure: "net_assessment";
@@ -429,6 +431,11 @@ export interface SecretariatOverviewCell {
   priority_area: string;
   funding_source: SecretariatFundingSource;
   amount: number;
+  /** Set for expenditure that a budget document prints in Swiss francs,
+   * converted at the budget rate (see isConvertedAmount). */
+  amountBasis?: "converted_expenditure";
+  /** Document that prints the amount, e.g. "A/80/6 (Sect. 13), table 13.4". */
+  basisSource?: string;
 }
 
 export interface SecretariatOverviewEntity {
@@ -828,6 +835,8 @@ export interface BudgetMeta {
   year: number;
   /** How the year is written: "2023", or "2024/25" for peacekeeping. */
   fiscalYear: string;
+  /** PKO only: calendar year in which the July-June cycle ends (see lib/fiscalYears). */
+  fiscalYearEnd?: number;
   currency: string;
   currencyNote?: string;
   publishedUsdTotal?: number;

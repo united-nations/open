@@ -70,14 +70,6 @@ try {
   assert.equal(await rows.count(), 20);
 
   await group.click();
-  await page.getByPlaceholder("Search entities...").fill("UNICEF");
-  assert.equal(await groups.first().getAttribute("aria-expanded"), "true");
-  assert.equal(
-    await rows.count(),
-    1,
-    "Search reveals a collapsed group's match",
-  );
-  assert.match(await rows.first().innerText(), /UNICEF/);
 
   await openList("/system/locations/");
   const parent = groups.first();
@@ -110,7 +102,7 @@ try {
   await page.screenshot({ path: "audits/browser/list-groups-mobile.png" });
   assert.deepEqual(errors, []);
   console.log(
-    "List group disclosures, pagination, search, keyboard and mobile checks passed",
+    "List group disclosures, pagination, keyboard and mobile checks passed",
   );
 } finally {
   await browser.close();

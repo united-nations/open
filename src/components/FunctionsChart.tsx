@@ -1,8 +1,13 @@
 "use client";
+import { SrcAggregate } from "@/components/sources/Sourced";
+import { partsId } from "@/lib/sources/parts";
+import { cebFrom, functionsAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeading } from "@/components/ContentHeading";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
 import { useCallback, useState } from "react";
-import { useRouter } from "next/navigation";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -12,12 +17,16 @@ import {
   FinancialPanelRankedRow,
   FinancialPanelTotalRow,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import { YearSlider } from "@/components/YearSlider";
+import { YearNotice } from "@/components/YearNotice";
 import { SidebarControls } from "@/components/SidebarControls";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { useDeepLink, clearSidebarHash } from "@/hooks/useDeepLink";
+import {
+  clearSidebarHash,
+  navigateToSidebar,
+  useDeepLink,
+} from "@/hooks/useDeepLink";
 import {
   UN_FUNCTIONS,
   FUNCTION_SERIES,
@@ -25,11 +34,12 @@ import {
   type UnFunctionKey,
 } from "@/lib/functions";
 import { formatBudget } from "@/lib/entities";
+import { useGlobalYear } from "@/lib/globalYear";
+import { PanelYearSelector } from "@/components/PanelYearSelector";
 
 export function FunctionsChart() {
-  const router = useRouter();
   const { data, error } = useFunctionExpenses();
-  const [year, setYear] = useState<number | null>(null);
+  const year = useGlobalYear();
   const [pending, setSelected] = useDeepLink({
     hashPrefix: "function",
     onNavigateAway: (): void => setSelected(null),
@@ -51,12 +61,26 @@ export function FunctionsChart() {
           : "Loading expenditure by function…"}
       </div>
     );
-  const requestedYear = pending
-    ? Number(new URLSearchParams(window.location.search).get("year"))
-    : null;
-  const row =
-    data.data.find((item) => item.year === (year ?? requestedYear)) ??
-    data.data[data.data.length - 1];
+  const row = data.data.find((item) => item.year === year);
+  const sidebar = selected && (
+    <FunctionSidebar
+      key={selected}
+      functionKey={selected}
+      data={data}
+      onClose={close}
+    />
+  );
+  if (!row)
+    return (
+      <>
+        <YearNotice
+          year={year}
+          years={data.meta.years}
+          what="Function expenditure data"
+        />
+        {sidebar}
+      </>
+    );
   return (
     <>
       {row.year < data.meta.classificationStartYear && (
@@ -78,10 +102,7 @@ export function FunctionsChart() {
               label: entity,
               value: amounts[item.key] ?? 0,
               color: item.color,
-              onActivate: () =>
-                router.push(
-                  `/system/organizations/?year=${row.year}#entity=${encodeURIComponent(entity)}`,
-                ),
+              onActivate: () => navigateToSidebar("entity", entity),
             }))
             .filter((leaf) => leaf.value > 0)
             .sort(
@@ -90,6 +111,7 @@ export function FunctionsChart() {
         })).filter((group) => group.leaves.length > 0)}
         showRowLabels
         showLeafValues
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
         plotStyle={{ marginTop: 10 }}
         totalLabel="Total expenditure"
@@ -97,18 +119,23 @@ export function FunctionsChart() {
           {
             key: "total",
             label: "Total expenditure",
-            value: formatBudget(row.total),
+            value: (
+              <SrcAggregate
+                partsId={partsId("ceb-functions", row.year)}
+                from={cebFrom(
+                  "function-expenses",
+                  row.year,
+                  `data[year=${row.year}].total`,
+                )}
+                build={() => functionsAggregate(row)}
+              >
+                {formatBudget(row.total)}
+              </SrcAggregate>
+            ),
           },
         ]}
         formatValue={formatBudget}
         formatAccessibleValue={formatBudget}
-        yearControl={
-          <YearSlider
-            years={data.meta.years}
-            selectedYear={row.year}
-            onChange={setYear}
-          />
-        }
         renderTooltip={({ row: group, leaf }) => (
           <FinancialTooltip
             title={leaf.label}
@@ -118,15 +145,7 @@ export function FunctionsChart() {
           />
         )}
       />
-      {selected && (
-        <FunctionSidebar
-          key={selected}
-          functionKey={selected}
-          initialYear={row.year}
-          data={data}
-          onClose={close}
-        />
-      )}
+      {sidebar}
     </>
   );
 }
@@ -170,23 +189,20 @@ export function FunctionsTrendsChart() {
   );
 }
 
-function FunctionSidebar({
+export function FunctionSidebar({
   functionKey,
-  initialYear,
   data,
   onClose,
 }: {
   functionKey: UnFunctionKey;
-  initialYear: number;
   data: FunctionExpenses;
   onClose: () => void;
 }) {
-  const router = useRouter();
-  const [year, setYear] = useState(initialYear);
+  const year = useGlobalYear();
   const [showAll, setShowAll] = useState(false);
   const definition = UN_FUNCTIONS.find((item) => item.key === functionKey)!;
-  const row = data.data.find((item) => item.year === year)!;
-  const entities = Object.entries(row.entities)
+  const row = data.data.find((item) => item.year === year);
+  const entities = Object.entries(row?.entities ?? {})
     .map(([name, amounts]) => ({ name, amount: amounts[functionKey] ?? 0 }))
     .filter((item) => item.amount !== 0)
     .sort((a, b) => b.amount - a.amount);
@@ -205,57 +221,62 @@ function FunctionSidebar({
         titleId="function-panel-title"
         className="sm:w-full"
         title={<DrawerTitle>{definition.label}</DrawerTitle>}
-        yearSelectorPlacement="header"
-        yearSelector={{
-          years: [...data.meta.years].reverse(),
-          selected: year,
-          onChange: setYear,
-          label: "Select year",
-        }}
         controls={
-          <SidebarControls
-            shareHash={`function=${functionKey}`}
-            onClose={onClose}
-            closeLabel="Close function details"
-          />
+          <>
+            <PanelYearSelector years={data.meta.years} />
+            <SidebarControls
+              shareHash={`function=${functionKey}`}
+              onClose={onClose}
+              closeLabel="Close function details"
+            />
+          </>
         }
       >
         <div className="space-y-6">
           <p className="text-sm">{definition.description}</p>
-          <FinancialPanelTotalRow
-            label="Total expenditure"
-            value={formatBudget(row.functions[functionKey] ?? 0)}
-          />
-          <section className="space-y-3">
-            <FinancialPanelHeading>Expenditure by entity</FinancialPanelHeading>
-            {(showAll ? entities : entities.slice(0, 10)).map((item) => (
-              <FinancialPanelRankedRow
-                key={item.name}
-                label={item.name}
-                value={formatBudget(item.amount)}
-                onClick={() =>
-                  router.push(
-                    `/system/organizations/?year=${year}#entity=${encodeURIComponent(item.name)}`,
-                  )
-                }
-              >
-                <FinancialPanelBar
-                  percent={(Math.max(0, item.amount) / maximum) * 100}
-                  color={definition.color}
-                />
-              </FinancialPanelRankedRow>
-            ))}
-            {entities.length > 10 && (
-              <button
-                className="text-sm text-un-blue hover:underline"
-                onClick={() => setShowAll(!showAll)}
-              >
-                {showAll
-                  ? "Show fewer"
-                  : `Show all ${entities.length} entities`}
-              </button>
-            )}
-          </section>
+          {!row && (
+            <YearNotice
+              year={year}
+              years={data.meta.years}
+              what="Function expenditure data"
+            />
+          )}
+          {row && (
+            <FinancialPanelTotalRow
+              label="Total expenditure"
+              value={formatBudget(row.functions[functionKey] ?? 0)}
+            />
+          )}
+          {row && (
+            <section className="space-y-3">
+              <FinancialPanelHeading>
+                Expenditure by entity
+              </FinancialPanelHeading>
+              {(showAll ? entities : entities.slice(0, 10)).map((item) => (
+                <FinancialPanelRankedRow
+                  key={item.name}
+                  label={item.name}
+                  value={formatBudget(item.amount)}
+                  onClick={() => navigateToSidebar("entity", item.name)}
+                >
+                  <FinancialPanelBar
+                    percent={(Math.max(0, item.amount) / maximum) * 100}
+                    color={definition.color}
+                  />
+                </FinancialPanelRankedRow>
+              ))}
+              {entities.length > 10 && (
+                <button
+                  className="text-sm text-un-blue hover:underline"
+                  onClick={() => setShowAll(!showAll)}
+                >
+                  {showAll
+                    ? "Show fewer"
+                    : `Show all ${entities.length} entities`}
+                </button>
+              )}
+            </section>
+          )}
           <section className="space-y-3">
             <FinancialPanelHeading>Expenditure over time</FinancialPanelHeading>
             <FinancingInstrumentChart

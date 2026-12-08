@@ -12,12 +12,17 @@ import {
   mapBubbleLegendClassName,
 } from "@/components/FinancialBubbleMap";
 import { RankedDetailList } from "@/components/RankedDetailList";
-import { SYSTEM_TREEMAP_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
-import { ChartSearchInput } from "@/components/ui/chart-search-input";
+import {
+  SYSTEM_TREEMAP_HEIGHT_CLASS,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
+import { RegionFilter } from "@/components/RegionFilter";
+import { inRegions, regionOptions } from "@/lib/regions";
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { formatPeople, type PersonnelData } from "@/lib/personnel";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
 
 const staffColor = "#009edb";
 const referenceCount = 1000;
@@ -31,11 +36,10 @@ export function PersonnelMap({
   org,
   controls,
   view,
-  query,
-  onQueryChange,
+  regions,
+  onRegionsChange,
   organizationControl,
   organizationCodes,
-  yearControl,
   onOpen,
 }: {
   data: PersonnelData | null;
@@ -45,16 +49,19 @@ export function PersonnelMap({
   org: string;
   controls: ReactNode;
   view: LocationView;
-  query: string;
-  onQueryChange: (query: string) => void;
+  /** Regions of the duty stations (CEB HR data); empty: all. */
+  regions: string[];
+  onRegionsChange: (regions: string[]) => void;
   organizationControl: ReactNode;
   organizationCodes?: readonly string[];
-  yearControl: ReactNode;
   onOpen: (iso3: string) => void;
 }) {
   const mapHeight = useViewportMapHeight(650);
+  // The panel lives in LocationStaffMap; the URL says which country is open.
+  const [linkKind, linkKey] = usePanelHashValue("personnel")?.split("|") ?? [];
+  const selectedIso3 = linkKind === "duty" ? linkKey : null;
   const emptyHeight = view === "chart" ? SYSTEM_TREEMAP_HEIGHT_CLASS : "h-80";
-  const countries = useMemo(() => {
+  const allCountries = useMemo(() => {
     const grouped = new Map<
       string,
       {
@@ -86,15 +93,12 @@ export function PersonnelMap({
       item.count += row.count;
       grouped.set(row.iso3, item);
     }
-    const term = query.trim().toLocaleLowerCase();
-    return [...grouped.values()]
-      .filter((row) =>
-        `${row.label} ${row.iso3} ${row.region} ${row.subregion}`
-          .toLocaleLowerCase()
-          .includes(term),
-      )
-      .sort((a, b) => b.count - a.count);
-  }, [data, org, query, organizationCodes]);
+    return [...grouped.values()].sort((a, b) => b.count - a.count);
+  }, [data, org, organizationCodes]);
+  const regionChoices = regionOptions(allCountries.map((row) => row.region));
+  const countries = allCountries.filter((row) =>
+    inRegions(regions, row.region),
+  );
   const total = countries.reduce((sum, row) => sum + row.count, 0);
   const unmapped = countries
     .filter((row) => row.lat === null || row.long === null)
@@ -129,35 +133,12 @@ export function PersonnelMap({
         header={
           <ChartHeader
             controls={controls}
-            yearControl={yearControl}
-            search={
-              <div
-                className="w-full sm:w-48"
-                onKeyDown={(event) => {
-                  if (
-                    event.key === "Enter" &&
-                    event.target instanceof HTMLInputElement &&
-                    query.trim() &&
-                    countries.length === 1
-                  ) {
-                    event.preventDefault();
-                    onOpen(countries[0].iso3);
-                  }
-                }}
-              >
-                <ChartSearchInput
-                  value={query}
-                  onChange={onQueryChange}
-                  placeholder="Search countries…"
-                  label="Search countries"
-                  className="sm:w-full"
-                />
-              </div>
-            }
             summaries={[
               {
                 key: "total",
-                label: query.trim() ? "Matching staff" : "Total staff",
+                label: regions.length
+                  ? "Staff in selected regions"
+                  : "Total staff",
                 value: loadError
                   ? "Unavailable"
                   : !data
@@ -172,6 +153,11 @@ export function PersonnelMap({
       >
         <div className="mb-4 flex flex-wrap items-center gap-3">
           {organizationControl}
+          <RegionFilter
+            options={regionChoices}
+            selected={regions}
+            onChange={onRegionsChange}
+          />
         </div>
         {!data || countries.length === 0 ? (
           <div
@@ -233,6 +219,8 @@ export function PersonnelMap({
             })}
             totalLabel="Staff"
             plotClassName={SYSTEM_TREEMAP_HEIGHT_CLASS}
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={selectedIso3}
             showLeafValues
             formatValue={formatPeople}
             formatAccessibleValue={(value) => `${formatPeople(value)} staff`}

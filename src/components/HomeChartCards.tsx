@@ -13,7 +13,7 @@ import { FEATURES } from "@/lib/featureFlags";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
-import Link from "next/link";
+import { YearLink } from "@/components/YearLink";
 import { ArrowRight } from "lucide-react";
 import { LINK_DESCRIPTIONS } from "@/components/SectionLinkCards";
 import { getSystemGroupingStyle } from "@/lib/systemGroupings";
@@ -863,9 +863,9 @@ export async function HomeChartCards({
         const preview = previews[link.href];
         return (
           <li key={link.href} className="flex min-w-0 flex-col">
-            <Link
+            <YearLink
               href={link.href}
-              className="group flex flex-1 flex-row overflow-hidden border border-gray-200 bg-white transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-un-blue"
+              className="group flex flex-1 flex-row overflow-hidden rounded-md border border-gray-200 bg-white shadow-xs transition-[border-color,box-shadow] hover:border-un-blue hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-un-blue"
             >
               {preview && (
                 <div
@@ -896,14 +896,16 @@ export async function HomeChartCards({
                 )}
                 <div className="flex items-start justify-between gap-2">
                   <span
-                    className={`${compact ? "text-base leading-5" : "text-lg"} font-semibold text-gray-900 group-hover:text-un-blue-dark`}
+                    className={`${compact ? "text-base leading-5" : "text-lg"} font-semibold text-gray-900 group-hover:text-un-blue-dark group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4`}
                   >
                     {link.label}
                   </span>
-                  <ArrowRight
-                    className="mt-0.5 size-4 shrink-0 text-gray-400 group-hover:text-un-blue"
+                  <span
+                    className={`flex ${compact ? "size-6" : "size-7"} shrink-0 items-center justify-center rounded-full bg-un-blue/10 text-un-blue-dark transition-colors group-hover:bg-un-blue-dark group-hover:text-white`}
                     aria-hidden="true"
-                  />
+                  >
+                    <ArrowRight className="size-4" />
+                  </span>
                 </div>
                 <span
                   className={`mt-1 ${compact ? "text-xs" : "text-sm leading-5"} text-gray-600`}
@@ -911,7 +913,7 @@ export async function HomeChartCards({
                   {LINK_DESCRIPTIONS[link.href]}
                 </span>
               </div>
-            </Link>
+            </YearLink>
           </li>
         );
       })}

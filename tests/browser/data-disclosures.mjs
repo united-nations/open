@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseEarliestYear,
+  chooseYear,
+  portalUrl,
+  yearSelector,
+} from "./helpers.mjs";
 import { chromium } from "playwright";
 import fs from "fs";
 (async () => {
@@ -25,12 +31,7 @@ import fs from "fs";
     await page.route(glob, (r) =>
       r.fulfill({ status: 503, body: "unavailable" }),
     );
-    const slider = page.getByRole("slider").first();
-    await slider.focus();
-    await slider.press("End");
-    while (Number(await slider.getAttribute("aria-valuenow")) > 2023) {
-      await slider.press("ArrowLeft");
-    }
+    await chooseYear(yearSelector(page), "2023");
     await page.waitForTimeout(1200);
     const body = await page.locator("body").innerText();
     results.push({
@@ -67,9 +68,7 @@ import fs from "fs";
   await page
     .getByRole("radio", { name: "Revenue", exact: true })
     .check({ force: true });
-  const slider = page.getByRole("slider").first();
-  await slider.focus();
-  await slider.press("Home");
+  assert.equal(await chooseEarliestYear(yearSelector(page)), "2011");
   await page.waitForTimeout(600);
   const body = await page.locator("body").innerText();
   results.push({

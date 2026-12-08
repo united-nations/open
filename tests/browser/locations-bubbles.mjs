@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { browserOptions, portalUrl } from "./helpers.mjs";
+import {
+  browserOptions,
+  chooseRegions,
+  portalUrl,
+  selectedYearLabel,
+  yearSelector,
+} from "./helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 try {
@@ -15,10 +21,7 @@ try {
   });
   const map = page.getByTestId("locations-map");
   await map.scrollIntoViewIfNeeded();
-  const year = await page
-    .getByRole("slider")
-    .first()
-    .getAttribute("aria-valuenow");
+  const year = await selectedYearLabel(yearSelector(page));
   const records = JSON.parse(
     fs.readFileSync(`public/data/geographic-expenses-${year}.json`, "utf8"),
   );
@@ -39,7 +42,6 @@ try {
       }),
     "0.28 1.5px",
   );
-  const search = page.getByPlaceholder("Search by country or region...");
   const snapshot = () =>
     map
       .locator("svg circle")
@@ -79,17 +81,28 @@ try {
     );
   }
   await levels.getByRole("button", { name: "Global", exact: true }).click();
-  await search.fill("South Sudan");
+  // The Region filter keeps a subset of circles at their sizes.
+  const filterScope = page.locator("main");
+  await chooseRegions(filterScope, ["Africa"]);
+  await page.waitForTimeout(700);
+  const africa = await snapshot();
+  assert.ok(Object.keys(africa).length < Object.keys(before).length);
+  for (const [position, radius] of Object.entries(africa)) {
+    assert.ok(
+      Math.abs(radius - before[position]) < 0.001,
+      "The Region filter resized a circle",
+    );
+  }
   const southSudan = records.find((row) => row.iso3 === "SSD");
   const allRadius = 12 * Math.sqrt(southSudan.total / 1_000_000_000);
+  // South Sudan's circle (Africa) has the radius of its expenditure.
   const expectRadius = async (expected) => {
     await page.waitForFunction((radius) => {
       const circles = document.querySelectorAll(
         '[data-testid="locations-map"] svg circle',
       );
-      return (
-        circles.length === 1 &&
-        Math.abs(Number(circles[0].getAttribute("r")) - radius) < 0.001
+      return [...circles].some(
+        (circle) => Math.abs(Number(circle.getAttribute("r")) - radius) < 0.001,
       );
     }, expected);
   };
@@ -116,21 +129,22 @@ try {
   await expectRadius(entityRadius);
   await levels.getByRole("button", { name: "Global", exact: true }).click();
   await expectRadius(entityRadius);
-  await search.fill("");
+  await chooseRegions(filterScope, []);
   await page.waitForTimeout(700);
   const entityAll = await snapshot();
-  await search.fill("South Sudan");
+  await chooseRegions(filterScope, ["Africa"]);
   await expectRadius(entityRadius);
-  const entitySingle = await snapshot();
-  for (const [position, radius] of Object.entries(entitySingle)) {
+  await page.waitForTimeout(700);
+  const entityAfrica = await snapshot();
+  for (const [position, radius] of Object.entries(entityAfrica)) {
     assert.ok(
       Math.abs(radius - entityAll[position]) < 0.001,
-      "Search resized an entity circle",
+      "The Region filter resized an entity circle",
     );
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Locations bubbles: Global toggle/search preserve sizes; entity selection enlarges its scale; area follows expenditure",
+    "Locations bubbles: Global toggle and Region filter preserve sizes; entity selection enlarges its scale; area follows expenditure",
   );
 } finally {
   await browser.close();
