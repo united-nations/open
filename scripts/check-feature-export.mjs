@@ -16,7 +16,7 @@ const { FEATURES } = await moduleAt("src/lib/featureFlags.ts");
 const home = fs.readFileSync("out/index.html", "utf8");
 if (variant === "public") {
   assert.match(home, /Launching December 2026/);
-  assert.match(home, /Further Resources/);
+  assert.match(home, /More UN resources/);
   for (const route of ["system", "secretariat", "about"]) {
     assert.ok(!fs.existsSync(`out/${route}`), `Public excludes ${route}`);
     assert.ok(
