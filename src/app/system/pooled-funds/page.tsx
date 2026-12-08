@@ -102,7 +102,11 @@ export default async function PooledFundsPage() {
           )}{" "}
           of all earmarked revenue.
         </p>
-        <CebFundRevenueChart data={overview} />
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="min-w-0">
+            <CebFundRevenueChart data={overview} />
+          </div>
+        </div>
         <p className="max-w-3xl text-sm text-gray-600">
           These figures are revenue of the receiving organizations, not money
           paid into the funds. They include money from the two portfolios above,
