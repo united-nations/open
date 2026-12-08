@@ -1,4 +1,6 @@
 "use client";
+
+import type { ReactNode } from "react";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { pooledFundsAggregate } from "@/lib/sources/pooledSrc";
@@ -29,7 +31,10 @@ export function PooledFundsTreemap({
   onFund,
   plotHeight,
   sharedIds,
+  filterControls,
 }: {
+  /** The measure switch, shown above the treemap toolbar. */
+  filterControls?: ReactNode;
   /** Plot height in pixels; the page scales it so areas compare. */
   plotHeight: number;
   /** Funds that OCHA also reports. Their tiles get a marked border. */
@@ -109,6 +114,7 @@ export function PooledFundsTreemap({
       showRowLabels
       showLeafValues
       plotStyle={{ height: plotHeight }}
+      filterControls={filterControls}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       selectedId={fundLink}
       totalLabel={definition.totalLabel}

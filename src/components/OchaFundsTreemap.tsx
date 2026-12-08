@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
@@ -19,7 +20,10 @@ export function OchaFundsTreemap({
   onFund,
   plotHeight,
   sharedIds,
+  filterControls,
 }: {
+  /** The measure switch, shown above the treemap toolbar. */
+  filterControls?: ReactNode;
   /** Plot height in pixels; the page scales it so areas compare. */
   plotHeight: number;
   /** Funds that the MPTF Office also reports. Their tiles get a marked border. */
@@ -76,6 +80,7 @@ export function OchaFundsTreemap({
       showRowLabels
       showLeafValues
       plotStyle={{ height: plotHeight }}
+      filterControls={filterControls}
       selectedId={fundLink}
       rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
       totalLabel={definition.label}

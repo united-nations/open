@@ -9,25 +9,17 @@ import { PageHeading } from "@/components/PageHeading";
 import { SectionHeading } from "@/components/ContentHeading";
 import { PooledFundsMethodologyLink } from "@/components/Methodology";
 import { PooledFundsView } from "@/components/PooledFundsView";
-import {
-  CebFundRevenueChart,
-  PooledFundsOverlapCharts,
-} from "@/components/PooledFundsContextCharts";
+import { CebFundRevenueChart } from "@/components/PooledFundsContextCharts";
 import { RelatedDataPages } from "@/components/RelatedDataPages";
 import { isRouteEnabled, SYSTEM_POOLED_FUNDS_PATH } from "@/lib/navigation";
-import {
-  CEB_FUND_TYPES,
-  formatPooledAmount,
-  sumPooledAmounts,
-} from "@/lib/pooledFunds";
-import { sumOchaAmounts } from "@/lib/ochaFunds";
+import { formatPooledAmount } from "@/lib/pooledFunds";
 import type { PooledFundsIndex, PooledFundsOverviewData } from "@/types";
 import type { OchaIndex } from "@/types/ocha";
 
 export const metadata: Metadata = {
   title: "UN Pooled Funds",
   description:
-    "Compare the Multi-Partner Trust Fund Office portfolio with OCHA's humanitarian pooled funds, see where they overlap, and how UN organizations report revenue from funds.",
+    "Compare the Multi-Partner Trust Fund Office portfolio with OCHA's humanitarian pooled funds, and see how UN organizations report revenue from funds.",
 };
 
 async function readData<T>(filename: string): Promise<T> {
@@ -49,15 +41,6 @@ function formatDate(iso: string) {
   };
 }
 
-const CEB_EXAMPLES: Record<(typeof CEB_FUND_TYPES)[number]["key"], string> = {
-  interAgencyPooled:
-    "Several UN organizations share one fund. A UN office holds the money, and the fund’s governance decides who gets it. Recipients name only two contributors of this type: the MPTF Office and OCHA. Other UN offices also run such funds.",
-  singleAgencyThematic:
-    "One UN organization collects flexible money for a broad theme and decides itself how to use it, for example UNICEF Humanitarian Action or UNFPA Supplies. Do not confuse these with the Secretariat trust funds.",
-  globalVertical:
-    "Large funds outside the UN for one issue, such as Gavi (vaccines), the Global Fund (AIDS, tuberculosis and malaria), the Global Environment Facility and the Global Partnership for Education. They pay UN organizations to do projects. UNDP and UNICEF receive the most.",
-};
-
 export default async function PooledFundsPage() {
   if (!isRouteEnabled(SYSTEM_POOLED_FUNDS_PATH)) notFound();
   const [mptf, ocha, overview] = await Promise.all([
@@ -65,43 +48,6 @@ export default async function PooledFundsPage() {
     readData<OchaIndex>("ocha-funds.json"),
     readData<PooledFundsOverviewData>("pooled-funds-overview.json"),
   ]);
-  const sharedIds = Object.entries(overview.meta.sharedFunds);
-  // Funds without an annual row add nothing; a reported blank stays unknown.
-  const overlapRows = [...new Set([...mptf.meta.years, ...ocha.meta.years])]
-    .sort((a, b) => a - b)
-    .map((year) => {
-      const m = mptf.annual.find((row) => row.year === year);
-      const o = ocha.annual.find((row) => row.year === year);
-      const pairs = sharedIds.map(([mptfId, ochaId]) => ({
-        mptf: m?.funds[mptfId] ? m.funds[mptfId].deposits : undefined,
-        ocha: o?.funds[ochaId] ? o.funds[ochaId].paid : undefined,
-      }));
-      const mptfValues = pairs
-        .map((pair) => pair.mptf)
-        .filter((value) => value !== undefined);
-      return {
-        year,
-        mptfDeposits: m ? m.totals.deposits : null,
-        mptfShared: m
-          ? mptfValues.length
-            ? sumPooledAmounts(mptfValues)
-            : 0
-          : null,
-        ochaPaid: o ? o.totals.paid : null,
-        ochaShared: o
-          ? (sumOchaAmounts(pairs.map((pair) => pair.ocha)) ?? 0)
-          : null,
-        // Per fund, the smaller amount is money that both sources report.
-        bothShared:
-          m && o
-            ? pairs.reduce(
-                (sum, pair) =>
-                  sum + Math.max(Math.min(pair.mptf ?? 0, pair.ocha ?? 0), 0),
-                0,
-              )
-            : null,
-      };
-    });
   const cebLatest = overview.ceb.at(-1);
   if (!cebLatest) throw new Error("Pooled funds overview has no CEB years");
   const mptfUpdated = formatDate(mptf.meta.snapshotAt);
@@ -139,29 +85,6 @@ export default async function PooledFundsPage() {
         <PooledFundsView sharedFunds={overview.meta.sharedFunds} />
       </PageBody>
       <PageBody className="space-y-4">
-        <SectionHeading id="overlap" anchor="overlap">
-          Where the two portfolios overlap
-        </SectionHeading>
-        <p className="max-w-3xl">
-          Until 2023, the MPTF Office administered six of OCHA’s country-based
-          pooled funds: Afghanistan, Central African Republic, Democratic
-          Republic of the Congo, Somalia, South Sudan and Sudan. From 2019 to
-          2022, both sources report almost the same money paid into these funds.
-          In 2023, OCHA took over their administration. After that, the MPTF
-          Office reports only a small part of this money. We found no other fund
-          in both sources.
-        </p>
-        <PooledFundsOverlapCharts rows={overlapRows} />
-        <p className="max-w-3xl text-sm text-gray-600">
-          Each chart shows the amounts of its own source, on one scale. The grey
-          part is money that both sources report, so do not add the two bars.
-          From 2023, OCHA reports most money for the six funds alone. The MPTF
-          Office counts a deposit in the year it arrives; OCHA counts a
-          contribution in its fiscal year. OCHA data starts in 2019. Transfers
-          and allocations of the six funds do not match year by year.
-        </p>
-      </PageBody>
-      <PageBody className="space-y-4">
         <SectionHeading id="ceb-fund-revenue" anchor="ceb-fund-revenue">
           How UN organizations report money from funds
         </SectionHeading>
@@ -179,18 +102,6 @@ export default async function PooledFundsPage() {
           )}{" "}
           of all earmarked revenue.
         </p>
-        <dl className="grid max-w-5xl gap-4 text-sm md:grid-cols-3">
-          {CEB_FUND_TYPES.map((type) => (
-            <div
-              key={type.key}
-              className="border-l-4 pl-3"
-              style={{ borderColor: type.color }}
-            >
-              <dt className="font-semibold text-gray-900">{type.label}</dt>
-              <dd className="mt-1 text-gray-700">{CEB_EXAMPLES[type.key]}</dd>
-            </div>
-          ))}
-        </dl>
         <CebFundRevenueChart data={overview} />
         <p className="max-w-3xl text-sm text-gray-600">
           These figures are revenue of the receiving organizations, not money

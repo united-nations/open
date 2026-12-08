@@ -19,18 +19,14 @@ import {
   navigateToSidebar,
 } from "@/hooks/useDeepLink";
 import { useGlobalYear } from "@/lib/globalYear";
+import { POOLED_FUND_METRICS } from "@/lib/pooledFunds";
+import { OCHA_METRICS } from "@/lib/ochaFunds";
 import {
-  formatPooledAmount,
-  POOLED_FUND_METRICS,
-  sumPooledAmounts,
-} from "@/lib/pooledFunds";
-import { OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
-import {
-  POOLED_FUNDS_FLOWS,
   proportionalPlotHeights,
   SHARED_FUND_COLOR,
-  type PooledFundsFlow,
 } from "@/lib/pooledFundsOverlap";
+import type { PooledFundMetric } from "@/types";
+import type { OchaMetric } from "@/types/ocha";
 
 /** Tallest treemap plot; the other one is scaled to it when measures compare. */
 const MAX_PLOT_HEIGHT = 520;
@@ -52,7 +48,8 @@ function useWideLayout() {
 
 /**
  * One portfolio. On wide screens the two columns share three grid rows
- * (introduction, treemap, trends), so the two trend charts line up.
+ * (introduction, treemap, trends). In the trend row the chart sits at the
+ * bottom of its cell, so the two plots line up whatever the legend height.
  */
 function Column({
   heading,
@@ -72,7 +69,7 @@ function Column({
         <p className="text-sm text-gray-600">{description}</p>
       </div>
       <div className="min-w-0 space-y-3">{treemap}</div>
-      <div className="min-w-0 space-y-3">{trends}</div>
+      <div className="flex min-w-0 flex-col gap-3">{trends}</div>
     </section>
   );
 }
@@ -87,7 +84,8 @@ export function PooledFundsView({
   const ocha = useOchaFunds();
   const year = useGlobalYear();
   const wide = useWideLayout();
-  const [flow, setFlow] = useState<PooledFundsFlow>("in");
+  const [mptfMetric, setMptfMetric] = useState<PooledFundMetric>("deposits");
+  const [ochaMetric, setOchaMetric] = useState<OchaMetric>("paid");
   const [typology, setTypology] = useState("all");
   const [fundType, setFundType] = useState("all");
   const [mptfFund, setMptfFund] = useDeepLink({
@@ -108,10 +106,9 @@ export function PooledFundsView({
     );
   const mptfData = mptf.value;
   const ochaData = ocha.value;
-  const definition = POOLED_FUNDS_FLOWS[flow];
-  const mptfMetric = definition.mptf;
-  const ochaMetric = definition.ocha;
-  const comparable = definition.comparable;
+  // Deposits and paid contributions are both paid cash without pledges, so
+  // only this pair shares a scale. Other pairs do not compare year by year.
+  const comparable = mptfMetric === "deposits" && ochaMetric === "paid";
   const mptfAnnual = mptfData.annual.find((row) => row.year === year);
   const ochaAnnual = ochaData.annual.find((row) => row.year === year);
   if (mptfData.meta.years.includes(year) && !mptfAnnual)
@@ -122,28 +119,23 @@ export function PooledFundsView({
     ...new Set([...mptfData.meta.years, ...ochaData.meta.years]),
   ].sort((a, b) => a - b);
 
-  // A fund counts as shared in a year only when both sources report it then.
-  const sharedMptf = new Set(
-    Object.entries(sharedFunds)
-      .filter(
-        ([mptfId, ochaId]) =>
-          (mptfAnnual?.funds[mptfId]?.[mptfMetric] ?? 0) > 0 &&
-          (ochaAnnual?.funds[ochaId]?.[ochaMetric] ?? 0) > 0,
+  // A fund is marked shared in a year only when both sources report money
+  // paid into it in that year.
+  const sharedMptf = comparable
+    ? new Set(
+        Object.entries(sharedFunds)
+          .filter(
+            ([mptfId, ochaId]) =>
+              (mptfAnnual?.funds[mptfId]?.deposits ?? 0) > 0 &&
+              (ochaAnnual?.funds[ochaId]?.paid ?? 0) > 0,
+          )
+          .map(([mptfId]) => mptfId),
       )
-      .map(([mptfId]) => mptfId),
-  );
+    : new Set<string>();
   const sharedOcha = new Set(
     [...sharedMptf].map((mptfId) => sharedFunds[mptfId]),
   );
-  const markShared = flow === "in";
-  const sharedMptfAmount = sumPooledAmounts(
-    [...sharedMptf].map((id) => mptfAnnual?.funds[id]?.[mptfMetric] ?? null),
-  );
-  const sharedOchaAmount = sumOchaAmounts(
-    [...sharedOcha].map((id) => ochaAnnual?.funds[id]?.[ochaMetric]),
-  );
 
-  // Tile areas compare only for money in, where both sides count paid cash.
   const positive = (values: (number | null | undefined)[]) =>
     values.reduce<number>((sum, value) => sum + Math.max(value ?? 0, 0), 0);
   // The treemap filters apply here too, so filtered tiles keep the scale.
@@ -176,7 +168,6 @@ export function PooledFundsView({
         })
       : [maxHeight, maxHeight];
 
-  // Trend charts share the y-axis only when the measures compare.
   // Positive sums bound the stacked bars, also when one fund is unreported.
   const trendMax = comparable
     ? Math.max(
@@ -189,78 +180,51 @@ export function PooledFundsView({
       )
     : undefined;
 
+  const scaleNote = comparable
+    ? "Deposits and paid contributions are both cash paid in, so the two treemaps and the two trend charts use the same scale. Compare tile sizes, not plot heights."
+    : "These measures do not compare year by year, so each chart has its own scale.";
+
   return (
     <>
-      <div className="mb-10 flex max-w-3xl flex-col gap-3">
-        <SegmentedControl
-          label="Pooled fund flow"
-          value={flow}
-          onValueChange={(value) => setFlow(value as PooledFundsFlow)}
-          options={Object.entries(POOLED_FUNDS_FLOWS).map(([value, item]) => ({
-            value,
-            label: item.label,
-          }))}
-        />
-        <p className="text-sm text-gray-700">{definition.description}</p>
-        <p className="text-sm text-gray-700">
-          {comparable ? (
-            <>
-              Compare tile sizes between the two treemaps: they use the same
-              scale. The plot heights differ also because of the row labels. The
-              two trend charts share one axis.
-            </>
-          ) : (
-            <>Each treemap and trend chart has its own scale.</>
-          )}{" "}
-          <strong className="font-semibold">
-            Do not add the two portfolios together.
-          </strong>{" "}
-          {markShared && sharedMptfAmount != null && sharedMptfAmount > 0 && (
-            <>
-              Tiles with a{" "}
-              <span
-                className="inline-block size-3 border-[3px] align-[-1px]"
-                style={{ borderColor: SHARED_FUND_COLOR }}
-                aria-hidden="true"
-              />{" "}
-              dark outline are funds that both sources report. In {year}, the
-              MPTF Office reports {formatPooledAmount(sharedMptfAmount)} for
-              them and OCHA reports {formatPooledAmount(sharedOchaAmount)}.
-            </>
-          )}
-        </p>
-      </div>
       <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2 lg:gap-y-6">
         <Column
           heading="Multi-Partner Trust Fund Office"
           description="Multi-partner trust funds and joint programmes that UNDP’s MPTF Office administers for the UN System."
           treemap={
-            <>
-              <ChartHeading as="h3">
-                {POOLED_FUND_METRICS[mptfMetric].shortLabel} by fund, {year}
-              </ChartHeading>
-              {mptfAnnual ? (
-                <PooledFundsTreemap
-                  data={mptfData}
-                  annual={mptfAnnual}
-                  metric={mptfMetric}
-                  typology={typology}
-                  onTypology={setTypology}
-                  onFund={(id) => navigateToSidebar("mptf-fund", id)}
-                  plotHeight={mptfHeight}
-                  sharedIds={markShared ? sharedMptf : new Set()}
-                />
-              ) : (
-                <YearNotice
-                  year={year}
-                  years={mptfData.meta.years}
-                  what="Multi-Partner Trust Fund Office data"
-                />
-              )}
-              <p className="text-sm text-gray-600">
-                {POOLED_FUND_METRICS[mptfMetric].note}
-              </p>
-            </>
+            mptfAnnual ? (
+              <PooledFundsTreemap
+                data={mptfData}
+                annual={mptfAnnual}
+                metric={mptfMetric}
+                typology={typology}
+                onTypology={setTypology}
+                onFund={(id) => navigateToSidebar("mptf-fund", id)}
+                plotHeight={mptfHeight}
+                sharedIds={sharedMptf}
+                filterControls={
+                  <SegmentedControl
+                    label="MPTF Office measure"
+                    value={mptfMetric}
+                    onValueChange={(value) =>
+                      setMptfMetric(value as PooledFundMetric)
+                    }
+                    options={Object.entries(POOLED_FUND_METRICS).map(
+                      ([value, item]) => ({
+                        value,
+                        label: item.shortLabel,
+                        description: `${item.note} ${scaleNote}`,
+                      }),
+                    )}
+                  />
+                }
+              />
+            ) : (
+              <YearNotice
+                year={year}
+                years={mptfData.meta.years}
+                what="Multi-Partner Trust Fund Office data"
+              />
+            )
           }
           trends={
             <>
@@ -268,12 +232,14 @@ export function PooledFundsView({
                 {POOLED_FUND_METRICS[mptfMetric].shortLabel} by fund category
                 over time
               </ChartHeading>
-              <PooledFundsTrendsChart
-                data={mptfData}
-                metric={mptfMetric}
-                years={years}
-                yAxisMax={trendMax}
-              />
+              <div className="mt-auto">
+                <PooledFundsTrendsChart
+                  data={mptfData}
+                  metric={mptfMetric}
+                  years={years}
+                  yAxisMax={trendMax}
+                />
+              </div>
             </>
           }
         />
@@ -281,48 +247,73 @@ export function PooledFundsView({
           heading="OCHA humanitarian pooled funds"
           description="The Central Emergency Response Fund (CERF) and the country-based and regional pooled funds that OCHA manages."
           treemap={
-            <>
-              <ChartHeading as="h3">
-                {OCHA_METRICS[ochaMetric].label} by fund, {year}
-              </ChartHeading>
-              {ochaAnnual ? (
-                <OchaFundsTreemap
-                  data={ochaData}
-                  annual={ochaAnnual}
-                  metric={ochaMetric}
-                  fundType={fundType}
-                  onFundType={setFundType}
-                  onFund={(id) => navigateToSidebar("ocha-fund", id)}
-                  plotHeight={ochaHeight}
-                  sharedIds={markShared ? sharedOcha : new Set()}
-                />
-              ) : (
-                <YearNotice
-                  year={year}
-                  years={ochaData.meta.years}
-                  what="OCHA pooled fund data"
-                />
-              )}
-              <p className="text-sm text-gray-600">
-                {OCHA_METRICS[ochaMetric].note}
-              </p>
-            </>
+            ochaAnnual ? (
+              <OchaFundsTreemap
+                data={ochaData}
+                annual={ochaAnnual}
+                metric={ochaMetric}
+                fundType={fundType}
+                onFundType={setFundType}
+                onFund={(id) => navigateToSidebar("ocha-fund", id)}
+                plotHeight={ochaHeight}
+                sharedIds={sharedOcha}
+                filterControls={
+                  <SegmentedControl
+                    label="OCHA measure"
+                    value={ochaMetric}
+                    onValueChange={(value) =>
+                      setOchaMetric(value as OchaMetric)
+                    }
+                    options={Object.entries(OCHA_METRICS).map(
+                      ([value, item]) => ({
+                        value,
+                        label: item.label,
+                        description: `${item.note} ${scaleNote}`,
+                      }),
+                    )}
+                  />
+                }
+              />
+            ) : (
+              <YearNotice
+                year={year}
+                years={ochaData.meta.years}
+                what="OCHA pooled fund data"
+              />
+            )
           }
           trends={
             <>
               <ChartHeading as="h3">
                 {OCHA_METRICS[ochaMetric].label} by fund type over time
               </ChartHeading>
-              <OchaFundsTrendsChart
-                data={ochaData}
-                metric={ochaMetric}
-                years={years}
-                yAxisMax={trendMax}
-              />
+              <div className="mt-auto">
+                <OchaFundsTrendsChart
+                  data={ochaData}
+                  metric={ochaMetric}
+                  years={years}
+                  yAxisMax={trendMax}
+                />
+              </div>
             </>
           }
         />
       </div>
+      <p className="mt-6 text-sm text-gray-600">
+        Do not add the two portfolios together.
+        {sharedMptf.size > 0 && (
+          <>
+            {" "}
+            Tiles with a{" "}
+            <span
+              className="inline-block size-3 border-[3px] align-[-1px]"
+              style={{ borderColor: SHARED_FUND_COLOR }}
+              aria-hidden="true"
+            />{" "}
+            dark outline are funds that both sources report.
+          </>
+        )}
+      </p>
       {mptfFund && mptfData.funds[mptfFund] && (
         <PooledFundsSidebar
           key={`mptf:${mptfFund}`}
