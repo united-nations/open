@@ -37,6 +37,7 @@ FUND_NAMES = {
     "CAR": "Central African Republic", "DRC": "Democratic Republic of the Congo",
     "oPt": "occupied Palestinian territory", "Republic of the Sudan": "Sudan",
     "Syrian Arab Republic": "Syria",
+    "Syria Cross border": "Syria Cross-border",
     "Burkina Faso (RhPF-WCA)": "Burkina Faso", "Mali (RhPF-WCA)": "Mali",
     "Niger (RhPF-WCA)": "Niger", "Chad (RhPF-WCA)": "Chad (RhPF)",
     "Colombia (RhPF-LAC)": "Colombia (RhPF)", "Haiti (RhPF-LAC)": "Haiti (RhPF)",
