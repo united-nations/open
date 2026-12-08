@@ -22,11 +22,11 @@ status: current
 ---
 Each page measures extrabudgetary money (the Secretariat’s money outside its regular and peacekeeping budgets, mostly voluntary) at a different step. For 2024:
 
-- **Accounts, $3.2bn** (UN System pages): revenue that the Secretariat recorded in the year.
-- **Trust fund accounts, $3.4bn** (Extrabudgetary page): expenditure of the Secretariat’s trust funds, from their audited schedules.
-- **Expenditure, $4.9bn** (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre.
-- **Budget report, $9.2bn** (Programme budget page): the budget document’s figure, which also includes $6.27bn for UNHCR, UNRWA and UN-Women.
+- **Accounts, {{bridge.2024.xb.accounts}}** (UN System pages): revenue that the Secretariat recorded in the year.
+- **Trust fund accounts, {{bridge.2024.xb.trust-funds}}** (Extrabudgetary page): expenditure of the Secretariat’s trust funds, from their audited schedules.
+- **Expenditure, {{bridge.2024.xb.expenditure}}** (Secretariat overview): the same trust funds plus UNEP, UNODC, UN-Habitat and the International Trade Centre.
+- **Budget report, {{ppb.2024.extrabudgetary}}** (Programme budget page): the budget document’s figure, which also includes {{ppb.2024.xb.grant-entities}} for UNHCR, UNRWA and UN-Women.
 
 <!-- more -->
 
-The four entities add $1.55bn in the overview: UNEP $808m, UNODC $448m, UN-Habitat $173m and the International Trade Centre $125m. The International Trade Centre amount is its 2024 expenditure as the budget document reports it in Swiss francs, converted at the budget exchange rate. The budget document’s figure does not include the Central Emergency Response Fund and the pooled funds.
+The four entities add {{overview.2024.xb.separate}} in the overview: UNEP {{overview.2024.xb.unep}}, UNODC {{overview.2024.xb.unodc}}, UN-Habitat {{overview.2024.xb.un-habitat}} and the International Trade Centre {{overview.2024.xb.itc}}. The International Trade Centre amount is its 2024 expenditure as the budget document reports it in Swiss francs, converted at the budget exchange rate. The budget document’s figure does not include the Central Emergency Response Fund and the pooled funds.

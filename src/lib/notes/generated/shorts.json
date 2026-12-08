@@ -20,7 +20,7 @@
   "budget-stages": {
     "kind": "faq",
     "short": "Proposed is what the Secretary-General asks for, approved is what the General Assembly agrees, and expenditure is what was used.",
-    "question": "What do “proposed”, “approved” and “expenditure” mean in the budget figures?",
+    "question": "What do “proposed”, “approved” and “expenditure” mean in the Secretariat budget figures?",
     "group": "which-number",
     "rank": 4,
     "charts": ["programme-budget", "peacekeeping-budget"]
@@ -148,7 +148,7 @@
   "functions-and-overhead": {
     "kind": "faq",
     "short": "The functions group expenditure into humanitarian assistance, development, peace operations, and global agenda and specialized assistance; enabling functions are not yet shown.",
-    "question": "What do the functions mean, and is there an overhead figure?",
+    "question": "What do the UN System functions mean, and is there an overhead figure?",
     "group": "money-terms",
     "rank": 4,
     "charts": ["functions-chart"]
@@ -202,7 +202,7 @@
   "location-country-figure": {
     "kind": "faq",
     "short": "It shows expenditure that UN System organizations reported for work in or for that country; the Contributors page shows what a government gives.",
-    "question": "Does a country figure show money used in that country or money given by it?",
+    "question": "On the Locations page, does a country’s figure show money used there or money that the country gives?",
     "group": "which-number",
     "rank": 5,
     "charts": ["locations-map"]
@@ -210,7 +210,7 @@
   "location-totals": {
     "kind": "faq",
     "short": "Organizations report part of their expenditure for regions or for global work, and this site does not divide those amounts among countries.",
-    "question": "Why do the country figures not add up to the total?",
+    "question": "Why do the country figures on the Locations page not add up to the UN System total?",
     "group": "which-number",
     "rank": 6,
     "charts": ["locations-map"]
@@ -304,8 +304,8 @@
   },
   "secretariat-two-tiles": {
     "kind": "faq",
-    "short": "As two tiles, “UN Secretariat” and “Peacekeeping Operations”, because the shared UN financial statistics report the Secretariat in two parts.",
-    "question": "How does the Organizations chart show the UN Secretariat?",
+    "short": "Its UN Secretariat group has three tiles, including Peacekeeping Operations and the UN Office on Drugs and Crime, because the shared UN financial statistics report them separately.",
+    "question": "How does the UN System Organizations chart show the UN Secretariat?",
     "group": "who-is-counted",
     "rank": 7,
     "charts": ["entities-treemap"]
@@ -352,7 +352,7 @@
   "unep-habitat-unodc-itc": {
     "kind": "faq",
     "short": "They have their own financial statements, so the UN System pages show them apart from the Secretariat, and the Secretariat pages include them.",
-    "question": "Why do some Secretariat units appear as separate organizations?",
+    "question": "Why do some Secretariat units appear as separate organizations in the UN System figures?",
     "group": "who-is-counted",
     "rank": 3,
     "charts": ["entities-treemap", "secretariat-overview", "trust-funds"]
@@ -373,7 +373,7 @@
   "who-pays-not-paid": {
     "kind": "faq",
     "short": "The honour roll lists the Member States that have paid this year’s regular-budget assessment in full, with the date of payment.",
-    "question": "What does the honour roll show?",
+    "question": "What does the regular-budget honour roll show?",
     "group": "payments",
     "rank": 2,
     "charts": ["rb-contributors"]
@@ -381,7 +381,7 @@
   "world-bank-imf-excluded": {
     "kind": "faq",
     "short": "They belong to the UN System, but the shared UN financial statistics leave them out because, as financial institutions, their data is not comparable with that of other UN organizations.",
-    "question": "Where are the World Bank Group and the IMF?",
+    "question": "Why are the World Bank Group and the IMF not in the UN System figures?",
     "group": "who-is-counted",
     "rank": 6,
     "charts": ["entities-treemap"]

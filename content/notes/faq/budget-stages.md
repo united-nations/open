@@ -4,7 +4,7 @@ kind: faq
 audience: public
 group: which-number
 rank: 4
-question: "What do “proposed”, “approved” and “expenditure” mean in the budget figures?"
+question: "What do “proposed”, “approved” and “expenditure” mean in the Secretariat budget figures?"
 datasets: [ppb, pk-budget]
 charts: [programme-budget, peacekeeping-budget]
 aliases: [proposed, approved, expenditure, budget document, A/80/6, budget cycle]

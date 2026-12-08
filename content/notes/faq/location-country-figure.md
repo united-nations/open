@@ -4,7 +4,7 @@ kind: faq
 audience: public
 group: which-number
 rank: 5
-question: "Does a country figure show money used in that country or money given by it?"
+question: "On the Locations page, does a country’s figure show money used there or money that the country gives?"
 datasets: [ceb-finance]
 charts: [locations-map]
 aliases: [country, location, programme country, where money goes, contributions by country]

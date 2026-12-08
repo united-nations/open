@@ -56,92 +56,84 @@ function SourceLinks({ sources }: { sources: readonly BridgeSource[] }) {
   );
 }
 
-/** Each step with the running total before and after it. */
-const ROWS = bridge.steps.map((step, index) => {
-  const from =
-    bridge.start.amount +
-    bridge.steps.slice(0, index).reduce((sum, item) => sum + item.amount, 0);
-  return { ...step, from, to: from + step.amount };
-});
-
 const GRID =
   "grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_4.5rem] items-center gap-3";
 
-/**
- * The parts of the unexplained step. On the main scale they are about one
- * pixel wide, so they get their own scale, and the text says so.
- */
-function UnexplainedParts({ parts }: { parts: readonly Part[] }) {
-  const gross = parts.reduce((sum, part) => sum + Math.abs(part.amount), 0);
-  const largest = Math.max(...parts.map((part) => Math.abs(part.amount)));
+/** Accounts minus Expenditure: what the steps must explain. */
+const GAP = bridge.end.amount - bridge.start.amount;
+const STEP_SUM = bridge.steps.reduce((sum, step) => sum + step.amount, 0);
+if (Math.abs(STEP_SUM - GAP) > 0.1)
+  throw new Error(
+    `${BRIDGE_FILE}: the steps add to ${STEP_SUM}, but the gap is ${GAP}`,
+  );
+
+function partsText(parts: readonly Part[]) {
+  return parts
+    .map((part) => `${part.label} ${formatMillion(part.amount, true)}`)
+    .join("; ");
+}
+
+/** A bar for a signed amount on a scale with zero in the middle. */
+function SignedBar({
+  amount,
+  largest,
+  explained,
+}: {
+  amount: number;
+  largest: number;
+  explained: boolean;
+}) {
+  const width = (Math.abs(amount) / largest) * 50;
   return (
-    <div className="mt-2 rounded-sm border border-dashed border-gray-500 p-2">
-      <p className="text-xs text-gray-700">
-        Not explained, gross:{" "}
-        <Src
-          kind="data"
-          from={`${BRIDGE_FILE} steps[id=not-explained].parts (sum of absolute amounts)`}
-          className="font-medium tabular-nums"
-        >
-          {formatMillion(gross)}
-        </Src>
-        . Bars in this box use their own scale: the longest is{" "}
-        {formatMillion(largest)}.
-      </p>
-      <ul className="mt-2 space-y-1">
-        {parts.map((part) => (
-          <li key={part.label} className={`${GRID} text-xs`}>
-            <span className="text-gray-700">{part.label}</span>
-            <span aria-hidden="true" className="relative h-2">
-              <span
-                className="absolute top-0 h-2 rounded-sm border border-dashed border-gray-600"
-                style={{
-                  // Zero is in the middle: negative parts go left.
-                  left: `${part.amount < 0 ? 50 - (Math.abs(part.amount) / largest) * 50 : 50}%`,
-                  width: `${(Math.abs(part.amount) / largest) * 50}%`,
-                }}
-              />
-            </span>
-            <Src
-              kind="data"
-              from={`${BRIDGE_FILE} steps[id=not-explained].parts[${part.label}]`}
-              className="text-end text-gray-800 tabular-nums"
-            >
-              {formatMillion(part.amount, true)}
-            </Src>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <span aria-hidden="true" className="relative h-3">
+      <span className="absolute top-0 left-1/2 h-3 w-px bg-gray-400" />
+      <span
+        className={`absolute top-0 h-3 rounded-sm ${
+          explained
+            ? amount < 0
+              ? "bg-gray-500"
+              : "bg-gray-400"
+            : "border border-dashed border-gray-600"
+        }`}
+        style={{
+          left: `${amount < 0 ? 50 - width : 50}%`,
+          // One pixel at least, so that a very small step is still there.
+          width: `max(1px, ${width}%)`,
+        }}
+      />
+    </span>
   );
 }
 
 /**
- * "How this compares": the 2024 bridge from the CEB Accounts of the
- * Secretariat to the Expenditure total of the Secretariat overview. It is the
- * `secretariat-bridge` embed of the FAQ "secretariat-three-totals".
+ * "How this compares": the 2024 gap between the CEB Accounts of the
+ * Secretariat and the Expenditure total of the Secretariat overview, and the
+ * steps that explain it. It is the `secretariat-bridge` embed of the FAQ
+ * "secretariat-three-totals".
  *
- * Bars use one scale from zero, so the steps look as small as they are. The
- * dashed style means "not explained yet" and is used for nothing else.
+ * All step bars use one scale, so the unexplained remainder looks as small
+ * as it is. The dashed style means "not explained yet" and is used for
+ * nothing else.
  */
 export default function SecretariatFigureBridge() {
-  const { start, end, extrabudgetary, year, unit } = bridge;
-  const max = Math.max(start.amount, end.amount);
-  const scale = (amount: number) => `${(amount / max) * 100}%`;
+  const { start, end, year, unit } = bridge;
+  const totalMax = Math.max(start.amount, end.amount);
+  const stepMax = Math.max(
+    ...bridge.steps.map((step) => Math.abs(step.amount)),
+  );
 
   return (
     <section
       aria-labelledby="secretariat-bridge-title"
-      className="mt-3 space-y-3 text-sm"
+      className="mt-3 space-y-4 text-sm"
     >
       <div>
         <h4 id="secretariat-bridge-title" className="font-medium text-gray-900">
-          How this compares: {year}
+          Accounts and Expenditure, {year}
         </h4>
         <p className="text-gray-600">
-          From the Accounts (CEB) to Expenditure (Secretariat overview). {unit}.
-          The bridge is for {year} only, the latest year with all inputs.
-          Peacekeeping is the fiscal year {fiscalYearFromEnd(year).label}.
+          {unit}. For {year} only, the latest year with all inputs. Peacekeeping
+          is the fiscal year {fiscalYearFromEnd(year).label}.
         </p>
       </div>
 
@@ -155,14 +147,13 @@ export default function SecretariatFigureBridge() {
                   (part) =>
                     `${part.label} ${formatMillion(part.amount, false, 2)}`,
                 )
-                .join(" + ")}{" "}
-              = {formatMillion(start.amount, false, 2)}, shown rounded.
+                .join(" + ")}
             </span>
           </span>
           <span aria-hidden="true" className="h-3">
             <span
               className="block h-3 rounded-sm bg-gray-500"
-              style={{ width: scale(start.amount) }}
+              style={{ width: `${(start.amount / totalMax) * 100}%` }}
             />
           </span>
           <Src
@@ -173,52 +164,7 @@ export default function SecretariatFigureBridge() {
             {formatMillion(start.amount)}
           </Src>
         </li>
-        {ROWS.map((step) => (
-          <li key={step.id}>
-            <div className={GRID}>
-              <span>
-                <span
-                  className={
-                    step.explained
-                      ? "text-gray-900"
-                      : "font-medium text-gray-900"
-                  }
-                >
-                  {step.label}
-                </span>
-                <span className="block text-xs text-gray-600">
-                  {step.detail} <SourceLinks sources={step.sources} />
-                </span>
-              </span>
-              <span aria-hidden="true" className="relative h-3">
-                <span
-                  className={`absolute top-0 h-3 rounded-sm ${
-                    step.explained
-                      ? step.amount < 0
-                        ? "border border-gray-600"
-                        : "bg-gray-400"
-                      : "border border-dashed border-gray-600"
-                  }`}
-                  style={{
-                    left: scale(Math.min(step.from, step.to)),
-                    width: `max(2px, ${scale(Math.abs(step.amount))})`,
-                  }}
-                />
-              </span>
-              <Src
-                kind="data"
-                from={`${BRIDGE_FILE} steps[id=${step.id}].amount · ${step.sources.map(sourceText).join("; ")}`}
-                className="text-end text-gray-800 tabular-nums"
-              >
-                {formatMillion(step.amount, true)}
-              </Src>
-            </div>
-            {"parts" in step && step.parts && (
-              <UnexplainedParts parts={step.parts} />
-            )}
-          </li>
-        ))}
-        <li className={`${GRID} border-t border-gray-300 pt-2`}>
+        <li className={GRID}>
           <span>
             <span className="font-medium text-gray-900">{end.label}</span>
             <span className="block text-xs text-gray-600">{end.detail}</span>
@@ -226,7 +172,7 @@ export default function SecretariatFigureBridge() {
           <span aria-hidden="true" className="h-3">
             <span
               className="block h-3 rounded-sm bg-gray-700"
-              style={{ width: scale(end.amount) }}
+              style={{ width: `${(end.amount / totalMax) * 100}%` }}
             />
           </span>
           <Src
@@ -237,38 +183,68 @@ export default function SecretariatFigureBridge() {
             {formatMillion(end.amount)}
           </Src>
         </li>
+        <li className={`${GRID} border-t border-gray-300 pt-2`}>
+          <span className="font-medium text-gray-900">
+            Gap: Expenditure less Accounts
+          </span>
+          <span />
+          <span className="text-end font-medium text-gray-900 tabular-nums">
+            {formatMillion(GAP, true)}
+          </span>
+        </li>
       </ol>
-      <p className="text-xs text-gray-600">
-        Filled bars add to the total; outlined bars take away from it. Dashed
-        bars are differences that are not explained yet.
-      </p>
 
       <div>
-        <h4 className="font-medium text-gray-900">{extrabudgetary.label}</h4>
-        <dl className="mt-1 space-y-1">
-          {extrabudgetary.rows.map((row) => (
-            <div
-              key={row.label}
-              className="grid grid-cols-[minmax(0,1fr)_4.5rem] gap-3"
-            >
-              <dt>
-                <span className="text-gray-900">{row.label}</span>
-                <span className="block text-xs text-gray-600">
-                  {row.detail}
-                </span>
-              </dt>
-              <dd className="text-end text-gray-800 tabular-nums">
-                <Src
-                  kind="data"
-                  from={`${BRIDGE_FILE} extrabudgetary.rows[${row.label}] ← ${row.from}`}
-                >
-                  {formatMillion(row.amount)}
-                </Src>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <h4 className="font-medium text-gray-900">What explains the gap</h4>
+        <p className="text-xs text-gray-600">
+          Bars to the right add to the Accounts; bars to the left take away from
+          them. All bars use one scale. The dashed bar is the part that is not
+          explained yet.
+        </p>
       </div>
+      <ol className="space-y-2">
+        {bridge.steps.map((step) => (
+          <li key={step.id} className={GRID}>
+            <span>
+              <span
+                className={
+                  step.explained ? "text-gray-900" : "font-medium text-gray-900"
+                }
+              >
+                {step.label}
+              </span>
+              <span className="block text-xs text-gray-600">
+                {step.detail}
+                {"parts" in step && step.parts
+                  ? ` ${partsText(step.parts)}.`
+                  : ""}{" "}
+                <SourceLinks sources={step.sources} />
+              </span>
+            </span>
+            <SignedBar
+              amount={step.amount}
+              largest={stepMax}
+              explained={step.explained}
+            />
+            <Src
+              kind="data"
+              from={`${BRIDGE_FILE} steps[id=${step.id}].amount · ${step.sources.map(sourceText).join("; ")}`}
+              className="text-end text-gray-800 tabular-nums"
+            >
+              {formatMillion(step.amount, true)}
+            </Src>
+          </li>
+        ))}
+        <li className={`${GRID} border-t border-gray-300 pt-2`}>
+          <span className="font-medium text-gray-900">
+            Sum of the steps (the gap)
+          </span>
+          <span />
+          <span className="text-end font-medium text-gray-900 tabular-nums">
+            {formatMillion(STEP_SUM, true)}
+          </span>
+        </li>
+      </ol>
     </section>
   );
 }

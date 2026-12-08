@@ -18,4 +18,4 @@ status: current
 ---
 “Non-SDG” is expenditure that organizations reported to CEB as outside the Sustainable Development Goals. “Not specified” is the rest of an organization’s total that it did not report against a goal or as Non-SDG; this site calculates it.
 
-In 2024, of $66.0bn, organizations reported $54.9bn against goals and $11.1bn as Non-SDG; less than $0.1bn was not specified. A Not specified amount can be negative when an organization reports more against goals than its total.
+In 2024, of {{goals.2024.total}}, organizations reported {{goals.2024.goals}} against goals and {{goals.2024.non-sdg}} as Non-SDG; {{goals.2024.not-specified}} was not specified. A Not specified amount can be negative when an organization reports more against goals than its total.

@@ -4,7 +4,7 @@ kind: faq
 audience: public
 group: who-is-counted
 rank: 3
-question: "Why do some Secretariat units appear as separate organizations?"
+question: "Why do some Secretariat units appear as separate organizations in the UN System figures?"
 datasets: [ceb-finance, arwo, ppb, trust-funds]
 charts: [entities-treemap, secretariat-overview, trust-funds]
 aliases: [UNEP, UN-Habitat, UNODC, UNCTAD, International Trade Centre, Secretariat perimeter, separate entities]
@@ -31,4 +31,4 @@ UNEP, UN-Habitat, UNODC and the International Trade Centre have their own audite
 
 <!-- more -->
 
-The regular budget pays for a small part of each. The UN System figures leave out UNEP’s regular-budget part, because the Secretariat’s accounts report it: UNEP’s statements show $832.1m in 2024, of which $24.0m regular budget, and the UN System pages show $808.1m. The UN Conference on Trade and Development (UNCTAD) is also a unit of the Secretariat, but it has no separate financial statements, so it is inside the “UN Secretariat” line.
+The regular budget pays for a small part of each. The UN System figures leave out UNEP’s regular-budget part, because the Secretariat’s accounts report it, so the UN System pages show less for UNEP than UNEP’s own statements. The UN Conference on Trade and Development (UNCTAD) is also a unit of the Secretariat, but it has no separate financial statements, so it is inside the “UN Secretariat” line.

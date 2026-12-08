@@ -4,11 +4,11 @@ kind: faq
 audience: public
 group: who-is-counted
 rank: 7
-question: "How does the Organizations chart show the UN Secretariat?"
+question: "How does the UN System Organizations chart show the UN Secretariat?"
 datasets: [ceb-finance, arwo]
 charts: [entities-treemap]
-aliases: [UN Secretariat, Peacekeeping Operations, UN-DPO, departments, special political missions, two tiles]
-short: "As two tiles, “UN Secretariat” and “Peacekeeping Operations”, because the shared UN financial statistics report the Secretariat in two parts."
+aliases: [UN Secretariat, Peacekeeping Operations, UN-DPO, UNODC, departments, special political missions, tiles, Organizations chart]
+short: "Its UN Secretariat group has three tiles, including Peacekeeping Operations and the UN Office on Drugs and Crime, because the shared UN financial statistics report them separately."
 see:
   - { label: "Secretariat overview", href: "/secretariat/" }
 sources:
@@ -19,6 +19,10 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-As two tiles, “UN Secretariat” and “Peacekeeping Operations”, because CEB reports the Secretariat in two parts. “UN Secretariat” includes the special political missions; “Peacekeeping Operations” is CEB’s “UN-DPO”, the peacekeeping accounts.
+In the Organizations chart on the UN System pages, the UN Secretariat group has three tiles, because CEB reports these parts separately:
 
-The UN Secretariat pages show the figures for individual departments, offices, peacekeeping operations and special political missions.
+- **UN Secretariat:** the departments, offices, regional commissions and special political missions.
+- **Peacekeeping Operations:** CEB’s “UN-DPO”, the accounts of the peacekeeping operations.
+- **UNODC:** the UN Office on Drugs and Crime, a unit of the Secretariat with its own financial statements.
+
+Some other bodies that the Secretariat pages include are in other groups of the chart: UNEP and UN-Habitat are in Funds & Programmes, and the International Trade Centre and the International Residual Mechanism for Criminal Tribunals are in Other Entities. The UN Secretariat pages show the figures for individual departments, offices, peacekeeping operations and special political missions.

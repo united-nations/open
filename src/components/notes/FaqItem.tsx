@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Link as LinkIcon } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EMBEDS } from "@/components/notes/embeds";
@@ -36,7 +36,6 @@ export function FaqItem({
   const panelId = `${anchor}-answer`;
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState("");
 
   useEffect(() => {
     const openOnHash = () => {
@@ -48,24 +47,6 @@ export function FaqItem({
     window.addEventListener("hashchange", openOnHash);
     return () => window.removeEventListener("hashchange", openOnHash);
   }, [anchor, faq.id]);
-
-  const copyLink = async () => {
-    const url = new URL(
-      `${BASE_PATH}/about/faq/#${anchor}`,
-      window.location.origin,
-    );
-    try {
-      await navigator.clipboard.writeText(url.href);
-      setStatus("Link copied");
-    } catch (error) {
-      // Shown to the reader, with the link to copy by hand.
-      setStatus(
-        `Could not copy (${error instanceof Error ? error.message : String(error)}). Link: ${url.href}`,
-      );
-      return;
-    }
-    window.setTimeout(() => setStatus(""), 2000);
-  };
 
   const embed = faq.embed ? EMBEDS[faq.embed] : null;
   if (faq.embed && embed === undefined)
@@ -115,50 +96,44 @@ export function FaqItem({
               {Embed && <Embed />}
             </details>
           )}
-          {faq.sources.length > 0 && (
-            <p className="text-gray-600">
-              Sources:{" "}
-              {faq.sources.map((source, index) => (
-                <span key={source.url}>
-                  {index > 0 && "; "}
-                  <a
-                    href={
-                      source.page
-                        ? `${source.url}#page=${source.page}`
-                        : source.url
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2"
-                  >
-                    {source.label}
-                  </a>
-                </span>
+          {see.length > 0 && (
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {see.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="font-medium text-un-blue-text underline underline-offset-2"
+                >
+                  {link.label}
+                </Link>
               ))}
             </p>
           )}
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {see.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="font-medium text-un-blue-text underline underline-offset-2"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <button
-              type="button"
-              onClick={copyLink}
-              className="inline-flex items-center gap-1 text-gray-600 underline-offset-2 hover:underline"
-            >
-              <LinkIcon className="size-3.5" aria-hidden="true" />
-              Copy link
-            </button>
-            <span role="status" aria-live="polite" className="text-gray-600">
-              {status}
-            </span>
-          </p>
+          {faq.sources.length > 0 && (
+            <details className="text-xs text-gray-500">
+              <summary className="cursor-pointer hover:text-gray-700">
+                Sources
+              </summary>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                {faq.sources.map((source) => (
+                  <li key={source.url + source.label}>
+                    <a
+                      href={
+                        source.page
+                          ? `${source.url}#page=${source.page}`
+                          : source.url
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2"
+                    >
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
       </div>
     </div>

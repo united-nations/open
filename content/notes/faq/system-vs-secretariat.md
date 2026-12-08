@@ -24,8 +24,4 @@ status: current
 The UN Secretariat is one part of the UN System, so the UN System figures already include it. Do not add the two.
 
 - **UN Secretariat:** one of the six principal organs of the United Nations. The Secretary-General leads it. It services the General Assembly, the Security Council, the Economic and Social Council and the Trusteeship Council, and does the work that they give it, through departments, regional commissions, political missions and peacekeeping operations.
-- **UN System:** the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO), and related organizations (such as IAEA and IOM).
-
-<!-- more -->
-
-Funds and programmes are subsidiary organs that the General Assembly set up, with their own boards and mostly voluntary funds. Specialized agencies are separate organizations, linked to the UN by agreements. The International Court of Justice, also a principal organ, has its own Registry. The main budget of the Organization is the regular budget, which the General Assembly approves.
+- **UN System:** the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO), and related organizations (such as IAEA and IOM). It includes the UN Secretariat.

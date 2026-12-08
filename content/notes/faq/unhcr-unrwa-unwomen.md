@@ -23,10 +23,6 @@ status: current
 ---
 Each receives a grant from the UN regular budget, so the budget shows the grant, while the UN System pages show each entity as a whole. They are UN entities with their own governing bodies and financial statements. No page adds the two views.
 
-- **UN System pages:** the whole entity. 2024 expenditure: UNHCR $4.89bn, UNRWA $1.27bn, UN-Women $0.62bn.
-- **Programme budget page:** budget sections 25 (UNHCR), 26 (UNRWA) and 17 (UN-Women): the grant and, for information, the voluntary resources in the budget document.
-- **Secretariat overview:** only the grants. 2024: UNRWA $72m, UNHCR $47m, UN-Women $11m.
-
-<!-- more -->
-
-The reasons for the grants: UNHCR’s statute puts its administrative costs on the UN budget; since 1975 the regular budget has paid the salaries of UNRWA’s international staff; and UN-Women’s regular budget pays for its support to the normative intergovernmental processes, while its operational work is voluntary. The budget document shows only the resources in the budget, which can be less than the entity’s total in its accounts (UNRWA: $0.70bn against $1.27bn).
+- **UN System pages:** the whole entity. 2025 expenditure: UNHCR {{ceb.2025.unhcr}}, UNRWA {{ceb.2025.unrwa}}, UN-Women {{ceb.2025.unwomen}}.
+- **Programme budget page:** budget sections 25 (UNHCR), 26 (UNRWA) and 17 (UN-Women): the grant and, for information, the voluntary resources in the budget document. This can be less than the entity’s total in its accounts (UNRWA, 2025: {{ppb.2025.unrwa}} against {{ceb.2025.unrwa}}).
+- **Secretariat overview:** only the grants. 2025: UNRWA {{overview.2025.unrwa}}, UNHCR {{overview.2025.unhcr}}, UN-Women {{overview.2025.unwomen}}.

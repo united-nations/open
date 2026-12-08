@@ -4,7 +4,7 @@ kind: faq
 audience: public
 group: money-terms
 rank: 4
-question: "What do the functions mean, and is there an overhead figure?"
+question: "What do the UN System functions mean, and is there an overhead figure?"
 datasets: [ceb-finance]
 charts: [functions-chart]
 aliases: [overhead, functions, humanitarian, development, peace operations, enabling functions, indirect costs]
@@ -19,6 +19,6 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-The functions group expenditure into four areas of work, as each organization reports them to CEB. In 2024: about $27.2bn for humanitarian assistance, $21.3bn for development, $8.7bn for peace operations and $8.8bn for global agenda and specialized assistance (work on global and regional challenges outside the other three areas, and specialized support).
+The functions group expenditure into four areas of work, as each organization reports them to CEB. In 2024: about {{functions.2024.humanitarian}} for humanitarian assistance, {{functions.2024.development}} for development, {{functions.2024.peace}} for peace operations and {{functions.2024.global}} for global agenda and specialized assistance (work on global and regional challenges outside the other three areas, and specialized support).
 
 CEB also publishes “enabling functions” within each area: indirect costs at headquarters and regional level, such as executive direction, finance, administration and human resources. Reporting started with 2023 data. It is not a full measure of overhead, because it does not include country offices. This site does not show it yet.

@@ -4,7 +4,7 @@ kind: faq
 audience: public
 group: payments
 rank: 2
-question: "What does the honour roll show?"
+question: "What does the regular-budget honour roll show?"
 datasets: [rb-honour-roll, rb-assessments]
 charts: [rb-contributors]
 aliases: [honour roll, paid in full, not paid, arrears, payment date]

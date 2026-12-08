@@ -4,7 +4,7 @@ kind: faq
 audience: public
 group: which-number
 rank: 6
-question: "Why do the country figures not add up to the total?"
+question: "Why do the country figures on the Locations page not add up to the UN System total?"
 datasets: [ceb-finance]
 charts: [locations-map]
 aliases: [regional, global, headquarters, not allocated, country sum]
@@ -16,4 +16,4 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Organizations report part of their expenditure for regions or for global work, and this site does not divide those amounts among countries. In 2024, of $66.0bn in total, $45.4bn was reported for countries, $5.3bn for regions and subregions, and $15.4bn for global work.
+Organizations report part of their expenditure for regions or for global work, and this site does not divide those amounts among countries. In 2024, of {{ceb.2024.total}} in total, {{locations.2024.countries}} was reported for countries, {{locations.2024.regions}} for regions and subregions, and {{locations.2024.global}} for global work.

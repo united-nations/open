@@ -19,6 +19,7 @@ import { DATASET_IDS } from "../content/datasets.ts";
 import { CHARTS, CHART_IDS } from "../content/charts.ts";
 import { GENERAL_FAQ, PAGES } from "../content/pages.ts";
 import { EMBED_IDS } from "../content/embeds.ts";
+import { fillFigures, loadFaqFigures } from "./faq-figures.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const OUTPUTS = {
@@ -57,6 +58,12 @@ export function buildNotes(root = ROOT) {
     (note) => note.audience === "public" && note.status === "current",
   );
   const publishedIds = new Set(published.map((note) => note.id));
+  // `{{name}}` in a note is a figure from the data files (faq-figures.mjs).
+  const figures = loadFaqFigures(root);
+  for (const note of published)
+    for (const field of ["body", "more", "short", "question"])
+      if (note[field])
+        note[field] = fillFigures(note[field], figures, note.file);
 
   for (const [chart, entry] of Object.entries(CHARTS)) {
     if (entry.notes.length > CHART_NOTES_MAX)

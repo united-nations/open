@@ -7,7 +7,7 @@ rank: 4
 question: "Why do the peacekeeping totals differ between the UN System and Peacekeeping budget pages?"
 datasets: [ceb-finance, pk-budget]
 charts: [entities-treemap, peacekeeping-budget]
-aliases: [UN-DPO, peacekeeping, DPO, 2023/24, Peacekeeping Operations, July to June]
+aliases: [UN-DPO, peacekeeping, DPO, 2024/25, Peacekeeping Operations, July to June]
 short: "For the same July–June year, the UN System pages show audited accounts and the Peacekeeping budget page shows budget expenditure, which leaves out some accounting items."
 see:
   - { label: "Peacekeeping Operations in the Organizations chart", href: "/system/organizations/#entity=Peacekeeping%20Operations" }
@@ -21,7 +21,7 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-For the same July–June year, the UN System pages show audited accounts and the Peacekeeping budget page shows budget expenditure. For 1 July 2023 to 30 June 2024 (shown as “2024” on the UN System pages, and as 2023/24 on the Peacekeeping budget page), the accounts show $7.34bn and the budget expenditure is $6.19bn.
+For the same July–June year, the UN System pages show audited accounts and the Peacekeeping budget page shows budget expenditure. For 1 July 2024 to 30 June 2025 (shown as “2025” on the UN System pages, and as 2024/25 on the Peacekeeping budget page), the accounts show {{ceb.2025.peacekeeping}} and the budget expenditure is {{pko.2024-25.expenditure}}.
 
 The accounts include items that the budget does not count, such as credits returned to Member States, donated premises and the write-off of assets.
 
