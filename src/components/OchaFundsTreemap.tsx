@@ -52,7 +52,13 @@ export function OchaFundsTreemap({
             label: fund.name,
             value: fund[metric]!,
             color: OCHA_TYPES[type].color,
-            ...(sharedIds.has(fund.id) ? SHARED_FUND_BORDER : {}),
+            ...(sharedIds.has(fund.id)
+              ? {
+                  ...SHARED_FUND_BORDER,
+                  accessibleDescription: "Also reported by the MPTF Office",
+                  listNote: "Also reported by the MPTF Office",
+                }
+              : {}),
             onActivate: () => onFund(fund.id),
           })),
       }))}

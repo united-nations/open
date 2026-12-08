@@ -11,11 +11,16 @@ import { PooledFundsMethodologyLink } from "@/components/Methodology";
 import { PooledFundsView } from "@/components/PooledFundsView";
 import {
   CebFundRevenueChart,
-  PooledFundsOverlapChart,
+  PooledFundsOverlapCharts,
 } from "@/components/PooledFundsContextCharts";
 import { RelatedDataPages } from "@/components/RelatedDataPages";
 import { isRouteEnabled, SYSTEM_POOLED_FUNDS_PATH } from "@/lib/navigation";
-import { CEB_FUND_TYPES, formatPooledAmount } from "@/lib/pooledFunds";
+import {
+  CEB_FUND_TYPES,
+  formatPooledAmount,
+  sumPooledAmounts,
+} from "@/lib/pooledFunds";
+import { sumOchaAmounts } from "@/lib/ochaFunds";
 import type { PooledFundsIndex, PooledFundsOverviewData } from "@/types";
 import type { OchaIndex } from "@/types/ocha";
 
@@ -46,11 +51,11 @@ function formatDate(iso: string) {
 
 const CEB_EXAMPLES: Record<(typeof CEB_FUND_TYPES)[number]["key"], string> = {
   interAgencyPooled:
-    "Several UN organizations share one fund. A UN office holds the money, and a joint body decides who gets it. The funds of the MPTF Office and OCHA above are of this type.",
+    "Several UN organizations share one fund. A UN office holds the money, and the fund’s governance decides who gets it. Recipients name only two contributors of this type: the MPTF Office and OCHA. Other UN offices also run such funds.",
   singleAgencyThematic:
-    "One UN organization collects flexible money for a broad theme and decides itself how to use it, for example UNICEF Humanitarian Action or UNFPA Supplies. These are not the Secretariat trust funds: trust funds are accounts for almost all earmarked Secretariat money.",
+    "One UN organization collects flexible money for a broad theme and decides itself how to use it, for example UNICEF Humanitarian Action or UNFPA Supplies. Do not confuse these with the Secretariat trust funds.",
   globalVertical:
-    "Large funds outside the UN for one issue: Gavi (vaccines), the Global Fund (AIDS, tuberculosis and malaria), the Global Environment Facility, the Green Climate Fund and the Global Partnership for Education. They pay UN organizations, mainly UNDP, UNICEF, WHO and FAO, to do projects.",
+    "Large funds outside the UN for one issue, such as Gavi (vaccines), the Global Fund (AIDS, tuberculosis and malaria), the Global Environment Facility and the Global Partnership for Education. They pay UN organizations to do projects. UNDP and UNICEF receive the most.",
 };
 
 export default async function PooledFundsPage() {
@@ -60,6 +65,26 @@ export default async function PooledFundsPage() {
     readData<OchaIndex>("ocha-funds.json"),
     readData<PooledFundsOverviewData>("pooled-funds-overview.json"),
   ]);
+  const sharedIds = Object.entries(overview.meta.sharedFunds);
+  const overlapRows = [...new Set([...mptf.meta.years, ...ocha.meta.years])]
+    .sort((a, b) => a - b)
+    .map((year) => {
+      const m = mptf.annual.find((row) => row.year === year);
+      const o = ocha.annual.find((row) => row.year === year);
+      return {
+        year,
+        mptfDeposits: m ? m.totals.deposits : null,
+        mptfShared: m
+          ? sumPooledAmounts(
+              sharedIds.map(([id]) => m.funds[id]?.deposits ?? 0),
+            )
+          : null,
+        ochaPaid: o ? o.totals.paid : null,
+        ochaShared: o
+          ? sumOchaAmounts(sharedIds.map(([, id]) => o.funds[id]?.paid ?? 0))
+          : null,
+      };
+    });
   const cebLatest = overview.ceb.at(-1);
   if (!cebLatest) throw new Error("Pooled funds overview has no CEB years");
   const mptfUpdated = formatDate(mptf.meta.snapshotAt);
@@ -69,7 +94,7 @@ export default async function PooledFundsPage() {
       <PageHeading
         id="pooled-funds"
         title="How do pooled funds support joint action?"
-        description="Pooled funds combine money from many contributors. A joint body then decides which UN organizations and partners receive it. Compare the two largest UN portfolios side by side: the Multi-Partner Trust Fund Office (MPTF Office) and OCHA’s humanitarian pooled funds."
+        description="Pooled funds combine money from many contributors. The fund’s governance then decides which organizations receive it. Compare two major pooled fund portfolios side by side: the Multi-Partner Trust Fund Office (MPTF Office) and OCHA’s humanitarian pooled funds."
         sources={
           <>
             Figures come from the{" "}
@@ -103,17 +128,19 @@ export default async function PooledFundsPage() {
         <p className="max-w-3xl">
           Until 2023, the MPTF Office administered six of OCHA’s country-based
           pooled funds: Afghanistan, Central African Republic, Democratic
-          Republic of the Congo, Somalia, South Sudan and Sudan. Both sources
-          report the money paid into these funds, with almost the same amounts.
-          In 2023, OCHA took over their administration, so the overlap became
-          small. No other funds are in both portfolios.
+          Republic of the Congo, Somalia, South Sudan and Sudan. From 2019 to
+          2022, both sources report almost the same money paid into these funds.
+          In 2023, OCHA took over their administration. After that, the MPTF
+          Office reports only a small part of this money. We found no other fund
+          in both sources.
         </p>
-        <PooledFundsOverlapChart data={overview} />
+        <PooledFundsOverlapCharts rows={overlapRows} />
         <p className="max-w-3xl text-sm text-gray-600">
-          The MPTF Office counts a deposit in the year it arrives. OCHA counts a
-          contribution in its fiscal year. Thus some amounts fall in different
-          years. The bars show money paid in; transfers and allocations of the
-          same funds do not match year by year.
+          Each chart shows the amounts of its own source, on one scale. The grey
+          part is the same money in both charts, so do not add the two bars. The
+          MPTF Office counts a deposit in the year it arrives; OCHA counts a
+          contribution in its fiscal year. OCHA data starts in 2019. Transfers
+          and allocations of the six funds do not match year by year.
         </p>
       </PageBody>
       <PageBody className="space-y-4">
@@ -122,9 +149,9 @@ export default async function PooledFundsPage() {
         </SectionHeading>
         <p className="max-w-3xl">
           The organizations that receive money from funds report it to the UN
-          System Chief Executives Board (CEB) as earmarked revenue, in three
-          types. In {cebLatest.year}, revenue from UN inter-agency pooled funds
-          was{" "}
+          System Chief Executives Board (CEB). Much of it is earmarked revenue
+          in three sub-types. In {cebLatest.year}, revenue from UN inter-agency
+          pooled funds was{" "}
           <span className="font-semibold">
             {formatPooledAmount(cebLatest.interAgencyPooled)}
           </span>
@@ -149,11 +176,12 @@ export default async function PooledFundsPage() {
         <CebFundRevenueChart data={overview} />
         <p className="max-w-3xl text-sm text-gray-600">
           These figures are revenue of the receiving organizations, not money
-          paid into the funds. They include money from the two portfolios above
-          and from funds that other UN organizations administer. Transfers
-          between UN organizations are not netted out. Thus they do not add up
-          to, and must not be added to, the portfolio figures. CEB reports these
-          types from 2018. ITC did not report for 2025. Read the{" "}
+          paid into the funds. They include money from the two portfolios above,
+          from thematic funds of single UN organizations and from funds outside
+          the UN. Transfers between UN organizations are not netted out. Thus
+          they do not add up to, and must not be added to, the portfolio
+          figures. CEB reports these types from 2018. ITC did not report for
+          2025. Read the{" "}
           <Link
             href="/about/#pooled-funds-methodology"
             className="underline underline-offset-2"

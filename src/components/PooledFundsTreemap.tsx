@@ -85,7 +85,13 @@ export function PooledFundsTreemap({
             label: fund.name,
             value: fund[metric]!,
             color: pooledFundColor(category),
-            ...(sharedIds.has(fund.id) ? SHARED_FUND_BORDER : {}),
+            ...(sharedIds.has(fund.id)
+              ? {
+                  ...SHARED_FUND_BORDER,
+                  accessibleDescription: "Also reported by OCHA",
+                  listNote: "Also reported by OCHA",
+                }
+              : {}),
             onActivate: () => onFund(fund.id),
           })),
       }))}

@@ -53,6 +53,7 @@ const relatedPages: Record<string, readonly RelatedGroup[]> = {
   ],
   [pooledFunds]: [
     { heading: "The wider UN System", links: [organizations, contributors] },
+    { heading: "UN Secretariat trust funds", links: [extrabudgetary] },
   ],
   [overview]: [
     {

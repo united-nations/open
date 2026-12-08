@@ -81,7 +81,7 @@ export const CEB_FUND_TYPES = [
     label: "UN inter-agency pooled funds",
     color: "#009edb",
     tooltip:
-      "Funds that combine contributions for several UN organizations, such as the funds of the MPTF Office and OCHA. CEB code R03A.",
+      "Funds that combine contributions for several UN organizations, such as many funds of the MPTF Office and OCHA. CEB code R03A.",
   },
   {
     key: "singleAgencyThematic",
@@ -95,6 +95,6 @@ export const CEB_FUND_TYPES = [
     label: "Global vertical funds",
     color: "#72bf44",
     tooltip:
-      "Large international funds outside the UN for one issue, such as Gavi, the Global Fund, the Global Environment Facility, the Green Climate Fund and the Global Partnership for Education. CEB code R03C.",
+      "Large international funds outside the UN for one issue, such as Gavi, the Global Fund, the Global Environment Facility and the Global Partnership for Education. CEB code R03C.",
   },
 ] as const;

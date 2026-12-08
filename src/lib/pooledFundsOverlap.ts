@@ -1,8 +1,8 @@
 import type { OchaMetric } from "@/types/ocha";
 import type { PooledFundMetric } from "@/types";
 
-/** Colour that marks funds both portfolios report. */
-export const SHARED_FUND_COLOR = "#6856a0";
+/** Outline of funds both portfolios report; no category fill uses it. */
+export const SHARED_FUND_COLOR = "#1f2937";
 
 /** Leaf style for a fund that both portfolios report. */
 export const SHARED_FUND_BORDER = {
@@ -13,34 +13,35 @@ export const SHARED_FUND_BORDER = {
 export type PooledFundsFlow = "in" | "out";
 
 /**
- * The measure each portfolio shows for a flow. Money in: cash paid into the
- * funds; both sources count paid cash, without pledges. Money out: what leaves
- * the funds; MPTF Office transfers are cash, OCHA allocations are approvals.
+ * The measure each portfolio shows for a flow. Money paid in: cash paid into
+ * the funds; both sources count paid cash, without pledges. Transfers and
+ * allocations: MPTF Office transfers are cash, OCHA allocations are approvals.
+ * MPTF expenditure is what recipients spent, so it stays in the fund panel.
  */
 export const POOLED_FUNDS_FLOWS: Record<
   PooledFundsFlow,
   {
     label: string;
     description: string;
-    mptf: readonly PooledFundMetric[];
+    mptf: PooledFundMetric;
     ocha: OchaMetric;
     /** The two measures compare year by year, so the charts share a scale. */
     comparable: boolean;
   }
 > = {
   in: {
-    label: "Money in",
+    label: "Money paid in",
     description:
-      "Cash that contributors paid into the funds during the year. Pledges are excluded on both sides.",
-    mptf: ["deposits"],
+      "Cash that contributors paid into the funds. Pledges are excluded. The MPTF Office counts a deposit in the year it arrives and excludes deposits from feeder funds. OCHA counts a contribution in its fiscal year.",
+    mptf: "deposits",
     ocha: "paid",
     comparable: true,
   },
   out: {
-    label: "Money out",
+    label: "Transfers and allocations",
     description:
-      "What the funds pass on. The MPTF Office reports cash transfers to organizations; OCHA reports approved project allocations, which it pays in instalments. The two compare only over several years, so each chart has its own scale.",
-    mptf: ["netTransfers", "expenditure"],
+      "The MPTF Office reports net cash transfers to organizations. OCHA reports approved allocations to projects, which it pays in instalments. These are different measures.",
+    mptf: "netTransfers",
     ocha: "allocations",
     comparable: false,
   },
