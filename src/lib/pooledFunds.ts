@@ -35,6 +35,11 @@ export const POOLED_FUND_METRICS: Record<
     note: "Expenditure reported by participating organizations for the year, using their own accounting bases. It can include money transferred in earlier years, so expenditure can exceed this year's transfers. Figures are unconsolidated: reporting can lag or be revised, and fund reporting can overlap.",
   },
 };
+/** The measures the Pooled Funds page shows; expenditure stays in the fund sidebar. */
+export const POOLED_FUNDS_PAGE_METRICS = [
+  "deposits",
+  "netTransfers",
+] as const satisfies readonly PooledFundMetric[];
 export const POOLED_FUND_CATEGORIES: Record<string, string> = {
   Development: "#009edb",
   "Peace and transition": "#6856a0",
@@ -73,28 +78,3 @@ export function sumPooledAmounts(
     ? null
     : values.reduce<number>((sum, value) => sum + (value ?? 0), 0);
 }
-
-/** CEB earmarked revenue sub-types (R03A–C) that come from funds. */
-export const CEB_FUND_TYPES = [
-  {
-    key: "interAgencyPooled",
-    label: "UN inter-agency pooled funds",
-    color: "#009edb",
-    tooltip:
-      "Funds that combine contributions for several UN organizations, such as many funds of the MPTF Office and OCHA. CEB code R03A.",
-  },
-  {
-    key: "singleAgencyThematic",
-    label: "Single-agency thematic funds",
-    color: "#2d6a7e",
-    tooltip:
-      "Flexible funds of one UN organization for a broad theme, such as UNICEF Humanitarian Action or UNFPA Supplies. CEB code R03B.",
-  },
-  {
-    key: "globalVertical",
-    label: "Global vertical funds",
-    color: "#72bf44",
-    tooltip:
-      "Large international funds outside the UN for one issue, such as Gavi, the Global Fund, the Global Environment Facility and the Global Partnership for Education. CEB code R03C.",
-  },
-] as const;

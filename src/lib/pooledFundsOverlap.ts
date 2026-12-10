@@ -1,5 +1,6 @@
 import type { OchaIndex, OchaMetric } from "@/types/ocha";
-import type { PooledFundMetric, PooledFundsIndex } from "@/types";
+import type { PooledFundsIndex } from "@/types";
+import { POOLED_FUNDS_PAGE_METRICS } from "@/lib/pooledFunds";
 
 /** Outline of funds both portfolios report; no category fill uses it. */
 export const SHARED_FUND_COLOR = "#1f2937";
@@ -23,19 +24,14 @@ function positiveSum(values: readonly (number | null | undefined)[]) {
 
 /**
  * The fixed scale of the pooled funds section: the largest annual total of
- * any measure in either portfolio, the most treemap rows, and the matching
+ * any measure that the page shows in either portfolio, the most treemap rows, and the matching
  * trend-axis maximum. It depends on the data only, not on any control.
  */
 export function fixedPooledFundsScale(mptf: PooledFundsIndex, ocha: OchaIndex) {
-  const mptfMetrics: PooledFundMetric[] = [
-    "deposits",
-    "netTransfers",
-    "expenditure",
-  ];
   const ochaMetrics: OchaMetric[] = ["paid", "allocations"];
   const totals = [
     ...mptf.annual.flatMap((row) =>
-      mptfMetrics.map((metric) =>
+      POOLED_FUNDS_PAGE_METRICS.map((metric) =>
         positiveSum(Object.values(row.funds).map((fund) => fund[metric])),
       ),
     ),

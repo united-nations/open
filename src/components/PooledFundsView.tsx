@@ -19,14 +19,16 @@ import {
   navigateToSidebar,
 } from "@/hooks/useDeepLink";
 import { useGlobalYear } from "@/lib/globalYear";
-import { POOLED_FUND_METRICS } from "@/lib/pooledFunds";
+import {
+  POOLED_FUND_METRICS,
+  POOLED_FUNDS_PAGE_METRICS,
+} from "@/lib/pooledFunds";
 import { OCHA_METRICS } from "@/lib/ochaFunds";
 import {
   fixedPooledFundsScale,
   fixedScalePlotHeight,
   SHARED_FUND_COLOR,
 } from "@/lib/pooledFundsOverlap";
-import type { PooledFundMetric } from "@/types";
 import type { OchaMetric } from "@/types/ocha";
 
 /** Plot height of the largest total on the page; all others scale to it. */
@@ -85,7 +87,8 @@ export function PooledFundsView({
   const ocha = useOchaFunds();
   const year = useGlobalYear();
   const wide = useWideLayout();
-  const [mptfMetric, setMptfMetric] = useState<PooledFundMetric>("deposits");
+  const [mptfMetric, setMptfMetric] =
+    useState<(typeof POOLED_FUNDS_PAGE_METRICS)[number]>("deposits");
   const [ochaMetric, setOchaMetric] = useState<OchaMetric>("paid");
   const [typology, setTypology] = useState("all");
   const [fundType, setFundType] = useState("all");
@@ -198,15 +201,15 @@ export function PooledFundsView({
                     label="MPTF Office measure"
                     value={mptfMetric}
                     onValueChange={(value) =>
-                      setMptfMetric(value as PooledFundMetric)
+                      setMptfMetric(
+                        value as (typeof POOLED_FUNDS_PAGE_METRICS)[number],
+                      )
                     }
-                    options={Object.entries(POOLED_FUND_METRICS).map(
-                      ([value, item]) => ({
-                        value,
-                        label: item.shortLabel,
-                        description: `${item.note} ${scaleNote}`,
-                      }),
-                    )}
+                    options={POOLED_FUNDS_PAGE_METRICS.map((value) => ({
+                      value,
+                      label: POOLED_FUND_METRICS[value].shortLabel,
+                      description: `${POOLED_FUND_METRICS[value].note} ${scaleNote}`,
+                    }))}
                   />
                 }
               />
