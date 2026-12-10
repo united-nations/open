@@ -56,21 +56,16 @@ function useWideLayout() {
  */
 function Column({
   heading,
-  description,
   treemap,
   trends,
 }: {
   heading: string;
-  description: ReactNode;
   treemap: ReactNode;
   trends: ReactNode;
 }) {
   return (
     <section className="grid min-w-0 content-start gap-y-6 lg:row-span-3 lg:grid-rows-subgrid">
-      <div className="space-y-2">
-        <SectionHeading>{heading}</SectionHeading>
-        <p className="text-sm text-gray-600">{description}</p>
-      </div>
+      <SectionHeading>{heading}</SectionHeading>
       <div className="min-w-0 space-y-3">{treemap}</div>
       <div className="flex min-w-0 flex-col gap-3">{trends}</div>
     </section>
@@ -184,7 +179,6 @@ export function PooledFundsView({
       <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2 lg:gap-y-6">
         <Column
           heading="Multi-Partner Trust Fund Office"
-          description="Multi-partner trust funds and joint programmes that UNDP’s MPTF Office administers for the UN System."
           treemap={
             mptfAnnual ? (
               <PooledFundsTreemap
@@ -240,7 +234,6 @@ export function PooledFundsView({
         />
         <Column
           heading="OCHA humanitarian pooled funds"
-          description="The Central Emergency Response Fund (CERF) and the country-based and regional pooled funds that OCHA manages."
           treemap={
             ochaAnnual ? (
               <OchaFundsTreemap
@@ -295,7 +288,8 @@ export function PooledFundsView({
         />
       </div>
       <p className="mt-6 text-sm text-gray-600">
-        Do not add the two portfolios together.
+        Do not add the two portfolios together: some funds are in both, so a sum
+        would count the same money twice.
         {sharedMptf.size > 0 && (
           <>
             {" "}

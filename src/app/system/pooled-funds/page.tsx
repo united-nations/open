@@ -50,7 +50,7 @@ export default async function PooledFundsPage() {
       <PageHeading
         id="pooled-funds"
         title="How do pooled funds support joint action?"
-        description="Pooled funds combine money from many contributors. The fund’s governance then decides which organizations receive it. This page compares two major UN pooled fund portfolios: the funds that the Multi-Partner Trust Fund Office (MPTF Office) administers, and OCHA’s humanitarian pooled funds. They are not all pooled funding. Some UN organizations administer their own pooled funds, and global funds such as Gavi are outside the UN."
+        description="Pooled funds combine money from many contributors and pass it on to UN organizations, NGOs and other partners. The Multi-Partner Trust Fund Office and OCHA administer two major portfolios of such funds. Other pooled funds also exist, for example funds of single UN organizations and global funds such as Gavi."
         sources={
           <>
             Figures come from the{" "}

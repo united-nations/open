@@ -14,18 +14,18 @@ export const POOLED_FUND_METRICS: Record<
   }
 > = {
   deposits: {
-    label: "Deposits excluding fund transfers",
-    shortLabel: "Deposits",
-    totalLabel: "Deposits excluding fund transfers",
+    label: "Contributions received",
+    shortLabel: "Contributions received",
+    totalLabel: "Contributions received",
     color: "#009edb",
-    note: "Money paid into a fund during the year. This view excludes deposits from other funds classified by MPTF as feeder funds; donor refunds are shown separately. Deposits are not expenditure.",
+    note: "Money paid into a fund during the year (the MPTF Office calls these deposits). This view excludes deposits from other funds classified by MPTF as feeder funds; donor refunds are shown separately. Deposits are not expenditure.",
   },
   netTransfers: {
-    label: "Net transfers (unconsolidated)",
-    shortLabel: "Net transfers",
-    totalLabel: "Net transfers",
+    label: "Transfers to organizations",
+    shortLabel: "Transfers to organizations",
+    totalLabel: "Transfers to organizations",
     color: "#2d6a7e",
-    note: "Money transferred out to participating organizations during the year, minus money they returned to the fund. A transfer does not mean the money has been spent. Transfers between funds are included, so these figures are unconsolidated.",
+    note: "Money transferred to participating organizations during the year, minus money they returned to the fund (the MPTF Office calls these net transfers). A transfer does not mean the money has been spent. Transfers between funds are included, so these figures are unconsolidated.",
   },
   expenditure: {
     label: "Reported expenditure (unconsolidated)",

@@ -56,7 +56,8 @@ try {
       "Fund controls use the established styled components",
     );
     await page
-      .getByRole("radio", { name: "Paid contributions", exact: true })
+      .getByRole("group", { name: "OCHA measure" })
+      .getByRole("radio", { name: "Contributions received", exact: true })
       .locator("..")
       .hover();
     await page
@@ -86,10 +87,13 @@ try {
       "14px",
     );
     await dialog
-      .getByRole("heading", { name: "Allocations by recipient", exact: true })
+      .getByRole("heading", {
+        name: "Grants approved by recipient",
+        exact: true,
+      })
       .waitFor();
     await dialog
-      .getByRole("heading", { name: "Allocations by sector", exact: true })
+      .getByRole("heading", { name: "Grants approved by sector", exact: true })
       .waitFor();
     await dialog.getByRole("heading", { name: /Projects \(/ }).waitFor();
     assert.equal(await dialog.locator("select").count(), 0);
@@ -117,7 +121,8 @@ try {
       .getByRole("button", { name: "Afghanistan", exact: true })
       .waitFor();
     await page
-      .getByRole("radio", { name: "Paid contributions", exact: true })
+      .getByRole("group", { name: "OCHA measure" })
+      .getByRole("radio", { name: "Contributions received", exact: true })
       .locator("..")
       .click();
     await page
@@ -144,7 +149,7 @@ try {
       exact: true,
     });
     await cerf
-      .getByRole("heading", { name: "Allocations by country", exact: true })
+      .getByRole("heading", { name: "Grants approved by country", exact: true })
       .waitFor();
     assert.equal(await selectedYearLabel(yearSelector(page)), "2024");
     assert.equal(await selectedYearLabel(panelYearSelector(cerf)), "2024");
@@ -155,7 +160,7 @@ try {
     });
     await chooseYear(panelYearSelector(cerf), "2023");
     await cerf
-      .getByRole("heading", { name: "Allocations by country", exact: true })
+      .getByRole("heading", { name: "Grants approved by country", exact: true })
       .waitFor();
     assert.equal(new URL(page.url()).hash, "#ocha-fund=cerf");
     assert.equal(await selectedYearLabel(yearSelector(page)), "2023");
@@ -214,7 +219,9 @@ try {
         .filter({ hasNotText: /^Show (all|more|less)/ })
         .first()
         .click();
-      await page.waitForURL(/\/system\/pooled-funds\/ocha\/\?year=2024#ocha-fund=/);
+      await page.waitForURL(
+        /\/system\/pooled-funds\/ocha\/\?year=2024#ocha-fund=/,
+      );
       await detailPanel(page).waitFor();
     }
     for (const width of [1440, 390]) {

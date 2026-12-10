@@ -125,16 +125,16 @@ export function PooledFundsSidebar({
                     [
                       {
                         key: "deposits",
-                        label: "Deposits excluding fund transfers",
+                        label: "Contributions received",
                         help: "deposits",
                       },
                       {
                         key: "routedDeposits",
-                        label: "Deposits from feeder funds",
+                        label: "Contributions from feeder funds",
                       },
                       {
                         key: "grossDeposits",
-                        label: "Total deposits received",
+                        label: "Total contributions received",
                       },
                       {
                         key: "refunds",
@@ -142,7 +142,7 @@ export function PooledFundsSidebar({
                       },
                       {
                         key: "netTransfers",
-                        label: "Net transfers (unconsolidated)",
+                        label: "Transfers to organizations",
                         help: "netTransfers",
                       },
                       {
@@ -177,7 +177,7 @@ export function PooledFundsSidebar({
                 )}
               />
               <PooledFundsRankedRows
-                title="Deposits from feeder funds"
+                title="Contributions from feeder funds"
                 rows={contributorRows.filter(
                   (_, index) =>
                     fund.contributors[index].sourceType === MPTF_FEEDER_TYPE,
@@ -253,7 +253,7 @@ export function PooledFundsSidebar({
               series={[
                 {
                   key: "deposits",
-                  label: "Deposits excluding fund transfers",
+                  label: "Contributions received",
                   color: POOLED_FUND_METRICS.deposits.color,
                 },
               ]}

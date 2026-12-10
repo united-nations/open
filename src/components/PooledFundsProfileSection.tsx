@@ -173,8 +173,8 @@ function MptfFundsProfile({
       <FinancialPanelTotalRow
         label={
           kind === "contributor"
-            ? "Deposits to pooled funds"
-            : "Net transfers from pooled funds"
+            ? "Contributions to pooled funds"
+            : "Transfers from pooled funds"
         }
         value={formatPooledAmount(
           sumPooledAmounts(rows.map((row) => row.amount)),

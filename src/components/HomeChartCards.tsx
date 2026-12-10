@@ -301,9 +301,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
           year: annual.year,
           values: [annual.totals.deposits ?? 0],
         })),
-        series: [
-          { label: "Deposits excluding fund transfers", color: "#009edb" },
-        ],
+        series: [{ label: "Contributions received", color: "#009edb" }],
       },
     },
     "/secretariat": {
