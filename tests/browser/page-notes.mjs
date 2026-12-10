@@ -144,8 +144,8 @@ try {
       },
     );
     await page
-      .locator('[data-secretariat-methodology="programme-budget-contributors"]')
-      .getByText(/a difference of \$732K/)
+      .locator("#secretariat-programme-budget-contributors")
+      .getByRole("link", { name: "financial situation presentations" })
       .waitFor();
   }
   if (flags.programmeBudget) {

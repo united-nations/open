@@ -269,13 +269,11 @@ try {
   await methodologyPage.goto(`${portalUrl}/about/#secretariat-trust-funds`, {
     waitUntil: "networkidle",
   });
-  const methodology = methodologyPage.locator(
-    '[data-secretariat-methodology="trust-funds"]',
-  );
+  const methodology = methodologyPage.locator("#secretariat-trust-funds");
   await methodology.waitFor();
   assert.match(
     await methodology.innerText(),
-    /different accounting boundaries and unreconciled transfers/i,
+    /individual trust fund schedules/i,
   );
   await methodologyPage.close();
   await selectSource("none");

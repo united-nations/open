@@ -117,16 +117,16 @@ export function UninfoFundingBar({
   return (
     <div className="space-y-2">
       <p className="text-xs text-gray-500">
-        Funding gap is required resources less available resources. Available
-        resources less expenditure is a reported difference, not a cash balance.
+        Funding gap is required resources less available resources. Open UN also
+        shows the difference between available resources and reported
+        expenditure.
       </p>
       {(available > required ||
         spent > available ||
         Math.min(required, available, spent) < 0) && (
         <p className="text-xs text-gray-500">
-          Reported amounts include adjustments or exceed required or available
-          resources. Values are shown as reported; negative amounts have no
-          positive bar area.
+          The source can show expenditure above available resources or available
+          resources above requirements. Negative amounts have no bar area.
         </p>
       )}
       {bars.map((b) => (

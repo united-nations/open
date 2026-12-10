@@ -90,6 +90,26 @@ for (const [page, entry] of Object.entries(PAGES)) {
   }
   // Every enabled data page has the shared footer.
   assert.ok(html.includes("data-page-faq"), `${page}: page footer`);
+  const block = html.match(
+    /<section[^>]*aria-labelledby="about-the-data"[^>]*>([\s\S]*?)<\/section>/,
+  );
+  assert.ok(block, `${page}: About the data`);
+  assert.ok(
+    html.indexOf(block[0]) < html.indexOf("data-page-faq"),
+    `${page}: credit before FAQ`,
+  );
+  assert.match(block[1], /href="https:\/\//, `${page}: source owner link`);
+  const bulletCount = (block[1].match(/<li>/g) ?? []).length;
+  assert.ok(bulletCount >= 2 && bulletCount <= 4, `${page}: reading notes`);
+  assert.ok(
+    block[1].includes("Consult the cited sources"),
+    `${page}: disclaimer`,
+  );
+  for (const [, anchor] of html.matchAll(/href="[^"]*\/about\/#([^"]+)"/g))
+    assert.ok(
+      aboutHtml.includes(`id="${anchor}"`),
+      `${page}: missing About section ${anchor}`,
+    );
   for (const id of entry.faq)
     assert.equal(
       html.includes(`id="faq-${id}"`),

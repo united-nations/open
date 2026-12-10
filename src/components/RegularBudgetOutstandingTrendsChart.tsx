@@ -301,8 +301,7 @@ export function RegularBudgetOutstandingTrendsChart({
                           ))}
                         </div>
                         <p className="mt-3 text-xs text-gray-600">
-                          Includes previous years’ arrears. Changes reflect
-                          payments, credits and new assessments.
+                          The reported balance includes earlier years.
                         </p>
                       </>
                     )}

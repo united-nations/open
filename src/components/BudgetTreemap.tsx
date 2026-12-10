@@ -622,7 +622,7 @@ export function buildEntityProjection(
       basis: "derived_entity_projection",
       values: {},
       completeness: "incomplete",
-      note: "Published whole-budget amount not reconciled to a budget part.",
+      note: "Calculated balance between the published total and the listed budget parts.",
     };
     syntheticPartNodes.push(residualPart);
     add(residualPart, root, undefined, residual, {});
@@ -2636,11 +2636,8 @@ export function BudgetTreemap({
 
       {withheldBreakdowns > 0 && (
         <p className="mb-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-          {withheldBreakdowns} published parent total
-          {withheldBreakdowns === 1 ? " has" : "s have"} a lower-level breakdown
-          that does not reconcile. The chart preserves each parent total and
-          withholds its child geometry; open the flagged tile to inspect the
-          published lines and difference.
+          Open the marked tiles to see the individual amounts in the source.
+          Their areas use the published total.
         </p>
       )}
 
@@ -2911,7 +2908,7 @@ export function BudgetTreemap({
                                   ) > 5000 && (
                                     <TriangleAlert
                                       className="h-3 w-3 shrink-0 text-amber-200"
-                                      aria-label="Published breakdown does not reconcile"
+                                      aria-label="See the individual amounts in the source"
                                     />
                                   )}
                                 </div>

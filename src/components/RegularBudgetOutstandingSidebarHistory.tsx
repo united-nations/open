@@ -72,9 +72,8 @@ export function RegularBudgetOutstandingSidebarHistory({
             </p>
           )}
           <p className="my-3 text-sm text-gray-600">
-            Includes previous years’ arrears. Balance / annual assessment is a
-            comparison with one year’s assessment, not the percentage of that
-            year left unpaid.
+            The balance includes earlier years. The percentage compares it with
+            one year’s assessment.
           </p>
           <RegularBudgetOutstandingTrendsChart
             rows={rows}

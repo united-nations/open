@@ -32,7 +32,7 @@ export function assessmentMeasures(year?: number) {
   return {
     assessed: {
       label: "Assessed contributions payable",
-      explanation: `The amount members were required to pay in assessed contributions for ${paymentYear}.`,
+      explanation: `Assessments that organizations reported for ${paymentYear}.`,
     },
     current: {
       label:

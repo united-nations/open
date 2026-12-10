@@ -41,17 +41,21 @@ try {
     if (route !== "/about/") {
       const link = page.locator("[data-methodology-link]");
       assert.equal(await link.count(), 1);
-      assert.equal(await link.getAttribute("href"), "/about/#ceb-methodology");
+      assert.equal(
+        await link.getAttribute("href"),
+        route === "/" ? "/about/" : "/about/#ceb-methodology",
+      );
       assert.equal(await page.locator("[data-ceb-methodology]").count(), 0);
       assert.equal(
         await page.locator("[data-extraction-disclaimer]").count(),
         0,
       );
-      const references = page.locator("[data-page-references]");
       if (route !== "/") {
-        const notice = await references.innerText();
-        assert.match(notice, /uses data from CEB Financial Statistics/);
-        assert.match(notice, /figures are not authoritative/);
+        const notice = await page
+          .getByRole("region", { name: "About the data", exact: true })
+          .innerText();
+        assert.match(notice, /Explore CEB Financial Statistics/);
+        assert.match(notice, /Consult the cited sources/);
         assert.equal(
           notice.includes("UNINFO"),
           flags.uninfo &&
@@ -74,7 +78,9 @@ try {
           "intro source retained",
         );
       const isAfterCharts = await page.evaluate(() => {
-        const notes = document.querySelector("[data-page-references]");
+        const notes = document.querySelector(
+          "[data-page-references], #home-questions",
+        );
         return Array.from(document.querySelectorAll("[data-chart-hint]")).every(
           (chart) =>
             Boolean(
@@ -88,7 +94,7 @@ try {
       if (route === "/system/contributors/") {
         await link.click();
         await page.waitForURL("**/about/#ceb-methodology");
-        await page.locator("[data-ceb-methodology]").waitFor();
+        await page.locator("#ceb-methodology").waitFor();
       }
     } else {
       const disclaimer = page.getByRole("region", {
@@ -105,29 +111,16 @@ try {
           .getAttribute("href"),
         "https://www.un.org/en/about-us/terms-of-use",
       );
-      const sourceNotes = page.getByRole("button", {
-        name: "Notes published by CEB",
-        exact: true,
-      });
-      assert.equal(await sourceNotes.getAttribute("aria-expanded"), "false");
-      await sourceNotes.click();
-      const notes = page.getByRole("region", {
-        name: "Notes published by CEB",
-        exact: true,
-      });
-      assert.equal(await notes.locator("ol > li").count(), 7);
-      for (const note of methodology.officialNotes)
-        assert.ok((await notes.innerText()).includes(note.text));
       assert.ok(
-        (await notes.innerText()).includes(
-          "Terminology has already been made consistent",
+        (await page.locator("#ceb-methodology").innerText()).includes(
+          methodology.introduction,
         ),
       );
       assert.equal(
-        await page
-          .getByRole("heading", { name: "Peace Operations", exact: true })
-          .count(),
-        flags.peaceOperations ? 1 : 0,
+        (await page.locator("#secretariat-overview").innerText()).includes(
+          "Peace Operations",
+        ),
+        flags.peaceOperations,
       );
       assert.equal(
         await page.locator("#uninfo-methodology").count(),
@@ -242,25 +235,24 @@ try {
     ["/secretariat/peacekeeping-budget/", "peacekeeping-budget"],
     [
       "/secretariat/peacekeeping-budget/contributors/",
-      "peacekeeping-contributors",
+      "programme-budget-contributors",
     ],
     ["/secretariat/trust-funds/", "trust-funds"],
-    ["/secretariat/trust-funds/contributors/", "trust-fund-contributors"],
+    ["/secretariat/trust-funds/contributors/", "trust-funds"],
   ]) {
     if (!enabled(route)) continue;
     await page.goto(portalUrl + route, { waitUntil: "networkidle" });
     const section = page.locator("[data-page-references]");
     assert.equal(await section.count(), 1);
+    const credit = page.getByRole("region", {
+      name: "About the data",
+      exact: true,
+    });
     assert.equal(
-      await section.locator("[data-extraction-disclaimer]").count(),
+      await credit.locator("[data-extraction-disclaimer]").count(),
       anchor === "overview" ? 0 : 1,
     );
-    assert.match(
-      await section.innerText(),
-      anchor === "overview"
-        ? /financial compilation.*not authoritative/s
-        : /automatically extracted.*not authoritative/s,
-    );
+    assert.match(await credit.innerText(), /Consult the cited sources/);
     assert.equal(
       await page.locator("[data-secretariat-methodology]").count(),
       0,
@@ -293,15 +285,7 @@ try {
     await link.click();
     await page.waitForURL("**/about/#secretariat-" + anchor);
     const target = page.locator('[id="secretariat-' + anchor + '"]');
-    await page.waitForFunction(
-      (id) =>
-        document.getElementById(id)?.getAttribute("aria-expanded") === "true",
-      "secretariat-" + anchor,
-    );
-    assert.equal(await target.getAttribute("aria-expanded"), "true");
-    await page
-      .locator('[data-secretariat-methodology="' + anchor + '"]')
-      .waitFor();
+    await target.waitFor();
     results.push(
       route + ": clean footer; methodology link opens matching About section",
     );

@@ -8,9 +8,7 @@ export function CebAssessmentRevenueNote({
 }) {
   return (
     <p className={className}>
-      Assessed contributions here are revenue recognized in organizations’
-      accounts, which can include unpaid amounts and differ from amounts billed;
-      see{" "}
+      Organizations record assessed revenue in their accounts. See{" "}
       <Link
         href={SYSTEM_ASSESSMENTS_PATH}
         className="underline underline-offset-2"

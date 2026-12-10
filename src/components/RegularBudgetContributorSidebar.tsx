@@ -190,10 +190,9 @@ export function RegularBudgetContributorSidebar({
                 </dd>
               </dl>
               <p className="mt-2 text-sm text-gray-500">
-                The honour roll records full settlement, not individual partial
-                payments.
+                The honour roll gives the date of full payment.
                 {SHOW_REGULAR_BUDGET_OUTSTANDING &&
-                  " Outstanding balances below show the amount still owed at a separate autumn reporting date."}
+                  " The Committee reports outstanding balances on a separate date."}
               </p>
             </FinancialPanelSection>
           </>
@@ -246,8 +245,7 @@ export function RegularBudgetContributorSidebar({
             </>
           )}
           <p className="mt-2 text-sm text-gray-500">
-            Assessments are the amounts the Member State was required to pay
-            each year, not the payments actually received.
+            The circulars show the assessment for each year.
           </p>
         </FinancialPanelSection>
         <FinancialPanelSection heading="Payment status history">

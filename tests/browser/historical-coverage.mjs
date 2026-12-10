@@ -69,7 +69,7 @@ try {
   await about.goto(portalUrl + "/about/#ceb-methodology", {
     waitUntil: "networkidle",
   });
-  await about.locator("[data-ceb-methodology]").waitFor();
+  await about.locator("#ceb-methodology").waitFor();
   await about.close();
   assert.equal(await selectedYearLabel(yearSelector(donors)), "2011");
   assert.equal((await yearsWithData(yearSelector(donors))).at(-1), "2011");

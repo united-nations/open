@@ -1,64 +1,7 @@
 {
-  "title": "CEB methodology and source notes",
   "source": {
     "label": "CEB Financial Statistics",
     "url": "https://unsceb.org/statistics/financial-statistics/?tab=revenue"
   },
-  "officialNotes": [
-    {
-      "text": "The revenue and expenses amounts reflect data as reported by organizations in their respective financial statements, without adjustments for revenue and/or expenses associated with transfers of funding between UN organizations."
-    },
-    {
-      "text": "Data and charts are updated annually, on conclusion of individual management survey reporting cycles, figures are quality assured and validated with the organizations’ audited financial statements wherever possible."
-    },
-    {
-      "text": "The data presented include additional six entities (CTBTO, ICC, UNCDF, UNFCCC, UNRISD, UNSSC) from 2017, three more entities (OPCW, UNITAID, IARC) from 2018, from 2019, (ITLOS) and two more from 2021 (UNCCD, ISA)."
-    },
-    {
-      "text": "2023 revenue by contributor data does not include contributions to IRMCT."
-    },
-    {
-      "text": "ITC did not submit data for 2025."
-    },
-    {
-      "text": "Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China. Please also refer to the official announcement by WTO at",
-      "links": [
-        {
-          "label": "https://www.wto.org/english/news_e/pres01_e/pr253_e.htm",
-          "url": "https://www.wto.org/english/news_e/pres01_e/pr253_e.htm"
-        }
-      ],
-      "portalAddition": "[Terminology has already been made consistent with United Nations terminology on this website: Taiwan Province of China.]"
-    },
-    {
-      "text": "References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999)."
-    }
-  ],
-  "transformations": [
-    {
-      "id": "names-and-grouping",
-      "title": "Names and grouping",
-      "text": "We standardize contributor and organization names and use readable labels for organization codes. Geographic records are grouped for display using UN M49 regions, with reviewed corrections to location names and reporting levels."
-    },
-    {
-      "id": "revenue-breakdowns",
-      "title": "Revenue and contributors",
-      "text": "We combine reported revenue totals with the available contributor and financing breakdowns. Differences between a total and its identified contributors appear as Other within a known contributor category, or Unattributed. These calculated balances can be positive or negative. Historical financing instruments not matched to the four main categories are grouped under Other financing instruments."
-    },
-    {
-      "id": "expenditure-breakdowns",
-      "title": "Expenditure",
-      "text": "We use reported organization totals and their geographic, function and SDG breakdowns. SDG figures include expenditure reported on accrual and budgetary accounting bases. Non-SDG is a reported category; Not specified is the calculated difference between total expenditure and the reported SDG and Non-SDG amounts. Functions retain the earlier classification before the change in 2018."
-    },
-    {
-      "id": "charts",
-      "title": "Charts",
-      "text": "Negative amounts remain in totals and details; treemap areas show positive amounts. Flow diagrams place each organization’s contributor breakdown alongside its expenditure breakdowns."
-    }
-  ],
-  "coverageNotes": [],
-  "introduction": "The UN System pages use CEB Financial Statistics, compiled from financial information reported by UN organizations. We use the latest release, including revisions to earlier years. Amounts are in US dollars at the prices of the year reported.",
-  "readingNotes": [
-    "CEB totals include transfers between UN organizations, so combined amounts can count the same funding more than once. Reporting coverage and source revisions affect comparisons over time. Missing observations and blank amounts remain unavailable."
-  ]
+  "introduction": "The statistics cover revenue and expenditure reported by UN organizations."
 }

@@ -78,7 +78,7 @@ export const DATASETS = {
     label: "Assessments",
     name: "UN peacekeeping assessment circulars",
     href: "https://www.un.org/en/ga/contributions/peacekeeping.shtml",
-    method: "/about/#secretariat-peacekeeping-contributors",
+    method: "/about/#secretariat-programme-budget-contributors",
   },
   "trust-funds": {
     label: "Trust fund accounts",

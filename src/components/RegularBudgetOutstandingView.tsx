@@ -199,7 +199,7 @@ export function RegularBudgetOutstandingView({
           {
             name: "Sort by Member State",
             amount:
-              "Remaining unpaid contributions, including prior-year arrears, at the displayed reporting date",
+              "Balance the Committee reports as outstanding on this date, including earlier years",
             share:
               "Country balance divided by the reported total at this snapshot",
             relative:
@@ -246,8 +246,8 @@ export function RegularBudgetOutstandingView({
           Outstanding contributions
         </SectionHeading>
         <p className="mt-2 text-gray-600">
-          Amounts still owed to the regular budget, including previous years’
-          arrears, after partial payments and credits. Annual autumn snapshots.
+          The Committee on Contributions reports these balances on the date
+          shown. They include earlier years.
         </p>
       </div>
       {!snapshot ? (
@@ -367,8 +367,8 @@ export function RegularBudgetOutstandingView({
               >
                 <caption className="sr-only">
                   Outstanding contributions at {date(snapshot.meta.as_of)}.
-                  Includes previous years’ arrears; balance relative to
-                  assessment can exceed 100%.
+                  Balances include earlier years and can exceed one year’s
+                  assessment.
                 </caption>
                 <thead className="block overflow-y-hidden bg-gray-50 [scrollbar-gutter:stable]">
                   <tr

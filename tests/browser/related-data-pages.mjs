@@ -101,7 +101,7 @@ try {
     if (route === assessments)
       assert.match(
         await page.locator("[data-extraction-disclaimer]").innerText(),
-        /Assessments and payments are compiled from CEB Financial Statistics\. Only the reported outstanding balances were automatically extracted/,
+        /extracts some figures from source documents automatically/,
       );
     assert.equal(
       await page

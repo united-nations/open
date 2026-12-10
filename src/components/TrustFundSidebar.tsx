@@ -836,7 +836,7 @@ function TrustFundDetails({
           )}
           {year === 2020 && node.code === "HDM" && (
             <Link
-              href="/about/#secretariat-trust-fund-contributors"
+              href="/about/#secretariat-trust-funds"
               className="text-sm text-un-blue underline underline-offset-2"
             >
               2020 transfer schedule and statement reconciliation

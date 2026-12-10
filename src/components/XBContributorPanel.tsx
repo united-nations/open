@@ -110,10 +110,7 @@ function ContributorDetails({ row }: { row: XBContributorRow }) {
         </p>
       )}
       {row.needsReview && (
-        <p>
-          The contributor label is retained as printed and requires identity
-          review.
-        </p>
+        <p>The schedule lists this contributor under the name shown.</p>
       )}
       {row.sources.some((source) => !source.pdfPage) && (
         <details>
@@ -330,7 +327,7 @@ export function XBContributorPanel({
                 {(showAll ? rows : rows.slice(0, 10)).map((row) => {
                   const rankedRow = (
                     <FinancialPanelRankedRow
-                      label={`${row.name}${row.needsReview ? " (source label under review)" : ""}`}
+                      label={row.name}
                       value={formatBudget(row.amount)}
                     >
                       <FinancialPanelBar

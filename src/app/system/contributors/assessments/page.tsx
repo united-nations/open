@@ -27,9 +27,8 @@ export default function SystemAssessmentsPage() {
         title="To what extent are assessed contributions paid?"
         description={
           <>
-            Assessed contributions are amounts members are required to pay under
-            each organization’s rules. Explore assessments payable, payments
-            received and balances still owed, by contributor and organization.
+            Explore assessments, payments and reported outstanding balances by
+            contributor and organization.
           </>
         }
         sources={

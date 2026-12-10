@@ -28,7 +28,6 @@ import type {
   BudgetMeta,
   BudgetNode,
 } from "@/types";
-import { formatBudget } from "@/lib/entities";
 import {
   budgetFundingEntries,
   formatBudgetNode,
@@ -762,13 +761,9 @@ function BudgetDetailSidebar({
                   </div>
                   {Math.abs(childGap) > Math.abs(node.amount) * 0.001 && (
                     <p className="mt-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                      The published parent total is {formatBudget(node.amount)},
-                      but the published lines below add to{" "}
-                      {formatBudget(childSum)}— a difference of{" "}
-                      {formatBudget(Math.abs(childGap))}.
                       {dataset?.startsWith("budget-ppb")
-                        ? " Tile areas are scaled to fill the parent using the available breakdown; displayed amounts remain as published."
-                        : " The parent total remains authoritative; this breakdown is flagged and is not used to size the main treemap."}
+                        ? "Tile areas use the available breakdown. The amounts shown come from the budget document."
+                        : "The tile uses the published total. The individual amounts are listed above."}
                     </p>
                   )}
                 </>

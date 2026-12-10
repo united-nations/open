@@ -89,13 +89,13 @@ try {
   assert.equal(await section.getByRole("table").count(), 0);
   assert.equal(await section.locator("details").count(), 0);
   const methodologyPage = await browser.newPage();
-  await methodologyPage.goto(portalUrl + "/about/#ceb-presentation", {
+  await methodologyPage.goto(portalUrl + "/about/#ceb-methodology", {
     waitUntil: "networkidle",
   });
   assert.equal(
     await methodologyPage
       .getByRole("link", {
-        name: "Download the CEB geographic source data",
+        name: "CEB Financial Statistics",
         exact: true,
       })
       .count(),
