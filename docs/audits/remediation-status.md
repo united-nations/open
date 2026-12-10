@@ -1,6 +1,6 @@
 # Remediation status — 24 September 2026
 
-> **Historical document — current CEB policy:** This document retains the findings, source vintage or design proposals of its original investigation. It is not the current CEB transformation contract. See [CEB methodology](../ceb-methodology.md) and the current source register/manifest for active rules and coverage.
+> **Historical document — current CEB policy:** This document retains the findings, source vintage or design proposals of its original investigation. It is not the current CEB transformation contract. See [CEB methodology](../methodology/ceb.md) and the current source register/manifest for active rules and coverage.
 
 All 21 audit findings have a disposition below. Source limitations are explicitly distinguished from corrected implementation defects. This is a local implementation and verification result, not a deployed-site or comprehensive source certification.
 
@@ -43,7 +43,7 @@ The newer CEB geographic vintage is not silently adopted: its grain and historic
 
 **9 October 2026 update:** The CEB 2025 integration supersedes the frozen-geography limitation above and in SYS-07. The portal now uses the complete current CEB historical vintage, selects E06 geographic totals to avoid overlapping components, and preserves revised source allocations. See the [integration review](ceb-2025-review.md) for reconciliation and validation. The separate UNINFO and Secretariat limitations remain applicable.
 
-See [implementation notes](../data-integrity-remediation.md), [Python regressions](../../python/tests/test_audit_remediation.py), and [reproducible validation](validation.md). Detailed original evidence remains in the ignored local archive `audits/2026-09-16/`.
+See [implementation notes](../plans/data-integrity-remediation.md), [Python regressions](../../python/tests/test_audit_remediation.py), and [reproducible validation](validation.md). Detailed original evidence remains in the ignored local archive `audits/2026-09-16/`.
 
 ## Follow-up: peacekeeping stages and React checks (2026-09-24)
 
@@ -52,7 +52,7 @@ See [implementation notes](../data-integrity-remediation.md), [Python regression
 - All 13 existing lint errors and four warnings have been resolved. Annual sidebar values now derive from initial props or keyed, cancellation-protected requests, and loading/error states no longer copy older years into the selection. Deep-link synchronization and animation state no longer trigger the flagged immediate effect updates; ref updates occur after commit.
 - Follow-up validation: 57 Python tests, 10 citation tests, clean lint, TypeScript and static build. Browser evidence is saved in `peacekeeping-stages-browser.json` and the follow-up validation directory. Repeated checks reproduced the hydration issue on contributor pages. Development traces showed generated ID mismatches in contributor selectors and the payment-timeline toggle during initial chart loading. Those controls now mount with their asynchronously loaded data, avoiding hydration of IDs across the changing chart tree. Verification passed across 30 development loads and 70 production loads (14 routes repeated five times), with no hydration or JavaScript errors. Seven peacekeeping-stage cases and eight sidebar-year cases also passed.
 - Source-access retest: the 2025/26 MINURSO assessment PDF and prior-year index still return HTTP 403. This is separate from the newly exposed mission budget stages. Independent verification remains open.
-- Remaining source checks have a concrete plan in [remaining-source-audit-plan.md](remaining-source-audit-plan.md).
+- Remaining source checks have a concrete plan in [remaining-source-audit-plan.md](../plans/remaining-source-audit-plan.md).
 - Changes remain in the local workspace; this follow-up does not commit, push or deploy the combined pre-existing and remediation changes.
 
 ## Integration verification (2026-09-25)

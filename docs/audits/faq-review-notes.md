@@ -1,5 +1,7 @@
 # FAQ review notes
 
+Historical review from 6 December 2026. For the current questions and source links, see the [FAQ files](../../content/notes/faq/).
+
 For the correctness and clarity reviewers. Generated on 6 December 2026 (round 3) from `content/notes/faq/*.md` (public answers) and `content/notes/internal/faq-sources/*.md` (internal source notes, never published). The registry files are the source of truth; edit them, not this file.
 
 Pages show the Markdown answer; its first sentence is the answer to the question. The short answer is used in chart notes and search. Page placement is in `content/pages.ts` (`PAGES`, `GENERAL_FAQ`); About (`/about/#questions`) and `/about/faq/` list every question by topic. Retired in round 3: `chart-source-labels` (merged into `secretariat-three-totals`). Renamed: `overhead-and-staff` → `functions-and-overhead`. Split: `who-pays-not-paid` → `assessment-scale` + `who-pays-not-paid` (honour roll).
@@ -338,7 +340,7 @@ It shows expenditure that UN System organizations reported for work in or for th
 
 **Review sources and checks.**
 
-- public/data/country-expenses-2024.json: CEB expenditure by country of location (E06 total-expense records, docs/data-fusion-expenses.md). Contributions by government: donors-2024.json on Contributors.
+- public/data/country-expenses-2024.json: CEB expenditure by country of location (E06 total-expense records, docs/methodology/ceb.md). Contributions by government: donors-2024.json on Contributors.
 
 ### Why do the country figures not add up to the total?
 
@@ -356,7 +358,7 @@ Organizations report part of their expenditure for regions or for global work, a
 
 **Review sources and checks.**
 
-- public/data/geographic-expenses-2024.json by level: country 45.35bn, region 3.55bn, subregion 1.78bn, global 15.36bn; total 66.04bn. Regional and global amounts not allocated: docs/data-fusion-expenses.md; content/notes/system/location-totals-not-allocated.md.
+- public/data/geographic-expenses-2024.json by level: country 45.35bn, region 3.55bn, subregion 1.78bn, global 15.36bn; total 66.04bn. Regional and global amounts not allocated: docs/methodology/ceb.md; content/notes/system/location-totals-not-allocated.md.
 
 ### What do “Non-SDG” and “Not specified” mean on the Goals page?
 
@@ -377,7 +379,7 @@ In 2024, of $66.0bn, organizations reported $54.9bn against goals and $11.1bn as
 **Review sources and checks.**
 
 - public/data/sdg-expenses-2024.json: goals 1–17 54.92bn, non_sdg 11.06bn, sdg_not_specified 0.065bn; total 66.04bn. Negative Not specified example: IOM -33.1m.
-- Definitions: docs/data-fusion-expenses.md, 'SDG reconciliation': Non-SDG is CEB's reported x00; Not specified is total minus reported SDGs 1–17 and Non-SDG, signed.
+- Definitions: docs/methodology/ceb.md, 'SDG reconciliation': Non-SDG is CEB's reported x00; Not specified is total minus reported SDGs 1–17 and Non-SDG, signed.
 
 ## Budget and funding terms
 

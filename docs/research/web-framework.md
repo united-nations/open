@@ -1,6 +1,6 @@
 # UN Transparency Portal (open.un.org) - Technical Analysis
 
-> **Historical document — current CEB policy:** This document retains the findings, source vintage or design proposals of its original investigation. It is not the current CEB transformation contract. See [CEB methodology](../ceb-methodology.md) and the current source register/manifest for active rules and coverage.
+> **Historical document — current CEB policy:** This document retains the findings, source vintage or design proposals of its original investigation. It is not the current CEB transformation contract. See [CEB methodology](../methodology/ceb.md) and the current source register/manifest for active rules and coverage.
 
 ## Executive Summary
 

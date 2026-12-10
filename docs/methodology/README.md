@@ -1,0 +1,25 @@
+# Open UN data methodology
+
+Each guide identifies the source, the reporting period, the coverage and the steps used to produce the portal data. Sources can report the same funds at different stages. Read the guide for the figure you are using.
+
+| Source | What the guide covers |
+| --- | --- |
+| [CEB financial statistics](ceb.md) | Organization and contributor accounts, locations, functions, goals, assessments, receipts and outstanding balances |
+| [CEB personnel statistics](ceb-personnel.md) | Staff counts, reporting units and workforce trends |
+| [UNINFO](uninfo.md) | Cooperation Framework resources, country activities and results |
+| [Multi-Partner Trust Fund Office Gateway](mptf.md) | Deposits, transfers, expenditure and source coverage |
+| [OCHA Pooled Funds Data Hub](ocha.md) | Contributions and allocations for CERF and country-based funds |
+| [Secretariat annual report](secretariat-overview.md) | Financial compilation by entity, priority and mission |
+| [Programme budget](programme-budget.md) | Budget stages, assessment circulars, honour rolls and financial situation reports |
+| [Peacekeeping budget](peacekeeping.md) | Mission budgets, performance reports, fiscal years and assessments |
+| [Trust fund schedules](trust-funds.md) | Fund accounts, contributions, transfers and separate entity reports |
+
+Dated findings are in [audits](../audits/). Integration and remediation work is in [plans](../plans/). Source investigations are in [research](../research/).
+
+## Public writing
+
+- Name the data owner and link to the original document. Use the source’s measure, reporting period and units.
+- Use the source figures as printed. Identify portal sums and calculated balances. Describe differences in coverage and accounting basis only to the extent needed to read the chart.
+- Attribute outstanding balances to the reporting source and give its date. Use the honour roll for the date of full payment.
+- Refer readers to the relevant document for legal status, powers and obligations. Avoid interpreting statutes or resolutions and evaluating source figures.
+- Keep FAQ answers to a definition, the necessary facts and the source. Keep detailed processing and historical reviews in these guides.

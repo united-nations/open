@@ -45,7 +45,7 @@ class PPBFundingCoverageTest(unittest.TestCase):
         data = json.loads((ROOT / "public/data/budget-ppb-expenditure-2025.json").read_text())
         import csv
         from decimal import Decimal
-        with (ROOT / "docs/data-quality/ppb-funding-coverage-audit.csv").open() as handle:
+        with (ROOT / "docs/audits/ppb-funding-coverage-audit.csv").open() as handle:
             controls = list(csv.DictReader(handle))
         units = {n["label"].casefold(): n for n in data["nodes"] if n["tier"] == "budget_unit"}
         from ppb_funding_coverage import entity_key

@@ -12,4 +12,4 @@ The public answer distinguishes expenditure by location from contributions by go
 
 Sources and checks behind the public answer `location-country-figure` (round 3 review, 6 December 2026):
 
-- public/data/country-expenses-2024.json: CEB expenditure by country of location (E06 total-expense records, docs/data-fusion-expenses.md). Contributions by government: donors-2024.json on Contributors.
+- public/data/country-expenses-2024.json: CEB expenditure by country of location (E06 total-expense records, docs/methodology/ceb.md). Contributions by government: donors-2024.json on Contributors.

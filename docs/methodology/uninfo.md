@@ -36,3 +36,7 @@ must not be summed together.
 Regression checks in `python/tests/test_uninfo_integrity.py` compare every
 exported framework identity and parent with the retained raw snapshot, and check
 country and global SDG amounts independently against their own source responses.
+
+## Country and goal breakdowns
+
+Country and goal sidebars use [UNINFO](<https://uninfo.org/>) data on resources required, available and spent for UN Cooperation Framework activities in programme countries. We group reported figures by country, organization and goal. Shared workspace totals are labelled; country-by-goal breakdowns use records with a verified country and annual reporting period.

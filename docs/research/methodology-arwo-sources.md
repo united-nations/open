@@ -50,7 +50,7 @@ The frontend source is produced by `python/11-export_secretariat_json.py`, using
 - `data/un-secretariat-expenses-2024.csv` and `-2025.csv`: non-overlapping annual
   extracts from `data/internal/ARWO_2019-2025.xlsx`, sheet `Data_Raw_19-25`.
 - `python/10-extract_arwo_expenses.py` checks historical financial observations
-  before appending new years. See [the extraction policy](../arwo-expenses-extension.md).
+  before appending new years. See [the extraction policy](../plans/arwo-expenses-extension.md).
 
 The workbook's source tabs establish these components:
 

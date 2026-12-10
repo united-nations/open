@@ -11,8 +11,7 @@ SDG actual expense records: 2018–2025; source budget observations are excluded
 All available historical observations now use the current CEB release, captured
 29 October 2026. ITC did not report for 2025. Source hashes, missing amount cells
 and coverage are recorded in `public/data/ceb-source.json`. The shared processing
-contract is [CEB methodology](ceb-methodology.md), rendered from
-[`data/ceb-methodology.json`](../data/ceb-methodology.json).
+contract is in the [CEB methodology guide](methodology/ceb.md).
 
 ### Coverage policy
 

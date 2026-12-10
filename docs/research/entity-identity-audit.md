@@ -52,7 +52,7 @@ helps distinguish the directing department from mission finances. The inspected
 local [CEB aggregate reference](../../data/references/ceb-aggregate-entities.json)
 records the portal's perimeter; a local mapping is not independent proof of
 CEB's full source definition. Current handling is specified in
-[CEB methodology](../ceb-methodology.md).
+[CEB methodology](../methodology/ceb.md).
 
 ### DCO and the Resident Coordinator system
 

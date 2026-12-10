@@ -144,13 +144,13 @@ Habitat/ITC component scopes for provenance and fund-specific uses, but the
 entity charts publish only their aggregate scope. The exporter never adds
 component rows and their printed total as independent money.
 
-- [Main extraction pack and limitations](../data/trust-fund-source-candidates/README.md)
-- [UNODC pledge sources and reconciliation](../data/trust-fund-source-candidates/unodc-contributors/README.md)
-- [Archived UNEP contributor research](../data/trust-fund-source-candidates/unep-contributors/README.md)
-- [Fund-only financial-position evidence](../data/trust-fund-source-candidates/fund-position-research/README.md)
-- [Historical report inventory and extraction pilot](../data/trust-fund-source-candidates/historical-research/README.md)
-- [Secretariat reporting boundaries and ARWO comparison](research/data-sources-overview/secretariat-separate-xb-funds.md)
-- [Volume I extraction and attribution](trust-fund-schedules.md)
+- [Main extraction pack and limitations](../../data/trust-fund-source-candidates/README.md)
+- [UNODC pledge sources and reconciliation](../../data/trust-fund-source-candidates/unodc-contributors/README.md)
+- [Archived UNEP contributor research](../../data/trust-fund-source-candidates/unep-contributors/README.md)
+- [Fund-only financial-position evidence](../../data/trust-fund-source-candidates/fund-position-research/README.md)
+- [Historical report inventory and extraction pilot](../../data/trust-fund-source-candidates/historical-research/README.md)
+- [Secretariat reporting boundaries and ARWO comparison](../research/data-sources-overview/secretariat-separate-xb-funds.md)
+- [Volume I extraction and attribution](../methodology/trust-funds.md)
 
 Historical research retrieved the 16 official 2019–2022 entity reports and a
 validated UNEP 2022 pilot. This is source-ready research, not published historical

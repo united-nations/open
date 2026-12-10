@@ -1,4 +1,4 @@
-# Peacekeeping contributors
+# Peacekeeping budgets and contributors
 
 ## Scope
 
@@ -128,3 +128,15 @@ presentations provide dated payment and arrears snapshots, while daily amounts
 assessed, paid and owed are held in the restricted Umoja Contributions Portal.
 Payment data should be integrated as a separate dated source rather than derived
 as a difference from these circulars.
+
+## Budget and performance reports
+
+Figures come from [peacekeeping budget and performance reports](<https://research.un.org/en/docs/peacekeeping>) and General Assembly decisions. The totals cover the missions, support offices, service centres and support account in the consolidated UN budget tables. They include MINUSMA liquidation costs and the United Nations Support Office in Haiti in the periods in which they are reported. Financial years run from July to June.
+
+The chart uses gross amounts and reports voluntary contributions in kind separately. Mission appropriations use the amounts for maintaining each mission. The prorated shares used to finance central support are counted in the corresponding support accounts. The 2025/26 approved total uses the final Haiti appropriation in place of the earlier commitment authority.
+
+UNTSO and UNMOGIP are financed from the regular budget. The Secretariat Overview follows the Annual Report compilation, which uses 2024/25 budget allocations for its 2025 peacekeeping records. The expenditure view here follows the expenditure column of the performance reports.
+
+## Assessment periods and mission totals
+
+We combine mission-by-mission [UN peacekeeping assessment circulars](<https://www.un.org/en/ga/contributions/peacekeeping.shtml>), adding assessment sections and subtracting credits for earlier periods. The result is the net amount assessed to each Member State. Payments and arrears are separate measures. Source exceptions are identified in the affected Member State’s sidebar.

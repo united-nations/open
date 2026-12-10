@@ -100,18 +100,13 @@ programme-budget section, not as a mission.
 
 ## CEB methodology and nominal values
 
-[data/ceb-methodology.json](data/ceb-methodology.json) is the single content source
-for CEB source notes and the portal processing summary. About holds this note,
-separate methodology subsections for the Secretariat views, and the UNINFO note
-when that feature is enabled. Data pages link to the relevant About section and
-retain basic source links in their introductions. Selected-year references,
-signed adjustments and nonpositive-fund navigation remain in local data details.
+[The methodology guides](docs/methodology/README.md) document source scope, processing and validation. About lists the sources, general reading notes and disclaimer. Each data page links to the original sources above its FAQ. Figure-level citations are in the detail panels.
 
 System financial totals remain CEB-only. Contributor classifications follow the
 source, reported aggregates stay distinct from calculated balances, and
 unresolved historical financing records are disclosed without guessed main types.
 The portal uses nominal source USD; CPI adjustment is disabled. See
-[the current methodology contract](docs/ceb-methodology.md).
+[the current methodology contract](docs/methodology/ceb.md).
 
 ## Tech Stack
 
@@ -167,11 +162,11 @@ Python scripts in `python/` fetch and process raw data into JSON. Run them in nu
 See [`docs/`](docs/) for detailed documentation:
 
 - [Data Availability](docs/data-availability.md) — What data exists for which years
-- [CEB Methodology](docs/ceb-methodology.md) — Shared source notes and agreed transformation contract
-- [Revenue Processing](docs/data-fusion-revenue.md) — Source classifications, controls and signed reconciliation
-- [Expense Processing](docs/data-fusion-expenses.md) — CEB-only system expenses, geographic levels, functions and SDGs
-- [Regular-budget Contributors](docs/regular-budget-contributors.md) — Assessment and payment-status methodology
-- [Trust-fund Schedules](docs/trust-fund-schedules.md) — PDF extraction, schema, validation gates, and entity crosswalk
+- [CEB Methodology](docs/methodology/ceb.md) — Shared source notes and agreed transformation contract
+- [Revenue Processing](docs/methodology/ceb.md#ceb-revenue-processing) — Source classifications, controls and signed reconciliation
+- [Expense Processing](docs/methodology/ceb.md#ceb-expense-function-geography-and-sdg-processing) — CEB-only system expenses, geographic levels, functions and SDGs
+- [Regular-budget Contributors](docs/methodology/programme-budget.md) — Assessment and payment-status methodology
+- [Trust-fund Schedules](docs/methodology/trust-funds.md) — PDF extraction, schema, validation gates, and entity crosswalk
 - [Research Notes](docs/research/) — Background research and data source analysis
 
 ## License

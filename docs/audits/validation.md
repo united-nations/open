@@ -36,7 +36,7 @@ published JSON. CEB views use the current official release. Refresh through the 
 pipeline, record current file hashes and coverage, regenerate dependent exports,
 and investigate source changes before updating numerical regression expectations.
 Do not hand-edit source amounts or fabricate a legacy-code crosswalk to make
-tests pass. See [current CEB methodology](../ceb-methodology.md).
+tests pass. See [current CEB methodology](../methodology/ceb.md).
 
 ## PPB 2027 Section 1 funding coverage
 
@@ -117,5 +117,5 @@ logs remain in the ignored local `audits/2026-09-16/` archive. Preserve that arc
 outside Git when handing off the underlying evidence.
 
 See [the historical audit](audit-2026-09-16.md), [remediation status](remediation-status.md)
-and [remaining source-verification plan](remaining-source-audit-plan.md). Passing
+and [remaining source-verification plan](../plans/remaining-source-audit-plan.md). Passing
 these tests does not resolve the independent-source gaps described there.

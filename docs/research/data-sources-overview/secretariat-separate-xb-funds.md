@@ -1,6 +1,6 @@
 # Secretariat membership and separately reported extrabudgetary funds
 
-> **Historical document — current CEB policy:** This document retains the findings, source vintage or design proposals of its original investigation. It is not the current CEB transformation contract. See [CEB methodology](../../ceb-methodology.md) and the current source register/manifest for active rules and coverage.
+> **Historical document — current CEB policy:** This document retains the findings, source vintage or design proposals of its original investigation. It is not the current CEB transformation contract. See [CEB methodology](../../methodology/ceb.md) and the current source register/manifest for active rules and coverage.
 
 Research checked 26 October 2026. The source investigation initially used 2023;
 the reconciliation below extends the check to 2024 and inspects the 2025 ARWO
@@ -101,7 +101,7 @@ with 2022/2023 columns in thousands of USD. Retrieval initially returned HTTP
 physical pp. 51–53 label the measure “Total XB funding received.” Its equivalence
 to recognized IPSAS revenue remains unestablished. A window must not be
 represented as a separate legal trust fund without further evidence. The
-[integration plan](../../trust-fund-source-integration-plan.md) records the
+[integration plan](../../plans/trust-fund-source-integration-plan.md) records the
 retrieved sources, contributor coverage and remaining access gaps.
 
 ## Inclusion approach
@@ -133,7 +133,7 @@ The frontend loads the preserved `data/un-secretariat-expenses.csv` for
 2019–2023 and annual CSV extensions for 2024/2025. Those extensions come from
 `data/internal/ARWO_2019-2025.xlsx`, sheet `Data_Raw_19-25`, through
 `python/10-extract_arwo_expenses.py`. The workbook reproduces the historical
-financial rows; it is not appended wholesale. See [the extension policy](../../arwo-expenses-extension.md).
+financial rows; it is not appended wholesale. See [the extension policy](../../plans/arwo-expenses-extension.md).
 
 For these four entities, the ARWO `Voluntary` category is an XB spending measure,
 not contribution revenue. UNEP, UN-Habitat and UNODC carry only the generic

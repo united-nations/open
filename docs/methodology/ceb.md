@@ -1,0 +1,614 @@
+# CEB financial statistics
+
+The portal uses the current release of [CEB Financial Statistics](https://unsceb.org/statistics/financial-statistics/). The [UN Data Standards for system-wide financial reporting](https://www.unsceb.org/data-standards-united-nations-system-wide-reporting-financial-data/) describe the participating entities and classifications. The [source register](../../public/data/ceb-source.json) records the retrieval date for the release.
+
+The quoted CEB notes are not silently rewritten to match one downloaded file.
+For example, the 2023 IRMCT entity revenue control is available while CEB's
+published note excludes its contributor breakdown. The current files contain
+nominal $1 entries in the government and category presentations; their presence
+does not establish complete contributor detail. Coverage qualifications are
+separate from the source quotation.
+
+## Current data contract
+
+- Use the current CEB release for all available historical years. Do not combine
+  different vintages to preserve previous headline figures. Current file hashes,
+  retrieval information, missing cells and coverage are in
+  [public/data/ceb-source.json](../../public/data/ceb-source.json); available view
+  years are in [public/data/manifest.json](../../public/data/manifest.json).
+- Preserve downloaded source files and source wording. Parsing and presentation
+  mappings do not authorize changing reported amounts or source categories.
+- Use CEB classifications without donor-name overrides or inferred categories.
+  A contributor may have records in multiple source categories. Keep contributor
+  identity, observation category and financing type as separate attributes.
+- Match contributor detail to the explicitly reported recipient and the same
+  year's revenue controls. Full downloaded observations remain in raw sources.
+- Reconcile known detail against reported revenue controls, with signed category
+  and financing balances. Keep reported named contributors, reported aggregates
+  and calculated balances distinguishable and inspectable. Where a category has
+  no contributor breakdown for the organization/year, show its reported total
+  under the source category name; reserve **Other {category}** for balances
+  alongside reported detail.
+- Display historical contributor amounts without a supported financing allocation
+  in the gray **Other financing instruments** category, without guessing a main
+  financing type. In affected organization-years, the remaining unattributed
+  balance also has unresolved financing, keeping the
+  contributor ledger additive. Reported organization financing totals retain
+  CEB's four types. Show the additional filter only where unresolved data exists.
+- Keep system expenses CEB-only; Secretariat and UNINFO remain separately sourced.
+  Only use cross-dimensions actually reported together by a source.
+- Display nominal source USD. CPI adjustment is disabled.
+
+## Detailed implementation references
+
+- [Revenue processing](ceb.md#ceb-revenue-processing)
+- [Expense, SDG, function and geographic processing](ceb.md#ceb-expense-function-geography-and-sdg-processing)
+- [Data availability](../data-availability.md)
+- [Historical legacy-code investigation](../research/ceb-legacy-revenue-codes/README.md)
+
+Dated audits, investigations and old content concepts are retained as historical
+evidence. They do not supersede the central methodology or current processing
+contract. Changes to processing require corresponding changes to the relevant implementation
+document. Update the frontend summary when a change affects the meaning or
+interpretation of displayed figures; do not turn it into a decision log or an
+implementation inventory.
+
+## Assessments and receipts workbook
+
+The UN System's Contributors → Assessed Contributions view includes the separately sourced
+[CEB assessments and receipts workbook](https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/).
+The exporter reads the Data sheet and preserves all financial observations,
+including repeated organization–contributor rows, signed amounts, zeroes and
+blanks. Identified contributor rows are retained even when all three dollar
+fields are blank. It groups contributors using the workbook's category and identifier.
+When a name is absent, the export uses a name reported for the same identifier
+elsewhere in the workbook, or labels the row with its source identifier. Display
+labels use the portal's existing entity and contributor mappings.
+
+Run `uv run python/25-export_ceb_assessments.py` followed by
+`uv run python/99-generate_manifest.py`. The annual files record the workbook
+URL and SHA-256. The exporter accepts `--workbook PATH` for a local copy.
+
+The portal displays 2024 and 2025. Annual exports retain the full source
+coverage. The display excludes IRMCT in both years and ICAO in 2024 from
+assessments, receipts and outstanding balances, including totals, trends and
+assessment details, because of unavailable payment data. IRMCT has blank
+payment fields in 2024 and reported zeros in 2025 despite unavailable
+collection data. ICAO has blank same-year receipts for 36 contributors in 2024,
+covering $2,120,072.24 in assessments; ICAO is included in 2025. Original
+observations remain in the downloads. Among included organizations, the treemap, sidebars and trend sum
+all reported values for each measure, including receipts reported on rows with
+blank assessments. Blank values remain unknown, and partial totals indicate
+missing observations.
+The annual source covers 30 organizations in 2024 and 29 in 2025; after the
+exclusions, the assessment and receipt displays cover 28 in each year. PAHO
+and UN Women appear only in 2025, and ITC, UNITAID and UNOPS appear only in 2024. UNITAR
+appears elsewhere in the 2020–2025 source series and is absent in both years
+shown. Changes over time can reflect differences in reporting coverage.
+Totals sum reported organization figures. ITC and UN Women include allocations
+from assessments already reported under the UN Secretariat, so totals can
+include overlapping amounts.
+
+Grey shows assessed amounts with blank current-year receipts. This amount
+is capped at the assessment less current-year receipts reported on rows with
+an assessment, for each contributor, organization and year. Positive earlier-year
+receipts are shown as a separate fill, and tiles can expand to fit that fill.
+The blue outline marks the reported assessment. The list preserves all records,
+including those without a drawable area. The trend shows receipts in the year
+they were received, including signed adjustments. The source groups all
+earlier assessment years together.
+
+Both treemaps use the same observations: the organizations view groups the
+contributor observations by recipient organization. Organization sidebars show
+the contributor breakdown, and contributor sidebars show the organization
+breakdown. Unknown current-year payments and the capped current-year tile fill
+are calculated within each contributor–organization pair before aggregation, so
+one member's overpayment cannot offset another member's unknown payment status.
+Organization totals and trends are not calculated by reconciling these
+assessments against the separate CEB revenue series.
+
+The Assessed Contributions view contains a treemap with contributor and
+organization views, with the reported payment trend and reported outstanding
+balances in two columns below. Organizations and Contributors
+retain the revenue views and link to Assessed Contributions with a note that assessed
+revenue is recognized in organizations' accounts and can include unpaid amounts.
+The view reuses the existing combined sidebars in place; assessment details
+are scrolled into view inside the panel when opened there, with the same section
+order and broader financial information as on the other tabs. Contributor and
+entity hashes include the selected year, so sharing or
+reloading opens the same record without changing tabs or scrolling the page.
+Existing links on Organizations and Contributors remain supported.
+
+## Outstanding assessments from financial-situation reports
+
+`python/26-export_ceb_assessment_outstanding.py` extracts the **Amount
+outstanding** columns of Table 7 from CEB's financial-situation reports:
+
+| Report | Observation years | PDF pages |
+| --- | --- | --- |
+| [A/77/507](https://unsceb.org/assets/media/reports/report-3755-A77507-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-5-Oct-2022.pdf) | 2020–2021 | 140–141 |
+| [A/79/494](https://unsceb.org/assets/media/reports/report-3825-A79494-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2024.pdf) | 2022–2023 | 29–30 |
+| [A/81/408](https://www.unsceb.org/assets/media/reports/report-3983-A81408-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2026.pdf) | 2024–2025 | 28 |
+
+These are organization-level stocks of uncollected assessed contributions for
+current and prior years, in full nominal US dollars. They are not annual
+assessments less annual receipts, and they do not identify member-state debts.
+They remain separate from the annual assessments-and-receipts dataset. The
+Assessed Contributions view shows these as a separate ranked bar chart beside
+the annual payment trend, below the organization treemap. Each organization
+sidebar shows the selected reported balance and its history for 2024 and 2025.
+The overview keeps dates in tooltips. A separate half-width plot uses the full manifest coverage
+(2020–2025) and a searchable organization selector, initially showing the UN
+Secretariat. It reuses the sidebar plot, preserves missing observations as gaps,
+and displays repeated balances as separate points without connecting them across
+reports. IRMCT remains excluded throughout this trend and ICAO is excluded only
+in 2024. Reporting dates and source citations appear in point tooltips. Sidebars
+show dates next to the balance. The plots reuse the Secretariat outstanding-dues
+colour. A small collapsed expander below the ranked chart and in sidebars
+shows the selected year's original CEB Table 7 footnotes, with markers
+and a source-page link. Footnotes explicitly about one observation year are
+limited to that year; general notes and reporting-history notes apply to both
+years in a report. PDF-generated spaces inside words are suppressed during
+footnote extraction, without rewriting the source wording.
+No combined total owed is calculated across different dates and accounting
+bases, and the balances are not stacked with annual receipts.
+
+Run `uv run python/26-export_ceb_assessment_outstanding.py` and then regenerate
+the manifest. `--reports-dir PATH` accepts local copies named `2022.pdf`,
+`2024.pdf` and `2026.pdf`. The six annual
+`ceb-assessment-outstanding-{year}.json` files preserve source URLs, PDF hashes,
+table notes, original organization labels, row ordinals, PDF pages and original
+amount text. Missing balances remain null, distinct from reported zeroes.
+Labels use the shared organization mapping, with contextual UN/UN-DPO aliases.
+
+`data/ceb-assessment-outstanding-basis.json` holds cited organization/year
+accounting reviews. The exporter requires each review to match exactly one
+CEB balance and its expected reported amount, then attaches audit context
+without changing the source amount. Verified audit dates can resolve an
+uncertain table date, while retaining the original header and a separate audit
+citation. This external audit context is retained as internal research only.
+The public interface shows CEB's amounts, source-header dates (with explicit
+CEB date footnotes taking precedence) and original footnotes, without external
+accounting-basis classifications, audit explanations or research disclaimers.
+Trend lines connect reported balances unless CEB supplies separate budget
+rows; repeated UNFCCC budget rows are not merged or connected across reports.
+
+The percentage column divides each reported outstanding balance by the same
+organization's annual assessments from the separate assessments-and-receipts
+dataset in the selected year. This is a scale comparison, not the unpaid share
+of that year's bills: balances include earlier years and may have a different
+scope, reporting date or gross/net basis. It can exceed 100%. When any
+assessment amount for that organization/year is blank, the denominator is
+incomplete and no percentage is displayed. No missing denominator is replaced
+with zero or inferred from the report.
+
+Retained source limitations:
+
+- A reported outstanding amount is not necessarily the gross amount members
+  owe. For IRMCT in 2025, the Table 7 amount of $36.127 million matches the
+  **net** assessed-contribution receivable in [A/81/5/Add.15, Note 7, printed
+  page 62 / PDF page 64](https://documents.un.org/doc/undoc/gen/n26/149/61/pdf/n2614961.pdf#page=64):
+  $64.710 million gross less a $28.583 million loss allowance. The gross balance
+  includes ICTR and ICTY receivables as well as IRMCT. Preserve reported values;
+  verify and disclose accounting basis and scope before presenting these as
+  gross debts or combining them with annual assessment-and-receipt amounts.
+- Two unlabeled UNFCCC rows occur in each 2020–2023 table. Their report-local
+  occurrence numbers distinguish rows, without assuming a budget identity or
+  matching scope between reports. Do not join these records using organization
+  name alone.
+- Peacekeeping table notes explicitly refer to 30 June in 2023 and 2025.
+  The 2024 balance is independently confirmed as 30 June by the comparative
+  audit table in [A/80/5 Vol. II, Note 7, PDF page 183](https://documents.un.org/doc/undoc/gen/n26/008/40/pdf/n2600840.pdf#page=183).
+  The original December header is retained. The actual dates of the 2020–2022
+  balances remain unconfirmed (`asOf: null`, `asOfBasis: "uncertain"`).
+- ITU's reported 2020 balance of $154,906,002 is unusually large compared with
+  $4,528,961 in 2021. The export preserves it and records the anomaly.
+
+### Review of annual assessment source quality
+
+A full multiset comparison of 28,368 observations against the source confirms
+that the annual exporter preserves the observations exactly. The following
+upstream issues remain in the reported figures; no inferred corrections have
+been applied:
+
+- IRMCT 2025 has literal zeros in both payment fields across all 193 contributor
+  rows. The exports preserve these source values. The website excludes IRMCT
+  from assessment displays for both years shown. The CEB financial-situation
+  report leaves collection rates unavailable, and the [9 October 2025 briefing, PDF page 6](https://www.un.org/en/ga/fifth/80/C5_80_0m_2025_10_09_Item138_Improving_Financial_situation_USG_DMSPC.pdf#page=6)
+  reports payments across the Mechanism and predecessor tribunals without
+  supplying a matching current/prior receipt split.
+- OPCW 2022 current-year receipts appear misassigned among Tajikistan,
+  Thailand, Timor-Leste, Togo, Trinidad and Tobago, Tunisia and Türkiye.
+  Tajikistan's reported $621,248.14 equals Türkiye's assessment; Timor-Leste's
+  $270,555.91 equals Thailand's. The [official year-end ledger, Annex 5,
+  PDF pages 7–8](https://www.opcw.org/sites/default/files/documents/2023/02/s-2126-2023(e).pdf#page=7)
+  contradicts the assigned payment statuses. A permutation can preserve the
+  organization total while corrupting individual contributors' figures.
+- Tuvalu's 2025 peacekeeping row reports $5,546 assessed and $8,181,165 in
+  current-year receipts (source cells G24115 and I24115). This is an unresolved
+  source anomaly, not a verified correction opportunity.
+- WTO's unnamed identifier `SW` in 2024 and 2025 appears to represent Sweden,
+  stranded from its usual `SE` identifier. Its 2024 rate of 1.032% matches the
+  [official WTO scale](https://www.wto.org/english/thewto_e/secre_e/budget_e/budget2024_member_contribution_e.pdf#page=2).
+  UPU's unnamed `GBD` in 2025 instead represents a distinct Overseas Territories
+  reporting unit: four contribution units compared with the UK's 50, as shown
+  in the [UPU budget, PDF page 62](https://www.upu.int/UPU/media/upu/Finances/dfiProgrammeEtBudget2026En.pdf#page=62).
+  It must not simply be merged into the UK. OPCW's unnamed `YU` remains unresolved.
+- PAHO has no annual observations for 2024, and IRMCT has none for 2020, 2021
+  or 2023. Entire missing organization-years cannot be represented as grey
+  unknown payment amounts without an assessment denominator; aggregate trends
+  have changing coverage.
+
+## CEB expense, function, geography and SDG processing
+
+### CEB-only system expenses
+
+System organization totals use CEB `expenses_sub_agency.csv`. They do not replace
+`UN`/`UN-DPO` with separately reconstructed Secretariat expenses, and they do not
+add Secretariat-assessed amounts for UNEP or UNODC. Step 06
+(`python/06-export_ceb_expenses.py`) exports CEB organization totals directly;
+there is no Secretariat fusion mode. Secretariat and UNINFO views remain
+separately sourced; their scopes and accounting bases are not interchangeable with CEB.
+
+Adjusted organization labels and explicit parent relationships follow the shared
+maps described in [revenue processing](ceb.md#organization-identity-and-reporting-scope).
+A reporting parent and its detail are not added together as separate totals.
+Signed source amounts remain included. The portal does not independently remove
+inter-agency transfers or infer an alternative consolidated accounting basis.
+
+### Selecting expense observations
+
+- Geography uses **E06** total-expense records. E06A/B/C are overlapping components
+  and are excluded from the geographic total.
+- Goals includes **EXP** accrual expenses and **BUD** / historical **BUG**
+  budgetary-basis expenditure. These represent reported spending under different
+  accounting bases, not planned budgets. Preserve the original codes in goal
+  exports (`financialInformationTypes`), including mixed-basis entity-years.
+- Function totals use the CEB function classification on organization expenses.
+- The function × geography chart uses the dimensions jointly reported in the
+  geographic source. It does not estimate the intersection from separate totals.
+
+Do not sum independent source presentations as if they supplied additional money.
+Each view retains its own available source years. Missing reports and unavailable
+breakdowns are not zeros and are not filled by another year. Updated source
+coverage is derived from the current inputs rather than hardcoded in prose.
+
+### SDG reconciliation
+
+Reported allocations to SDGs 1–17 are retained. Two separate non-goal entries
+preserve reported classification versus calculated coverage:
+
+- **Non-SDG** (`non_sdg`) is CEB's explicitly reported **x00** actual expenditure.
+- **Not specified** (`sdg_not_specified`) is total CEB entity expenditure minus
+  reported SDGs 1–17 and reported Non-SDG actual expenditure.
+
+The signed calculated difference includes missing reporting and source
+reconciliation differences. It does not establish whether expenditure is relevant
+to an SDG and is not distributed among individual goals. Source-provided x00 is
+never added twice. A blank SDG year is unavailable; do not create an empty year
+to match the organization dataset's selector.
+
+CEB Standard V (March 2024 edition, printed p. 38) permits a budgetary-basis
+exception to accrual reporting, subject to reconciliation with financial
+statements, full operational coverage, donor-reporting consistency and consistent
+use over time. The February 2026 code list's Miscellaneous sheet defines EXP as
+"Expense (IPSAS/IFRS)" and BUG as "Budgetary expenditure"; the SDG CSV uses BUD
+as well as historical BUG. BUD is treated as the source's budgetary-expenditure
+variant. An entity may have both bases in one year (IMO in 2021); retain all
+reported amounts rather than assuming the two codes duplicate each other.
+
+Sources: [CEB Standard V](https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf#page=39)
+and [CEB code lists](https://unsceb.org/data-standards-united-nations-system-wide-reporting-financial-data/).
+Small net system balances can conceal offsetting entity discrepancies. Keep
+signed Not specified balances; do not discard or redistribute them as rounding.
+Run `uv run python python/sdg_reconciliation.py` for all available SDG years:
+it reports separate revenue and expenditure gaps and the gross entity differences
+before positive and negative balances offset. Revenue sums known source amounts
+using the portal's financing controls and reports missing source cells separately.
+
+### Historical functions
+
+Retain the exact source category **Other (combined Normative and Technical
+Cooperation)** separately from the current four CEB functions. Historical totals
+and trends include that category without redistribution. Comparisons spanning
+the classification change are qualified. Source name variants differing only in
+Specialised/Specialized spelling can share a matching key while source wording
+is retained for display and traceability.
+
+### Geographic reporting levels
+
+The reviewed `GEOGRAPHIC_AREA_TYPES` list corrects known regions/subregions that
+CEB coded **COU**. Matching permits whitespace and case variants of explicit
+reviewed names; it does not fuzzy-match arbitrary locations. This prevents
+**Southern Africa** and **Micronesia** from being assigned to the individual
+countries South Africa and the Federated States of Micronesia.
+
+Raw CSV files are unchanged. Prepared records retain the original reporting code
+in `source_location_type`; geographic exports retain source labels/codes and
+correction information. The correction changes the reporting-level breakdown,
+not the signed total. Existing classifications outside the reviewed correction
+remain source observations. Conflicting parent-region labels are preserved with
+source-region metadata and a conflict note. When country records merge by ISO3,
+`sourceRegions` retains every parent with its signed total and entity amounts.
+Competing parents leave `sourceRegion` null and place the country in
+**Unresolved geographic classification**, rather than assigning the combined
+amount to the first parent. Unresolved display grouping does not silently
+reassign the record to another named region. Ambiguous and unresolved locations retain their
+money without being guessed into a country. Regional and global amounts are
+not distributed among countries.
+
+Country labels are resolved to ISO3 using `country_converter` for map/sidebar
+lookup. Country-only exports use the converter’s short names and round aggregate
+amounts to cents; geographic marker exports retain source labels apart from
+explicit encoding, terminology and reviewed region-name normalization. The agreed Taiwan terminology override
+also applies to geographic labels. Contributor and location naming conventions
+otherwise remain separate. Display marker positions are navigation aids, not
+source evidence for expenditure at a coordinate or territorial boundaries.
+Existing regional/global/fallback placements remain illustrative display metadata.
+
+### Independent dimensions and presentation
+
+Organization revenue by contributor and organization expenditure by location,
+function and goal remain independent reported dimensions. A flow chart does not
+trace a donor's money to a country or SDG. No donor × country, donor × SDG or
+SDG × country allocation is constructed through proportional splitting. UNINFO
+cross-dimensional information is separately identified as UNINFO.
+
+All displayed source amounts are nominal USD; CPI adjustment is disabled. Shared
+CEB source notes and the processing summary appear on About. Data pages link to
+that section and keep selected-year data details locally. The general
+CEB note includes the source's Kosovo qualification; there is no separate
+Kosovo-specific notice on individual records.
+
+### Pipeline and checks
+
+- Step 06 exports CEB-only organization expenses.
+- Step 07 exports organization, country and SDG views.
+- Step 18 exports organization function totals.
+- Step 19 exports independent reported flow dimensions and signed differences.
+- Step 20 exports geographic records at their reporting levels.
+- Step 21 exports the jointly reported function/geography dimension.
+- Step 99 derives available years from exports when coverage changes.
+
+Run `uv run python -m unittest discover -s python/tests` and applicable frontend
+checks. Tests preserve signed source amounts, source classifications, non-goal
+SDG distinctions, historical functions, valid organization aliases, reporting
+parents and unavailable-year semantics. Do not assert geographic/entity equality
+beyond the source's own reported precision and coverage.
+
+## CEB revenue processing
+
+### Inputs and authoritative totals
+
+All available historical years use the current CEB release. The source register
+`public/data/ceb-source.json` records the actual retrieval information, hashes,
+coverage, missing amount cells and differences between source presentations.
+Available export years come from validated inputs and the manifest, not fixed
+year constants.
+
+| File | Use |
+| --- | --- |
+| `revenue.csv` | Entity × year × main-financing-type controls |
+| `revenue_government_donors.csv` | Reported government donor detail |
+| `revenue_non_gov_donors.csv` | Reported non-government detail, with partial historical coverage |
+| `revenue_contrib_type.csv` | Reported contributor-category controls where available |
+| `revenue_by_financing_instruments_and_government_contributors.csv` | Source detail retained for independent checks |
+
+Revenue controls are the sums of reported amounts in `revenue.csv`, grouped by
+organization, year and main financing type. Source blanks remain unchanged;
+a group with no reported amount fails validation. Signed adjustments retain
+their signs. Source-only observations before system-wide revenue controls remain
+partial records and are not published as complete system totals.
+
+### Organization identity and reporting scope
+
+The shared organization map uses adjusted labels consistently: `UN` → **UN
+Secretariat**; `UN-DPO`/`DPKO` → **Peacekeeping Operations**; `UNHABITAT`/
+`UN-HABITAT` → **UN-Habitat**; `UNWOMEN`/`UN-Women` → **UN Women**;
+`UNWTO` → **UN Tourism**. Raw source codes remain available.
+
+CEB's `DPO` alias resolves to the peacekeeping aggregate only in the relevant
+CEB paths. The Secretariat department code `DPO` has a different scope and is
+not globally renamed. Contributor detail is joined to the explicitly reported
+recipient and same-year revenue controls. For the UN Secretariat, the donor
+source recipient is `UN`. Independently reported units retain their own identity.
+Source category totals explicitly reported under `UN` supply the category
+controls, and missing contributor detail is reconciled through signed balances.
+Full reporting-unit detail remains available in the tracked raw files.
+
+The source includes department-level contributor records. In 2025 these total
+**$10,430,932.67**, compared with **$6,520,304,634.20** explicitly labelled `UN`
+(0.16% of their combined reported amount), excluding calculated balances. The
+small latest-year amount and unverified overlap between recipient presentations
+favour the simpler explicit-recipient scope. Historical coverage varies: the
+separately labelled records total $831,915,130 in 2022, or 13.0% of the combined
+reported contributor amount. These source-label shares describe available
+records rather than the units' full income. The same scope is used across years.
+
+### Contributor identities and categories
+
+Consolidation is limited to confirmed name aliases and the user-approved generic
+private label:
+
+| Source labels | Common label |
+| --- | --- |
+| World Bank Group; The World Bank Group | World Bank Group |
+| Gavi Alliance; GAVI, The Vaccine Alliance | GAVI, The Vaccine Alliance |
+| Global Fund to Fight; The Global Fund | The Global Fund |
+| Multi Donor Trust Funds; Multi Donor trust funds | Multi Donor Trust Funds |
+| Private Donors; Private donor; Private Sector | Private Donors / Private Sector |
+| UNDP; United Nations Development Programme | United Nations Development Programme |
+| BLOOMBERG PHILANTHROPIES; Bloomberg Philanthropies | Bloomberg Philanthropies |
+
+In the current CEB contributor file, the generic private donor label is
+**Private Donors** in 2015–2021 and 2023–2024, **Private donor** in 2022, and
+**Private Sector** in 2025. These labels share the display name above while
+reported amounts and observation-level contributor categories are preserved.
+
+**USA National Committee** remains one contributor across recipients. Qualifiers
+such as **Global Environment Facility (thru UNDP or UNEP)** are retained; that
+label is not silently merged with **Global Environment Facility**. Other source
+names are retained when no consolidation is needed. Parentheses are preserved.
+Known Taiwan aliases use **Taiwan Province of China**. The known `Kosovo**`
+marker is removed from the contributor name, with CEB's Kosovo note reproduced
+in the shared methodology; unfamiliar asterisks are not removed indiscriminately.
+Contributor and location wording are not otherwise forced to match.
+
+Every explicit contributor category stays attached to its source observation.
+There are no donor-name-based category overrides or historical category
+inferences. Missing detailed categories remain unspecified, while the broad
+source government/non-government scope is retained. One contributor may span
+several categories, and the export must preserve those separate category amounts
+instead of overwriting a donor-level category field. Category display labels use
+CEB wording rather than portal-created abbreviations.
+
+### Four financing types and historical code limits
+
+The portal uses the four main financing types reported by CEB: **Assessed
+contributions**, **Voluntary core (un-earmarked) contributions**, **Voluntary
+non-core (earmarked) contributions**, and **Revenue from other activities**.
+Subtype detail remains in downloaded sources rather than forming additional
+portal financing types.
+
+The [legacy-code investigation](../research/ceb-legacy-revenue-codes/README.md)
+found no authoritative crosswalk for historical R05/R07–R12 contributor codes.
+Their original amounts and codes remain intact. Contributor views group these
+amounts in a fifth category, **Other financing instruments**, shown in gray.
+Filters and legend entries appear only when the displayed data contains it.
+
+For affected organization-years, the additive contributor ledger comprises
+classified donor amounts, unresolved donor amounts, and a signed Unattributed
+balance assigned to that category. The balance is organization revenue minus
+all reported contributor amounts. No financing type is guessed for these amounts.
+The entity revenue export's `by_type` comes independently from CEB's main revenue
+file and retains its four reported types; donor rows include the fifth display
+category. Both presentations retain the same organization revenue total. The
+All contributors financing trend uses the four main revenue controls directly;
+filtered contributor/group financing trends use the additive contributor ledger.
+The internal `Unresolved` key remains stable; its user-facing label is
+**Other financing instruments**. Source-code records remain in the exports and
+raw data, but are not displayed in separate explanatory tables.
+
+### Signed reconciliation
+
+For organization-years without unresolved contributor financing, within each
+controlled entity × year × main financing type:
+
+1. Retain known reported government and non-government detail.
+2. Where a CEB contributor-category control exists but no contributor records
+   identify that category for the organization/year, retain the source total
+   under its category name as a reported aggregate, e.g. **No contributor**.
+   Check presence of detail across financing types, including zero, blank and
+   unresolved records; a net-zero breakdown is still a breakdown.
+3. Where category detail exists, calculate **Other {category}** as the category
+   control minus all resolved reported detail in that category, including
+   reported generic aggregates.
+4. Calculate **Unattributed** as the remaining signed difference to the main
+   entity/financing control.
+
+The approach preserves reported totals, not a claim that every source
+presentation agrees. A negative balance is a reconciliation difference and is
+not clipped or asserted to be negative missing funding. **Private Donors /
+Private Sector** contains reported records; **Other Private Sector** is the
+calculated C06 balance. Do not infer category or financing allocations to erase a
+source discrepancy.
+
+Reported named contributors, reported aggregate buckets, and calculated balances
+are represented distinctly. Aggregate records remain visible and explorable by
+recipient and year. Calculated balances remain visible with an explanation and
+are not presented as named institutions. Per-category contributor amounts and
+unresolved-financing observations are retained in exports so that a shared donor
+identity cannot overwrite source classification.
+
+### Validation and exports
+
+The pipeline validates controlled totals, signed balances, source categories,
+financing coverage, reporting-unit relationships and observed years. The donor
+contract preserves `categories` and `categoryContributions` per source category,
+`record_kind` for reported named/aggregate/calculated entries, and separate
+`unresolvedContributions`, `unresolvedTotal`, `financingIncomplete` and
+`unresolvedFinancingRecords` where a known donor amount has no supported main
+financing allocation. Unresolved records retain source code, source entity,
+amount, category and source-row reference. Category-specific trend series remain
+separate from whole-contributor series. Donor,
+entity-revenue and contributor-trend exports derive from the same validated
+records. Finite known records for eligible reporting units remain included;
+source missingness and unavailable reports are disclosed. Independent source tests must test classifications as well
+as numerical reconciliation: a balancing residual alone cannot prove attribution.
+
+Rebuild CEB inputs and dependent exports through steps 02, 03, 05 and the relevant
+expense/flow stages, followed by 99 when coverage changes. Run
+`uv run python -m unittest discover -s python/tests` and the applicable frontend
+checks after changing the export contract.
+
+## Assessments, receipts and outstanding balances
+
+The [CEB assessments and receipts](<https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/>) report assessments and receipts in nominal US dollars for the organizations and contributors covered. The portal keeps these figures separate from assessed revenue in CEB Financial Statistics. The portal shows 2024 and 2025 and sums the reported amounts for each measure, including payments on rows with blank assessment amounts. Blank values are unknown. A total is marked partial if some observations are missing. The Committee on Contributions publishes regular-budget payment dates in its [honour rolls](<https://www.un.org/en/ga/contributions/previous_honourrolls.shtml>).
+
+The organization and contributor views use the same assessment observations, grouped by organization or by contributor. Unknown payment amounts are calculated for each contributor and organization before aggregation. The treemap uses assessed amounts to size tiles and can expand them to show positive earlier-year payments. The list and totals include reported amounts that have no tile area.
+
+After the exclusions below, the assessment and payment views cover 28 organizations in each year. PAHO and UN Women appear only in 2025. ITC, UNITAID and UNOPS appear only in 2024. UNITAR appears in the 2020–2025 source series and is absent in both years shown. Several organizations report partial figures. Changes over time can reflect differences in reporting coverage.
+
+The portal excludes IRMCT in both years and ICAO in 2024 from assessments, payments and outstanding-balance displays, including totals, trends and assessment details, because of unavailable payment data. IRMCT’s payment fields are blank in 2024 and recorded as zeros in 2025 despite unavailable collection data. ICAO has blank same-year payment fields for 36 contributors in 2024 and is included in 2025. The original observations remain in the data downloads.
+
+Totals sum the organizations’ reported figures. ITC and UN Women include allocations from assessments already reported under the UN Secretariat, so totals can include overlapping amounts.
+
+The reported trend shows receipts in the year CEB records them, with payments toward that year and earlier years shown separately. Grey shows assessed amounts with blank current-year receipts. CEB groups earlier-year receipts together by year received.
+
+Reported outstanding assessments come from Table 7 of CEB’s reports on the budgetary and financial situation of the UN system. They include current and prior assessment years. The portal preserves CEB’s reported amounts and displays the original table footnotes for the selected year below the charts for 2024 and 2025. A separate organization-filtered trend shows reported balances for 2020–2025, with reporting dates and source citations in tooltips. IRMCT is excluded throughout this trend and ICAO is excluded in 2024. Missing balances remain gaps, and separate reported balances are shown as separate points without connecting them across reports.
+
+Outstanding-balance sources: [A/77/507 (2020–2021)](<https://unsceb.org/assets/media/reports/report-3755-A77507-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-5-Oct-2022.pdf#page=140>), [A/79/494 (2022–2023)](<https://unsceb.org/assets/media/reports/report-3825-A79494-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2024.pdf#page=29>), and [A/81/408 (2024–2025)](<https://www.unsceb.org/assets/media/reports/report-3983-A81408-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2026.pdf#page=28>).
+
+## Notes published by CEB
+
+Source: [CEB Financial Statistics](<https://unsceb.org/statistics/financial-statistics/?tab=revenue>)
+
+1. The revenue and expenses amounts reflect data as reported by organizations in their respective financial statements, without adjustments for revenue and/or expenses associated with transfers of funding between UN organizations.
+
+2. Data and charts are updated annually, on conclusion of individual management survey reporting cycles, figures are quality assured and validated with the organizations’ audited financial statements wherever possible.
+
+3. The data presented include additional six entities (CTBTO, ICC, UNCDF, UNFCCC, UNRISD, UNSSC) from 2017, three more entities (OPCW, UNITAID, IARC) from 2018, from 2019, (ITLOS) and two more from 2021 (UNCCD, ISA).
+
+4. 2023 revenue by contributor data does not include contributions to IRMCT.
+
+5. ITC did not submit data for 2025.
+
+6. Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China. Please also refer to the official announcement by WTO at [https://www.wto.org/english/news_e/pres01_e/pr253_e.htm](<https://www.wto.org/english/news_e/pres01_e/pr253_e.htm>)
+
+   Portal terminology note: [Terminology has already been made consistent with United Nations terminology on this website: Taiwan Province of China.]
+
+7. References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).
+
+## Processing and presentation
+
+The UN System pages use CEB Financial Statistics, compiled from financial information reported by UN organizations. We use the latest release, including revisions to earlier years. Amounts are in US dollars at the prices of the year reported.
+
+CEB totals include transfers between UN organizations, so combined amounts can count the same funding more than once. Reporting coverage and source revisions affect comparisons over time. Missing observations and blank amounts remain unavailable.
+
+### Names and grouping
+
+We standardize contributor and organization names and use readable labels for organization codes. Geographic records are grouped for display using UN M49 regions, with reviewed corrections to location names and reporting levels.
+
+### Revenue and contributors
+
+We combine reported revenue totals with the available contributor and financing breakdowns. Differences between a total and its identified contributors appear as Other within a known contributor category, or Unattributed. These calculated balances can be positive or negative. Historical financing instruments not matched to the four main categories are grouped under Other financing instruments.
+
+### Expenditure
+
+We use reported organization totals and their geographic, function and SDG breakdowns. SDG figures include expenditure reported on accrual and budgetary accounting bases. Non-SDG is a reported category; Not specified is the calculated difference between total expenditure and the reported SDG and Non-SDG amounts. Functions retain the earlier classification before the change in 2018.
+
+### Charts
+
+Negative amounts remain in totals and details; treemap areas show positive amounts. Flow diagrams place each organization’s contributor breakdown alongside its expenditure breakdowns.
+
+## 2025 SDG and geographic review
+
+WMO’s $88,660,000 Non-SDG record closely matches its final regular budget. The underlying survey entry is needed to confirm its basis. The portal retains the reported Non-SDG figure.
+
+IOM’s reported SDG and Non-SDG amounts together exceed its organization expenditure by $106,300,000. The bridge between budgetary and accrual expenditure leaves the excess unexplained. The negative Not specified balance shows the difference.
+
+Function-by-geography figures use CEB’s E06 expenditure records. Function attribution is incomplete before 2020; amounts without a reported function stay under Function not reported. We do not infer functions from separate totals. Areas show positive totals; negative amounts remain in the reported totals. Flow ribbons show positive net connections, while node edges retain signed totals.
+
+Geographic totals use E06. In 2025, UNHCR’s financing detail shifts about $12,530,000 between two global locations while their combined amounts agree within cents. The IMO financing detail also differs by location. The geographic view uses the reported location totals for both organizations.
+
+[Download the CEB geographic source data](<https://unsceb.org/assets/data/FS/expenses_by_country_region_sub_agency.csv>)

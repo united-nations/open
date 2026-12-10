@@ -1,4 +1,4 @@
-# Regular-budget contributors
+# Programme budget and regular-budget contributors
 
 The `/secretariat` contributor treemap covers Member State assessments for the
 United Nations regular budget. It does not combine regular-budget assessments
@@ -295,3 +295,39 @@ partial data unless all of the following hold:
 - every honour-roll state matches an assessed Member State;
 - the number of honour-roll rows matches the total stated on the page; and
 - payment dates and annual source metadata parse successfully.
+
+## Programme budget stages and sources
+
+The [proposed programme budget documents](<https://www.un.org/en/ga/fifth/81/ppb2027.shtml>) set out the Secretary-General’s proposals by budget section and programme. They also report approved budgets and expenditure for earlier years. We extract these tables to show proposed and approved regular budgets, and reported expenditure by funding source.
+
+Other assessed and extrabudgetary resources are shown for context and are outside the programme budget itself. Proposed figures use the selected PPB edition; approved figures use the following edition; expenditure uses the edition two years later. Amounts without a source-evidenced entity placement remain under their published budget section.
+
+Extrabudgetary expenditure on this page comes from those budget tables. Some figures are published before the financial statements are final: the 2026 documents for [UN-Women](<https://docs.un.org/en/A/80/6(Sect.17)>) and [UNHCR](<https://docs.un.org/en/A/80/6(Sect.25)>) explicitly identify their 2024 expenditure as provisional. Coverage and accounting treatment differ from the fund accounts on the Extrabudgetary page and the compilation used in the Overview.
+
+### Entities with separate budgets
+
+The programme-budget documents also cover UNHCR, UNRWA, UN-Women, UNEP, UN-Habitat and UNODC. These entities publish their own financial statements and receive regular-budget allocations for specified work. In the [UN accounts, Volume I, Note 1](<https://documents.un.org/doc/undoc/gen/n24/219/52/pdf/n2421952.pdf#page=243>), these allocations are recorded as grants. Their wider operations, largely financed by voluntary contributions, are also described in the programme-budget documents. The extrabudgetary columns therefore extend beyond departments and offices financed through the regular budget.
+
+- [UNHCR](<https://docs.un.org/en/A/80/6(Sect.25)>): its 1950 statute provides for administrative expenses to be met from the UN budget; its operational programme has its own budget approved by the UNHCR Executive Committee.
+
+- [UNRWA](<https://www.un.org/unispal/document/auto-insert-184638/>): regular-budget support began with the decision to fund international-staff salaries from 1975. Its programme is financed mainly through voluntary contributions.
+
+- [UN-Women](<https://docs.un.org/en/A/RES/64/289>): the regular budget supports its normative intergovernmental work; voluntary funding supports its operational work under its Executive Board.
+
+- [ITC](<https://docs.un.org/en/A/80/6(Sect.13)>): its regular budget is financed equally by the UN and WTO. Its tables show the joint budget and extrabudgetary resources in Swiss francs.
+
+Charts, shares, totals and trends use USD equivalents. ITC extrabudgetary expenditure printed in Swiss francs is divided by the following year’s published UN budget rate, following the rate-year convention in the ARWO source notes. We apply the same convention to all displayed expenditure years, including 2019–2021. For example, 2025 CHF expenditure uses the [2026 budget rate of CHF 0.7737 per USD](<https://documents.un.org/doc/undoc/gen/n25/276/53/pdf/n2527653.pdf#page=3>). These rates reflect the UN’s forward currency purchases. The converted figures are budget-rate equivalents, rather than transaction-date USD expenditure. Original CHF amounts, the rate year and source citations remain in the details. The USD UN grant is retained separately; we do not add the joint CHF regular budget or the WTO share.
+
+## Assessment circulars, payments and reporting dates
+
+Assessments come from [UN regular-budget assessment circulars](<https://www.un.org/en/ga/contributions/budget.shtml>); paid-in-full status and dates come from the [regular-budget honour roll](<https://www.un.org/en/ga/contributions/honourroll.shtml>). We match Member States across the two sources and use the circular’s assessment amount. From 2025, that amount includes the Peacebuilding Fund portion assessed in the regular-budget circular.
+
+The payment timeline records a State’s full assessment on the date it appears as paid in full. The honour roll identifies full settlement; States absent from it can have made partial payments. Its reporting date is shown with the data.
+
+Outstanding balances come from complete autumn debtor lists in the [UN financial situation presentations](<https://www.un.org/en/ga/contributions/financial.shtml>) and include earlier years’ arrears. A State absent from a validated complete list is recorded with a zero balance for that snapshot. Other missing observations remain unavailable.
+
+Changes compare consecutive snapshots at their stated dates. Balance divided by annual assessment compares accumulated debt with that year’s assessment and can exceed 100%. Assessment and honour-roll coverage begins in 2019; the 2018 balance has no corresponding assessment ratio.
+
+The overall total and trend are calculated from the amounts printed in the UN presentations. Displayed figures are rounded for readability. Filtered totals add the matching country balances. Shares use the printed total and may add up to slightly more or less than 100%. The autumn balance snapshot is independent of the honour roll’s later reporting date.
+
+In 2021, the 63 country balances add to $1,254,267,798. The [UN presentation](<https://www.un.org/en/ga/contributions/Presentation%20October%202021.pdf#page=8>) reports $1,255,000,000, a difference of $732,202.

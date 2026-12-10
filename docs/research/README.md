@@ -21,9 +21,9 @@ describe the inspected source vintages; they are not automatically refreshed
 when a live download changes. The accompanying scratch files are not required
 by these writeups and are not part of this retained documentation set.
 
-Current processing rules remain in [CEB methodology](../ceb-methodology.md),
-[revenue processing](../data-fusion-revenue.md),
-[expense processing](../data-fusion-expenses.md) and the relevant Secretariat
+Current processing rules remain in [CEB methodology](../methodology/ceb.md),
+[revenue processing](../methodology/ceb.md#ceb-revenue-processing),
+[expense processing](../methodology/ceb.md#ceb-expense-function-geography-and-sdg-processing) and the relevant Secretariat
 documentation. An inference or candidate in a research note does not authorize
 changing those rules or replacing published totals.
 

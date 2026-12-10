@@ -344,18 +344,18 @@ entity expense or activity. This source still covers the **Schedule of Individua
 Trust Funds**, not every trust fund elsewhere in the UN system or MPTF portfolio.
 
 For the separate UNEP, UNODC, UN-Habitat and ITC accounts, see
-[Secretariat membership and separately reported extrabudgetary funds](research/data-sources-overview/secretariat-separate-xb-funds.md).
+[Secretariat membership and separately reported extrabudgetary funds](../research/data-sources-overview/secretariat-separate-xb-funds.md).
 That investigation identifies additional fund and segment sources and the
 accounting boundaries needed before expanding coverage.
 
-The [four-entity integration plan](trust-fund-source-integration-plan.md)
+The [four-entity integration plan](../plans/trust-fund-source-integration-plan.md)
 documents the source-aware schema, contributor coverage, adapters, validation
 gates and remaining retrieval needs. The spending export now adds a separately
 labelled group while retaining the original schedule amounts and identifiers.
 
 The broad XB extraction is now runnable with
 `uv run python python/22-extract_secretariat_xb.py`. Its
-[source-attributed tables and quality profile](../data/trust-fund-source-candidates/README.md)
+[source-attributed tables and quality profile](../../data/trust-fund-source-candidates/README.md)
 retain the four entities' available XB detail without deciding the legal
 trust-fund boundary. Run `uv run python python/16-export_trust_fund_json.py`
 after extraction to rebuild the website JSON. The separate reports use entity
@@ -399,3 +399,37 @@ gather all of their funds' references at display time; contributor totals gather
 from their destinations. The sidebar source sections expose these links without
 adding source markers to chart amounts. Source amounts remain unchanged; the expanded contributor selection is described above. Generic document references remain as a fallback for older
 exports without page provenance.
+
+## Expenditure and source scope
+
+The [audited Schedules of Individual Trust Funds](<https://digitallibrary.un.org/search?ln=en&p=schedule%20of%20individual%20trust%20funds>) accompany the UN’s Volume I accounts and report finances for individual funds. We extract reported expenses and group funds by the responsible entity. Funds without an identified entity appear under Unmapped Trust Funds.
+
+This includes the UN-controlled funds administered by UNDP’s Multi-Partner Trust Fund Office and reported in Schedule 8.1. We retain the selected year’s printed total expenses and fund names, including negative corrections. These accounts form the MPTF group; the entity view uses the ARWO fund assignments, with fund-account groupings identified separately from departments. These amounts already appear in the ARWO-based Overview and must not be added to it again.
+
+Schedule 8.1 expenses can differ from the consolidated financial-statement notes and from ARWO amounts in earlier years. We preserve the schedule’s figures. The Contributors tab includes its voluntary contribution totals under Contributors unspecified.
+
+Totals retain negative amounts. The List view includes funds with zero or negative expenditure. Fund-level accounts can include transfers between funds and overlap with other Secretariat views.
+
+The Technology Bank trust fund’s 2024 current-asset lines sum to $5,297,950 against a printed subtotal of $5,301,546, a difference of $3,596. The UN Peace and Development Trust Fund’s 2022 assets less liabilities are $90,000 below its printed net assets. The financial position figures retain the statement totals in both cases.
+
+The Secretariat also manages trust funds for UNEP, UNODC, UN-Habitat and ITC. Their finances are reported separately and are not included in this view.
+
+Separately reported entities covers UNEP, UNODC, UN-Habitat and ITC. Entity totals use reported expenditure excluding regular-budget expenses where available; ITC uses gross extrabudgetary programme delivery. Detail uses the source’s fund, account or programme segments. Gross detail can differ from the entity total after eliminations; both are identified in the sidebar.
+
+These sources have different accounting boundaries and unreconciled transfers between them. Their sum is reported expenditure across the selected sources. Each figure links to its report; missing years remain unavailable.
+
+## Reported contributions and transfers
+
+We extract contribution and transfer rows from the [audited Schedules of Individual Trust Funds](<https://digitallibrary.un.org/search?ln=en&p=schedule%20of%20individual%20trust%20funds>), retaining refunds and adjustments. These are accounting flows, including inter-agency and internal transfers, so the same funding can appear more than once. Receivable balances are kept separate.
+
+Schedule 8.1 reports voluntary contributions to UN-controlled MPTF accounts by recipient fund. They appear under Contributors unspecified because the schedule gives no contributor breakdown. We retain signed amounts and leave blank cells unreported. Transfers elsewhere in the schedules that identify the UNDP MPTF Office keep that source attribution.
+
+Each contributor is linked to the funds listed in the schedules. We group those funds by the Secretariat entity responsible for them, using the same assignments as in the expenditure view.
+
+In 2020, the ECA miscellaneous technical cooperation funds (HDM) transfer schedule totals $1,852,540. Deducting its separately printed $3,331 present-value adjustment gives the $1,849,209 reported in statement revenue. Both totals round to the same displayed amount. [2020 transfer schedule, PDF page 227](<https://documents.un.org/api/symbol/access?s=%28DMSPC%2FOPPFB%29%20FINANCIAL%20STATEMENTS%20FOR%20THE%20YEAR%20ENDED%2031%20DECEMBER%202020&l=en&t=pdf#page=227>)
+
+Separate entity views keep each source’s own measure: UN-Habitat interim contributions and transfers, ITC extrabudgetary funding received, and UNODC indicative pledges. Source periods and coverage are shown with the data. UNEP contributor documents are available as references.
+
+UN-Habitat’s 2023 Latin America and Caribbean technical cooperation donor rows sum to $6,822,700. The region’s reported total is $6,890,800. The $68,100 difference remains unallocated to donors.
+
+UNODC’s March 2025 snapshot of 2023 pledges totals $453,853,084.35. The November 2025 report gives $453,869,467 for 2023, an increase of $16,382.65. Both totals round to the same displayed amount. The contributor detail uses the March snapshot. The later report provides the aggregate comparison.

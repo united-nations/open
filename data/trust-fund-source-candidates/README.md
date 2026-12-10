@@ -114,7 +114,7 @@ The extraction currently retains:
   batch. The Environment Fund and convention contributor sources identified in
   the plan can be added without blocking the usable account facts.
 
-The [integration plan](../../docs/trust-fund-source-integration-plan.md) records
+The [integration plan](../../docs/plans/trust-fund-source-integration-plan.md) records
 further source leads. Extraction itself leaves the Volume I pipeline unchanged.
 `python/16-export_trust_fund_json.py` now consumes this validated source pack to
 add a separately labelled spending group. Original Volume I account amounts and
