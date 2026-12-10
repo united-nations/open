@@ -1,4 +1,5 @@
 "use client";
+import { yearTicks } from "@/components/charts/niceTicks";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 
 import { useCallback } from "react";
@@ -92,7 +93,12 @@ export function CebAssessmentTrendsChart({
           stackOffset="sign"
         >
           <CartesianGrid vertical={false} stroke="var(--color-gray-200)" />
-          <XAxis dataKey="year" tick={{ fontSize: 11 }} />
+          <XAxis
+            dataKey="year"
+            interval="preserveEnd"
+            ticks={yearTicks(plot.map((row) => row.year))}
+            tick={{ fontSize: 11 }}
+          />
           <YAxis
             tickFormatter={formatBudgetTick}
             tick={{ fontSize: 11 }}

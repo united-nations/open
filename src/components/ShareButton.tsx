@@ -18,7 +18,7 @@ export function ShareButton({ hash }: ShareButtonProps) {
 
   const handleShare = async () => {
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
-    
+
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -36,7 +36,11 @@ export function ShareButton({ hash }: ShareButtonProps) {
           className="flex h-8 w-8 flex-shrink-0 cursor-pointer items-center justify-center rounded-full bg-gray-200 text-gray-600 transition-all duration-200 ease-out hover:bg-gray-400 hover:text-gray-100 focus:bg-gray-400 focus:text-gray-100 focus:outline-none"
           aria-label={copied ? "Link copied!" : "Copy link to clipboard"}
         >
-          {copied ? <Check className="h-3 w-3" /> : <Share2 className="h-3 w-3" />}
+          {copied ? (
+            <Check className="h-3 w-3" />
+          ) : (
+            <Share2 className="h-3 w-3" />
+          )}
         </button>
       </TooltipTrigger>
       <TooltipContent

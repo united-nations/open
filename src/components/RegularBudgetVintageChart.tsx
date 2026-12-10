@@ -125,7 +125,12 @@ export function RegularBudgetVintageChart({
             accessibilityLayer
           >
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="year" tick={{ fontSize: 12 }} tickLine={false} />
+            <XAxis
+              dataKey="year"
+              interval="equidistantPreserveEnd"
+              tick={{ fontSize: 12 }}
+              tickLine={false}
+            />
             <YAxis
               tickFormatter={formatBudgetTick}
               width={65}

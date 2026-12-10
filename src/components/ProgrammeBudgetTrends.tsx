@@ -1,4 +1,5 @@
 "use client";
+import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 import {
@@ -221,6 +222,8 @@ export function ProgrammeBudgetTrends({
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
               <XAxis
                 dataKey="year"
+                interval="preserveEnd"
+                ticks={yearTicks(points.map((row) => row.year))}
                 tick={{ fontSize: 12 }}
                 tickLine={false}
                 axisLine={{ stroke: "#e5e7eb" }}
@@ -231,7 +234,12 @@ export function ProgrammeBudgetTrends({
                 tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
                 tickLine={false}
                 axisLine={false}
-                domain={[0, "auto"]}
+                {...niceLineAxis(
+                  points,
+                  METRICS.filter(
+                    (metric) => !hiddenMetrics.includes(metric.key),
+                  ).map((metric) => metric.key),
+                )}
                 tickFormatter={formatBudgetTick}
                 mirror
               />

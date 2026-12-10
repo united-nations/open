@@ -1,4 +1,5 @@
 "use client";
+import { yearTicks } from "@/components/charts/niceTicks";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 
 import { useRef, useState } from "react";
@@ -215,7 +216,13 @@ export function RegularBudgetOutstandingTrendsChart({
             onMouseMove={updateTooltipBounds}
           >
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="year" tick={{ fontSize: 12 }} tickLine={false} />
+            <XAxis
+              dataKey="year"
+              interval="preserveEnd"
+              ticks={yearTicks(data.map((row) => row.year))}
+              tick={{ fontSize: 12 }}
+              tickLine={false}
+            />
             <YAxis
               tickFormatter={formatBudgetTick}
               width={65}

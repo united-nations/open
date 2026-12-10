@@ -353,10 +353,11 @@ export function CountryMap({
           className={
             showMap
               ? "flex min-h-11 items-center gap-1.5 rounded px-1 text-start text-xs focus-visible:outline-2 focus-visible:outline-un-blue aria-pressed:font-medium aria-[pressed=false]:opacity-55 sm:min-h-7"
-              : `inline-flex min-h-11 items-center rounded-full border px-2 py-1 text-xs text-black sm:min-h-0 ${levels.includes(level.key) ? "border-gray-300 bg-gray-100" : "border-gray-200 bg-white opacity-50"}`
+              : // Same look as the legend chips of the trend charts.
+                `inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs text-gray-900 pointer-coarse:min-h-9 ${levels.includes(level.key) ? "border-border bg-secondary" : "border-gray-200 bg-white opacity-50"}`
           }
         >
-          {showMap && <MapBubbleLegendCircle color={level.color} radius={5} />}
+          <MapBubbleLegendCircle color={level.color} radius={showMap ? 5 : 4} />
           {level.label}
         </button>
       ))}

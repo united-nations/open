@@ -1,4 +1,5 @@
 "use client";
+import { viewOptionIcons } from "@/components/viewOptionIcons";
 
 import { SectionHeading, ChartHeading } from "@/components/ContentHeading";
 import { useEffect, useMemo, useState } from "react";
@@ -267,10 +268,19 @@ export function RegularBudgetOutstandingView({
             >
               <SegmentedControl
                 label="Outstanding contributions display"
+                iconOnly
                 options={[
-                  { value: "treemap", label: "Chart" },
-                  { value: "table", label: "Table" },
-                  { value: "list", label: "List" },
+                  {
+                    value: "treemap",
+                    label: "Chart",
+                    icon: viewOptionIcons.chart,
+                  },
+                  {
+                    value: "table",
+                    label: "Table",
+                    icon: viewOptionIcons.table,
+                  },
+                  { value: "list", label: "List", icon: viewOptionIcons.list },
                 ]}
                 value={view}
                 onValueChange={setView}

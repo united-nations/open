@@ -1,5 +1,5 @@
 diff --git a/components/chart-header.tsx b/components/chart-header.tsx
-index 2b2fb47858ab3bec4f0986038fe8c2343b33752e..71524b7ad5d3dce5a64ff306cf5bd5fbe49ab890 100644
+index 2b2fb47858ab3bec4f0986038fe8c2343b33752e..d7543e581ecb80d07cd8a454986415a0d809adee 100644
 --- a/components/chart-header.tsx
 +++ b/components/chart-header.tsx
 @@ -5,6 +5,7 @@ import { typography } from "../lib/typography";
@@ -10,7 +10,7 @@ index 2b2fb47858ab3bec4f0986038fe8c2343b33752e..71524b7ad5d3dce5a64ff306cf5bd5fb
    search?: React.ReactNode;
    summaries?: readonly {
      key: string;
-@@ -16,12 +17,18 @@ export interface ChartHeaderProps {
+@@ -16,12 +17,21 @@ export interface ChartHeaderProps {
  export function ChartHeader({
    yearControl,
    controls,
@@ -23,7 +23,10 @@ index 2b2fb47858ab3bec4f0986038fe8c2343b33752e..71524b7ad5d3dce5a64ff306cf5bd5fb
 -      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
 +      <div
 +        className={cn(
-+          "flex w-full min-w-0 flex-wrap items-center gap-3 sm:w-auto sm:flex-1",
++          // Controls keep their natural width; when they and the totals do
++          // not fit on one row, the totals move below instead of squeezing
++          // (and wrapping) the controls.
++          "flex w-full max-w-full min-w-0 flex-wrap items-center gap-3 sm:w-auto sm:flex-[1_0_auto]",
 +          controlsClassName,
 +        )}
 +      >
@@ -339,17 +342,93 @@ index f36ea9e3b6569b4534efb50ba610d2c671b25e62..e87259dc06fbf6f7d254ac17fa1cadc7
          </div>
          {subtitle && (
 diff --git a/components/filter-popover.tsx b/components/filter-popover.tsx
-index 0818665410806f3847043e52026a8704dd7796a0..3fceb79a814f0b7c961d0ef8a9738619d3537f49 100644
+index 0818665410806f3847043e52026a8704dd7796a0..fb1a9fd7ffb54668bb5c94d55d55958ec052fb34 100644
 --- a/components/filter-popover.tsx
 +++ b/components/filter-popover.tsx
-@@ -73,6 +73,7 @@ export function FilterPopover({
-           variant="outline"
-           size="sm"
-           className={cn(
-+            "pointer-coarse:h-10",
-             selected.length > 0 &&
-               "border-un-blue bg-un-blue-surface text-accent-foreground",
-             className,
+@@ -4,6 +4,7 @@ import * as React from "react";
+ import * as PopoverPrimitive from "@radix-ui/react-popover";
+ import { Check, ChevronDown } from "lucide-react";
+ import { cn } from "../lib/utils";
++import { pillStyles } from "../lib/pill-styles";
+ import { typography } from "../lib/typography";
+ import { SearchInput } from "./search-input";
+ import { Button } from "./button";
+@@ -39,6 +40,11 @@ export interface FilterPopoverProps {
+   searchLabel?: string;
+   clearLabel?: string;
+   className?: string;
++  /**
++   * "pill": the trigger matches the pill selectors (as in
++   * HierarchicalMultiSelect), for toolbars beside them. Default: a button.
++   */
++  variant?: "button" | "pill";
+ }
+ 
+ export function FilterPopover({
+@@ -50,6 +56,7 @@ export function FilterPopover({
+   searchLabel = "Search options",
+   clearLabel = "Clear",
+   className,
++  variant = "button",
+ }: FilterPopoverProps) {
+   const [term, setTerm] = React.useState("");
+   const showSearch = options.length > searchThreshold;
+@@ -69,21 +76,40 @@ export function FilterPopover({
+   return (
+     <PopoverPrimitive.Root>
+       <PopoverPrimitive.Trigger asChild>
+-        <Button
+-          variant="outline"
+-          size="sm"
+-          className={cn(
+-            selected.length > 0 &&
+-              "border-un-blue bg-un-blue-surface text-accent-foreground",
+-            className,
+-          )}
+-        >
+-          {label}
+-          {selected.length > 0 && (
+-            <span className="tabular-nums">({selected.length})</span>
+-          )}
+-          <ChevronDown className="opacity-60" />
+-        </Button>
++        {variant === "pill" ? (
++          <button
++            type="button"
++            className={cn(
++              pillStyles,
++              "bg-secondary transition-colors hover:bg-muted data-[state=open]:border-gray-400 data-[state=open]:bg-muted",
++              selected.length > 0 && "border-un-blue bg-un-blue-surface",
++              className,
++            )}
++          >
++            <span>{label}</span>
++            {selected.length > 0 && (
++              <span className="tabular-nums">({selected.length})</span>
++            )}
++            <ChevronDown className="h-3 w-3" aria-hidden="true" />
++          </button>
++        ) : (
++          <Button
++            variant="outline"
++            size="sm"
++            className={cn(
++              "pointer-coarse:h-10",
++              selected.length > 0 &&
++                "border-un-blue bg-un-blue-surface text-accent-foreground",
++              className,
++            )}
++          >
++            {label}
++            {selected.length > 0 && (
++              <span className="tabular-nums">({selected.length})</span>
++            )}
++            <ChevronDown className="opacity-60" />
++          </Button>
++        )}
+       </PopoverPrimitive.Trigger>
+ 
+       <PopoverPrimitive.Portal>
 diff --git a/components/financial-breakdown-row.tsx b/components/financial-breakdown-row.tsx
 index fea3194f2b5308a070ecd03661948f6f594f1982..16a388aacab1fffa9bc76273dd1b118730a0c5ac 100644
 --- a/components/financial-breakdown-row.tsx
@@ -3048,7 +3127,7 @@ index 4470aa5ecbd33fe5b32207a021ac4bdfc0305738..ce180e835e9e6121a545fcff1fce5401
    );
  }
 diff --git a/components/segmented-control.tsx b/components/segmented-control.tsx
-index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..3c1039a30f21ce4b213ab331cce9edbeef40204c 100644
+index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..aff989753d49033f944034524b9eda03c3064ae6 100644
 --- a/components/segmented-control.tsx
 +++ b/components/segmented-control.tsx
 @@ -12,11 +12,15 @@ export interface SegmentedControlProps {
@@ -3067,7 +3146,7 @@ index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..3c1039a30f21ce4b213ab331cce9edbe
  }
  
  /** Shared single-choice presentation for two or more options. */
-@@ -27,13 +31,16 @@ export function SegmentedControl({
+@@ -27,20 +31,26 @@ export function SegmentedControl({
    onValueChange,
    disabled = false,
    borderless = false,
@@ -3079,18 +3158,29 @@ index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..3c1039a30f21ce4b213ab331cce9edbe
        disabled={disabled}
        className={cn(
 -        "m-0 inline-flex min-w-0 flex-wrap rounded-md bg-secondary p-0.5",
-+        "m-0 inline-flex min-w-0 flex-wrap rounded-md p-0.5",
++        // Keep the full width beside other controls; wrap only when the
++        // control is wider than its container. Wrapped options then fill
++        // their rows (`flex-auto` below), so the control reads as a grid.
++        "m-0 inline-flex max-w-full min-w-0 shrink-0 flex-wrap rounded-md p-0.5",
 +        // Presentation choices (icons) are quieter than content choices.
 +        iconOnly ? "bg-transparent" : "bg-secondary",
          !borderless && "border border-border",
        )}
      >
-@@ -53,15 +60,25 @@ export function SegmentedControl({
+       <legend className="sr-only">{label}</legend>
+       {options.map((option) => {
+         const choice = (
+-          <label className="relative cursor-pointer">
++          <label className="relative flex-auto cursor-pointer">
+             <input
+               type="radio"
+               name={name}
+@@ -53,15 +63,25 @@ export function SegmentedControl({
              <span
                className={cn(
                  typography.caption,
 -                "block rounded-sm px-3 py-1 text-muted-foreground peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
-+                "block rounded-sm px-3 py-1 pointer-coarse:py-2 text-gray-600 peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
++                "block rounded-sm px-3 py-1 text-center pointer-coarse:py-2 text-gray-600 peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
 +                // After the base classes, so that `flex` and the size win.
 +                iconOnly && "flex size-7 items-center justify-center px-0 py-0 pointer-coarse:size-9 pointer-coarse:py-0 [&_svg]:size-4",
                )}

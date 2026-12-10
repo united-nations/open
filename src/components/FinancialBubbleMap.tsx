@@ -1,6 +1,7 @@
 "use client";
 
 import { DotDensityMap } from "@undp/data-viz/DotDensityMap";
+import { useCallback, useRef, useState } from "react";
 import type { PointerEventHandler, ReactNode } from "react";
 import { useMapBubbleZoom } from "@/hooks/useMapBubbleZoom";
 import { MapInteraction } from "@/components/MapInteraction";
@@ -8,8 +9,8 @@ import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { cn } from "@/lib/utils";
 
 export const mapBubbleLegendClassName =
-  // Phones: below the map, so it does not cover markers.
-  "absolute bottom-3 left-3 z-10 rounded border border-gray-200 bg-white/95 px-2 py-1 text-left text-xs shadow-sm max-sm:static max-sm:mt-2 max-sm:w-fit max-sm:shadow-none";
+  // Below the map, so it never covers markers (such as the large Global one).
+  "mt-2 w-fit rounded border border-gray-200 bg-white px-2 py-1 text-left text-xs";
 
 export function MapBubbleLegendCircle({
   color,
@@ -61,10 +62,32 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
   className,
   testId,
   onPointerMoveCapture,
+  radius,
   ...props
 }: FinancialBubbleMapProps<TPoint>) {
-  const container = useMapBubbleZoom();
+  const zoomContainer = useMapBubbleZoom();
   const mapHeight = useViewportMapHeight(height);
+  const [width, setWidth] = useState<number | null>(null);
+  const resizeObserver = useRef<ResizeObserver | null>(null);
+  const container = useCallback(
+    (node: HTMLDivElement | null) => {
+      zoomContainer(node);
+      resizeObserver.current?.disconnect();
+      resizeObserver.current = null;
+      if (!node) return;
+      const observer = new ResizeObserver(([entry]) =>
+        setWidth(entry.contentRect.width),
+      );
+      observer.observe(node);
+      resizeObserver.current = observer;
+    },
+    [zoomContainer],
+  );
+  // Radii are in pixels, but the land shrinks with the map. On narrow maps,
+  // shrink all bubbles by the same factor (relative sizes stay) so the largest
+  // ones stay inside the map.
+  const radiusScale =
+    width === null ? 1 : Math.min(1, Math.max(0.4, (1.3 * width) / 1024));
   return (
     <div
       ref={container}
@@ -75,6 +98,7 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
       <MapInteraction>
         <DotDensityMap
           {...props}
+          radius={radius * radiusScale}
           height={mapHeight}
           maxRadiusValue={1}
           mapProjection="equalEarth"

@@ -1,4 +1,5 @@
 "use client";
+import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { useState } from "react";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
@@ -72,6 +73,8 @@ export function EntityTrendChart({
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
             <XAxis
               dataKey="year"
+              interval="preserveEnd"
+              ticks={yearTicks(validData.map((row) => row.year))}
               tick={{ fontSize: compact ? 10 : 12 }}
               tickLine={false}
               axisLine={{ stroke: "#e5e7eb" }}
@@ -87,7 +90,7 @@ export function EntityTrendChart({
               }}
               tickLine={false}
               axisLine={false}
-              domain={[0, "auto"]}
+              {...niceLineAxis(validData, ["revenue", "expenses"])}
               tickFormatter={formatBudgetTick}
               mirror
             />

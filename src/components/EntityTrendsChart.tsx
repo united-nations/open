@@ -1,4 +1,5 @@
 "use client";
+import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 import { cn } from "@/lib/utils";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
@@ -375,6 +376,10 @@ export function EntityTrendsChart() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis
                     dataKey="year"
+                    interval="preserveEnd"
+                    ticks={yearTicks(
+                      revenueExpensesData.map((row) => row.year),
+                    )}
                     tick={{ fontSize: 12 }}
                     tickLine={false}
                     axisLine={{ stroke: "#e5e7eb" }}
@@ -385,7 +390,10 @@ export function EntityTrendsChart() {
                     tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
                     tickLine={false}
                     axisLine={false}
-                    domain={[0, "auto"]}
+                    {...niceLineAxis(revenueExpensesData, [
+                      "Revenue",
+                      "Expenditure",
+                    ])}
                     tickFormatter={formatBudgetTick}
                     mirror
                   />
@@ -456,6 +464,8 @@ export function EntityTrendsChart() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis
                     dataKey="year"
+                    interval="preserveEnd"
+                    ticks={yearTicks(compareData.map((row) => row.year))}
                     tick={{ fontSize: 12 }}
                     tickLine={false}
                     axisLine={{ stroke: "#e5e7eb" }}
@@ -466,7 +476,10 @@ export function EntityTrendsChart() {
                     tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
                     tickLine={false}
                     axisLine={false}
-                    domain={[0, "auto"]}
+                    {...niceLineAxis(
+                      compareData,
+                      compareLines.map((line) => line.dataKey),
+                    )}
                     tickFormatter={formatBudgetTick}
                     mirror
                   />

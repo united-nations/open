@@ -121,13 +121,21 @@ export function CebAssessmentsTreemap() {
       textColor: darkFillBehindLabel ? "#fff" : "var(--color-gray-900)",
       valueLabel,
       listValueLabel: assessedAmount,
+      // Short: the row already shows the assessed amount, and the totals
+      // above name the payment year.
       listNote: [
-        valueLabel,
+        showRate
+          ? `${formatPercent((paid / assessed) * 100)} paid towards ${year}`
+          : contributor.assessed.value === null
+            ? "Assessment unknown"
+            : undefined,
         ...(showCurrent && !showRate
-          ? [`${measures.current.label}: ${currentAmount}`]
+          ? [`${currentAmount} paid towards ${year}`]
           : []),
-        ...(showPrior ? [`${measures.prior.label}: ${priorAmount}`] : []),
-      ].join(". "),
+        ...(showPrior ? [`${priorAmount} towards earlier years`] : []),
+      ]
+        .filter(Boolean)
+        .join(" · "),
       accessibleDescription: [
         showCurrent && fill === 0
           ? `${measures.current.label}: ${currentAmount}.`
