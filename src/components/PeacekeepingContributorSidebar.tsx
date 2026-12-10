@@ -1,9 +1,6 @@
 "use client";
 import { SourceCalculation } from "@/components/SourceCalculation";
-import {
-  formatBudget as sharedFormatBudget,
-  formatAssessmentRate,
-} from "@un-eosg/ui/format-budget";
+import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { useMemo } from "react";
@@ -152,9 +149,6 @@ function PeacekeepingContributorDetails({
   const largestMission = Math.max(
     ...missions.map((mission) => mission.net_assessment),
     0,
-  );
-  const rateExceptions = meta.verification.source_rate_anomalies.filter(
-    (exception) => exception.contributor === contributor.name,
   );
   const derivedRows =
     meta.verification.rows_derived_from_printed_totals.flatMap((exception) =>
@@ -357,26 +351,9 @@ function PeacekeepingContributorDetails({
                 printed in any single source.
               </p>
               <SourceReferenceList references={references} />
-              {(rateExceptions.length > 0 || derivedRows.length > 0) && (
+              {derivedRows.length > 0 && (
                 <div className="border-l-4 border-amber-500 bg-amber-50 p-4 text-sm text-amber-950">
                   <p className="font-semibold">Source-data exception</p>
-                  {rateExceptions.map((exception) => (
-                    <p
-                      key={`${exception.symbol}-${exception.section}`}
-                      className="mt-1"
-                    >
-                      {exception.symbol}, section {exception.section}, prints a
-                      peacekeeping rate of{" "}
-                      {formatAssessmentRate(
-                        exception.printed_peacekeeping_rate,
-                      )}
-                      ; the dollar amount implies{" "}
-                      {formatAssessmentRate(
-                        exception.implied_rate_from_gross_amount,
-                      )}
-                      . The printed dollar amount is used.
-                    </p>
-                  ))}
                   {derivedRows.map((exception) => (
                     <p
                       key={`${exception.symbol}-${exception.section}`}

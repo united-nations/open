@@ -15,6 +15,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { CebAssessmentTrendsChart } from "@/components/CebAssessmentTrendsChart";
+import { PageSourceLink } from "@/components/PageSources";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   assessmentEntities,
@@ -22,7 +23,6 @@ import {
   assessmentTotals,
   assessmentCoverageNotes,
   assessmentMeasures,
-  assessmentSourceErrors,
   CEB_ASSESSMENT_COLORS,
   formatAssessmentAmount,
   loadCebAssessments,
@@ -87,15 +87,6 @@ export function CebAssessmentSidebarContent({
   const selectedRows = selected?.rows ?? [];
   const coverageNotes = assessmentCoverageNotes(year, selectedRows);
   const byContributor = breakdown === "contributors";
-  const sourceErrors = assessmentSourceErrors(
-    year,
-    selected?.contributors ?? [],
-  );
-  const flagged = new Set(
-    sourceErrors.map((error) =>
-      byContributor ? error.contributor : error.code,
-    ),
-  );
   const groups = byContributor
     ? (selected?.contributors ?? []).map((contributor) => ({
         entity: contributor.name,
@@ -225,14 +216,13 @@ export function CebAssessmentSidebarContent({
                 }) => {
                   const amount = assessed.value ?? 0;
                   const assessmentPosition = `${(amount / maxBar) * 100}%`;
-                  const paidLabel = flagged.has(entity) ? (
-                    <span className="text-red-800">Source error*</span>
-                  ) : amount > 0 &&
+                  const paidLabel =
+                    amount > 0 &&
                     !assessed.partial &&
                     current.value !== null &&
-                    !current.partial ? (
-                    formatPercent((current.value / amount) * 100)
-                  ) : null;
+                    !current.partial
+                      ? formatPercent((current.value / amount) * 100)
+                      : null;
                   const receipts = [
                     {
                       label: measures.current.label,
@@ -377,11 +367,9 @@ export function CebAssessmentSidebarContent({
               {note}
             </p>
           ))}
-          {sourceErrors.map(({ note }) => (
-            <p key={note} className="text-xs text-red-800">
-              * {note}
-            </p>
-          ))}
+          <p className="text-xs text-gray-600">
+            Source: <PageSourceLink source="cebAssessments" />.
+          </p>
         </>
       )}
     </section>

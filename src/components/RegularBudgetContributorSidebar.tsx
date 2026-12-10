@@ -147,22 +147,7 @@ export function RegularBudgetContributorSidebar({
                   className="mt-3 text-sm text-gray-500"
                   data-assessment-discrepancy
                 >
-                  The assessment circular reports{" "}
-                  {formatAssessmentCurrency(item.assessment_document_amount)};
-                  the honour roll reports{" "}
-                  {formatAssessmentCurrency(item.honour_roll_amount)}. The
-                  difference is{" "}
-                  {formatAssessmentCurrency(
-                    Math.abs(
-                      item.assessment_document_amount - item.honour_roll_amount,
-                    ),
-                  )}
-                  .
-                  {formatAssessmentCurrency(item.assessment_document_amount) ===
-                    formatAssessmentCurrency(item.honour_roll_amount) && (
-                    <> Both totals round to the same displayed amount.</>
-                  )}{" "}
-                  This view uses the assessment circular amount.
+                  This view uses the amount in the assessment circular.
                 </p>
               ))}
             <dl className="mt-3 grid grid-cols-[1fr_auto] gap-2 text-sm">
