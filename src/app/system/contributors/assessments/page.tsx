@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
 import { PageSourceLink } from "@/components/PageSources";
-import { CebMethodologyLink } from "@/components/Methodology";
+import { AssessmentsMethodologyLink } from "@/components/Methodology";
 import { CebAssessmentsTreemap } from "@/components/CebAssessmentsTreemap";
 import { CebSystemAssessmentTrends } from "@/components/CebAssessmentTrendsChart";
 import { CebAssessmentOutstandingChart } from "@/components/CebAssessmentOutstandingChart";
@@ -79,7 +79,7 @@ export default function SystemAssessmentsPage() {
           </div>
         </section>
       </PageBody>
-      <CebMethodologyLink extractedOutstanding />
+      <AssessmentsMethodologyLink />
       <RelatedDataPages page={SYSTEM_ASSESSMENTS_PATH} />
     </>
   );

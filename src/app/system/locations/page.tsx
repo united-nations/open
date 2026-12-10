@@ -33,7 +33,7 @@ export default function SystemLocationsPage() {
         <LocationsMap />
         <FunctionGeographyChart />
       </PageBody>
-      <CebMethodologyLink uninfo personnel />
+      <CebMethodologyLink tab="locations" />
     </>
   );
 }

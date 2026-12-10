@@ -36,7 +36,7 @@ export default function SystemContributorsPage() {
           </DeferredChart>
         </div>
       </PageBody>
-      <CebMethodologyLink />
+      <CebMethodologyLink tab="contributors" />
       <RelatedDataPages page="/system/contributors" />
     </>
   );

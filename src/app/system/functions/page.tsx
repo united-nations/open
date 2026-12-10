@@ -29,7 +29,7 @@ export default function SystemFunctionsPage() {
           <FunctionsTrendsChart />
         </div>
       </PageBody>
-      <CebMethodologyLink />
+      <CebMethodologyLink tab="functions" />
     </>
   );
 }

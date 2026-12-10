@@ -1,5 +1,5 @@
 import { formatBudget } from "@un-eosg/ui/format-budget";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import {
   SHOW_ADDITIONAL_TRUST_FUNDS,
   SHOW_REGULAR_BUDGET_OUTSTANDING,
@@ -12,8 +12,7 @@ import { ExpandableCard } from "@/components/ExpandableCard";
 import { PageSourceLink } from "@/components/PageSources";
 import { SubsectionHeading } from "@/components/ContentHeading";
 import { PageFaq } from "@/components/notes/PageFaq";
-import { PageFaqForPath } from "@/components/notes/PageFaqForPath";
-import type { PublicFaqId } from "@/lib/noteIds";
+import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
 import { getNote } from "@/lib/notes/public";
 import { PAGES, type PageId } from "../../content/pages";
 
@@ -142,107 +141,114 @@ export function CebMethodology() {
   );
 }
 
-/**
- * The page footer (see PageFaq): the questions that relate to this page
- * (content/pages.ts), the sources line and the disclaimer sentence in a
- * box, and the links to the page's methodology and to all questions.
- */
-function PageMethodologyLink({
-  href,
-  faq,
-  sources,
+function DataPageFooter({
+  page,
+  anchor,
+  credit,
+  bullets,
   extracted = false,
-  showDisclaimer = true,
 }: {
-  href: string;
-  faq: readonly PublicFaqId[];
-  sources?: string;
+  page: PageId;
+  anchor: string;
+  credit: ReactNode;
+  bullets: readonly string[];
   extracted?: boolean;
-  showDisclaimer?: boolean;
 }) {
   return (
     <PageFaq
-      ids={faq}
-      methodologyHref={href}
+      ids={PAGES[page].faq}
+      methodologyHref={`/about/#${anchor}`}
       notice={
-        showDisclaimer && (
-          <p
-            className="text-sm leading-relaxed text-gray-600"
-            data-extraction-disclaimer={extracted ? "" : undefined}
-          >
-            {sources && `${sources} `}
-            {extracted && `${getNote("extraction-notice").short} `}
+        <>
+          <p>{credit}</p>
+          <ul className="list-disc space-y-1 pl-5">
+            {bullets.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+          <p data-extraction-disclaimer={extracted ? "" : undefined}>
+            {extracted && getNote("extraction-notice").short + " "}
             {getNote("disclaimer").short}
           </p>
-        )
+        </>
       }
     />
   );
 }
 
-/**
- * Round 1 does not edit pages, so the CEB footer infers its page from its
- * props. Only Contributors and Functions share props; they pick by route.
- */
-function cebPages({
-  showDisclaimer,
-  extractedOutstanding,
-  uninfo,
-  personnel,
-}: {
-  showDisclaimer: boolean;
-  extractedOutstanding: boolean;
-  uninfo: boolean;
-  personnel: boolean;
-}): PageId[] {
-  if (!showDisclaimer) return ["home"];
-  if (extractedOutstanding) return ["system-assessments"];
-  if (uninfo && personnel) return ["system-locations"];
-  if (uninfo) return ["system-goals"];
-  if (personnel) return ["system-organizations"];
-  return ["system-contributors", "system-functions"];
-}
+type FinancialTab =
+  | "organizations"
+  | "contributors"
+  | "locations"
+  | "functions"
+  | "goals";
 
-export function CebMethodologyLink({
-  showDisclaimer = true,
-  extractedOutstanding = false,
-  uninfo = false,
-  personnel = false,
-}: {
-  showDisclaimer?: boolean;
-  extractedOutstanding?: boolean;
-  uninfo?: boolean;
-  personnel?: boolean;
-}) {
-  const datasets = new Intl.ListFormat("en", { type: "conjunction" }).format([
-    "CEB Financial Statistics",
-    ...(personnel && SHOW_STAFF ? ["CEB Human Resources Statistics"] : []),
-    ...(uninfo && SHOW_UNINFO ? ["UNINFO"] : []),
-  ]);
-  const sources = extractedOutstanding
-    ? "Assessments and payments come from CEB Financial Statistics; outstanding balances come from CEB’s financial-situation reports."
-    : `This page uses data from ${datasets}.`;
-  const block = (page: PageId) => (
-    <PageMethodologyLink
-      href="/about/#ceb-methodology"
-      faq={PAGES[page].faq}
-      sources={sources}
-      extracted={extractedOutstanding}
-      showDisclaimer={showDisclaimer}
+export function CebMethodologyLink({ tab }: { tab: FinancialTab }) {
+  const bullets = [
+    "Amounts are in nominal US dollars.",
+    "Transfers between organizations can count twice in gross totals.",
+    "A gap means the source has no figure for that year.",
+  ];
+  if (tab === "locations")
+    bullets.push("Regional and global amounts stay at the level reported.");
+  if (tab === "goals")
+    bullets.push(
+      "Organizations report Non-SDG expenditure. Open UN calculates the balance shown as Not specified.",
+    );
+  return (
+    <DataPageFooter
+      page={`system-${tab}`}
+      anchor="ceb-methodology"
+      bullets={bullets}
+      credit={
+        <>
+          The UN System Chief Executives Board for Coordination (CEB) publishes
+          the financial statistics.{" "}
+          <PageSourceLink
+            source="ceb"
+            label="Explore CEB Financial Statistics"
+          />
+          .
+          {SHOW_STAFF && (tab === "organizations" || tab === "locations") && (
+            <>
+              {" "}
+              For staff counts, explore <PageSourceLink source="personnel" />.
+            </>
+          )}
+          {SHOW_UNINFO && (tab === "locations" || tab === "goals") && (
+            <>
+              {" "}
+              For country programme activities, explore{" "}
+              <PageSourceLink source="uninfo" />.
+            </>
+          )}
+        </>
+      }
     />
   );
-  const pages = cebPages({
-    showDisclaimer,
-    extractedOutstanding,
-    uninfo,
-    personnel,
-  });
-  if (pages.length === 1) return block(pages[0]);
+}
+
+export function AssessmentsMethodologyLink() {
   return (
-    <PageFaqForPath
-      blocks={Object.fromEntries(
-        pages.map((page) => [PAGES[page].path, block(page)]),
-      )}
+    <DataPageFooter
+      page="system-assessments"
+      anchor={CEB_ASSESSMENTS_SECTION}
+      extracted
+      credit={
+        <>
+          The UN System Chief Executives Board for Coordination publishes
+          assessments, payments and year-end balances. Explore{" "}
+          <PageSourceLink
+            source="cebAssessments"
+            label="CEB assessments and receipts"
+          />{" "}
+          and the <PageSourceLink source="financialSituationTable" />.
+        </>
+      }
+      bullets={[
+        "Receipts can relate to the current year or earlier years.",
+        "Outstanding balances include earlier years. A blank means the source has no figure.",
+      ]}
     />
   );
 }
@@ -359,26 +365,205 @@ export function SecretariatMethodologyLink({
 }: {
   page: SecretariatMethodologyPage;
 }) {
-  const entry = SECRETARIAT_METHODOLOGY_PAGES.find((item) => item.id === page);
-  if (!entry) throw new Error(`Unknown Secretariat page: ${page}`);
-  const usesAnnualReport = page === "overview" || page === "peace-operations";
+  const sources = {
+    overview: {
+      anchor: "secretariat-overview",
+      credit: (
+        <>
+          The UN Secretariat compiles these figures for the Secretary-General’s
+          annual report.{" "}
+          <PageSourceLink
+            source="annualReport"
+            label="Explore the annual report"
+          />
+          .
+        </>
+      ),
+      bullets: [
+        "The overview combines budget expenditure and financial-statement figures.",
+        "The 2025 peacekeeping figures use approved budgets.",
+      ],
+    },
+    "peace-operations": {
+      anchor: "secretariat-peace-operations",
+      credit: (
+        <>
+          The UN Secretariat compiles mission figures for the
+          Secretary-General’s annual report.{" "}
+          <PageSourceLink
+            source="annualReport"
+            label="Explore the annual report"
+          />
+          .
+        </>
+      ),
+      bullets: [
+        "The view includes peacekeeping operations and special political missions.",
+        "Peacekeeping figures for 2025 use approved budgets.",
+      ],
+    },
+    "programme-budget": {
+      anchor: "secretariat-programme-budget",
+      credit: (
+        <>
+          The Fifth Committee lists the Secretary-General’s{" "}
+          <PageSourceLink source="programmeBudget" /> by section. Explore other
+          budget years on the{" "}
+          <PageSourceLink
+            source="fifthCommittee"
+            label="Fifth Committee website"
+          />
+          .
+        </>
+      ),
+      bullets: [
+        "The documents show proposals, approved amounts and expenditure for different years.",
+        "Other assessed and extrabudgetary resources appear in separate columns.",
+      ],
+    },
+    "programme-budget-contributors": {
+      anchor: "secretariat-programme-budget-contributors",
+      credit: (
+        <>
+          Explore the Committee on Contributions’{" "}
+          <PageSourceLink
+            source="regularAssessments"
+            label="assessment circulars"
+          />{" "}
+          and <PageSourceLink source="honourRoll" />
+          {SHOW_REGULAR_BUDGET_OUTSTANDING && (
+            <>
+              , and its{" "}
+              <PageSourceLink
+                source="financialSituation"
+                label="financial situation presentations"
+              />
+            </>
+          )}
+          .
+        </>
+      ),
+      bullets: [
+        "The circular gives each Member State’s annual assessment.",
+        "The honour roll lists the date of full payment.",
+      ],
+    },
+    "peacekeeping-budget": {
+      anchor: "secretariat-peacekeeping-budget",
+      credit: (
+        <>
+          The Fifth Committee lists peacekeeping budgets and performance
+          reports. Explore its{" "}
+          <PageSourceLink
+            source="peacekeepingSession"
+            label="session documents"
+          />{" "}
+          and the{" "}
+          <PageSourceLink
+            source="peacekeepingDocuments"
+            label="UN Library peacekeeping guide"
+          />
+          .
+        </>
+      ),
+      bullets: [
+        "Each financial year runs from 1 July to 30 June.",
+        "Budget reports give proposals. Performance reports give expenditure.",
+      ],
+    },
+    "peacekeeping-contributors": {
+      anchor: "secretariat-programme-budget-contributors",
+      credit: (
+        <>
+          The Committee on Contributions publishes peacekeeping assessments by
+          mission and Member State.{" "}
+          <PageSourceLink
+            source="peacekeepingAssessments"
+            label="Explore the peacekeeping assessment circulars"
+          />
+          .
+        </>
+      ),
+      bullets: [
+        "Amounts are the net assessments in the circulars.",
+        "A mission can have several assessment periods in one year.",
+      ],
+    },
+    "trust-funds": {
+      anchor: "secretariat-trust-funds",
+      credit: (
+        <>
+          The UN Secretariat publishes individual trust fund schedules with its
+          Volume I financial statements.{" "}
+          <PageSourceLink
+            source="trustFunds"
+            label="Explore the schedules in the UN Digital Library"
+          />
+          .
+        </>
+      ),
+      bullets: [
+        "Expenditure comes from each fund’s schedule.",
+        "Transfers between funds can appear in more than one account.",
+      ],
+    },
+    "trust-fund-contributors": {
+      anchor: "secretariat-trust-funds",
+      credit: (
+        <>
+          The UN Secretariat reports contributions in the schedules accompanying
+          its Volume I financial statements.{" "}
+          <PageSourceLink
+            source="trustFunds"
+            label="Explore the individual trust fund schedules"
+          />
+          .
+        </>
+      ),
+      bullets: [
+        "Contributions and transfers are separate measures.",
+        "Refunds retain the sign shown in the schedule.",
+      ],
+    },
+  };
+  const entry = sources[page];
+  const additional =
+    SHOW_ADDITIONAL_TRUST_FUNDS &&
+    (page === "trust-funds" || page === "trust-fund-contributors");
   return (
-    <PageMethodologyLink
-      href={`/about/#secretariat-${page}`}
-      faq={PAGES[`secretariat-${page}`].faq}
-      sources={`This page uses ${entry.source}.`}
-      extracted={!usesAnnualReport}
+    <DataPageFooter
+      page={`secretariat-${page}`}
+      {...entry}
+      extracted={page !== "overview" && page !== "peace-operations"}
+      bullets={
+        additional
+          ? [
+              ...entry.bullets,
+              "Separate entity figures come from the reports cited beside them.",
+            ]
+          : entry.bullets
+      }
     />
   );
 }
 
-/** The pooled funds page footer: both portfolios and CEB revenue. */
 export function PooledFundsMethodologyLink() {
   return (
-    <PageMethodologyLink
-      href="/about/#pooled-funds-methodology"
-      faq={PAGES["system-pooled-funds"].faq}
-      sources="This page uses data from the MPTF Office Gateway, the OCHA Pooled Funds Data Hub and CEB Financial Statistics."
+    <DataPageFooter
+      page="system-pooled-funds"
+      anchor="pooled-funds-methodology"
+      credit={
+        <>
+          Explore fund accounts and project reports on the{" "}
+          <PageSourceLink source="mptf" />. Explore humanitarian contributions
+          and allocations by project and sector on the{" "}
+          <PageSourceLink source="ocha" />.
+        </>
+      }
+      bullets={[
+        "The two portfolios overlap. Adding their totals can count the same funds twice.",
+        "Deposits, transfers, allocations and expenditure measure different stages of funding.",
+      ]}
     />
   );
 }

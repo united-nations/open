@@ -65,7 +65,7 @@ export default function SystemOrganizationsPage() {
         )}
         <SystemFlows />
       </PageBody>
-      <CebMethodologyLink personnel />
+      <CebMethodologyLink tab="organizations" />
       <RelatedDataPages page="/system/organizations" />
     </>
   );

@@ -3,6 +3,26 @@ import { CEB_ASSESSMENTS_SOURCE } from "@/lib/cebAssessments";
 import { srcAttrs } from "@/lib/sources/attrs";
 
 const PAGE_SOURCES = {
+  financialSituationTable: {
+    href: "https://www.unsceb.org/assets/media/reports/report-3983-A81408-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2026.pdf#page=28",
+    label: "CEB financial situation report, table 7",
+  },
+  fifthCommittee: {
+    href: "https://www.un.org/en/ga/fifth/",
+    label: "Fifth Committee",
+  },
+  peacekeepingSession: {
+    href: "https://www.un.org/en/ga/fifth/80/main80.shtml",
+    label: "Fifth Committee session documents",
+  },
+  mptf: {
+    href: "https://mptf.undp.org/",
+    label: "Multi-Partner Trust Fund Office Gateway",
+  },
+  ocha: {
+    href: "https://pfdata.unocha.org/",
+    label: "OCHA Pooled Funds Data Hub",
+  },
   personnel: {
     href: "https://unsceb.org/statistics/human-resources-statistics/",
     label: "CEB Human Resources Statistics",
