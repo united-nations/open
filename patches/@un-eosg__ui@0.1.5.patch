@@ -2168,10 +2168,10 @@ index 6f01a4697b06d32ac601f0c8a5d27fae05930549..61ceb25e0bf173d611cace23906b4aa7
    );
 diff --git a/components/ranked-detail-list.tsx b/components/ranked-detail-list.tsx
 new file mode 100644
-index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000334b52e0
+index 0000000000000000000000000000000000000000..6f930dd9f44cd83a5ebf6d830f7c8ac59bb1f735
 --- /dev/null
 +++ b/components/ranked-detail-list.tsx
-@@ -0,0 +1,349 @@
+@@ -0,0 +1,351 @@
 +"use client";
 +
 +import { useId, useRef, useState, type ReactNode } from "react";
@@ -2360,7 +2360,7 @@ index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000
 +                hidden={groupCollapsed}
 +                className={cn(
 +                  !groupCollapsed && columnLayout,
-+                  group.label && "ms-3 border-s ps-1 sm:ms-4 sm:ps-2",
++                  group.label && "ms-3 border-s ps-1 max-[359px]:ms-1.5 sm:ms-4 sm:ps-2",
 +                )}
 +                style={
 +                  group.color
@@ -2423,7 +2423,7 @@ index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000
 +                            "divide-y border-b",
 +                            !subgroupCollapsed && columnLayout,
 +                            subgroup.label &&
-+                              "ms-3 border-s ps-1 sm:ms-4 sm:ps-2",
++                              "ms-3 border-s ps-1 max-[359px]:ms-1.5 sm:ms-4 sm:ps-2",
 +                          )}
 +                        >
 +                          {visible.map((item) => {
@@ -2445,7 +2445,9 @@ index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000
 +                                      "cursor-pointer hover:bg-muted",
 +                                  )}
 +                                >
-+                                  <span className="min-w-0 flex-1 break-words">
++                                  {/* Narrow nested lists: the amount wraps below
++                                      the name rather than squeezing it. */}
++                                  <span className="min-w-[min(8.5rem,100%)] flex-1 break-words">
 +                                    <span className="block">{item.label}</span>
 +                                    {item.description && (
 +                                      <span className="block text-xs text-muted-foreground">
@@ -3100,6 +3102,34 @@ index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..3c1039a30f21ce4b213ab331cce9edbe
              {choice}
            </Tooltip>
          ) : (
+diff --git a/components/site-footer.tsx b/components/site-footer.tsx
+index feb3356edefeeb705530261a0fee98e9d6a3aaa8..c87bcfada0565a16d59f8d1a5fd7b569db45e97b 100644
+--- a/components/site-footer.tsx
++++ b/components/site-footer.tsx
+@@ -229,11 +229,12 @@ export function SiteFooter({
+         <div aria-hidden className="mt-4 mb-[19px] border-t border-[#5b5b5b]" />
+ 
+         <nav aria-label={labels.linksNavigation}>
+-          <ul className="flex flex-wrap justify-end gap-y-2 text-xs leading-[14px] font-medium tracking-[0.77px] uppercase">
++          {/* Phones: two columns without separators, so no bar ends a line. */}
++          <ul className="flex flex-wrap justify-end gap-y-2 text-xs leading-[14px] font-medium tracking-[0.77px] uppercase max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-0">
+             {order.map((key) => (
+               <li
+                 key={key}
+-                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0"
++                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0 max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:border-e-0 max-sm:p-0"
+               >
+                 <ExternalLink
+                   href={unUrl(LINK_PATHS[key], lang)}
+@@ -247,7 +248,7 @@ export function SiteFooter({
+             {extraLinks.map(({ label, href }) => (
+               <li
+                 key={href}
+-                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0"
++                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0 max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:border-e-0 max-sm:p-0"
+               >
+                 <a href={href} className="hover:underline">
+                   {label}
 diff --git a/components/site-header.tsx b/components/site-header.tsx
 index d1772aa4e2a99a0656d7d085057a5a06ddeac9a2..e50b97d618298109e4e92be0d387bb6e84689211 100644
 --- a/components/site-header.tsx

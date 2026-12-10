@@ -106,7 +106,7 @@ export function CebAssessmentOutstandingChart() {
           >
             <li
               aria-hidden="true"
-              className="grid grid-cols-[minmax(0,1fr)_4.5rem_4rem] items-end gap-2 text-right text-[11px] leading-tight text-gray-600 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
+              className="grid grid-cols-[minmax(0,1fr)_4.5rem_4rem] max-[359px]:grid-cols-[minmax(0,1fr)_3.5rem_3.25rem] items-end gap-2 text-right text-[11px] leading-tight text-gray-600 max-[359px]:text-[10px] sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
             >
               <span className="sm:col-span-2" />
               <span>Outstanding</span>
@@ -137,10 +137,10 @@ export function CebAssessmentOutstandingChart() {
                             `${record.entity}@outstanding`,
                           )
                         }
-                        className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_4.5rem_4rem] items-center gap-2 rounded-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue sm:min-h-0 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
+                        className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_4.5rem_4rem] max-[359px]:grid-cols-[minmax(0,1fr)_3.5rem_3.25rem] items-center gap-2 rounded-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue sm:min-h-0 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
                         aria-label={`${record.label}: ${value}. ${percent} of annual assessments. ${outstandingDate(record)}. Open organization details`}
                       >
-                        <span className="min-w-0 text-sm font-medium break-words sm:truncate sm:text-xs">
+                        <span className="min-w-0 text-sm font-medium break-words hyphens-auto max-[359px]:text-[13px] sm:truncate sm:text-xs">
                           {record.label}
                         </span>
                         <span
