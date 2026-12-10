@@ -278,6 +278,7 @@ svg[data-map-legend-circle] circle {
 
 .section-subnav nav + div {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* Fade the tab list where more tabs are scrolled out of view. The mask is
@@ -300,8 +301,17 @@ svg[data-map-legend-circle] circle {
   );
 }
 
-@media (max-height: 500px) {
+/* Phones and landscape phones: fewer sticky bars, more room for content.
+ * Portrait keeps the header and the section tabs with the year. */
+@media (max-width: 639px), (max-height: 500px) {
   .section-subnav-nested {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (max-height: 500px) {
+  .section-subnav {
     position: relative;
     top: auto;
   }
@@ -356,4 +366,15 @@ html:has([data-detail-drawer-layout="modal"]) {
     min-width: 44px;
     min-height: 44px;
   }
+}
+
+/* Y-axis labels sit inside the plot to save width. A white outline keeps
+ * them readable on top of filled areas and lines. */
+.recharts-yAxis .recharts-cartesian-axis-tick-value,
+.recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value {
+  fill: var(--color-gray-600);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }

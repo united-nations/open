@@ -5,6 +5,7 @@ import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
 import { PageSourceLink } from "@/components/PageSources";
 import { SecretariatFlows } from "@/components/SecretariatFlows";
+import { WideScreenOnly } from "@/components/WideScreenOnly";
 import { SecretariatOverviewTrends } from "@/components/SecretariatOverviewTrends";
 import { secretariatTrendRows } from "@/lib/staticTrendData";
 import { SecretariatOverview } from "@/components/SecretariatOverview";
@@ -33,7 +34,9 @@ export default async function SecretariatPage() {
       <PageBody>
         <SecretariatOverview />
         <SecretariatOverviewTrends series={trends} />
-        <SecretariatFlows />
+        <WideScreenOnly note="The financial flow diagram needs a wider screen. Open this page on a tablet or computer to see it.">
+          <SecretariatFlows />
+        </WideScreenOnly>
       </PageBody>
       <SecretariatMethodologyLink page="overview" />
       <RelatedDataPages page="/secretariat" />

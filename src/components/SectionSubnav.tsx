@@ -31,6 +31,9 @@ function isActive(pathname: string, item: SectionNavItem) {
 const TAB_CLASS = "shrink-0 px-3 py-3 text-sm font-semibold whitespace-nowrap";
 const MORE_CLASS =
   "-ms-3 flex shrink-0 items-center gap-1 border-b-2 border-transparent px-3 py-3 text-sm whitespace-nowrap text-gray-600 hover:border-border hover:text-foreground data-[state=open]:text-foreground";
+/** The active page as the trigger of one menu, when no tab fits beside it. */
+const COLLAPSED_CLASS =
+  "-ms-3 flex min-w-0 items-center gap-1 border-b-2 border-un-blue py-3 text-sm font-semibold whitespace-nowrap text-un-blue-text";
 /** The gap between the tab list and the controls at the end of the row. */
 const ROW_GAP = 12;
 // The "More" trigger sits ROW_GAP after the list; -ms-3 removes that gap, so
@@ -45,10 +48,12 @@ function fittingTabs(
   active: number,
   available: number,
   moreWidth: number,
-): Set<number> {
+): Set<number> | "collapsed" {
   const all = new Set(widths.map((_, index) => index));
   if (widths.reduce((sum, width) => sum + width, 0) <= available) return all;
   let left = available - moreWidth - ROW_GAP;
+  // Not even the active tab fits beside "More": one menu replaces the tabs.
+  if (active >= 0 && widths[active] > left) return "collapsed";
   const shown = new Set<number>();
   if (active >= 0) {
     shown.add(active);
@@ -61,6 +66,18 @@ function fittingTabs(
     left -= width;
   }
   return shown;
+}
+
+function sameTabs(
+  previous: ReadonlySet<number> | "collapsed" | null,
+  next: ReadonlySet<number> | "collapsed",
+) {
+  if (previous === null || previous === "collapsed" || next === "collapsed")
+    return previous === next;
+  return (
+    previous.size === next.size &&
+    [...next].every((index) => previous.has(index))
+  );
 }
 
 export function SectionSubnav({
@@ -78,7 +95,9 @@ export function SectionSubnav({
   const wrapper = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLDivElement>(null);
   const yearBox = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState<ReadonlySet<number> | null>(null);
+  const [shown, setShown] = useState<ReadonlySet<number> | "collapsed" | null>(
+    null,
+  );
 
   // Tabs that do not fit beside the year control go into a "More" menu, so
   // the row never scrolls (e.g. when the side panel narrows the page).
@@ -101,13 +120,7 @@ export function SectionSubnav({
       );
       const moreWidth = widths.pop() ?? 0;
       const next = fittingTabs(widths, activeIndex, available, moreWidth);
-      setShown((previous) =>
-        previous &&
-        previous.size === next.size &&
-        [...next].every((index) => previous.has(index))
-          ? previous
-          : next,
-      );
+      setShown((previous) => (sameTabs(previous, next) ? previous : next));
     };
     update();
     let mounted = true;
@@ -123,8 +136,11 @@ export function SectionSubnav({
     };
   }, [items, activeIndex]);
 
-  const visible = items.filter((_, index) => shown?.has(index) ?? true);
-  const hidden = items.filter((_, index) => !(shown?.has(index) ?? true));
+  const collapsed = shown === "collapsed";
+  const isShown = (index: number) =>
+    shown === null || (shown !== "collapsed" && shown.has(index));
+  const visible = items.filter((_, index) => isShown(index));
+  const hidden = items.filter((_, index) => !isShown(index));
   useEffect(() => {
     const nav = wrapper.current?.querySelector("nav");
     const strip =
@@ -182,14 +198,29 @@ export function SectionSubnav({
 
   const more = hidden.length > 0 && (
     <DropdownMenu modal={false}>
-      <DropdownMenuTrigger className={MORE_CLASS}>
-        More
-        <ChevronDown aria-hidden className="size-4" />
+      <DropdownMenuTrigger
+        className={collapsed ? COLLAPSED_CLASS : MORE_CLASS}
+        aria-label={collapsed ? `${label}: ${activeItem?.label}` : undefined}
+      >
+        <span className={collapsed ? "min-w-0 truncate" : undefined}>
+          {collapsed ? (activeItem?.label ?? "Pages") : "More"}
+        </span>
+        <ChevronDown aria-hidden className="size-4 shrink-0" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
-        {hidden.map((item) => (
+        {(collapsed ? items : hidden).map((item) => (
           <DropdownMenuItem key={item.href} asChild>
-            <Link href={`${item.href}${carried}`}>{item.label}</Link>
+            <Link
+              href={`${item.href}${carried}`}
+              aria-current={item === activeItem ? "page" : undefined}
+              className={
+                item === activeItem
+                  ? "font-semibold text-un-blue-text"
+                  : undefined
+              }
+            >
+              {item.label}
+            </Link>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

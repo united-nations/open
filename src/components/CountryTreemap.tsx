@@ -79,7 +79,7 @@ export function CountryFinancialTooltip({
         label: "Expenditure",
         value: formatAccessibleBudget(country.total),
       }}
-      actionHint="Click to explore details"
+      actionHint="Select to explore details"
     />
   );
 }

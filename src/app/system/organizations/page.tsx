@@ -3,6 +3,7 @@ import { SystemPageSources } from "@/components/PageSources";
 import type { Metadata } from "next";
 import { OrganizationsOverview } from "@/components/OrganizationsOverview";
 import { SystemFlows } from "@/components/SystemFlows";
+import { WideScreenOnly } from "@/components/WideScreenOnly";
 import { EntityTrendsChart } from "@/components/EntityTrendsChart";
 import { PersonnelWorkforceTrendsChart } from "@/components/PersonnelWorkforceTrendsChart";
 import { CebMethodologyLink } from "@/components/Methodology";
@@ -63,7 +64,9 @@ export default function SystemOrganizationsPage() {
             <PersonnelWorkforceTrendsChart />
           </div>
         )}
-        <SystemFlows />
+        <WideScreenOnly note="The financial flow diagram needs a wider screen. Open this page on a tablet or computer to see it.">
+          <SystemFlows />
+        </WideScreenOnly>
       </PageBody>
       <CebMethodologyLink tab="organizations" />
       <RelatedDataPages page="/system/organizations" />

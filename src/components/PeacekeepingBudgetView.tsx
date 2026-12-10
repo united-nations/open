@@ -23,6 +23,7 @@ import {
   type GroupedTreemapRow,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import { createPortal } from "react-dom";
 import {
   FinancialBubbleMap,
@@ -314,7 +315,7 @@ function MissionTooltip({ mission }: { mission: MissionRow }) {
           ]}
         />
       }
-      actionHint="Click to explore details"
+      actionHint="Select to explore details"
     />
   );
 }
@@ -432,6 +433,7 @@ export function PeacekeepingBudgetView() {
       ? failure.message
       : null;
   const [view, setView] = useState("map");
+  useNarrowDefault(() => setView("list"));
   const showMap = view === "map";
   const [hiddenKinds, setHiddenKinds] = useState<PointKind[]>([]);
   const [mapTooltip, setMapTooltip] = useState<{

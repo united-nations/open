@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 import {
@@ -344,7 +345,10 @@ export function EntityTrendsChart() {
 
           {/* Chart - mt-auto pushes to bottom of grid cell */}
           <div
-            className="mt-auto w-full shrink-0"
+            className={cn(
+              "mt-auto w-full shrink-0",
+              !loading && compareSelected.size === 0 && "max-sm:h-auto!",
+            )}
             style={{ height: TREND_CHART_HEIGHT }}
           >
             {loading ? (
@@ -432,7 +436,10 @@ export function EntityTrendsChart() {
 
           {/* Chart - mt-auto pushes to bottom of grid cell */}
           <div
-            className="mt-auto w-full shrink-0"
+            className={cn(
+              "mt-auto w-full shrink-0",
+              !loading && compareSelected.size === 0 && "max-sm:h-auto!",
+            )}
             style={{ height: TREND_CHART_HEIGHT }}
           >
             {loading ? (
@@ -440,7 +447,7 @@ export function EntityTrendsChart() {
                 Loading trends...
               </div>
             ) : compareSelected.size === 0 ? (
-              <div className="flex h-full items-center justify-center text-gray-500">
+              <div className="flex h-full items-center justify-center text-gray-500 max-sm:py-6">
                 Select at least one entity to view trends
               </div>
             ) : (

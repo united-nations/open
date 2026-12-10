@@ -240,7 +240,7 @@ export function PersonnelMap({
                   <strong>{point.label}</strong>
                   <p>{formatPeople(point.count)} staff</p>
                   <p className="mt-1 text-xs text-gray-500">
-                    Click to explore organizations and duty stations
+                    Select to explore organizations and duty stations
                   </p>
                 </div>
               )}
