@@ -5,6 +5,7 @@ import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 
 import { useEffect, useMemo, useState } from "react";
+import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import { DotDensityMap } from "@undp/data-viz/DotDensityMap";
 import { SecretariatGroupBar } from "@/components/SecretariatStackedBar";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
@@ -89,6 +90,7 @@ export function FieldMissionsMap({
   const years = useYearRanges().secretariatOverview;
   const globalYear = useGlobalYear();
   const [showList, setShowList] = useState(false);
+  useNarrowDefault(() => setShowList(true));
   const [selectedMission, setMissionLink] = useDeepLink({
     hashPrefix: "field-mission",
   });
@@ -401,7 +403,7 @@ export function FieldMissionsMap({
         <MapInteraction>
           <div className="relative border border-gray-200 bg-white">
             <div
-              className="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-sm border border-gray-200 bg-white/95 px-3 py-2 text-xs text-gray-700 shadow-sm"
+              className="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-sm border border-gray-200 bg-white/95 px-3 py-2 text-xs text-gray-700 shadow-sm max-sm:static max-sm:m-2 max-sm:w-fit max-sm:shadow-none"
               aria-label="Mission type legend"
             >
               {kinds.map((group) => (
@@ -448,7 +450,7 @@ export function FieldMissionsMap({
               tooltip={(point: MissionPoint) => (
                 <FinancialTooltip
                   title={`${point.data.location.code} · ${point.data.location.name}`}
-                  actionHint="Click to explore details"
+                  actionHint="Select to explore details"
                   parents={[{ label: model.groups[point.data.group].label }]}
                   context={missionLocationLabel(point.data.location)}
                   total={{

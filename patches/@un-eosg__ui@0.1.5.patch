@@ -3033,7 +3033,7 @@ index 4470aa5ecbd33fe5b32207a021ac4bdfc0305738..ce180e835e9e6121a545fcff1fce5401
    );
  }
 diff --git a/components/segmented-control.tsx b/components/segmented-control.tsx
-index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..0b1a41ce76a94e1975da767696c03966fef6acb3 100644
+index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..3c1039a30f21ce4b213ab331cce9edbeef40204c 100644
 --- a/components/segmented-control.tsx
 +++ b/components/segmented-control.tsx
 @@ -12,11 +12,15 @@ export interface SegmentedControlProps {
@@ -3075,9 +3075,9 @@ index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..0b1a41ce76a94e1975da767696c03966
                className={cn(
                  typography.caption,
 -                "block rounded-sm px-3 py-1 text-muted-foreground peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
-+                "block rounded-sm px-3 py-1 text-gray-600 peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
++                "block rounded-sm px-3 py-1 pointer-coarse:py-2 text-gray-600 peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
 +                // After the base classes, so that `flex` and the size win.
-+                iconOnly && "flex size-7 items-center justify-center px-0 py-0 [&_svg]:size-4",
++                iconOnly && "flex size-7 items-center justify-center px-0 py-0 pointer-coarse:size-9 pointer-coarse:py-0 [&_svg]:size-4",
                )}
              >
 -              {option.label}

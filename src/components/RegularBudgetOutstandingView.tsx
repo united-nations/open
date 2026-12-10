@@ -2,6 +2,7 @@
 
 import { SectionHeading, ChartHeading } from "@/components/ContentHeading";
 import { useEffect, useMemo, useState } from "react";
+import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
@@ -61,6 +62,7 @@ export function RegularBudgetOutstandingView({
   const year = useGlobalYear();
   const hasYear = range.years.includes(year);
   const [view, setView] = useState("treemap");
+  useNarrowDefault(() => setView("list"));
   const [regions, setRegions] = useState<string[]>([]);
   const [selected, setSelected] = useState<Set<string>>(() => new Set(["all"]));
   const selectedCountries = [...selected].filter((name) => name !== "all");

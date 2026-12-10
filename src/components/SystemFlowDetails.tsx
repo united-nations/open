@@ -168,7 +168,7 @@ export function SystemFlowDetails({
           </FinancialPanelSection>
         ))}
       {compact ? (
-        <FinancialTooltip actionHint="Click to open details" />
+        <FinancialTooltip actionHint="Select to open details" />
       ) : (
         <div className="space-y-3">
           <div className="flex flex-col items-start gap-2">

@@ -154,7 +154,7 @@ export function SecretariatStackedBar({
                   </p>
                   {onSelect && (
                     <p className="mt-1 text-[10px] text-slate-400">
-                      Click to {selected === segment.key ? "clear" : "filter"}
+                      Select to {selected === segment.key ? "clear" : "filter"}
                     </p>
                   )}
                 </TooltipContent>

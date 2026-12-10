@@ -3102,7 +3102,7 @@ export function BudgetTreemap({
                   )}
                 </>
               }
-              actionHint="Click to explore details"
+              actionHint="Select to explore details"
             />
             <button
               onClick={() => openSidebar(tooltip.tile.node.id)}
@@ -3174,7 +3174,7 @@ export function BudgetTreemap({
                 )}
               </>
             }
-            actionHint="Click to explore details"
+            actionHint="Select to explore details"
           />
         </div>
       )}

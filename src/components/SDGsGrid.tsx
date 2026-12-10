@@ -1,4 +1,5 @@
 "use client";
+import { isNarrowScreen } from "@/hooks/useNarrowDefault";
 import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { TreemapLabel } from "@/components/charts/TreemapLabel";
 import styles from "./SDGsGrid.module.css";
@@ -209,7 +210,8 @@ export default function SDGsGrid({
 
   // Scroll-triggered reveal: transition when grid top reaches 40% from viewport top
   useEffect(() => {
-    if (treemapOnly || hasScrollRevealed) return;
+    // Phones keep the overview of the 17 goals: the treemap is too small.
+    if (treemapOnly || hasScrollRevealed || isNarrowScreen()) return;
     let ticking = false;
     const handleScroll = () => {
       if (ticking || !gridRef.current) return;
@@ -792,7 +794,7 @@ export default function SDGsGrid({
                         label: "Expenditure",
                         value: formatBudget(sdgData.total),
                       }}
-                      actionHint="Click to explore details"
+                      actionHint="Select to explore details"
                     />
                   </TooltipContent>
                 </Tooltip>
