@@ -80,8 +80,8 @@ export function OchaFundsProfileSection({
       <FinancialPanelTotalRow
         label={
           kind === "contributor"
-            ? "Paid contributions to OCHA funds"
-            : "Project allocations from OCHA funds"
+            ? "Contributions to OCHA funds"
+            : "Grants approved from OCHA funds"
         }
         value={formatPooledAmount(
           sumOchaAmounts(rows.map((row) => row.amount)),
@@ -93,8 +93,8 @@ export function OchaFundsProfileSection({
       />
       <p className="text-sm text-gray-600">
         {kind === "contributor"
-          ? "Paid contributions by fiscal year; outstanding pledges are excluded."
-          : "Allocations by allocation year; these are not expenditure or recognized revenue."}{" "}
+          ? "Contributions paid, by fiscal year; outstanding pledges are excluded."
+          : "Grants approved, by allocation year; these are not expenditure or recognized revenue."}{" "}
         These amounts overlap with other financial sources and must not be added
         to MPTF Office or CEB totals.
       </p>

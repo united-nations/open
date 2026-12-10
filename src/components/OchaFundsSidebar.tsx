@@ -125,9 +125,9 @@ export function OchaFundsSidebar({
                 <dl className={`space-y-2 ${typography.body}`}>
                   {(
                     [
-                      ["paid", "Paid contributions"],
+                      ["paid", "Contributions received"],
                       ["pledged", "Outstanding pledges"],
-                      ["allocations", "Project allocations"],
+                      ["allocations", "Grants approved"],
                     ] as const
                   ).map(([key, label]) => (
                     <div
@@ -142,13 +142,13 @@ export function OchaFundsSidebar({
                   ))}
                 </dl>
                 <p className="text-sm text-gray-600">
-                  Paid contributions use the contribution’s fiscal year;
-                  allocations use OCHA’s allocation year. Outstanding pledges
-                  are not cash received. Allocations are not expenditure.
+                  Contributions use the contribution’s fiscal year; grants use
+                  OCHA’s allocation year. Outstanding pledges are not cash
+                  received. Approved grants are not expenditure.
                 </p>
               </section>
               <PooledFundsRankedRows
-                title="Paid contributions by contributor"
+                title="Contributions received by contributor"
                 rows={fund.contributors.map((row) => ({
                   id: `${row.name}:${row.sourceType}`,
                   name: row.name,
@@ -171,17 +171,17 @@ export function OchaFundsSidebar({
                 color="#6b7280"
               />
               <PooledFundsRankedRows
-                title="Allocations by recipient"
+                title="Grants approved by recipient"
                 rows={allocationRows(fund.organizations)}
                 color="#bb663c"
               />
               <PooledFundsRankedRows
-                title="Allocations by sector"
+                title="Grants approved by sector"
                 rows={allocationRows(fund.sectors)}
                 color="#bb663c"
               />
               <PooledFundsRankedRows
-                title="Allocations by country"
+                title="Grants approved by country"
                 rows={allocationRows(fund.countries)}
                 color="#bb663c"
               />

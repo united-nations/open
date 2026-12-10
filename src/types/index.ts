@@ -969,12 +969,4 @@ export interface PooledFundsOverviewData {
     ochaPaid: number | null;
     sharedDeposits: number | null;
   }[];
-  ceb: {
-    year: number;
-    interAgencyPooled: number;
-    singleAgencyThematic: number;
-    globalVertical: number;
-    earmarked: number;
-    total: number;
-  }[];
 }

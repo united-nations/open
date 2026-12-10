@@ -68,7 +68,8 @@ try {
       );
     }
     await page
-      .getByRole("radio", { name: "Deposits", exact: true })
+      .getByRole("group", { name: "MPTF Office measure" })
+      .getByRole("radio", { name: "Contributions received", exact: true })
       .locator("..")
       .hover();
     await page
@@ -139,7 +140,7 @@ try {
       "Opening and closing preserves page scroll",
     );
     await page
-      .getByRole("radio", { name: "Expenditure", exact: true })
+      .getByRole("radio", { name: "Transfers to organizations", exact: true })
       .locator("..")
       .click();
     await page
@@ -230,7 +231,9 @@ try {
         .filter({ hasNotText: /^Show (all|more|less)/ })
         .first();
       await first.click();
-      await page.waitForURL(/\/system\/pooled-funds\/mptf\/\?year=2024#mptf-fund=/);
+      await page.waitForURL(
+        /\/system\/pooled-funds\/mptf\/\?year=2024#mptf-fund=/,
+      );
       await detailPanel(page).waitFor();
     }
     await page.setViewportSize({ width: 390, height: 844 });

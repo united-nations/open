@@ -13,13 +13,13 @@ export const OCHA_METRICS: Record<
   { label: string; note: string; color: string }
 > = {
   paid: {
-    label: "Paid contributions",
-    note: "Money paid to OCHA pooled funds, grouped by the contribution's fiscal year. Outstanding pledges are shown separately in fund details. Contributions are not expenditure.",
+    label: "Contributions received",
+    note: "Contributions paid to OCHA pooled funds, grouped by the contribution's fiscal year. Outstanding pledges are shown separately in fund details. Contributions are not expenditure.",
     color: "#009edb",
   },
   allocations: {
-    label: "Allocations",
-    note: "Funding allocated to projects, grouped by OCHA's allocation year. An allocation is not a cash transfer or reported expenditure. It can use contributions received in earlier years.",
+    label: "Grants approved",
+    note: "Funding approved for projects of UN organizations, NGOs and other partners (OCHA calls these allocations), grouped by allocation year. An approval is not a cash transfer or reported expenditure. It can use contributions received in earlier years.",
     color: "#bb663c",
   },
 };

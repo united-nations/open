@@ -14,18 +14,18 @@ export const POOLED_FUND_METRICS: Record<
   }
 > = {
   deposits: {
-    label: "Deposits excluding fund transfers",
-    shortLabel: "Deposits",
-    totalLabel: "Deposits excluding fund transfers",
+    label: "Contributions received",
+    shortLabel: "Contributions received",
+    totalLabel: "Contributions received",
     color: "#009edb",
-    note: "Money paid into a fund during the year. This view excludes deposits from other funds classified by MPTF as feeder funds; donor refunds are shown separately. Deposits are not expenditure.",
+    note: "Money paid into a fund during the year (the MPTF Office calls these deposits). This view excludes deposits from other funds classified by MPTF as feeder funds; donor refunds are shown separately. Deposits are not expenditure.",
   },
   netTransfers: {
-    label: "Net transfers (unconsolidated)",
-    shortLabel: "Net transfers",
-    totalLabel: "Net transfers",
+    label: "Transfers to organizations",
+    shortLabel: "Transfers to organizations",
+    totalLabel: "Transfers to organizations",
     color: "#2d6a7e",
-    note: "Money transferred out to participating organizations during the year, minus money they returned to the fund. A transfer does not mean the money has been spent. Transfers between funds are included, so these figures are unconsolidated.",
+    note: "Money transferred to participating organizations during the year, minus money they returned to the fund (the MPTF Office calls these net transfers). A transfer does not mean the money has been spent. Transfers between funds are included, so these figures are unconsolidated.",
   },
   expenditure: {
     label: "Reported expenditure (unconsolidated)",
@@ -35,6 +35,11 @@ export const POOLED_FUND_METRICS: Record<
     note: "Expenditure reported by participating organizations for the year, using their own accounting bases. It can include money transferred in earlier years, so expenditure can exceed this year's transfers. Figures are unconsolidated: reporting can lag or be revised, and fund reporting can overlap.",
   },
 };
+/** The measures the Pooled Funds page shows; expenditure stays in the fund sidebar. */
+export const POOLED_FUNDS_PAGE_METRICS = [
+  "deposits",
+  "netTransfers",
+] as const satisfies readonly PooledFundMetric[];
 export const POOLED_FUND_CATEGORIES: Record<string, string> = {
   Development: "#009edb",
   "Peace and transition": "#6856a0",
@@ -73,28 +78,3 @@ export function sumPooledAmounts(
     ? null
     : values.reduce<number>((sum, value) => sum + (value ?? 0), 0);
 }
-
-/** CEB earmarked revenue sub-types (R03A–C) that come from funds. */
-export const CEB_FUND_TYPES = [
-  {
-    key: "interAgencyPooled",
-    label: "UN inter-agency pooled funds",
-    color: "#009edb",
-    tooltip:
-      "Funds that combine contributions for several UN organizations, such as many funds of the MPTF Office and OCHA. CEB code R03A.",
-  },
-  {
-    key: "singleAgencyThematic",
-    label: "Single-agency thematic funds",
-    color: "#2d6a7e",
-    tooltip:
-      "Flexible funds of one UN organization for a broad theme, such as UNICEF Humanitarian Action or UNFPA Supplies. CEB code R03B.",
-  },
-  {
-    key: "globalVertical",
-    label: "Global vertical funds",
-    color: "#72bf44",
-    tooltip:
-      "Large international funds outside the UN for one issue, such as Gavi, the Global Fund, the Global Environment Facility and the Global Partnership for Education. CEB code R03C.",
-  },
-] as const;

@@ -1,4 +1,4 @@
-"""Portfolio overlap and CEB pooled revenue in the pooled funds overview."""
+"""Portfolio overlap in the pooled funds overview."""
 import copy
 import importlib.util
 import json
@@ -42,14 +42,6 @@ class PooledFundsOverviewTests(unittest.TestCase):
         mptf["funds"]["HXX10"] = {"typology": "UN Secretariat Fund", "category": "Humanitarian"}
         with self.assertRaisesRegex(ValueError, "Review the portfolio overlap list"):
             overview.portfolio_rows(mptf, self.ocha, self.overlap)
-
-    def test_ceb_subtypes_start_in_2018_and_stay_within_earmarked(self):
-        rows = overview.ceb_rows()
-        self.assertEqual(rows[0]["year"], 2018)
-        for row in rows:
-            parts = row["interAgencyPooled"] + row["singleAgencyThematic"] + row["globalVertical"]
-            self.assertLess(parts, row["earmarked"])
-            self.assertLess(row["earmarked"], row["total"])
 
 
 if __name__ == "__main__":

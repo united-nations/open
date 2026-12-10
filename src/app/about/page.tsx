@@ -348,7 +348,7 @@ export default function AboutPage() {
                   <p>
                     The{" "}
                     <Link className="underline" href="/system/pooled-funds/">
-                      pooled funds overview
+                      Pooled Funds page
                     </Link>{" "}
                     shows the two portfolios side by side. Until 2023, the MPTF
                     Office administered six OCHA country-based pooled funds:
@@ -356,28 +356,16 @@ export default function AboutPage() {
                     of the Congo, Somalia, South Sudan and Sudan. A reviewed
                     list identifies these funds; their MPTF deposits matched
                     OCHA paid contributions within US$111,000 per fund and year
-                    in 2019–2022. The MPTF chart marks these deposits. The two
+                    in 2019–2022. The charts mark these funds. The two
                     portfolios share one scale but are not added together. The
-                    overview also shows CEB revenue sub-types for UN
-                    inter-agency pooled funds, single-agency thematic funds and
-                    global vertical funds, as defined by the{" "}
-                    <a
-                      className="underline"
-                      href="https://www.unsceb.org/data-standards-united-nations-system-wide-reporting-financial-data/"
-                    >
-                      UN Data Standards
-                    </a>
-                    . The receiving organizations report this revenue. It
-                    includes transfers from both portfolios and from funds that
-                    other organizations administer, so it does not measure
-                    contributions to pooled funds. CEB reports these sub-types
-                    from 2018.
+                    page shows deposits and net transfers; reported expenditure
+                    is in the fund details. CEB revenue from UN inter-agency
+                    pooled funds is not shown with the portfolios: the receiving
+                    UN organizations report it, so it excludes money to NGOs and
+                    other partners and includes funds outside both portfolios.
                   </p>
                   <p>
-                    <Link
-                      className="underline"
-                      href="/system/pooled-funds/"
-                    >
+                    <Link className="underline" href="/system/pooled-funds/">
                       Explore pooled funds
                     </Link>{" "}
                     or read the{" "}
@@ -403,11 +391,13 @@ export default function AboutPage() {
                     <a className="underline" href="https://pfdata.unocha.org/">
                       OCHA Pooled Funds Data Hub
                     </a>{" "}
-                    supplies official downloadable contribution, sector
-                    allocation and project datasets for the Central Emergency
+                    supplies official downloads for the Central Emergency
                     Response Fund (CERF) and country-based and regional pooled
-                    funds (CBPFs). These include allocations to UN agencies,
-                    international and national NGOs, and other partners.
+                    funds (CBPFs): contributions, sector allocations and project
+                    details. Two further downloads with the Data Hub’s own
+                    contribution and allocation totals are used as checks. These
+                    include allocations to UN agencies, international and
+                    national NGOs, and other partners.
                   </p>
                   <p>
                     Coverage is 2019–2025, the closed years for which both
@@ -458,10 +448,7 @@ export default function AboutPage() {
                     figures. No trust-fund account reconciliation is applied.
                   </p>
                   <p>
-                    <Link
-                      className="underline"
-                      href="/system/pooled-funds/"
-                    >
+                    <Link className="underline" href="/system/pooled-funds/">
                       Explore OCHA humanitarian funds
                     </Link>{" "}
                     or use the Data Hub’s CSV downloads for the original
