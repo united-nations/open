@@ -84,7 +84,8 @@ assert.equal(itc.chf.amount, 109410100);
 assert.equal(itc.chf.usdEquivalent, 141411529.02);
 assert.equal(itc.chf.chfPerUsd, "0.7737");
 assert.equal(itc.chf.rateYear, 2026);
-assert.equal(formatBudgetFunding(itc, "extrabudgetary"), "$141M");
+// Only ITC's printed CHF expenditure: shown in CHF, as printed.
+assert.equal(formatBudgetFunding(itc, "extrabudgetary"), "CHF 109M");
 assert.equal(formatBudgetNode(itc), "$164M");
 assert.equal(budgetFundingPoint(2025, itc).extrabudgetary, 141411529.02);
 const root = data.nodes.find((node) => node.parentId === null);

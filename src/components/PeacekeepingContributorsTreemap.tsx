@@ -154,10 +154,16 @@ export function PeacekeepingContributorsTreemap() {
   const signedContributors = (current?.contributors ?? []).filter((item) =>
     inSelectedRegions(item.name, regions),
   );
-  const visibleTotal = signedContributors.reduce(
-    (sum, contributor) => sum + contributor.net_assessment,
-    0,
-  );
+  // Printed section totals can include an amount that has no Member State
+  // row in the source. It counts only in the total of all Member States.
+  const unitemized = regions.length
+    ? []
+    : (current?.meta.verification.unitemized_in_source ?? []);
+  const visibleTotal =
+    signedContributors.reduce(
+      (sum, contributor) => sum + contributor.net_assessment,
+      0,
+    ) + unitemized.reduce((sum, item) => sum + item.net, 0);
 
   const panel = openName && (
     <PeacekeepingContributorSidebar
@@ -261,15 +267,22 @@ export function PeacekeepingContributorsTreemap() {
                         budgetRowsAggregate(
                           `Peacekeeping net assessments ${current.meta.fiscal_year}, as shown`,
                           visibleTotal,
-                          signedContributors.map((contributor) => ({
-                            label: contributor.name,
-                            amount: contributor.net_assessment,
-                            references: peacekeepingContributorSources(
-                              contributor.missions,
-                              current.meta,
-                              contributor.name,
-                            ),
-                          })),
+                          [
+                            ...signedContributors.map((contributor) => ({
+                              label: contributor.name,
+                              amount: contributor.net_assessment,
+                              references: peacekeepingContributorSources(
+                                contributor.missions,
+                                current.meta,
+                                contributor.name,
+                              ),
+                            })),
+                            ...unitemized.map((item) => ({
+                              label: `Not itemized in the source (${item.symbol}, section ${item.section})`,
+                              amount: item.net,
+                              references: [],
+                            })),
+                          ],
                           !regions.length
                             ? {
                                 value: current.meta.total_net_assessment,

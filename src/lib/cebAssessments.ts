@@ -7,7 +7,6 @@ import type {
 import { formatBudget } from "@/lib/contributors";
 import { FINANCING_INSTRUMENT_COLORS } from "@/lib/financingInstruments";
 import { REGULAR_BUDGET_STATUS_STYLES } from "@/lib/regularBudgetContributors";
-import sourceErrorList from "../../data/ceb-assessments-source-errors.json";
 
 export const CEB_ASSESSMENTS_HASH = "assessment";
 export const CEB_ASSESSMENTS_SECTION = "ceb-assessments";
@@ -268,38 +267,4 @@ export function systemAssessmentTrendPoint({
       contributors.flatMap(({ rows }) => rows),
     ),
   };
-}
-
-/** A row that the build checks flag as an error of the CEB workbook. */
-export interface AssessmentSourceError {
-  contributor: string;
-  code: string;
-  note: string;
-}
-
-/**
- * The listed source errors (data/ceb-assessments-source-errors.json, checked
- * at build time by scripts/ceb-assessment-checks.mjs) among these
- * contributors' rows. The figures stay as published; the sidebar shows a note
- * and no payment percentage for them.
- */
-export function assessmentSourceErrors(
-  year: number,
-  contributors: readonly CebAssessmentContributor[],
-): AssessmentSourceError[] {
-  return sourceErrorList.rows
-    .filter(
-      (error) =>
-        error.year === year &&
-        contributors.some(
-          (contributor) =>
-            contributor.name === error.contributor &&
-            contributor.rows.some(([code]) => code === error.code),
-        ),
-    )
-    .map((error) => ({
-      contributor: error.contributor,
-      code: error.code,
-      note: `${error.contributor}, ${error.code}: not plausible in the source (CEB workbook, sheet “Data”, row ${error.sheetRow}). ${error.reason} The figures are shown as published, with no payment percentage.`,
-    }));
 }

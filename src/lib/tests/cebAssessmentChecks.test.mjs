@@ -52,20 +52,3 @@ test("CEB assessments: a changed workbook needs a new review", () => {
     /workbook changed/,
   );
 });
-
-test("the sidebar notes name only the listed rows of the shown contributors", async () => {
-  const { moduleAt } = await import("./moduleAt.mjs");
-  const { assessmentSourceErrors } = await moduleAt(
-    "src/lib/cebAssessments.ts",
-  );
-  const tuvalu = ceb.contributors.find((row) => row.name === "Tuvalu");
-  const kenya = ceb.contributors.find((row) => row.name === "Kenya");
-  const errors = assessmentSourceErrors(2025, [tuvalu, kenya]);
-  assert.deepEqual(errors.map((error) => error.code).sort(), [
-    "Peacekeeping Operations",
-    "UNFCCC",
-  ]);
-  assert.match(errors[0].note, /row \d+/);
-  assert.deepEqual(assessmentSourceErrors(2025, [kenya]), []);
-  assert.deepEqual(assessmentSourceErrors(2024, [tuvalu]), []);
-});

@@ -638,7 +638,7 @@ def parse_statement_circular(circular: Circular) -> dict:
                 "peacekeeping_rate_total": round(peacekeeping_rate_total, 4),
                 "rate_total_matches_printed": True,
                 "rate_anomalies": [],
-                "derived_member_state_rows": [],
+                "unitemized_in_source": None,
                 "gross": sign * row_gross,
                 "net": sign * row_net,
             }
@@ -772,6 +772,7 @@ def parse_circular(circular: Circular) -> dict:
         if duplicates:
             raise ValueError(f"{circular.symbol} section {section['heading']} duplicates {duplicates}")
         name_set = set(names)
+        unitemized: dict | None = None
         if reference_names is None and len(rows) != 193:
             raise ValueError(
                 f"{circular.symbol} first section: expected 193 states, found {len(rows)}"
@@ -790,28 +791,27 @@ def parse_circular(circular: Circular) -> dict:
                     f"{circular.symbol} assessment section {section['heading']} "
                     f"omits states: {missing}"
                 )
-            residual_gross = section["source_total"]["gross"] - sum(
+            # The printed total includes a Member State that has no printed
+            # row (ST/ADM/SER.B/1044, section E, omits Zimbabwe). Its amount is
+            # not printed, so it is not attributed to that Member State: the
+            # difference stays a section balance, "not itemized in the source".
+            unitemized_gross = section["source_total"]["gross"] - sum(
                 row["gross"] for row in rows
             )
-            residual_net = section["source_total"]["net"] - sum(
+            unitemized_net = section["source_total"]["net"] - sum(
                 row["net"] for row in rows
             )
-            if residual_gross <= 0 or residual_net <= 0:
+            if unitemized_gross <= 0 or unitemized_net <= 0:
                 raise ValueError(
-                    f"{circular.symbol} section {section['heading']} has unusable "
-                    f"residual for {missing[0]}: gross={residual_gross}, net={residual_net}"
+                    f"{circular.symbol} section {section['heading']} omits "
+                    f"{missing[0]} but its printed total leaves no positive balance: "
+                    f"gross={unitemized_gross}, net={unitemized_net}"
                 )
-            rows.append(
-                {
-                    "name": missing[0],
-                    "regular_budget_rate": None,
-                    "peacekeeping_rate": None,
-                    "gross": residual_gross,
-                    "net": residual_net,
-                    "basis": "derived_from_printed_section_total",
-                }
-            )
-            name_set.add(missing[0])
+            unitemized = {
+                "gross": unitemized_gross,
+                "net": unitemized_net,
+                "member_states_without_row": missing,
+            }
 
         complete_rates = all(
             row["regular_budget_rate"] is not None
@@ -861,8 +861,12 @@ def parse_circular(circular: Circular) -> dict:
             signed_by_country[row["name"]]["gross"] += sign * row["gross"]
             signed_by_country[row["name"]]["net"] += sign * row["net"]
 
-        signed_section_gross = sign * sum(row["gross"] for row in rows)
-        signed_section_net = sign * sum(row["net"] for row in rows)
+        signed_section_gross = sign * (
+            sum(row["gross"] for row in rows) + (unitemized["gross"] if unitemized else 0)
+        )
+        signed_section_net = sign * (
+            sum(row["net"] for row in rows) + (unitemized["net"] if unitemized else 0)
+        )
         if section["source_total"] is None:
             raise ValueError(
                 f"{circular.symbol} section {section['heading']} has no parseable total row"
@@ -895,15 +899,7 @@ def parse_circular(circular: Circular) -> dict:
                 "peacekeeping_rate_total": round(peacekeeping_rate_total, 4),
                 "rate_total_matches_printed": not rate_anomalies,
                 "rate_anomalies": rate_anomalies,
-                "derived_member_state_rows": [
-                    {
-                        "contributor": row["name"],
-                        "gross": row["gross"],
-                        "net": row["net"],
-                    }
-                    for row in rows
-                    if row["basis"] == "derived_from_printed_section_total"
-                ],
+                "unitemized_in_source": unitemized,
                 "gross": signed_section_gross,
                 "net": signed_section_net,
             }
@@ -913,7 +909,13 @@ def parse_circular(circular: Circular) -> dict:
         name: {"gross": values["gross"], "net": values["net"]}
         for name, values in signed_by_country.items()
     }
-    parsed_gross = sum(value["gross"] for value in contributors.values())
+    unitemized_sections = [
+        section for section in section_output if section["unitemized_in_source"]
+    ]
+    parsed_gross = sum(value["gross"] for value in contributors.values()) + sum(
+        section["sign"] * section["unitemized_in_source"]["gross"]
+        for section in unitemized_sections
+    )
     summary = parse_summary_totals(document)
     if summary is None:
         raise ValueError(f"{circular.symbol} has no parseable section-I total row")
@@ -952,6 +954,12 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
         missions = []
         for item in sorted(parsed, key=lambda value: value["mission_code"]):
             amount = item["contributors"][name]
+            sections_without_row = [
+                section["heading"]
+                for section in item["sections"]
+                if section.get("unitemized_in_source")
+                and name in section["unitemized_in_source"]["member_states_without_row"]
+            ]
             missions.append(
                 {
                     "code": item["mission_code"],
@@ -960,6 +968,11 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
                     "net_assessment": amount["net"],
                     "source_symbol": item["symbol"],
                     "source_url": item["url"],
+                    **(
+                        {"sections_without_row": sections_without_row}
+                        if sections_without_row
+                        else {}
+                    ),
                     **(
                         {
                             "source_statement_urls": [
@@ -1001,17 +1014,24 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
         for section in item["sections"]
         for anomaly in section["rate_anomalies"]
     ]
-    derived_rows = [
+    unitemized = [
         {
             "mission_code": item["mission_code"],
             "symbol": item["symbol"],
             "section": section["heading"],
-            "rows": section["derived_member_state_rows"],
+            "gross": section["sign"] * section["unitemized_in_source"]["gross"],
+            "net": section["sign"] * section["unitemized_in_source"]["net"],
+            "member_states_without_row": section["unitemized_in_source"][
+                "member_states_without_row"
+            ],
+            "pages": section["pages"],
         }
         for item in parsed
         for section in item["sections"]
-        if section["derived_member_state_rows"]
+        if section.get("unitemized_in_source")
     ]
+    total_gross += sum(item["gross"] for item in unitemized)
+    total_net += sum(item["net"] for item in unitemized)
 
     payload = {
         "meta": {
@@ -1058,7 +1078,7 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
                 "gross_rows_match_source_summary": True,
                 "mission_documents": len(parsed),
                 "source_rate_anomalies": rate_anomalies,
-                "rows_derived_from_printed_totals": derived_rows,
+                "unitemized_in_source": unitemized,
             },
             "source_documents": [
                 {

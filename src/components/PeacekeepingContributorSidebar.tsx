@@ -1,9 +1,6 @@
 "use client";
 import { SourceCalculation } from "@/components/SourceCalculation";
-import {
-  formatBudget as sharedFormatBudget,
-  formatAssessmentRate,
-} from "@un-eosg/ui/format-budget";
+import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { useMemo } from "react";
@@ -153,15 +150,9 @@ function PeacekeepingContributorDetails({
     ...missions.map((mission) => mission.net_assessment),
     0,
   );
-  const rateExceptions = meta.verification.source_rate_anomalies.filter(
-    (exception) => exception.contributor === contributor.name,
+  const incompleteMissions = missions.filter(
+    (mission) => mission.sections_without_row?.length,
   );
-  const derivedRows =
-    meta.verification.rows_derived_from_printed_totals.flatMap((exception) =>
-      exception.rows
-        .filter((row) => row.contributor === contributor.name)
-        .map((row) => ({ ...exception, row })),
-    );
   const references = peacekeepingContributorSources(
     missions,
     meta,
@@ -328,6 +319,22 @@ function PeacekeepingContributorDetails({
                 </Tooltip>
               ))}
             </div>
+            {incompleteMissions.map((mission) => (
+              <p key={mission.code} className="mt-2 text-xs text-gray-600">
+                <a
+                  href={mission.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  {mission.source_symbol}
+                </a>{" "}
+                has no row for {contributor.name} in section
+                {mission.sections_without_row!.length > 1 ? "s" : ""}{" "}
+                {mission.sections_without_row!.join(", ")}. The {mission.code}{" "}
+                amount covers the other sections.
+              </p>
+            ))}
           </FinancialPanelSection>
 
           <details
@@ -357,39 +364,6 @@ function PeacekeepingContributorDetails({
                 printed in any single source.
               </p>
               <SourceReferenceList references={references} />
-              {(rateExceptions.length > 0 || derivedRows.length > 0) && (
-                <div className="border-l-4 border-amber-500 bg-amber-50 p-4 text-sm text-amber-950">
-                  <p className="font-semibold">Source-data exception</p>
-                  {rateExceptions.map((exception) => (
-                    <p
-                      key={`${exception.symbol}-${exception.section}`}
-                      className="mt-1"
-                    >
-                      {exception.symbol}, section {exception.section}, prints a
-                      peacekeeping rate of{" "}
-                      {formatAssessmentRate(
-                        exception.printed_peacekeeping_rate,
-                      )}
-                      ; the dollar amount implies{" "}
-                      {formatAssessmentRate(
-                        exception.implied_rate_from_gross_amount,
-                      )}
-                      . The printed dollar amount is used.
-                    </p>
-                  ))}
-                  {derivedRows.map((exception) => (
-                    <p
-                      key={`${exception.symbol}-${exception.section}`}
-                      className="mt-1"
-                    >
-                      {exception.symbol}, section {exception.section}, omits
-                      this Member State row. Its {currency(exception.row.net)}{" "}
-                      net amount is the residual required to match the printed
-                      section total.
-                    </p>
-                  ))}
-                </div>
-              )}
 
               <a
                 href={meta.source_page}

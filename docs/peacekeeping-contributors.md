@@ -31,13 +31,15 @@ values without repeating its two percentage columns. The parser treats omitted
 credit rows as zero and requires every printed credit name to match the full
 assessment-state set.
 
-One source defect is present in `ST/ADM/SER.B/1044`: section E omits Zimbabwe's
-Member State row, although the printed section total includes it. Because there
-is exactly one missing state, the exporter recovers its gross and net amounts
-from the difference between the printed total and the other 192 printed rows.
-The affected contributor, gross amount and net amount are listed under
-`rows_derived_from_printed_totals`. Generation fails rather than deriving values
-when an omission is wider or the residual is ambiguous.
+One source gap is present in `ST/ADM/SER.B/1044`: section E has no row for
+Zimbabwe, although the printed section total (and its 100% rate total) includes
+it. The exporter does not attribute the difference to Zimbabwe, because the
+source does not print that amount. The difference stays a section balance
+under `verification.unitemized_in_source`. Zimbabwe's UNFICYP mission entry
+lists the section under `sections_without_row` and covers the other sections
+only. The total of all Member States adds the balance, so it still equals the
+printed totals. Generation fails when more than one row is missing or the
+balance is not positive.
 
 A second source defect is present in `ST/ADM/SER.B/1065`: section B prints the
 United States peacekeeping rate as 27.8908 per cent, making the Member State
