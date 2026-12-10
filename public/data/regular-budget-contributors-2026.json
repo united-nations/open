@@ -1,18 +1,18 @@
 {
   "meta": {
     "year": 2026,
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-09",
     "due_date": "2026-02-08",
     "member_state_count": 193,
     "assessment_total": 3262963498,
     "assessment_amount_column": "Total contributions",
-    "paid_in_full_count": 151,
+    "paid_in_full_count": 152,
     "paid_on_time_count": 55,
-    "paid_late_count": 96,
-    "not_paid_in_full_count": 42,
+    "paid_late_count": 97,
+    "not_paid_in_full_count": 41,
     "amount_reconciliation": {
-      "checked_paid_states": 151,
-      "exact_matches": 151,
+      "checked_paid_states": 152,
+      "exact_matches": 152,
       "discrepancies": []
     },
     "sources": {
@@ -23,8 +23,8 @@
       "honour_roll": {
         "url": "https://www.un.org/en/ga/contributions/honourroll.shtml",
         "archive_url": "https://www.un.org/en/ga/contributions/previous_honourrolls.shtml",
-        "sha256": "ab5761bddb5228570aab45c6569b8a93239b741adfbbfc8b6013a4725c0dc153",
-        "retrieved_at": "2026-12-09T18:04:32+00:00"
+        "sha256": "bed827196bfa242e534d39ebf21ccd985964b4b80f938b15d6bbf54b2d2d420d",
+        "retrieved_at": "2026-12-10T19:54:15+00:00"
       },
       "scale": {
         "url": "https://www.un.org/en/ga/contributions/scale.shtml",
@@ -163,8 +163,8 @@
       "name": "Mexico",
       "assessment_rate": 1.137,
       "assessment_amount": 36173251,
-      "payment_status": "not_paid_in_full",
-      "payment_date": null,
+      "payment_status": "paid_late",
+      "payment_date": "2026-12-09",
       "pdfPage": 11
     },
     {
