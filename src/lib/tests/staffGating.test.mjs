@@ -99,9 +99,7 @@ test("the full search index keeps the staff drawer and FAQ", () => {
   const full = inVariant("full", SEARCH);
   assert.equal(full.staff, true);
   assert.ok(full.drawers.includes("personnel"));
-  // No FAQ answer carries staff data since round 3 (overhead-and-staff
-  // became functions-and-overhead, without staff); the full FAQ page is
-  // the same as preview's plus nothing gated.
+  // Both profiles show the same questions while there are no staff FAQs.
   const preview = inVariant("preview", SEARCH);
   assert.deepEqual(full.faqPage, preview.faqPage);
 });

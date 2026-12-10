@@ -2,7 +2,6 @@
  * Public notes for the FAQ page and the page FAQ blocks. Reads only the
  * generated public bundle; internal notes are never in it.
  */
-import type { EmbedId } from "../../../content/embeds";
 import { FAQ_GROUP_TITLES } from "../../../content/pages";
 import { isNoteEnabled } from "@/lib/featureFlags";
 import type { PublicFaqId, PublicNoteId } from "@/lib/noteIds";
@@ -21,11 +20,8 @@ export interface PublicNote {
   short: string;
   /** Rendered Markdown: the answer of a FAQ, the long text of other notes. */
   html: string;
-  /** Rendered Markdown after `<!-- more -->`. */
-  moreHtml: string;
   sources: { label: string; url: string; page?: number }[];
   see: { label: string; href: string }[];
-  embed?: EmbedId;
   datasets: string[];
   charts: string[];
 }

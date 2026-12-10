@@ -35,7 +35,6 @@ const MORE = /^<!--\s*more\s*-->$/m;
 export interface RegistryLists {
   datasets: readonly string[];
   charts: readonly string[];
-  embeds: readonly string[];
 }
 
 function frontMatterSchema(lists: RegistryLists) {
@@ -70,7 +69,6 @@ function frontMatterSchema(lists: RegistryLists) {
           }),
         )
         .default([]),
-      embed: oneOf(lists.embeds, "embed").optional(),
       uses: z.array(z.string().regex(ID)).default([]),
       owner: z.string().min(1),
       last_checked: z.iso.date(),
@@ -96,10 +94,8 @@ export type NoteFrontMatter = z.output<ReturnType<typeof frontMatterSchema>>;
 export interface Note extends NoteFrontMatter {
   /** Repository-relative file path. */
   file: string;
-  /** Markdown before `<!-- more -->` (the answer of a FAQ). */
+  /** The Markdown answer or note text. */
   body: string;
-  /** Markdown after `<!-- more -->` ("More detail"). */
-  more: string;
 }
 
 /** Split `---\nyaml\n---\nmarkdown`. */
@@ -130,10 +126,9 @@ export function parseNote(
   const expected = path.basename(file, ".md");
   if (result.data.id !== expected)
     throw new Error(`${file}: id "${result.data.id}" must equal the file name`);
-  const [body, more = ""] = markdown.split(MORE).map((part) => part.trim());
-  if (markdown.split(MORE).length > 2)
-    throw new Error(`${file}: more than one <!-- more --> marker`);
-  return { ...result.data, file, body, more };
+  if (MORE.test(markdown))
+    throw new Error(`${file}: use a single answer without a more marker`);
+  return { ...result.data, file, body: markdown };
 }
 
 function markdownFiles(directory: string): string[] {

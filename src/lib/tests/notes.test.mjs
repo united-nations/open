@@ -14,11 +14,10 @@ import { loadNotes } from "../notes/loader.mts";
 import { DATASET_IDS } from "../../../content/datasets.ts";
 import { CHART_IDS } from "../../../content/charts.ts";
 import { GENERAL_FAQ, PAGES } from "../../../content/pages.ts";
-import { EMBED_IDS } from "../../../content/embeds.ts";
 import { moduleAt } from "./moduleAt.mjs";
 import { noteTexts, outputText } from "../../../scripts/notes-text.mjs";
 
-const LISTS = { datasets: DATASET_IDS, charts: CHART_IDS, embeds: EMBED_IDS };
+const LISTS = { datasets: DATASET_IDS, charts: CHART_IDS };
 const { notes, files } = buildNotes();
 const all = [...notes.values()];
 const internal = all.filter((note) => note.audience === "internal");
@@ -89,6 +88,16 @@ test("1. every note passes the schema; ids are unique and equal the file name", 
         (root) => loadNotes(root, LISTS),
       ),
     /short/,
+  );
+});
+
+test("notes have one body and reject the retired detail marker", () => {
+  assert.throws(
+    () =>
+      withNotes({ "x.md": note("x") + "<!-- more -->\nMore." }, (root) =>
+        loadNotes(root, LISTS),
+      ),
+    /use a single answer/,
   );
 });
 
@@ -214,7 +223,6 @@ test("leak checks compare full texts, not prefixes", () => {
   const item = {
     short: "A **secret** residual of $44.1m.",
     body: "- First open item, still unexplained.\n- Second item.",
-    more: "",
   };
   const texts = noteTexts(item);
   assert.ok(texts.includes("A secret residual of $44.1m."));
@@ -257,7 +265,6 @@ function publicText(item) {
     item.term ?? "",
     item.short,
     item.body,
-    item.more,
     ...item.aliases,
     ...item.see.map((link) => link.label),
   ].join("\n");
@@ -285,17 +292,13 @@ test("deny list: no internal terms in public notes or content/*.ts", () => {
   );
 });
 
-// The reviewer's wording for this answer has three sentences.
-const MULTI_SENTENCE_SHORTS = new Set(["secretariat-three-totals"]);
-
 test("FAQ shorts: one plain sentence without abbreviations", () => {
   for (const item of published.filter((n) => n.kind === "faq")) {
     const abbreviations = (item.short.match(/\b[A-Z][A-Z-]+\b/g) ?? []).filter(
       (word) => word !== "UN",
     );
     assert.deepEqual(abbreviations, [], `${item.id}: ${item.short}`);
-    if (!MULTI_SENTENCE_SHORTS.has(item.id))
-      assert.doesNotMatch(item.short, /[.!?]\s+\S/, `${item.id}: one sentence`);
+    assert.doesNotMatch(item.short, /[.!?]\s+\S/, `${item.id}: one sentence`);
   }
 });
 

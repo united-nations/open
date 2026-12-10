@@ -3,7 +3,6 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { EMBEDS } from "@/components/notes/embeds";
 import { faqIdFromHash } from "@/lib/notes/faqHash";
 import { isRouteEnabled } from "@/lib/navigation";
 import type { PublicFaq } from "@/lib/notes/public";
@@ -48,10 +47,6 @@ export function FaqItem({
     return () => window.removeEventListener("hashchange", openOnHash);
   }, [anchor, faq.id]);
 
-  const embed = faq.embed ? EMBEDS[faq.embed] : null;
-  if (faq.embed && embed === undefined)
-    throw new Error(`FAQ ${faq.id}: unknown embed ${faq.embed}`);
-  const Embed = embed;
   const see = faq.see.filter((link) =>
     isRouteEnabled(link.href.replace(/[#?].*$/, "")),
   );
@@ -84,18 +79,6 @@ export function FaqItem({
             className="space-y-2 [&_a]:underline [&_a]:underline-offset-2 [&_li]:mt-1 [&_ul]:list-disc [&_ul]:pl-5"
             dangerouslySetInnerHTML={{ __html: withBasePath(faq.html) }}
           />
-          {(faq.moreHtml || Embed) && (
-            <details className="rounded-md bg-gray-50 px-3 py-2">
-              <summary className="cursor-pointer text-gray-900">
-                More detail
-              </summary>
-              <div
-                className="mt-2 space-y-2 [&_a]:underline [&_a]:underline-offset-2 [&_ul]:list-disc [&_ul]:pl-5"
-                dangerouslySetInnerHTML={{ __html: withBasePath(faq.moreHtml) }}
-              />
-              {Embed && <Embed />}
-            </details>
-          )}
           {see.length > 0 && (
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
               {see.map((link) => (
@@ -110,29 +93,27 @@ export function FaqItem({
             </p>
           )}
           {faq.sources.length > 0 && (
-            <details className="text-xs text-gray-500">
-              <summary className="cursor-pointer hover:text-gray-700">
-                Sources
-              </summary>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                {faq.sources.map((source) => (
-                  <li key={source.url + source.label}>
-                    <a
-                      href={
-                        source.page
-                          ? `${source.url}#page=${source.page}`
-                          : source.url
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-2"
-                    >
-                      {source.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <ul
+              aria-label="Sources"
+              className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600"
+            >
+              {faq.sources.map((source) => (
+                <li key={source.url + source.label}>
+                  <a
+                    href={
+                      source.page
+                        ? `${source.url}#page=${source.page}`
+                        : source.url
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </div>

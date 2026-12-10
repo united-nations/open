@@ -18,7 +18,6 @@ import { loadNotes } from "../src/lib/notes/loader.mts";
 import { DATASET_IDS } from "../content/datasets.ts";
 import { CHARTS, CHART_IDS } from "../content/charts.ts";
 import { GENERAL_FAQ, PAGES } from "../content/pages.ts";
-import { EMBED_IDS } from "../content/embeds.ts";
 import { fillFigures, loadFaqFigures } from "./faq-figures.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -51,7 +50,6 @@ export function buildNotes(root = ROOT) {
   const notes = loadNotes(root, {
     datasets: DATASET_IDS,
     charts: CHART_IDS,
-    embeds: EMBED_IDS,
   });
   const all = [...notes.values()].sort((a, b) => a.id.localeCompare(b.id));
   const published = all.filter(
@@ -61,7 +59,7 @@ export function buildNotes(root = ROOT) {
   // `{{name}}` in a note is a figure from the data files (faq-figures.mjs).
   const figures = loadFaqFigures(root);
   for (const note of published)
-    for (const field of ["body", "more", "short", "question"])
+    for (const field of ["body", "short", "question"])
       if (note[field])
         note[field] = fillFigures(note[field], figures, note.file);
 
@@ -94,9 +92,7 @@ export function buildNotes(root = ROOT) {
     if (note.kind === "faq" && !note.group)
       fail(`${note.file}: a public FAQ needs a group for the central FAQ`);
     const internalLink = /\]\((\/[^)\s]*)\)/g;
-    for (const [, href] of `${note.body}\n${note.more}`.matchAll(
-      internalLink,
-    )) {
+    for (const [, href] of note.body.matchAll(internalLink)) {
       // Other site routes can be disabled in a variant; use `see:` for them.
       if (!href.startsWith("/about/"))
         fail(`${note.file}: Markdown links to ${href}; use "see:" instead`);
@@ -142,10 +138,8 @@ export function buildNotes(root = ROOT) {
         aliases: note.aliases,
         short: note.short,
         html: renderMarkdown(note.body),
-        moreHtml: renderMarkdown(note.more),
         sources: note.sources,
         see: note.see,
-        ...(note.embed && { embed: note.embed }),
         datasets: note.datasets,
         charts: note.charts,
       },

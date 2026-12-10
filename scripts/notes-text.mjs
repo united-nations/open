@@ -13,7 +13,7 @@ function plain(markdown) {
 
 /** All full texts of a note that must never appear in public output. */
 export function noteTexts(note) {
-  const blocks = `${note.body}\n\n${note.more}`
+  const blocks = note.body
     .split(/\n\s*\n|\n(?=\s*[-+] )/)
     .map(plain)
     .filter((text) => text.length >= 20);
