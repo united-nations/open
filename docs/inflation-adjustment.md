@@ -2,7 +2,7 @@
 
 CPI/inflation adjustment is disabled. Financial charts display nominal source USD,
 consistent with the current CEB methodology in
-[data/ceb-methodology.json](../data/ceb-methodology.json).
+[the CEB methodology guide](methodology/ceb.md).
 
 The previous US CPI proxy, adjusted-USD controls and conversion instructions no
 longer describe an active portal feature. Amounts, signs and source gaps remain

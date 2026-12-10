@@ -78,7 +78,7 @@ export const CHARTS = {
   "ceb-outstanding": {
     title: "Outstanding assessments",
     dataset: "ceb-outstanding",
-    basis: "Balances still owed, as reported by each organization.",
+    basis: "Balances each organization reports as outstanding at the end of its fiscal year.",
     covers: "Organizations that publish their financial situation.",
     notes: ["balance-ratio", "gaps-are-not-zero"],
   },
