@@ -1,4 +1,5 @@
 "use client";
+import { viewOptionIcons } from "@/components/viewOptionIcons";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -664,10 +665,19 @@ export function PeacekeepingBudgetView() {
               controls={
                 <SegmentedControl
                   label="Peacekeeping view"
+                  iconOnly
                   options={[
-                    { value: "treemap", label: "Chart" },
-                    { value: "map", label: "Map" },
-                    { value: "list", label: "List" },
+                    {
+                      value: "treemap",
+                      label: "Chart",
+                      icon: viewOptionIcons.chart,
+                    },
+                    { value: "map", label: "Map", icon: viewOptionIcons.map },
+                    {
+                      value: "list",
+                      label: "List",
+                      icon: viewOptionIcons.list,
+                    },
                   ]}
                   value={view}
                   onValueChange={(value) => {

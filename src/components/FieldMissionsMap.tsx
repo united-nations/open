@@ -1,4 +1,5 @@
 "use client";
+import { viewOptionIcons } from "@/components/viewOptionIcons";
 import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { missionLocationLabel } from "@/lib/missionLocations";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -10,7 +11,7 @@ import { DotDensityMap } from "@undp/data-viz/DotDensityMap";
 import { SecretariatGroupBar } from "@/components/SecretariatStackedBar";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { SidebarControls } from "@/components/SidebarControls";
-import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
+import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { RankedDetailList } from "@/components/RankedDetailList";
 import { MapInteraction } from "@/components/MapInteraction";
 import {
@@ -327,12 +328,12 @@ export function FieldMissionsMap({
     <div className="relative w-full">
       <DelayedChartLoading pending={!hasSelectedYear} requestKey={year} />
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <BinaryToggle
-          variant="segmented"
+        <SegmentedControl
           label="Field mission view"
+          iconOnly
           options={[
-            { value: "map", label: "Map" },
-            { value: "list", label: "List" },
+            { value: "map", label: "Map", icon: viewOptionIcons.map },
+            { value: "list", label: "List", icon: viewOptionIcons.list },
           ]}
           value={showList ? "list" : "map"}
           onValueChange={(value) => setShowList(value === "list")}

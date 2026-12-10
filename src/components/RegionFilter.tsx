@@ -26,6 +26,7 @@ export function RegionFilter({
       selected={selected}
       onChange={onChange}
       clearLabel="All regions"
+      variant="pill"
     />
   );
 }

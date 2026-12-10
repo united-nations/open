@@ -1,4 +1,5 @@
 "use client";
+import { niceTicks } from "@/components/charts/niceTicks";
 import { formatPercent, formatBudgetTick } from "@un-eosg/ui/format-budget";
 import {
   TREND_CHART_HEIGHT,
@@ -102,8 +103,10 @@ export function RegularBudgetPaymentTimeline({
     }
     return {
       points: result,
-      monthTicks: Array.from({ length: 12 }, (_, month) =>
-        Date.UTC(year, month, 1),
+      // Every second month from February: evenly spaced, and no label sits
+      // on the left edge of the plot, where it would be cut.
+      monthTicks: Array.from({ length: 6 }, (_, index) =>
+        Date.UTC(year, 1 + index * 2, 1),
       ),
       dueDate: Date.parse(`${data.meta.due_date}T00:00:00Z`),
       yearEnd,
@@ -115,6 +118,7 @@ export function RegularBudgetPaymentTimeline({
     measure === "count" ? data.contributors.length : data.meta.assessment_total;
   const yAxisMax =
     sharedScale?.scales?.[measure] ?? paymentScaleMaximum(target ?? 0);
+  const yTicks = niceTicks(yAxisMax);
   const finalPoint = points.at(-1);
   const gradientId = useId().replace(/:/g, "");
   const firstDate = points[0]?.date ?? dueDate;
@@ -160,6 +164,7 @@ export function RegularBudgetPaymentTimeline({
               type="number"
               domain={[points[0]?.date ?? 0, yearEnd]}
               ticks={monthTicks}
+              interval={0}
               tickFormatter={(value: number) =>
                 new Intl.DateTimeFormat("en-GB", {
                   month: "short",
@@ -173,11 +178,8 @@ export function RegularBudgetPaymentTimeline({
             <YAxis
               orientation="right"
               mirror
-              domain={[0, yAxisMax]}
-              ticks={Array.from(
-                { length: 5 },
-                (_, index) => (yAxisMax * index) / 4,
-              )}
+              domain={[0, yTicks.at(-1) ?? 1]}
+              ticks={yTicks}
               tickFormatter={(value: number) =>
                 measure === "count"
                   ? String(Math.round(value))

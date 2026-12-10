@@ -1,4 +1,5 @@
 "use client";
+import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 
 import { useState } from "react";
 import {
@@ -82,17 +83,22 @@ export function PersonnelTrendsPlot({
               />
               <XAxis
                 dataKey="year"
+                interval="preserveEnd"
+                ticks={yearTicks(rows.map((row) => row.year))}
                 tick={{ fill: "#6b7280", fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                domain={[0, "auto"]}
+                {...niceLineAxis(rows, ["staff"])}
                 tickFormatter={(value) => formatPeople(Number(value))}
-                tick={{ fill: "#6b7280", fontSize: 12 }}
+                // Inside the plot on the right, as on the other trend charts.
+                orientation="right"
+                width={1}
+                tick={{ fill: "#6b7280", fontSize: 11, dx: -5, dy: -8 }}
                 tickLine={false}
                 axisLine={false}
-                width={65}
+                mirror
               />
               <Tooltip
                 position={{ x: 0, y: 0 }}

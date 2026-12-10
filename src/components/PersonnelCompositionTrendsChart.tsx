@@ -1,4 +1,5 @@
 "use client";
+import { yearTicks } from "@/components/charts/niceTicks";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 
 import { useState } from "react";
@@ -135,6 +136,8 @@ export function PersonnelCompositionTrendsPlot({
               />
               <XAxis
                 dataKey="year"
+                interval="preserveEnd"
+                ticks={yearTicks(points.map((row) => row.year))}
                 tick={{ fill: "#6b7280", fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}

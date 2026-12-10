@@ -1,11 +1,12 @@
 "use client";
+import { viewOptionIcons } from "@/components/viewOptionIcons";
 
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 
 const views = [
-  { value: "chart", label: "Chart" },
-  { value: "map", label: "Map" },
-  { value: "list", label: "List" },
+  { value: "chart", label: "Chart", icon: viewOptionIcons.chart },
+  { value: "map", label: "Map", icon: viewOptionIcons.map },
+  { value: "list", label: "List", icon: viewOptionIcons.list },
 ] as const;
 
 export type LocationView = (typeof views)[number]["value"];
@@ -20,6 +21,7 @@ export function LocationViewControl({
   return (
     <SegmentedControl
       label="Geographic view"
+      iconOnly
       options={views}
       value={view}
       onValueChange={(value) => {

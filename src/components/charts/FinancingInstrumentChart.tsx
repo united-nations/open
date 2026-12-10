@@ -1,4 +1,5 @@
 "use client";
+import { niceTicks, signedNiceTicks, yearTicks } from "./niceTicks";
 import { formatPercent, formatBudgetTick } from "@un-eosg/ui/format-budget";
 import {
   TREND_CHART_HEIGHT,
@@ -276,6 +277,12 @@ export function FinancingInstrumentChart({
   });
   const signedMinimum = Math.min(0, ...stackExtents.map((row) => row.minimum));
   const signedMaximum = Math.max(0, ...stackExtents.map((row) => row.maximum));
+  // Round values on a positive axis; a shared maximum gives shared ticks.
+  const positiveTicks = niceTicks(displayMax ?? signedMaximum);
+  const signedTicks = signedNiceTicks(
+    signedMinimum,
+    displayMax ?? signedMaximum,
+  );
 
   if (data.length === 0) {
     return (
@@ -437,6 +444,8 @@ export function FinancingInstrumentChart({
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                 <XAxis
                   dataKey="year"
+                  interval="preserveEnd"
+                  ticks={yearTicks(plotData.map((row) => row.year))}
                   tick={{ fontSize: compact ? 10 : 12 }}
                   tickLine={false}
                   axisLine={{ stroke: "#e5e7eb" }}
@@ -456,19 +465,16 @@ export function FinancingInstrumentChart({
                     showShare
                       ? [0, 100]
                       : allowNegative
-                        ? [signedMinimum, displayMax ?? (signedMaximum || 1)]
-                        : [0, displayMax ?? "auto"]
+                        ? [signedMinimum, signedTicks.top]
+                        : [0, positiveTicks.at(-1) ?? 1]
                   }
                   allowDataOverflow={showShare}
                   ticks={
                     showShare
                       ? shareTicks
-                      : displayMax
-                        ? Array.from(
-                            { length: 5 },
-                            (_, index) => (displayMax * index) / 4,
-                          )
-                        : undefined
+                      : allowNegative
+                        ? signedTicks.ticks
+                        : positiveTicks
                   }
                   tickFormatter={(value: number) =>
                     (showShare

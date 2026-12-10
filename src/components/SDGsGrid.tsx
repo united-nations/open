@@ -1,4 +1,5 @@
 "use client";
+import { viewOptionIcons } from "@/components/viewOptionIcons";
 import { isNarrowScreen } from "@/hooks/useNarrowDefault";
 import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { TreemapLabel } from "@/components/charts/TreemapLabel";
@@ -468,10 +469,19 @@ export default function SDGsGrid({
   const viewControl = (
     <SegmentedControl
       label="Goals view"
+      iconOnly
       options={[
-        ...(!treemapOnly ? [{ value: "goals", label: "SDG overview" }] : []),
-        { value: "spending", label: "Chart" },
-        { value: "list", label: "List" },
+        ...(!treemapOnly
+          ? [
+              {
+                value: "goals",
+                label: "SDG overview",
+                icon: viewOptionIcons.overview,
+              },
+            ]
+          : []),
+        { value: "spending", label: "Chart", icon: viewOptionIcons.chart },
+        { value: "list", label: "List", icon: viewOptionIcons.list },
       ]}
       value={view}
       onValueChange={(value) => {
