@@ -1,6 +1,6 @@
-const assert = require('node:assert/strict');
-const { test } = require('node:test');
-const report = require('../honour-roll-alert.cjs');
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import report from '../honour-roll-alert.cjs';
 
 function client(issues = [], build = 'failure', deploy = 'skipped') {
   process.env.HONOUR_ROLL_BUILD_RESULT = build;

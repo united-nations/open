@@ -141,7 +141,7 @@ and before each nightly fetch):
 
 ```bash
 uv run --frozen python -m unittest discover -s python/tests -p 'test_honour_roll*.py' -v
-node --test scripts/tests/honour-roll-alert.test.cjs
+node --test scripts/tests/honour-roll-alert.test.mjs
 ```
 
 These use a frozen official HTML snapshot, adversarial source mutations,

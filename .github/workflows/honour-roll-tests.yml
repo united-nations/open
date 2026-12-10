@@ -12,7 +12,7 @@ on:
       - python/tests/fixtures/honour-roll-*
       - scripts/commit-honour-roll.sh
       - scripts/honour-roll-alert.cjs
-      - scripts/tests/honour-roll-alert.test.cjs
+      - scripts/tests/honour-roll-alert.test.mjs
       - pyproject.toml
       - uv.lock
   push:
@@ -27,7 +27,7 @@ on:
       - python/tests/fixtures/honour-roll-*
       - scripts/commit-honour-roll.sh
       - scripts/honour-roll-alert.cjs
-      - scripts/tests/honour-roll-alert.test.cjs
+      - scripts/tests/honour-roll-alert.test.mjs
       - pyproject.toml
       - uv.lock
   workflow_dispatch:
@@ -54,4 +54,4 @@ jobs:
       - name: Test source parsing, preservation on failure, and Git publication
         run: uv run --frozen python -m unittest discover -s python/tests -p 'test_honour_roll*.py' -v
       - name: Test incident notifications and recovery
-        run: node --test scripts/tests/honour-roll-alert.test.cjs
+        run: node --test scripts/tests/honour-roll-alert.test.mjs

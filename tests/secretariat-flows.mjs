@@ -1,33 +1,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { createRequire } from "node:module";
-import path from "node:path";
-import ts from "typescript";
+import { moduleAt } from "../src/lib/tests/moduleAt.mjs";
 
-// Exercise the production TypeScript model without a browser or a second bundler.
-function load(relative, overrides = {}) {
-  const filename = path.resolve(relative);
-  const source = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-      esModuleInterop: true,
-    },
-  }).outputText;
-  const exports = {};
-  const require = createRequire(filename);
-  new Function("require", "exports", source)(
-    (name) => overrides[name] ?? require(name),
-    exports,
-  );
-  return exports;
-}
-const { buildSecretariatFlows, sumRecords, selectionRows } = load(
+const { buildSecretariatFlows, sumRecords, selectionRows } = await moduleAt(
   "src/lib/secretariatFlows.ts",
-  {
-    "./secretariatGroupings": load("src/lib/secretariatGroupings.ts"),
-  },
 );
+
 for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025]) {
   const data = JSON.parse(
     fs.readFileSync(`public/data/secretariat-overview-${year}.json`),
