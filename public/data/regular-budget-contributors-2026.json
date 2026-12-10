@@ -1,18 +1,18 @@
 {
   "meta": {
     "year": 2026,
-    "as_of": "2026-11-10",
+    "as_of": "2026-12-03",
     "due_date": "2026-02-08",
     "member_state_count": 193,
     "assessment_total": 3262963498,
     "assessment_amount_column": "Total contributions",
-    "paid_in_full_count": 150,
+    "paid_in_full_count": 151,
     "paid_on_time_count": 55,
-    "paid_late_count": 95,
-    "not_paid_in_full_count": 43,
+    "paid_late_count": 96,
+    "not_paid_in_full_count": 42,
     "amount_reconciliation": {
-      "checked_paid_states": 150,
-      "exact_matches": 150,
+      "checked_paid_states": 151,
+      "exact_matches": 151,
       "discrepancies": []
     },
     "sources": {
@@ -23,8 +23,8 @@
       "honour_roll": {
         "url": "https://www.un.org/en/ga/contributions/honourroll.shtml",
         "archive_url": "https://www.un.org/en/ga/contributions/previous_honourrolls.shtml",
-        "sha256": "78278a49ebb8f8126634b9cbafd691c96c4e287ee1f68cb031e759dc793df5e5",
-        "retrieved_at": "2026-11-25T05:54:10+00:00"
+        "sha256": "ab5761bddb5228570aab45c6569b8a93239b741adfbbfc8b6013a4725c0dc153",
+        "retrieved_at": "2026-12-09T18:04:32+00:00"
       },
       "scale": {
         "url": "https://www.un.org/en/ga/contributions/scale.shtml",
@@ -1067,8 +1067,8 @@
       "name": "Syrian Arab Republic",
       "assessment_rate": 0.006,
       "assessment_amount": 190888,
-      "payment_status": "not_paid_in_full",
-      "payment_date": null,
+      "payment_status": "paid_late",
+      "payment_date": "2026-12-03",
       "pdfPage": 12
     },
     {
