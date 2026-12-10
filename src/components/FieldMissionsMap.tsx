@@ -344,11 +344,12 @@ export function FieldMissionsMap({
       )}
 
       {showComposition && (
-        <div className="relative h-14" aria-hidden="true">
+        // Phones: no funnel lines; at that width they read as stray strokes.
+        <div className="relative h-14 max-sm:h-3" aria-hidden="true">
           <svg
             viewBox="0 0 100 56"
             preserveAspectRatio="none"
-            className="absolute inset-0 size-full"
+            className="absolute inset-0 size-full max-sm:hidden"
           >
             {model.connectors.map((connector) => (
               <g key={connector.group}>

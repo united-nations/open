@@ -307,23 +307,24 @@ index 5733e471627d084f5c5dca821d73e7be826380cb..caf48cbb731f3968af02a21cd93bb88e
      </div>
    );
 diff --git a/components/detail-panel.tsx b/components/detail-panel.tsx
-index f36ea9e3b6569b4534efb50ba610d2c671b25e62..3bd6a4b8d96d9339fd2bfa09369d14a68ece8510 100644
+index f36ea9e3b6569b4534efb50ba610d2c671b25e62..e87259dc06fbf6f7d254ac17fa1cadc7736e05f5 100644
 --- a/components/detail-panel.tsx
 +++ b/components/detail-panel.tsx
-@@ -243,19 +243,23 @@ export function DetailPanel({
+@@ -243,19 +243,24 @@ export function DetailPanel({
              {eyebrow}
            </p>
          )}
 -        <div className="flex items-start gap-3">
-+        {/* Narrow panels: the controls wrap below the title, so the title
-+            keeps a readable width instead of one letter per line. */}
-+        <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
++        {/* Narrow panels: the controls take their own row above the title,
++            so the title keeps a readable width. wrap-reverse puts the
++            wrapped row on top; there, items-end aligns items to the top. */}
++        <div className="flex flex-wrap-reverse items-end gap-x-3 gap-y-2">
            <h2
              id={titleId}
              className={cn(
                typography.sectionTitle,
 -              "min-w-0 flex-1 whitespace-normal break-words",
-+              "min-w-[min(9rem,100%)] flex-1 whitespace-normal break-words",
++              "min-w-[min(11rem,100%)] flex-1 whitespace-normal break-words",
                controls && "pt-1",
              )}
            >

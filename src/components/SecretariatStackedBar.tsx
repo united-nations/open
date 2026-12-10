@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 
 import { Info } from "lucide-react";
@@ -101,7 +102,11 @@ export function SecretariatStackedBar({
                   : undefined;
             const content = visibleLabel && (
               <span
-                className="block w-full truncate px-2 text-[11px] leading-none font-semibold drop-shadow-sm"
+                className={cn(
+                  "block w-full truncate px-2 text-[11px] leading-none font-semibold drop-shadow-sm",
+                  // Phones: a short label in a thin segment shows one letter.
+                  share < 12 && "max-sm:hidden",
+                )}
                 style={{ color: segment.textColor ?? "#ffffff" }}
               >
                 {visibleLabel}

@@ -15,7 +15,7 @@ export function WideScreenOnly({
   return (
     <>
       <div className="hidden md:block">{children}</div>
-      <p className="mt-12 text-sm text-gray-500 md:hidden">{note}</p>
+      <p className="mt-8 text-sm text-gray-500 md:hidden">{note}</p>
     </>
   );
 }
