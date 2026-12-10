@@ -278,6 +278,7 @@ svg[data-map-legend-circle] circle {
 
 .section-subnav nav + div {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* Fade the tab list where more tabs are scrolled out of view. The mask is

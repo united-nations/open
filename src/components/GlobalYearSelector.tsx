@@ -56,7 +56,10 @@ export function GlobalYearSelector() {
   });
   return (
     <div className="flex items-center gap-1.5">
-      <CalendarDays aria-hidden className="size-4 text-gray-500 sm:hidden" />
+      <CalendarDays
+        aria-hidden
+        className="size-4 text-gray-500 max-[359px]:hidden sm:hidden"
+      />
       <span className="hidden text-sm text-gray-600 sm:inline">
         {page.kind === "peacekeeping" ? "Financial year" : "Year"}
       </span>
