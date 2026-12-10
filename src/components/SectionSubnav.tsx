@@ -75,7 +75,8 @@ function sameTabs(
   if (previous === null || previous === "collapsed" || next === "collapsed")
     return previous === next;
   return (
-    previous.size === next.size && [...next].every((index) => previous.has(index))
+    previous.size === next.size &&
+    [...next].every((index) => previous.has(index))
   );
 }
 
@@ -94,9 +95,9 @@ export function SectionSubnav({
   const wrapper = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLDivElement>(null);
   const yearBox = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState<
-    ReadonlySet<number> | "collapsed" | null
-  >(null);
+  const [shown, setShown] = useState<ReadonlySet<number> | "collapsed" | null>(
+    null,
+  );
 
   // Tabs that do not fit beside the year control go into a "More" menu, so
   // the row never scrolls (e.g. when the side panel narrows the page).

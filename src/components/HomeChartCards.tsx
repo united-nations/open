@@ -871,7 +871,7 @@ export async function HomeChartCards({
             >
               {preview && (
                 <div
-                  className={`relative ${compact ? "w-20" : "w-1/3"} shrink-0 overflow-hidden max-[359px]:hidden border-r border-gray-100 bg-[#f6fafb] p-2 [&>svg]:opacity-60 [&>svg]:saturate-50 [&>svg]:transition-[opacity,filter] [&>svg]:duration-200 group-hover:[&>svg]:opacity-100 group-hover:[&>svg]:saturate-100 group-focus-visible:[&>svg]:opacity-100 group-focus-visible:[&>svg]:saturate-100`}
+                  className={`relative ${compact ? "w-20" : "w-1/3"} shrink-0 overflow-hidden border-r border-gray-100 bg-[#f6fafb] p-2 max-[359px]:hidden [&>svg]:opacity-60 [&>svg]:saturate-50 [&>svg]:transition-[opacity,filter] [&>svg]:duration-200 group-hover:[&>svg]:opacity-100 group-hover:[&>svg]:saturate-100 group-focus-visible:[&>svg]:opacity-100 group-focus-visible:[&>svg]:saturate-100`}
                   aria-hidden="true"
                 >
                   {preview.trend ? (

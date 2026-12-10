@@ -337,6 +337,18 @@ index f36ea9e3b6569b4534efb50ba610d2c671b25e62..3bd6a4b8d96d9339fd2bfa09369d14a6
            )}
          </div>
          {subtitle && (
+diff --git a/components/filter-popover.tsx b/components/filter-popover.tsx
+index 0818665410806f3847043e52026a8704dd7796a0..3fceb79a814f0b7c961d0ef8a9738619d3537f49 100644
+--- a/components/filter-popover.tsx
++++ b/components/filter-popover.tsx
+@@ -73,6 +73,7 @@ export function FilterPopover({
+           variant="outline"
+           size="sm"
+           className={cn(
++            "pointer-coarse:h-10",
+             selected.length > 0 &&
+               "border-un-blue bg-un-blue-surface text-accent-foreground",
+             className,
 diff --git a/components/financial-breakdown-row.tsx b/components/financial-breakdown-row.tsx
 index fea3194f2b5308a070ecd03661948f6f594f1982..16a388aacab1fffa9bc76273dd1b118730a0c5ac 100644
 --- a/components/financial-breakdown-row.tsx
@@ -620,7 +632,7 @@ index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda
                    {row.label}
                  </span>
 diff --git a/components/grouped-treemap.tsx b/components/grouped-treemap.tsx
-index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b3fbf1369317a5672d9a498d8fb527f83383c4a2 100644
+index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..cee597643a9a5d98efb3bdbbeadffabfd451f0a7 100644
 --- a/components/grouped-treemap.tsx
 +++ b/components/grouped-treemap.tsx
 @@ -5,13 +5,19 @@ import { ChartFrame } from "./chart-frame";
@@ -1407,7 +1419,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b3fbf1369317a5672d9a498d8fb527f8
 +                  aria-label={zoomLabels.backToAll}
 +                  title={`${zoomLabels.backToAll} (Esc)`}
 +                  onClick={() => zoomOutTo(0)}
-+                  className="inline-flex min-h-6 items-center gap-1 rounded-sm px-1 font-semibold text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
++                  className="inline-flex min-h-6 pointer-coarse:min-h-11 items-center gap-1 rounded-sm px-1 font-semibold text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
 +                >
 +                  <svg
 +                    aria-hidden="true"
@@ -1443,7 +1455,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..b3fbf1369317a5672d9a498d8fb527f8
 +                      <button
 +                        type="button"
 +                        onClick={() => zoomOutTo(index + 1)}
-+                        className="inline-flex min-h-6 items-center rounded-sm px-1 text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
++                        className="inline-flex min-h-6 pointer-coarse:min-h-11 items-center rounded-sm px-1 text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
 +                      >
 +                        {label}
 +                      </button>
@@ -2168,7 +2180,7 @@ index 6f01a4697b06d32ac601f0c8a5d27fae05930549..61ceb25e0bf173d611cace23906b4aa7
    );
 diff --git a/components/ranked-detail-list.tsx b/components/ranked-detail-list.tsx
 new file mode 100644
-index 0000000000000000000000000000000000000000..6f930dd9f44cd83a5ebf6d830f7c8ac59bb1f735
+index 0000000000000000000000000000000000000000..6ef837ba1d1c5700dcf3c45b8136ded00f49e8ff
 --- /dev/null
 +++ b/components/ranked-detail-list.tsx
 @@ -0,0 +1,351 @@
@@ -2447,7 +2459,7 @@ index 0000000000000000000000000000000000000000..6f930dd9f44cd83a5ebf6d830f7c8ac5
 +                                >
 +                                  {/* Narrow nested lists: the amount wraps below
 +                                      the name rather than squeezing it. */}
-+                                  <span className="min-w-[min(8.5rem,100%)] flex-1 break-words">
++                                  <span className="min-w-[min(7rem,100%)] flex-1 break-words">
 +                                    <span className="block">{item.label}</span>
 +                                    {item.description && (
 +                                      <span className="block text-xs text-muted-foreground">

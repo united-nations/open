@@ -49,7 +49,7 @@ export function PortalHome() {
           <section
             key={section.key}
             aria-labelledby={`column-${section.key}`}
-            className="grid min-w-0 grid-cols-1 gap-y-3 rounded-2xl bg-gray-50 p-5 ring-1 max-[359px]:p-3 ring-gray-200/70 md:row-span-[calc(var(--card-rows)+1)] md:grid-rows-subgrid lg:p-6"
+            className="grid min-w-0 grid-cols-1 gap-y-3 rounded-2xl bg-gray-50 p-5 ring-1 ring-gray-200/70 max-[359px]:p-3 md:row-span-[calc(var(--card-rows)+1)] md:grid-rows-subgrid lg:p-6"
           >
             <div className="pb-3">
               <h2

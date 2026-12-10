@@ -370,7 +370,8 @@ html:has([data-detail-drawer-layout="modal"]) {
 
 /* Y-axis labels sit inside the plot to save width. A white outline keeps
  * them readable on top of filled areas and lines. */
-.recharts-yAxis .recharts-cartesian-axis-tick-value {
+.recharts-yAxis .recharts-cartesian-axis-tick-value,
+.recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value {
   fill: var(--color-gray-600);
   paint-order: stroke;
   stroke: #fff;

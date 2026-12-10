@@ -24,6 +24,5 @@ export function useNarrowDefault(apply: () => void) {
   useIsomorphicLayoutEffect(() => {
     if (isNarrowScreen()) apply();
     // Only the first view depends on the screen.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 }
