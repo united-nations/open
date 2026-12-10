@@ -53,7 +53,7 @@ export function SecretariatFlowDetails({
             value: formatBudget(sumRecords(rows) - positiveRecords(rows)),
           },
         ]}
-        actionHint="Click to open details"
+        actionHint="Select to open details"
       />
     );
   }

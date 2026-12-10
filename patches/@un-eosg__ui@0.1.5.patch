@@ -270,18 +270,86 @@ index d7baedec05e78b483cc1c5bde951f2859d568107..976bdff644724e9552f56d4b707cfa86
          </Dialog.Root>
        )}
 diff --git a/components/detail-panel-controls.tsx b/components/detail-panel-controls.tsx
-index 5733e471627d084f5c5dca821d73e7be826380cb..de78b7b994b6dabadfa641e24a6fc9a802170236 100644
+index 5733e471627d084f5c5dca821d73e7be826380cb..caf48cbb731f3968af02a21cd93bb88e7d148505 100644
 --- a/components/detail-panel-controls.tsx
 +++ b/components/detail-panel-controls.tsx
-@@ -30,7 +30,7 @@ interface DetailPanelControlsProps {
+@@ -28,9 +28,17 @@ interface DetailPanelControlsProps {
+   className?: string;
+ }
  
- function DetailPanelControl({ action }: { action: DetailPanelAction }) {
-   const className =
+-function DetailPanelControl({ action }: { action: DetailPanelAction }) {
+-  const className =
 -    "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
-+    "flex size-11 shrink-0 sm:size-8 cursor-pointer items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
++function DetailPanelControl({
++  action,
++  className: extraClassName,
++}: {
++  action: DetailPanelAction;
++  className?: string;
++}) {
++  const className = cn(
++    "flex size-11 shrink-0 sm:size-8 cursor-pointer items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
++    extraClassName,
++  );
    if (action.href !== undefined && !action.disabled) {
      return (
        <a
+@@ -85,7 +93,10 @@ export function DetailPanelControls({
+   return (
+     <div className={cn("flex shrink-0 items-center gap-2 pe-1", className)}>
+       {share && <DetailPanelControl action={share} />}
+-      {expandAction && <DetailPanelControl action={expandAction} />}
++      {/* Below 640px the panel already fills the screen. */}
++      {expandAction && (
++        <DetailPanelControl action={expandAction} className="max-sm:hidden" />
++      )}
+       <DetailPanelControl action={close} />
+     </div>
+   );
+diff --git a/components/detail-panel.tsx b/components/detail-panel.tsx
+index f36ea9e3b6569b4534efb50ba610d2c671b25e62..e87259dc06fbf6f7d254ac17fa1cadc7736e05f5 100644
+--- a/components/detail-panel.tsx
++++ b/components/detail-panel.tsx
+@@ -243,19 +243,24 @@ export function DetailPanel({
+             {eyebrow}
+           </p>
+         )}
+-        <div className="flex items-start gap-3">
++        {/* Narrow panels: the controls take their own row above the title,
++            so the title keeps a readable width. wrap-reverse puts the
++            wrapped row on top; there, items-end aligns items to the top. */}
++        <div className="flex flex-wrap-reverse items-end gap-x-3 gap-y-2">
+           <h2
+             id={titleId}
+             className={cn(
+               typography.sectionTitle,
+-              "min-w-0 flex-1 whitespace-normal break-words",
++              "min-w-[min(11rem,100%)] flex-1 whitespace-normal break-words",
+               controls && "pt-1",
+             )}
+           >
+             {title}
+           </h2>
+           {controls && (
+-            <div className="flex shrink-0 items-center gap-1">{controls}</div>
++            <div className="ms-auto flex shrink-0 items-center gap-1">
++              {controls}
++            </div>
+           )}
+         </div>
+         {subtitle && (
+diff --git a/components/filter-popover.tsx b/components/filter-popover.tsx
+index 0818665410806f3847043e52026a8704dd7796a0..3fceb79a814f0b7c961d0ef8a9738619d3537f49 100644
+--- a/components/filter-popover.tsx
++++ b/components/filter-popover.tsx
+@@ -73,6 +73,7 @@ export function FilterPopover({
+           variant="outline"
+           size="sm"
+           className={cn(
++            "pointer-coarse:h-10",
+             selected.length > 0 &&
+               "border-un-blue bg-un-blue-surface text-accent-foreground",
+             className,
 diff --git a/components/financial-breakdown-row.tsx b/components/financial-breakdown-row.tsx
 index fea3194f2b5308a070ecd03661948f6f594f1982..16a388aacab1fffa9bc76273dd1b118730a0c5ac 100644
 --- a/components/financial-breakdown-row.tsx
@@ -565,7 +633,7 @@ index edd3c0c3ffc17fa14f3b15e8d15016211eabd556..acacdf6fadb914035658ba3456868eda
                    {row.label}
                  </span>
 diff --git a/components/grouped-treemap.tsx b/components/grouped-treemap.tsx
-index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b93c44a86c 100644
+index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..cee597643a9a5d98efb3bdbbeadffabfd451f0a7 100644
 --- a/components/grouped-treemap.tsx
 +++ b/components/grouped-treemap.tsx
 @@ -5,13 +5,19 @@ import { ChartFrame } from "./chart-frame";
@@ -588,9 +656,14 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
  import { ChartHeader } from "./chart-header";
  import { SearchInput } from "./search-input";
  import {
-@@ -23,9 +29,15 @@ import {
+@@ -22,10 +28,20 @@ import {
+   treemapTileLayoutTransitionClassName,
  } from "./treemap-tile-interaction";
  
++const NARROW_QUERY = "(max-width: 639px)";
++const useIsomorphicLayoutEffect =
++  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
++
  export {
 +  chooseSeparateRowCount,
    layoutBalancedTreemap,
@@ -604,7 +677,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    type GroupedTreemapLeafLayout,
    type GroupedTreemapRowLayout,
    type GroupedTreemapSubgroupLayout,
-@@ -44,6 +56,8 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
+@@ -44,6 +60,8 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
    key: string;
    label: string;
    value: number;
@@ -613,7 +686,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    color: string;
    data?: TSegment;
  }
-@@ -51,7 +65,14 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
+@@ -51,7 +69,14 @@ export interface GroupedTreemapSegment<TSegment = unknown> {
  export interface GroupedTreemapLeaf<TLeaf = unknown, TSegment = unknown> {
    key: string;
    label: string;
@@ -628,7 +701,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    /** Optional area weight; displayed values remain the published value. */
    layoutValue?: number;
    color?: string;
-@@ -61,6 +82,10 @@ export interface GroupedTreemapLeaf<TLeaf = unknown, TSegment = unknown> {
+@@ -61,6 +86,10 @@ export interface GroupedTreemapLeaf<TLeaf = unknown, TSegment = unknown> {
    paleFill?: boolean;
    /** Optional inset outline for leaves with pale fills. */
    borderColor?: string;
@@ -639,7 +712,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    /** Localized context appended only to the assistive leaf description. */
    accessibleDescription?: string;
    data?: TLeaf;
-@@ -75,6 +100,8 @@ export interface GroupedTreemapSubgroup<
+@@ -75,6 +104,8 @@ export interface GroupedTreemapSubgroup<
  > {
    key: string;
    label: string;
@@ -648,7 +721,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    data?: TSubgroup;
    labelVisibility?: TreemapSubgroupLabelVisibility;
    leaves: readonly GroupedTreemapLeaf<TLeaf, TSegment>[];
-@@ -88,6 +115,8 @@ export interface GroupedTreemapRow<
+@@ -88,6 +119,8 @@ export interface GroupedTreemapRow<
  > {
    key: string;
    label: string;
@@ -657,7 +730,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    labelColor?: string;
    /** Published group total when it differs from the sum of displayed leaves. */
    value?: number;
-@@ -98,6 +127,32 @@ export interface GroupedTreemapRow<
+@@ -98,6 +131,32 @@ export interface GroupedTreemapRow<
    leaves?: readonly GroupedTreemapLeaf<TLeaf, TSegment>[];
  }
  
@@ -690,7 +763,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
  export interface GroupedTreemapSummary {
    key: string;
    label: string;
-@@ -166,14 +221,54 @@ export interface GroupedTreemapProps<
+@@ -166,14 +225,60 @@ export interface GroupedTreemapProps<
    /** Optional compact control rendered beside search in the plot toolbar. */
    searchAccessory?: React.ReactNode;
    yearControl?: React.ReactNode;
@@ -704,6 +777,12 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    secondaryControls?: React.ReactNode;
    hideHeader?: boolean;
 +  hideList?: boolean;
++  /**
++   * The first view on screens narrower than 640px. Small tiles cannot show
++   * their names there, so the ranked list is the default. The user's own
++   * choice is kept when the screen size changes.
++   */
++  narrowView?: "chart" | "list";
 +  /**
 +   * "start": the Chart / List choice is a small icon toggle first in the
 +   * toolbar, before the content controls. "toolbar" (default): a text toggle
@@ -746,7 +825,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    summaries?: readonly GroupedTreemapSummary[];
    /** Label for the automatically derived total used when summaries are absent. */
    totalLabel: React.ReactNode;
-@@ -212,11 +307,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
+@@ -212,11 +317,10 @@ function layoutLeafKey(rowKey: string, subgroupKey: string, leafKey: string) {
  }
  
  function useElementSize<T extends HTMLElement>() {
@@ -759,7 +838,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
      if (!element) return;
      const update = (width: number, height: number) => {
        setSize((current) =>
-@@ -232,9 +326,162 @@ function useElementSize<T extends HTMLElement>() {
+@@ -232,9 +336,162 @@ function useElementSize<T extends HTMLElement>() {
      });
      observer.observe(element);
      return () => observer.disconnect();
@@ -779,7 +858,8 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
 +const MAGNIFIED_MAX_WIDTH = 248;
 +// Space between the pointer and the preview above it.
 +const MAGNIFIED_POINTER_GAP = 14;
-+
+ 
+-  return [ref, size] as const;
 +/** Estimated line count of greedily wrapped text in a given width. */
 +function estimateWrappedLines(text: string, width: number): number {
 +  const perLine = Math.floor(width / TILE_CHAR_WIDTH);
@@ -850,8 +930,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
 +    </span>
 +  );
 +}
- 
--  return [ref, size] as const;
++
 +interface MagnifiedLeaf {
 +  key: string;
 +  /** Viewport point the preview sits above: the pointer, or the focused tile. */
@@ -924,7 +1003,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
  }
  
  function rectStyle(rect: TreemapRect): React.CSSProperties {
-@@ -283,9 +530,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
+@@ -283,9 +540,10 @@ function normalizeRows<TRow, TSubgroup, TLeaf, TSegment>(
            ),
          }))
          .filter((subgroup) =>
@@ -938,7 +1017,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
          );
        return { ...row, subgroups };
      })
-@@ -340,12 +588,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
+@@ -340,12 +598,12 @@ function DefaultTooltip<TRow, TSubgroup, TLeaf, TSegment>({
            label,
            color: index === 0 ? context.row.color : undefined,
          }))}
@@ -953,7 +1032,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
            color: segment.color,
            share:
              segment.value >= 0 && context.leaf.value > 0
-@@ -375,12 +623,24 @@ export function GroupedTreemap<
+@@ -375,12 +633,24 @@ export function GroupedTreemap<
    search,
    searchAccessory,
    yearControl,
@@ -978,11 +1057,19 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    summaries,
    totalLabel,
    sources,
-@@ -398,12 +658,24 @@ export function GroupedTreemap<
+@@ -396,14 +666,32 @@ export function GroupedTreemap<
+   leafLabelMinHeight,
+   leafValueMinWidth,
    leafValueMinHeight,
++  narrowView = "list",
  }: GroupedTreemapProps<TRow, TSubgroup, TLeaf, TSegment>) {
    const componentId = React.useId();
 +  const [view, setView] = React.useState<"chart" | "list">("chart");
++  useIsomorphicLayoutEffect(() => {
++    if (window.matchMedia(NARROW_QUERY).matches) setView(narrowView);
++    // Only the first view depends on the screen; later the user decides.
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++  }, []);
 +  const showList = view === "list" && !hideList;
    const [containerRef, size] = useElementSize<HTMLDivElement>();
    const [activeTooltip, setActiveTooltip] = React.useState<{
@@ -1003,7 +1090,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    const normalized = React.useMemo(
      () => normalizeRows(rows, search),
      [rows, search],
-@@ -456,43 +728,176 @@ export function GroupedTreemap<
+@@ -456,43 +744,176 @@ export function GroupedTreemap<
        ),
      [normalized],
    );
@@ -1210,7 +1297,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
  
    const showTooltip = React.useCallback(
      (
-@@ -504,6 +909,14 @@ export function GroupedTreemap<
+@@ -504,6 +925,14 @@ export function GroupedTreemap<
        context: GroupedTreemapTooltipContext<TRow, TSubgroup, TLeaf, TSegment>,
      ) => {
        if (interactiveTooltip) return;
@@ -1225,7 +1312,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
        setActiveTooltip({
          key,
          target: event.currentTarget.getBoundingClientRect(),
-@@ -517,6 +930,49 @@ export function GroupedTreemap<
+@@ -517,6 +946,49 @@ export function GroupedTreemap<
      [formatValue, renderTooltip, interactiveTooltip],
    );
  
@@ -1275,7 +1362,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
    return (
      <ChartFrame
        className={className}
-@@ -524,10 +980,15 @@ export function GroupedTreemap<
+@@ -524,10 +996,15 @@ export function GroupedTreemap<
        header={
          !hideHeader && (
            <>
@@ -1291,7 +1378,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                    {controls}
                    {searchAccessory}
                  </>
-@@ -545,7 +1006,7 @@ export function GroupedTreemap<
+@@ -545,7 +1022,7 @@ export function GroupedTreemap<
                      }
                      showClear
                      onClear={() => search.onChange("")}
@@ -1300,7 +1387,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                    />
                  ) : undefined
                }
-@@ -555,8 +1016,13 @@ export function GroupedTreemap<
+@@ -555,8 +1032,13 @@ export function GroupedTreemap<
          )
        }
      >
@@ -1315,7 +1402,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
          className={cn(
            "relative h-[var(--grouped-treemap-height)] w-full overflow-hidden bg-un-white",
            plotClassName,
-@@ -569,67 +1035,245 @@ export function GroupedTreemap<
+@@ -569,67 +1051,245 @@ export function GroupedTreemap<
            } as React.CSSProperties
          }
        >
@@ -1333,7 +1420,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
 +                  aria-label={zoomLabels.backToAll}
 +                  title={`${zoomLabels.backToAll} (Esc)`}
 +                  onClick={() => zoomOutTo(0)}
-+                  className="inline-flex min-h-6 items-center gap-1 rounded-sm px-1 font-semibold text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
++                  className="inline-flex min-h-6 pointer-coarse:min-h-11 items-center gap-1 rounded-sm px-1 font-semibold text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
 +                >
 +                  <svg
 +                    aria-hidden="true"
@@ -1369,7 +1456,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
 +                      <button
 +                        type="button"
 +                        onClick={() => zoomOutTo(index + 1)}
-+                        className="inline-flex min-h-6 items-center rounded-sm px-1 text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
++                        className="inline-flex min-h-6 pointer-coarse:min-h-11 items-center rounded-sm px-1 text-un-blue-text underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none"
 +                      >
 +                        {label}
 +                      </button>
@@ -1480,7 +1567,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
 +                        "absolute z-20 flex items-center gap-1.5 overflow-hidden bg-un-white text-start text-sm motion-safe:transition-[inset-inline-start,top,width] motion-safe:duration-500 motion-safe:ease-in-out",
 +                        bandZooms &&
 +                          "group/treemap-band cursor-zoom-in focus-visible:z-30 focus-visible:ring-2 focus-visible:ring-un-blue/60 focus-visible:outline-none focus-visible:ring-inset",
-                       )}
++                      )}
 +                      style={{
 +                        insetInlineStart: rowLayout.band.x,
 +                        top: rowLayout.band.y,
@@ -1531,7 +1618,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
 +                          <circle cx="7" cy="7" r="4.5" />
 +                          <path d="m10.5 10.5 3.5 3.5M5 7h4M7 5v4" />
 +                        </svg>
-+                      )}
+                       )}
 +                    </BandElement>
 +                  )}
 +                  {showRowLabels && !banded && ownRow && (
@@ -1595,7 +1682,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                      const subgroupLabelVisibility =
                        subgroup.labelVisibility ?? "tooltip-only";
                      const showSubgroupLabel =
-@@ -638,7 +1282,7 @@ export function GroupedTreemap<
+@@ -638,7 +1298,7 @@ export function GroupedTreemap<
                          subgroupLayout.rect.width >= 130 &&
                          subgroupLayout.rect.height >= 72);
                      return (
@@ -1604,7 +1691,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                          {showSubgroupLabel && !subgroup.implicit && (
                            <div
                              className="pointer-events-none absolute start-0 top-0 z-20 max-w-[60%] truncate bg-white/90 px-1.5 py-1 text-xs font-bold shadow-sm"
-@@ -650,7 +1294,7 @@ export function GroupedTreemap<
+@@ -650,7 +1310,7 @@ export function GroupedTreemap<
                            >
                              {subgroup.label}{" "}
                              <span className="font-normal tabular-nums">
@@ -1613,7 +1700,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                  subgroup.leaves.reduce(
                                    (sum, leaf) => sum + leaf.value,
                                    0,
-@@ -686,12 +1330,12 @@ export function GroupedTreemap<
+@@ -686,12 +1346,12 @@ export function GroupedTreemap<
                            const accessibleSegments = visibleSegments
                              .map(
                                (segment) =>
@@ -1628,7 +1715,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                              accessibleSegments || null,
                              leaf.accessibleDescription?.trim() || null,
                            ]
-@@ -701,6 +1345,9 @@ export function GroupedTreemap<
+@@ -701,6 +1361,9 @@ export function GroupedTreemap<
                              )
                              .join(" ");
                            const Element = leaf.onActivate ? "button" : "div";
@@ -1638,7 +1725,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                            const descriptionId = `${componentId}-${encodeURIComponent(row.key)}-${encodeURIComponent(subgroup.key)}-${encodeURIComponent(leaf.key)}`;
                            const canShowLabel =
                              leafLayout.rect.width >
-@@ -711,6 +1358,7 @@ export function GroupedTreemap<
+@@ -711,6 +1374,7 @@ export function GroupedTreemap<
                            // one bottom-aligned line for that tile's name and value.
                            // 72px accommodates the heading, two text lines and padding.
                            const compactLeadingLabel =
@@ -1646,7 +1733,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                              rowLayout.rect.height < 72 &&
                              Math.abs(leafLayout.rect.x - rowLayout.rect.x) <
                                1 &&
-@@ -726,6 +1374,55 @@ export function GroupedTreemap<
+@@ -726,6 +1390,55 @@ export function GroupedTreemap<
                              leafLayout.rect.width > (leafValueMinWidth ?? 0) &&
                              leafLayout.rect.height >=
                                (leafValueMinHeight ?? valueLabelHeight);
@@ -1702,7 +1789,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                            const tile = (
                              <Element
                                key={leafLayout.key}
-@@ -733,30 +1430,69 @@ export function GroupedTreemap<
+@@ -733,30 +1446,69 @@ export function GroupedTreemap<
                                tabIndex={leaf.onActivate ? undefined : 0}
                                aria-label={leaf.label}
                                aria-describedby={descriptionId}
@@ -1785,7 +1872,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                }
                                onPointerUp={
                                  !leaf.onActivate
-@@ -778,10 +1514,15 @@ export function GroupedTreemap<
+@@ -778,10 +1530,15 @@ export function GroupedTreemap<
                                    "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset",
                                  leaf.onActivate &&
                                    treemapTileInteractionClassName,
@@ -1802,7 +1889,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                }}
                              >
                                <span
-@@ -792,10 +1533,8 @@ export function GroupedTreemap<
+@@ -792,10 +1549,8 @@ export function GroupedTreemap<
                                      treemapTileFillInteractionClassName,
                                  )}
                                  style={{
@@ -1815,7 +1902,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                  }}
                                >
                                  {segmentDenominator > 0 &&
-@@ -815,15 +1554,17 @@ export function GroupedTreemap<
+@@ -815,15 +1570,17 @@ export function GroupedTreemap<
                                  className={cn(
                                    "pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]",
                                    leaf.onActivate &&
@@ -1840,7 +1927,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                />
                                {canShowLabel && (
                                  <span
-@@ -838,8 +1579,15 @@ export function GroupedTreemap<
+@@ -838,8 +1595,15 @@ export function GroupedTreemap<
                                          : "block",
                                      )}
                                    >
@@ -1858,7 +1945,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                      </span>
                                      {canShowValue ? (
                                        <span
-@@ -850,7 +1598,7 @@ export function GroupedTreemap<
+@@ -850,7 +1614,7 @@ export function GroupedTreemap<
                                              : "truncate",
                                          )}
                                        >
@@ -1867,7 +1954,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                        </span>
                                      ) : null}
                                    </span>
-@@ -861,15 +1609,28 @@ export function GroupedTreemap<
+@@ -861,15 +1625,28 @@ export function GroupedTreemap<
                                    contrastingFocus={leaf.paleFill}
                                  />
                                )}
@@ -1897,7 +1984,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
                                width={380}
                                content={
                                  renderTooltip ? (
-@@ -901,7 +1662,9 @@ export function GroupedTreemap<
+@@ -901,7 +1678,9 @@ export function GroupedTreemap<
                  </section>
                );
              })}
@@ -1907,7 +1994,7 @@ index d2b1950e5aadafd8bcaf6ef7f64e78dcc2818f05..0ec0c629def9d60aa50241a03cc794b9
        {sources?.length ? (
          <footer
            className={cn(
-@@ -942,6 +1705,11 @@ export function GroupedTreemap<
+@@ -942,6 +1721,11 @@ export function GroupedTreemap<
        {activeTooltip && (
          <Tooltip target={activeTooltip.target}>{activeTooltip.content}</Tooltip>
        )}
@@ -2094,10 +2181,10 @@ index 6f01a4697b06d32ac601f0c8a5d27fae05930549..61ceb25e0bf173d611cace23906b4aa7
    );
 diff --git a/components/ranked-detail-list.tsx b/components/ranked-detail-list.tsx
 new file mode 100644
-index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000334b52e0
+index 0000000000000000000000000000000000000000..6ef837ba1d1c5700dcf3c45b8136ded00f49e8ff
 --- /dev/null
 +++ b/components/ranked-detail-list.tsx
-@@ -0,0 +1,349 @@
+@@ -0,0 +1,351 @@
 +"use client";
 +
 +import { useId, useRef, useState, type ReactNode } from "react";
@@ -2286,7 +2373,7 @@ index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000
 +                hidden={groupCollapsed}
 +                className={cn(
 +                  !groupCollapsed && columnLayout,
-+                  group.label && "ms-3 border-s ps-1 sm:ms-4 sm:ps-2",
++                  group.label && "ms-3 border-s ps-1 max-[359px]:ms-1.5 sm:ms-4 sm:ps-2",
 +                )}
 +                style={
 +                  group.color
@@ -2349,7 +2436,7 @@ index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000
 +                            "divide-y border-b",
 +                            !subgroupCollapsed && columnLayout,
 +                            subgroup.label &&
-+                              "ms-3 border-s ps-1 sm:ms-4 sm:ps-2",
++                              "ms-3 border-s ps-1 max-[359px]:ms-1.5 sm:ms-4 sm:ps-2",
 +                          )}
 +                        >
 +                          {visible.map((item) => {
@@ -2371,7 +2458,9 @@ index 0000000000000000000000000000000000000000..3648a62a81ee490a25f9c78c5f413000
 +                                      "cursor-pointer hover:bg-muted",
 +                                  )}
 +                                >
-+                                  <span className="min-w-0 flex-1 break-words">
++                                  {/* Narrow nested lists: the amount wraps below
++                                      the name rather than squeezing it. */}
++                                  <span className="min-w-[min(7rem,100%)] flex-1 break-words">
 +                                    <span className="block">{item.label}</span>
 +                                    {item.description && (
 +                                      <span className="block text-xs text-muted-foreground">
@@ -2959,7 +3048,7 @@ index 4470aa5ecbd33fe5b32207a021ac4bdfc0305738..ce180e835e9e6121a545fcff1fce5401
    );
  }
 diff --git a/components/segmented-control.tsx b/components/segmented-control.tsx
-index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..0b1a41ce76a94e1975da767696c03966fef6acb3 100644
+index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..3c1039a30f21ce4b213ab331cce9edbeef40204c 100644
 --- a/components/segmented-control.tsx
 +++ b/components/segmented-control.tsx
 @@ -12,11 +12,15 @@ export interface SegmentedControlProps {
@@ -3001,9 +3090,9 @@ index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..0b1a41ce76a94e1975da767696c03966
                className={cn(
                  typography.caption,
 -                "block rounded-sm px-3 py-1 text-muted-foreground peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
-+                "block rounded-sm px-3 py-1 text-gray-600 peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
++                "block rounded-sm px-3 py-1 pointer-coarse:py-2 text-gray-600 peer-checked:bg-un-white peer-checked:text-foreground peer-checked:shadow-sm peer-checked:font-medium peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-un-blue peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
 +                // After the base classes, so that `flex` and the size win.
-+                iconOnly && "flex size-7 items-center justify-center px-0 py-0 [&_svg]:size-4",
++                iconOnly && "flex size-7 items-center justify-center px-0 py-0 pointer-coarse:size-9 pointer-coarse:py-0 [&_svg]:size-4",
                )}
              >
 -              {option.label}
@@ -3026,10 +3115,47 @@ index 6314b6bb8a1822a92f382e3228ef0f01f227a9a5..0b1a41ce76a94e1975da767696c03966
              {choice}
            </Tooltip>
          ) : (
+diff --git a/components/site-footer.tsx b/components/site-footer.tsx
+index feb3356edefeeb705530261a0fee98e9d6a3aaa8..c87bcfada0565a16d59f8d1a5fd7b569db45e97b 100644
+--- a/components/site-footer.tsx
++++ b/components/site-footer.tsx
+@@ -229,11 +229,12 @@ export function SiteFooter({
+         <div aria-hidden className="mt-4 mb-[19px] border-t border-[#5b5b5b]" />
+ 
+         <nav aria-label={labels.linksNavigation}>
+-          <ul className="flex flex-wrap justify-end gap-y-2 text-xs leading-[14px] font-medium tracking-[0.77px] uppercase">
++          {/* Phones: two columns without separators, so no bar ends a line. */}
++          <ul className="flex flex-wrap justify-end gap-y-2 text-xs leading-[14px] font-medium tracking-[0.77px] uppercase max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-0">
+             {order.map((key) => (
+               <li
+                 key={key}
+-                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0"
++                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0 max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:border-e-0 max-sm:p-0"
+               >
+                 <ExternalLink
+                   href={unUrl(LINK_PATHS[key], lang)}
+@@ -247,7 +248,7 @@ export function SiteFooter({
+             {extraLinks.map(({ label, href }) => (
+               <li
+                 key={href}
+-                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0"
++                className="border-e-[3px] border-[#808080] ps-2.5 pe-[13px] last:border-e-0 last:pe-0 max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:border-e-0 max-sm:p-0"
+               >
+                 <a href={href} className="hover:underline">
+                   {label}
 diff --git a/components/site-header.tsx b/components/site-header.tsx
-index d1772aa4e2a99a0656d7d085057a5a06ddeac9a2..dde3c121a3872dcce8bdf97c09ffb9f03f292c94 100644
+index d1772aa4e2a99a0656d7d085057a5a06ddeac9a2..e50b97d618298109e4e92be0d387bb6e84689211 100644
 --- a/components/site-header.tsx
 +++ b/components/site-header.tsx
+@@ -190,7 +190,7 @@ export function SiteHeader({
+           {/* Mobile stacks wordmark over badge to preserve room beside the
+               right-hand slot. */}
+           <span className="flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2.5">
+-            <span className="text-wordmark leading-none tracking-tight text-foreground">
++            <span className="text-wordmark leading-none tracking-tight whitespace-nowrap text-foreground max-[359px]:text-[1.375rem]">
+               {/* Both halves are real text so the baseline lines up exactly;
+                   same size, only the weight differs. */}
+               <span className="hidden font-bold md:inline">{brand} </span>
 @@ -243,13 +243,11 @@ export function SiteHeader({
                    type="button"
                    aria-label={mobileMenuLabel}

@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 import {
@@ -399,11 +400,15 @@ export function ContributorTrendsChart() {
 
         {/* Chart - mt-auto pushes to bottom of grid cell */}
         <div
-          className="mt-auto w-full shrink-0"
+          className={cn(
+            "mt-auto w-full shrink-0",
+            // Phones: no empty chart-sized box before a selection.
+            selected.size === 0 && "max-sm:h-auto!",
+          )}
           style={{ height: TREND_CHART_HEIGHT }}
         >
           {selected.size === 0 ? (
-            <div className="flex h-full items-center justify-center rounded-md border border-gray-200 px-4 text-center text-sm text-gray-500">
+            <div className="flex h-full items-center justify-center rounded-md border border-gray-200 px-4 text-center text-sm text-gray-500 max-sm:py-6">
               Select at least one contributor to view trends
             </div>
           ) : (

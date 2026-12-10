@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { CountryMap } from "@/components/CountryMap";
 import { LocationStaffMap } from "@/components/LocationStaffMap";
@@ -23,6 +24,7 @@ export function LocationsMap() {
   const [expenditureOrg, setExpenditureOrg] = useState("all");
   const [staffOrg, setStaffOrg] = useState("all");
   const [view, setView] = useState<LocationView>("map");
+  useNarrowDefault(() => setView("list"));
   const [expenditureRegions, setExpenditureRegions] = useState<string[]>([]);
   const [staffRegions, setStaffRegions] = useState<string[]>([]);
   const container = useRef<HTMLDivElement>(null);

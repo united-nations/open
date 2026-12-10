@@ -8,7 +8,8 @@ import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { cn } from "@/lib/utils";
 
 export const mapBubbleLegendClassName =
-  "absolute bottom-3 left-3 z-10 rounded border border-gray-200 bg-white/95 px-2 py-1 text-left text-xs shadow-sm";
+  // Phones: below the map, so it does not cover markers.
+  "absolute bottom-3 left-3 z-10 rounded border border-gray-200 bg-white/95 px-2 py-1 text-left text-xs shadow-sm max-sm:static max-sm:mt-2 max-sm:w-fit max-sm:shadow-none";
 
 export function MapBubbleLegendCircle({
   color,
