@@ -6,8 +6,8 @@ audience: public
 datasets: [rb-outstanding]
 charts: [rb-contributors]
 aliases: [arrears, unpaid, debt, balance]
-short: "A balance is everything still owed on 30 September, for all years, after partial payments and credits."
+short: "The Committee on Contributions shows the amount outstanding on 30 September, including earlier years."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---

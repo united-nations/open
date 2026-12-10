@@ -4,8 +4,8 @@ kind: disclaimer
 audience: public
 datasets: [maps]
 aliases: [boundaries, borders]
-short: "Names, designations and boundaries on maps do not imply a UN position on legal status or official endorsement."
+short: "The boundaries and names shown and the designations used on this map do not imply official endorsement or acceptance by the United Nations."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---

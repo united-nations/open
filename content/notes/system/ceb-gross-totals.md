@@ -4,9 +4,9 @@ kind: limitation
 audience: public
 datasets: [ceb-finance]
 aliases: [double counting, inter-agency transfers, gross]
-short: "CEB totals are gross. Money that one UN organization passes to another is counted by both."
+short: "CEB totals are gross. Transfers between UN organizations can count twice."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
-CEB does not remove transfers between UN organizations. There is no official net total.
+CEB does not publish a net total.

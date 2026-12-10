@@ -36,7 +36,7 @@ export const PAGES = {
   },
   "system-functions": {
     path: "/system/functions",
-    faq: ["functions-and-overhead"],
+    faq: ["functions"],
   },
   "system-goals": {
     path: "/system/goals",

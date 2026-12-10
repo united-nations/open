@@ -5,9 +5,11 @@ audience: internal
 datasets: [ceb-finance, arwo, ppb, rb-honour-roll, rb-outstanding, pk-budget]
 short: "Review sources for the question data-currency. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The public answer gives the CEB retrieval date and the dates of the honour roll and outstanding balances.
+
 Sources and checks behind the public answer `data-currency` (round 3 review, 6 December 2026):
 
 - public/data/ceb-source.json retrievedAt; ITC absent in entity-spending-2025.json.

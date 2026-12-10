@@ -5,9 +5,11 @@ audience: internal
 datasets: [mptf, trust-funds, ceb-finance]
 short: "Review sources for the question pooled-funds-not-additive. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The public answer explains the overlap between pooled-fund transfers and recipient accounts.
+
 Sources and checks behind the public answer `pooled-funds-not-additive` (round 3 review, 6 December 2026):
 
 - MPTF Office is a UNDP office: https://mptf.undp.org/. Unconsolidated transfers: data/mptf/README.md.

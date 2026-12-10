@@ -9,7 +9,7 @@ owner: open-data
 last_checked: 2026-12-06
 status: current
 ---
-Source: team reconciliation (round 2, `ceb-reconciliation.md` §5), from A/79/5 Vol. I and Vol. II. None of these steps can be checked against a data file in the repo, so the public FAQ shows no amounts. The S4 bridge (`data/secretariat-ceb-bridge-2024.json`, embed `secretariat-bridge`) will carry them with citations.
+Source: team reconciliation (round 2, `ceb-reconciliation.md` §5), from A/79/5 Vol. I and Vol. II. None of these steps can be checked against a data file in the repo, so the public FAQ shows no amounts. The former chart and its citations are preserved in Git at `6a3465b:data/secretariat-ceb-bridge-2024.json`.
 
 - + $208m multi-partner trust funds that CEB leaves out
 - − $874m insurance claims, shared services, staff benefit accruals and capital items

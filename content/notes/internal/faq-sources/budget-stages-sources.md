@@ -5,9 +5,11 @@ audience: internal
 datasets: [ppb, pk-budget]
 short: "Review sources for the question budget-stages. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The public answer defines the three stages and links to the Fifth Committee.
+
 Sources and checks behind the public answer `budget-stages` (round 3 review, 6 December 2026):
 
 - A/80/6 (Sect. 13), table 13.4 columns '2024 expenditure', '2025 approved', '2026 estimate' (read 6 Dec 2026) confirm the pattern; public/data/budget-ppb-*.json meta.sourceDocument.

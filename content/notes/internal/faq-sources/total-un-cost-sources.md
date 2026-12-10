@@ -5,9 +5,11 @@ audience: internal
 datasets: [ceb-finance]
 short: "Review sources for the question total-un-cost. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The public answer gives the gross totals, the 2025 coverage note and CEB’s treatment of transfers.
+
 Sources and checks behind the public answer `total-un-cost` (round 3 review, 6 December 2026):
 
 - public/data/entity-spending-2024.json: 48 lines, sum 66.04bn; 2025: 47 lines, 64.40bn, no ITC.

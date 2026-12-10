@@ -5,9 +5,11 @@ audience: internal
 datasets: [ceb-finance]
 short: "Review sources for the question goals-not-specified. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The public answer identifies the reported Non-SDG category and the signed balance Open UN calculates.
+
 Sources and checks behind the public answer `goals-not-specified` (round 3 review, 6 December 2026):
 
 - public/data/sdg-expenses-2024.json: goals 1–17 54.92bn, non_sdg 11.06bn, sdg_not_specified 0.065bn; total 66.04bn. Negative Not specified example: IOM -33.1m.

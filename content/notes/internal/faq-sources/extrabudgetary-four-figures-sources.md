@@ -5,9 +5,11 @@ audience: internal
 datasets: [ceb-finance, trust-funds, arwo, ppb]
 short: "Review sources for the question extrabudgetary-four-figures. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The four figures use published page data directly. For 2024, use the two voluntary categories in entity-revenue, the trust-funds node in budget-trust-funds, the extrabudgetary records in secretariat-overview, and the whole node in budget-ppb. The earlier analysis below is internal.
+
 Sources and checks behind the public answer `extrabudgetary-four-figures` (round 3 review, 6 December 2026):
 
 - Round-1 figures, unchanged: internal notes reconciliation-2024-xb; budget-ppb-expenditure-2024.json whole node extrabudgetary 9,237,895,282 (A/80/6); UNHCR 4,941.3 + UNRWA 699.8 + UN-Women 627.3 = 6,268.4m (facts reviewer).

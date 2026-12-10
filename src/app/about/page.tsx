@@ -519,11 +519,11 @@ export default function AboutPage() {
           </SectionHeading>
           <div className="space-y-3 text-sm leading-relaxed text-gray-600">
             <p>
-              Data on this website and in its downloads is not authoritative. As
-              described in the methodology notes above, the portal compiles
-              existing datasets and automatically extracts figures from source
-              documents. Consult the original datasets and documents for
-              authoritative figures, definitions, methodology and limitations.
+              Data on this website and in its downloads is not authoritative.
+              The portal compiles existing datasets and automatically extracts
+              figures from source documents. Consult the original datasets and
+              documents for authoritative figures, definitions, methodology and
+              limitations.
             </p>
             <p>
               The portal provides data and visualizations as is, without
@@ -532,14 +532,13 @@ export default function AboutPage() {
               source and year.
             </p>
             <p>
-              When reusing data, cite the original source and follow its terms
-              of use. Acknowledge Open UN when reusing its charts or
-              calculations.
+              Cite the original source and add ‘via Open UN’ with the date you
+              accessed it. Follow the source’s terms of use.
             </p>
             <p>
-              Geographic names, designations and boundaries are shown for
-              reference, without implying a United Nations position on legal
-              status or boundaries, or any official endorsement or acceptance.
+              The boundaries and names shown and the designations used on this
+              map do not imply official endorsement or acceptance by the United
+              Nations.
             </p>
             <p>
               See the{" "}

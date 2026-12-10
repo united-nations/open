@@ -5,14 +5,16 @@ audience: internal
 datasets: [ceb-finance, arwo, ppb]
 short: "Review sources for the question secretariat-three-totals. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The FAQ shows the three source measures. The reconciliation below is an internal record of the earlier review.
+
 Sources and checks behind the public answer `secretariat-three-totals` (round 3 review, 6 December 2026):
 
-- Accounts: entity-spending-2024.json UN Secretariat 7,600,990,348; Peacekeeping Operations 7,341,051,634; sum 14,942.0m (data/secretariat-ceb-bridge-2024.json).
+- Accounts: entity-spending-2024.json UN Secretariat 7,600,990,348; Peacekeeping Operations 7,341,051,634; sum 14,942.0m (data/secretariat-ceb-bridge-2024.json at commit 6a3465b).
 - Expenditure: secretariat-overview-2024.json meta.total 14,527,960,692. Includes ICJ 32.9m, IRMCT (MICT) 66.8m, ACABQ, BOA, JIU, ICSC and others (group 'other').
 - Budget report: budget-ppb-expenditure-2024.json whole node, regular_budget 3,354,986,600 (A/80/6). Gross: includes section 36 staff assessment (facts reviewer: $302.7m) and grants.
-- Bridge steps: data/secretariat-ceb-bridge-2024.json with sources A/80/5 (Vol. I) note 24, segment information, statement V; A/79/5 (Vol. II) statement II and note 4.
+- Bridge steps: data/secretariat-ceb-bridge-2024.json at commit 6a3465b with sources A/80/5 (Vol. I) note 24, segment information, statement V; A/79/5 (Vol. II) statement II and note 4.
 - A/81/408 (CEB, budgetary and financial situation, 2026), table 3, note (h): 'United Nations total expenses excluded expenses pertaining to the multi-partner trust fund operations consolidated to the volume I financial statements to avoid double-counting of expenses.' Read 6 Dec 2026.
 - Merged in round 3: the labels Accounts, Expenditure and Budget report (former chart-source-labels, now retired).

@@ -5,9 +5,11 @@ audience: internal
 datasets: [ceb-finance, arwo, ppb, trust-funds]
 short: "Review sources for the question unep-habitat-unodc-itc. Internal; never shown."
 owner: open-data
-last_checked: 2026-12-06
+last_checked: 2026-12-10
 status: current
 ---
+The public answer cites A/79/5 (Vol. I), chapter IV, paragraph 3 for the separate financial statements.
+
 Sources and checks behind the public answer `unep-habitat-unodc-itc` (round 3 review, 6 December 2026):
 
 - ST/SGB/2015/3, section 3.2: 'Secretariat of the United Nations Conference on Trade and Development; Secretariat of the United Nations Environment Programme; Secretariat of the United Nations Human Settlements Programme; Office on Drugs and Crime'. ITC not listed.
