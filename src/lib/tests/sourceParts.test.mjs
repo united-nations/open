@@ -207,7 +207,14 @@ test("contributor-rows: contributor rows sum to each file's stated total", () =>
     rows(
       file,
       data.meta.total_net_assessment,
-      data.contributors.map((c) => [c.name, c.net_assessment]),
+      [
+        ...data.contributors.map((c) => [c.name, c.net_assessment]),
+        // A printed section total that includes an amount without a row.
+        ...data.meta.verification.unitemized_in_source.map((item) => [
+          `Not itemized (${item.symbol} ${item.section})`,
+          item.net,
+        ]),
+      ],
     );
   }
   for (const file of files(/^trust-fund-contributors-\d{4}\.json$/)) {

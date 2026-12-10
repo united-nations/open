@@ -712,8 +712,8 @@ function BudgetDetailSidebar({
               )}
               {node.chf && (
                 <p className="mt-2 text-xs text-gray-500">
-                  USD equivalents include ITC expenditure printed in CHF,
-                  converted at the {node.chf.rateYear}{" "}
+                  ITC expenditure is printed in CHF. Totals that add it to other
+                  amounts use its USD equivalent at the {node.chf.rateYear}{" "}
                   <a
                     className="text-un-blue underline"
                     href={node.chf.rateSource.url}
@@ -722,8 +722,7 @@ function BudgetDetailSidebar({
                   >
                     UN budget rate
                   </a>{" "}
-                  of CHF {node.chf.chfPerUsd} per USD. The funding-source
-                  tooltip retains the original CHF amount and calculation.
+                  of CHF {node.chf.chfPerUsd} per USD.
                 </p>
               )}
               <div className="mt-4">

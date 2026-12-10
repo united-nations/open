@@ -261,6 +261,8 @@ export interface PeacekeepingMissionAssessment {
   source_url: string;
   /** Direct statement PDFs when one circular is split across mandate periods. */
   source_statement_urls?: string[];
+  /** Sections whose printed total includes this Member State without a row. */
+  sections_without_row?: string[];
 }
 
 export interface PeacekeepingContributor {
@@ -322,15 +324,15 @@ export interface PeacekeepingContributorsData {
         implied_rate_from_gross_amount: number;
         difference_percentage_points: number;
       }[];
-      rows_derived_from_printed_totals: {
+      /** Printed section totals that include amounts without a row. */
+      unitemized_in_source: {
         mission_code: string;
         symbol: string;
         section: string;
-        rows: {
-          contributor: string;
-          gross: number;
-          net: number;
-        }[];
+        gross: number;
+        net: number;
+        member_states_without_row: string[];
+        pages: number[];
       }[];
     };
   };

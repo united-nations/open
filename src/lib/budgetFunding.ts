@@ -34,15 +34,32 @@ export function formatCurrencyParts(usd: number, chf: number): string {
   return `${formatBudget(usd)} + ${formatChf(chf)}`;
 }
 
+/**
+ * An amount that is only ITC expenditure printed in CHF: show it in CHF, as
+ * printed. Amounts that add it to other money use its USD equivalent.
+ */
+function onlyChf(node: BudgetNode, usd: number | undefined): boolean {
+  return (
+    node.chf !== undefined &&
+    usd !== undefined &&
+    Math.abs(usd - node.chf.usdEquivalent) < 0.005
+  );
+}
+
 export function formatBudgetNode(node: BudgetNode): string {
-  return formatBudget(node.amount);
+  return onlyChf(node, node.amount)
+    ? formatChf(node.chf!.amount)
+    : formatBudget(node.amount);
 }
 
 export function formatBudgetFunding(
   node: BudgetNode,
   source: BudgetFundingSource,
 ): string {
-  return formatBudget(node.values?.[source] ?? 0);
+  const usd = node.values?.[source];
+  return source === "extrabudgetary" && onlyChf(node, usd)
+    ? formatChf(node.chf!.amount)
+    : formatBudget(usd ?? 0);
 }
 
 export function addChf(

@@ -25,7 +25,7 @@
       "gross_rows_match_source_summary": true,
       "mission_documents": 11,
       "source_rate_anomalies": [],
-      "rows_derived_from_printed_totals": []
+      "unitemized_in_source": []
     },
     "source_documents": [
       {
@@ -1033,7 +1033,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 26049000,
             "net": 25108850
           },
@@ -2031,7 +2031,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -2060300,
             "net": -2320068
           },
@@ -3029,7 +3029,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 13024500,
             "net": 12554275
           },
@@ -4027,7 +4027,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 39073400,
             "net": 37662692
           }
@@ -5050,7 +5050,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 486717100,
             "net": 477529062
           },
@@ -6048,7 +6048,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -30424100,
             "net": -31548498
           },
@@ -7046,7 +7046,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 162239100,
             "net": 159176372
           },
@@ -8044,7 +8044,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 648956300,
             "net": 636701921
           }
@@ -9067,7 +9067,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 451658400,
             "net": 439274054
           },
@@ -10065,7 +10065,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -97190400,
             "net": -98127713
           },
@@ -11063,7 +11063,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 28718200,
             "net": 27930682
           },
@@ -12061,7 +12061,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 480376600,
             "net": 467200930
           }
@@ -13084,7 +13084,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 38091700,
             "net": 37220592
           },
@@ -14082,7 +14082,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -4589700,
             "net": -4565812
           },
@@ -15080,7 +15080,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 38091700,
             "net": 37220265
           }
@@ -16103,7 +16103,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 18198367,
             "net": 17029454
           },
@@ -17101,7 +17101,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 3033061,
             "net": 2838186
           },
@@ -18099,7 +18099,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -756602,
             "net": -732349
           },
@@ -19097,7 +19097,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 15165305,
             "net": 14190930
           }
@@ -20120,7 +20120,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 100890000,
             "net": 97880292
           },
@@ -21118,7 +21118,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -43469400,
             "net": -43284581
           },
@@ -22116,7 +22116,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 201780080,
             "net": 195760570
           },
@@ -23114,7 +23114,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 302670120,
             "net": 293638248
           }
@@ -24137,7 +24137,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 128141000,
             "net": 125870076
           },
@@ -25135,7 +25135,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -12549000,
             "net": -13012580
           },
@@ -26133,7 +26133,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 42713700,
             "net": 41956825
           },
@@ -27131,7 +27131,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 170854700,
             "net": 167825950
           }
@@ -28154,7 +28154,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 25172550,
             "net": 23215489
           },
@@ -29152,7 +29152,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 25172550,
             "net": 23214924
           },
@@ -30065,7 +30065,7 @@
             "peacekeeping_rate_total": 99.9984,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -399300,
             "net": -495873
           }
@@ -31083,7 +31083,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 655714100,
             "net": 638849485
           },
@@ -32081,7 +32081,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 437142500,
             "net": 425896273
           },
@@ -33079,7 +33079,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -20125900,
             "net": -20993743
           },
@@ -34077,7 +34077,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 218571300,
             "net": 212948186
           }
@@ -35100,7 +35100,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 90442900,
             "net": 90001623
           },
@@ -36098,7 +36098,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 180885800,
             "net": 180002916
           }
@@ -37116,7 +37116,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 287757100,
             "net": 282397826
           },
@@ -38114,7 +38114,7 @@
             "peacekeeping_rate_total": 100.0001,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": -30272700,
             "net": -30942795
           },
@@ -39112,7 +39112,7 @@
             "peacekeeping_rate_total": 100.0002,
             "rate_total_matches_printed": true,
             "rate_anomalies": [],
-            "derived_member_state_rows": [],
+            "unitemized_in_source": null,
             "gross": 287757000,
             "net": 282396399
           }
