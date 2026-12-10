@@ -2425,17 +2425,13 @@ export function BudgetTreemap({
         </div>
       ) : undefined;
     const groupingControl = usesSharedTrustFundExpenses ? (
-      <BinaryToggle
-        variant="segmented"
-        label="Trust fund grouping"
-        options={[
-          { value: "group", label: "By group" },
-          { value: "entity", label: "By entity" },
-        ]}
+      <GroupBySelect<"group" | "entity">
         value={trustFundGrouping}
-        onValueChange={(value) =>
-          setTrustFundGrouping(value === "entity" ? "entity" : "group")
-        }
+        options={[
+          { value: "group", label: "Groups" },
+          { value: "entity", label: "Entities" },
+        ]}
+        onChange={setTrustFundGrouping}
       />
     ) : undefined;
     // Programme budget (pilot of the site-wide controls): grouping is a
@@ -2533,19 +2529,26 @@ export function BudgetTreemap({
                   }
                 : undefined
           }
-          filterControls={reportingSourceFilters}
-          searchAccessory={groupingControl}
+          // Site-wide controls: Chart / List as a small icon toggle at the
+          // very left, then the measure and "Group by"; filters sit one row
+          // below.
           leadingControls={
-            toolbarControls || ppbGroupingControl ? (
+            toolbarControls || ppbGroupingControl || groupingControl ? (
               <>
                 {toolbarControls}
                 {ppbGroupingControl}
+                {groupingControl}
               </>
             ) : undefined
           }
-          viewControlPlacement={isAlignedPpb ? "start" : "toolbar"}
+          viewControlPlacement="start"
           secondaryControls={
-            filterRow ? <div className="mt-3">{filterRow}</div> : undefined
+            filterRow || reportingSourceFilters ? (
+              <div className="mt-3 flex flex-col gap-3">
+                {filterRow}
+                {reportingSourceFilters}
+              </div>
+            ) : undefined
           }
           summaries={sharedProgrammeSummaries}
           totalLabel="Total"

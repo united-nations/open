@@ -202,30 +202,42 @@ export function RegularBudgetContributorsTreemap() {
             RegularBudgetContributor,
             never
           >
-            filterControls={
-              <div
-                className="flex flex-wrap gap-2"
-                role="group"
-                aria-label="Payment statuses"
-              >
-                {STATUS_ORDER.map((status) => {
-                  const style = STATUS_STYLES[status];
-                  return (
-                    <LegendLabel
-                      key={status}
-                      label={`${style.label} (${statusCount(data, status)})`}
-                      color={style.color}
-                      selected={!hiddenGroups.includes(status)}
-                      onToggle={() =>
-                        setHiddenGroups((current) =>
-                          current.includes(status)
-                            ? current.filter((key) => key !== status)
-                            : [...current, status],
-                        )
-                      }
-                    />
-                  );
-                })}
+            viewControlPlacement="start"
+            secondaryControls={
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <div
+                  className="flex flex-wrap gap-2"
+                  role="group"
+                  aria-label="Payment statuses"
+                >
+                  {STATUS_ORDER.map((status) => {
+                    const style = STATUS_STYLES[status];
+                    return (
+                      <LegendLabel
+                        key={status}
+                        label={`${style.label} (${statusCount(data, status)})`}
+                        color={style.color}
+                        selected={!hiddenGroups.includes(status)}
+                        onToggle={() =>
+                          setHiddenGroups((current) =>
+                            current.includes(status)
+                              ? current.filter((key) => key !== status)
+                              : [...current, status],
+                          )
+                        }
+                      />
+                    );
+                  })}
+                </div>
+                <RegionFilter
+                  options={regionOptions(
+                    data.contributors.map((item) =>
+                      memberStateRegion(item.name),
+                    ),
+                  )}
+                  selected={regions}
+                  onChange={setRegions}
+                />
               </div>
             }
             rows={rows
@@ -240,15 +252,6 @@ export function RegularBudgetContributorsTreemap() {
                   )
                   .reduce((sum, item) => sum + item.assessment_amount, 0),
               }))}
-            searchAccessory={
-              <RegionFilter
-                options={regionOptions(
-                  data.contributors.map((item) => memberStateRegion(item.name)),
-                )}
-                selected={regions}
-                onChange={setRegions}
-              />
-            }
             summaries={[
               {
                 key: "net",

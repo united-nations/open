@@ -388,6 +388,7 @@ function MissionCostClassTreemap({
   return (
     <div>
       <GroupedTreemap<MissionRow, never, MissionCostClassLeaf, never>
+        viewControlPlacement="start"
         hideHeader
         hideList
         rows={treemapRows}

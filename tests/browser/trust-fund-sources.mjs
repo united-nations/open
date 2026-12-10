@@ -168,7 +168,10 @@ try {
   });
   const yearSlider = yearSelector(page);
   await chooseYear(yearSlider, "2024");
-  await page.getByText("By entity", { exact: true }).click();
+  await page.getByRole("button", { name: /^Group by: / }).click();
+  await page
+    .getByRole("menuitemradio", { name: "Entities", exact: true })
+    .click();
   const source = page.getByRole("group", { name: "Reporting source" });
   const selectSource = async (key) => {
     for (const group of [...data.meta.sourceGroups].sort(

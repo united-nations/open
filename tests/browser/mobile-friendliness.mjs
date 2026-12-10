@@ -116,24 +116,27 @@ try {
   await goto("/system/contributors/");
   const chart = page.getByRole("group", { name: "Data view" }).first();
   await page.setViewportSize({ width: 1107, height: 844 });
-  const [filters, organizationFilter, toggle] = await Promise.all([
-    page.getByRole("group", { name: "Financing instruments" }).boundingBox(),
+  const [colorKey, organizationFilter, toggle] = await Promise.all([
+    page
+      .getByRole("button", { name: /Color by financing instrument/ })
+      .boundingBox(),
     page
       .getByRole("button", { name: "All organizations", exact: true })
       .boundingBox(),
     chart.boundingBox(),
   ]);
-  assert.ok(filters && organizationFilter && toggle);
-  assert.ok(filters.y + filters.height <= toggle.y);
-  // The organization filter starts the chart toolbar, in one row.
-  assert.ok(organizationFilter.x < toggle.x);
+  assert.ok(colorKey && organizationFilter && toggle);
+  // Chart / List starts the toolbar; the organization filter and the
+  // financing key share one row below it.
+  assert.ok(organizationFilter.y >= toggle.y + toggle.height);
+  assert.ok(organizationFilter.x < colorKey.x);
   assert.ok(
     Math.abs(
-      toggle.y +
-        toggle.height / 2 -
+      colorKey.y +
+        colorKey.height / 2 -
         organizationFilter.y -
         organizationFilter.height / 2,
-    ) < 2,
+    ) < 4,
   );
   await page.setViewportSize({ width: 390, height: 844 });
   await chart

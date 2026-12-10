@@ -206,21 +206,24 @@ export function PeacekeepingContributorsTreemap() {
             PeacekeepingContributor,
             never
           >
+            viewControlPlacement="start"
+            secondaryControls={
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <RegionFilter
+                  options={regionOptions(
+                    current.contributors.map((item) =>
+                      memberStateRegion(item.name),
+                    ),
+                  )}
+                  selected={regions}
+                  onChange={setRegions}
+                />
+              </div>
+            }
             controls={undefined}
             showRowLabels={false}
             selectedId={openName}
             rows={rows.map((row) => ({ ...row, value: visibleTotal }))}
-            searchAccessory={
-              <RegionFilter
-                options={regionOptions(
-                  current.contributors.map((item) =>
-                    memberStateRegion(item.name),
-                  ),
-                )}
-                selected={regions}
-                onChange={setRegions}
-              />
-            }
             summaries={[
               {
                 key: "visible-total",

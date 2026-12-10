@@ -10,10 +10,10 @@ import {
   type GroupedTreemapRow,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  FundingSourcePills,
-  toggleFundingSource,
-} from "@/components/FundingSourcePills";
+import { toggleFundingSource } from "@/components/FundingSourcePills";
+import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
+import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
+import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { SecretariatEntitySidebar } from "@/components/SecretariatEntitySidebar";
 import { ChartAbout } from "@/components/notes/ChartAbout";
 import { YearNotice } from "@/components/YearNotice";
@@ -76,6 +76,8 @@ interface OverviewTile {
   entity: SecretariatOverviewEntity;
   placement: string;
   value: number;
+  /** The cells of the tile, for its funding-source split. */
+  cells: SecretariatOverviewCell[];
 }
 
 export function SecretariatOverview() {
@@ -114,6 +116,9 @@ export function SecretariatOverview() {
     ...BUDGET_FUNDING_SOURCES,
   ]);
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  // While the funding key is open (or previewed), tiles are colored by
+  // funding source instead of by priority area.
+  const [byFunding, setByFunding] = useState(false);
   // An entity split across priority areas has one tile per area: outline
   // the tile that was used.
   const [selectedTileId, setSelectedTileId] = useState<string | null>(null);
@@ -204,6 +209,9 @@ export function SecretariatOverview() {
               entity,
               placement,
               value,
+              cells: baseCells.filter(
+                (cell) => cell.priority_area === placement,
+              ),
             });
           }
         }
@@ -213,11 +221,48 @@ export function SecretariatOverview() {
           entity,
           placement: entity.primary_priority,
           value: total,
+          cells: baseCells,
         });
       }
     }
     return built;
   }, [current, fundingSet]);
+
+  // By default a tile keeps its priority-area hue; the funding-source split
+  // shows only while the funding key is active. Tiles with a negative
+  // source amount stay unsplit.
+  const fundingSplit = useCallback(
+    (tile: OverviewTile, color: string) => {
+      const values = BUDGET_FUNDING_SOURCES.map(
+        (source) =>
+          [
+            source,
+            sumCells(
+              tile.cells.filter((cell) => cell.funding_source === source),
+            ),
+          ] as const,
+      );
+      if (values.some(([, value]) => value < 0))
+        return { color: byFunding ? KEY_ACTIVE_GROUP_COLOR : undefined };
+      const segments = values
+        .filter(([, value]) => value > 0)
+        .map(([source, value]) => ({
+          key: source,
+          label: fundingSources[source].label,
+          value,
+          color: byFunding ? fundingSources[source].color : color,
+        }));
+      return {
+        color: byFunding ? KEY_ACTIVE_GROUP_COLOR : undefined,
+        // The label sits on the last drawn segment.
+        textColor: byFunding
+          ? keyLabelColor(segments.at(-1)?.key, ["extrabudgetary"])
+          : undefined,
+        segments,
+      };
+    },
+    [byFunding],
+  );
 
   const rows = useMemo(() => {
     if (!current) return [];
@@ -239,6 +284,7 @@ export function SecretariatOverview() {
       const sortedTiles = [...groupTiles].sort(
         (a, b) => b.value - a.value || a.id.localeCompare(b.id),
       );
+      const color = priorityAreaColor(name);
       const toLeaf = (
         tile: OverviewTile,
       ): GroupedTreemapLeaf<OverviewTile, never> => ({
@@ -253,6 +299,7 @@ export function SecretariatOverview() {
             : undefined,
         value: tile.value,
         data: tile,
+        ...fundingSplit(tile, color),
         onActivate: () => {
           setSelectedTileId(tile.id);
           openEntity(tile.entity);
@@ -261,7 +308,7 @@ export function SecretariatOverview() {
       const base = {
         key: name,
         label: name,
-        color: priorityAreaColor(name),
+        color: byFunding ? KEY_ACTIVE_GROUP_COLOR : color,
         data: name,
       };
 
@@ -291,7 +338,7 @@ export function SecretariatOverview() {
       });
     }
     return builtRows;
-  }, [current, entityNames, openEntity, tiles]);
+  }, [current, entityNames, openEntity, tiles, byFunding, fundingSplit]);
   const selectedTileKey =
     tiles.find(
       (tile) => tile.id === selectedTileId && tile.entity.code === openCode,
@@ -374,19 +421,31 @@ export function SecretariatOverview() {
         requestKey={year}
       />
       <GroupedTreemap<string, SecretariatGroup, OverviewTile, never>
-        filterControls={
-          <>
-            <FundingSourcePills
-              neutral
-              selected={activeFunding}
-              onToggle={(source) =>
-                setActiveFunding((currentSources) =>
-                  toggleFundingSource(currentSources, source),
-                )
-              }
+        // Site-wide controls: Chart / List as a small icon toggle at the
+        // very left; the funding key and the chart note sit one row below.
+        viewControlPlacement="start"
+        secondaryControls={
+          <div className="mt-3 flex flex-wrap items-start gap-3">
+            <ColorKeyDisclosure
+              title="Funding sources"
+              showLabel="Color by funding source"
+              hideLabel="Back to priority areas"
+              note="Entities are colored by funding source while this key is open. Close it to color them by priority area again."
+              onActiveChange={setByFunding}
+              items={BUDGET_FUNDING_SOURCES.map((source) => ({
+                key: source,
+                label: fundingSources[source].label,
+                explanation: fundingSources[source].explanation,
+                color: fundingSources[source].color,
+                selected: activeFunding.includes(source),
+                onToggle: () =>
+                  setActiveFunding((currentSources) =>
+                    toggleFundingSource(currentSources, source),
+                  ),
+              }))}
             />
             <ChartAbout chart="secretariat-overview" year={year} />
-          </>
+          </div>
         }
         rows={rows
           .map((row) => ({

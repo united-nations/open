@@ -215,6 +215,7 @@ export function CebAssessmentsTreemap() {
         />
       </div>
       <GroupedTreemap
+        viewControlPlacement="start"
         rows={[{ key: "assessments", label: "Assessments", leaves }]}
         additionalListItems={matches
           .filter((group) => !hasArea(group))

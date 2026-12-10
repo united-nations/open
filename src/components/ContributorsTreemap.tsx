@@ -9,7 +9,8 @@ import {
 } from "@/components/charts/treemapSizing";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
-import { FinancingInstrumentLabel } from "@/components/FinancingInstrumentLabel";
+import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
+import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
 import {
   OrganizationHierarchySelect,
   organizationHierarchyGroups,
@@ -44,6 +45,7 @@ import {
   isUnattributed,
 } from "@/lib/contributors";
 import {
+  FINANCING_INSTRUMENT_TOOLTIPS,
   getFinancingInstrumentLabel,
   getFinancingInstrumentColor,
 } from "@/lib/financingInstruments";
@@ -55,6 +57,9 @@ const emptyMetadata: Entity[] = [];
 const loadMetadata = () => loadStaticData<Entity[]>("entities.json");
 
 type ContributorRow = "government" | "non-government" | "unattributed";
+
+/** Financing instruments with a light fill: dark labels on them. */
+const LIGHT_FINANCING_INSTRUMENTS = ["Other"];
 
 const ROWS: Record<
   ContributorRow,
@@ -110,6 +115,9 @@ export function ContributorsTreemap() {
     useState<Contributor | null>(null);
   const [loading, setLoading] = useState(true);
   const [organization, setOrganization] = useState("all");
+  // While the financing key is open (or previewed), tiles are colored by
+  // financing instrument instead of by contributor group.
+  const [byFunding, setByFunding] = useState(false);
   const { value: metadata, loading: loadingMetadata } = useYearResource(
     "contributor-organization-metadata",
     emptyMetadata,
@@ -310,8 +318,16 @@ export function ContributorsTreemap() {
         label: getDisplayName(contributor.name),
         fullLabel: contributor.name,
         value: netTotal,
-        color: row.color,
-        textColor: row.textColor,
+        color: byFunding ? KEY_ACTIVE_GROUP_COLOR : row.color,
+        textColor:
+          byFunding && !isUnattributed(contributor) && !hasNegativeAdjustment
+            ? keyLabelColor(
+                // The label sits on the last drawn segment, the first
+                // financing instrument in order.
+                breakdownEntries.find(([, value]) => value > 0)?.[0],
+                LIGHT_FINANCING_INSTRUMENTS,
+              )
+            : row.textColor,
         accessibleDescription: hasNegativeAdjustment
           ? describeSignedBreakdown(breakdownEntries, netTotal)
           : undefined,
@@ -322,17 +338,18 @@ export function ContributorsTreemap() {
                 key: type,
                 label: getFinancingInstrumentLabel(type),
                 value,
-                color:
-                  isGovernmentDonor(contributor.status) || type === "Unresolved"
-                    ? getFinancingInstrumentColor(type)
-                    : `color-mix(in srgb, ${row.color} ${type === "Assessed" ? 64 : type === "Voluntary un-earmarked" ? 76 : type === "Voluntary earmarked" ? 88 : 100}%, black)`,
+                // By default the tile keeps its group hue; the split shows
+                // only while the financing key is active.
+                color: byFunding
+                  ? getFinancingInstrumentColor(type)
+                  : row.color,
                 data: type,
               }))
             : undefined,
         onActivate: () => open(contributor),
       };
     },
-    [open],
+    [open, byFunding],
   );
 
   const rows = useMemo(() => {
@@ -393,7 +410,7 @@ export function ContributorsTreemap() {
       {
         key: "government",
         label: ROWS.government.label,
-        color: ROWS.government.color,
+        color: byFunding ? KEY_ACTIVE_GROUP_COLOR : ROWS.government.color,
         data: "government" as const,
         subgroups: government.map((contributor) => ({
           key: contributor.name,
@@ -406,14 +423,16 @@ export function ContributorsTreemap() {
       {
         key: "non-government",
         label: ROWS["non-government"].label,
-        color: ROWS["non-government"].color,
+        color: byFunding
+          ? KEY_ACTIVE_GROUP_COLOR
+          : ROWS["non-government"].color,
         data: "non-government" as const,
         subgroups: categories,
       },
       {
         key: "unattributed",
         label: ROWS.unattributed.label,
-        color: ROWS.unattributed.color,
+        color: byFunding ? KEY_ACTIVE_GROUP_COLOR : ROWS.unattributed.color,
         data: "unattributed" as const,
         leaves: unattributed.map(toLeaf),
       },
@@ -425,7 +444,7 @@ export function ContributorsTreemap() {
       Contributor,
       string
     >[];
-  }, [positiveContributors, toLeaf]);
+  }, [positiveContributors, toLeaf, byFunding]);
 
   return (
     <div className="relative w-full" aria-busy={loading}>
@@ -442,38 +461,40 @@ export function ContributorsTreemap() {
               minBandHeight: 28,
               rowGap: 3,
             }}
-            leadingControls={
-              !loadingMetadata && (
-                <OrganizationHierarchySelect
-                  groups={organizationGroups}
-                  selected={organization}
-                  onChange={setOrganization}
-                  allLabel="All organizations"
-                />
-              )
-            }
-            filterControls={
-              <div
-                className="flex flex-wrap gap-2"
-                role="group"
-                aria-label="Financing instruments"
-              >
-                {availableFunding.map(({ type }) => (
-                  <FinancingInstrumentLabel
-                    key={type}
-                    type={type}
-                    neutral
-                    variant="pill"
-                    selected={selectedFunding.includes(type)}
-                    onToggle={() =>
+            // Site-wide controls: Chart / List as a small icon toggle at
+            // the very left; the filters and the financing key sit one row
+            // below.
+            viewControlPlacement="start"
+            secondaryControls={
+              <div className="mt-3 flex flex-wrap items-start gap-3">
+                {!loadingMetadata && (
+                  <OrganizationHierarchySelect
+                    groups={organizationGroups}
+                    selected={organization}
+                    onChange={setOrganization}
+                    allLabel="All organizations"
+                  />
+                )}
+                <ColorKeyDisclosure
+                  title="Financing instruments"
+                  showLabel="Color by financing instrument"
+                  hideLabel="Back to contributor groups"
+                  note="Contributors are colored by financing instrument while this key is open. Close it to color them by contributor group again."
+                  onActiveChange={setByFunding}
+                  items={availableFunding.map(({ type }) => ({
+                    key: type,
+                    label: getFinancingInstrumentLabel(type),
+                    explanation: FINANCING_INSTRUMENT_TOOLTIPS[type],
+                    color: getFinancingInstrumentColor(type),
+                    selected: selectedFunding.includes(type),
+                    onToggle: () =>
                       setSelectedFunding((current) =>
                         current.includes(type)
                           ? current.filter((item) => item !== type)
                           : [...current, type],
-                      )
-                    }
-                  />
-                ))}
+                      ),
+                  }))}
+                />
               </div>
             }
             rows={rows.map((row) => ({

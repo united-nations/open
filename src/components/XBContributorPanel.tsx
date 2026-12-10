@@ -371,6 +371,7 @@ export function XBContributorPanel({
             </>
           ) : (
             <GroupedTreemap<never, never, XBContributorRow, never>
+              viewControlPlacement="start"
               totalLabel="Listed amounts"
               showRowLabels={false}
               showLeafValues

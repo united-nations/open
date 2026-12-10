@@ -329,6 +329,7 @@ export function RegularBudgetOutstandingView({
               RegularBudgetOutstandingContributor,
               never
             >
+              viewControlPlacement="start"
               rows={treemapRows}
               plotClassName="h-[460px] sm:h-[560px]"
               showLeafValues

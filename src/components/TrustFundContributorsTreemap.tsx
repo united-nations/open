@@ -197,9 +197,10 @@ export function TrustFundContributorsTreemap() {
       {current && (
         <>
           <GroupedTreemap<ContributorGroup, string, ContributorTile, never>
-            filterControls={
+            viewControlPlacement="start"
+            secondaryControls={
               <div
-                className="flex flex-wrap gap-2"
+                className="mt-3 flex flex-wrap gap-2"
                 role="group"
                 aria-label="Contributor groups"
               >

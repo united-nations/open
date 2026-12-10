@@ -32,9 +32,17 @@ try {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(`${portalUrl}/secretariat/trust-funds/`);
-    const grouped = page.getByRole("radio", { name: "By group", exact: true });
-    const entity = page.getByRole("radio", { name: "By entity", exact: true });
-    await grouped.waitFor();
+    // "Group by" is a dropdown; its trigger names the current grouping.
+    const groupBy = page.getByRole("button", { name: /^Group by: / });
+    const groupByIs = async (label) =>
+      (await groupBy.getAttribute("aria-label")) === `Group by: ${label}`;
+    const chooseGrouping = async (label) => {
+      await groupBy.click();
+      await page
+        .getByRole("menuitemradio", { name: label, exact: true })
+        .click();
+    };
+    await groupBy.waitFor();
     const selector = yearSelector(page);
     await chooseYear(selector, "2024");
     const separateSource = page
@@ -54,7 +62,7 @@ try {
         { exact: true },
       )
       .waitFor();
-    assert.equal(await grouped.isChecked(), true);
+    assert.equal(await groupByIs("Groups"), true);
     await page
       .getByRole("button", {
         name: "Central Emergency Response Fund",
@@ -115,8 +123,8 @@ try {
       await page.locator('[aria-label="Schedule groups"]').count(),
       0,
     );
-    await entity.locator("..").click();
-    assert.equal(await entity.isChecked(), true);
+    await chooseGrouping("Entities");
+    assert.equal(await groupByIs("Entities"), true);
     await page
       .getByRole("button", { name: selectedFund.label, exact: true })
       .click();
@@ -127,7 +135,7 @@ try {
     const hash = new URL(page.url()).hash;
     assert.equal(decodeURIComponent(hash.split("=")[1]), selectedFund.id);
     await page.keyboard.press("Escape");
-    await grouped.locator("..").click();
+    await chooseGrouping("Groups");
     await common
       .getByRole("button", { name: selectedFund.label, exact: true })
       .click();
@@ -226,7 +234,7 @@ try {
     await page
       .locator('section[aria-label="International justice and law"] button')
       .waitFor();
-    assert.equal(await grouped.isChecked(), true);
+    assert.equal(await groupByIs("Groups"), true);
     await page.mouse.move(0, 0);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(600); // Let the shared 500 ms layout transition finish.

@@ -200,6 +200,7 @@ export function PersonnelMap({
           />
         ) : view === "chart" ? (
           <GroupedTreemap
+            viewControlPlacement="start"
             hideHeader
             hideList
             rows={[...groups].map(([region, members]) => {

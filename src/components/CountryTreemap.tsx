@@ -154,6 +154,7 @@ export function CountryTreemap({
 
   return (
     <GroupedTreemap<string, string, CountryExpense, never>
+      viewControlPlacement="start"
       rows={rows.map((row) => ({
         ...row,
         value: data
