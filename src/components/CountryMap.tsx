@@ -40,6 +40,7 @@ import {
   clearSidebarHash,
 } from "@/hooks/useDeepLink";
 import { RegionFilter } from "@/components/RegionFilter";
+import { useMapSearch } from "@/components/MapSearch";
 import { inRegions, regionOptions } from "@/lib/regions";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { RankedDetailList } from "@/components/RankedDetailList";
@@ -282,6 +283,12 @@ export function CountryMap({
       data: country,
     }));
 
+  const mapSearch = useMapSearch(
+    mapData,
+    (point) => [point.data.name, point.data.iso3],
+    "countries and areas",
+  );
+
   const handleClick = (d: GeographicMapPoint | undefined) => {
     if (d && d.data) {
       if (d.data.level !== "country" || !/^[A-Z]{3}$/.test(d.data.iso3)) {
@@ -440,6 +447,7 @@ export function CountryMap({
             onChange={setRegions}
           />
           {!showMap && reportingLevels}
+          {showMap && mapSearch.field}
         </div>
         {/* Map or Treemap View */}
         {!hasYearData ? (
@@ -512,6 +520,8 @@ export function CountryMap({
                 testId="locations-map"
                 ariaLabel={`Map of UN System geographic expenditure in ${selectedYear}`}
                 data={mapData}
+                highlightedDataPoints={mapSearch.highlighted}
+                dimmedOpacity={mapSearch.dimmedOpacity}
                 colors={GEOGRAPHIC_LEVELS.map((item) => item.color)}
                 colorDomain={GEOGRAPHIC_LEVELS.map((item) => item.key)}
                 radius={BUBBLE_REFERENCE_RADIUS}

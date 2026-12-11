@@ -1,4 +1,5 @@
 "use client";
+import { useMapSearch } from "@/components/MapSearch";
 import { viewOptionIcons } from "@/components/viewOptionIcons";
 import {
   BIG_CHART_HEIGHT_CLASS,
@@ -602,6 +603,11 @@ export function PeacekeepingBudgetView() {
         data: row,
       }));
   }, [visibleRows]);
+  const mapSearch = useMapSearch(
+    points,
+    (point) => [point.data.code, point.data.name],
+    "missions",
+  );
 
   if (!entities) {
     return (
@@ -862,6 +868,7 @@ export function PeacekeepingBudgetView() {
             </section>
           )}
           <section className="order-3" hidden={!showMap || !hasData}>
+            <div className="mb-3">{mapSearch.field}</div>
             <div className="relative">
               <FinancialBubbleMap
                 className="pko-dot-map relative border border-gray-200 bg-white"
@@ -873,7 +880,12 @@ export function PeacekeepingBudgetView() {
                 colors={GEOGRAPHIC_KINDS.map((kind) => KIND_COLOR[kind])}
                 radius={MAX_MISSION_RADIUS_PX}
                 height={520}
-                highlightedDataPoints={selectedCode ? [selectedCode] : []}
+                highlightedDataPoints={
+                  selectedCode ? [selectedCode] : (mapSearch.highlighted ?? [])
+                }
+                dimmedOpacity={
+                  selectedCode ? undefined : mapSearch.dimmedOpacity
+                }
                 onSeriesMouseClick={(point: MapPoint | undefined) => {
                   const code =
                     point?.data?.code ??

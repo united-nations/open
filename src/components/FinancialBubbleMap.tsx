@@ -50,6 +50,8 @@ interface FinancialBubbleMapProps<TPoint extends BubblePoint> {
   className?: string;
   testId?: string;
   highlightedDataPoints?: string[];
+  /** Opacity of the other bubbles while some are highlighted. */
+  dimmedOpacity?: number;
   tooltip?: (point: TPoint) => ReactNode;
   onSeriesMouseClick?: (point: TPoint | undefined) => void;
   onSeriesMouseOver?: (point: TPoint | undefined) => void;
@@ -63,6 +65,7 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
   testId,
   onPointerMoveCapture,
   radius,
+  dimmedOpacity,
   ...props
 }: FinancialBubbleMapProps<TPoint>) {
   const zoomContainer = useMapBubbleZoom();
@@ -98,6 +101,7 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
       <MapInteraction>
         <DotDensityMap
           {...props}
+          {...(dimmedOpacity === undefined ? {} : { dimmedOpacity })}
           radius={radius * radiusScale}
           height={mapHeight}
           maxRadiusValue={1}
