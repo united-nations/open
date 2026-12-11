@@ -39,10 +39,11 @@ function DataPageFooter({
               <li key={text}>{text}</li>
             ))}
           </ul>
-          <p data-extraction-disclaimer={extracted ? "" : undefined}>
-            {extracted && getNote("extraction-notice").short + " "}
-            {getNote("disclaimer").short}
-          </p>
+          {extracted && (
+            <p data-extraction-disclaimer>
+              {getNote("extraction-notice").short}
+            </p>
+          )}
         </>
       }
     />

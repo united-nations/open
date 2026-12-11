@@ -85,6 +85,8 @@ async function viewLinks(
   if (from.page === "overview") {
     const links: ViewLink[] = [];
     const entry = entries[from.code];
+    // The code (such as DPPA): the panel title already gives the name.
+    const name = from.code;
     if (entry && entry.match !== "none")
       links.push(
         link(
@@ -92,8 +94,8 @@ async function viewLinks(
           year,
           `#regular-budget=${encodeURIComponent(entry.unit)}`,
           entry.match === "shared"
-            ? `Programme budget, section ${entry.section}`
-            : "Programme budget",
+            ? `Section ${entry.section} of the programme budget, which includes ${name}`
+            : `${name} in the programme budget`,
         ),
       );
     if (
@@ -106,7 +108,7 @@ async function viewLinks(
           PKO_PATH,
           year,
           `#${PEACEKEEPING_SIDEBAR_HASH}=${encodeURIComponent(from.code)}`,
-          "Peacekeeping budget",
+          `${name} in the peacekeeping budget`,
         ),
       );
     const trustFundId = `trust-fund-entity:${from.code}`;
@@ -119,7 +121,7 @@ async function viewLinks(
           TRUST_FUNDS_PATH,
           year,
           `#trust-fund=${encodeURIComponent(trustFundId)}`,
-          "Extrabudgetary",
+          `${name} in the extrabudgetary resources`,
         ),
       );
     return links;
@@ -142,9 +144,7 @@ async function viewLinks(
       OVERVIEW_PATH,
       year,
       `#secretariat-entity=${encodeURIComponent(code)}`,
-      known.length === 1
-        ? "Secretariat overview"
-        : `Secretariat overview: ${names.get(code)}`,
+      `${code} in the Secretariat overview`,
     ),
   );
 }
@@ -194,7 +194,7 @@ export function SecretariatViewLinks({
 
   if (error)
     return (
-      <FinancialPanelSection heading="Other pages">
+      <FinancialPanelSection heading="On other pages">
         <p role="alert" className="text-sm text-red-700">
           {error}
         </p>
@@ -207,7 +207,7 @@ export function SecretariatViewLinks({
   if (links.length === 0) return null;
   const showFaq = isRouteEnabled("/about/faq");
   return (
-    <FinancialPanelSection heading="Other pages">
+    <FinancialPanelSection heading="On other pages">
       <ul className="space-y-1 text-sm">
         {links.map((item) => (
           <li key={item.href}>

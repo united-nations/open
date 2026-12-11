@@ -663,6 +663,58 @@ export async function buildSearchIndex() {
     });
   }
 
+  // ---- Chart groups -------------------------------------------------------
+  // Secretariat priority areas and UN System groupings: each opens its page
+  // zoomed into that group of the treemap (`?group=`, src/lib/zoomParam.ts).
+  const groupRecords = [
+    [
+      new Set(
+        [...secretariat.values()]
+          .map(({ info }) => info.primary_priority)
+          .filter(Boolean),
+      ),
+      "priority",
+      "/secretariat",
+      "Secretariat overview",
+      "UN Secretariat priority area",
+      ["priority area", "priority areas"],
+    ],
+    [
+      new Set(
+        [...entities.values()]
+          .filter((entity) => orgRecords.has(entity.entity))
+          .map((entity) => entity.system_grouping)
+          .filter(Boolean),
+      ),
+      "grouping",
+      "/system/organizations",
+      "Organizations",
+      "UN System Chart grouping",
+      ["UN System grouping", "UN System Chart"],
+    ],
+  ];
+  for (const [
+    names,
+    prefix,
+    path,
+    pageLabel,
+    context,
+    aliases,
+  ] of groupRecords) {
+    for (const name of [...names].sort()) {
+      add({
+        id: `${prefix}:${name}`,
+        type: "group",
+        label: name,
+        aliases,
+        context,
+        targets: [
+          ["page", `${path}?group=${encodeURIComponent(name)}`, pageLabel],
+        ],
+      });
+    }
+  }
+
   // ---- Pages and questions ------------------------------------------------
   const pages = [
     ...SYSTEM_NAV.map((item) => [item.href, item.label, "UN System"]),

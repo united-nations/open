@@ -11,7 +11,6 @@ export default function SecretariatLayout({
     <SectionChrome
       navLabel="UN Secretariat financials"
       items={visibleSecretariatNav()}
-      showDisclaimer={false}
     >
       {children}
     </SectionChrome>

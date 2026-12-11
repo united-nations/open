@@ -1,9 +1,4 @@
-import {
-  ArrowRight,
-  BookOpen,
-  ExternalLink,
-  MessageCircleQuestion,
-} from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -45,7 +40,6 @@ export function ExternalCta({
 export function MethodologyCta({ href = "/about/" }: { href?: string }) {
   return (
     <Link href={href} className={CTA_CLASS} data-methodology-link>
-      <BookOpen className="size-4 shrink-0" aria-hidden />
       Read the sources and methodology
       <ArrowRight className={ARROW_CLASS} aria-hidden />
     </Link>
@@ -57,7 +51,6 @@ export function QuestionsCta() {
   if (!isRouteEnabled("/about/faq")) return null;
   return (
     <Link href={ABOUT_QUESTIONS_HREF} className={CTA_CLASS}>
-      <MessageCircleQuestion className="size-4 shrink-0" aria-hidden />
       Explore all questions and answers
       <ArrowRight className={ARROW_CLASS} aria-hidden />
     </Link>

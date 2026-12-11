@@ -75,6 +75,7 @@ export function PooledFundsTreemap({
   const groups = [...new Set(matching.map((fund) => fund.category))];
   return (
     <GroupedTreemap
+      narrowView="chart"
       listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"
       controlsClassName="self-start"

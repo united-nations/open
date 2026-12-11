@@ -156,6 +156,7 @@ export function CountryTreemap({
 
   return (
     <GroupedTreemap<string, string, CountryExpense, never>
+      narrowView="chart"
       listOptions={listOptions}
       viewControlPlacement="start"
       rows={rows.map((row) => ({

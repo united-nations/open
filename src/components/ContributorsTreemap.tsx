@@ -460,6 +460,8 @@ export function ContributorsTreemap() {
       {contributors.length > 0 && (
         <>
           <GroupedTreemap<ContributorRow, string, Contributor, string>
+            narrowView="chart"
+            listSegments
             listOptions={listOptions}
             layout={{
               rowOrder: "input",

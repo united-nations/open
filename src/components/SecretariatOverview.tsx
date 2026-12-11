@@ -424,6 +424,8 @@ export function SecretariatOverview() {
         requestKey={year}
       />
       <GroupedTreemap<string, SecretariatGroup, OverviewTile, never>
+        narrowView="chart"
+        listSegments
         // One row: Chart / List as a small icon toggle at the very left,
         // then the funding key. The open key appears below the row.
         listOptions={listOptions}

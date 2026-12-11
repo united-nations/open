@@ -445,6 +445,8 @@ export function EntitiesTreemap({
         requestKey={`${showRevenue}-${currentYear}`}
       />
       <GroupedTreemap<string, never, Entity, string>
+        narrowView="chart"
+        listSegments
         listOptions={listOptions}
         layout={{
           rowOrder: "input",

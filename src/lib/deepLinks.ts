@@ -114,7 +114,7 @@ export const DRAWER_KINDS = Object.keys(DRAWERS) as DrawerKind[];
 /** A drawer on a data page, or a plain page (with an optional anchor). */
 export type LinkTarget =
   | { drawer: DrawerKind; value: string; year?: number }
-  | { page: string; anchor?: string };
+  | { page: string; query?: string; anchor?: string };
 
 /** The route of a target, without trailing slash ("" for the home page). */
 export function targetRoute(target: LinkTarget): string {
@@ -136,7 +136,8 @@ export function targetLabel(target: LinkTarget, pageLabel = "Page"): string {
 export function deepLinkHref(target: LinkTarget): string {
   const path = `${targetRoute(target)}/`;
   if (!("drawer" in target)) {
-    return target.anchor ? `${path}#${target.anchor}` : path;
+    const query = target.query ? `?${target.query}` : "";
+    return `${path}${query}${target.anchor ? `#${target.anchor}` : ""}`;
   }
   const spec: DrawerSpec = DRAWERS[target.drawer];
   const query = target.year === undefined ? "" : `?year=${target.year}`;

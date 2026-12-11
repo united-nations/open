@@ -1,33 +1,24 @@
-import { cn } from "@/lib/utils";
+import Link from "next/link";
 
-export function DataExtractionNotice({
-  text = "This page includes figures automatically extracted from the cited source documents. The portal’s figures are not authoritative. Consult the original documents for official figures.",
-  className,
-}: {
-  text?: string;
-  className?: string;
-}) {
-  return (
-    <p
-      className={cn(
-        "mt-2 text-sm leading-relaxed text-muted-foreground",
-        className,
-      )}
-      data-extraction-disclaimer
-    >
-      {text}
-    </p>
-  );
-}
-
+/**
+ * The box at the very bottom of every data page, below Related pages
+ * (`order-last` in the SectionChrome column).
+ */
 export function ChartDataDisclaimer() {
   return (
     <div className="order-last mx-auto w-full max-w-6xl px-6 pb-12 md:px-12 lg:px-16">
       <aside
         aria-label="Data disclaimer"
-        className="rounded-lg border border-border bg-muted/30 px-4 py-3"
+        className="max-w-3xl rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm leading-relaxed text-muted-foreground"
       >
-        <DataExtractionNotice />
+        Data on this website is not authoritative. Consult the original sources
+        for official figures, definitions and methods.{" "}
+        <Link
+          href="/about/#disclaimer"
+          className="underline underline-offset-2 hover:text-foreground"
+        >
+          Read the full disclaimer
+        </Link>
       </aside>
     </div>
   );

@@ -392,6 +392,7 @@ function MissionCostClassTreemap({
   return (
     <div>
       <GroupedTreemap<MissionRow, never, MissionCostClassLeaf, never>
+        narrowView="chart"
         listOptions={listOptions}
         viewControlPlacement="start"
         hideHeader

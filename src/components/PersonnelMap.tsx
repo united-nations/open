@@ -204,6 +204,7 @@ export function PersonnelMap({
           />
         ) : view === "chart" ? (
           <GroupedTreemap
+            narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"
             hideHeader

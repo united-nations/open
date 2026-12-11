@@ -55,7 +55,15 @@ try {
           .getByRole("region", { name: "About the data", exact: true })
           .innerText();
         assert.match(notice, /Explore CEB Financial Statistics/);
-        assert.match(notice, /Consult the cited sources/);
+        assert.match(
+          await page
+            .getByRole("complementary", {
+              name: "Data disclaimer",
+              exact: true,
+            })
+            .innerText(),
+          /not authoritative/,
+        );
         assert.equal(
           notice.includes("UNINFO"),
           flags.uninfo &&
@@ -252,7 +260,6 @@ try {
       await credit.locator("[data-extraction-disclaimer]").count(),
       anchor === "overview" ? 0 : 1,
     );
-    assert.match(await credit.innerText(), /Consult the cited sources/);
     assert.equal(
       await page.locator("[data-secretariat-methodology]").count(),
       0,
@@ -261,7 +268,7 @@ try {
       await page
         .getByRole("complementary", { name: "Data disclaimer", exact: true })
         .count(),
-      0,
+      1,
     );
     const link = section.locator("[data-methodology-link]");
     assert.equal(

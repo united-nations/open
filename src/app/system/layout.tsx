@@ -9,11 +9,7 @@ export default function SystemLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   if (!isRouteEnabled("/system")) notFound();
   return (
-    <SectionChrome
-      navLabel="UN System financials"
-      items={visibleSystemNav()}
-      showDisclaimer={false}
-    >
+    <SectionChrome navLabel="UN System financials" items={visibleSystemNav()}>
       {children}
       <PanelHosts />
     </SectionChrome>

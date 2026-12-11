@@ -11,7 +11,7 @@ import { withQueryParam } from "@/lib/urlParams";
 
 /**
  * The List view options of every chart: all rows (so that the browser's find
- * sees them), group names as headings, rank and share on each row, and a
+ * sees them), group names as headings, share on each row, and a
  * "Filter this list" field for long lists.
  *
  * With `param`, the filter text is kept in the URL (`?filter=`), so that a
@@ -48,7 +48,7 @@ export function useListOptions(
     () => ({
       pageSize: null,
       headingLevel: 3,
-      rank: true,
+      rank: false,
       share: true,
       filter: {
         value,

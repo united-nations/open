@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { withZoomPath, zoomPathFromSearch } from "@/lib/zoomParam";
 
 /**
@@ -16,6 +16,17 @@ export function useTreemapZoomParam() {
       ? []
       : zoomPathFromSearch(window.location.search),
   );
+  // Search opens a group on the same page by pushing a new `?group=` and
+  // dispatching hashchange; Back and Forward change it too.
+  useEffect(() => {
+    const sync = () => setZoomPath(zoomPathFromSearch(window.location.search));
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, []);
   const onZoomPathChange = useCallback((path: string[]) => {
     setZoomPath(path);
     const next = withZoomPath(window.location.href, path);

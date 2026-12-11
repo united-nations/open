@@ -3,8 +3,6 @@
 import { useCallback, useState } from "react";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
-import { RegionFilter } from "@/components/RegionFilter";
-import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { YearNotice } from "@/components/YearNotice";
@@ -38,8 +36,6 @@ export function CebAssessmentsTreemap() {
   const [view, setView] = useState<"contributors" | "organizations">(
     "contributors",
   );
-  // Contributors view only: the M49 regions of Member States.
-  const [regions, setRegions] = useState<string[]>([]);
   const [showCurrent, setShowCurrent] = useState(true);
   const [showPrior, setShowPrior] = useState(true);
   const measures = assessmentMeasures(year);
@@ -58,12 +54,10 @@ export function CebAssessmentsTreemap() {
         name: contributor.name,
         contributors: [contributor],
       }));
-  const matches = groups
-    .filter(
-      ({ name }) =>
-        organizationView || inRegions(regions, memberStateRegion(name)),
-    )
-    .map((group) => ({ ...group, ...assessmentTotals(group.contributors) }));
+  const matches = groups.map((group) => ({
+    ...group,
+    ...assessmentTotals(group.contributors),
+  }));
   const contributors = matches.flatMap((group) => group.contributors);
   const sourceRows = sourceContributors.flatMap(({ rows }) => rows);
   const coverageNotes = assessmentCoverageNotes(year, sourceRows);
@@ -227,6 +221,7 @@ export function CebAssessmentsTreemap() {
         />
       </div>
       <GroupedTreemap
+        narrowView="chart"
         listOptions={listOptions}
         viewControlPlacement="start"
         rows={[{ key: "assessments", label: "Assessments", leaves }]}
@@ -258,17 +253,6 @@ export function CebAssessmentsTreemap() {
         // fractional assessment outline follows the fill up from the bottom.
         plotClassName={`${BIG_CHART_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}
         totalLabel={measures.assessed.label}
-        controls={
-          organizationView ? undefined : (
-            <RegionFilter
-              options={regionOptions(
-                sourceContributors.map(({ name }) => memberStateRegion(name)),
-              )}
-              selected={regions}
-              onChange={setRegions}
-            />
-          )
-        }
         summaries={[
           {
             key: "assessed",
@@ -335,8 +319,8 @@ export function CebAssessmentsTreemap() {
               : error
                 ? "Assessments could not be loaded."
                 : showPrior
-                  ? "No positive assessments or earlier-year payments in the selected regions."
-                  : "No positive assessments in the selected regions."}
+                  ? "No positive assessments or earlier-year payments."
+                  : "No positive assessments."}
           </div>
         }
       />

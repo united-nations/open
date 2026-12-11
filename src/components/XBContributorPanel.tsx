@@ -370,6 +370,7 @@ export function XBContributorPanel({
             </>
           ) : (
             <GroupedTreemap<never, never, XBContributorRow, never>
+              narrowView="chart"
               listOptions={listOptions}
               viewControlPlacement="start"
               totalLabel="Listed amounts"

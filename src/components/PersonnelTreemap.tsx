@@ -136,6 +136,7 @@ export function PersonnelTreemap({
       id="personnel-organizations"
     >
       <GroupedTreemap<string, string, PersonnelTile>
+        narrowView="chart"
         // Site-wide controls (pilot): Chart / List is a small icon toggle at
         // the very left, then the measures as segmented controls; filters
         // sit one row below.

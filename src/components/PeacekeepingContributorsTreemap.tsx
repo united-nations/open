@@ -1,6 +1,4 @@
 "use client";
-import { RegionFilter } from "@/components/RegionFilter";
-import { inRegions, memberStateRegion, regionOptions } from "@/lib/regions";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
@@ -41,10 +39,6 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const currency = sharedFormatBudget;
 
-function inSelectedRegions(name: string, regions: readonly string[]) {
-  return inRegions(regions, memberStateRegion(name));
-}
-
 export function PeacekeepingContributorsTreemap() {
   const listOptions = useListOptions();
   const years = useYearRanges().peacekeepingContributors;
@@ -52,7 +46,6 @@ export function PeacekeepingContributorsTreemap() {
   const calendarYear = useGlobalYear();
   const year = peacekeepingKey(calendarYear);
   const hasYear = years.years.includes(year);
-  const [regions, setRegions] = useState<string[]>([]);
   const [data, setData] = useState<PeacekeepingContributorsData | null>(null);
   const [loadError, setLoadError] = useState<{
     year: number;
@@ -108,11 +101,9 @@ export function PeacekeepingContributorsTreemap() {
   const positiveContributors = useMemo(
     () =>
       current?.contributors.filter(
-        (contributor) =>
-          contributor.net_assessment > 0 &&
-          inSelectedRegions(contributor.name, regions),
+        (contributor) => contributor.net_assessment > 0,
       ) ?? [],
-    [current, regions],
+    [current],
   );
   const rows = useMemo(
     () => [
@@ -153,14 +144,10 @@ export function PeacekeepingContributorsTreemap() {
     ],
     [open, positiveContributors],
   );
-  const signedContributors = (current?.contributors ?? []).filter((item) =>
-    inSelectedRegions(item.name, regions),
-  );
+  const signedContributors = current?.contributors ?? [];
   // Printed section totals can include an amount that has no Member State
   // row in the source. It counts only in the total of all Member States.
-  const unitemized = regions.length
-    ? []
-    : (current?.meta.verification.unitemized_in_source ?? []);
+  const unitemized = current?.meta.verification.unitemized_in_source ?? [];
   const visibleTotal =
     signedContributors.reduce(
       (sum, contributor) => sum + contributor.net_assessment,
@@ -208,21 +195,9 @@ export function PeacekeepingContributorsTreemap() {
             PeacekeepingContributor,
             never
           >
+            narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"
-            secondaryControls={
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <RegionFilter
-                  options={regionOptions(
-                    current.contributors.map((item) =>
-                      memberStateRegion(item.name),
-                    ),
-                  )}
-                  selected={regions}
-                  onChange={setRegions}
-                />
-              </div>
-            }
             controls={undefined}
             showRowLabels={false}
             selectedId={openName}
@@ -230,9 +205,7 @@ export function PeacekeepingContributorsTreemap() {
             summaries={[
               {
                 key: "visible-total",
-                label: regions.length
-                  ? "Total in selected regions"
-                  : "Displayed total",
+                label: "Displayed total",
                 value: (
                   <Tooltip
                     interactive
@@ -240,13 +213,10 @@ export function PeacekeepingContributorsTreemap() {
                     content={
                       <div className="space-y-2 text-start font-normal">
                         <p>
-                          Calculated sum of signed net assessments
-                          {regions.length
-                            ? " in the selected regions"
-                            : " in this view"}
-                          . Assessment sections are added and credits
-                          subtracted; source pages show the component amounts.
-                          Open a contributor for its specific rows.
+                          Calculated sum of signed net assessments in this view.
+                          Assessment sections are added and credits subtracted;
+                          source pages show the component amounts. Open a
+                          contributor for its specific rows.
                         </p>
                         <SourceReferenceLinks
                           references={signedContributors.flatMap(
@@ -266,7 +236,6 @@ export function PeacekeepingContributorsTreemap() {
                         "contributor-rows",
                         "peacekeeping",
                         current.meta.cycle_year,
-                        regions.join("+"),
                       )}
                       from={`peacekeeping-contributors-${current.meta.cycle_year}.json · contributors[].net_assessment (sum)`}
                       build={() =>
@@ -289,12 +258,10 @@ export function PeacekeepingContributorsTreemap() {
                               references: [],
                             })),
                           ],
-                          !regions.length
-                            ? {
-                                value: current.meta.total_net_assessment,
-                                from: `peacekeeping-contributors-${current.meta.cycle_year}.json · meta.total_net_assessment`,
-                              }
-                            : undefined,
+                          {
+                            value: current.meta.total_net_assessment,
+                            from: `peacekeeping-contributors-${current.meta.cycle_year}.json · meta.total_net_assessment`,
+                          },
                         )
                       }
                     >
@@ -310,7 +277,7 @@ export function PeacekeepingContributorsTreemap() {
             formatAccessibleValue={(value) => currency(value)}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                No contributors in the selected regions.
+                No contributors with a positive net assessment.
               </div>
             }
           />

@@ -199,6 +199,7 @@ export function TrustFundContributorsTreemap() {
       {current && (
         <>
           <GroupedTreemap<ContributorGroup, string, ContributorTile, never>
+            narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"
             secondaryControls={

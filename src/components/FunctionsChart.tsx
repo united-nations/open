@@ -91,6 +91,7 @@ export function FunctionsChart() {
         </p>
       )}
       <GroupedTreemap
+        narrowView="chart"
         listOptions={listOptions}
         viewControlPlacement="start"
         className="[&>div:first-child]:flex [&>div:first-child]:min-h-24 [&>div:first-child]:items-end [&>div:first-child>div]:w-full [&>div:nth-child(2)]:flow-root"

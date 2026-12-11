@@ -43,6 +43,7 @@ export function OchaFundsTreemap({
     .filter((fund) => fundType === "all" || fund.type === fundType);
   return (
     <GroupedTreemap
+      narrowView="chart"
       listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"
       controlsClassName="self-start"

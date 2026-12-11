@@ -2491,6 +2491,8 @@ export function BudgetTreemap({
             SharedBudgetLeafData,
             BudgetFundingSource
           >
+            narrowView="chart"
+            listSegments
             listOptions={listOptions}
             otherRows={isTrustFund ? "list" : undefined}
             footer={

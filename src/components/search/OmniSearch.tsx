@@ -9,6 +9,7 @@ import {
   FileText,
   Flag,
   Globe2,
+  LayoutGrid,
   HandCoins,
   Landmark,
   Layers,
@@ -82,6 +83,7 @@ const ICONS: Record<SearchType, LucideIcon> = {
   function: Layers,
   contributor: HandCoins,
   country: Globe2,
+  group: LayoutGrid,
   page: FileText,
   question: CircleHelp,
 };

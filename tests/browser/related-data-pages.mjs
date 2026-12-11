@@ -107,8 +107,8 @@ try {
       await page
         .getByRole("complementary", { name: "Data disclaimer", exact: true })
         .count(),
-      0,
-      "Notice is merged into About the data",
+      1,
+      "One disclaimer box at the bottom of each data page",
     );
     assert.ok(
       await related.evaluate((node) => {

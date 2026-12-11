@@ -20,6 +20,7 @@ export const SEARCH_TYPES = {
   function: "Functions",
   contributor: "Other contributors",
   country: "Other countries and areas",
+  group: "Chart groups",
   page: "Pages",
   question: "Questions",
 } as const;
@@ -90,8 +91,13 @@ export interface SearchIndex {
 
 export function toLinkTarget(target: IndexTarget): LinkTarget {
   if (target[0] === "page") {
-    const [path, anchor] = target[1].split("#");
-    return anchor ? { page: path, anchor } : { page: path };
+    const [pathAndQuery, anchor] = target[1].split("#");
+    const [path, query] = pathAndQuery.split("?");
+    return {
+      page: path,
+      ...(query ? { query } : {}),
+      ...(anchor ? { anchor } : {}),
+    };
   }
   const [drawer, value] = target;
   return { drawer, value };
