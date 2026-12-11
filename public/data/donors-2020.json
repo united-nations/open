@@ -12697,9 +12697,9 @@
   },
   "European Union": {
     "status": "organization",
-    "category": "Other - European Union",
+    "category": "EU and European Commission",
     "categories": [
-      "Other - European Union"
+      "EU and European Commission"
     ],
     "record_kind": "reported_named",
     "is_other": false,
@@ -12817,7 +12817,7 @@
       }
     },
     "categoryContributions": {
-      "Other - European Union": {
+      "EU and European Commission": {
         "CTBTO": {
           "Voluntary earmarked": 1898010.0
         },
@@ -30241,7 +30241,7 @@
     "categories": [
       "Academic, Training and Research",
       "NGOs",
-      "Other - Other Contributor",
+      "Other contributors",
       "Private Sector"
     ],
     "record_kind": "reported_aggregate",
@@ -30336,7 +30336,7 @@
           "Assessed": 450919.59
         }
       },
-      "Other - Other Contributor": {
+      "Other contributors": {
         "UN-Habitat": {
           "Voluntary earmarked": -18049.699999999983
         },

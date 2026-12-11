@@ -54,7 +54,7 @@ class PrivateDonorTests(unittest.TestCase):
         with patch.object(revenue, "load", side_effect=lambda name: sources[name].copy()), patch.object(pd.DataFrame, "to_csv"):
             fused = revenue.fuse_revenue()
         self.assertAlmostEqual(fused.amount.sum(), 100)
-        self.assertEqual(fused.loc[fused.donor_name == "Other Private Sector", "amount"].sum(), 35)
+        self.assertEqual(fused.loc[fused.donor_name == "Private Sector (not itemized)", "amount"].sum(), 35)
         self.assertEqual(fused.loc[fused.donor_name == "Unattributed", "amount"].sum(), 12)
         fused["rev_cat"] = fused.rev_type.map(export.rev_category)
         with tempfile.TemporaryDirectory() as directory:
@@ -75,9 +75,9 @@ class PrivateDonorTests(unittest.TestCase):
             with self.subTest(category=category):
                 self.assertEqual(reported["categoryContributions"][category]["UNDP"]["Voluntary earmarked"], amount)
                 self.assertEqual(trends["categoryContributors"][category][PRIVATE_DONOR_LABEL][0]["total"], amount)
-        self.assertEqual(donors["Other Private Sector"]["record_kind"], "calculated_balance")
-        self.assertTrue(donors["Other Private Sector"]["is_other"])
-        self.assertEqual(donors["Other Private Sector"]["total"], 35)
+        self.assertEqual(donors["Private Sector (not itemized)"]["record_kind"], "calculated_balance")
+        self.assertTrue(donors["Private Sector (not itemized)"]["is_other"])
+        self.assertEqual(donors["Private Sector (not itemized)"]["total"], 35)
         for category, amount in [("Private Sector", 70), ("NGOs", 10), ("Foundations", 5)]:
             self.assertEqual(trends["aggregates"][f"cat:{category}"][0]["total"], amount)
 

@@ -22,7 +22,7 @@ class ContributorTrendsTests(unittest.TestCase):
             (2024, "Example", "Government", 70, False),
             (2024, "Other Government", "Government", 30, True),
             (2024, "Foundation", "Foundations", 10, False),
-            (2024, "Other Foundations", "Foundations", 20, True),
+            (2024, "Foundations (not itemized)", "Foundations", 20, True),
             (2024, "Unattributed", "Unattributed", -5, True),
             # A classification in one year must not determine every year's group.
             (2025, "Example", "Foundations", 15, False),
@@ -43,7 +43,7 @@ class ContributorTrendsTests(unittest.TestCase):
         self.assertEqual(data["aggregates"]["gov"][1]["total"], 0)
         self.assertEqual(data["aggregates"]["non-gov"][1]["total"], 15)
         self.assertIn("Other Government", data["meta"]["governmentContributors"])
-        self.assertIn("Other Foundations", data["meta"]["nonGovCategories"]["Foundations"])
+        self.assertIn("Foundations (not itemized)", data["meta"]["nonGovCategories"]["Foundations"])
         self.assertEqual(data["contributors"]["Unattributed"][0]["total"], -5)
 
     def test_published_groups_reconcile_to_treemap_in_every_year(self):

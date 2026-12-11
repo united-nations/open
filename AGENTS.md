@@ -51,7 +51,7 @@ The portal combines **five non-equivalent financial datasets** — they use diff
 The [CEB methodology guide](docs/methodology/ceb.md) documents the source notes, processing and checks.
 
 - Use the current CEB release for all available historical years. View years come from validated source coverage and `manifest.json`, not hardcoded limits.
-- `revenue.csv` supplies entity/year/main-financing-type controls. Reported donor detail and category totals produce signed **Other {category}** and **Unattributed** reconciliation balances.
+- `revenue.csv` supplies entity/year/main-financing-type controls. Reported donor detail and category totals produce signed **{category} (not itemized)** and **Unattributed** reconciliation balances.
 - Preserve explicit source contributor categories. Do not infer or override categories from donor names. One contributor may span several categories; the export must preserve those observation-level amounts.
 - Historical R05/R07–R12 financing codes are displayed in a fifth contributor financing category, **Other financing instruments**, shown in gray with controls only where present. In affected organization-years, the remaining unattributed contributor balance also has unresolved financing. Reported organization-level financing controls remain the original four CEB types; contributor amounts remain additive without guessed allocations.
 - System expenses are CEB-only. Do not substitute Secretariat sub-entities or add Secretariat-assessed amounts to CEB totals.

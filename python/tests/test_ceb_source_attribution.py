@@ -58,7 +58,7 @@ class SourceAttributionTests(unittest.TestCase):
         self.assertEqual(frame.loc[frame.donor_name == "Germany", "amount"].sum(), 40)
         self.assertEqual(frame.loc[frame.donor_name == "European Union", "amount"].sum(), 30)
         self.assertNotIn("Department-only Foundation", set(frame.donor_name))
-        self.assertEqual(frame.loc[frame.donor_name == "Other Other - European Union", "amount"].sum(), 30)
+        self.assertEqual(frame.loc[frame.donor_name == "EU and European Commission (not itemized)", "amount"].sum(), 30)
 
     def test_whole_categories_use_source_names_but_real_breakdowns_keep_balances(self):
         controls = pd.DataFrame([
@@ -96,12 +96,12 @@ class SourceAttributionTests(unittest.TestCase):
             frame = fusion.fuse_revenue()
         self.assertEqual(frame.amount.sum(), 265)
         totals = frame[frame.source_file == "revenue_contrib_type.csv"]
-        self.assertEqual(set(totals.donor_name), {"No contributor", "NGOs", "Public Private Partnership"})
+        self.assertEqual(set(totals.donor_name), {"Revenue from activities (not from contributors)", "NGOs", "Public Private Partnership"})
         self.assertTrue((totals.record_kind == "reported_aggregate").all())
         self.assertFalse(totals.is_other.any())
-        self.assertEqual(totals.loc[totals.donor_name == "No contributor", "amount"].tolist(), [25, -10])
+        self.assertEqual(totals.loc[totals.donor_name == "Revenue from activities (not from contributors)", "amount"].tolist(), [25, -10])
         self.assertEqual(totals.loc[totals.donor_name == "Public Private Partnership", "amount"].iloc[0], 0)
-        balances = frame[frame.donor_name == "Other Foundations"]
+        balances = frame[frame.donor_name == "Foundations (not itemized)"]
         self.assertEqual(set(balances.rev_type), {"R02", "R03"})
         self.assertEqual(balances.amount.sum(), 150)
         self.assertTrue((balances.record_kind == "calculated_balance").all())
@@ -116,9 +116,9 @@ class SourceAttributionTests(unittest.TestCase):
             donors = json.loads((out / "donors-2024.json").read_text())
             entities = json.loads((out / "entity-revenue-2024.json").read_text())
             trends = json.loads((out / "contributor-trends.json").read_text())
-        self.assertNotIn("Other No contributor", donors)
-        self.assertEqual(donors["No contributor"]["record_kind"], "reported_aggregate")
-        self.assertEqual(donors["No contributor"]["contributions"]["UNICEF"]["Other"], -10)
+        self.assertNotIn("Revenue from activities (not from contributors) (not itemized)", donors)
+        self.assertEqual(donors["Revenue from activities (not from contributors)"]["record_kind"], "reported_aggregate")
+        self.assertEqual(donors["Revenue from activities (not from contributors)"]["contributions"]["UNICEF"]["Other"], -10)
         self.assertEqual(entities["UNICEF"]["total"], 90)
         self.assertEqual(trends["categoryContributors"]["NGOs"]["NGOs"][0]["total"], 100)
 

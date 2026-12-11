@@ -36,7 +36,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 9869271.0,
         "record_kind": "reported_aggregate",
         "Other": 9869271.0,
@@ -1620,7 +1620,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 81461822.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 81461822.0,
@@ -1637,7 +1637,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 70331310.0,
         "record_kind": "calculated_balance",
         "Other": 92.0,
@@ -1697,7 +1697,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 46201317.0,
         "record_kind": "calculated_balance",
         "Other": 2787104.0,
@@ -2112,7 +2112,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Other - Other Contributor",
+        "donor": "Other contributors (not itemized)",
         "total": 2756952.0,
         "record_kind": "calculated_balance",
         "Other": 2748749.0,
@@ -2196,7 +2196,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Academic, Training and Research",
+        "donor": "Academic, Training and Research (not itemized)",
         "total": 2232694.0,
         "record_kind": "calculated_balance",
         "Other": 3487.0,
@@ -2227,7 +2227,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 1998377.0,
         "record_kind": "calculated_balance",
         "Other": 79.0,
@@ -2524,7 +2524,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 822256.0,
         "record_kind": "calculated_balance",
         "Other": 691570.0,
@@ -2652,7 +2652,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Others",
+        "donor": "Multilateral - Other institutions (not itemized)",
         "total": 586061.0,
         "record_kind": "calculated_balance",
         "Other": 2055.0,
@@ -2682,7 +2682,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 531818.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 531818.0,
@@ -3811,7 +3811,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 33780768.04,
         "record_kind": "reported_aggregate",
         "Other": 33780768.04,
@@ -4322,7 +4322,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 627081.02,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 627081.02,
@@ -5420,7 +5420,7 @@
     ]
   },
   "IARC": {
-    "total": 53712870.16,
+    "total": 53712870.15999999,
     "year": 2023,
     "by_type": {
       "Assessed": 26703390.68,
@@ -5473,7 +5473,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 2654778.029999999,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 2654778.029999999,
@@ -5498,7 +5498,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 1865837.96,
         "record_kind": "reported_aggregate",
         "Other": 1865837.96,
@@ -5723,7 +5723,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 147527.19,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 147527.19,
@@ -5731,7 +5731,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 26359.60000000001,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 26359.60000000001,
@@ -5750,7 +5750,7 @@
     ]
   },
   "ICAO": {
-    "total": 248511003.79000002,
+    "total": 248511003.79,
     "year": 2023,
     "by_type": {
       "Assessed": 86954372.25,
@@ -5798,7 +5798,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 14164388.93,
         "record_kind": "reported_aggregate",
         "Other": 14164388.93,
@@ -5816,7 +5816,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 10907920.39,
         "record_kind": "calculated_balance",
         "Other": 10632285.06,
@@ -5835,7 +5835,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 7750018.970000001,
         "record_kind": "reported_aggregate",
         "Other": 82315.4,
@@ -7541,7 +7541,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 24717.209999999992,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 24717.209999999992,
@@ -7750,7 +7750,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 2799042.18,
         "record_kind": "reported_aggregate",
         "Other": 2799042.18,
@@ -8080,7 +8080,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 83299.66,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 83299.66,
@@ -8691,7 +8691,7 @@
     },
     "by_donor": [
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 213335000.0,
         "record_kind": "reported_aggregate",
         "Other": 213335000.0,
@@ -8725,7 +8725,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 45895000.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 45895000.0,
@@ -9048,7 +9048,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 583000.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 583000.0,
@@ -9080,7 +9080,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 292012.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 292012.0,
@@ -9350,7 +9350,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 68559235.0,
         "record_kind": "reported_aggregate",
         "Other": 68559235.0,
@@ -9396,7 +9396,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 39553223.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 39553223.0,
@@ -9412,7 +9412,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 33977510.0,
         "record_kind": "reported_aggregate",
         "Other": 13602700.0,
@@ -9611,7 +9611,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 4827013.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 4827013.0,
@@ -9706,7 +9706,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 2893152.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 2893152.0,
@@ -9731,7 +9731,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 2636599.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 2636599.0,
@@ -9806,7 +9806,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 1894846.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 1894846.0,
@@ -11061,7 +11061,7 @@
     },
     "by_donor": [
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 25508010.22,
         "record_kind": "reported_aggregate",
         "Other": 25508010.22,
@@ -12632,7 +12632,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 60019672.0,
         "record_kind": "reported_aggregate",
         "Other": 60019672.0,
@@ -12843,7 +12843,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 9051121.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 9051121.0,
@@ -12851,7 +12851,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 8361866.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 8361866.0,
@@ -12921,7 +12921,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 3046652.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 3046652.0,
@@ -13272,7 +13272,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 114076.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 114076.0,
@@ -14208,7 +14208,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": -25421001.0,
         "record_kind": "reported_aggregate",
         "Other": 192767885.0,
@@ -14256,7 +14256,7 @@
     },
     "by_donor": [
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 2903541.0,
         "record_kind": "reported_aggregate",
         "Other": 2903541.0,
@@ -15675,7 +15675,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 5853967.0,
         "record_kind": "reported_aggregate",
         "Other": 5853967.0,
@@ -15933,7 +15933,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": -534.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": -534.0,
@@ -15994,7 +15994,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 1164994.45,
         "record_kind": "reported_aggregate",
         "Other": 1164994.45,
@@ -18962,7 +18962,7 @@
     ]
   },
   "OPCW": {
-    "total": 83296266.37,
+    "total": 83296266.36999999,
     "year": 2023,
     "by_type": {
       "Assessed": 68366260.82,
@@ -19220,7 +19220,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 451319.64,
         "record_kind": "reported_aggregate",
         "Other": 451319.64,
@@ -20578,7 +20578,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": -8755189.79,
         "record_kind": "reported_aggregate",
         "Assessed": -9199404.0,
@@ -20647,7 +20647,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 61281000.0,
         "record_kind": "reported_aggregate",
         "Other": 61281000.0,
@@ -20825,7 +20825,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 7062749.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 7062749.0,
@@ -20833,7 +20833,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 4432335.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 4432335.0,
@@ -20919,7 +20919,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 1092792.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 1092792.0,
@@ -20962,7 +20962,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 397559.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 397559.0,
@@ -21021,7 +21021,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 258269.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 258269.0,
@@ -21151,7 +21151,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 63804.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 63804.0,
@@ -21402,7 +21402,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 70270147.0,
         "record_kind": "reported_aggregate",
         "Other": 70270147.0,
@@ -21576,7 +21576,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 20012907.0,
         "record_kind": "reported_aggregate",
         "Other": 18406447.0,
@@ -22006,7 +22006,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 982304.0,
         "record_kind": "reported_aggregate",
         "Other": 982304.0,
@@ -22699,7 +22699,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 23325.0,
         "record_kind": "calculated_balance",
         "Other": 23325.0,
@@ -22990,7 +22990,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 922937825.0,
         "record_kind": "reported_aggregate",
         "Other": 922937825.0,
@@ -23020,7 +23020,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 418184302.0,
         "record_kind": "calculated_balance",
         "Other": 106940614.0,
@@ -23215,7 +23215,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 68107063.0,
         "record_kind": "calculated_balance",
         "Other": 1790505.0,
@@ -23245,7 +23245,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 60370371.0,
         "record_kind": "reported_aggregate",
         "Assessed": 60334064.0,
@@ -23820,7 +23820,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 2673678.0,
         "record_kind": "calculated_balance",
         "Other": 1054379.0,
@@ -23829,7 +23829,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 2605104.0,
         "record_kind": "reported_aggregate",
         "Other": 189726.0,
@@ -23957,7 +23957,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 1848144.0,
         "record_kind": "calculated_balance",
         "Other": 261345.0,
@@ -25124,7 +25124,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 5400.0,
         "record_kind": "calculated_balance",
         "Other": 5400.0,
@@ -25176,7 +25176,7 @@
     ]
   },
   "UN Tourism": {
-    "total": 31758035.519999996,
+    "total": 31758035.52,
     "year": 2023,
     "by_type": {
       "Assessed": 15830771.37,
@@ -25195,7 +25195,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 4253486.13,
         "record_kind": "reported_aggregate",
         "Other": 4253486.13,
@@ -25222,7 +25222,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 761734.2299999999,
         "record_kind": "calculated_balance",
         "Assessed": 399820.7599999999,
@@ -25289,7 +25289,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 396597.12,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 396597.12,
@@ -25542,7 +25542,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 153066.6,
         "record_kind": "reported_aggregate",
         "Assessed": 1387.35,
@@ -26612,7 +26612,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 24113.190000000002,
         "record_kind": "reported_aggregate",
         "Assessed": 5549.38,
@@ -26834,7 +26834,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 23609128.0,
         "record_kind": "reported_aggregate",
         "Other": 23609128.0,
@@ -26914,7 +26914,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 11976392.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 11976392.0,
@@ -26967,7 +26967,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 4868978.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 4868978.0,
@@ -27153,7 +27153,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 139507.0,
         "record_kind": "reported_aggregate",
         "Other": 139507.0,
@@ -27569,7 +27569,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": -496506.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": -496506.0,
@@ -27605,7 +27605,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 25581883.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 25581883.0,
@@ -27613,7 +27613,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 23210907.0,
         "record_kind": "reported_aggregate",
         "Other": 23210907.0,
@@ -27638,7 +27638,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 15760330.0,
         "record_kind": "reported_aggregate",
         "Other": 13190173.0,
@@ -27725,7 +27725,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 2956879.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 2956879.0,
@@ -27757,7 +27757,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 1981444.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 1981444.0,
@@ -27815,7 +27815,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 918342.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 918342.0,
@@ -28011,7 +28011,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 90294.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 90294.0,
@@ -28331,7 +28331,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 8125204.0,
         "record_kind": "reported_aggregate",
         "Other": 8125204.0,
@@ -28466,7 +28466,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 691300.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 194770.0,
@@ -28571,7 +28571,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 22312.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 22312.0,
@@ -28616,7 +28616,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 2446842.0,
         "record_kind": "reported_aggregate",
         "Other": 2446842.0,
@@ -30247,7 +30247,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 9807856.0,
         "record_kind": "reported_aggregate",
         "Other": 9807856.0,
@@ -30311,7 +30311,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 1123038.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 1123038.0,
@@ -30368,7 +30368,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 161247.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 161247.0,
@@ -30457,7 +30457,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": -838368.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": -838368.0,
@@ -30465,7 +30465,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": -3306425.0,
         "record_kind": "reported_aggregate",
         "Other": -3306425.0,
@@ -30502,7 +30502,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 452501946.0,
         "record_kind": "reported_aggregate",
         "Other": 452501946.0,
@@ -30606,7 +30606,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 92835083.0,
         "record_kind": "calculated_balance",
         "Other": 48942847.0,
@@ -30656,7 +30656,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 77360195.0,
         "record_kind": "calculated_balance",
         "Other": 13057164.0,
@@ -30741,7 +30741,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 48131333.0,
         "record_kind": "calculated_balance",
         "Other": 2928735.0,
@@ -30829,7 +30829,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 29548208.0,
         "record_kind": "calculated_balance",
         "Other": 1128941.0,
@@ -31080,7 +31080,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 8856873.0,
         "record_kind": "reported_aggregate",
         "Other": 175401.0,
@@ -31313,7 +31313,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 3242399.0,
         "record_kind": "calculated_balance",
         "Other": 726488.0,
@@ -32313,7 +32313,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": -165678243.0,
         "record_kind": "reported_aggregate",
         "Other": -189281001.0,
@@ -32353,7 +32353,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 96387312.0,
         "record_kind": "reported_aggregate",
         "Other": 96387312.0,
@@ -32644,7 +32644,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 2453838.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 2453838.0,
@@ -33087,7 +33087,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 144067.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 144067.0,
@@ -33164,7 +33164,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 125873.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 125873.0,
@@ -33360,7 +33360,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 48323.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 48323.0,
@@ -34282,7 +34282,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": -125694.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": -125694.0,
@@ -34302,7 +34302,7 @@
     },
     "by_donor": [
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 115819935.0,
         "record_kind": "reported_aggregate",
         "Other": 115705423.0,
@@ -34320,7 +34320,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 56757480.0,
         "record_kind": "reported_aggregate",
         "Other": 56757480.0,
@@ -34439,7 +34439,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 18415976.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 18415976.0,
@@ -34524,7 +34524,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 7363837.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 7363837.0,
@@ -34737,7 +34737,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 1426596.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 1426596.0,
@@ -34944,7 +34944,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 642040.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 642040.0,
@@ -36175,7 +36175,7 @@
     },
     "by_donor": [
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 14042721.0,
         "record_kind": "reported_aggregate",
         "Other": 13846744.0,
@@ -36203,7 +36203,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 9893746.0,
         "record_kind": "reported_aggregate",
         "Other": 9893746.0,
@@ -36472,7 +36472,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 229592.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 229592.0,
@@ -37847,7 +37847,7 @@
     },
     "by_donor": [
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 217389310.0,
         "record_kind": "reported_aggregate",
         "Other": 217389310.0,
@@ -37942,7 +37942,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 52635267.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 52635267.0,
@@ -37977,7 +37977,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 32135875.0,
         "record_kind": "calculated_balance",
         "Other": 441008.0,
@@ -38081,7 +38081,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 9205594.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 9205594.0,
@@ -38139,7 +38139,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 5733998.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 5733998.0,
@@ -38147,7 +38147,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 5566562.0,
         "record_kind": "reported_aggregate",
         "Other": 640904.0,
@@ -38890,7 +38890,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 93911806.0,
         "record_kind": "reported_aggregate",
         "Other": 93911806.0,
@@ -38907,7 +38907,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 81894301.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 81748888.0,
@@ -38925,7 +38925,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 59824503.0,
         "record_kind": "calculated_balance",
         "Assessed": 49592477.0,
@@ -39019,7 +39019,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 29032893.0,
         "record_kind": "reported_aggregate",
         "Other": 28970017.0,
@@ -39475,7 +39475,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 21036.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 21036.0,
@@ -39527,7 +39527,7 @@
     },
     "by_donor": [
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 2086432900.0,
         "record_kind": "calculated_balance",
         "Other": 45048910.0,
@@ -39582,7 +39582,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 311633036.0,
         "record_kind": "reported_aggregate",
         "Other": 311633036.0,
@@ -39590,7 +39590,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 309170659.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 309170659.0,
@@ -39650,7 +39650,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 141688606.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 141688606.0,
@@ -39684,7 +39684,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 95927454.0,
         "record_kind": "calculated_balance",
         "Other": 24239796.0,
@@ -39694,7 +39694,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 95870372.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 95870372.0,
@@ -39737,7 +39737,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 58012985.0,
         "record_kind": "reported_aggregate",
         "Other": 56580305.0,
@@ -40904,7 +40904,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 1145000.0,
         "record_kind": "reported_aggregate",
         "Other": 1145000.0,
@@ -40945,7 +40945,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 200000.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 200000.0,
@@ -41006,7 +41006,7 @@
     ]
   },
   "UNIDO": {
-    "total": 372890781.37,
+    "total": 372890781.36999995,
     "year": 2023,
     "by_type": {
       "Assessed": 78721554.94,
@@ -41015,7 +41015,7 @@
     },
     "by_donor": [
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 54078380.69,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 54078380.69,
@@ -41093,7 +41093,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 8588192.01,
         "record_kind": "reported_aggregate",
         "Other": 8588192.01,
@@ -41212,7 +41212,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 1880584.91,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 1880584.91,
@@ -42571,7 +42571,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 35671000.0,
         "record_kind": "reported_aggregate",
         "Other": 35671000.0,
@@ -42644,7 +42644,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 125000.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 125000.0,
@@ -42670,7 +42670,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 8361664.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 8361664.0,
@@ -42711,7 +42711,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 1879232.0,
         "record_kind": "calculated_balance",
         "Other": 39658.0,
@@ -42760,7 +42760,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 649385.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 649385.0,
@@ -43059,7 +43059,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": -7275.0,
         "record_kind": "reported_aggregate",
         "Other": -7275.0,
@@ -43105,7 +43105,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 54623000.0,
         "record_kind": "calculated_balance",
         "Assessed": 34657000.0,
@@ -43124,7 +43124,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 48095000.0,
         "record_kind": "reported_aggregate",
         "Other": 48095000.0,
@@ -43345,7 +43345,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 503000.0,
         "record_kind": "reported_aggregate",
         "Other": 6000.0,
@@ -43492,7 +43492,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 156000.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 156000.0,
@@ -43998,7 +43998,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 274044176.0,
         "record_kind": "calculated_balance",
         "Other": 274044176.0,
@@ -44014,7 +44014,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 63125874.0,
         "record_kind": "reported_aggregate",
         "Other": 63125874.0,
@@ -44054,7 +44054,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 35208050.0,
         "record_kind": "calculated_balance",
         "Other": 35208050.0,
@@ -44070,7 +44070,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 30923365.0,
         "record_kind": "reported_aggregate",
         "Other": 30923365.0,
@@ -44078,7 +44078,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 25206754.0,
         "record_kind": "calculated_balance",
         "Other": 25206754.0,
@@ -44118,7 +44118,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 10307946.0,
         "record_kind": "reported_aggregate",
         "Other": 10307946.0,
@@ -44190,7 +44190,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 5795876.0,
         "record_kind": "calculated_balance",
         "Other": 5795876.0,
@@ -44954,7 +44954,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 42911792.0,
         "record_kind": "calculated_balance",
         "Assessed": 38091908.0,
@@ -44973,7 +44973,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 40263483.0,
         "record_kind": "reported_aggregate",
         "Other": 40263483.0,
@@ -45300,7 +45300,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 1137836.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 1137836.0,
@@ -45334,7 +45334,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 1000809.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 1000809.0,
@@ -45478,7 +45478,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 114150.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 114150.0,
@@ -45614,7 +45614,7 @@
     },
     "by_donor": [
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 15285200.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 14777202.0,
@@ -45640,7 +45640,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 1029548.0,
         "record_kind": "reported_aggregate",
         "Other": 1029548.0,
@@ -45665,7 +45665,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 377988.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 377988.0,
@@ -45756,7 +45756,7 @@
     },
     "by_donor": [
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 59787354.0,
         "record_kind": "reported_aggregate",
         "Other": 59787354.0,
@@ -45782,7 +45782,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 7524771.0,
         "record_kind": "calculated_balance",
         "Other": 1729404.0,
@@ -45881,7 +45881,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 647623.0,
         "record_kind": "calculated_balance",
         "Other": 633905.0,
@@ -45979,7 +45979,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 38250.0,
         "record_kind": "calculated_balance",
         "Other": 38250.0,
@@ -45995,7 +45995,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 30015.0,
         "record_kind": "reported_aggregate",
         "Other": 30015.0,
@@ -46029,7 +46029,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 12000.0,
         "record_kind": "reported_aggregate",
         "Other": 12000.0,
@@ -46064,7 +46064,7 @@
     },
     "by_donor": [
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 11803488.0,
         "record_kind": "reported_aggregate",
         "Other": 863515.0,
@@ -46135,7 +46135,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 1818366.0,
         "record_kind": "reported_aggregate",
         "Other": 1818366.0,
@@ -46206,7 +46206,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 332986.0,
         "record_kind": "reported_aggregate",
         "Other": 332986.0,
@@ -46332,7 +46332,7 @@
     },
     "by_donor": [
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 71333308.98,
         "record_kind": "reported_aggregate",
         "Other": 30070583.23,
@@ -47958,7 +47958,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 304433762.0,
         "record_kind": "reported_aggregate",
         "Other": 304433762.0,
@@ -48009,7 +48009,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 177258319.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 162461911.0,
@@ -48036,7 +48036,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN organizations excluding pooled funds",
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
         "total": 130010046.0,
         "record_kind": "calculated_balance",
         "Other": 33122819.0,
@@ -48140,7 +48140,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 45173305.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 45017518.0,
@@ -48182,7 +48182,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 37112979.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 37112979.0,
@@ -48420,7 +48420,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 3930357.0,
         "record_kind": "calculated_balance",
         "Other": 208372.0,
@@ -48437,7 +48437,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 3594767.0,
         "record_kind": "reported_aggregate",
         "Other": 3094767.0,
@@ -48446,7 +48446,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 3568293.0,
         "record_kind": "reported_aggregate",
         "Other": 772808.0,
@@ -49036,7 +49036,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Private Sector",
+        "donor": "Private Sector (not itemized)",
         "total": 115683737.0,
         "record_kind": "calculated_balance",
         "Other": 29932568.0,
@@ -49045,7 +49045,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Foundations",
+        "donor": "Foundations (not itemized)",
         "total": 111905542.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 111905542.0,
@@ -49294,7 +49294,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Multilateral - Others",
+        "donor": "Multilateral - Other institutions",
         "total": 12160049.0,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 12160049.0,
@@ -49373,7 +49373,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 7462046.0,
         "record_kind": "reported_aggregate",
         "Other": 7462046.0,
@@ -49417,7 +49417,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - UN Inter-agency pooled funds",
+        "donor": "Multilateral - UN Inter-agency pooled funds (not itemized)",
         "total": 5913023.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 5913023.0,
@@ -49675,7 +49675,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - Global vertical funds",
+        "donor": "Multilateral - Global vertical funds (not itemized)",
         "total": 1030241.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 1030241.0,
@@ -49772,7 +49772,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 584226.0,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 584226.0,
@@ -50840,7 +50840,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": -63488679.0,
         "record_kind": "reported_aggregate",
         "Assessed": -5448713.0,
@@ -50861,7 +50861,7 @@
     },
     "by_donor": [
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 552776521.0,
         "record_kind": "reported_aggregate",
         "Other": 552776521.0,
@@ -52641,7 +52641,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 1003592.81,
         "record_kind": "reported_aggregate",
         "Other": 1003592.81,
@@ -52806,7 +52806,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 302592.81,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 302592.81,
@@ -53162,7 +53162,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other Multilateral - International Financial Institutions",
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
         "total": 40319.76000000071,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": 40319.76000000071,
@@ -54112,7 +54112,7 @@
     ]
   },
   "WTO": {
-    "total": 264332513.75,
+    "total": 264332513.75000003,
     "year": 2023,
     "by_type": {
       "Assessed": 234904371.23,
@@ -54336,7 +54336,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "No contributor",
+        "donor": "Revenue from activities (not from contributors)",
         "total": 3483511.38,
         "record_kind": "reported_aggregate",
         "Other": 3483511.38,
@@ -55648,7 +55648,7 @@
         "financingIncomplete": false
       },
       {
-        "donor": "Other - Other Contributor",
+        "donor": "Other contributors",
         "total": 91.02,
         "record_kind": "reported_aggregate",
         "Voluntary earmarked": 91.02,

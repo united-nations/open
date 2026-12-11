@@ -26,7 +26,7 @@ ENTITY_MAPPING = {
     "UNROD": "UNRoD",
 }
 
-# Reported generic donor bucket; distinct from calculated Other Private Sector.
+# Reported generic donor bucket; distinct from calculated "Private Sector (not itemized)".
 PRIVATE_DONOR_LABEL = "Private Donors / Private Sector"
 
 # UN/CEB terminology, shared by donor identities and geographic labels.

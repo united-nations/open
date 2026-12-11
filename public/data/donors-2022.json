@@ -12659,6 +12659,32 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
+  "EU and European Commission (not itemized)": {
+    "status": "organization",
+    "category": "EU and European Commission",
+    "categories": [
+      "EU and European Commission"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "UN Secretariat": {
+        "Voluntary earmarked": 86371970.0
+      }
+    },
+    "categoryContributions": {
+      "EU and European Commission": {
+        "UN Secretariat": {
+          "Voluntary earmarked": 86371970.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 86371970.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
   "Ecuador": {
     "status": "member",
     "category": "Government",
@@ -14419,9 +14445,9 @@
   },
   "European Union": {
     "status": "organization",
-    "category": "Other - European Union",
+    "category": "EU and European Commission",
     "categories": [
-      "Other - European Union"
+      "EU and European Commission"
     ],
     "record_kind": "reported_named",
     "is_other": false,
@@ -14561,7 +14587,7 @@
       }
     },
     "categoryContributions": {
-      "Other - European Union": {
+      "EU and European Commission": {
         "CTBTO": {
           "Voluntary earmarked": 1285086.0
         },
@@ -15444,6 +15470,134 @@
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
     "total": 72295255.48,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
+  "Foundations (not itemized)": {
+    "status": "organization",
+    "category": "Foundations",
+    "categories": [
+      "Foundations"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "FAO": {
+        "Voluntary earmarked": 7686130.0
+      },
+      "IARC": {
+        "Voluntary earmarked": 3242709.28
+      },
+      "IFAD": {
+        "Voluntary earmarked": 784000.0
+      },
+      "ILO": {
+        "Voluntary earmarked": 2537804.0
+      },
+      "PAHO": {
+        "Voluntary earmarked": 4467411.0
+      },
+      "UN Women": {
+        "Voluntary earmarked": 14909226.0
+      },
+      "UN-Habitat": {
+        "Voluntary earmarked": 9191541.0,
+        "Other": 2303.0
+      },
+      "UNAIDS": {
+        "Voluntary earmarked": 86750.0
+      },
+      "UNCDF": {
+        "Voluntary earmarked": 2043453.0
+      },
+      "UNDP": {
+        "Voluntary un-earmarked": -1981.0,
+        "Voluntary earmarked": 23221287.0,
+        "Other": 822313.0
+      },
+      "UNESCO": {
+        "Voluntary earmarked": 22426515.0
+      },
+      "UNFPA": {
+        "Voluntary earmarked": 9378795.0
+      },
+      "UNHCR": {
+        "Voluntary un-earmarked": 192483937.0,
+        "Voluntary earmarked": 420490858.0
+      },
+      "UNOPS": {
+        "Other": 4389697.0
+      },
+      "WFP": {
+        "Voluntary un-earmarked": 283237.0,
+        "Voluntary earmarked": 265101447.0
+      },
+      "WHO": {
+        "Voluntary earmarked": 54573351.0,
+        "Other": 11513.0
+      }
+    },
+    "categoryContributions": {
+      "Foundations": {
+        "FAO": {
+          "Voluntary earmarked": 7686130.0
+        },
+        "IARC": {
+          "Voluntary earmarked": 3242709.28
+        },
+        "IFAD": {
+          "Voluntary earmarked": 784000.0
+        },
+        "ILO": {
+          "Voluntary earmarked": 2537804.0
+        },
+        "PAHO": {
+          "Voluntary earmarked": 4467411.0
+        },
+        "UN Women": {
+          "Voluntary earmarked": 14909226.0
+        },
+        "UN-Habitat": {
+          "Voluntary earmarked": 9191541.0,
+          "Other": 2303.0
+        },
+        "UNAIDS": {
+          "Voluntary earmarked": 86750.0
+        },
+        "UNCDF": {
+          "Voluntary earmarked": 2043453.0
+        },
+        "UNDP": {
+          "Voluntary un-earmarked": -1981.0,
+          "Voluntary earmarked": 23221287.0,
+          "Other": 822313.0
+        },
+        "UNESCO": {
+          "Voluntary earmarked": 22426515.0
+        },
+        "UNFPA": {
+          "Voluntary earmarked": 9378795.0
+        },
+        "UNHCR": {
+          "Voluntary un-earmarked": 192483937.0,
+          "Voluntary earmarked": 420490858.0
+        },
+        "UNOPS": {
+          "Other": 4389697.0
+        },
+        "WFP": {
+          "Voluntary un-earmarked": 283237.0,
+          "Voluntary earmarked": 265101447.0
+        },
+        "WHO": {
+          "Voluntary earmarked": 54573351.0,
+          "Other": 11513.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 1038132296.28,
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
@@ -17228,6 +17382,146 @@
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
     "total": 773568802.16,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
+  "Government (not itemized)": {
+    "status": "nonmember",
+    "category": "Government",
+    "categories": [
+      "Government"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "IAEA": {
+        "Assessed": -0.0292079448699951,
+        "Voluntary earmarked": -0.0642014741897583
+      },
+      "IARC": {
+        "Assessed": -0.0080999992787837,
+        "Voluntary un-earmarked": 0.0033200000034412,
+        "Voluntary earmarked": -0.0228555984795093
+      },
+      "ICAO": {
+        "Assessed": -0.4737700074911117,
+        "Voluntary earmarked": -0.0051216334104537
+      },
+      "ICC": {
+        "Assessed": 0.0107789635658264,
+        "Voluntary earmarked": -0.0114399995654821
+      },
+      "IMO": {
+        "Assessed": 0.2413439974188804,
+        "Voluntary un-earmarked": -0.0140881817787885
+      },
+      "ITLOS": {
+        "Assessed": -0.0314429998397827,
+        "Voluntary un-earmarked": -0.0049999998882412,
+        "Voluntary earmarked": 0.0017399999778717
+      },
+      "ITU": {
+        "Assessed": 0.0070599913597106,
+        "Voluntary earmarked": 0.0053300000727176
+      },
+      "OPCW": {
+        "Assessed": -0.2180376052856445,
+        "Voluntary earmarked": -0.0228129979223012,
+        "Other": 0.0008199997246265
+      },
+      "UN Tourism": {
+        "Assessed": 0.0462839994579553,
+        "Voluntary un-earmarked": 0.0028399999973771,
+        "Voluntary earmarked": 0.013233870267868,
+        "Other": -0.0066135999986727
+      },
+      "UNIDO": {
+        "Assessed": 0.0948916971683502,
+        "Voluntary earmarked": 0.0297601968050003
+      },
+      "UPU": {
+        "Assessed": 0.128431998193264
+      },
+      "WIPO": {
+        "Assessed": -0.0321560017764568,
+        "Voluntary earmarked": -0.011990001425147
+      },
+      "WMO": {
+        "Assessed": 14709.374830007551,
+        "Voluntary earmarked": 0.0282137002795934
+      },
+      "WTO": {
+        "Assessed": 0.1723900437355041,
+        "Voluntary un-earmarked": 0.0096379984170198
+      }
+    },
+    "categoryContributions": {
+      "Government": {
+        "IAEA": {
+          "Assessed": -0.0292079448699951,
+          "Voluntary earmarked": -0.0642014741897583
+        },
+        "IARC": {
+          "Assessed": -0.0080999992787837,
+          "Voluntary un-earmarked": 0.0033200000034412,
+          "Voluntary earmarked": -0.0228555984795093
+        },
+        "ICAO": {
+          "Assessed": -0.4737700074911117,
+          "Voluntary earmarked": -0.0051216334104537
+        },
+        "ICC": {
+          "Assessed": 0.0107789635658264,
+          "Voluntary earmarked": -0.0114399995654821
+        },
+        "IMO": {
+          "Assessed": 0.2413439974188804,
+          "Voluntary un-earmarked": -0.0140881817787885
+        },
+        "ITLOS": {
+          "Assessed": -0.0314429998397827,
+          "Voluntary un-earmarked": -0.0049999998882412,
+          "Voluntary earmarked": 0.0017399999778717
+        },
+        "ITU": {
+          "Assessed": 0.0070599913597106,
+          "Voluntary earmarked": 0.0053300000727176
+        },
+        "OPCW": {
+          "Assessed": -0.2180376052856445,
+          "Voluntary earmarked": -0.0228129979223012,
+          "Other": 0.0008199997246265
+        },
+        "UN Tourism": {
+          "Assessed": 0.0462839994579553,
+          "Voluntary un-earmarked": 0.0028399999973771,
+          "Voluntary earmarked": 0.013233870267868,
+          "Other": -0.0066135999986727
+        },
+        "UNIDO": {
+          "Assessed": 0.0948916971683502,
+          "Voluntary earmarked": 0.0297601968050003
+        },
+        "UPU": {
+          "Assessed": 0.128431998193264
+        },
+        "WIPO": {
+          "Assessed": -0.0321560017764568,
+          "Voluntary earmarked": -0.011990001425147
+        },
+        "WMO": {
+          "Assessed": 14709.374830007551,
+          "Voluntary earmarked": 0.0282137002795934
+        },
+        "WTO": {
+          "Assessed": 0.1723900437355041,
+          "Voluntary un-earmarked": 0.0096379984170198
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 14709.214068418796,
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
@@ -29049,7 +29343,7 @@
     "categories": [
       "Multilateral - UN Inter-agency pooled funds",
       "Multilateral - UN organizations excluding pooled funds",
-      "Other - Other Contributor"
+      "Other contributors"
     ],
     "record_kind": "reported_aggregate",
     "is_other": false,
@@ -29186,7 +29480,7 @@
           "Other": 1060811.0
         }
       },
-      "Other - Other Contributor": {
+      "Other contributors": {
         "UNDP": {
           "Voluntary un-earmarked": 2707.0
         }
@@ -29274,6 +29568,86 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
+  "Multilateral - Global vertical funds (not itemized)": {
+    "status": "organization",
+    "category": "Multilateral - Global vertical funds",
+    "categories": [
+      "Multilateral - Global vertical funds"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "FAO": {
+        "Voluntary earmarked": 184735973.0,
+        "Other": 8400.0
+      },
+      "IFAD": {
+        "Voluntary earmarked": 36236171.0
+      },
+      "IOM": {
+        "Voluntary earmarked": 21778113.0
+      },
+      "PAHO": {
+        "Voluntary earmarked": 795317.0
+      },
+      "UNDP": {
+        "Voluntary un-earmarked": -469803.0,
+        "Voluntary earmarked": 132544751.0,
+        "Other": 47473792.0
+      },
+      "UNICEF": {
+        "Voluntary earmarked": 180875651.0
+      },
+      "UNIDO": {
+        "Voluntary earmarked": 37811300.32000001
+      },
+      "UNOPS": {
+        "Other": 37238378.0
+      },
+      "WHO": {
+        "Voluntary earmarked": 24247547.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - Global vertical funds": {
+        "FAO": {
+          "Voluntary earmarked": 184735973.0,
+          "Other": 8400.0
+        },
+        "IFAD": {
+          "Voluntary earmarked": 36236171.0
+        },
+        "IOM": {
+          "Voluntary earmarked": 21778113.0
+        },
+        "PAHO": {
+          "Voluntary earmarked": 795317.0
+        },
+        "UNDP": {
+          "Voluntary un-earmarked": -469803.0,
+          "Voluntary earmarked": 132544751.0,
+          "Other": 47473792.0
+        },
+        "UNICEF": {
+          "Voluntary earmarked": 180875651.0
+        },
+        "UNIDO": {
+          "Voluntary earmarked": 37811300.32000001
+        },
+        "UNOPS": {
+          "Other": 37238378.0
+        },
+        "WHO": {
+          "Voluntary earmarked": 24247547.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 703275590.32,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
   "Multilateral - International Financial Institutions": {
     "status": "organization",
     "category": "Multilateral - International Financial Institutions",
@@ -29336,11 +29710,151 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
-  "Multilateral - Others": {
+  "Multilateral - International Financial Institutions (not itemized)": {
     "status": "organization",
-    "category": "Multilateral - Others",
+    "category": "Multilateral - International Financial Institutions",
     "categories": [
-      "Multilateral - Others"
+      "Multilateral - International Financial Institutions"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "FAO": {
+        "Voluntary earmarked": 89390081.0,
+        "Other": 103.0
+      },
+      "IFAD": {
+        "Voluntary earmarked": 250000.0
+      },
+      "ILO": {
+        "Voluntary earmarked": 4579131.0
+      },
+      "IOM": {
+        "Voluntary earmarked": 4373046.0
+      },
+      "ITC": {
+        "Voluntary earmarked": 512062.0
+      },
+      "Peacekeeping Operations": {
+        "Other": 27404.0
+      },
+      "UN Secretariat": {
+        "Voluntary earmarked": 10534724.0
+      },
+      "UN Tourism": {
+        "Voluntary earmarked": 669552.71
+      },
+      "UN-Habitat": {
+        "Voluntary earmarked": -150566.0,
+        "Other": 65.0
+      },
+      "UNDP": {
+        "Voluntary earmarked": 34032866.0,
+        "Other": 827235.0
+      },
+      "UNEP": {
+        "Voluntary earmarked": 158789.0
+      },
+      "UNESCO": {
+        "Voluntary earmarked": 3668525.0
+      },
+      "UNFPA": {
+        "Voluntary earmarked": 2395933.0
+      },
+      "UNICEF": {
+        "Voluntary earmarked": 181808833.0
+      },
+      "UNITAR": {
+        "Voluntary earmarked": 816000.0
+      },
+      "UNOPS": {
+        "Other": 57417317.0
+      },
+      "WFP": {
+        "Voluntary earmarked": 211548226.0
+      },
+      "WHO": {
+        "Voluntary earmarked": 3783319.0
+      },
+      "WMO": {
+        "Voluntary earmarked": 308273.03000000026
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - International Financial Institutions": {
+        "FAO": {
+          "Voluntary earmarked": 89390081.0,
+          "Other": 103.0
+        },
+        "IFAD": {
+          "Voluntary earmarked": 250000.0
+        },
+        "ILO": {
+          "Voluntary earmarked": 4579131.0
+        },
+        "IOM": {
+          "Voluntary earmarked": 4373046.0
+        },
+        "ITC": {
+          "Voluntary earmarked": 512062.0
+        },
+        "Peacekeeping Operations": {
+          "Other": 27404.0
+        },
+        "UN Secretariat": {
+          "Voluntary earmarked": 10534724.0
+        },
+        "UN Tourism": {
+          "Voluntary earmarked": 669552.71
+        },
+        "UN-Habitat": {
+          "Voluntary earmarked": -150566.0,
+          "Other": 65.0
+        },
+        "UNDP": {
+          "Voluntary earmarked": 34032866.0,
+          "Other": 827235.0
+        },
+        "UNEP": {
+          "Voluntary earmarked": 158789.0
+        },
+        "UNESCO": {
+          "Voluntary earmarked": 3668525.0
+        },
+        "UNFPA": {
+          "Voluntary earmarked": 2395933.0
+        },
+        "UNICEF": {
+          "Voluntary earmarked": 181808833.0
+        },
+        "UNITAR": {
+          "Voluntary earmarked": 816000.0
+        },
+        "UNOPS": {
+          "Other": 57417317.0
+        },
+        "WFP": {
+          "Voluntary earmarked": 211548226.0
+        },
+        "WHO": {
+          "Voluntary earmarked": 3783319.0
+        },
+        "WMO": {
+          "Voluntary earmarked": 308273.03000000026
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 606950918.74,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
+  "Multilateral - Other institutions": {
+    "status": "organization",
+    "category": "Multilateral - Other institutions",
+    "categories": [
+      "Multilateral - Other institutions"
     ],
     "record_kind": "reported_aggregate",
     "is_other": false,
@@ -29418,7 +29932,7 @@
       }
     },
     "categoryContributions": {
-      "Multilateral - Others": {
+      "Multilateral - Other institutions": {
         "FAO": {
           "Voluntary earmarked": 134793998.0,
           "Other": 16782.0
@@ -29521,6 +30035,80 @@
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
     "total": 1289567.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
+  "Multilateral - UN Inter-agency pooled funds (not itemized)": {
+    "status": "organization",
+    "category": "Multilateral - UN Inter-agency pooled funds",
+    "categories": [
+      "Multilateral - UN Inter-agency pooled funds"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "FAO": {
+        "Voluntary earmarked": -131388.0
+      },
+      "ILO": {
+        "Voluntary earmarked": 21901304.0
+      },
+      "IOM": {
+        "Voluntary earmarked": 2663354.0
+      },
+      "UN Women": {
+        "Voluntary earmarked": 9119423.0
+      },
+      "UNFPA": {
+        "Voluntary earmarked": 37079456.0
+      },
+      "UNHCR": {
+        "Voluntary earmarked": 19160101.0
+      },
+      "UNICEF": {
+        "Voluntary earmarked": 84791917.0
+      },
+      "UNODC": {
+        "Voluntary earmarked": 94573.0
+      },
+      "WHO": {
+        "Voluntary earmarked": 7577275.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN Inter-agency pooled funds": {
+        "FAO": {
+          "Voluntary earmarked": -131388.0
+        },
+        "ILO": {
+          "Voluntary earmarked": 21901304.0
+        },
+        "IOM": {
+          "Voluntary earmarked": 2663354.0
+        },
+        "UN Women": {
+          "Voluntary earmarked": 9119423.0
+        },
+        "UNFPA": {
+          "Voluntary earmarked": 37079456.0
+        },
+        "UNHCR": {
+          "Voluntary earmarked": 19160101.0
+        },
+        "UNICEF": {
+          "Voluntary earmarked": 84791917.0
+        },
+        "UNODC": {
+          "Voluntary earmarked": 94573.0
+        },
+        "WHO": {
+          "Voluntary earmarked": 7577275.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 182256015.0,
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
@@ -29719,6 +30307,140 @@
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
     "total": 497335064.34,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
+  "Multilateral - UN organizations excluding pooled funds (not itemized)": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "FAO": {
+        "Voluntary earmarked": 72222076.0,
+        "Other": 3109227.0
+      },
+      "IOM": {
+        "Voluntary earmarked": 35214895.0,
+        "Other": 1683223.0
+      },
+      "PAHO": {
+        "Voluntary earmarked": 4090655.0
+      },
+      "Peacekeeping Operations": {
+        "Other": 17516865.0
+      },
+      "UN Secretariat": {
+        "Voluntary un-earmarked": 64040210.0,
+        "Voluntary earmarked": 524219289.0,
+        "Other": 107987344.0
+      },
+      "UN-Habitat": {
+        "Assessed": 16800265.0,
+        "Voluntary earmarked": 19738298.0,
+        "Other": 1597168.0
+      },
+      "UNDP": {
+        "Voluntary un-earmarked": -49879324.0,
+        "Voluntary earmarked": 83987623.0,
+        "Other": 60287193.0
+      },
+      "UNICEF": {
+        "Voluntary earmarked": 50565325.0,
+        "Other": 23509560.0
+      },
+      "UNODC": {
+        "Assessed": 33986492.0,
+        "Voluntary earmarked": 18200558.0,
+        "Other": 1113391.0
+      },
+      "UNOPS": {
+        "Other": 296710561.0
+      },
+      "UNRWA": {
+        "Assessed": 34666658.0,
+        "Voluntary earmarked": 8775353.0,
+        "Other": 123008.0
+      },
+      "UNSSC": {
+        "Voluntary un-earmarked": 507998.0,
+        "Voluntary earmarked": 13107595.0
+      },
+      "UNU": {
+        "Voluntary earmarked": 1090939.0,
+        "Other": 2153175.0
+      },
+      "WFP": {
+        "Voluntary earmarked": 146106561.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "FAO": {
+          "Voluntary earmarked": 72222076.0,
+          "Other": 3109227.0
+        },
+        "IOM": {
+          "Voluntary earmarked": 35214895.0,
+          "Other": 1683223.0
+        },
+        "PAHO": {
+          "Voluntary earmarked": 4090655.0
+        },
+        "Peacekeeping Operations": {
+          "Other": 17516865.0
+        },
+        "UN Secretariat": {
+          "Voluntary un-earmarked": 64040210.0,
+          "Voluntary earmarked": 524219289.0,
+          "Other": 107987344.0
+        },
+        "UN-Habitat": {
+          "Assessed": 16800265.0,
+          "Voluntary earmarked": 19738298.0,
+          "Other": 1597168.0
+        },
+        "UNDP": {
+          "Voluntary un-earmarked": -49879324.0,
+          "Voluntary earmarked": 83987623.0,
+          "Other": 60287193.0
+        },
+        "UNICEF": {
+          "Voluntary earmarked": 50565325.0,
+          "Other": 23509560.0
+        },
+        "UNODC": {
+          "Assessed": 33986492.0,
+          "Voluntary earmarked": 18200558.0,
+          "Other": 1113391.0
+        },
+        "UNOPS": {
+          "Other": 296710561.0
+        },
+        "UNRWA": {
+          "Assessed": 34666658.0,
+          "Voluntary earmarked": 8775353.0,
+          "Other": 123008.0
+        },
+        "UNSSC": {
+          "Voluntary un-earmarked": 507998.0,
+          "Voluntary earmarked": 13107595.0
+        },
+        "UNU": {
+          "Voluntary earmarked": 1090939.0,
+          "Other": 2153175.0
+        },
+        "WFP": {
+          "Voluntary earmarked": 146106561.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 1593232181.0,
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
@@ -32232,302 +32954,6 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
-  "No contributor": {
-    "status": "organization",
-    "category": "No contributor",
-    "categories": [
-      "No contributor"
-    ],
-    "record_kind": "reported_aggregate",
-    "is_other": false,
-    "contributions": {
-      "CTBTO": {
-        "Other": 3674145.0
-      },
-      "IAEA": {
-        "Other": 10894883.92
-      },
-      "IARC": {
-        "Other": 3248750.8
-      },
-      "ICAO": {
-        "Other": 8303075.22
-      },
-      "ICC": {
-        "Other": 330434.5
-      },
-      "IFAD": {
-        "Other": 86446800.0
-      },
-      "ILO": {
-        "Other": 22157717.0
-      },
-      "IMO": {
-        "Other": 19413434.42
-      },
-      "IOM": {
-        "Other": 12010575.0
-      },
-      "IRMCT": {
-        "Other": 796000.0
-      },
-      "ISA": {
-        "Other": 2976170.0
-      },
-      "ITC": {
-        "Other": 429923.0
-      },
-      "ITLOS": {
-        "Other": 42837.05
-      },
-      "ITU": {
-        "Other": 5851407.37
-      },
-      "OPCW": {
-        "Other": 1402869.01
-      },
-      "PAHO": {
-        "Other": -22550025.0
-      },
-      "Peacekeeping Operations": {
-        "Other": 9375773.0
-      },
-      "UN Secretariat": {
-        "Other": 490739668.0
-      },
-      "UN Tourism": {
-        "Other": 4539024.49
-      },
-      "UN Women": {
-        "Other": 14036000.0
-      },
-      "UN-Habitat": {
-        "Other": 2100550.0
-      },
-      "UNAIDS": {
-        "Other": 3967837.0
-      },
-      "UNCCD": {
-        "Other": 113651.0
-      },
-      "UNCDF": {
-        "Other": 3310888.0
-      },
-      "UNDP": {
-        "Other": 167941018.0
-      },
-      "UNEP": {
-        "Other": 21613820.0
-      },
-      "UNESCO": {
-        "Other": 18741848.0
-      },
-      "UNFCCC": {
-        "Other": 4007895.0
-      },
-      "UNFPA": {
-        "Other": 105438753.0
-      },
-      "UNHCR": {
-        "Other": 33227833.0
-      },
-      "UNICEF": {
-        "Other": 124116654.0
-      },
-      "UNICRI": {
-        "Other": 85914.0
-      },
-      "UNIDO": {
-        "Other": 2333404.69
-      },
-      "UNITAID": {
-        "Other": 3442000.0
-      },
-      "UNITAR": {
-        "Other": 557895.0
-      },
-      "UNODC": {
-        "Other": 3839057.0
-      },
-      "UNOPS": {
-        "Other": -30329351.0
-      },
-      "UNRWA": {
-        "Other": 15638431.0
-      },
-      "UNSSC": {
-        "Other": 294776.0
-      },
-      "UNU": {
-        "Other": 115416.0
-      },
-      "UNV": {
-        "Other": 939917.0
-      },
-      "WFP": {
-        "Other": 117857360.0
-      },
-      "WHO": {
-        "Other": 1107227.0
-      },
-      "WIPO": {
-        "Other": 513128877.6
-      },
-      "WMO": {
-        "Other": 1281690.14
-      },
-      "WTO": {
-        "Other": 2142839.65
-      }
-    },
-    "categoryContributions": {
-      "No contributor": {
-        "CTBTO": {
-          "Other": 3674145.0
-        },
-        "IAEA": {
-          "Other": 10894883.92
-        },
-        "IARC": {
-          "Other": 3248750.8
-        },
-        "ICAO": {
-          "Other": 8303075.22
-        },
-        "ICC": {
-          "Other": 330434.5
-        },
-        "IFAD": {
-          "Other": 86446800.0
-        },
-        "ILO": {
-          "Other": 22157717.0
-        },
-        "IMO": {
-          "Other": 19413434.42
-        },
-        "IOM": {
-          "Other": 12010575.0
-        },
-        "IRMCT": {
-          "Other": 796000.0
-        },
-        "ISA": {
-          "Other": 2976170.0
-        },
-        "ITC": {
-          "Other": 429923.0
-        },
-        "ITLOS": {
-          "Other": 42837.05
-        },
-        "ITU": {
-          "Other": 5851407.37
-        },
-        "OPCW": {
-          "Other": 1402869.01
-        },
-        "PAHO": {
-          "Other": -22550025.0
-        },
-        "Peacekeeping Operations": {
-          "Other": 9375773.0
-        },
-        "UN Secretariat": {
-          "Other": 490739668.0
-        },
-        "UN Tourism": {
-          "Other": 4539024.49
-        },
-        "UN Women": {
-          "Other": 14036000.0
-        },
-        "UN-Habitat": {
-          "Other": 2100550.0
-        },
-        "UNAIDS": {
-          "Other": 3967837.0
-        },
-        "UNCCD": {
-          "Other": 113651.0
-        },
-        "UNCDF": {
-          "Other": 3310888.0
-        },
-        "UNDP": {
-          "Other": 167941018.0
-        },
-        "UNEP": {
-          "Other": 21613820.0
-        },
-        "UNESCO": {
-          "Other": 18741848.0
-        },
-        "UNFCCC": {
-          "Other": 4007895.0
-        },
-        "UNFPA": {
-          "Other": 105438753.0
-        },
-        "UNHCR": {
-          "Other": 33227833.0
-        },
-        "UNICEF": {
-          "Other": 124116654.0
-        },
-        "UNICRI": {
-          "Other": 85914.0
-        },
-        "UNIDO": {
-          "Other": 2333404.69
-        },
-        "UNITAID": {
-          "Other": 3442000.0
-        },
-        "UNITAR": {
-          "Other": 557895.0
-        },
-        "UNODC": {
-          "Other": 3839057.0
-        },
-        "UNOPS": {
-          "Other": -30329351.0
-        },
-        "UNRWA": {
-          "Other": 15638431.0
-        },
-        "UNSSC": {
-          "Other": 294776.0
-        },
-        "UNU": {
-          "Other": 115416.0
-        },
-        "UNV": {
-          "Other": 939917.0
-        },
-        "WFP": {
-          "Other": 117857360.0
-        },
-        "WHO": {
-          "Other": 1107227.0
-        },
-        "WIPO": {
-          "Other": 513128877.6
-        },
-        "WMO": {
-          "Other": 1281690.14
-        },
-        "WTO": {
-          "Other": 2142839.65
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 1791135663.8600001,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
   "North Macedonia": {
     "status": "member",
     "category": "Government",
@@ -33320,11 +33746,11 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
-  "Other - Other Contributor": {
+  "Other contributors": {
     "status": "organization",
-    "category": "Other - Other Contributor",
+    "category": "Other contributors",
     "categories": [
-      "Other - Other Contributor"
+      "Other contributors"
     ],
     "record_kind": "reported_aggregate",
     "is_other": false,
@@ -33450,7 +33876,7 @@
       }
     },
     "categoryContributions": {
-      "Other - Other Contributor": {
+      "Other contributors": {
         "FAO": {
           "Voluntary earmarked": 9454203.0,
           "Other": 2928352.0
@@ -33578,733 +34004,11 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
-  "Other Foundations": {
+  "Other contributors (not itemized)": {
     "status": "organization",
-    "category": "Foundations",
+    "category": "Other contributors",
     "categories": [
-      "Foundations"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "FAO": {
-        "Voluntary earmarked": 7686130.0
-      },
-      "IARC": {
-        "Voluntary earmarked": 3242709.28
-      },
-      "IFAD": {
-        "Voluntary earmarked": 784000.0
-      },
-      "ILO": {
-        "Voluntary earmarked": 2537804.0
-      },
-      "PAHO": {
-        "Voluntary earmarked": 4467411.0
-      },
-      "UN Women": {
-        "Voluntary earmarked": 14909226.0
-      },
-      "UN-Habitat": {
-        "Voluntary earmarked": 9191541.0,
-        "Other": 2303.0
-      },
-      "UNAIDS": {
-        "Voluntary earmarked": 86750.0
-      },
-      "UNCDF": {
-        "Voluntary earmarked": 2043453.0
-      },
-      "UNDP": {
-        "Voluntary un-earmarked": -1981.0,
-        "Voluntary earmarked": 23221287.0,
-        "Other": 822313.0
-      },
-      "UNESCO": {
-        "Voluntary earmarked": 22426515.0
-      },
-      "UNFPA": {
-        "Voluntary earmarked": 9378795.0
-      },
-      "UNHCR": {
-        "Voluntary un-earmarked": 192483937.0,
-        "Voluntary earmarked": 420490858.0
-      },
-      "UNOPS": {
-        "Other": 4389697.0
-      },
-      "WFP": {
-        "Voluntary un-earmarked": 283237.0,
-        "Voluntary earmarked": 265101447.0
-      },
-      "WHO": {
-        "Voluntary earmarked": 54573351.0,
-        "Other": 11513.0
-      }
-    },
-    "categoryContributions": {
-      "Foundations": {
-        "FAO": {
-          "Voluntary earmarked": 7686130.0
-        },
-        "IARC": {
-          "Voluntary earmarked": 3242709.28
-        },
-        "IFAD": {
-          "Voluntary earmarked": 784000.0
-        },
-        "ILO": {
-          "Voluntary earmarked": 2537804.0
-        },
-        "PAHO": {
-          "Voluntary earmarked": 4467411.0
-        },
-        "UN Women": {
-          "Voluntary earmarked": 14909226.0
-        },
-        "UN-Habitat": {
-          "Voluntary earmarked": 9191541.0,
-          "Other": 2303.0
-        },
-        "UNAIDS": {
-          "Voluntary earmarked": 86750.0
-        },
-        "UNCDF": {
-          "Voluntary earmarked": 2043453.0
-        },
-        "UNDP": {
-          "Voluntary un-earmarked": -1981.0,
-          "Voluntary earmarked": 23221287.0,
-          "Other": 822313.0
-        },
-        "UNESCO": {
-          "Voluntary earmarked": 22426515.0
-        },
-        "UNFPA": {
-          "Voluntary earmarked": 9378795.0
-        },
-        "UNHCR": {
-          "Voluntary un-earmarked": 192483937.0,
-          "Voluntary earmarked": 420490858.0
-        },
-        "UNOPS": {
-          "Other": 4389697.0
-        },
-        "WFP": {
-          "Voluntary un-earmarked": 283237.0,
-          "Voluntary earmarked": 265101447.0
-        },
-        "WHO": {
-          "Voluntary earmarked": 54573351.0,
-          "Other": 11513.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 1038132296.28,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Government": {
-    "status": "nonmember",
-    "category": "Government",
-    "categories": [
-      "Government"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "IAEA": {
-        "Assessed": -0.0292079448699951,
-        "Voluntary earmarked": -0.0642014741897583
-      },
-      "IARC": {
-        "Assessed": -0.0080999992787837,
-        "Voluntary un-earmarked": 0.0033200000034412,
-        "Voluntary earmarked": -0.0228555984795093
-      },
-      "ICAO": {
-        "Assessed": -0.4737700074911117,
-        "Voluntary earmarked": -0.0051216334104537
-      },
-      "ICC": {
-        "Assessed": 0.0107789635658264,
-        "Voluntary earmarked": -0.0114399995654821
-      },
-      "IMO": {
-        "Assessed": 0.2413439974188804,
-        "Voluntary un-earmarked": -0.0140881817787885
-      },
-      "ITLOS": {
-        "Assessed": -0.0314429998397827,
-        "Voluntary un-earmarked": -0.0049999998882412,
-        "Voluntary earmarked": 0.0017399999778717
-      },
-      "ITU": {
-        "Assessed": 0.0070599913597106,
-        "Voluntary earmarked": 0.0053300000727176
-      },
-      "OPCW": {
-        "Assessed": -0.2180376052856445,
-        "Voluntary earmarked": -0.0228129979223012,
-        "Other": 0.0008199997246265
-      },
-      "UN Tourism": {
-        "Assessed": 0.0462839994579553,
-        "Voluntary un-earmarked": 0.0028399999973771,
-        "Voluntary earmarked": 0.013233870267868,
-        "Other": -0.0066135999986727
-      },
-      "UNIDO": {
-        "Assessed": 0.0948916971683502,
-        "Voluntary earmarked": 0.0297601968050003
-      },
-      "UPU": {
-        "Assessed": 0.128431998193264
-      },
-      "WIPO": {
-        "Assessed": -0.0321560017764568,
-        "Voluntary earmarked": -0.011990001425147
-      },
-      "WMO": {
-        "Assessed": 14709.374830007551,
-        "Voluntary earmarked": 0.0282137002795934
-      },
-      "WTO": {
-        "Assessed": 0.1723900437355041,
-        "Voluntary un-earmarked": 0.0096379984170198
-      }
-    },
-    "categoryContributions": {
-      "Government": {
-        "IAEA": {
-          "Assessed": -0.0292079448699951,
-          "Voluntary earmarked": -0.0642014741897583
-        },
-        "IARC": {
-          "Assessed": -0.0080999992787837,
-          "Voluntary un-earmarked": 0.0033200000034412,
-          "Voluntary earmarked": -0.0228555984795093
-        },
-        "ICAO": {
-          "Assessed": -0.4737700074911117,
-          "Voluntary earmarked": -0.0051216334104537
-        },
-        "ICC": {
-          "Assessed": 0.0107789635658264,
-          "Voluntary earmarked": -0.0114399995654821
-        },
-        "IMO": {
-          "Assessed": 0.2413439974188804,
-          "Voluntary un-earmarked": -0.0140881817787885
-        },
-        "ITLOS": {
-          "Assessed": -0.0314429998397827,
-          "Voluntary un-earmarked": -0.0049999998882412,
-          "Voluntary earmarked": 0.0017399999778717
-        },
-        "ITU": {
-          "Assessed": 0.0070599913597106,
-          "Voluntary earmarked": 0.0053300000727176
-        },
-        "OPCW": {
-          "Assessed": -0.2180376052856445,
-          "Voluntary earmarked": -0.0228129979223012,
-          "Other": 0.0008199997246265
-        },
-        "UN Tourism": {
-          "Assessed": 0.0462839994579553,
-          "Voluntary un-earmarked": 0.0028399999973771,
-          "Voluntary earmarked": 0.013233870267868,
-          "Other": -0.0066135999986727
-        },
-        "UNIDO": {
-          "Assessed": 0.0948916971683502,
-          "Voluntary earmarked": 0.0297601968050003
-        },
-        "UPU": {
-          "Assessed": 0.128431998193264
-        },
-        "WIPO": {
-          "Assessed": -0.0321560017764568,
-          "Voluntary earmarked": -0.011990001425147
-        },
-        "WMO": {
-          "Assessed": 14709.374830007551,
-          "Voluntary earmarked": 0.0282137002795934
-        },
-        "WTO": {
-          "Assessed": 0.1723900437355041,
-          "Voluntary un-earmarked": 0.0096379984170198
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 14709.214068418796,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Multilateral - Global vertical funds": {
-    "status": "organization",
-    "category": "Multilateral - Global vertical funds",
-    "categories": [
-      "Multilateral - Global vertical funds"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "FAO": {
-        "Voluntary earmarked": 184735973.0,
-        "Other": 8400.0
-      },
-      "IFAD": {
-        "Voluntary earmarked": 36236171.0
-      },
-      "IOM": {
-        "Voluntary earmarked": 21778113.0
-      },
-      "PAHO": {
-        "Voluntary earmarked": 795317.0
-      },
-      "UNDP": {
-        "Voluntary un-earmarked": -469803.0,
-        "Voluntary earmarked": 132544751.0,
-        "Other": 47473792.0
-      },
-      "UNICEF": {
-        "Voluntary earmarked": 180875651.0
-      },
-      "UNIDO": {
-        "Voluntary earmarked": 37811300.32000001
-      },
-      "UNOPS": {
-        "Other": 37238378.0
-      },
-      "WHO": {
-        "Voluntary earmarked": 24247547.0
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - Global vertical funds": {
-        "FAO": {
-          "Voluntary earmarked": 184735973.0,
-          "Other": 8400.0
-        },
-        "IFAD": {
-          "Voluntary earmarked": 36236171.0
-        },
-        "IOM": {
-          "Voluntary earmarked": 21778113.0
-        },
-        "PAHO": {
-          "Voluntary earmarked": 795317.0
-        },
-        "UNDP": {
-          "Voluntary un-earmarked": -469803.0,
-          "Voluntary earmarked": 132544751.0,
-          "Other": 47473792.0
-        },
-        "UNICEF": {
-          "Voluntary earmarked": 180875651.0
-        },
-        "UNIDO": {
-          "Voluntary earmarked": 37811300.32000001
-        },
-        "UNOPS": {
-          "Other": 37238378.0
-        },
-        "WHO": {
-          "Voluntary earmarked": 24247547.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 703275590.32,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Multilateral - International Financial Institutions": {
-    "status": "organization",
-    "category": "Multilateral - International Financial Institutions",
-    "categories": [
-      "Multilateral - International Financial Institutions"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "FAO": {
-        "Voluntary earmarked": 89390081.0,
-        "Other": 103.0
-      },
-      "IFAD": {
-        "Voluntary earmarked": 250000.0
-      },
-      "ILO": {
-        "Voluntary earmarked": 4579131.0
-      },
-      "IOM": {
-        "Voluntary earmarked": 4373046.0
-      },
-      "ITC": {
-        "Voluntary earmarked": 512062.0
-      },
-      "Peacekeeping Operations": {
-        "Other": 27404.0
-      },
-      "UN Secretariat": {
-        "Voluntary earmarked": 10534724.0
-      },
-      "UN Tourism": {
-        "Voluntary earmarked": 669552.71
-      },
-      "UN-Habitat": {
-        "Voluntary earmarked": -150566.0,
-        "Other": 65.0
-      },
-      "UNDP": {
-        "Voluntary earmarked": 34032866.0,
-        "Other": 827235.0
-      },
-      "UNEP": {
-        "Voluntary earmarked": 158789.0
-      },
-      "UNESCO": {
-        "Voluntary earmarked": 3668525.0
-      },
-      "UNFPA": {
-        "Voluntary earmarked": 2395933.0
-      },
-      "UNICEF": {
-        "Voluntary earmarked": 181808833.0
-      },
-      "UNITAR": {
-        "Voluntary earmarked": 816000.0
-      },
-      "UNOPS": {
-        "Other": 57417317.0
-      },
-      "WFP": {
-        "Voluntary earmarked": 211548226.0
-      },
-      "WHO": {
-        "Voluntary earmarked": 3783319.0
-      },
-      "WMO": {
-        "Voluntary earmarked": 308273.03000000026
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - International Financial Institutions": {
-        "FAO": {
-          "Voluntary earmarked": 89390081.0,
-          "Other": 103.0
-        },
-        "IFAD": {
-          "Voluntary earmarked": 250000.0
-        },
-        "ILO": {
-          "Voluntary earmarked": 4579131.0
-        },
-        "IOM": {
-          "Voluntary earmarked": 4373046.0
-        },
-        "ITC": {
-          "Voluntary earmarked": 512062.0
-        },
-        "Peacekeeping Operations": {
-          "Other": 27404.0
-        },
-        "UN Secretariat": {
-          "Voluntary earmarked": 10534724.0
-        },
-        "UN Tourism": {
-          "Voluntary earmarked": 669552.71
-        },
-        "UN-Habitat": {
-          "Voluntary earmarked": -150566.0,
-          "Other": 65.0
-        },
-        "UNDP": {
-          "Voluntary earmarked": 34032866.0,
-          "Other": 827235.0
-        },
-        "UNEP": {
-          "Voluntary earmarked": 158789.0
-        },
-        "UNESCO": {
-          "Voluntary earmarked": 3668525.0
-        },
-        "UNFPA": {
-          "Voluntary earmarked": 2395933.0
-        },
-        "UNICEF": {
-          "Voluntary earmarked": 181808833.0
-        },
-        "UNITAR": {
-          "Voluntary earmarked": 816000.0
-        },
-        "UNOPS": {
-          "Other": 57417317.0
-        },
-        "WFP": {
-          "Voluntary earmarked": 211548226.0
-        },
-        "WHO": {
-          "Voluntary earmarked": 3783319.0
-        },
-        "WMO": {
-          "Voluntary earmarked": 308273.03000000026
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 606950918.74,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Multilateral - UN Inter-agency pooled funds": {
-    "status": "organization",
-    "category": "Multilateral - UN Inter-agency pooled funds",
-    "categories": [
-      "Multilateral - UN Inter-agency pooled funds"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "FAO": {
-        "Voluntary earmarked": -131388.0
-      },
-      "ILO": {
-        "Voluntary earmarked": 21901304.0
-      },
-      "IOM": {
-        "Voluntary earmarked": 2663354.0
-      },
-      "UN Women": {
-        "Voluntary earmarked": 9119423.0
-      },
-      "UNFPA": {
-        "Voluntary earmarked": 37079456.0
-      },
-      "UNHCR": {
-        "Voluntary earmarked": 19160101.0
-      },
-      "UNICEF": {
-        "Voluntary earmarked": 84791917.0
-      },
-      "UNODC": {
-        "Voluntary earmarked": 94573.0
-      },
-      "WHO": {
-        "Voluntary earmarked": 7577275.0
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - UN Inter-agency pooled funds": {
-        "FAO": {
-          "Voluntary earmarked": -131388.0
-        },
-        "ILO": {
-          "Voluntary earmarked": 21901304.0
-        },
-        "IOM": {
-          "Voluntary earmarked": 2663354.0
-        },
-        "UN Women": {
-          "Voluntary earmarked": 9119423.0
-        },
-        "UNFPA": {
-          "Voluntary earmarked": 37079456.0
-        },
-        "UNHCR": {
-          "Voluntary earmarked": 19160101.0
-        },
-        "UNICEF": {
-          "Voluntary earmarked": 84791917.0
-        },
-        "UNODC": {
-          "Voluntary earmarked": 94573.0
-        },
-        "WHO": {
-          "Voluntary earmarked": 7577275.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 182256015.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Multilateral - UN organizations excluding pooled funds": {
-    "status": "organization",
-    "category": "Multilateral - UN organizations excluding pooled funds",
-    "categories": [
-      "Multilateral - UN organizations excluding pooled funds"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "FAO": {
-        "Voluntary earmarked": 72222076.0,
-        "Other": 3109227.0
-      },
-      "IOM": {
-        "Voluntary earmarked": 35214895.0,
-        "Other": 1683223.0
-      },
-      "PAHO": {
-        "Voluntary earmarked": 4090655.0
-      },
-      "Peacekeeping Operations": {
-        "Other": 17516865.0
-      },
-      "UN Secretariat": {
-        "Voluntary un-earmarked": 64040210.0,
-        "Voluntary earmarked": 524219289.0,
-        "Other": 107987344.0
-      },
-      "UN-Habitat": {
-        "Assessed": 16800265.0,
-        "Voluntary earmarked": 19738298.0,
-        "Other": 1597168.0
-      },
-      "UNDP": {
-        "Voluntary un-earmarked": -49879324.0,
-        "Voluntary earmarked": 83987623.0,
-        "Other": 60287193.0
-      },
-      "UNICEF": {
-        "Voluntary earmarked": 50565325.0,
-        "Other": 23509560.0
-      },
-      "UNODC": {
-        "Assessed": 33986492.0,
-        "Voluntary earmarked": 18200558.0,
-        "Other": 1113391.0
-      },
-      "UNOPS": {
-        "Other": 296710561.0
-      },
-      "UNRWA": {
-        "Assessed": 34666658.0,
-        "Voluntary earmarked": 8775353.0,
-        "Other": 123008.0
-      },
-      "UNSSC": {
-        "Voluntary un-earmarked": 507998.0,
-        "Voluntary earmarked": 13107595.0
-      },
-      "UNU": {
-        "Voluntary earmarked": 1090939.0,
-        "Other": 2153175.0
-      },
-      "WFP": {
-        "Voluntary earmarked": 146106561.0
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - UN organizations excluding pooled funds": {
-        "FAO": {
-          "Voluntary earmarked": 72222076.0,
-          "Other": 3109227.0
-        },
-        "IOM": {
-          "Voluntary earmarked": 35214895.0,
-          "Other": 1683223.0
-        },
-        "PAHO": {
-          "Voluntary earmarked": 4090655.0
-        },
-        "Peacekeeping Operations": {
-          "Other": 17516865.0
-        },
-        "UN Secretariat": {
-          "Voluntary un-earmarked": 64040210.0,
-          "Voluntary earmarked": 524219289.0,
-          "Other": 107987344.0
-        },
-        "UN-Habitat": {
-          "Assessed": 16800265.0,
-          "Voluntary earmarked": 19738298.0,
-          "Other": 1597168.0
-        },
-        "UNDP": {
-          "Voluntary un-earmarked": -49879324.0,
-          "Voluntary earmarked": 83987623.0,
-          "Other": 60287193.0
-        },
-        "UNICEF": {
-          "Voluntary earmarked": 50565325.0,
-          "Other": 23509560.0
-        },
-        "UNODC": {
-          "Assessed": 33986492.0,
-          "Voluntary earmarked": 18200558.0,
-          "Other": 1113391.0
-        },
-        "UNOPS": {
-          "Other": 296710561.0
-        },
-        "UNRWA": {
-          "Assessed": 34666658.0,
-          "Voluntary earmarked": 8775353.0,
-          "Other": 123008.0
-        },
-        "UNSSC": {
-          "Voluntary un-earmarked": 507998.0,
-          "Voluntary earmarked": 13107595.0
-        },
-        "UNU": {
-          "Voluntary earmarked": 1090939.0,
-          "Other": 2153175.0
-        },
-        "WFP": {
-          "Voluntary earmarked": 146106561.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 1593232181.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Other - European Union": {
-    "status": "organization",
-    "category": "Other - European Union",
-    "categories": [
-      "Other - European Union"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "UN Secretariat": {
-        "Voluntary earmarked": 86371970.0
-      }
-    },
-    "categoryContributions": {
-      "Other - European Union": {
-        "UN Secretariat": {
-          "Voluntary earmarked": 86371970.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 86371970.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Other - Other Contributor": {
-    "status": "organization",
-    "category": "Other - Other Contributor",
-    "categories": [
-      "Other - Other Contributor"
+      "Other contributors"
     ],
     "record_kind": "calculated_balance",
     "is_other": true,
@@ -34316,7 +34020,7 @@
       }
     },
     "categoryContributions": {
-      "Other - Other Contributor": {
+      "Other contributors": {
         "UNDP": {
           "Voluntary un-earmarked": 49431041.0,
           "Voluntary earmarked": -1343586.0,
@@ -34327,158 +34031,6 @@
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
     "total": -113645086.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false
-  },
-  "Other Private Sector": {
-    "status": "organization",
-    "category": "Private Sector",
-    "categories": [
-      "Private Sector"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "IARC": {
-        "Voluntary earmarked": 78210.85999999999
-      },
-      "ICC": {
-        "Voluntary earmarked": 456122.47
-      },
-      "IOM": {
-        "Voluntary earmarked": 13732932.0
-      },
-      "PAHO": {
-        "Voluntary earmarked": 20536.0
-      },
-      "UN Secretariat": {
-        "Voluntary un-earmarked": 11118280.0,
-        "Voluntary earmarked": 244048490.0,
-        "Other": 4212995.0
-      },
-      "UN-Habitat": {
-        "Voluntary earmarked": 79911.0,
-        "Other": 13180.0
-      },
-      "UNCDF": {
-        "Voluntary earmarked": 366528.0
-      },
-      "UNDP": {
-        "Voluntary un-earmarked": -118633.0,
-        "Voluntary earmarked": 23445755.0,
-        "Other": 3904885.0
-      },
-      "UNEP": {
-        "Voluntary earmarked": 3981374.0
-      },
-      "UNESCO": {
-        "Voluntary earmarked": 6206484.0
-      },
-      "UNFPA": {
-        "Voluntary un-earmarked": 1242854.0,
-        "Voluntary earmarked": 18363678.0
-      },
-      "UNICEF": {
-        "Voluntary un-earmarked": 756827990.0,
-        "Voluntary earmarked": 1205343046.0,
-        "Other": 50504513.0
-      },
-      "UNICRI": {
-        "Other": 1000.0
-      },
-      "UNITAR": {
-        "Voluntary earmarked": 2777769.0
-      },
-      "UNODC": {
-        "Voluntary earmarked": -2208.0,
-        "Other": 88326.0
-      },
-      "UNRWA": {
-        "Voluntary un-earmarked": 1057.0,
-        "Voluntary earmarked": 290931.0
-      },
-      "UNU": {
-        "Voluntary earmarked": 431744.0,
-        "Other": 452596.0
-      },
-      "WFP": {
-        "Voluntary un-earmarked": 14710847.0,
-        "Voluntary earmarked": 165568635.0
-      }
-    },
-    "categoryContributions": {
-      "Private Sector": {
-        "IARC": {
-          "Voluntary earmarked": 78210.85999999999
-        },
-        "ICC": {
-          "Voluntary earmarked": 456122.47
-        },
-        "IOM": {
-          "Voluntary earmarked": 13732932.0
-        },
-        "PAHO": {
-          "Voluntary earmarked": 20536.0
-        },
-        "UN Secretariat": {
-          "Voluntary un-earmarked": 11118280.0,
-          "Voluntary earmarked": 244048490.0,
-          "Other": 4212995.0
-        },
-        "UN-Habitat": {
-          "Voluntary earmarked": 79911.0,
-          "Other": 13180.0
-        },
-        "UNCDF": {
-          "Voluntary earmarked": 366528.0
-        },
-        "UNDP": {
-          "Voluntary un-earmarked": -118633.0,
-          "Voluntary earmarked": 23445755.0,
-          "Other": 3904885.0
-        },
-        "UNEP": {
-          "Voluntary earmarked": 3981374.0
-        },
-        "UNESCO": {
-          "Voluntary earmarked": 6206484.0
-        },
-        "UNFPA": {
-          "Voluntary un-earmarked": 1242854.0,
-          "Voluntary earmarked": 18363678.0
-        },
-        "UNICEF": {
-          "Voluntary un-earmarked": 756827990.0,
-          "Voluntary earmarked": 1205343046.0,
-          "Other": 50504513.0
-        },
-        "UNICRI": {
-          "Other": 1000.0
-        },
-        "UNITAR": {
-          "Voluntary earmarked": 2777769.0
-        },
-        "UNODC": {
-          "Voluntary earmarked": -2208.0,
-          "Other": 88326.0
-        },
-        "UNRWA": {
-          "Voluntary un-earmarked": 1057.0,
-          "Voluntary earmarked": 290931.0
-        },
-        "UNU": {
-          "Voluntary earmarked": 431744.0,
-          "Other": 452596.0
-        },
-        "WFP": {
-          "Voluntary un-earmarked": 14710847.0,
-          "Voluntary earmarked": 165568635.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 2528149828.33,
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
@@ -36909,6 +36461,158 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
+  "Private Sector (not itemized)": {
+    "status": "organization",
+    "category": "Private Sector",
+    "categories": [
+      "Private Sector"
+    ],
+    "record_kind": "calculated_balance",
+    "is_other": true,
+    "contributions": {
+      "IARC": {
+        "Voluntary earmarked": 78210.85999999999
+      },
+      "ICC": {
+        "Voluntary earmarked": 456122.47
+      },
+      "IOM": {
+        "Voluntary earmarked": 13732932.0
+      },
+      "PAHO": {
+        "Voluntary earmarked": 20536.0
+      },
+      "UN Secretariat": {
+        "Voluntary un-earmarked": 11118280.0,
+        "Voluntary earmarked": 244048490.0,
+        "Other": 4212995.0
+      },
+      "UN-Habitat": {
+        "Voluntary earmarked": 79911.0,
+        "Other": 13180.0
+      },
+      "UNCDF": {
+        "Voluntary earmarked": 366528.0
+      },
+      "UNDP": {
+        "Voluntary un-earmarked": -118633.0,
+        "Voluntary earmarked": 23445755.0,
+        "Other": 3904885.0
+      },
+      "UNEP": {
+        "Voluntary earmarked": 3981374.0
+      },
+      "UNESCO": {
+        "Voluntary earmarked": 6206484.0
+      },
+      "UNFPA": {
+        "Voluntary un-earmarked": 1242854.0,
+        "Voluntary earmarked": 18363678.0
+      },
+      "UNICEF": {
+        "Voluntary un-earmarked": 756827990.0,
+        "Voluntary earmarked": 1205343046.0,
+        "Other": 50504513.0
+      },
+      "UNICRI": {
+        "Other": 1000.0
+      },
+      "UNITAR": {
+        "Voluntary earmarked": 2777769.0
+      },
+      "UNODC": {
+        "Voluntary earmarked": -2208.0,
+        "Other": 88326.0
+      },
+      "UNRWA": {
+        "Voluntary un-earmarked": 1057.0,
+        "Voluntary earmarked": 290931.0
+      },
+      "UNU": {
+        "Voluntary earmarked": 431744.0,
+        "Other": 452596.0
+      },
+      "WFP": {
+        "Voluntary un-earmarked": 14710847.0,
+        "Voluntary earmarked": 165568635.0
+      }
+    },
+    "categoryContributions": {
+      "Private Sector": {
+        "IARC": {
+          "Voluntary earmarked": 78210.85999999999
+        },
+        "ICC": {
+          "Voluntary earmarked": 456122.47
+        },
+        "IOM": {
+          "Voluntary earmarked": 13732932.0
+        },
+        "PAHO": {
+          "Voluntary earmarked": 20536.0
+        },
+        "UN Secretariat": {
+          "Voluntary un-earmarked": 11118280.0,
+          "Voluntary earmarked": 244048490.0,
+          "Other": 4212995.0
+        },
+        "UN-Habitat": {
+          "Voluntary earmarked": 79911.0,
+          "Other": 13180.0
+        },
+        "UNCDF": {
+          "Voluntary earmarked": 366528.0
+        },
+        "UNDP": {
+          "Voluntary un-earmarked": -118633.0,
+          "Voluntary earmarked": 23445755.0,
+          "Other": 3904885.0
+        },
+        "UNEP": {
+          "Voluntary earmarked": 3981374.0
+        },
+        "UNESCO": {
+          "Voluntary earmarked": 6206484.0
+        },
+        "UNFPA": {
+          "Voluntary un-earmarked": 1242854.0,
+          "Voluntary earmarked": 18363678.0
+        },
+        "UNICEF": {
+          "Voluntary un-earmarked": 756827990.0,
+          "Voluntary earmarked": 1205343046.0,
+          "Other": 50504513.0
+        },
+        "UNICRI": {
+          "Other": 1000.0
+        },
+        "UNITAR": {
+          "Voluntary earmarked": 2777769.0
+        },
+        "UNODC": {
+          "Voluntary earmarked": -2208.0,
+          "Other": 88326.0
+        },
+        "UNRWA": {
+          "Voluntary un-earmarked": 1057.0,
+          "Voluntary earmarked": 290931.0
+        },
+        "UNU": {
+          "Voluntary earmarked": 431744.0,
+          "Other": 452596.0
+        },
+        "WFP": {
+          "Voluntary un-earmarked": 14710847.0,
+          "Voluntary earmarked": 165568635.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 2528149828.33,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
   "Public Private Partnership": {
     "status": "organization",
     "category": "Public Private Partnership",
@@ -37890,6 +37594,302 @@
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
     "total": 3376006.453251,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false
+  },
+  "Revenue from activities (not from contributors)": {
+    "status": "organization",
+    "category": "Revenue from activities (not from contributors)",
+    "categories": [
+      "Revenue from activities (not from contributors)"
+    ],
+    "record_kind": "reported_aggregate",
+    "is_other": false,
+    "contributions": {
+      "CTBTO": {
+        "Other": 3674145.0
+      },
+      "IAEA": {
+        "Other": 10894883.92
+      },
+      "IARC": {
+        "Other": 3248750.8
+      },
+      "ICAO": {
+        "Other": 8303075.22
+      },
+      "ICC": {
+        "Other": 330434.5
+      },
+      "IFAD": {
+        "Other": 86446800.0
+      },
+      "ILO": {
+        "Other": 22157717.0
+      },
+      "IMO": {
+        "Other": 19413434.42
+      },
+      "IOM": {
+        "Other": 12010575.0
+      },
+      "IRMCT": {
+        "Other": 796000.0
+      },
+      "ISA": {
+        "Other": 2976170.0
+      },
+      "ITC": {
+        "Other": 429923.0
+      },
+      "ITLOS": {
+        "Other": 42837.05
+      },
+      "ITU": {
+        "Other": 5851407.37
+      },
+      "OPCW": {
+        "Other": 1402869.01
+      },
+      "PAHO": {
+        "Other": -22550025.0
+      },
+      "Peacekeeping Operations": {
+        "Other": 9375773.0
+      },
+      "UN Secretariat": {
+        "Other": 490739668.0
+      },
+      "UN Tourism": {
+        "Other": 4539024.49
+      },
+      "UN Women": {
+        "Other": 14036000.0
+      },
+      "UN-Habitat": {
+        "Other": 2100550.0
+      },
+      "UNAIDS": {
+        "Other": 3967837.0
+      },
+      "UNCCD": {
+        "Other": 113651.0
+      },
+      "UNCDF": {
+        "Other": 3310888.0
+      },
+      "UNDP": {
+        "Other": 167941018.0
+      },
+      "UNEP": {
+        "Other": 21613820.0
+      },
+      "UNESCO": {
+        "Other": 18741848.0
+      },
+      "UNFCCC": {
+        "Other": 4007895.0
+      },
+      "UNFPA": {
+        "Other": 105438753.0
+      },
+      "UNHCR": {
+        "Other": 33227833.0
+      },
+      "UNICEF": {
+        "Other": 124116654.0
+      },
+      "UNICRI": {
+        "Other": 85914.0
+      },
+      "UNIDO": {
+        "Other": 2333404.69
+      },
+      "UNITAID": {
+        "Other": 3442000.0
+      },
+      "UNITAR": {
+        "Other": 557895.0
+      },
+      "UNODC": {
+        "Other": 3839057.0
+      },
+      "UNOPS": {
+        "Other": -30329351.0
+      },
+      "UNRWA": {
+        "Other": 15638431.0
+      },
+      "UNSSC": {
+        "Other": 294776.0
+      },
+      "UNU": {
+        "Other": 115416.0
+      },
+      "UNV": {
+        "Other": 939917.0
+      },
+      "WFP": {
+        "Other": 117857360.0
+      },
+      "WHO": {
+        "Other": 1107227.0
+      },
+      "WIPO": {
+        "Other": 513128877.6
+      },
+      "WMO": {
+        "Other": 1281690.14
+      },
+      "WTO": {
+        "Other": 2142839.65
+      }
+    },
+    "categoryContributions": {
+      "Revenue from activities (not from contributors)": {
+        "CTBTO": {
+          "Other": 3674145.0
+        },
+        "IAEA": {
+          "Other": 10894883.92
+        },
+        "IARC": {
+          "Other": 3248750.8
+        },
+        "ICAO": {
+          "Other": 8303075.22
+        },
+        "ICC": {
+          "Other": 330434.5
+        },
+        "IFAD": {
+          "Other": 86446800.0
+        },
+        "ILO": {
+          "Other": 22157717.0
+        },
+        "IMO": {
+          "Other": 19413434.42
+        },
+        "IOM": {
+          "Other": 12010575.0
+        },
+        "IRMCT": {
+          "Other": 796000.0
+        },
+        "ISA": {
+          "Other": 2976170.0
+        },
+        "ITC": {
+          "Other": 429923.0
+        },
+        "ITLOS": {
+          "Other": 42837.05
+        },
+        "ITU": {
+          "Other": 5851407.37
+        },
+        "OPCW": {
+          "Other": 1402869.01
+        },
+        "PAHO": {
+          "Other": -22550025.0
+        },
+        "Peacekeeping Operations": {
+          "Other": 9375773.0
+        },
+        "UN Secretariat": {
+          "Other": 490739668.0
+        },
+        "UN Tourism": {
+          "Other": 4539024.49
+        },
+        "UN Women": {
+          "Other": 14036000.0
+        },
+        "UN-Habitat": {
+          "Other": 2100550.0
+        },
+        "UNAIDS": {
+          "Other": 3967837.0
+        },
+        "UNCCD": {
+          "Other": 113651.0
+        },
+        "UNCDF": {
+          "Other": 3310888.0
+        },
+        "UNDP": {
+          "Other": 167941018.0
+        },
+        "UNEP": {
+          "Other": 21613820.0
+        },
+        "UNESCO": {
+          "Other": 18741848.0
+        },
+        "UNFCCC": {
+          "Other": 4007895.0
+        },
+        "UNFPA": {
+          "Other": 105438753.0
+        },
+        "UNHCR": {
+          "Other": 33227833.0
+        },
+        "UNICEF": {
+          "Other": 124116654.0
+        },
+        "UNICRI": {
+          "Other": 85914.0
+        },
+        "UNIDO": {
+          "Other": 2333404.69
+        },
+        "UNITAID": {
+          "Other": 3442000.0
+        },
+        "UNITAR": {
+          "Other": 557895.0
+        },
+        "UNODC": {
+          "Other": 3839057.0
+        },
+        "UNOPS": {
+          "Other": -30329351.0
+        },
+        "UNRWA": {
+          "Other": 15638431.0
+        },
+        "UNSSC": {
+          "Other": 294776.0
+        },
+        "UNU": {
+          "Other": 115416.0
+        },
+        "UNV": {
+          "Other": 939917.0
+        },
+        "WFP": {
+          "Other": 117857360.0
+        },
+        "WHO": {
+          "Other": 1107227.0
+        },
+        "WIPO": {
+          "Other": 513128877.6
+        },
+        "WMO": {
+          "Other": 1281690.14
+        },
+        "WTO": {
+          "Other": 2142839.65
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 1791135663.8600001,
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },

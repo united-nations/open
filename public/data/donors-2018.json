@@ -12324,8 +12324,8 @@
     "status": "organization",
     "category": "Multiple categories",
     "categories": [
-      "Other - European Union",
-      "Other - Other Contributor"
+      "EU and European Commission",
+      "Other contributors"
     ],
     "record_kind": "reported_named",
     "is_other": false,
@@ -12446,7 +12446,7 @@
       }
     },
     "categoryContributions": {
-      "Other - European Union": {
+      "EU and European Commission": {
         "CTBTO": {
           "Voluntary earmarked": 1138372.0
         },
@@ -12562,7 +12562,7 @@
           "Voluntary un-earmarked": 1848815.6
         }
       },
-      "Other - Other Contributor": {
+      "Other contributors": {
         "WHO": {
           "Voluntary earmarked": 73559693.1
         }
@@ -24692,7 +24692,7 @@
     "status": "organization",
     "category": "Multiple categories",
     "categories": [
-      "Multilateral - Others",
+      "Multilateral - Other institutions",
       "Multilateral - UN Inter-agency pooled funds",
       "Multilateral - UN organizations excluding pooled funds",
       "NGOs"
@@ -24733,7 +24733,7 @@
       }
     },
     "categoryContributions": {
-      "Multilateral - Others": {
+      "Multilateral - Other institutions": {
         "FAO": {
           "Voluntary un-earmarked": 912632.24,
           "Voluntary earmarked": 72988141.06
@@ -29220,10 +29220,10 @@
     "categories": [
       "Foundations",
       "Multilateral - Global vertical funds",
-      "Multilateral - Others",
+      "Multilateral - Other institutions",
       "Multilateral - UN organizations excluding pooled funds",
       "NGOs",
-      "Other - Other Contributor",
+      "Other contributors",
       "Private Sector"
     ],
     "record_kind": "reported_aggregate",
@@ -29351,12 +29351,12 @@
           "Voluntary earmarked": 1276741.78
         }
       },
-      "Multilateral - Others": {
+      "Multilateral - Other institutions": {
         "UNEP": {
           "Voluntary earmarked": 495382.0
         }
       },
-      "Other - Other Contributor": {
+      "Other contributors": {
         "UNFPA": {
           "Voluntary un-earmarked": 56890.0
         }

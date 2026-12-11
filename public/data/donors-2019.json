@@ -12707,9 +12707,9 @@
   },
   "European Union": {
     "status": "organization",
-    "category": "Other - European Union",
+    "category": "EU and European Commission",
     "categories": [
-      "Other - European Union"
+      "EU and European Commission"
     ],
     "record_kind": "reported_named",
     "is_other": false,
@@ -12825,7 +12825,7 @@
       }
     },
     "categoryContributions": {
-      "Other - European Union": {
+      "EU and European Commission": {
         "CTBTO": {
           "Voluntary earmarked": 2058435.0
         },
@@ -30161,7 +30161,7 @@
     "status": "organization",
     "category": "Multiple categories",
     "categories": [
-      "Other - Other Contributor",
+      "Other contributors",
       "Private Sector"
     ],
     "record_kind": "reported_aggregate",
@@ -30224,7 +30224,7 @@
           "Voluntary earmarked": 183241531.78
         }
       },
-      "Other - Other Contributor": {
+      "Other contributors": {
         "UNU": {
           "Voluntary earmarked": 90154.0
         }

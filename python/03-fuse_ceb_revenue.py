@@ -22,13 +22,21 @@ def load(filename: str) -> pd.DataFrame:
 def load_contrib_mapping() -> tuple[dict, dict]:
     """Load C-code mapping including alt_descriptors for normalization."""
     df = pd.read_csv(ceb / "contrib_types_mapping.csv")
-    code_to_name = dict(zip(df["code"], df["name"]))
+    # `name` is the current CEB category name; `label` is the displayed name.
+    # The labels drop CEB's "Other - " prefixes and name C09 by its CEB
+    # description, as ENTITY_MAPPING relabels UN and UN-DPO.
+    code_to_name = dict(zip(df["code"], df["label"]))
     desc_to_code = dict(zip(df["name"], df["code"]))
+    desc_to_code.update(zip(df["label"], df["code"]))
     for _, row in df.iterrows():
         if pd.notna(row.get("alt_descriptors")) and row["alt_descriptors"]:
             for desc in str(row["alt_descriptors"]).split("|"):
                 desc_to_code[desc.strip()] = row["code"]
     return code_to_name, desc_to_code
+
+def balance_label(category: str) -> str:
+    """Calculated balance of a category: its total less its named contributors."""
+    return f"{category} (not itemized)"
 
 def load_rev_type_mapping() -> dict:
     """Load rev_type text -> R-code mapping."""
@@ -159,7 +167,7 @@ def fuse_revenue():
                 category = code_to_name.get(code, code)
                 total = group["amount"].sum(min_count=1)
                 if code in detailed_categories:
-                    add(code, rev, f"Other {category}", total - named, "calculated_balance")
+                    add(code, rev, balance_label(category), total - named, "calculated_balance")
                 else:
                     # Without contributor detail this is the reported category
                     # total itself, rather than a remainder within the category.

@@ -27,7 +27,7 @@ separate from the source quotation.
   and financing balances. Keep reported named contributors, reported aggregates
   and calculated balances distinguishable and inspectable. Where a category has
   no contributor breakdown for the organization/year, show its reported total
-  under the source category name; reserve **Other {category}** for balances
+  under the category name; reserve **{category} (not itemized)** for balances
   alongside reported detail.
 - Display historical contributor amounts without a supported financing allocation
   in the gray **Other financing instruments** category, without guessing a main
@@ -494,13 +494,23 @@ raw data, but are not displayed in separate explanatory tables.
 For organization-years without unresolved contributor financing, within each
 controlled entity × year × main financing type:
 
+Category labels come from `data/ceb/contrib_types_mapping.csv` (`label`; the
+CEB name stays in `name`). Most labels are the CEB names. Four differ, so that
+labels read clearly and do not collide with a named contributor: C04E
+**Multilateral - Other institutions** (CEB: Multilateral - Others), C08A **EU
+and European Commission** (CEB: Other - European Union; the named contributor
+European Union stays separate), C08B **Other contributors** (CEB: Other - Other
+Contributor) and C09 **Revenue from activities (not from contributors)** (CEB:
+No contributor; the label is CEB's own description of the code).
+
 1. Retain known reported government and non-government detail.
 2. Where a CEB contributor-category control exists but no contributor records
    identify that category for the organization/year, retain the source total
-   under its category name as a reported aggregate, e.g. **No contributor**.
+   under its category name as a reported aggregate, e.g. **Revenue from
+   activities (not from contributors)** (CEB code C09).
    Check presence of detail across financing types, including zero, blank and
    unresolved records; a net-zero breakdown is still a breakdown.
-3. Where category detail exists, calculate **Other {category}** as the category
+3. Where category detail exists, calculate **{category} (not itemized)** as the category
    control minus all resolved reported detail in that category, including
    reported generic aggregates.
 4. Calculate **Unattributed** as the remaining signed difference to the main
@@ -509,8 +519,8 @@ controlled entity × year × main financing type:
 The approach preserves reported totals, not a claim that every source
 presentation agrees. A negative balance is a reconciliation difference and is
 not clipped or asserted to be negative missing funding. **Private Donors /
-Private Sector** contains reported records; **Other Private Sector** is the
-calculated C06 balance. Do not infer category or financing allocations to erase a
+Private Sector** contains reported records; **Private Sector (not itemized)** is
+the calculated C06 balance. Do not infer category or financing allocations to erase a
 source discrepancy.
 
 Reported named contributors, reported aggregate buckets, and calculated balances

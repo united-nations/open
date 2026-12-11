@@ -59,7 +59,7 @@ export const FINANCING_INSTRUMENT_TOOLTIPS: Record<string, string> = {
   "Voluntary earmarked":
     "Voluntary earmarked (non-core) contributions: voluntary contributions for specific purposes or programmes.",
   Other:
-    "Revenue classified by CEB as other revenue. This financing instrument is distinct from aggregated contributor categories such as Other Foundations and from revenue with an unidentified contributor.",
+    "Revenue classified by CEB as other revenue. This financing instrument is distinct from aggregated contributor categories such as Foundations (not itemized) and from revenue with an unidentified contributor.",
   Unresolved:
     "Revenue that cannot be assigned to one of the four main financing instruments in the contributor data.",
 };
