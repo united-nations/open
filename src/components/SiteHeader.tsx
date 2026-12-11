@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { HeaderSearchButton } from "@/components/search/SearchTriggers";
 import { FEATURES } from "@/lib/featureFlags";
+import { LINK_DESCRIPTIONS } from "@/components/SectionLinkCards";
 import {
   subpages,
   visibleAboutNav,
@@ -153,7 +154,7 @@ export function SiteHeader() {
           pages: item.pages().map((page) => ({
             href: sectionHref(page.href),
             label: page.label,
-            description: page.description,
+            description: LINK_DESCRIPTIONS[page.href]?.replace(/\.$/, ""),
             pages: subpages(page.href).map((sub) => ({
               href: sectionHref(sub.href),
               label: sub.label,

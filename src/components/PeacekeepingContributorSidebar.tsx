@@ -3,12 +3,13 @@ import { SourceCalculation } from "@/components/SourceCalculation";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
+import { ExpandHint } from "@/components/ExpandHint";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelSection,
   FinancialPanelHeading,
-  FinancialPanelRankedRow,
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
@@ -260,65 +261,12 @@ function PeacekeepingContributorDetails({
           </dl>
 
           <FinancialPanelSection heading="Mission assessments">
-            <div className="space-y-3">
-              {missions.map((mission) => (
-                <Tooltip
-                  interactive
-                  key={mission.code}
-                  width={380}
-                  content={
-                    <div className="space-y-2">
-                      <p className="font-medium">{mission.name}</p>
-                      <p>Net assessment: {currency(mission.net_assessment)}</p>
-                      <p>
-                        Gross assessment: {currency(mission.gross_assessment)}
-                      </p>
-                      <p>
-                        Calculated for the cycle by adding assessment sections
-                        and subtracting credits. The linked pages show the
-                        component amounts.
-                      </p>
-                      <SourceCalculation
-                        amount={mission.net_assessment}
-                        references={peacekeepingContributorSources(
-                          [mission],
-                          meta,
-                          contributor.name,
-                        )}
-                      />
-                      <SourceCalculation
-                        amount={mission.gross_assessment}
-                        references={peacekeepingContributorSources(
-                          [mission],
-                          meta,
-                          contributor.name,
-                          "gross",
-                        )}
-                      />
-                    </div>
-                  }
-                >
-                  <div
-                    tabIndex={0}
-                    className="rounded-sm focus-visible:outline-2 focus-visible:outline-un-blue"
-                  >
-                    <FinancialPanelRankedRow
-                      label={mission.code}
-                      value={currency(mission.net_assessment)}
-                    >
-                      <FinancialPanelBar
-                        percent={
-                          largestMission > 0
-                            ? (mission.net_assessment / largestMission) * 100
-                            : 0
-                        }
-                        color="var(--color-un-blue)"
-                      />
-                    </FinancialPanelRankedRow>
-                  </div>
-                </Tooltip>
-              ))}
-            </div>
+            <MissionAssessmentRows
+              missions={missions}
+              meta={meta}
+              contributorName={contributor.name}
+              largestMission={largestMission}
+            />
             {incompleteMissions.map((mission) => (
               <p key={mission.code} className="mt-2 text-xs text-gray-600">
                 <a
@@ -379,5 +327,94 @@ function PeacekeepingContributorDetails({
         </>
       </FinancialDetailPanel>
     </DetailDrawer>
+  );
+}
+
+/**
+ * One row per mission. A row opens to show the gross and net assessment and
+ * their sources; the hover tooltip only names the mission.
+ */
+function MissionAssessmentRows({
+  missions,
+  meta,
+  contributorName,
+  largestMission,
+}: {
+  missions: readonly PeacekeepingContributor["missions"][number][];
+  meta: PeacekeepingContributorsData["meta"];
+  contributorName: string;
+  largestMission: number;
+}) {
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (code: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(code)) next.delete(code);
+      else next.add(code);
+      return next;
+    });
+  return (
+    <>
+      <ExpandHint />
+      <ul className="space-y-0.5">
+        {missions.map((mission) => (
+          <FinancialBreakdownRow
+            key={mission.code}
+            label={mission.code}
+            tooltip={mission.name}
+            value={currency(mission.net_assessment)}
+            bar={
+              <FinancialPanelBar
+                percent={
+                  largestMission > 0
+                    ? (mission.net_assessment / largestMission) * 100
+                    : 0
+                }
+                color="var(--color-un-blue)"
+              />
+            }
+            expanded={expanded.has(mission.code)}
+            onToggle={() => toggle(mission.code)}
+          >
+            <div className="ms-9 mb-2 space-y-2 border-s border-gray-200 ps-3 pt-1 text-xs text-gray-700">
+              <p className="font-medium text-gray-900">{mission.name}</p>
+              <p>
+                Calculated for the cycle by adding assessment sections and
+                subtracting credits.
+              </p>
+              {(["net", "gross"] as const).map((column) => (
+                <div key={column}>
+                  <p className="flex justify-between gap-4">
+                    <span>
+                      {column === "net" ? "Net assessment" : "Gross assessment"}
+                    </span>
+                    <span className="tabular-nums">
+                      {currency(
+                        column === "net"
+                          ? mission.net_assessment
+                          : mission.gross_assessment,
+                      )}
+                    </span>
+                  </p>
+                  <SourceCalculation
+                    amount={
+                      column === "net"
+                        ? mission.net_assessment
+                        : mission.gross_assessment
+                    }
+                    references={peacekeepingContributorSources(
+                      [mission],
+                      meta,
+                      contributorName,
+                      column,
+                    )}
+                  />
+                </div>
+              ))}
+            </div>
+          </FinancialBreakdownRow>
+        ))}
+      </ul>
+    </>
   );
 }
