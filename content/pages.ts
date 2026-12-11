@@ -10,7 +10,7 @@ import type { PublicFaqId } from "../src/lib/noteIds";
 export const PAGES = {
   home: {
     path: "/",
-    faq: ["total-un-cost", "secretariat-three-totals", "assessment-scale"],
+    faq: ["explore-site", "find-organization", "compare-over-time"],
   },
   "system-organizations": {
     path: "/system/organizations",
@@ -116,10 +116,13 @@ export const FAQ_GROUP_TITLES = {
 } as const;
 
 /**
- * Questions that relate to no single data page. They are only on About
- * (and the central question page); tests keep them off data pages.
+ * Questions that relate to no single data page. They are on About, the
+ * central question page and the home page; tests keep them off data pages.
  */
 export const GENERAL_FAQ = [
+  "explore-site",
+  "compare-over-time",
+  "latest-year",
   "system-vs-secretariat",
   "data-currency",
   "find-organization",

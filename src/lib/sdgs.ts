@@ -48,7 +48,7 @@ export const SDG_EXTRA_GROUPS: Record<
     label: "Not specified",
     color: "#9ca3af",
     description:
-      "Calculated per entity as total CEB expenditure minus reported allocations to SDGs 1–17 and Non-SDG. Includes missing SDG reporting and signed reconciliation differences; SDG relevance is unknown.",
+      "Calculated per organization as total CEB expenditure minus reported allocations to SDGs 1–17 and Non-SDG. Includes missing SDG reporting and signed reconciliation differences; SDG relevance is unknown.",
   },
 };
 export const getSDGKey = (number: number) =>

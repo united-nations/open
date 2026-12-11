@@ -1,4 +1,5 @@
 "use client";
+import { distinctLineColors } from "@/lib/lineColors";
 import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 import { cn } from "@/lib/utils";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
@@ -8,6 +9,7 @@ import {
   TREND_CHART_MARGIN,
 } from "@/components/charts/trendLayout";
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
+import { useTrendYearSelect } from "./charts/useTrendYearSelect";
 
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 
@@ -19,6 +21,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  ReferenceLine,
   ResponsiveContainer,
 } from "recharts";
 import {
@@ -183,7 +186,7 @@ export function EntityTrendsChart() {
     const result: SingleSelectGroup[] = [
       {
         id: "all",
-        label: "All entities",
+        label: "All organizations",
         children: [],
         color: UN_BLUE,
       },
@@ -205,7 +208,7 @@ export function EntityTrendsChart() {
   // Get label for selected entity
   const getSelectedLabel = React.useCallback(
     (id: string) => {
-      if (id === "all") return "All entities";
+      if (id === "all") return "All organizations";
       if (availableSystemGroups.includes(id)) {
         return getSystemGroupingStyle(id).label;
       }
@@ -222,7 +225,7 @@ export function EntityTrendsChart() {
     const result: HierarchicalGroup[] = [
       {
         id: "all",
-        label: "All entities",
+        label: "All organizations",
         bgColor: "bg-un-blue",
         children: [],
       },
@@ -258,6 +261,10 @@ export function EntityTrendsChart() {
       Expenditure: item.expenses,
     }));
   }, [availableSystemGroups, data, selectedEntity]);
+  const singleYears = useTrendYearSelect(
+    true,
+    revenueExpensesData.map((row) => row.year),
+  );
 
   // Data for right chart (compare expenses)
   const compareData = React.useMemo(() => {
@@ -285,15 +292,21 @@ export function EntityTrendsChart() {
       return point;
     });
   }, [availableSystemGroups, data, compareSelected, getSelectedLabel]);
+  const compareYears = useTrendYearSelect(
+    true,
+    compareData.map((row) => row.year),
+  );
 
   // Get line configurations for compare chart
   const { compareLines, colorMap } = React.useMemo(() => {
     const result: { dataKey: string; color: string }[] = [];
-    const colors: Record<string, string> = {};
+    const colors = distinctLineColors(
+      Array.from(compareSelected),
+      getItemCategoryColor,
+    );
     Array.from(compareSelected).forEach((id) => {
       const displayName = getSelectedLabel(id);
-      const color = getItemCategoryColor(id);
-      colors[id] = color;
+      const color = colors[id];
 
       result.push({
         dataKey: displayName,
@@ -372,6 +385,8 @@ export function EntityTrendsChart() {
                 <LineChart
                   data={revenueExpensesData}
                   margin={TREND_CHART_MARGIN}
+                  onClick={singleYears.onClick}
+                  className={singleYears.className}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis
@@ -397,8 +412,20 @@ export function EntityTrendsChart() {
                     tickFormatter={formatBudgetTick}
                     mirror
                   />
+                  {singleYears.selected && (
+                    <ReferenceLine
+                      x={singleYears.selected}
+                      stroke="var(--color-un-blue)"
+                      strokeDasharray="4 3"
+                    />
+                  )}
                   <Tooltip
-                    content={(props) => <FinancialChartTooltip {...props} />}
+                    content={(props) => (
+                      <FinancialChartTooltip
+                        {...props}
+                        hint={singleYears.hint(String(props.label ?? ""))}
+                      />
+                    )}
                   />
                   {showRevenue && (
                     <Line
@@ -456,11 +483,16 @@ export function EntityTrendsChart() {
               </div>
             ) : compareSelected.size === 0 ? (
               <div className="flex h-full items-center justify-center text-gray-500 max-sm:py-6">
-                Select at least one entity to view trends
+                Select at least one organization to view trends
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={compareData} margin={TREND_CHART_MARGIN}>
+                <LineChart
+                  data={compareData}
+                  margin={TREND_CHART_MARGIN}
+                  onClick={compareYears.onClick}
+                  className={compareYears.className}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis
                     dataKey="year"
@@ -483,8 +515,20 @@ export function EntityTrendsChart() {
                     tickFormatter={formatBudgetTick}
                     mirror
                   />
+                  {compareYears.selected && (
+                    <ReferenceLine
+                      x={compareYears.selected}
+                      stroke="var(--color-un-blue)"
+                      strokeDasharray="4 3"
+                    />
+                  )}
                   <Tooltip
-                    content={(props) => <FinancialChartTooltip {...props} />}
+                    content={(props) => (
+                      <FinancialChartTooltip
+                        {...props}
+                        hint={compareYears.hint(String(props.label ?? ""))}
+                      />
+                    )}
                   />
                   {compareLines.map((line) => (
                     <Line

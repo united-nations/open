@@ -21,7 +21,7 @@ export default function ContributorsPage() {
           </>
         }
         title="Who funds UN peacekeeping?"
-        description="Explore Member States’ assessed contributions to UN peacekeeping, by country and mission."
+        description="Member States pay for UN peacekeeping missions through assessed contributions: amounts that the General Assembly sets for each Member State with an agreed scale. Explore the assessments by Member State and mission."
       />
       <section id="peacekeeping-contributors" aria-label="Contributors">
         <PageBody>

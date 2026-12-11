@@ -407,6 +407,7 @@ export function SystemFlows() {
                   <FinancialFlowColumnSelect
                     key={dimension}
                     compact
+                    showLabel
                     label={
                       dimension === "funding"
                         ? "Revenue by"

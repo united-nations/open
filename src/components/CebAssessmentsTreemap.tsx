@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 
 import { useCallback, useState } from "react";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
@@ -29,6 +30,7 @@ import { useListOptions } from "@/hooks/useListOptions";
 const colors = CEB_ASSESSMENT_COLORS;
 
 export function CebAssessmentsTreemap() {
+  const chartSearch = useChartSearch("names");
   const listOptions = useListOptions();
   const { years } = useYearRanges().cebAssessments;
   const year = useGlobalYear();
@@ -221,6 +223,7 @@ export function CebAssessmentsTreemap() {
         />
       </div>
       <GroupedTreemap
+        search={chartSearch}
         narrowView="chart"
         listOptions={listOptions}
         viewControlPlacement="start"

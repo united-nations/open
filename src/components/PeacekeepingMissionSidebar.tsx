@@ -3,12 +3,16 @@
 import { useYearFiles } from "@/hooks/useYearFiles";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
+import { ExpandHint } from "@/components/ExpandHint";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
+  FinancialPanelBar,
   FinancialPanelHeading,
+  FinancialPanelRankedRow,
   FinancialPanelSection,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
@@ -38,7 +42,12 @@ import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import { formatBudget } from "@/lib/entities";
 import { cycleLabel, peacekeepingCalendarYear } from "@/lib/globalYear";
 import { useYearRanges } from "@/lib/useYearRanges";
-import type { BudgetData, BudgetNodeSource } from "@/types";
+import { deepLinkHref } from "@/lib/deepLinks";
+import type {
+  BudgetData,
+  BudgetNodeSource,
+  PeacekeepingContributorsData,
+} from "@/types";
 
 import {
   PEACEKEEPING_METRICS,
@@ -228,6 +237,88 @@ function CostClassBreakdownRow({
   );
 }
 
+const ASSESSMENT_ROWS = 10;
+
+/**
+ * Who pays for a mission: the Member States' net assessments for the mission
+ * in the same July–June cycle, from the peacekeeping contributors data. Each
+ * row opens the Member State's panel on the Contributors subtab.
+ */
+function MissionAssessments({
+  code,
+  calendarYear,
+}: {
+  code: string;
+  calendarYear: number;
+}) {
+  const keys = useYearRanges().peacekeepingContributors.years;
+  const key = calendarYear - 1;
+  const files = useYearFiles<PeacekeepingContributorsData>(
+    "peacekeeping-contributors",
+    keys.includes(key) ? [key] : [],
+  );
+  const [showAll, setShowAll] = useState(false);
+  if (files.error) throw new Error(files.error);
+  const data = files.files?.[0]?.data;
+  if (!data) return null;
+  const rows = data.contributors
+    .flatMap((contributor) => {
+      const mission = contributor.missions.find((item) => item.code === code);
+      return mission
+        ? [{ name: contributor.name, amount: mission.net_assessment }]
+        : [];
+    })
+    .sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name));
+  if (rows.length === 0) return null;
+  const total = rows.reduce((sum, row) => sum + row.amount, 0);
+  const largest = Math.max(0, ...rows.map((row) => row.amount));
+  const shown = showAll ? rows : rows.slice(0, ASSESSMENT_ROWS);
+  return (
+    <FinancialPanelSection heading="Who pays: Member State assessments">
+      <p className="mt-1 text-sm text-gray-600">
+        Member States pay for peacekeeping missions through assessments. The
+        General Assembly divides the cost of each mission among the Member
+        States with an agreed scale. For {cycleLabel(calendarYear)}, the net
+        assessments for {code} total {formatBudget(total)}. This total can be
+        different from the budget figures above.
+      </p>
+      <ul className="mt-3 space-y-1">
+        {shown.map((row) => (
+          <li key={row.name}>
+            <Link
+              href={deepLinkHref({
+                drawer: "peacekeepingContributor",
+                value: row.name,
+                year: calendarYear,
+              })}
+              className="block rounded-sm hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue"
+            >
+              <FinancialPanelRankedRow
+                label={row.name}
+                value={formatBudget(row.amount)}
+              >
+                <FinancialPanelBar
+                  percent={largest > 0 ? (row.amount / largest) * 100 : 0}
+                  color="var(--color-un-blue)"
+                />
+              </FinancialPanelRankedRow>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {rows.length > ASSESSMENT_ROWS && (
+        <button
+          type="button"
+          className="mt-2 text-sm text-un-blue hover:underline"
+          onClick={() => setShowAll((value) => !value)}
+        >
+          {showAll ? "Show fewer" : `Show all ${rows.length} Member States`}
+        </button>
+      )}
+    </FinancialPanelSection>
+  );
+}
+
 export function PeacekeepingMissionSidebar({
   metric,
   calendarYear,
@@ -408,6 +499,9 @@ export function PeacekeepingMissionSidebar({
               <FinancialPanelSection
                 heading={`${metricLabel} by budget group and class`}
               >
+                {classRows.some(({ lines }) => lines.length > 0) && (
+                  <ExpandHint />
+                )}
                 <ul className="mt-3 space-y-1">
                   {classRows.map(({ key, amount, lines }) => (
                     <CostClassBreakdownRow
@@ -444,6 +538,8 @@ export function PeacekeepingMissionSidebar({
                 series={trendSeries}
               />
             </div>
+
+            <MissionAssessments code={code} calendarYear={calendarYear} />
 
             {Boolean(references?.length || (source?.url && source.symbol)) && (
               <details

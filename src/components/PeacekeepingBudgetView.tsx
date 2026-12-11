@@ -409,6 +409,25 @@ function MissionCostClassTreemap({
   );
 }
 
+/**
+ * Place the mission tooltip beside the pointer, on the side with more room,
+ * so that it never covers the pointer or the bubble under it. Vertically it
+ * starts near the pointer and stays in the viewport (max height 32rem/80vh).
+ */
+function mapTooltipPosition({ x, y }: { x: number; y: number }) {
+  const width = 320;
+  const gap = 16;
+  const height = Math.min(512, window.innerHeight * 0.8);
+  const roomRight = window.innerWidth - x - gap - 8;
+  const roomLeft = x - gap - 8;
+  const left =
+    roomRight >= width || roomRight >= roomLeft
+      ? Math.min(x + gap, window.innerWidth - width - 8)
+      : Math.max(8, x - gap - width);
+  const top = Math.max(8, Math.min(y - 24, window.innerHeight - height - 8));
+  return { left, top };
+}
+
 export function PeacekeepingBudgetView() {
   const listOptions = useListOptions();
   const metric: PeacekeepingMetric = useBudgetStage();
@@ -919,16 +938,7 @@ export function PeacekeepingBudgetView() {
             role="dialog"
             aria-label={`${mapTooltip.mission.code} expenditure and sources`}
             className="fixed z-[100] max-h-[min(32rem,80vh)] w-80 overflow-y-auto rounded-md border border-gray-200 bg-white p-3 shadow-lg"
-            style={{
-              left: Math.max(
-                8,
-                Math.min(mapTooltip.x + 12, window.innerWidth - 328),
-              ),
-              top: Math.max(
-                8,
-                Math.min(mapTooltip.y + 12, window.innerHeight - 440),
-              ),
-            }}
+            style={mapTooltipPosition(mapTooltip)}
             onMouseEnter={keepMapTooltip}
             onMouseLeave={closeMapTooltipSoon}
             onFocusCapture={keepMapTooltip}

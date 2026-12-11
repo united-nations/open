@@ -171,6 +171,7 @@ export function FunctionsTrendsChart() {
           ...item.functions,
         }))}
         series={FUNCTION_SERIES}
+        yearSelect
         accessibleTableLabel="Expenditure by function"
         filterable
         showTooltipTotal
@@ -246,7 +247,7 @@ export function FunctionSidebar({
           {row && (
             <section className="space-y-3">
               <FinancialPanelHeading>
-                Expenditure by entity
+                Expenditure by organization
               </FinancialPanelHeading>
               {(showAll ? entities : entities.slice(0, 10)).map((item) => (
                 <FinancialPanelRankedRow
@@ -268,7 +269,7 @@ export function FunctionSidebar({
                 >
                   {showAll
                     ? "Show fewer"
-                    : `Show all ${entities.length} entities`}
+                    : `Show all ${entities.length} organizations`}
                 </button>
               )}
             </section>

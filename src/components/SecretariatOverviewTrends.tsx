@@ -91,6 +91,7 @@ export function SecretariatOverviewTrends({
             series={prioritySeries}
             hiddenSeriesKeys={hiddenPriorities}
             emptySelectionMessage="Select a priority area to show the trend."
+            yearSelect
             accessibleTableLabel="Expenditure by priority area"
             showLegend={false}
             showShareToggle
@@ -102,7 +103,7 @@ export function SecretariatOverviewTrends({
           </ChartHeading>
           <FinancingInstrumentChart
             data={fundingData}
-            filterable
+            yearSelect
             accessibleTableLabel="Expenditure by funding source"
             showShareToggle
             series={FUNDING_SOURCE_TREND_SERIES.map((item) =>

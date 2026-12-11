@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import { viewOptionIcons } from "@/components/viewOptionIcons";
 
 import { SectionHeading, ChartHeading } from "@/components/ContentHeading";
@@ -55,6 +56,7 @@ export function RegularBudgetOutstandingView({
 }: {
   onSelect: (name: string, year: number) => void;
 }) {
+  const chartSearch = useChartSearch("Member States");
   // A second list on the page; only the main list keeps `?filter=`.
   const listOptions = useListOptions(null);
   const { rows, error } = useRegularBudgetOutstanding();
@@ -321,6 +323,7 @@ export function RegularBudgetOutstandingView({
               RegularBudgetOutstandingContributor,
               never
             >
+              search={chartSearch}
               narrowView="chart"
               listOptions={listOptions}
               viewControlPlacement="start"

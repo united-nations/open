@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 
 import type { ReactNode } from "react";
 import { SrcAggregate } from "@/components/sources/Sourced";
@@ -46,6 +47,7 @@ export function PooledFundsTreemap({
   onTypology: (value: string) => void;
   onFund: (id: string) => void;
 }) {
+  const chartSearch = useChartSearch("funds");
   const listOptions = useListOptions();
   // The panel lives in PooledFundsOverview; the URL says which fund is open.
   const fundLink = usePanelHashValue("mptf-fund");
@@ -75,6 +77,7 @@ export function PooledFundsTreemap({
   const groups = [...new Set(matching.map((fund) => fund.category))];
   return (
     <GroupedTreemap
+      search={chartSearch}
       narrowView="chart"
       listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"

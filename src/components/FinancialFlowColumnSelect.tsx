@@ -16,6 +16,7 @@ export function FinancialFlowColumnSelect({
   options,
   onChange,
   compact = false,
+  showLabel = false,
   contentClassName,
 }: {
   label: string;
@@ -23,6 +24,11 @@ export function FinancialFlowColumnSelect({
   options: readonly { value: string; label: string; disabled?: boolean }[];
   onChange: (value: string) => void;
   compact?: boolean;
+  /**
+   * Show the label in the pill ("Through: Organization category"), so that
+   * it reads as a choice and not as a column title (flow diagrams).
+   */
+  showLabel?: boolean;
   contentClassName?: string;
 }) {
   const isEmpty = value === "none";
@@ -40,6 +46,9 @@ export function FinancialFlowColumnSelect({
                 ? "size-7 justify-center p-0"
                 : "gap-1.5 px-3 xl:size-7 xl:justify-center xl:px-0"
               : "w-max max-w-full gap-1.5 px-2 py-1",
+            showLabel &&
+              !isEmpty &&
+              "border-gray-300 bg-white shadow-xs hover:border-un-blue hover:bg-white data-[state=open]:border-un-blue data-[state=open]:bg-white",
           )}
         >
           {isEmpty ? (
@@ -50,9 +59,15 @@ export function FinancialFlowColumnSelect({
           ) : (
             <>
               <span className="truncate">
+                {showLabel && (
+                  <span className="font-normal text-gray-600">{label}: </span>
+                )}
                 {options.find((option) => option.value === value)?.label}
               </span>
-              <ChevronDown aria-hidden="true" className="size-3.5 shrink-0" />
+              <ChevronDown
+                aria-hidden="true"
+                className={cn("size-3.5 shrink-0", showLabel && "text-un-blue")}
+              />
             </>
           )}
         </button>

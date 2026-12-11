@@ -47,9 +47,9 @@ export function OchaFundsTrendsChart({
         color: OCHA_TYPES[type].color,
       }))}
       allowNegative
-      filterable
       yAxisMax={yAxisMax}
       height={240}
+      yearSelect
       accessibleTableLabel={`OCHA ${definition.label.toLowerCase()} by fund type`}
     />
   );

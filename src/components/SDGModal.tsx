@@ -205,8 +205,8 @@ export default function SDGModal({
               <div className="mt-4">
                 <FinancialPanelHeading subheading>
                   {sdg.number === -1
-                    ? "Reconciliation by entity"
-                    : "Expenditure by entity"}
+                    ? "Reconciliation by organization"
+                    : "Expenditure by organization"}
                 </FinancialPanelHeading>
                 <div className="mt-2 space-y-1.5">
                   {displayedEntities.map((entity) => {
@@ -240,7 +240,8 @@ export default function SDGModal({
                 </div>
                 {!loadingYear && sortedEntities.length === 0 && (
                   <p className="mt-2 text-sm text-gray-500">
-                    No entity breakdown is available for {selectedYear}.
+                    No breakdown by organization is available for {selectedYear}
+                    .
                   </p>
                 )}
               </div>

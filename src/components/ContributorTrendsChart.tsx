@@ -1,4 +1,5 @@
 "use client";
+import { distinctLineColors } from "@/lib/lineColors";
 import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 import { cn } from "@/lib/utils";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
@@ -71,20 +72,6 @@ const CONTRIBUTOR_TYPE_SERIES: FinancingSeries[] = [
     label: "Unattributed",
     color: "var(--color-dusty-gray)",
   },
-];
-
-// Color palette for lines - designed for good contrast
-const LINE_COLORS = [
-  "#009edb", // UN blue
-  "#2d6a7e", // UN blue dark
-  "#4a7c7e", // faded jade
-  "#7d8471", // camouflage green
-  "#9b7c6b", // au chico
-  "#3d5a6c", // UN blue slate
-  "#4a90a4", // UN blue muted
-  "#6b7280", // gray
-  "#1e3a5f", // navy
-  "#5c8a4d", // forest green
 ];
 
 export function ContributorTrendsChart() {
@@ -279,8 +266,9 @@ export function ContributorTrendsChart() {
   // Get line configurations and color map based on selection
   const { lines, colorMap } = React.useMemo(() => {
     const result: { dataKey: string; color: string; name: string }[] = [];
-    const colors: Record<string, string> = {};
-    let colorIdx = 0;
+    const colors = distinctLineColors(Array.from(selected), (id) =>
+      id === "unattributed" ? "#777777" : undefined,
+    );
 
     Array.from(selected).forEach((id) => {
       let name: string;
@@ -298,18 +286,13 @@ export function ContributorTrendsChart() {
         name = id;
       }
 
-      const color =
-        id === "unattributed"
-          ? "#777777"
-          : LINE_COLORS[colorIdx % LINE_COLORS.length];
-      colors[id] = color;
+      const color = colors[id];
 
       result.push({
         dataKey: name,
         color,
         name,
       });
-      colorIdx++;
     });
 
     return { lines: result, colorMap: colors };
@@ -378,6 +361,7 @@ export function ContributorTrendsChart() {
           <FinancingInstrumentChart
             data={contributorTypeData}
             series={CONTRIBUTOR_TYPE_SERIES}
+            yearSelect
             accessibleTableLabel="Revenue by contributor type"
             allowNegative
             omitNegativeFromPlot
@@ -472,6 +456,7 @@ export function ContributorTrendsChart() {
         <div className="mt-auto">
           <FinancingInstrumentChart
             data={financingInstrumentData}
+            yearSelect
             accessibleTableLabel="Revenue by financing instrument"
             allowNegative
             omitNegativeFromPlot

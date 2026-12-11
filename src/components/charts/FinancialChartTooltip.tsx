@@ -20,6 +20,7 @@ export function FinancialChartTooltip({
   sources = [],
   unitLabel,
   partsUnit,
+  hint,
 }: {
   active?: boolean;
   label?: unknown;
@@ -38,6 +39,8 @@ export function FinancialChartTooltip({
   unitLabel?: string;
   /** Unit of the summed series for the Sources overlay (default: USD for formatBudget). */
   partsUnit?: PartsUnit;
+  /** A muted last line, such as "Click to show 2023 on this page". */
+  hint?: string;
 }) {
   if (!active || !payload?.length) return null;
   const entries = payload.filter(
@@ -105,6 +108,7 @@ export function FinancialChartTooltip({
         }))}
       />
       <SourceReferenceLinks references={sources} />
+      {hint && <p className="mt-1.5 text-xs text-gray-500">{hint}</p>}
     </div>
   );
 }

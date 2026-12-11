@@ -12,7 +12,8 @@
     "uninfo": false,
     "uninfoSortControls": false,
     "entityImpacts": false,
-    "staff": false
+    "staff": false,
+    "secretariatEntityCategories": false
   },
   "preview": {
     "pooledFunds": true,
@@ -27,7 +28,8 @@
     "uninfo": false,
     "uninfoSortControls": false,
     "entityImpacts": false,
-    "staff": false
+    "staff": false,
+    "secretariatEntityCategories": false
   },
   "full": {
     "pooledFunds": true,
@@ -42,7 +44,8 @@
     "uninfo": true,
     "uninfoSortControls": true,
     "entityImpacts": true,
-    "staff": true
+    "staff": true,
+    "secretariatEntityCategories": true
   },
   "routes": {
     "/system/pooled-funds": "pooledFunds",

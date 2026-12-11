@@ -414,7 +414,7 @@ export function ContributorSidebar({
 
                 <div className="mt-4">
                   <FinancialPanelHeading subheading>
-                    By entity
+                    By organization
                   </FinancialPanelHeading>
                   <div className="mt-2 space-y-1.5">
                     {(() => {
@@ -507,7 +507,8 @@ export function ContributorSidebar({
                                 onClick={() => setShowAllEntities(true)}
                                 className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
                               >
-                                Show all {entityContributions.length} entities
+                                Show all {entityContributions.length}{" "}
+                                organizations
                               </button>
                             )}
                         </>

@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 
 import type { ReactNode } from "react";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
@@ -35,6 +36,7 @@ export function OchaFundsTreemap({
   onFundType: (value: string) => void;
   onFund: (id: string) => void;
 }) {
+  const chartSearch = useChartSearch("funds");
   const listOptions = useListOptions();
   const fundLink = usePanelHashValue("ocha-fund");
   const definition = OCHA_METRICS[metric];
@@ -43,6 +45,7 @@ export function OchaFundsTreemap({
     .filter((fund) => fundType === "all" || fund.type === fundType);
   return (
     <GroupedTreemap
+      search={chartSearch}
       narrowView="chart"
       listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"

@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import { ColorKeyPanelContext } from "@/components/ColorKeyDisclosure";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import {
@@ -848,6 +849,7 @@ export function BudgetTreemap({
   toolbarControls,
   fundingKeyActive = false,
 }: BudgetTreemapProps) {
+  const chartSearch = useChartSearch("budget items");
   const listOptions = useListOptions();
   const yearRanges = useYearRanges();
   const isAudited = dataset.startsWith("budget-audited-");
@@ -2491,6 +2493,7 @@ export function BudgetTreemap({
             SharedBudgetLeafData,
             BudgetFundingSource
           >
+            search={chartSearch}
             narrowView="chart"
             listSegments
             listOptions={listOptions}

@@ -27,8 +27,13 @@ export default function SystemAssessmentsPage() {
         title="To what extent are assessed contributions paid?"
         description={
           <>
-            Explore assessments, payments and reported outstanding balances by
-            contributor and organization.
+            Many UN organizations are financed partly by assessed contributions:
+            amounts that each member must pay, as set by the organization’s
+            governing body, usually with an agreed scale. Voluntary
+            contributions are different, because each contributor decides on
+            them. See how much was assessed, how much was paid and which
+            balances are reported as outstanding, by contributor and
+            organization.
           </>
         }
         sources={

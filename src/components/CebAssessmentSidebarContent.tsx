@@ -132,6 +132,11 @@ export function CebAssessmentSidebarContent({
       aria-label="Assessments and payments"
     >
       <FinancialPanelHeading>Assessments and payments</FinancialPanelHeading>
+      <p className="text-sm text-gray-600">
+        {byContributor
+          ? "Assessments are the amounts that the members of this organization must pay, as set by its governing body. The payments show how much of these amounts the organization received."
+          : "Assessments are the amounts that this member must pay to UN organizations, as set by their governing bodies. The payments show how much of these amounts the organizations received."}
+      </p>
       {selectedRows.length > 0 && (
         <dl className="space-y-2 text-sm">
           {[

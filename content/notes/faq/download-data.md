@@ -3,7 +3,7 @@ id: download-data
 kind: faq
 audience: public
 group: using-data
-rank: 4
+rank: 6
 question: "Can I download the data?"
 datasets: [site, ceb-finance]
 aliases: [download, CSV, data files, export]

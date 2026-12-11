@@ -1,6 +1,7 @@
 "use client";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
+import { ExpandHint } from "@/components/ExpandHint";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
 import {
@@ -747,6 +748,9 @@ function BudgetDetailSidebar({
               <FinancialPanelHeading subheading className="mb-3">
                 {breakdownHeading}
               </FinancialPanelHeading>
+              {breakdownNodes.some(
+                (child) => (childrenByParent[child.id] ?? []).length > 0,
+              ) && <ExpandHint />}
               {childNodes.length > 0 && (
                 <>
                   <div className="mt-4">

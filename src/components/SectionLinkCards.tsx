@@ -12,22 +12,22 @@ export const LINK_DESCRIPTIONS: Record<string, string> = {
   "/system/functions": "Expenditure across the four UN System functions.",
   "/system/goals": "Expenditure across the 17 Sustainable Development Goals.",
   "/system/pooled-funds":
-    "Contributors and recipients across the Multi-Partner Trust Fund Office and OCHA portfolios.",
+    "Contributors and recipients of the MPTFO and OCHA pooled funds.",
   "/secretariat": "Overview of Secretariat expenditure across funding sources.",
   "/secretariat/programme-budget":
     "Allocations and expenditure by budget part, section and entity.",
   "/secretariat/programme-budget/contributors":
     "Member State assessments, payment status and reported outstanding balances.",
   "/secretariat/peacekeeping-budget":
-    "Detailed breakdown of the peacekeeping budget.",
+    "Budgets and expenditure of each mission and support office.",
   "/secretariat/peacekeeping-budget/contributors":
     "Member State assessments by peacekeeping mission.",
   "/secretariat/peacekeeping-budget/peace-operations":
     "Peacekeeping operations and special political missions, across their separate budgets.",
   "/secretariat/trust-funds":
-    "Expenditure from trust-fund schedules and other available extrabudgetary sources.",
+    "Expenditure by trust fund, from the Secretariat’s trust-fund schedules.",
   "/secretariat/trust-funds/contributors":
-    "Contributions and transfers from trust-fund schedules and other available sources.",
+    "Contributions and transfers by trust fund, from the trust-fund schedules.",
 };
 
 export function SectionLinkCards({

@@ -1,4 +1,6 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
+import { SHOW_SECRETARIAT_ENTITY_CATEGORIES } from "@/lib/featureFlags";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -82,6 +84,7 @@ interface OverviewTile {
 }
 
 export function SecretariatOverview() {
+  const chartSearch = useChartSearch("entities");
   const listOptions = useListOptions();
   const [entityNames, setEntityNames] = useState<Record<string, string>>({});
   useEffect(() => {
@@ -320,6 +323,10 @@ export function SecretariatOverview() {
       ).sort(
         (a, b) => current.meta.groups[a].order - current.meta.groups[b].order,
       );
+      if (!SHOW_SECRETARIAT_ENTITY_CATEGORIES) {
+        builtRows.push({ ...base, leaves: sortedTiles.map(toLeaf) });
+        continue;
+      }
       builtRows.push({
         ...base,
         subgroups: subgroupOrder.flatMap((key) => {
@@ -424,6 +431,7 @@ export function SecretariatOverview() {
         requestKey={year}
       />
       <GroupedTreemap<string, SecretariatGroup, OverviewTile, never>
+        search={chartSearch}
         narrowView="chart"
         listSegments
         // One row: Chart / List as a small icon toggle at the very left,

@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
@@ -45,6 +46,7 @@ type ContributorTile = {
 const currency = sharedFormatBudget;
 
 export function TrustFundContributorsTreemap() {
+  const chartSearch = useChartSearch("contributors");
   const listOptions = useListOptions();
   const years = useYearRanges().trustFundContributors;
   const year = useGlobalYear();
@@ -199,6 +201,7 @@ export function TrustFundContributorsTreemap() {
       {current && (
         <>
           <GroupedTreemap<ContributorGroup, string, ContributorTile, never>
+            search={chartSearch}
             narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"

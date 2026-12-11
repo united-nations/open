@@ -39,6 +39,7 @@ export function PooledFundsSidebar({
   const [metric, setMetric] = useState<PooledFundMetric>("netTransfers");
   const resource = usePooledFundYear(year);
   const identity = data.funds[fundId];
+  const projectsUrl = mptfProjectsUrl(identity.url);
   const fund = resource.value?.funds[fundId];
   const contributorRows = (fund?.contributors ?? []).map((row) => ({
     id: `${row.id}:${row.sourceType}`,
@@ -91,6 +92,27 @@ export function PooledFundsSidebar({
               >
                 More about this fund on MPTF Gateway
                 <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {projectsUrl && (
+              <a
+                className="flex items-start gap-1.5 rounded-md bg-gray-50 p-3 text-sm text-gray-700 ring-1 ring-gray-200 hover:ring-un-blue"
+                href={projectsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  <span className="font-medium text-un-blue">
+                    See the projects of this fund
+                  </span>
+                  <ExternalLink
+                    className="ml-1 inline size-3.5 align-[-2px] text-un-blue"
+                    aria-hidden="true"
+                  />
+                  <br />
+                  The MPTF Office Gateway lists the projects that this fund
+                  finances. Open UN does not show this project detail.
+                </span>
               </a>
             )}
           </div>
@@ -345,4 +367,15 @@ export function PooledFundsSidebar({
       </FinancialDetailPanel>
     </DetailDrawer>
   );
+}
+
+/**
+ * The Gateway's project list of one fund, from its fund page URL
+ * (https://mptf.undp.org/fund/2dt00 → …/analyze-all-projects?fund=2DT00).
+ */
+function mptfProjectsUrl(fundUrl: string | undefined): string | null {
+  const code = fundUrl?.match(/\/fund\/([a-z0-9]+)\/?$/i)?.[1];
+  return code
+    ? `${MPTF_SOURCE}/analyze-all-projects?fund=${code.toUpperCase()}&start=initial&end=initial`
+    : null;
 }

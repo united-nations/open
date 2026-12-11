@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -110,6 +111,7 @@ function describeSignedBreakdown(
 }
 
 export function ContributorsTreemap() {
+  const chartSearch = useChartSearch("contributors");
   const listOptions = useListOptions();
   const yearRanges = useYearRanges();
   const years = yearRanges.donors.years;
@@ -460,6 +462,7 @@ export function ContributorsTreemap() {
       {contributors.length > 0 && (
         <>
           <GroupedTreemap<ContributorRow, string, Contributor, string>
+            search={chartSearch}
             narrowView="chart"
             listSegments
             listOptions={listOptions}

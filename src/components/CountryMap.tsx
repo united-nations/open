@@ -432,7 +432,7 @@ export function CountryMap({
             groups={entityGroups}
             selected={entityFilter}
             onChange={setEntityFilter}
-            allLabel="All entities"
+            allLabel="All organizations"
           />
           <RegionFilter
             options={regionOptions(scopedData.map((row) => row.region))}

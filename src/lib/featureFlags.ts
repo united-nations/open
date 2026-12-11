@@ -31,6 +31,11 @@ export const SHOW_POOLED_FUNDS = FEATURES.pooledFunds;
 // Staff data (CEB Human Resources Statistics): personnel views, charts,
 // methodology, search targets, FAQ items and data files. Full variant only.
 export const SHOW_STAFF = FEATURES.staff;
+// The Secretariat entity categories (departments and offices, regional
+// commissions, …) are this site's own classification, not an official one.
+// Full variant only: the flows option and the overview treemap subgroups.
+export const SHOW_SECRETARIAT_ENTITY_CATEGORIES =
+  FEATURES.secretariatEntityCategories;
 
 const DRAWER_FEATURES = profiles.drawers as Readonly<Record<string, Feature>>;
 const NOTE_FEATURES = profiles.notes as Readonly<Record<string, Feature>>;

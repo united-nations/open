@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -90,6 +91,7 @@ export function CountryTreemap({
   hideHeader,
   onCountryClick,
 }: CountryTreemapProps) {
+  const chartSearch = useChartSearch("countries");
   const listOptions = useListOptions();
   const positiveCountries = data.filter(
     (country) => Number.isFinite(country.total) && country.total > 0,
@@ -156,6 +158,7 @@ export function CountryTreemap({
 
   return (
     <GroupedTreemap<string, string, CountryExpense, never>
+      search={chartSearch}
       narrowView="chart"
       listOptions={listOptions}
       viewControlPlacement="start"

@@ -3,7 +3,7 @@ id: cite-and-trust
 kind: faq
 audience: public
 group: using-data
-rank: 1
+rank: 4
 question: "How should I cite figures from Open UN?"
 datasets: [site]
 aliases: [cite, citation, not authoritative, reuse, official]

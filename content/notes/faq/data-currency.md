@@ -3,7 +3,7 @@ id: data-currency
 kind: faq
 audience: public
 group: using-data
-rank: 2
+rank: 5
 question: "Which years and reporting dates do the figures cover?"
 datasets: [ceb-finance, arwo, ppb, rb-honour-roll, rb-outstanding, pk-budget]
 charts: [entities-treemap, secretariat-overview, programme-budget, rb-contributors]

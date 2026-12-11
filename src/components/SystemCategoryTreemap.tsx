@@ -234,7 +234,7 @@ export function SystemCategoryTreemap({
           </div>
         </div>
         <figcaption className="mt-2 text-xs leading-relaxed text-gray-600">
-          Overview of the UN System and its categories of entities.
+          Overview of the UN System and its categories of organizations.
         </figcaption>
       </figure>
       {connectors && (

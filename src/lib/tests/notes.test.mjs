@@ -188,13 +188,15 @@ test("4. every FAQ has a question and a place; every definition has a term", () 
   }
 });
 
-test("page questions relate to the page; general questions are only on About", () => {
+test("page questions relate to the page; general questions are not on data pages", () => {
   const faqs = published.filter((n) => n.kind === "faq");
   for (const id of GENERAL_FAQ)
     assert.equal(notes.get(id)?.kind, "faq", `general question ${id}`);
-  for (const [page, entry] of Object.entries(PAGES))
+  for (const [page, entry] of Object.entries(PAGES)) {
+    if (page === "home") continue;
     for (const id of entry.faq)
       assert.ok(!GENERAL_FAQ.includes(id), `${page} lists general ${id}`);
+  }
   // Every public question has a place: a page or the general list (About
   // lists all of them in any case).
   const placed = new Set([

@@ -548,7 +548,7 @@ export function EntitySidebar({
                   <p className="mt-1 text-sm text-gray-500">
                     {didNotReport
                       ? `CEB reports that ${entity.entity} did not submit data for ${selectedYear}.`
-                      : "Revenue data unavailable for this entity and year."}
+                      : "Revenue data unavailable for this organization and year."}
                   </p>
                 )}
               </div>

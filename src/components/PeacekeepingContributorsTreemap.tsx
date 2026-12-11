@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
@@ -40,6 +41,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const currency = sharedFormatBudget;
 
 export function PeacekeepingContributorsTreemap() {
+  const chartSearch = useChartSearch("Member States");
   const listOptions = useListOptions();
   const years = useYearRanges().peacekeepingContributors;
   // The global calendar year selects the cycle that ends in it.
@@ -195,6 +197,7 @@ export function PeacekeepingContributorsTreemap() {
             PeacekeepingContributor,
             never
           >
+            search={chartSearch}
             narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"

@@ -77,9 +77,9 @@ export function buildNotes(root = ROOT) {
     if (entry.faq.length < PAGE_FAQ_MIN || entry.faq.length > PAGE_FAQ_MAX)
       fail(`page ${page} needs ${PAGE_FAQ_MIN}–${PAGE_FAQ_MAX} questions`);
     for (const id of entry.faq)
-      if (GENERAL_FAQ.includes(id))
+      if (page !== "home" && GENERAL_FAQ.includes(id))
         fail(
-          `page ${page} lists the general question "${id}"; it is only on About`,
+          `page ${page} lists the general question "${id}"; it is not on data pages`,
         );
     if (new Set(entry.faq).size !== entry.faq.length)
       fail(`page ${page} lists a question twice`);

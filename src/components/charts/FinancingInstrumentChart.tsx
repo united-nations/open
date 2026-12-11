@@ -23,8 +23,10 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
+  ReferenceLine,
   ResponsiveContainer,
 } from "recharts";
+import { useTrendYearSelect } from "./useTrendYearSelect";
 import {
   Tooltip,
   TooltipContent,
@@ -113,6 +115,11 @@ interface FinancingInstrumentChartProps {
   tooltipSources?: (year: string, visibleKeys: string[]) => BudgetNodeSource[];
   accessibleTableLabel?: string;
   currencyLabel?: string;
+  /**
+   * Calendar-year charts on a page with a year selector: a click on a year
+   * selects that year for the page, and a line marks the selected year.
+   */
+  yearSelect?: boolean;
 }
 
 const formatYAxis = sharedFormatBudget;
@@ -180,7 +187,12 @@ export function FinancingInstrumentChart({
   tooltipSources,
   accessibleTableLabel,
   currencyLabel = "nominal US dollars",
+  yearSelect = false,
 }: FinancingInstrumentChartProps) {
+  const years = useTrendYearSelect(
+    yearSelect,
+    data.map((row) => row.year),
+  );
   const displayMax = yAxisMax;
   const [hiddenKeys, setHiddenKeys] = useState<string[]>([]);
   const [displayMode, setDisplayMode] = useState("absolute");
@@ -440,6 +452,8 @@ export function FinancingInstrumentChart({
                 data={plotData}
                 margin={TREND_CHART_MARGIN}
                 stackOffset={offset}
+                onClick={years.onClick}
+                className={years.className}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                 <XAxis
@@ -486,6 +500,14 @@ export function FinancingInstrumentChart({
                   }
                   mirror
                 />
+                {years.selected && (
+                  <ReferenceLine
+                    x={years.selected}
+                    stroke="var(--color-un-blue)"
+                    strokeDasharray="4 3"
+                    ifOverflow="extendDomain"
+                  />
+                )}
                 <SourceAwareTrendTooltip
                   key={`${visibleSeries.map((series) => series.key).join("|")}`}
                   interactive={Boolean(tooltipSources)}
@@ -527,6 +549,7 @@ export function FinancingInstrumentChart({
                           showTooltipTotal ? "Selected total" : undefined
                         }
                         showBars={!showShare && !omitNegativeFromPlot}
+                        hint={years.hint(year)}
                         sources={tooltipSources?.(
                           year,
                           visibleSeries.map((series) => series.key),

@@ -24,6 +24,7 @@ import {
   sumRecords,
 } from "@/lib/secretariatFlows";
 import { formatBudget } from "@/lib/entities";
+import { SHOW_SECRETARIAT_ENTITY_CATEGORIES } from "@/lib/featureFlags";
 import type { SecretariatOverviewData } from "@/types";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -33,9 +34,11 @@ const columnOptions = {
     { value: "arrangement", label: "Funding arrangement" },
   ],
   entity: [
-    { value: "category", label: "Entity category" },
-    { value: "entity", label: "Entity" },
-    { value: "none", label: "None" },
+    ...(SHOW_SECRETARIAT_ENTITY_CATEGORIES
+      ? [{ value: "category", label: "Entity category" } as const]
+      : []),
+    { value: "entity", label: "Entity" } as const,
+    { value: "none", label: "None" } as const,
   ],
   priority: [{ value: "priority", label: "Priority area" }],
 } as const;
@@ -193,7 +196,8 @@ export function SecretariatFlows() {
                   <FinancialFlowColumnSelect
                     key={column}
                     compact
-                    label={`${["Left", "Middle", "Right"][index]} column`}
+                    showLabel
+                    label={["Funding by", "Through", "For"][index]}
                     value={choices[column]}
                     options={columnOptions[column]}
                     onChange={(value) => {

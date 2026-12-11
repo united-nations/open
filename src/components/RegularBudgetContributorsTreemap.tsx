@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
@@ -57,6 +58,7 @@ function statusCount(
 }
 
 export function RegularBudgetContributorsTreemap() {
+  const chartSearch = useChartSearch("Member States");
   const listOptions = useListOptions();
   const years = useYearRanges().regularBudgetContributors;
   const selectedYear = useGlobalYear();
@@ -192,6 +194,7 @@ export function RegularBudgetContributorsTreemap() {
             RegularBudgetContributor,
             never
           >
+            search={chartSearch}
             narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"

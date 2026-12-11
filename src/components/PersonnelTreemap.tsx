@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 
 import {
   GroupedTreemap,
@@ -38,6 +39,7 @@ export function PersonnelTreemap({
   onOpenEntity: (entity: string) => void;
   controls?: React.ReactNode;
 }) {
+  const chartSearch = useChartSearch("organizations");
   // A second list on the page; only the main list keeps `?filter=`.
   const listOptions = useListOptions(null);
   const personnelLink = usePanelHashValue("personnel");
@@ -136,6 +138,7 @@ export function PersonnelTreemap({
       id="personnel-organizations"
     >
       <GroupedTreemap<string, string, PersonnelTile>
+        search={chartSearch}
         narrowView="chart"
         // Site-wide controls (pilot): Chart / List is a small icon toggle at
         // the very left, then the measures as segmented controls; filters

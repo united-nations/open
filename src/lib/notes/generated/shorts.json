@@ -68,8 +68,16 @@
     "short": "Cite the original source and add ‘via Open UN’ with the date you accessed it.",
     "question": "How should I cite figures from Open UN?",
     "group": "using-data",
-    "rank": 1,
+    "rank": 4,
     "charts": []
+  },
+  "compare-over-time": {
+    "kind": "faq",
+    "short": "Yes: the trend charts show how amounts change over the years, and you can select several organizations or contributors to compare them.",
+    "question": "Can I compare organizations or contributors over the years?",
+    "group": "using-data",
+    "rank": 7,
+    "charts": ["entity-trends"]
   },
   "country-total": {
     "kind": "faq",
@@ -88,7 +96,7 @@
     "short": "The UN System financial data covers 2025, and 2024 is the latest year that includes the International Trade Centre.",
     "question": "Which years and reporting dates do the figures cover?",
     "group": "using-data",
-    "rank": 2,
+    "rank": 5,
     "charts": [
       "entities-treemap",
       "secretariat-overview",
@@ -106,7 +114,15 @@
     "short": "You can download the UN System financial data from the source.",
     "question": "Can I download the data?",
     "group": "using-data",
-    "rank": 4,
+    "rank": 6,
+    "charts": []
+  },
+  "explore-site": {
+    "kind": "faq",
+    "short": "You can see who gives money to the UN, which organizations use it, and where and for which goals they use it.",
+    "question": "What can I find out on Open UN?",
+    "group": "using-data",
+    "rank": 1,
     "charts": []
   },
   "extrabudgetary-definition": {
@@ -129,10 +145,10 @@
   },
   "find-organization": {
     "kind": "faq",
-    "short": "Search for the name at the top of the page and select the view you want.",
+    "short": "Type the name in the search field, or select a tile, bar or row in any chart to open its details.",
     "question": "How do I find one organization or country?",
     "group": "using-data",
-    "rank": 3,
+    "rank": 2,
     "charts": ["entities-treemap"]
   },
   "fiscal-year-july-june": {
@@ -198,6 +214,14 @@
     "kind": "limitation",
     "short": "The overview converts the International Trade Centre’s reported expenditure from Swiss francs to US dollars using the budget document’s exchange rate.",
     "charts": ["secretariat-overview"]
+  },
+  "latest-year": {
+    "kind": "faq",
+    "short": "Expenditure for 2026 is not available yet, because the sources publish financial data only after the year ends.",
+    "question": "Where can I find data for 2026?",
+    "group": "using-data",
+    "rank": 3,
+    "charts": []
   },
   "location-country-figure": {
     "kind": "faq",

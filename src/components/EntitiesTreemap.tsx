@@ -1,4 +1,5 @@
 "use client";
+import { useChartSearch } from "@/hooks/useChartSearch";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -64,6 +65,7 @@ export function EntitiesTreemap({
   overviewControl?: ReactNode;
   active?: boolean;
 }) {
+  const chartSearch = useChartSearch("organizations");
   const listOptions = useListOptions();
   const yearRanges = useYearRanges();
   const spendingYears = yearRanges.entitySpending.years;
@@ -432,7 +434,7 @@ export function EntitiesTreemap({
         <div
           className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
-          <p className="text-lg text-gray-500">Loading entities...</p>
+          <p className="text-lg text-gray-500">Loading organizations…</p>
         </div>
       </div>
     );
@@ -445,6 +447,7 @@ export function EntitiesTreemap({
         requestKey={`${showRevenue}-${currentYear}`}
       />
       <GroupedTreemap<string, never, Entity, string>
+        search={chartSearch}
         narrowView="chart"
         listSegments
         listOptions={listOptions}
@@ -582,7 +585,7 @@ export function EntitiesTreemap({
               {loadError ||
                 (!dataReady
                   ? "Loading data…"
-                  : "No entities match the selected filters")}
+                  : "No organizations match the selected filters")}
             </div>
           )
         }

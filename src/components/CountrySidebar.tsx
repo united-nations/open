@@ -220,7 +220,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                   }
                 />
                 <FinancialPanelTotalRow
-                  label="Entities active"
+                  label="Organizations active"
                   value={
                     loadingYear || yearError || yearCountry === null
                       ? "—"
@@ -234,7 +234,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                 </p>
               )}
               <FinancialPanelHeading subheading className="mt-4">
-                Expenditure by entity
+                Expenditure by organization
               </FinancialPanelHeading>
               <div className="mt-2 space-y-2">
                 {displayedEntities.map(([entity, amount]) => {
