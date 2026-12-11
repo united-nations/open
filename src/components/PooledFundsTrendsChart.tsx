@@ -64,7 +64,6 @@ export function PooledFundsTrendsChart({
       filterable
       yAxisMax={yAxisMax}
       height={240}
-      yearSelect
       accessibleTableLabel={`MPTF Office ${definition.label.toLowerCase()} by fund category`}
     />
   );

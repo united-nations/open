@@ -21,11 +21,11 @@ export const NOTE_KINDS = [
 ] as const;
 
 export const FAQ_GROUPS = [
-  "which-number",
+  "using-data",
   "who-is-counted",
+  "which-number",
   "money-terms",
   "payments",
-  "using-data",
 ] as const;
 
 export const SHORT_MAX = 200;

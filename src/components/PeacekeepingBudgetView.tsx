@@ -415,18 +415,24 @@ function MissionCostClassTreemap({
  * so that it never covers the pointer or the bubble under it. Vertically it
  * starts near the pointer and stays in the viewport (max height 32rem/80vh).
  */
+/**
+ * Map tooltip above the pointer, centred on it, as chart tooltips are; below
+ * it only where there is too little room above. The tooltip grows away from
+ * the pointer, so it never covers the bubble under the pointer.
+ */
 function mapTooltipPosition({ x, y }: { x: number; y: number }) {
   const width = 320;
-  const gap = 16;
-  const height = Math.min(512, window.innerHeight * 0.8);
-  const roomRight = window.innerWidth - x - gap - 8;
-  const roomLeft = x - gap - 8;
-  const left =
-    roomRight >= width || roomRight >= roomLeft
-      ? Math.min(x + gap, window.innerWidth - width - 8)
-      : Math.max(8, x - gap - width);
-  const top = Math.max(8, Math.min(y - 24, window.innerHeight - height - 8));
-  return { left, top };
+  const gap = 12;
+  const margin = 8;
+  const left = Math.max(
+    margin,
+    Math.min(x - width / 2, window.innerWidth - width - margin),
+  );
+  const roomAbove = y - gap - margin;
+  const roomBelow = window.innerHeight - y - gap - margin;
+  return roomAbove >= 240 || roomAbove >= roomBelow
+    ? { left, bottom: window.innerHeight - y + gap, maxHeight: roomAbove }
+    : { left, top: y + gap, maxHeight: roomBelow };
 }
 
 export function PeacekeepingBudgetView() {

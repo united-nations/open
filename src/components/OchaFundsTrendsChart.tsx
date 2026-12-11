@@ -49,7 +49,6 @@ export function OchaFundsTrendsChart({
       allowNegative
       yAxisMax={yAxisMax}
       height={240}
-      yearSelect
       accessibleTableLabel={`OCHA ${definition.label.toLowerCase()} by fund type`}
     />
   );

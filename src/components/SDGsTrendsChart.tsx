@@ -71,7 +71,6 @@ export async function SDGsTrendsChart() {
         Expenditure by SDG classification over time
       </ChartHeading>
       <FinancingInstrumentChart
-        yearSelect
         accessibleTableLabel="Annual expenditure by SDG classification"
         data={data}
         series={series}

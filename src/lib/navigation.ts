@@ -5,6 +5,8 @@ export type SectionNavItem = {
   href: string;
   label: string;
   aliases?: readonly string[];
+  /** One short line for the section panel of the main navigation. */
+  description?: string;
 };
 
 export const SYSTEM_CONTRIBUTORS_PATH = "/system/contributors";
@@ -24,29 +26,53 @@ export const SYSTEM_NAV = [
   {
     href: "/system/organizations",
     label: "Organizations",
+    description: "Revenue and expenditure of each organization",
     aliases: ["/system"],
   },
   {
     href: SYSTEM_CONTRIBUTORS_PATH,
     label: "Contributors",
+    description: "Who funds the UN System, and how",
     aliases: [SYSTEM_ASSESSMENTS_PATH],
   },
-  { href: "/system/locations", label: "Locations" },
-  { href: "/system/functions", label: "Functions" },
-  { href: "/system/goals", label: "Goals" },
-  { href: SYSTEM_POOLED_FUNDS_PATH, label: "Pooled Funds" },
+  {
+    href: "/system/locations",
+    label: "Locations",
+    description: "Expenditure by country and region",
+  },
+  {
+    href: "/system/functions",
+    label: "Functions",
+    description: "Development, humanitarian, peace and global work",
+  },
+  {
+    href: "/system/goals",
+    label: "Goals",
+    description: "Expenditure by Sustainable Development Goal",
+  },
+  {
+    href: SYSTEM_POOLED_FUNDS_PATH,
+    label: "Pooled Funds",
+    description: "Funds that pool money from many contributors",
+  },
 ] as const satisfies readonly SectionNavItem[];
 
 export const SECRETARIAT_NAV = [
-  { href: "/secretariat", label: "Overview" },
+  {
+    href: "/secretariat",
+    label: "Overview",
+    description: "Funding and expenditure of the whole Secretariat",
+  },
   {
     href: "/secretariat/programme-budget",
     label: "Programme Budget",
+    description: "Regular budget by part, section and entity",
     aliases: ["/secretariat/programme-budget/contributors"],
   },
   {
     href: "/secretariat/peacekeeping-budget",
     label: "Peacekeeping Budget",
+    description: "Peacekeeping missions and their support",
     aliases: [
       "/secretariat/peacekeeping-budget/contributors",
       "/secretariat/peacekeeping-budget/peace-operations",
@@ -55,6 +81,7 @@ export const SECRETARIAT_NAV = [
   {
     href: "/secretariat/trust-funds",
     label: "Extrabudgetary",
+    description: "Trust funds and other voluntary funding",
     aliases: ["/secretariat/trust-funds/contributors"],
   },
 ] as const satisfies readonly SectionNavItem[];
@@ -80,4 +107,44 @@ export function visibleAboutNav(): SectionNavItem[] {
 
 export function visibleSystemNav(): SectionNavItem[] {
   return SYSTEM_NAV.filter((item) => isRouteEnabled(item.href));
+}
+
+const budgetSubpages = (
+  base: string,
+  main: string,
+  extra: readonly SectionNavItem[] = [],
+): SectionNavItem[] => [
+  { href: base, label: main },
+  { href: `${base}/contributors`, label: "Contributors" },
+  ...extra,
+];
+
+/**
+ * The sub-tabs of a section page: the same list for the sub-tab row on the
+ * page and for the section panel of the main navigation. Empty for a page
+ * without sub-tabs.
+ */
+export function subpages(href: string): SectionNavItem[] {
+  const items: Record<string, SectionNavItem[]> = {
+    [SYSTEM_CONTRIBUTORS_PATH]: [...SYSTEM_CONTRIBUTOR_NAV],
+    "/secretariat/programme-budget": budgetSubpages(
+      "/secretariat/programme-budget",
+      "Budget",
+    ),
+    "/secretariat/peacekeeping-budget": budgetSubpages(
+      "/secretariat/peacekeeping-budget",
+      "Budget",
+      [
+        {
+          href: "/secretariat/peacekeeping-budget/peace-operations",
+          label: "Peace Operations",
+        },
+      ],
+    ),
+    "/secretariat/trust-funds": budgetSubpages(
+      "/secretariat/trust-funds",
+      "Expenditure",
+    ),
+  };
+  return (items[href] ?? []).filter((item) => isRouteEnabled(item.href));
 }

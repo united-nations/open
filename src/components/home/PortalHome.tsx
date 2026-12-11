@@ -16,14 +16,14 @@ export function PortalHome() {
       key: "system",
       title: "UN System",
       scope:
-        "The broad view: all UN organizations that report their finances to the UN System Chief Executives Board. This includes the UN Secretariat, the funds and programmes, and the specialized agencies.",
+        "The whole UN System: all UN organizations that report their finances to the UN System Chief Executives Board, including UN Secretariat, funds and programmes, and specialized agencies.",
       links: visibleSystemNav(),
     },
     {
       key: "secretariat",
       title: "UN Secretariat",
       scope:
-        "The narrow view: one organization inside the UN System. Its departments and offices, peacekeeping operations and special political missions.",
+        "A closer look at the UN Secretariat, one organization within the UN System: its departments and offices, peacekeeping operations and special political missions.",
       links: visibleSecretariatNav(),
     },
   ];

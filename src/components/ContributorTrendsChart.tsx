@@ -361,7 +361,6 @@ export function ContributorTrendsChart() {
           <FinancingInstrumentChart
             data={contributorTypeData}
             series={CONTRIBUTOR_TYPE_SERIES}
-            yearSelect
             accessibleTableLabel="Revenue by contributor type"
             allowNegative
             omitNegativeFromPlot
@@ -456,7 +455,6 @@ export function ContributorTrendsChart() {
         <div className="mt-auto">
           <FinancingInstrumentChart
             data={financingInstrumentData}
-            yearSelect
             accessibleTableLabel="Revenue by financing instrument"
             allowNegative
             omitNegativeFromPlot

@@ -29,11 +29,9 @@ export default function SystemAssessmentsPage() {
           <>
             Many UN organizations are financed partly by assessed contributions:
             amounts that each member must pay, as set by the organization’s
-            governing body, usually with an agreed scale. Voluntary
-            contributions are different, because each contributor decides on
-            them. See how much was assessed, how much was paid and which
-            balances are reported as outstanding, by contributor and
-            organization.
+            governing body, usually with an agreed scale. See how much was
+            assessed, how much was paid and which balances are reported as
+            outstanding, by contributor and organization.
           </>
         }
         sources={

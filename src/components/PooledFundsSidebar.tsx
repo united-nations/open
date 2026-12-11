@@ -84,36 +84,40 @@ export function PooledFundsSidebar({
               </ExpandableText>
             )}
             {identity.url && (
-              <a
-                className="inline-flex items-center gap-1.5 text-sm text-un-blue hover:underline"
-                href={identity.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                More about this fund on MPTF Gateway
-                <ExternalLink className="size-3.5" aria-hidden="true" />
-              </a>
-            )}
-            {projectsUrl && (
-              <a
-                className="flex items-start gap-1.5 rounded-md bg-gray-50 p-3 text-sm text-gray-700 ring-1 ring-gray-200 hover:ring-un-blue"
-                href={projectsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  <span className="font-medium text-un-blue">
-                    See the projects of this fund
+              <ul className="space-y-1.5 text-sm">
+                <li>
+                  <a
+                    className="inline-flex items-center gap-1.5 text-un-blue hover:underline"
+                    href={identity.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Fund profile on the MPTF Office Gateway
+                    <ExternalLink className="size-3.5" aria-hidden="true" />
+                  </a>
+                  <span className="block text-xs text-gray-600">
+                    Overview, governance, contributors, financials, results and
+                    documents.
                   </span>
-                  <ExternalLink
-                    className="ml-1 inline size-3.5 align-[-2px] text-un-blue"
-                    aria-hidden="true"
-                  />
-                  <br />
-                  The MPTF Office Gateway lists the projects that this fund
-                  finances. Open UN does not show this project detail.
-                </span>
-              </a>
+                </li>
+                {projectsUrl && (
+                  <li>
+                    <a
+                      className="inline-flex items-center gap-1.5 text-un-blue hover:underline"
+                      href={projectsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Projects of this fund
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
+                    </a>
+                    <span className="block text-xs text-gray-600">
+                      Each project that the fund finances, on the MPTF Office
+                      Gateway.
+                    </span>
+                  </li>
+                )}
+              </ul>
             )}
           </div>
           {!hasYearData ? (

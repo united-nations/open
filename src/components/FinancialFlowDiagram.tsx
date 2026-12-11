@@ -42,6 +42,7 @@ export function FinancialFlowDiagram(
   return (
     <div ref={diagramRef} className={styles.diagram}>
       <SankeyDiagram
+        columnNavigation={false}
         wrapLabels
         responsiveControls
         // Column controls and diagram share the height of the big charts.

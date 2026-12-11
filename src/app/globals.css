@@ -94,9 +94,10 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* shadcn theming */
-:root {
-  /* Organization categories combine UN Blue with the UI library's UN80 palette. */
+/* Organization categories combine UN Blue with the UI library's UN80 palette.
+   In @theme so that bg-/text-/border- classes exist (systemGroupings.ts uses
+   them); static so that the variables exist for var() in inline styles too. */
+@theme static {
   --color-open-system-category-secretariat: var(--color-un-blue);
   --color-open-system-category-peacekeeping: var(--color-shuttle-gray);
   --color-open-system-category-regional-commissions: var(--color-shuttle-gray);
@@ -108,6 +109,10 @@
   );
   --color-open-system-category-other-entities: var(--color-smoky);
   --color-open-system-category-neutral: var(--color-dusty-gray);
+}
+
+/* shadcn theming */
+:root {
 
   --radius: 0.625rem;
   --background: oklch(1 0 0);

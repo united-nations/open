@@ -13,7 +13,6 @@ export default function BudgetLayout({
     <>
       <BudgetSubviewNavigation
         basePath="/secretariat/trust-funds"
-        mainLabel="Expenditure"
         label="Extrabudgetary views"
         contributorHash="trust-fund-contributor"
       />

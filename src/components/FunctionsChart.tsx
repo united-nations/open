@@ -171,7 +171,6 @@ export function FunctionsTrendsChart() {
           ...item.functions,
         }))}
         series={FUNCTION_SERIES}
-        yearSelect
         accessibleTableLabel="Expenditure by function"
         filterable
         showTooltipTotal

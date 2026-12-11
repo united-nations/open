@@ -116,8 +116,9 @@ interface FinancingInstrumentChartProps {
   accessibleTableLabel?: string;
   currencyLabel?: string;
   /**
-   * Calendar-year charts on a page with a year selector: a click on a year
-   * selects that year for the page, and a line marks the selected year.
+   * A click on a year selects that year for the page (as the year selector
+   * and the panel year selector do), and a line marks the selected year.
+   * On by default; set false where the x values are not page years.
    */
   yearSelect?: boolean;
 }
@@ -187,7 +188,7 @@ export function FinancingInstrumentChart({
   tooltipSources,
   accessibleTableLabel,
   currencyLabel = "nominal US dollars",
-  yearSelect = false,
+  yearSelect = true,
 }: FinancingInstrumentChartProps) {
   const years = useTrendYearSelect(
     yearSelect,

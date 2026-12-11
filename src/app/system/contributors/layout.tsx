@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SectionSubnav } from "@/components/SectionSubnav";
-import { SYSTEM_CONTRIBUTOR_NAV } from "@/lib/navigation";
+import { SYSTEM_CONTRIBUTORS_PATH, subpages } from "@/lib/navigation";
 
 export default function SystemContributorsLayout({
   children,
@@ -11,7 +11,7 @@ export default function SystemContributorsLayout({
     <>
       <SectionSubnav
         nested
-        items={SYSTEM_CONTRIBUTOR_NAV}
+        items={subpages(SYSTEM_CONTRIBUTORS_PATH)}
         label="UN System contributor views"
       />
       {children}

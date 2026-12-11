@@ -7,6 +7,13 @@ import { usePathname } from "next/navigation";
 
 import { HeaderSearchButton } from "@/components/search/SearchTriggers";
 import { FEATURES } from "@/lib/featureFlags";
+import {
+  subpages,
+  visibleAboutNav,
+  visibleSecretariatNav,
+  visibleSystemNav,
+  type SectionNavItem,
+} from "@/lib/navigation";
 import { useCarriedQuery } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -17,10 +24,29 @@ const OmniSearch = dynamic(
   { ssr: false },
 );
 
-const navItems = [
-  { href: "/system", label: "UN System Financials" },
-  { href: "/secretariat", label: "UN Secretariat Financials" },
-  { href: "/about", label: "About" },
+// Each section opens a panel of its pages: there is no page for a section
+// as such, so the reader picks one of its pages.
+const navItems: {
+  href: string;
+  label: string;
+  description?: string;
+  pages: () => SectionNavItem[];
+}[] = [
+  {
+    href: "/system",
+    label: "UN System Financials",
+    description:
+      "All UN organizations that report their finances to the UN System Chief Executives Board",
+    pages: visibleSystemNav,
+  },
+  {
+    href: "/secretariat",
+    label: "UN Secretariat Financials",
+    description:
+      "The UN Secretariat: departments and offices, peacekeeping operations and special political missions",
+    pages: visibleSecretariatNav,
+  },
+  { href: "/about", label: "About", pages: visibleAboutNav },
 ];
 
 function withBase(path: string) {
@@ -92,7 +118,7 @@ export function SiteHeader() {
   // The two data sections keep the year and stage the reader set.
   const carried = useCarriedQuery();
   const sectionHref = (href: string) =>
-    withBase(href === "/about" ? href : `${href}${carried}`);
+    withBase(href.startsWith("/about") ? href : `${href}${carried}`);
   const activePath = pathname.replace(/\/$/, "") || "/";
   const activeItem = navItems.find(
     (item) =>
@@ -121,10 +147,21 @@ export function SiteHeader() {
         href={withBase("/")}
         homeLabel="Open UN home"
         navItems={(FEATURES.portal ? navItems : []).map((item) => ({
-          ...item,
           href: sectionHref(item.href),
+          label: item.label,
+          description: item.description,
+          pages: item.pages().map((page) => ({
+            href: sectionHref(page.href),
+            label: page.label,
+            description: page.description,
+            pages: subpages(page.href).map((sub) => ({
+              href: sectionHref(sub.href),
+              label: sub.label,
+            })),
+          })),
         }))}
         activeHref={activeItem ? sectionHref(activeItem.href) : undefined}
+        currentHref={sectionHref(activePath)}
         mobileMenuLabel="Open navigation menu"
         emblemPlacement="outboard"
         transparency="low"
