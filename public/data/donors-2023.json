@@ -35796,7 +35796,7 @@
       "Multilateral - Other institutions",
       "Other contributors",
       "Private Sector",
-      "Revenue from activities (not from contributors)"
+      "Revenue from activities"
     ],
     "record_kind": "reported_aggregate",
     "is_other": false,
@@ -36035,7 +36035,7 @@
           "Voluntary earmarked": 234886.0
         }
       },
-      "Revenue from activities (not from contributors)": {
+      "Revenue from activities": {
         "ITU": {
           "Other": 14717177.25
         }
@@ -37275,11 +37275,11 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
-  "Revenue from activities (not from contributors)": {
+  "Revenue from activities": {
     "status": "organization",
-    "category": "Revenue from activities (not from contributors)",
+    "category": "Revenue from activities",
     "categories": [
-      "Revenue from activities (not from contributors)"
+      "Revenue from activities"
     ],
     "record_kind": "reported_aggregate",
     "is_other": false,
@@ -37415,7 +37415,7 @@
       }
     },
     "categoryContributions": {
-      "Revenue from activities (not from contributors)": {
+      "Revenue from activities": {
         "CTBTO": {
           "Other": 9869271.0
         },

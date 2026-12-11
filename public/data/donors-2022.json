@@ -37597,11 +37597,11 @@
     "unresolvedTotal": 0,
     "financingIncomplete": false
   },
-  "Revenue from activities (not from contributors)": {
+  "Revenue from activities": {
     "status": "organization",
-    "category": "Revenue from activities (not from contributors)",
+    "category": "Revenue from activities",
     "categories": [
-      "Revenue from activities (not from contributors)"
+      "Revenue from activities"
     ],
     "record_kind": "reported_aggregate",
     "is_other": false,
@@ -37746,7 +37746,7 @@
       }
     },
     "categoryContributions": {
-      "Revenue from activities (not from contributors)": {
+      "Revenue from activities": {
         "CTBTO": {
           "Other": 3674145.0
         },

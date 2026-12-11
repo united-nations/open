@@ -500,14 +500,15 @@ labels read clearly and do not collide with a named contributor: C04E
 **Multilateral - Other institutions** (CEB: Multilateral - Others), C08A **EU
 and European Commission** (CEB: Other - European Union; the named contributor
 European Union stays separate), C08B **Other contributors** (CEB: Other - Other
-Contributor) and C09 **Revenue from activities (not from contributors)** (CEB:
-No contributor; the label is CEB's own description of the code).
+Contributor) and C09 **Revenue from activities** (CEB: No contributor; the
+label shortens CEB's own description of the code, "Revenue from activities
+(not from contributors)").
 
 1. Retain known reported government and non-government detail.
 2. Where a CEB contributor-category control exists but no contributor records
    identify that category for the organization/year, retain the source total
    under its category name as a reported aggregate, e.g. **Revenue from
-   activities (not from contributors)** (CEB code C09).
+   activities** (CEB code C09).
    Check presence of detail across financing types, including zero, blank and
    unresolved records; a net-zero breakdown is still a breakdown.
 3. Where category detail exists, calculate **{category} (not itemized)** as the category
