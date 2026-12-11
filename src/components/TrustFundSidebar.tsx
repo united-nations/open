@@ -1,4 +1,5 @@
 "use client";
+import { ExpandHint } from "@/components/ExpandHint";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
 import Link from "next/link";
@@ -772,6 +773,10 @@ function TrustFundDetails({
                   entity total.
                 </p>
               )}
+              {isSeparate &&
+                children.some(
+                  (child) => (childrenByParent[child.id] ?? []).length > 0,
+                ) && <ExpandHint />}
               {isSeparate ? (
                 <TrustFundHierarchy
                   nodes={children}
