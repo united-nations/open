@@ -101,8 +101,9 @@ for (const [page, entry] of Object.entries(PAGES)) {
   assert.match(block[1], /href="https:\/\//, `${page}: source owner link`);
   const bulletCount = (block[1].match(/<li>/g) ?? []).length;
   assert.ok(bulletCount >= 2 && bulletCount <= 4, `${page}: reading notes`);
+  // The disclaimer is its own box at the bottom (ChartDataDisclaimer).
   assert.ok(
-    block[1].includes("Consult the cited sources"),
+    html.includes('aria-label="Data disclaimer"'),
     `${page}: disclaimer`,
   );
   for (const [, anchor] of html.matchAll(/href="[^"]*\/about\/#([^"]+)"/g))
