@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-// The layout ships in Open's patch of @un-eosg/ui (patches/@un-eosg__ui@0.1.5.patch).
+// The layout ships in @un-eosg/ui.
 const {
   layoutGroupedTreemap,
   chooseSeparateRowCount,

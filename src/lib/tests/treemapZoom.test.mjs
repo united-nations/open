@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-// The zoom logic ships in Open's patch of @un-eosg/ui (patches/@un-eosg__ui@0.1.5.patch).
+// The zoom logic ships in @un-eosg/ui.
 const {
   layoutGroupedTreemap,
   resolveTreemapZoom,

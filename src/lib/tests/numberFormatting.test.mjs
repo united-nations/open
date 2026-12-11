@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
@@ -113,21 +112,10 @@ test("staff counts are compact while small counts remain whole", () => {
   assert.equal(formatPeople(NaN), "—");
 });
 
-test("formatting comes from the shared UI package without a portal override", () => {
-  const patch = fs.readFileSync("patches/@un-eosg__ui@0.1.5.patch", "utf8");
-  assert.ok(!patch.includes("diff --git a/lib/format-budget.ts"));
-});
-
-test("the committed shared UI patch and dependency lock agree", () => {
-  const hash = crypto
-    .createHash("sha256")
-    .update(fs.readFileSync("patches/@un-eosg__ui@0.1.5.patch"))
-    .digest("hex");
-  assert.ok(
-    fs
-      .readFileSync("pnpm-lock.yaml", "utf8")
-      .includes(`'@un-eosg/ui@0.1.5': ${hash}`),
-  );
+test("formatting comes from the shared UI package without a portal patch", () => {
+  const workspace = fs.readFileSync("pnpm-workspace.yaml", "utf8");
+  assert.ok(!workspace.includes("@un-eosg/ui"));
+  assert.ok(!fs.existsSync("patches"));
 });
 
 test("monetary axes suppress repeated sub-thousand tick labels without hiding tooltip values", () => {
