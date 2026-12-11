@@ -34,8 +34,8 @@ export const ColorKeyPanelContext = createContext<HTMLElement | null>(null);
 
 /** `max-w-3xl` of the panel, in pixels. */
 const PANEL_MAX_WIDTH = 768;
-/** Distance from the panel's left edge to the arrow, when there is room. */
-const ARROW_INSET = 48;
+/** Closest distance from the arrow to the panel's corners. */
+const ARROW_MARGIN = 16;
 
 /** A strip of fills (all items on the closed button, one fill per item). */
 function Swatch({
@@ -135,12 +135,9 @@ export function ColorKeyDisclosure({
   };
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const [place, setPlace] = useState<{ offset: number; arrow: number } | null>(
-    null,
-  );
-  // The panel starts near the button and stays inside its container; the
-  // arrow points to the middle of the button. Both follow the button when
-  // the row wraps or resizes.
+  const [arrow, setArrow] = useState<number | null>(null);
+  // The panel stays left-aligned with the control row; the arrow points to
+  // the middle of the button and follows it when the row wraps or resizes.
   useLayoutEffect(() => {
     if (!open || !target) return;
     const measure = () => {
@@ -149,11 +146,7 @@ export function ColorKeyDisclosure({
       if (!button) return;
       const middle = button.left - box.left + button.width / 2;
       const width = Math.min(box.width, PANEL_MAX_WIDTH);
-      const offset = Math.min(
-        Math.max(0, middle - ARROW_INSET),
-        box.width - width,
-      );
-      setPlace({ offset, arrow: middle - offset });
+      setArrow(Math.min(Math.max(middle, ARROW_MARGIN), width - ARROW_MARGIN));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -170,13 +163,12 @@ export function ColorKeyDisclosure({
         "relative mt-2 max-w-3xl rounded-md border border-border bg-white p-3",
         target && "mb-1",
       )}
-      style={target && place ? { marginLeft: place.offset } : undefined}
     >
-      {target && open && place && (
+      {target && open && arrow !== null && (
         <span
           aria-hidden="true"
           className="absolute -top-[7px] size-3 -translate-x-1/2 rotate-45 border-t border-l border-border bg-white"
-          style={{ left: place.arrow }}
+          style={{ left: arrow }}
         />
       )}
       <ul className="space-y-1" role="group" aria-label={title}>
