@@ -39,8 +39,8 @@ importers:
         specifier: ^1.2.8
         version: 1.2.8(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@un-eosg/ui':
-        specifier: github:UN-EOSG-Analytics/ui#8fd44d517ccc2569d239ba7e033e62c4629d0d2e
-        version: https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/8fd44d517ccc2569d239ba7e033e62c4629d0d2e(@radix-ui/react-dialog@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-dropdown-menu@2.1.16(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-popover@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-tooltip@1.2.8(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(class-variance-authority@0.7.1)(clsx@2.1.1)(lucide-react@0.555.0(react@19.2.0))(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(tailwind-merge@3.4.0)(tw-animate-css@1.4.0)
+        specifier: github:UN-EOSG-Analytics/ui#1746ba39341f0da50c434e5c73cfe9725a6f05b2
+        version: https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/1746ba39341f0da50c434e5c73cfe9725a6f05b2(@radix-ui/react-dialog@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-dropdown-menu@2.1.16(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-popover@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-tooltip@1.2.8(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(class-variance-authority@0.7.1)(clsx@2.1.1)(lucide-react@0.555.0(react@19.2.0))(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(tailwind-merge@3.4.0)(tw-animate-css@1.4.0)
       '@undp/data-viz':
         specifier: ^2.2.3
         version: 2.2.3(@undp/design-system-react@1.5.5(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(supports-color@7.2.0)(tailwindcss@4.1.18))(handlebars@4.7.8)(marked@17.0.1)(math-expression-evaluator@2.0.7)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(tailwind-animate@0.2.10)(tailwind-merge@3.4.0)(tailwindcss-animate@1.0.7(tailwindcss@4.1.18))
@@ -1442,9 +1442,9 @@ packages:
     resolution: {integrity: sha512-VFlhGSl4opC0bprJiItPQ1RfUhGDIBokcPwaFH4yiBCaNPeld/9VeXbiPO1cLyorQi1G1vL+ecBk1x8o1axORA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@un-eosg/ui@https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/8fd44d517ccc2569d239ba7e033e62c4629d0d2e':
-    resolution: {gitHosted: true, integrity: sha512-8jgcegmgvUFqnLLuj791wXLR54QvMaVu1CIkrBxhKD3TL8kGGuMVuq5nNedruzJNn/hiF9lceoA8dboXJbOEQQ==, tarball: https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/8fd44d517ccc2569d239ba7e033e62c4629d0d2e}
-    version: 0.1.6
+  '@un-eosg/ui@https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/1746ba39341f0da50c434e5c73cfe9725a6f05b2':
+    resolution: {gitHosted: true, integrity: sha512-LHoSGu/l2BfW4N4jT+IwGx49HTknh/Iy4b4LSOyyNDGBDL9A9bk4qVmnWcuR4eFRcX2orOWYakW79L/SddZtpA==, tarball: https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/1746ba39341f0da50c434e5c73cfe9725a6f05b2}
+    version: 0.1.7
     peerDependencies:
       '@radix-ui/react-dialog': '>=1.1'
       '@radix-ui/react-dropdown-menu': '>=2.1'
@@ -5114,7 +5114,7 @@ snapshots:
       '@typescript-eslint/types': 8.54.0
       eslint-visitor-keys: 4.2.1
 
-  '@un-eosg/ui@https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/8fd44d517ccc2569d239ba7e033e62c4629d0d2e(@radix-ui/react-dialog@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-dropdown-menu@2.1.16(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-popover@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-tooltip@1.2.8(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(class-variance-authority@0.7.1)(clsx@2.1.1)(lucide-react@0.555.0(react@19.2.0))(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(tailwind-merge@3.4.0)(tw-animate-css@1.4.0)':
+  '@un-eosg/ui@https://codeload.github.com/UN-EOSG-Analytics/ui/tar.gz/1746ba39341f0da50c434e5c73cfe9725a6f05b2(@radix-ui/react-dialog@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-dropdown-menu@2.1.16(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-popover@1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@radix-ui/react-tooltip@1.2.8(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(class-variance-authority@0.7.1)(clsx@2.1.1)(lucide-react@0.555.0(react@19.2.0))(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(tailwind-merge@3.4.0)(tw-animate-css@1.4.0)':
     optionalDependencies:
       '@radix-ui/react-dialog': 1.1.15(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@radix-ui/react-dropdown-menu': 2.1.16(@types/react-dom@19.2.3(@types/react@19.2.10))(@types/react@19.2.10)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
