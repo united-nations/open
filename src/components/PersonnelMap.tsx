@@ -23,6 +23,7 @@ import { getRegionStyle } from "@/lib/regionGroupings";
 import { formatPeople, type PersonnelData } from "@/lib/personnel";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const staffColor = "#009edb";
 const referenceCount = 1000;
@@ -56,6 +57,8 @@ export function PersonnelMap({
   organizationCodes?: readonly string[];
   onOpen: (iso3: string) => void;
 }) {
+  // The locations list above this map keeps `?filter=`; this one is local.
+  const listOptions = useListOptions(null);
   const mapHeight = useViewportMapHeight(650);
   // The panel lives in LocationStaffMap; the URL says which country is open.
   const [linkKind, linkKey] = usePanelHashValue("personnel")?.split("|") ?? [];
@@ -180,6 +183,7 @@ export function PersonnelMap({
           </div>
         ) : view === "list" ? (
           <RankedDetailList
+            {...listOptions}
             label="Staff by country"
             items={countries.map((row) => ({
               id: row.iso3,
@@ -200,6 +204,7 @@ export function PersonnelMap({
           />
         ) : view === "chart" ? (
           <GroupedTreemap
+            listOptions={listOptions}
             viewControlPlacement="start"
             hideHeader
             hideList

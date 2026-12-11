@@ -32,6 +32,7 @@ import type {
   TrustFundContributorsData,
   TrustFundFlow,
 } from "@/types";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -44,6 +45,7 @@ type ContributorTile = {
 const currency = sharedFormatBudget;
 
 export function TrustFundContributorsTreemap() {
+  const listOptions = useListOptions();
   const years = useYearRanges().trustFundContributors;
   const year = useGlobalYear();
   const hasYear = years.years.includes(year);
@@ -197,6 +199,7 @@ export function TrustFundContributorsTreemap() {
       {current && (
         <>
           <GroupedTreemap<ContributorGroup, string, ContributorTile, never>
+            listOptions={listOptions}
             viewControlPlacement="start"
             secondaryControls={
               <div

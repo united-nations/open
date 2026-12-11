@@ -20,6 +20,7 @@ import type {
   PooledFundYearSummary,
   PooledFundMetric,
 } from "@/types";
+import { useListOptions } from "@/hooks/useListOptions";
 
 export function PooledFundsTreemap({
   data,
@@ -45,6 +46,7 @@ export function PooledFundsTreemap({
   onTypology: (value: string) => void;
   onFund: (id: string) => void;
 }) {
+  const listOptions = useListOptions();
   // The panel lives in PooledFundsOverview; the URL says which fund is open.
   const fundLink = usePanelHashValue("mptf-fund");
   const definition = POOLED_FUND_METRICS[metric];
@@ -73,6 +75,7 @@ export function PooledFundsTreemap({
   const groups = [...new Set(matching.map((fund) => fund.category))];
   return (
     <GroupedTreemap
+      listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"
       controlsClassName="self-start"
       rows={groups.map((category) => ({

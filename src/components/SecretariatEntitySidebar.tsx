@@ -18,7 +18,7 @@ import {
 } from "@/components/SidebarStackedTrend";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { SecretariatBudgetBreakdown } from "@/components/SecretariatBudgetBreakdown";
+import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { Src } from "@/components/sources/Sourced";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
@@ -241,11 +241,11 @@ function SecretariatEntityDetails({
     ) ?? false;
 
   const priorities = useMemo(() => {
-    const values = new Map(amountRows(displayed.entity, "priority_area"));
-    for (const label of PRIORITY_AREA_DISPLAY_ORDER) {
-      if (!values.has(label)) values.set(label, 0);
-    }
-    return [...values.entries()].sort(([a], [b]) => {
+    // Only the priority areas that the entity reports an amount for.
+    const values = amountRows(displayed.entity, "priority_area").filter(
+      ([, amount]) => amount !== 0,
+    );
+    return values.sort(([a], [b]) => {
       const rank = (name: string) => {
         const index = PRIORITY_AREA_DISPLAY_ORDER.indexOf(name);
         return index < 0 ? PRIORITY_AREA_DISPLAY_ORDER.length : index;
@@ -438,11 +438,9 @@ function SecretariatEntityDetails({
             ))}
           </div>
         </FinancialPanelSection>
-        <SecretariatBudgetBreakdown
-          code={displayed.entity.code}
+        <SecretariatViewLinks
+          from={{ page: "overview", code: displayed.entity.code }}
           year={displayed.year}
-          fundingSources={activeFundingSources}
-          expenditureTotal={displayed.entity.total}
         />
       </FinancialDetailPanel>
     </DetailDrawer>

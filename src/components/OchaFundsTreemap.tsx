@@ -9,6 +9,7 @@ import { SHARED_FUND_BORDER } from "@/lib/pooledFundsOverlap";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_TYPES, OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
 import type { OchaAnnual, OchaIndex, OchaMetric } from "@/types/ocha";
+import { useListOptions } from "@/hooks/useListOptions";
 
 export function OchaFundsTreemap({
   data,
@@ -34,6 +35,7 @@ export function OchaFundsTreemap({
   onFundType: (value: string) => void;
   onFund: (id: string) => void;
 }) {
+  const listOptions = useListOptions();
   const fundLink = usePanelHashValue("ocha-fund");
   const definition = OCHA_METRICS[metric];
   const matching = Object.entries(annual.funds)
@@ -41,6 +43,7 @@ export function OchaFundsTreemap({
     .filter((fund) => fundType === "all" || fund.type === fundType);
   return (
     <GroupedTreemap
+      listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"
       controlsClassName="self-start"
       rows={(["CERF", "CBPF"] as const).map((type) => ({

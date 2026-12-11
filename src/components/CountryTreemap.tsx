@@ -14,6 +14,7 @@ import { formatBudget } from "@/lib/entities";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
 import { geographicStyle, geographicSubregion } from "@/lib/geographicExpenses";
 import { getRegionStyle } from "@/lib/regionGroupings";
+import { useListOptions } from "@/hooks/useListOptions";
 
 interface CountryExpense {
   level?: import("@/lib/geographicExpenses").GeographicLevel;
@@ -89,6 +90,7 @@ export function CountryTreemap({
   hideHeader,
   onCountryClick,
 }: CountryTreemapProps) {
+  const listOptions = useListOptions();
   const positiveCountries = data.filter(
     (country) => Number.isFinite(country.total) && country.total > 0,
   );
@@ -154,6 +156,7 @@ export function CountryTreemap({
 
   return (
     <GroupedTreemap<string, string, CountryExpense, never>
+      listOptions={listOptions}
       viewControlPlacement="start"
       rows={rows.map((row) => ({
         ...row,

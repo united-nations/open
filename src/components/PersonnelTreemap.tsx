@@ -16,6 +16,7 @@ import { getSystemGroupingStyle } from "@/lib/systemGroupings";
 import { formatPeople, type PersonnelData } from "@/lib/personnel";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
 import type { Entity } from "@/types";
+import { useListOptions } from "@/hooks/useListOptions";
 
 type PersonnelTile = {
   key: string;
@@ -37,6 +38,8 @@ export function PersonnelTreemap({
   onOpenEntity: (entity: string) => void;
   controls?: React.ReactNode;
 }) {
+  // A second list on the page; only the main list keeps `?filter=`.
+  const listOptions = useListOptions(null);
   const personnelLink = usePanelHashValue("personnel");
   const organizations = data.organizations;
   const available = organizations.length > 0;
@@ -136,6 +139,7 @@ export function PersonnelTreemap({
         // Site-wide controls (pilot): Chart / List is a small icon toggle at
         // the very left, then the measures as segmented controls; filters
         // sit one row below.
+        listOptions={listOptions}
         viewControlPlacement="start"
         leadingControls={controls}
         rows={rows}

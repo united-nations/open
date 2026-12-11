@@ -1,4 +1,5 @@
 "use client";
+import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
@@ -45,6 +46,7 @@ import { useYearRanges } from "@/lib/useYearRanges";
 import { loadCebAssessmentOutstanding } from "@/lib/cebAssessmentOutstanding";
 import type { BudgetEntry, Entity, EntityRevenue } from "@/types";
 import cebSource from "../../public/data/ceb-source.json";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -62,6 +64,7 @@ export function EntitiesTreemap({
   overviewControl?: ReactNode;
   active?: boolean;
 }) {
+  const listOptions = useListOptions();
   const yearRanges = useYearRanges();
   const spendingYears = yearRanges.entitySpending.years;
   const revenueYears = yearRanges.entityRevenue.years;
@@ -72,6 +75,7 @@ export function EntitiesTreemap({
     {},
   );
   const [showRevenue, setShowRevenue] = useState(false);
+  const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);
   // While the financing key is open or pointed at, tiles are colored by
   // financing instrument instead of by group (see ColorKeyDisclosure).
   const [fundingKeyActive, setFundingKeyActive] = useState(false);
@@ -441,30 +445,40 @@ export function EntitiesTreemap({
         requestKey={`${showRevenue}-${currentYear}`}
       />
       <GroupedTreemap<string, never, Entity, string>
+        listOptions={listOptions}
         layout={{
           rowOrder: "input",
           orderedBands: true,
           minBandHeight: 28,
           rowGap: 3,
         }}
-        // Site-wide controls (pilot): Chart / List is a small icon toggle at
-        // the very left, then the measures as segmented controls; filters
-        // sit one row below.
+        // One row: Chart / List as a small icon toggle at the very left,
+        // then the measures and, for revenue, the financing key. The open
+        // key appears below the row.
         viewControlPlacement="start"
-        secondaryControls={
-          <div
-            className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-500 motion-safe:ease-in-out ${showRevenue ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"}`}
-            aria-hidden={!showRevenue}
-            inert={!showRevenue}
-          >
-            <div className="min-h-0 overflow-hidden">
+        controlsClassName={CONTROL_ROW_CLASS}
+        secondaryControls={<div ref={setKeyPanel} />}
+        leadingControls={
+          <>
+            {overviewControl}
+            <BinaryToggle
+              variant="segmented"
+              label="Financial measure"
+              options={[
+                { value: "funding", label: "Revenue" },
+                { value: "spending", label: "Expenditure" },
+              ]}
+              value={showRevenue ? "funding" : "spending"}
+              onValueChange={(value) => setShowRevenue(value === "funding")}
+            />
+            {showRevenue && (
               <ColorKeyDisclosure
-                className="pt-3"
                 title="Financing instruments"
                 showLabel="Color by financing instrument"
                 hideLabel="Back to organization groups"
                 note="Organizations are colored by financing instrument while this key is open. Close it to color them by their group in the UN System Chart again."
                 onActiveChange={setFundingKeyActive}
+                panelTarget={keyPanel}
                 items={FINANCING_INSTRUMENT_ORDER.filter(
                   (type) =>
                     type !== "Unresolved" ||
@@ -485,22 +499,7 @@ export function EntitiesTreemap({
                     ),
                 }))}
               />
-            </div>
-          </div>
-        }
-        leadingControls={
-          <>
-            {overviewControl}
-            <BinaryToggle
-              variant="segmented"
-              label="Financial measure"
-              options={[
-                { value: "funding", label: "Revenue" },
-                { value: "spending", label: "Expenditure" },
-              ]}
-              value={showRevenue ? "funding" : "spending"}
-              onValueChange={(value) => setShowRevenue(value === "funding")}
-            />
+            )}
           </>
         }
         rows={rows.map((row) => ({

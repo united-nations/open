@@ -18,6 +18,6 @@ owner: open-data
 last_checked: 2026-12-10
 status: current
 ---
-The CEB financial data was retrieved on 29 October 2026. The International Trade Centre did not report for 2025.
+The CEB financial data was retrieved on {{ceb.retrieved}}. The International Trade Centre did not report for 2025.
 
-The regular-budget honour roll is dated 10 November 2026. The outstanding balances are dated 30 September 2026.
+The regular-budget honour roll is dated {{honour-roll.as-of}}. The outstanding balances are dated {{rb-outstanding.as-of}}.

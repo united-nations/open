@@ -6,7 +6,6 @@ import { SecretariatMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
 import { BudgetTreemap } from "@/components/BudgetTreemap";
-import { ChartAbout } from "@/components/notes/ChartAbout";
 
 export const metadata: Metadata = {
   title: "UN Secretariat Extrabudgetary Resources",
@@ -40,9 +39,6 @@ export default function TrustFundsPage() {
         }
       />
       <PageBody>
-        <div className="mb-3">
-          <ChartAbout chart="trust-funds" />
-        </div>
         <BudgetTreemap
           dataset="budget-trust-funds"
           hashPrefix="trust-fund"

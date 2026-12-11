@@ -25,6 +25,18 @@ export function bn(amount, digits = 1) {
   return `$${(amount / 1e9).toFixed(digits)}bn`;
 }
 
+/** "2026-12-09" → "9 December 2026". */
+function longDate(iso, what) {
+  if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso))
+    throw new Error(`FAQ figures: no date for ${what}`);
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** Build every named figure. Values are strings, ready for the text. */
 export function loadFaqFigures(root) {
   const data = (file) => readJson(root, `public/data/${file}`);
@@ -96,6 +108,27 @@ export function loadFaqFigures(root) {
   add(
     "ppb.2024.extrabudgetary",
     bn(need(budget?.values.extrabudgetary, "extrabudgetary expenditure")),
+  );
+
+  // Source dates. The latest year in the manifest gives the current snapshot.
+  add(
+    "ceb.retrieved",
+    longDate(data("ceb-source.json").retrievedAt, "CEB retrieval"),
+  );
+  const manifest = data("manifest.json");
+  const latest = (key, file) => {
+    const year = manifest[key]?.max;
+    if (!Number.isInteger(year))
+      throw new Error(`FAQ figures: no manifest year for ${key}`);
+    return longDate(data(`${file}-${year}.json`).meta?.as_of, `${file} as_of`);
+  };
+  add(
+    "honour-roll.as-of",
+    latest("regularBudgetContributors", "regular-budget-contributors"),
+  );
+  add(
+    "rb-outstanding.as-of",
+    latest("regularBudgetOutstanding", "regular-budget-outstanding"),
   );
 
   return figures;

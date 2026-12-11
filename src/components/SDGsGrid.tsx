@@ -61,6 +61,7 @@ import {
   getSDGDetail,
   getSDGNumber,
 } from "@/lib/sdgs";
+import { useListOptions } from "@/hooks/useListOptions";
 
 interface Rect {
   x: number;
@@ -173,6 +174,7 @@ export default function SDGsGrid({
 }: {
   treemapOnly?: boolean;
 }) {
+  const listOptions = useListOptions();
   const yearRanges = useYearRanges();
   const SDG_YEARS = yearRanges.sdgExpenses.years;
 
@@ -581,6 +583,7 @@ export default function SDGsGrid({
         />
         {showList ? (
           <RankedDetailList
+            {...listOptions}
             label="Expenditure by Sustainable Development Goal"
             items={filteredSDGData.flatMap((row) => {
               const sdg = getSDGDetail(row.sdgNumber, sdgs);

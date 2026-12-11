@@ -75,6 +75,12 @@ const PAGE_SOURCES = {
   },
 } as const;
 
+export type PageSourceKey = keyof typeof PAGE_SOURCES;
+
+export function pageSourceHref(source: PageSourceKey): string {
+  return PAGE_SOURCES[source].href;
+}
+
 export function PageSourceLink({
   source,
   label,

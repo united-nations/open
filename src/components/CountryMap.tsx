@@ -48,6 +48,7 @@ import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
 import { loadYearData } from "@/lib/data";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
+import { useListOptions } from "@/hooks/useListOptions";
 
 type CountryExpense = GeographicExpense;
 interface GeographicMapPoint {
@@ -84,6 +85,7 @@ export function CountryMap({
   entityFilter: string;
   setEntityFilter: (selection: string) => void;
 }) {
+  const listOptions = useListOptions();
   const selectedYear = useGlobalYear();
   const [levels, setLevels] = useState<GeographicLevel[]>(
     GEOGRAPHIC_LEVELS.map((item) => item.key),
@@ -465,6 +467,7 @@ export function CountryMap({
           </p>
         ) : view === "list" ? (
           <RankedDetailList
+            {...listOptions}
             label="Expenditure by location"
             items={filteredData
               .filter((row) => Object.keys(row.entities).length > 0)

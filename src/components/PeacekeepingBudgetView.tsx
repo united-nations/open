@@ -71,6 +71,7 @@ import {
   PEACEKEEPING_SIDEBAR_HASH,
   type PeacekeepingMetric,
 } from "@/lib/peacekeepingBudget";
+import { useListOptions } from "@/hooks/useListOptions";
 
 type PointKind = PeacekeepingBudgetAccount["category"];
 
@@ -328,6 +329,7 @@ function MissionCostClassTreemap({
   rows: MissionRow[];
   onOpen: (code: string) => void;
 }) {
+  const listOptions = useListOptions();
   const treemapRows = rows.flatMap((mission) => {
     if (mission.total <= 0) return [];
     const color = KIND_COLOR[mission.kind];
@@ -390,6 +392,7 @@ function MissionCostClassTreemap({
   return (
     <div>
       <GroupedTreemap<MissionRow, never, MissionCostClassLeaf, never>
+        listOptions={listOptions}
         viewControlPlacement="start"
         hideHeader
         hideList
@@ -406,6 +409,7 @@ function MissionCostClassTreemap({
 }
 
 export function PeacekeepingBudgetView() {
+  const listOptions = useListOptions();
   const metric: PeacekeepingMetric = useBudgetStage();
   // Calendar year in which the selected July–June cycle ends.
   const calendarYear = useGlobalYear();
@@ -818,6 +822,7 @@ export function PeacekeepingBudgetView() {
           {hasData && view === "list" && (
             <section className="order-1">
               <RankedDetailList
+                {...listOptions}
                 label="Peacekeeping budget accounts"
                 items={visibleRows.map((row) => ({
                   id: row.code,

@@ -1,4 +1,5 @@
 "use client";
+import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
@@ -51,6 +52,7 @@ import {
 } from "@/lib/financingInstruments";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const emptyMetadata: Entity[] = [];
@@ -108,6 +110,7 @@ function describeSignedBreakdown(
 }
 
 export function ContributorsTreemap() {
+  const listOptions = useListOptions();
   const yearRanges = useYearRanges();
   const years = yearRanges.donors.years;
   const [contributors, setContributors] = useState<Contributor[]>([]);
@@ -446,6 +449,8 @@ export function ContributorsTreemap() {
     >[];
   }, [positiveContributors, toLeaf, byFunding]);
 
+  const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);
+
   return (
     <div className="relative w-full" aria-busy={loading}>
       <DelayedChartLoading pending={loading} requestKey={selectedYear} />
@@ -455,18 +460,20 @@ export function ContributorsTreemap() {
       {contributors.length > 0 && (
         <>
           <GroupedTreemap<ContributorRow, string, Contributor, string>
+            listOptions={listOptions}
             layout={{
               rowOrder: "input",
               orderedBands: true,
               minBandHeight: 28,
               rowGap: 3,
             }}
-            // Site-wide controls: Chart / List as a small icon toggle at
-            // the very left; the filters and the financing key sit one row
-            // below.
+            // One row: Chart / List as a small icon toggle at the very left,
+            // then the organization filter and the financing key. The open
+            // key appears below the row.
             viewControlPlacement="start"
-            secondaryControls={
-              <div className="mt-3 flex flex-wrap items-start gap-3">
+            controlsClassName={CONTROL_ROW_CLASS}
+            leadingControls={
+              <>
                 {!loadingMetadata && (
                   <OrganizationHierarchySelect
                     groups={organizationGroups}
@@ -481,6 +488,7 @@ export function ContributorsTreemap() {
                   hideLabel="Back to contributor groups"
                   note="Contributors are colored by financing instrument while this key is open. Close it to color them by contributor group again."
                   onActiveChange={setByFunding}
+                  panelTarget={keyPanel}
                   items={availableFunding.map(({ type }) => ({
                     key: type,
                     label: getFinancingInstrumentLabel(type),
@@ -495,8 +503,9 @@ export function ContributorsTreemap() {
                       ),
                   }))}
                 />
-              </div>
+              </>
             }
+            secondaryControls={<div ref={setKeyPanel} />}
             rows={rows.map((row) => ({
               ...row,
               value: signedContributors

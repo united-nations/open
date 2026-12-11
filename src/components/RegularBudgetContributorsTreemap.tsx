@@ -45,6 +45,7 @@ import {
   replaceToSidebar,
   clearSidebarHash,
 } from "@/hooks/useDeepLink";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -62,6 +63,7 @@ function inSelectedRegions(name: string, regions: readonly string[]) {
 }
 
 export function RegularBudgetContributorsTreemap() {
+  const listOptions = useListOptions();
   const years = useYearRanges().regularBudgetContributors;
   const selectedYear = useGlobalYear();
   const hasYear = years.years.includes(selectedYear);
@@ -202,6 +204,7 @@ export function RegularBudgetContributorsTreemap() {
             RegularBudgetContributor,
             never
           >
+            listOptions={listOptions}
             viewControlPlacement="start"
             secondaryControls={
               <div className="mt-3 flex flex-wrap items-center gap-3">

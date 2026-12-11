@@ -36,6 +36,7 @@ import type {
   SecretariatMissionLocation,
   SecretariatOverviewData,
 } from "@/types";
+import { useListOptions } from "@/hooks/useListOptions";
 
 type MappedGroup = MappedMissionGroup;
 const DEFAULT_MISSION_KINDS: readonly MappedGroup[] = ["spm", "pko"];
@@ -87,6 +88,7 @@ export function FieldMissionsMap({
 }: {
   kinds?: readonly MappedGroup[];
 }) {
+  const listOptions = useListOptions();
   const mapHeight = useViewportMapHeight(520);
   const years = useYearRanges().secretariatOverview;
   const globalYear = useGlobalYear();
@@ -385,6 +387,7 @@ export function FieldMissionsMap({
 
       {showList ? (
         <RankedDetailList
+          {...listOptions}
           label="Field mission expenditure"
           items={model.points.map((point) => ({
             id: point.label,

@@ -1,4 +1,5 @@
 "use client";
+import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
@@ -434,6 +435,7 @@ function BudgetDetailSidebar({
   dataset,
   view,
   years,
+  calendarYear,
   yearControl,
   onClose,
 }: BudgetSidebarProps & {
@@ -812,6 +814,18 @@ function BudgetDetailSidebar({
                 )}
               </div>
             </details>
+          )}
+          {dataset.startsWith("budget-ppb") && (
+            <SecretariatViewLinks
+              from={{ page: "programme-budget", unitId: node.id }}
+              year={calendarYear}
+            />
+          )}
+          {dataset.startsWith("budget-pko") && node.code && (
+            <SecretariatViewLinks
+              from={{ page: "peacekeeping-budget", code: node.code }}
+              year={calendarYear}
+            />
           )}
         </>
       </div>

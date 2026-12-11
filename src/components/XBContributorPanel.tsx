@@ -23,6 +23,7 @@ import type {
   BudgetNodeSource,
 } from "@/types";
 import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const UNODC_MEASURE_NOTE =
   "Pledged contributions, rather than money received or spent.";
@@ -240,6 +241,7 @@ export function XBContributorPanel({
   compact?: boolean;
   onSourceSeriesChange?: (series: XBContributorSeries | null) => void;
 }) {
+  const listOptions = useListOptions(null);
   const [data, setData] = useState<XBContributorsData | null>(null);
   const [error, setError] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -368,6 +370,7 @@ export function XBContributorPanel({
             </>
           ) : (
             <GroupedTreemap<never, never, XBContributorRow, never>
+              listOptions={listOptions}
               viewControlPlacement="start"
               totalLabel="Listed amounts"
               showRowLabels={false}

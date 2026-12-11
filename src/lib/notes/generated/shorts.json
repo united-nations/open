@@ -250,8 +250,8 @@
   },
   "pooled-funds-not-additive": {
     "kind": "faq",
-    "short": "Transfers from pooled funds can also appear in the accounts of the organizations that receive them.",
-    "question": "Why can I not add pooled funds to the organizations’ figures?",
+    "short": "Organizations that receive money from a pooled fund also report it in their own accounts, so the totals overlap.",
+    "question": "How do pooled funds relate to the organizations’ figures?",
     "group": "who-is-counted",
     "rank": 5,
     "charts": ["pooled-funds", "trust-funds"]
@@ -296,7 +296,7 @@
   },
   "secretariat-three-totals": {
     "kind": "faq",
-    "short": "The charts show figures from audited accounts, the Secretariat annual report or the programme budget.",
+    "short": "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents.",
     "question": "Why do the UN Secretariat totals differ between pages?",
     "group": "which-number",
     "rank": 1,

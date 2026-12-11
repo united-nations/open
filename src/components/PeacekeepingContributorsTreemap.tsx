@@ -35,6 +35,7 @@ import type {
 
 import { peacekeepingContributorSources } from "@/lib/peacekeepingSources";
 import { PEACEKEEPING_ASSESSMENT_COLOR } from "@/lib/peacekeepingBudget";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -45,6 +46,7 @@ function inSelectedRegions(name: string, regions: readonly string[]) {
 }
 
 export function PeacekeepingContributorsTreemap() {
+  const listOptions = useListOptions();
   const years = useYearRanges().peacekeepingContributors;
   // The global calendar year selects the cycle that ends in it.
   const calendarYear = useGlobalYear();
@@ -206,6 +208,7 @@ export function PeacekeepingContributorsTreemap() {
             PeacekeepingContributor,
             never
           >
+            listOptions={listOptions}
             viewControlPlacement="start"
             secondaryControls={
               <div className="mt-3 flex flex-wrap items-center gap-3">

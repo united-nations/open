@@ -6,7 +6,6 @@ import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { BudgetTreemap } from "@/components/BudgetTreemap";
 import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
-import { ChartAbout } from "@/components/notes/ChartAbout";
 import { toggleFundingSource } from "@/components/FundingSourcePills";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -15,7 +14,6 @@ import {
   type PpbGrouping,
 } from "@/lib/budgetGroupings";
 import {
-  SEPARATE_BUDGET_SECTIONS,
   separateFromSearch,
   withSeparate,
   type SeparateBudgets,
@@ -28,7 +26,6 @@ import {
 import { pageYears } from "@/lib/pageYears";
 import type { BudgetMetricKey } from "@/types";
 
-const SEPARATE_NAMES = Object.values(SEPARATE_BUDGET_SECTIONS).join(", ");
 // The switch removes only their extrabudgetary expenditure, never the
 // regular-budget grant: the same scope as the Secretariat overview.
 const SEPARATE_LABEL =
@@ -141,88 +138,79 @@ export function RegularBudgetView() {
           panel show a StageNotice; the panel stays open. */}
       <BudgetTreemap
         toolbarControls={
-          <SegmentedControl
-            label="Budget metric"
-            value={metric}
-            onValueChange={(value) => {
-              const nextMetric = METRICS.find(
-                (item) => item.key === value,
-              )?.key;
-              if (nextMetric) setBudgetStage(nextMetric);
-            }}
-            // A stage without figures for the year stays selectable: the chart
-            // then names the years and stages that have figures.
-            options={METRICS.map((item) => {
-              const missing = !METRIC_YEARS[item.key].includes(year);
-              return {
-                value: item.key,
-                label: missing ? `${item.label} · no data` : item.label,
-                description: missing
-                  ? `No ${item.label} figures for ${year}.`
-                  : item.description,
-              };
-            })}
-          />
-        }
-        filterRow={
-          <div
-            role="group"
-            aria-label="Filters"
-            className="flex flex-wrap items-center gap-x-4 gap-y-2"
-          >
-            <ColorKeyDisclosure
-              title="Funding sources"
-              showLabel="Color by funding source"
-              hideLabel="Back to budget parts"
-              note="The budget is colored by funding source while this key is open. Close it to color it by programme budget part again."
-              onActiveChange={setFundingKeyActive}
-              items={(metric === "expenditure"
-                ? fundingSourcesForYear(year)
-                : BUDGET_FUNDING_SOURCES
-              ).map((source) => {
-                const disabled =
-                  metric !== "expenditure" && source !== "regular_budget";
+          <>
+            <SegmentedControl
+              label="Budget metric"
+              value={metric}
+              onValueChange={(value) => {
+                const nextMetric = METRICS.find(
+                  (item) => item.key === value,
+                )?.key;
+                if (nextMetric) setBudgetStage(nextMetric);
+              }}
+              // A stage without figures for the year stays selectable: the chart
+              // then names the years and stages that have figures.
+              options={METRICS.map((item) => {
+                const missing = !METRIC_YEARS[item.key].includes(year);
                 return {
-                  key: source,
-                  label: fundingSources[source].label,
-                  explanation: disabled
-                    ? `${fundingSources[source].explanation} Shown only in the Expenditure view.`
-                    : fundingSources[source].explanation,
-                  color: fundingSources[source].color,
-                  selected: active.includes(source),
-                  disabled,
-                  onToggle: () =>
-                    setActive(toggleFundingSource(active, source)),
+                  value: item.key,
+                  label: missing ? `${item.label} · no data` : item.label,
+                  description: missing
+                    ? `No ${item.label} figures for ${year}.`
+                    : item.description,
                 };
               })}
             />
-            {showSeparate && (
-              <div className="flex items-center gap-2">
-                <Switch
-                  id={separateId}
-                  checked={separate === "exclude"}
-                  onCheckedChange={(checked) =>
-                    setSeparate(checked ? "exclude" : "include")
-                  }
-                />
-                <label
-                  htmlFor={separateId}
-                  className="cursor-pointer text-sm text-gray-700"
-                >
-                  {SEPARATE_LABEL}
-                </label>
-              </div>
-            )}
-            <div className="ms-auto">
-              <ChartAbout chart="programme-budget" year={year}>
-                {showSeparate
-                  ? excludeSeparate
-                    ? `Leaves out the extrabudgetary expenditure of ${SEPARATE_NAMES}; their own budgets and accounts cover it. Their regular-budget grants stay, as in the Secretariat overview.`
-                    : `Includes the extrabudgetary expenditure of ${SEPARATE_NAMES}. Each of them also has its own budget and accounts.`
-                  : undefined}
-              </ChartAbout>
+            <div
+              role="group"
+              aria-label="Filters"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2"
+            >
+              <ColorKeyDisclosure
+                title="Funding sources"
+                showLabel="Color by funding source"
+                hideLabel="Back to budget parts"
+                note="The budget is colored by funding source while this key is open. Close it to color it by programme budget part again."
+                onActiveChange={setFundingKeyActive}
+                items={(metric === "expenditure"
+                  ? fundingSourcesForYear(year)
+                  : BUDGET_FUNDING_SOURCES
+                ).map((source) => {
+                  const disabled =
+                    metric !== "expenditure" && source !== "regular_budget";
+                  return {
+                    key: source,
+                    label: fundingSources[source].label,
+                    explanation: disabled
+                      ? `${fundingSources[source].explanation} Shown only in the Expenditure view.`
+                      : fundingSources[source].explanation,
+                    color: fundingSources[source].color,
+                    selected: active.includes(source),
+                    disabled,
+                    onToggle: () =>
+                      setActive(toggleFundingSource(active, source)),
+                  };
+                })}
+              />
+              {showSeparate && (
+                <div className="flex items-center gap-2">
+                  <Switch
+                    id={separateId}
+                    checked={separate === "exclude"}
+                    onCheckedChange={(checked) =>
+                      setSeparate(checked ? "exclude" : "include")
+                    }
+                  />
+                  <label
+                    htmlFor={separateId}
+                    className="cursor-pointer text-sm text-gray-700"
+                  >
+                    {SEPARATE_LABEL}
+                  </label>
+                </div>
+              )}
             </div>
-          </div>
+          </>
         }
         dataset={DATASETS[metric]}
         hashPrefix="regular-budget"

@@ -6,7 +6,7 @@
 // Outputs (committed):
 //   src/lib/noteIds.ts                     id types, so a wrong id fails typecheck
 //   src/lib/notes/generated/notes.json     public, current notes (FAQ page, PageFaq)
-//   src/lib/notes/generated/shorts.json    short texts only (ChartAbout, client)
+//   src/lib/notes/generated/shorts.json    short texts only (client)
 //
 // Internal and non-current notes never enter an output file.
 import { execFileSync } from "node:child_process";

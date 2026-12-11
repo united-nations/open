@@ -105,7 +105,6 @@ test("2. every id used in src and content exists and is current", () => {
   const used = new Map();
   const add = (id, where) => used.set(id, [...(used.get(id) ?? []), where]);
   const patterns = [
-    /<ChartAbout[^>]*\bchart="([^"]+)"/g,
     /<Term[^>]*\bid="([^"]+)"/g,
     /\bget(?:Note|Faq)\("([^"]+)"\)/g,
     /<PageFaq[^>]*\bids=\{\[([^\]]*)\]/g,

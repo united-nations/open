@@ -35,8 +35,10 @@ import {
 import { formatBudget } from "@/lib/entities";
 import { useGlobalYear } from "@/lib/globalYear";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { useListOptions } from "@/hooks/useListOptions";
 
 export function FunctionsChart() {
+  const listOptions = useListOptions();
   const { data, error } = useFunctionExpenses();
   const year = useGlobalYear();
   const [pending, setSelected] = useDeepLink({
@@ -89,6 +91,7 @@ export function FunctionsChart() {
         </p>
       )}
       <GroupedTreemap
+        listOptions={listOptions}
         viewControlPlacement="start"
         className="[&>div:first-child]:flex [&>div:first-child]:min-h-24 [&>div:first-child]:items-end [&>div:first-child>div]:w-full [&>div:nth-child(2)]:flow-root"
         rows={UN_FUNCTIONS.map((item) => ({

@@ -1,4 +1,5 @@
 "use client";
+import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
 import Link from "next/link";
 import {
@@ -1085,6 +1086,12 @@ function TrustFundDetails({
                 </ul>
               </FinancialPanelSection>
             </div>
+          )}
+          {node.kind === "entity" && node.code && (
+            <SecretariatViewLinks
+              from={{ page: "trust-funds", code: node.code }}
+              year={year}
+            />
           )}
         </>
       </FinancialDetailPanel>

@@ -58,9 +58,9 @@ try {
         `${route}: semibold source links`,
       );
     }
-    // Every data page ends with the shared footer and its methodology link.
-    const footer = page.locator("[data-page-faq]");
-    assert.equal(await footer.count(), 1, `${route}: one page footer`);
+    // Every data page ends with About the data and its methodology link.
+    const footer = page.locator("[data-page-references]");
+    assert.equal(await footer.count(), 1, `${route}: one About the data block`);
     assert.equal(
       await footer.locator("[data-methodology-link]").count(),
       1,

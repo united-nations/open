@@ -48,6 +48,7 @@ import type {
   RegularBudgetContributorsData,
   RegularBudgetOutstandingContributor,
 } from "@/types";
+import { useListOptions } from "@/hooks/useListOptions";
 
 type SortKey = "name" | "amount" | "share" | "relative" | "change" | "percent";
 const TABLE_COLUMNS = "28% 13% 14% 21% 12% 12%";
@@ -57,6 +58,8 @@ export function RegularBudgetOutstandingView({
 }: {
   onSelect: (name: string, year: number) => void;
 }) {
+  // A second list on the page; only the main list keeps `?filter=`.
+  const listOptions = useListOptions(null);
   const { rows, error } = useRegularBudgetOutstanding();
   const range = useYearRanges().regularBudgetOutstanding;
   const assessmentYears = useYearRanges().regularBudgetContributors.years;
@@ -341,6 +344,7 @@ export function RegularBudgetOutstandingView({
               RegularBudgetOutstandingContributor,
               never
             >
+              listOptions={listOptions}
               viewControlPlacement="start"
               rows={treemapRows}
               plotClassName="h-[460px] sm:h-[560px]"
@@ -361,6 +365,7 @@ export function RegularBudgetOutstandingView({
             />
           ) : view === "list" ? (
             <RankedDetailList
+              {...listOptions}
               label="Outstanding balances by Member State"
               items={tableRows.map((row) => ({
                 id: row.name,

@@ -1,4 +1,5 @@
 "use client";
+import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { secretariatAggregate } from "@/lib/sources/secretariatSrc";
@@ -15,7 +16,6 @@ import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
 import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { SecretariatEntitySidebar } from "@/components/SecretariatEntitySidebar";
-import { ChartAbout } from "@/components/notes/ChartAbout";
 import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
 import {
@@ -42,6 +42,7 @@ import type {
   SecretariatOverviewData,
   SecretariatOverviewEntity,
 } from "@/types";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -81,6 +82,7 @@ interface OverviewTile {
 }
 
 export function SecretariatOverview() {
+  const listOptions = useListOptions();
   const [entityNames, setEntityNames] = useState<Record<string, string>>({});
   useEffect(() => {
     let active = true;
@@ -119,6 +121,7 @@ export function SecretariatOverview() {
   // While the funding key is open (or previewed), tiles are colored by
   // funding source instead of by priority area.
   const [byFunding, setByFunding] = useState(false);
+  const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);
   // An entity split across priority areas has one tile per area: outline
   // the tile that was used.
   const [selectedTileId, setSelectedTileId] = useState<string | null>(null);
@@ -421,32 +424,33 @@ export function SecretariatOverview() {
         requestKey={year}
       />
       <GroupedTreemap<string, SecretariatGroup, OverviewTile, never>
-        // Site-wide controls: Chart / List as a small icon toggle at the
-        // very left; the funding key and the chart note sit one row below.
+        // One row: Chart / List as a small icon toggle at the very left,
+        // then the funding key. The open key appears below the row.
+        listOptions={listOptions}
         viewControlPlacement="start"
-        secondaryControls={
-          <div className="mt-3 flex flex-wrap items-start gap-3">
-            <ColorKeyDisclosure
-              title="Funding sources"
-              showLabel="Color by funding source"
-              hideLabel="Back to priority areas"
-              note="Entities are colored by funding source while this key is open. Close it to color them by priority area again."
-              onActiveChange={setByFunding}
-              items={BUDGET_FUNDING_SOURCES.map((source) => ({
-                key: source,
-                label: fundingSources[source].label,
-                explanation: fundingSources[source].explanation,
-                color: fundingSources[source].color,
-                selected: activeFunding.includes(source),
-                onToggle: () =>
-                  setActiveFunding((currentSources) =>
-                    toggleFundingSource(currentSources, source),
-                  ),
-              }))}
-            />
-            <ChartAbout chart="secretariat-overview" year={year} />
-          </div>
+        controlsClassName={CONTROL_ROW_CLASS}
+        leadingControls={
+          <ColorKeyDisclosure
+            title="Funding sources"
+            showLabel="Color by funding source"
+            hideLabel="Back to priority areas"
+            note="Entities are colored by funding source while this key is open. Close it to color them by priority area again."
+            onActiveChange={setByFunding}
+            panelTarget={keyPanel}
+            items={BUDGET_FUNDING_SOURCES.map((source) => ({
+              key: source,
+              label: fundingSources[source].label,
+              explanation: fundingSources[source].explanation,
+              color: fundingSources[source].color,
+              selected: activeFunding.includes(source),
+              onToggle: () =>
+                setActiveFunding((currentSources) =>
+                  toggleFundingSource(currentSources, source),
+                ),
+            }))}
+          />
         }
+        secondaryControls={<div ref={setKeyPanel} />}
         rows={rows
           .map((row) => ({
             ...row,

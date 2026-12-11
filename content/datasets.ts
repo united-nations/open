@@ -1,9 +1,7 @@
 /**
  * The fixed list of datasets that notes and charts refer to.
  *
- * `label` is the short source name on a chart's "About" chip. Three are
- * fixed: Accounts (CEB), Expenditure (Secretariat overview) and Budget report
- * (programme budget). Change a label here, nowhere else.
+ * `label` is a short source name.
  *
  * `method` is the anchor of the dataset's methodology section on About.
  */

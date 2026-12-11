@@ -1,6 +1,6 @@
 /**
- * The small public index that client components (ChartAbout) import: short
- * texts and FAQ questions only, no long answers.
+ * The small public index of short texts and FAQ questions for client code:
+ * no long answers.
  */
 import { FAQ_GROUP_TITLES } from "../../../content/pages";
 import { isNoteEnabled } from "@/lib/featureFlags";

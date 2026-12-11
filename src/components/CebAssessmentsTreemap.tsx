@@ -26,10 +26,12 @@ import {
 import { formatBudget } from "@/lib/contributors";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const colors = CEB_ASSESSMENT_COLORS;
 
 export function CebAssessmentsTreemap() {
+  const listOptions = useListOptions();
   const { years } = useYearRanges().cebAssessments;
   const year = useGlobalYear();
   const hasYearData = years.includes(year);
@@ -225,6 +227,7 @@ export function CebAssessmentsTreemap() {
         />
       </div>
       <GroupedTreemap
+        listOptions={listOptions}
         viewControlPlacement="start"
         rows={[{ key: "assessments", label: "Assessments", leaves }]}
         additionalListItems={matches

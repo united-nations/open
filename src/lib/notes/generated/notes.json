@@ -261,7 +261,7 @@
       "coverage"
     ],
     "short": "The UN System financial data covers 2025, and 2024 is the latest year that includes the International Trade Centre.",
-    "html": "<p>The CEB financial data was retrieved on 29 October 2026. The International Trade Centre did not report for 2025.</p>\n<p>The regular-budget honour roll is dated 10 November 2026. The outstanding balances are dated 30 September 2026.</p>",
+    "html": "<p>The CEB financial data was retrieved on 29 October 2026. The International Trade Centre did not report for 2025.</p>\n<p>The regular-budget honour roll is dated 9 December 2026. The outstanding balances are dated 30 September 2026.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -340,15 +340,9 @@
     "question": "Why do the extrabudgetary totals of the Secretariat differ between pages?",
     "group": "which-number",
     "rank": 3,
-    "aliases": [
-      "extrabudgetary",
-      "voluntary",
-      "trust funds",
-      "which number",
-      "Trust fund accounts"
-    ],
+    "aliases": ["extrabudgetary", "voluntary", "trust funds", "which number"],
     "short": "The four figures cover voluntary revenue, trust fund expenditure, extrabudgetary expenditure in the overview and expenditure in the programme budget documents.",
-    "html": "<p>The four labels refer to different measures for 2024.</p>\n<ul>\n<li><strong>Accounts.</strong> CEB reports $3.2bn in voluntary revenue for the UN Secretariat.</li>\n<li><strong>Trust fund accounts.</strong> The audited trust fund schedules show $3.4bn in expenditure.</li>\n<li><strong>Expenditure.</strong> The Secretariat overview shows $4.9bn in extrabudgetary expenditure.</li>\n<li><strong>Budget report.</strong> The programme budget documents show $9.2bn in extrabudgetary expenditure.</li>\n</ul>",
+    "html": "<p>The pages use different measures. For 2024:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $3.2bn in voluntary revenue for the UN Secretariat.</li>\n<li><strong>Extrabudgetary page.</strong> The audited trust fund schedules show $3.4bn in expenditure.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $4.9bn in extrabudgetary expenditure.</li>\n<li><strong>Programme budget.</strong> The budget documents show $9.2bn in extrabudgetary expenditure.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -774,7 +768,7 @@
   "pooled-funds-not-additive": {
     "id": "pooled-funds-not-additive",
     "kind": "faq",
-    "question": "Why can I not add pooled funds to the organizations’ figures?",
+    "question": "How do pooled funds relate to the organizations’ figures?",
     "group": "who-is-counted",
     "rank": 5,
     "aliases": [
@@ -786,8 +780,8 @@
       "Peacebuilding Fund",
       "not additive"
     ],
-    "short": "Transfers from pooled funds can also appear in the accounts of the organizations that receive them.",
-    "html": "<p>Transfers from pooled funds can also appear in the accounts of the organizations that receive them. Adding the two totals can count the same funds twice.</p>",
+    "short": "Organizations that receive money from a pooled fund also report it in their own accounts, so the totals overlap.",
+    "html": "<p>Pooled funds transfer money to UN organizations, which also report it in their own accounts. The pooled-fund totals and the organization totals overlap, so do not add them.</p>",
     "sources": [
       {
         "label": "Multi-Partner Trust Fund Office Gateway",
@@ -940,17 +934,13 @@
     "aliases": [
       "Secretariat total",
       "which number",
-      "Accounts",
-      "Expenditure",
-      "Budget report",
-      "chart label",
-      "source label",
-      "regular budget",
-      "bridge",
-      "reconciliation"
+      "accounts",
+      "annual report",
+      "budget documents",
+      "regular budget"
     ],
-    "short": "The charts show figures from audited accounts, the Secretariat annual report or the programme budget.",
-    "html": "<p>The labels identify the source of each 2024 figure.</p>\n<ul>\n<li><strong>Accounts.</strong> CEB reports $7.60bn for the UN Secretariat and $7.34bn for Peacekeeping Operations.</li>\n<li><strong>Expenditure.</strong> The Secretariat overview shows $14.53bn from the annual report data.</li>\n<li><strong>Budget report.</strong> The programme budget documents show $3.35bn in regular-budget expenditure.</li>\n</ul>",
+    "short": "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents.",
+    "html": "<p>The pages use different sources. For 2024:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.60bn for the UN Secretariat and $7.34bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $14.53bn.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.35bn in regular-budget expenditure.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",

@@ -1,4 +1,6 @@
 "use client";
+import { ColorKeyPanelContext } from "@/components/ColorKeyDisclosure";
+import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import {
   budgetFundingAggregate,
   budgetRowsAggregate,
@@ -130,6 +132,7 @@ import {
   TRUST_FUND_SOURCE_COLORS,
   TRUST_FUND_GROUP_COLORS,
 } from "@/lib/secretariatGroupings";
+import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -845,6 +848,7 @@ export function BudgetTreemap({
   toolbarControls,
   fundingKeyActive = false,
 }: BudgetTreemapProps) {
+  const listOptions = useListOptions();
   const yearRanges = useYearRanges();
   const isAudited = dataset.startsWith("budget-audited-");
   const isTrustFund = dataset === "budget-trust-funds";
@@ -904,6 +908,7 @@ export function BudgetTreemap({
       ? ["volume_i", "separate_entities"]
       : ["volume_i"],
   );
+  const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadedRequest, setLoadedRequest] = useState("");
   // A measure switch loads a different annual file. Keep the old measure with
@@ -2479,93 +2484,102 @@ export function BudgetTreemap({
               ))}
           </div>
         )}
-        <GroupedTreemap<
-          BudgetNode,
-          BudgetNode,
-          SharedBudgetLeafData,
-          BudgetFundingSource
-        >
-          footer={
-            isTrustFund ? (
-              <p className="text-sm text-gray-600">
-                List includes zero and negative expenditure.
-              </p>
-            ) : undefined
-          }
-          rows={sharedRows
-            .map((row) =>
-              usesSharedProgrammeBudget
-                ? colorForFundingKey(row, fundingKeyActive)
-                : row,
-            )
-            .map((row) => ({
-              ...row,
-              valueLabel: row.data
-                ? formatBudgetNode(row.data)
-                : row.valueLabel,
-              subgroups: row.subgroups?.map((group) => ({
-                ...group,
-                valueLabel: group.data
-                  ? formatBudgetNode(group.data)
-                  : undefined,
-              })),
-            }))}
-          additionalListItems={signedFundListItems}
-          showRowLabels
-          // Group labels sit above the tiles (row bands). Trust funds: largest
-          // group first; small groups merge into "Other (n)", which zooms in.
-          // Programme budget: budget parts keep their order in ordered bands.
-          rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-          selectedId={usesSharedTrustFundExpenses ? selectedId : undefined}
-          layout={
-            usesSharedTrustFundExpenses
-              ? { rowOrder: "value-desc", rowGap: 3 }
-              : usesSharedProgrammeBudget
-                ? {
-                    rowOrder: "input",
-                    orderedBands: true,
-                    minBandHeight: 28,
-                    rowGap: 3,
-                  }
-                : undefined
-          }
-          // Site-wide controls: Chart / List as a small icon toggle at the
-          // very left, then the measure and "Group by"; filters sit one row
-          // below.
-          leadingControls={
-            toolbarControls || ppbGroupingControl || groupingControl ? (
+        <ColorKeyPanelContext.Provider value={keyPanel}>
+          <GroupedTreemap<
+            BudgetNode,
+            BudgetNode,
+            SharedBudgetLeafData,
+            BudgetFundingSource
+          >
+            listOptions={listOptions}
+            otherRows={isTrustFund ? "list" : undefined}
+            footer={
+              isTrustFund ? (
+                <p className="text-sm text-gray-600">
+                  List includes zero and negative expenditure.
+                </p>
+              ) : undefined
+            }
+            rows={sharedRows
+              .map((row) =>
+                usesSharedProgrammeBudget
+                  ? colorForFundingKey(row, fundingKeyActive)
+                  : row,
+              )
+              .map((row) => ({
+                ...row,
+                valueLabel: row.data
+                  ? formatBudgetNode(row.data)
+                  : row.valueLabel,
+                subgroups: row.subgroups?.map((group) => ({
+                  ...group,
+                  valueLabel: group.data
+                    ? formatBudgetNode(group.data)
+                    : undefined,
+                })),
+              }))}
+            additionalListItems={signedFundListItems}
+            showRowLabels
+            // Group labels sit above the tiles (row bands). Trust funds: largest
+            // group first; small groups merge into "Other (n)", which zooms in.
+            // Programme budget: budget parts keep their order in ordered bands.
+            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+            selectedId={usesSharedTrustFundExpenses ? selectedId : undefined}
+            layout={
+              usesSharedTrustFundExpenses
+                ? { rowOrder: "value-desc", rowGap: 3 }
+                : usesSharedProgrammeBudget
+                  ? {
+                      rowOrder: "input",
+                      orderedBands: true,
+                      minBandHeight: 28,
+                      rowGap: 3,
+                    }
+                  : undefined
+            }
+            // One row: Chart / List as a small icon toggle at the very left,
+            // then the measure, "Group by" and the filters. An open color key
+            // appears below the row; the reporting sources sit below it.
+            leadingControls={
+              toolbarControls ||
+              ppbGroupingControl ||
+              groupingControl ||
+              filterRow ? (
+                <>
+                  {toolbarControls}
+                  {ppbGroupingControl}
+                  {groupingControl}
+                  {filterRow}
+                </>
+              ) : undefined
+            }
+            viewControlPlacement="start"
+            controlsClassName={CONTROL_ROW_CLASS}
+            secondaryControls={
               <>
-                {toolbarControls}
-                {ppbGroupingControl}
-                {groupingControl}
+                <div ref={setKeyPanel} />
+                {reportingSourceFilters && (
+                  <div className="mt-3">{reportingSourceFilters}</div>
+                )}
               </>
-            ) : undefined
-          }
-          viewControlPlacement="start"
-          secondaryControls={
-            filterRow || reportingSourceFilters ? (
-              <div className="mt-3 flex flex-col gap-3">
-                {filterRow}
-                {reportingSourceFilters}
+            }
+            summaries={sharedProgrammeSummaries}
+            totalLabel="Total"
+            plotClassName={BIG_CHART_HEIGHT_CLASS}
+            showLeafValues
+            formatValue={(value) => formatBudget(value)}
+            formatAccessibleValue={(value) => formatBudget(value)}
+            emptyContent={
+              <div className="flex h-full items-center justify-center text-sm text-gray-500">
+                {usesSharedTrustFundExpenses && trustFundSources.length === 0
+                  ? "Select at least one reporting source."
+                  : activeFundingSources.length === 0
+                    ? "Select at least one funding source."
+                    : "No budget value is available for the selected controls."}
               </div>
-            ) : undefined
-          }
-          summaries={sharedProgrammeSummaries}
-          totalLabel="Total"
-          plotClassName={BIG_CHART_HEIGHT_CLASS}
-          showLeafValues
-          formatValue={(value) => formatBudget(value)}
-          formatAccessibleValue={(value) => formatBudget(value)}
-          emptyContent={
-            <div className="flex h-full items-center justify-center text-sm text-gray-500">
-              {usesSharedTrustFundExpenses && trustFundSources.length === 0
-                ? "Select at least one reporting source."
-                : activeFundingSources.length === 0
-                  ? "Select at least one funding source."
-                  : "No budget value is available for the selected controls."}
-            </div>
-          }
-        />
+            }
+          />
+        </ColorKeyPanelContext.Provider>
 
         {panel}
       </div>

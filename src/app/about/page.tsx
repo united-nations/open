@@ -13,6 +13,40 @@ import {
   SHOW_UNINFO,
 } from "@/lib/featureFlags";
 import cebMethodology from "../../../data/ceb-methodology.json";
+import cebSource from "../../../public/data/ceb-source.json";
+import manifest from "../../../public/data/manifest.json";
+
+type ManifestKey = {
+  [K in keyof typeof manifest]: (typeof manifest)[K] extends {
+    min: number;
+    max: number;
+  }
+    ? K
+    : never;
+}[keyof typeof manifest];
+
+/** "2011–2025" from the years in the manifest. */
+function years(key: ManifestKey): string {
+  const { min, max } = manifest[key];
+  return min === max ? String(min) : `${min}–${max}`;
+}
+
+/** July–June cycles: files use the start year. "2022/23–2026/27". */
+function cycles(...keys: ManifestKey[]): string {
+  const label = (start: number) => `${start}/${String(start + 1).slice(2)}`;
+  const min = Math.min(...keys.map((key) => manifest[key].min));
+  const max = Math.max(...keys.map((key) => manifest[key].max));
+  return `${label(min)}–${label(max)}`;
+}
+
+function longDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 export const metadata: Metadata = {
   title: "Sources and methodology",
@@ -36,7 +70,11 @@ export default function AboutPage() {
           <p id="ceb-methodology" className="scroll-mt-20">
             The UN System Chief Executives Board for Coordination (CEB)
             publishes <PageSourceLink source="ceb" />.{" "}
-            {cebMethodology.introduction}
+            {cebMethodology.introduction} Open UN shows organization expenditure
+            and revenue for {years("entitySpending")}, contributors for{" "}
+            {years("donors")}, locations and functions for{" "}
+            {years("geographicExpenses")}, and goals for {years("sdgExpenses")}.
+            The data was retrieved on {longDate(cebSource.retrievedAt)}.
           </p>
           <p id={CEB_ASSESSMENTS_SECTION} className="scroll-mt-20">
             CEB publishes{" "}
@@ -44,31 +82,33 @@ export default function AboutPage() {
               source="cebAssessments"
               label="assessments and receipts"
             />{" "}
-            and reports outstanding balances in its{" "}
-            <PageSourceLink source="financialSituationTable" />.
+            for {years("cebAssessments")} and reports outstanding balances in
+            its <PageSourceLink source="financialSituationTable" />.
           </p>
           {SHOW_STAFF && (
             <p id="personnel-methodology" className="scroll-mt-20">
               <PageSourceLink source="personnel" /> gives year-end staff counts
-              by organization and duty station.
+              by organization and duty station for {years("personnel")}.
             </p>
           )}
           {SHOW_UNINFO && (
             <p id="uninfo-methodology" className="scroll-mt-20">
               UN country teams report resources and activities under their
-              Cooperation Frameworks in <PageSourceLink source="uninfo" />.
+              Cooperation Frameworks in <PageSourceLink source="uninfo" />. Open
+              UN shows {years("uninfoCountries")} for programme countries.
             </p>
           )}
           {SHOW_POOLED_FUNDS && (
             <>
               <p id="pooled-funds-methodology" className="scroll-mt-20">
                 The <PageSourceLink source="mptf" /> publishes contributions,
-                transfers and expenditure by fund.
+                transfers and expenditure by fund. Open UN shows{" "}
+                {years("pooledFunds")}.
               </p>
               <p id="ocha-pooled-funds-methodology" className="scroll-mt-20">
                 The <PageSourceLink source="ocha" /> publishes contributions and
-                allocations for humanitarian pooled funds. These portfolios
-                overlap.
+                allocations for humanitarian pooled funds. Open UN shows{" "}
+                {years("ochaFunds")}. The two portfolios overlap.
               </p>
             </>
           )}
@@ -85,18 +125,24 @@ export default function AboutPage() {
             <PageSourceLink
               source="annualReport"
               label="Secretary-General’s annual report"
-            />
-            .
+            />{" "}
+            for {years("secretariatOverview")}.
             {SHOW_PEACE_OPERATIONS &&
               " The Peace Operations page uses its mission figures."}
           </p>
           <p id="secretariat-programme-budget" className="scroll-mt-20">
             The Fifth Committee lists the{" "}
-            <PageSourceLink source="programmeBudget" /> by budget section.
+            <PageSourceLink source="programmeBudget" /> by budget section. Open
+            UN shows expenditure for {years("budgetPpb")}, approved budgets for{" "}
+            {years("budgetPpbApproved")} and proposals for{" "}
+            {years("budgetPpbProposed")}.
           </p>
           <p id="secretariat-peacekeeping-budget" className="scroll-mt-20">
             Explore peacekeeping budgets and performance reports through the{" "}
-            <PageSourceLink source="peacekeepingSession" />.
+            <PageSourceLink source="peacekeepingSession" />. Open UN shows the
+            budget cycles{" "}
+            {cycles("budgetPko", "budgetPkoApproved", "budgetPkoProposed")}.
+            Each cycle runs from 1 July to 30 June.
           </p>
           <p
             id="secretariat-programme-budget-contributors"
@@ -123,7 +169,9 @@ export default function AboutPage() {
                 />
               </>
             )}
-            .
+            . Open UN shows regular-budget assessments for{" "}
+            {years("regularBudgetContributors")} and peacekeeping assessments
+            for {years("peacekeepingContributors")}.
           </p>
           <p id="secretariat-trust-funds" className="scroll-mt-20">
             The Secretariat publishes{" "}
@@ -131,7 +179,8 @@ export default function AboutPage() {
               source="trustFunds"
               label="individual trust fund schedules"
             />{" "}
-            with its Volume I financial statements.
+            with its Volume I financial statements. Open UN shows{" "}
+            {years("budgetTrustFunds")}.
             {SHOW_ADDITIONAL_TRUST_FUNDS &&
               " The Extrabudgetary pages also cite separate entity reports."}
           </p>
@@ -141,13 +190,38 @@ export default function AboutPage() {
           className="mt-8 space-y-3 border-t border-gray-200 pt-4 text-sm leading-relaxed text-gray-600"
         >
           <SectionHeading id="reading-the-data">
-            Reading the figures
+            How Open UN uses the data
           </SectionHeading>
-          <p>
-            Financial figures use nominal US dollars unless another currency is
-            shown. A gap means no figure is available. CEB totals are gross and
-            can count transfers between organizations twice.
-          </p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              Open UN shows the figures as the source publishes them. It does
+              not correct or estimate them.
+            </li>
+            <li>
+              Totals are sums of the source figures. Where the parts and the
+              reported total differ, the difference is a labelled balance, such
+              as “Other”, “Unattributed” or “Not specified”.
+            </li>
+            <li>
+              Open UN extracts some figures from source documents automatically.
+              The detail panels link to the document for each figure.
+            </li>
+            <li>
+              Amounts are in nominal US dollars. A figure that the source prints
+              in another currency keeps that currency. Sums with US dollar
+              amounts use the UN budget rate.
+            </li>
+            <li>A gap means that the source has no figure.</li>
+            <li>
+              CEB totals are gross and can count transfers between organizations
+              twice.
+            </li>
+            <li>
+              The sources measure different things, for example accounting
+              expenses, budget expenditure or contributions. Do not add figures
+              from different pages.
+            </li>
+          </ul>
         </section>
         <section
           id="disclaimer"
@@ -174,11 +248,6 @@ export default function AboutPage() {
             <p>
               Cite the original source and add ‘via Open UN’ with the date you
               accessed it. Follow the source’s terms of use.
-            </p>
-            <p>
-              The boundaries and names shown and the designations used on this
-              map do not imply official endorsement or acceptance by the United
-              Nations.
             </p>
             <p>
               See the{" "}
