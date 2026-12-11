@@ -12,7 +12,7 @@ import {
   FinancialPanelHeading,
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import { Tooltip } from "@un-eosg/ui/components/tooltip";
+import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
 import { peacekeepingContributorSources } from "@/lib/peacekeepingSources";
 import { SidebarControls } from "@/components/SidebarControls";
@@ -179,86 +179,74 @@ function PeacekeepingContributorDetails({
         controls={controls}
         total={{
           label: "Net assessed amount",
-          value: (
-            <Tooltip
-              interactive
-              width={380}
-              content={
-                <div className="space-y-2">
-                  <p>
-                    Calculated across missions: assessment sections are added
-                    and credit sections subtracted. The linked pages show the
-                    component amounts, rather than this combined total.
-                  </p>
-                  <SourceCalculation
-                    references={references}
-                    amount={contributor.net_assessment}
-                  />
-                </div>
-              }
-            >
-              <span tabIndex={0}>{currency(contributor.net_assessment)}</span>
-            </Tooltip>
-          ),
+          value: currency(contributor.net_assessment),
         }}
         className="bg-white sm:w-full"
       >
         <>
           <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
             <dt className="text-gray-600">Gross assessment</dt>
-            <dd className="text-right text-gray-900">
-              <Tooltip
-                interactive
-                width={380}
-                content={
-                  <div className="space-y-2">
-                    <p>
-                      Calculated from gross assessment sections, less gross
-                      credit sections, across the missions shown below.
-                    </p>
-                    <SourceCalculation
-                      references={grossReferences}
-                      amount={contributor.gross_assessment}
-                    />
-                  </div>
-                }
-              >
-                <span tabIndex={0}>
-                  {currency(contributor.gross_assessment)}
-                </span>
-              </Tooltip>
+            <dd className="text-right text-gray-900 tabular-nums">
+              {currency(contributor.gross_assessment)}
             </dd>
             <dt className="text-gray-600">Tax equalization adjustment</dt>
-            <dd className="text-right text-gray-900">
-              <Tooltip
-                interactive
-                width={380}
-                content={
-                  <div className="space-y-2">
-                    <p>
-                      Calculated as net assessed amount minus gross assessment.
-                      The linked rows show the gross and net amounts used in the
-                      calculation.
-                    </p>
-                    <p>Net assessed amount</p>
-                    <SourceCalculation
-                      references={references}
-                      amount={contributor.net_assessment}
-                    />
-                    <p>Less gross assessment</p>
-                    <SourceCalculation
-                      references={grossReferences}
-                      amount={contributor.gross_assessment}
-                    />
-                  </div>
-                }
-              >
-                <span tabIndex={0}>
-                  {currency(contributor.tax_equalization_adjustment)}
-                </span>
-              </Tooltip>
+            <dd className="text-right text-gray-900 tabular-nums">
+              {currency(contributor.tax_equalization_adjustment)}
             </dd>
           </dl>
+          <details
+            key={`calculation-${contributor.name}-${meta.fiscal_year}`}
+            className="group/calculation mt-2"
+          >
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-1 text-xs text-un-blue [&::-webkit-details-marker]:hidden">
+              How these amounts are calculated
+              <ChevronRight
+                aria-hidden="true"
+                className="size-3 transition-transform group-open/calculation:rotate-90"
+              />
+            </summary>
+            <div className="mt-2 space-y-3 border-s border-gray-200 ps-3 text-xs text-gray-700">
+              <div className="space-y-1">
+                <RowDetailsAmount
+                  label="Net assessed amount"
+                  value={currency(contributor.net_assessment)}
+                />
+                <p>
+                  Calculated across missions: assessment sections are added and
+                  credit sections subtracted. The linked pages show the
+                  component amounts, rather than this combined total.
+                </p>
+                <SourceCalculation
+                  references={references}
+                  amount={contributor.net_assessment}
+                />
+              </div>
+              <div className="space-y-1">
+                <RowDetailsAmount
+                  label="Gross assessment"
+                  value={currency(contributor.gross_assessment)}
+                />
+                <p>
+                  Calculated from gross assessment sections, less gross credit
+                  sections, across the missions shown below.
+                </p>
+                <SourceCalculation
+                  references={grossReferences}
+                  amount={contributor.gross_assessment}
+                />
+              </div>
+              <div className="space-y-1">
+                <RowDetailsAmount
+                  label="Tax equalization adjustment"
+                  value={currency(contributor.tax_equalization_adjustment)}
+                />
+                <p>
+                  Calculated as net assessed amount minus gross assessment, from
+                  the two amounts above.
+                </p>
+              </div>
+            </div>
+          </details>
 
           <FinancialPanelSection heading="Mission assessments">
             <MissionAssessmentRows
@@ -355,7 +343,7 @@ function MissionAssessmentRows({
     });
   return (
     <>
-      <ExpandHint />
+      <ExpandHint detail="its amounts and sources" />
       <ul className="space-y-0.5">
         {missions.map((mission) => (
           <FinancialBreakdownRow
@@ -376,7 +364,7 @@ function MissionAssessmentRows({
             expanded={expanded.has(mission.code)}
             onToggle={() => toggle(mission.code)}
           >
-            <div className="ms-9 mb-2 space-y-2 border-s border-gray-200 ps-3 pt-1 text-xs text-gray-700">
+            <RowDetails>
               <p className="font-medium text-gray-900">{mission.name}</p>
               <p>
                 Calculated for the cycle by adding assessment sections and
@@ -384,18 +372,16 @@ function MissionAssessmentRows({
               </p>
               {(["net", "gross"] as const).map((column) => (
                 <div key={column}>
-                  <p className="flex justify-between gap-4">
-                    <span>
-                      {column === "net" ? "Net assessment" : "Gross assessment"}
-                    </span>
-                    <span className="tabular-nums">
-                      {currency(
-                        column === "net"
-                          ? mission.net_assessment
-                          : mission.gross_assessment,
-                      )}
-                    </span>
-                  </p>
+                  <RowDetailsAmount
+                    label={
+                      column === "net" ? "Net assessment" : "Gross assessment"
+                    }
+                    value={currency(
+                      column === "net"
+                        ? mission.net_assessment
+                        : mission.gross_assessment,
+                    )}
+                  />
                   <SourceCalculation
                     amount={
                       column === "net"
@@ -411,7 +397,7 @@ function MissionAssessmentRows({
                   />
                 </div>
               ))}
-            </div>
+            </RowDetails>
           </FinancialBreakdownRow>
         ))}
       </ul>

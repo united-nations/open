@@ -4,7 +4,12 @@ import { ChevronRight } from "lucide-react";
  * A muted line above breakdown rows that open: it shows the row arrow, so
  * that readers know that the rows have more detail.
  */
-export function ExpandHint() {
+export function ExpandHint({
+  detail = "its parts",
+}: {
+  /** What an open row shows, after "to see". */
+  detail?: string;
+} = {}) {
   return (
     <p className="mt-1 mb-2 flex items-center gap-1 text-xs text-gray-600">
       Select a row with
@@ -12,7 +17,7 @@ export function ExpandHint() {
         <ChevronRight aria-hidden="true" className="size-3" />
         <span className="sr-only">an arrow</span>
       </span>
-      to see its parts.
+      to see {detail}.
     </p>
   );
 }

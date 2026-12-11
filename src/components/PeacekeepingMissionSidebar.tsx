@@ -6,7 +6,7 @@ import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { ExpandHint } from "@/components/ExpandHint";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -17,6 +17,7 @@ import {
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { budgetRowsAggregate } from "@/lib/sources/budgetSrc";
 import { SrcAggregate } from "@/components/sources/Sourced";
+import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
 import { partsId } from "@/lib/sources/parts";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
@@ -190,49 +191,71 @@ function CostClassBreakdownRow({
       />
     </span>
   );
-  const tooltip = (
-    title: string,
+  const details = (
     value: number | null,
     kind: string,
     sources: BudgetNodeSource[],
+    depth: number,
   ) => (
-    <div className="space-y-2">
-      <p className="text-xs text-gray-500">{kind}</p>
-      <p className="text-sm font-medium">{title}</p>
-      <p>
-        {metricLabel}: {value === null ? "Unavailable" : formatBudget(value)}
-      </p>
+    <RowDetails depth={depth}>
+      <p className="text-gray-500">{kind}</p>
+      <RowDetailsAmount
+        label={metricLabel}
+        value={value === null ? "Unavailable" : formatBudget(value)}
+      />
       <SourceReferenceLinks references={sources} />
-    </div>
+    </RowDetails>
   );
   return (
     <FinancialBreakdownRow
-      interactiveTooltip
       label={label}
       value={amount === null ? "—" : formatBudget(amount)}
       bar={bar(amount)}
-      tooltip={tooltip(label, amount, "Budget group", references)}
+      tooltip={label}
       expanded={expanded}
-      onToggle={lines.length ? () => setExpanded(!expanded) : undefined}
+      onToggle={() => setExpanded(!expanded)}
     >
+      {details(amount, "Budget group", references, 0)}
       <ul className="mt-1 space-y-1">
         {lines.map((line, index) => (
-          <FinancialBreakdownRow
-            interactiveTooltip
+          <CostLineRow
             key={`${line.label}-${index}`}
-            label={line.label}
-            value={formatBudget(line.amount)}
+            line={line}
             bar={bar(line.amount)}
-            tooltip={tooltip(
-              line.label,
+            details={details(
               line.amount,
               `Class · ${label}`,
               line.references ?? [],
+              1,
             )}
-            depth={1}
           />
         ))}
       </ul>
+    </FinancialBreakdownRow>
+  );
+}
+
+function CostLineRow({
+  line,
+  bar,
+  details,
+}: {
+  line: CostItem;
+  bar: ReactNode;
+  details: ReactNode;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <FinancialBreakdownRow
+      label={line.label}
+      value={formatBudget(line.amount)}
+      bar={bar}
+      tooltip={line.label}
+      depth={1}
+      expanded={expanded}
+      onToggle={() => setExpanded(!expanded)}
+    >
+      {details}
     </FinancialBreakdownRow>
   );
 }
@@ -499,9 +522,7 @@ export function PeacekeepingMissionSidebar({
               <FinancialPanelSection
                 heading={`${metricLabel} by budget group and class`}
               >
-                {classRows.some(({ lines }) => lines.length > 0) && (
-                  <ExpandHint />
-                )}
+                <ExpandHint detail="its classes and sources" />
                 <ul className="mt-3 space-y-1">
                   {classRows.map(({ key, amount, lines }) => (
                     <CostClassBreakdownRow

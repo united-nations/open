@@ -4,6 +4,8 @@ import { TrustFundFlowBreakdown } from "@/components/TrustFundFlowBreakdown";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
+import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
+import { ExpandHint } from "@/components/ExpandHint";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
 import { ChevronRight } from "lucide-react";
@@ -193,6 +195,13 @@ function TrustFundContributorDetails({
   const trendIncomplete =
     trend?.some((point) => !("contributions" in point)) ?? false;
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const toggle = (key: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
 
   const groups = useMemo(() => {
     const grouped = new Map<
@@ -347,6 +356,7 @@ function TrustFundContributorDetails({
             )}
           </FinancialPanelSection>
           <FinancialPanelSection heading="Offices and trust funds">
+            <ExpandHint detail="its funds and sources" />
             <ul className="space-y-1">
               {groups.map((group) => {
                 const key = group.entity_id ?? "unresolved";
@@ -365,34 +375,28 @@ function TrustFundContributorDetails({
                 );
                 return (
                   <FinancialBreakdownRow
-                    interactiveTooltip
                     key={key}
                     label={group.entity_name}
                     value={currency(group.amount)}
                     bar={bar(group.amount)}
-                    tooltip={
-                      <div>
-                        <p className="font-medium">{group.entity_name}</p>
-                        <p>
-                          Contributions and transfers: {currency(group.amount)}
-                        </p>
-                        <SourceReferenceLinks
-                          references={group.funds.flatMap(
-                            (fund) => fund.supportingSources ?? [],
-                          )}
-                        />
-                      </div>
-                    }
+                    tooltip={group.entity_name}
                     expanded={expanded.has(key)}
-                    onToggle={() =>
-                      setExpanded((current) => {
-                        const next = new Set(current);
-                        if (next.has(key)) next.delete(key);
-                        else next.add(key);
-                        return next;
-                      })
-                    }
+                    onToggle={() => toggle(key)}
                   >
+                    <RowDetails>
+                      <p className="font-medium text-gray-900">
+                        {group.entity_name}
+                      </p>
+                      <RowDetailsAmount
+                        label="Contributions and transfers"
+                        value={currency(group.amount)}
+                      />
+                      <SourceReferenceLinks
+                        references={group.funds.flatMap(
+                          (fund) => fund.supportingSources ?? [],
+                        )}
+                      />
+                    </RowDetails>
                     <ul className="mt-1 space-y-1">
                       {[...group.funds]
                         .sort((a, b) => b.amount_usd - a.amount_usd)
@@ -400,36 +404,39 @@ function TrustFundContributorDetails({
                           const label = fund.fund_code
                             ? `${fund.fund_code} · ${fund.fund_name}`
                             : fund.fund_name;
+                          const fundKey = `${key}/${fund.fund_id ?? fund.fund_code}`;
                           return (
                             <FinancialBreakdownRow
-                              interactiveTooltip
                               key={fund.fund_id ?? fund.fund_code}
                               label={label}
                               value={currency(fund.amount_usd)}
                               bar={bar(fund.amount_usd)}
                               depth={1}
-                              tooltip={
-                                <div>
-                                  <p className="font-medium">{label}</p>
-                                  <p>{group.entity_name}</p>
-                                  <p>
-                                    Contributions and transfers:{" "}
-                                    {currency(fund.amount_usd)}
-                                  </p>
-                                  <SourceReferenceLinks
-                                    references={fund.supportingSources ?? []}
-                                  />
-                                  {fund.fund_id && canLinkToFunds && (
-                                    <Link
-                                      className="text-un-blue hover:underline"
-                                      href={`/secretariat/trust-funds/${carriedQuery}#trust-fund=${encodeURIComponent(fund.fund_id)}`}
-                                    >
-                                      Open fund details
-                                    </Link>
-                                  )}
-                                </div>
-                              }
-                            />
+                              tooltip={label}
+                              expanded={expanded.has(fundKey)}
+                              onToggle={() => toggle(fundKey)}
+                            >
+                              <RowDetails depth={1}>
+                                <p className="font-medium text-gray-900">
+                                  {label}
+                                </p>
+                                <RowDetailsAmount
+                                  label="Contributions and transfers"
+                                  value={currency(fund.amount_usd)}
+                                />
+                                <SourceReferenceLinks
+                                  references={fund.supportingSources ?? []}
+                                />
+                                {fund.fund_id && canLinkToFunds && (
+                                  <Link
+                                    className="text-un-blue hover:underline"
+                                    href={`/secretariat/trust-funds/${carriedQuery}#trust-fund=${encodeURIComponent(fund.fund_id)}`}
+                                  >
+                                    Open fund details
+                                  </Link>
+                                )}
+                              </RowDetails>
+                            </FinancialBreakdownRow>
                           );
                         })}
                       {group.entity_id && (!isUnitemized || canLinkToFunds) && (

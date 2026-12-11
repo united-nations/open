@@ -1,6 +1,7 @@
 "use client";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
+import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
 import { ExpandHint } from "@/components/ExpandHint";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
@@ -12,7 +13,6 @@ import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { BudgetChfConversionDetails } from "@/components/BudgetChfConversionDetails";
 import { sourcePageUrl, sourcePages } from "@/lib/sourceReferences";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
-import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FundingSourceLabel } from "@un-eosg/ui/components/funding-source-label";
 
@@ -165,7 +165,6 @@ function BudgetHierarchy({
         const hasDescendants = descendants.length > 0;
         const isExpanded = expandedIds.has(child.id);
         const toggleExpanded = () => {
-          if (!hasDescendants) return;
           setExpandedIds((current) => {
             const next = new Set(current);
             if (next.has(child.id)) next.delete(child.id);
@@ -216,31 +215,42 @@ function BudgetHierarchy({
             </span>
           </span>
         );
-        const tooltipContent = (
-          <FinancialTooltip
-            title={fullName}
-            context={kindLabel}
-            total={{ label: "Total", value: formatBudgetNode(child) }}
-            rows={fundingValues.map(([source, amount]) => ({
-              label: FUNDING_SOURCES[source].label,
-              value: formatBudgetFunding(child, source),
-              color: FUNDING_TREEMAP_COLORS[source],
-              share:
-                fundingTotal > 0 && amount >= 0
-                  ? amount / fundingTotal
-                  : undefined,
-            }))}
-            notes={
-              <>
-                {fundingValues.length === 0
-                  ? "Funding-source breakdown unavailable."
-                  : undefined}
-                <SourceReferenceLinks
-                  references={collectBudgetNodeSources(child, metric)}
+        const details = (
+          <RowDetails depth={depth}>
+            <p className="text-gray-500">{kindLabel}</p>
+            <p className="font-medium text-gray-900">{fullName}</p>
+            <RowDetailsAmount label="Total" value={formatBudgetNode(child)} />
+            {fundingValues.length === 0 ? (
+              <p>Funding-source breakdown unavailable.</p>
+            ) : (
+              fundingValues.map(([source, amount]) => (
+                <RowDetailsAmount
+                  key={source}
+                  label={
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="size-2 rounded-full"
+                        style={{
+                          backgroundColor: FUNDING_TREEMAP_COLORS[source],
+                        }}
+                      />
+                      {FUNDING_SOURCES[source].label}
+                      {fundingTotal > 0 && amount >= 0 && (
+                        <span className="text-gray-500">
+                          {Math.round((amount / fundingTotal) * 100)}%
+                        </span>
+                      )}
+                    </span>
+                  }
+                  value={formatBudgetFunding(child, source)}
                 />
-              </>
-            }
-          />
+              ))
+            )}
+            <SourceReferenceLinks
+              references={collectBudgetNodeSources(child, metric)}
+            />
+          </RowDetails>
         );
         return (
           <FinancialBreakdownRow
@@ -263,12 +273,12 @@ function BudgetHierarchy({
               </span>
             }
             bar={bar}
-            interactiveTooltip
-            tooltip={tooltipContent}
+            tooltip={fullName}
             depth={depth}
             expanded={isExpanded}
-            onToggle={hasDescendants ? toggleExpanded : undefined}
+            onToggle={toggleExpanded}
           >
+            {isExpanded && details}
             {hasDescendants && isExpanded && (
               <BudgetHierarchy
                 metric={metric}
@@ -748,9 +758,7 @@ function BudgetDetailSidebar({
               <FinancialPanelHeading subheading className="mb-3">
                 {breakdownHeading}
               </FinancialPanelHeading>
-              {breakdownNodes.some(
-                (child) => (childrenByParent[child.id] ?? []).length > 0,
-              ) && <ExpandHint />}
+              <ExpandHint detail="its funding, sources and parts" />
               {childNodes.length > 0 && (
                 <>
                   <div className="mt-4">

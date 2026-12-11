@@ -2,6 +2,7 @@
 import { ExpandHint } from "@/components/ExpandHint";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
+import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
 import Link from "next/link";
 import {
   XBContributorPanel,
@@ -247,6 +248,41 @@ function FundPosition({
   );
 }
 
+/** A contributor row that opens to show its amount and sources. */
+function SourcedRow({
+  label,
+  amount,
+  maximum,
+  references,
+}: {
+  label: string;
+  amount: number;
+  maximum: number;
+  references: BudgetNodeSource[];
+}) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <FinancialBreakdownRow
+      label={label}
+      value={formatBudget(amount)}
+      bar={
+        <FinancialPanelBar
+          percent={maximum > 0 ? (amount / maximum) * 100 : 0}
+          color="var(--color-un-blue)"
+        />
+      }
+      tooltip={label}
+      expanded={expanded}
+      onToggle={() => setExpanded(!expanded)}
+    >
+      <RowDetails>
+        <RowDetailsAmount label={label} value={formatBudget(amount)} />
+        <SourceReferenceLinks references={references} />
+      </RowDetails>
+    </FinancialBreakdownRow>
+  );
+}
+
 /** The same expandable row primitive used by the Programme Budget sidebar. */
 function TrustFundHierarchy({
   nodes,
@@ -275,7 +311,6 @@ function TrustFundHierarchy({
           const position = showFinancialPosition
             ? child.financialPosition
             : undefined;
-          const canExpand = hasChildren || !!position;
           const isExpanded = expanded.has(child.id);
           return (
             <FinancialBreakdownRow
@@ -296,41 +331,37 @@ function TrustFundHierarchy({
                 />
               }
               expanded={isExpanded}
-              onToggle={
-                canExpand
-                  ? () =>
-                      setExpanded((current) => {
-                        const next = new Set(current);
-                        if (next.has(child.id)) next.delete(child.id);
-                        else next.add(child.id);
-                        return next;
-                      })
-                  : undefined
+              onToggle={() =>
+                setExpanded((current) => {
+                  const next = new Set(current);
+                  if (next.has(child.id)) next.delete(child.id);
+                  else next.add(child.id);
+                  return next;
+                })
               }
-              interactiveTooltip
-              tooltip={
-                <div className="space-y-2">
-                  <p className="font-medium">{child.label}</p>
-                  <p>
-                    {child.sourceMeasure}: {formatBudget(child.amount)}
-                  </p>
-                  <SourceReferenceLinks
-                    references={child.supportingSources ?? []}
-                  />
-                  {!hasChildren && (
-                    <button
-                      type="button"
-                      className="text-un-blue underline"
-                      onClick={() => navigateToSidebar(hashPrefix, child.id)}
-                    >
-                      Open account details
-                    </button>
-                  )}
-                </div>
-              }
+              tooltip={child.label}
             >
               {isExpanded && (
                 <>
+                  <RowDetails depth={depth}>
+                    <p className="font-medium text-gray-900">{child.label}</p>
+                    <RowDetailsAmount
+                      label={child.sourceMeasure}
+                      value={formatBudget(child.amount)}
+                    />
+                    <SourceReferenceLinks
+                      references={child.supportingSources ?? []}
+                    />
+                    {!hasChildren && (
+                      <button
+                        type="button"
+                        className="text-un-blue underline"
+                        onClick={() => navigateToSidebar(hashPrefix, child.id)}
+                      >
+                        Open account details
+                      </button>
+                    )}
+                  </RowDetails>
                   {position && (
                     <div
                       style={{ paddingInlineStart: `${(depth + 1) * 0.75}rem` }}
@@ -773,10 +804,7 @@ function TrustFundDetails({
                   entity total.
                 </p>
               )}
-              {isSeparate &&
-                children.some(
-                  (child) => (childrenByParent[child.id] ?? []).length > 0,
-                ) && <ExpandHint />}
+              {isSeparate && <ExpandHint detail="its parts and sources" />}
               {isSeparate ? (
                 <TrustFundHierarchy
                   nodes={children}
@@ -787,45 +815,27 @@ function TrustFundDetails({
               ) : (
                 <div className="space-y-3">
                   {children.map((child) => (
-                    <Tooltip
-                      interactive
+                    <button
                       key={child.id}
-                      width={380}
-                      content={
-                        <div>
-                          <p>
-                            {child.label}: {formatBudget(child.amount)}
-                          </p>
-                          <SourceReferenceLinks
-                            references={
-                              child.supportingSources ??
-                              (child.source ? [child.source] : [])
-                            }
-                          />
-                        </div>
-                      }
+                      type="button"
+                      className="block w-full text-left"
+                      onClick={() => navigateToSidebar(hashPrefix, child.id)}
                     >
-                      <button
-                        type="button"
-                        className="block w-full text-left"
-                        onClick={() => navigateToSidebar(hashPrefix, child.id)}
+                      <FinancialPanelRankedRow
+                        label={child.code ?? child.label}
+                        title={child.label}
+                        value={formatBudget(child.amount)}
                       >
-                        <FinancialPanelRankedRow
-                          label={child.code ?? child.label}
-                          title={child.label}
-                          value={formatBudget(child.amount)}
-                        >
-                          <FinancialPanelBar
-                            percent={
-                              children[0].amount > 0
-                                ? (child.amount / children[0].amount) * 100
-                                : 0
-                            }
-                            color="var(--color-un-blue)"
-                          />
-                        </FinancialPanelRankedRow>
-                      </button>
-                    </Tooltip>
+                        <FinancialPanelBar
+                          percent={
+                            children[0].amount > 0
+                              ? (child.amount / children[0].amount) * 100
+                              : 0
+                          }
+                          color="var(--color-un-blue)"
+                        />
+                      </FinancialPanelRankedRow>
+                    </button>
                   ))}
                 </div>
               )}
@@ -870,41 +880,21 @@ function TrustFundDetails({
                 </p>
               ) : (
                 <>
-                  <div className="space-y-3">
+                  <ExpandHint detail="its sources" />
+                  <ul className="space-y-1">
                     {(showAllContributors
                       ? donorRows
                       : donorRows.slice(0, 10)
                     ).map((donor) => (
-                      <Tooltip
-                        interactive
+                      <SourcedRow
                         key={donor.name}
-                        content={
-                          <div>
-                            <p>
-                              {donor.name}: {formatBudget(donor.amount)}
-                            </p>
-                            <SourceReferenceLinks
-                              references={donor.references}
-                            />
-                          </div>
-                        }
-                      >
-                        <div tabIndex={0}>
-                          <FinancialPanelRankedRow
-                            label={donor.name}
-                            value={formatBudget(donor.amount)}
-                          >
-                            <FinancialPanelBar
-                              percent={
-                                maximum > 0 ? (donor.amount / maximum) * 100 : 0
-                              }
-                              color="var(--color-un-blue)"
-                            />
-                          </FinancialPanelRankedRow>
-                        </div>
-                      </Tooltip>
+                        label={donor.name}
+                        amount={donor.amount}
+                        maximum={maximum}
+                        references={donor.references}
+                      />
                     ))}
-                  </div>
+                  </ul>
                   {donorRows.length > 10 && (
                     <button
                       type="button"
