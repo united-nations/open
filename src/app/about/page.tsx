@@ -14,31 +14,6 @@ import {
 } from "@/lib/featureFlags";
 import cebMethodology from "../../../data/ceb-methodology.json";
 import cebSource from "../../../public/data/ceb-source.json";
-import manifest from "../../../public/data/manifest.json";
-
-type ManifestKey = {
-  [K in keyof typeof manifest]: (typeof manifest)[K] extends {
-    min: number;
-    max: number;
-  }
-    ? K
-    : never;
-}[keyof typeof manifest];
-
-/** "2011–2025" from the years in the manifest. */
-function years(key: ManifestKey): string {
-  const { min, max } = manifest[key];
-  return min === max ? String(min) : `${min}–${max}`;
-}
-
-/** July–June cycles: files use the start year. "2022/23–2026/27". */
-function cycles(...keys: ManifestKey[]): string {
-  const label = (start: number) => `${start}/${String(start + 1).slice(2)}`;
-  const min = Math.min(...keys.map((key) => manifest[key].min));
-  const max = Math.max(...keys.map((key) => manifest[key].max));
-  return `${label(min)}–${label(max)}`;
-}
-
 function longDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -70,11 +45,8 @@ export default function AboutPage() {
           <p id="ceb-methodology" className="scroll-mt-20">
             The UN System Chief Executives Board for Coordination (CEB)
             publishes <PageSourceLink source="ceb" />.{" "}
-            {cebMethodology.introduction} Open UN shows organization expenditure
-            and revenue for {years("entitySpending")}, contributors for{" "}
-            {years("donors")}, locations and functions for{" "}
-            {years("geographicExpenses")}, and goals for {years("sdgExpenses")}.
-            The data was retrieved on {longDate(cebSource.retrievedAt)}.
+            {cebMethodology.introduction} The data was retrieved on{" "}
+            {longDate(cebSource.retrievedAt)}.
           </p>
           <p id={CEB_ASSESSMENTS_SECTION} className="scroll-mt-20">
             CEB publishes{" "}
@@ -82,33 +54,32 @@ export default function AboutPage() {
               source="cebAssessments"
               label="assessments and receipts"
             />{" "}
-            for {years("cebAssessments")} and reports outstanding balances in
-            its <PageSourceLink source="financialSituationTable" />.
+            and reports outstanding balances in its{" "}
+            <PageSourceLink source="financialSituationTable" />.
           </p>
           {SHOW_STAFF && (
             <p id="personnel-methodology" className="scroll-mt-20">
               <PageSourceLink source="personnel" /> gives year-end staff counts
-              by organization and duty station for {years("personnel")}.
+              by organization and duty station.
             </p>
           )}
           {SHOW_UNINFO && (
             <p id="uninfo-methodology" className="scroll-mt-20">
               UN country teams report resources and activities under their
-              Cooperation Frameworks in <PageSourceLink source="uninfo" />. Open
-              UN shows {years("uninfoCountries")} for programme countries.
+              Cooperation Frameworks in <PageSourceLink source="uninfo" />. It
+              covers programme countries.
             </p>
           )}
           {SHOW_POOLED_FUNDS && (
             <>
               <p id="pooled-funds-methodology" className="scroll-mt-20">
                 The <PageSourceLink source="mptf" /> publishes contributions,
-                transfers and expenditure by fund. Open UN shows{" "}
-                {years("pooledFunds")}.
+                transfers and expenditure by fund.
               </p>
               <p id="ocha-pooled-funds-methodology" className="scroll-mt-20">
                 The <PageSourceLink source="ocha" /> publishes contributions and
-                allocations for humanitarian pooled funds. Open UN shows{" "}
-                {years("ochaFunds")}. The two portfolios overlap.
+                allocations for humanitarian pooled funds. The two portfolios
+                overlap.
               </p>
             </>
           )}
@@ -125,24 +96,20 @@ export default function AboutPage() {
             <PageSourceLink
               source="annualReport"
               label="Secretary-General’s annual report"
-            />{" "}
-            for {years("secretariatOverview")}.
+            />
+            .
             {SHOW_PEACE_OPERATIONS &&
               " The Peace Operations page uses its mission figures."}
           </p>
           <p id="secretariat-programme-budget" className="scroll-mt-20">
             The Fifth Committee lists the{" "}
-            <PageSourceLink source="programmeBudget" /> by budget section. Open
-            UN shows expenditure for {years("budgetPpb")}, approved budgets for{" "}
-            {years("budgetPpbApproved")} and proposals for{" "}
-            {years("budgetPpbProposed")}.
+            <PageSourceLink source="programmeBudget" /> by budget section.
           </p>
           <p id="secretariat-peacekeeping-budget" className="scroll-mt-20">
             Explore peacekeeping budgets and performance reports through the{" "}
-            <PageSourceLink source="peacekeepingSession" />. Open UN shows the
-            budget cycles{" "}
-            {cycles("budgetPko", "budgetPkoApproved", "budgetPkoProposed")}.
-            Each cycle runs from 1 July to 30 June.
+            <PageSourceLink source="peacekeepingSession" />. Peacekeeping
+            budgets follow their own cycle, from 1 July to 30 June, not the
+            calendar year.
           </p>
           <p
             id="secretariat-programme-budget-contributors"
@@ -169,9 +136,7 @@ export default function AboutPage() {
                 />
               </>
             )}
-            . Open UN shows regular-budget assessments for{" "}
-            {years("regularBudgetContributors")} and peacekeeping assessments
-            for {years("peacekeepingContributors")}.
+            .
           </p>
           <p id="secretariat-trust-funds" className="scroll-mt-20">
             The Secretariat publishes{" "}
@@ -179,8 +144,7 @@ export default function AboutPage() {
               source="trustFunds"
               label="individual trust fund schedules"
             />{" "}
-            with its Volume I financial statements. Open UN shows{" "}
-            {years("budgetTrustFunds")}.
+            with its Volume I financial statements.
             {SHOW_ADDITIONAL_TRUST_FUNDS &&
               " The Extrabudgetary pages also cite separate entity reports."}
           </p>
