@@ -604,7 +604,7 @@ export default function SDGsGrid({
         ) : (
           <div
             ref={gridRef}
-            className={`relative w-full ${BIG_CHART_HEIGHT_CLASS}`}
+            className={`@container relative w-full ${BIG_CHART_HEIGHT_CLASS}`}
           >
             {filteredSDGData.map((sdgData) => {
               const sdgNumber = sdgData.sdgNumber;
@@ -755,14 +755,14 @@ export default function SDGsGrid({
                           className={
                             showSpending
                               ? "flex p-2"
-                              : "flex flex-col gap-0.5 p-1.5 lg:flex-row lg:gap-0 lg:p-4"
+                              : "flex flex-col gap-0.5 p-1.5 @4xl:flex-row @4xl:gap-0 @4xl:p-4"
                           }
                         >
-                          <span className="mr-2 shrink-0 text-xl leading-none font-bold lg:text-3xl">
+                          <span className="mr-2 shrink-0 text-xl leading-none font-bold @4xl:text-3xl">
                             {sdgNumber > 0 ? sdgNumber : ""}
                           </span>
                           <div className="flex flex-col pt-0.5">
-                            <span className="text-left text-xs leading-tight font-semibold break-words lg:text-sm">
+                            <span className="text-left text-xs leading-tight font-semibold break-words @4xl:text-sm">
                               {shortTitle}
                             </span>
                             <span

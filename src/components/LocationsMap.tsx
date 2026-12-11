@@ -64,6 +64,7 @@ export function LocationsMap() {
   // Staff data is full-variant only: no Expenditure/Staff switch on preview.
   const controls = (
     <>
+      <LocationViewControl view={view} onViewChange={setView} />
       {SHOW_STAFF && (
         <div data-location-measure>
           <BinaryToggle
@@ -96,7 +97,6 @@ export function LocationsMap() {
           />
         </div>
       )}
-      <LocationViewControl view={view} onViewChange={setView} />
     </>
   );
 

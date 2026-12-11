@@ -194,7 +194,9 @@ export function SecretariatGroupBar({
       shortLabel: key === "spm" ? "SPM" : undefined,
       amount: amounts[key],
       color: SECRETARIAT_GROUP_GRAYS[index % SECRETARIAT_GROUP_GRAYS.length],
-      textColor: index < 2 ? "#ffffff" : "#1f2937",
+      // The two darker grays take white text; the colours repeat every four.
+      textColor:
+        index % SECRETARIAT_GROUP_GRAYS.length < 2 ? "#ffffff" : "#1f2937",
     }));
 
   return (

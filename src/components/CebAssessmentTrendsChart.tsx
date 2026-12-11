@@ -1,5 +1,5 @@
 "use client";
-import { yearTicks } from "@/components/charts/niceTicks";
+import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 
 import { useCallback } from "react";
@@ -65,6 +65,21 @@ export function CebAssessmentTrendsChart({
       unknownCurrent: assessed.value === null ? null : unknownCurrent,
     }),
   );
+  // Receipts stack with stackOffset="sign": positive and negative parts
+  // stack apart, so the axis covers both stacked extents and the assessed line.
+  const axis = niceLineAxis(
+    plot.map((row) => {
+      const parts = [row.current, row.unknownCurrent, row.prior].map(
+        (value) => value ?? 0,
+      );
+      return {
+        assessed: row.assessed,
+        top: parts.reduce((sum, value) => sum + Math.max(0, value), 0),
+        bottom: parts.reduce((sum, value) => sum + Math.min(0, value), 0),
+      };
+    }),
+    ["assessed", "top", "bottom"],
+  );
   const unknownGaps = data.flatMap((point, index) =>
     point.current.value === null && point.unknownCurrent > 0
       ? [
@@ -100,6 +115,7 @@ export function CebAssessmentTrendsChart({
             tick={{ fontSize: 11 }}
           />
           <YAxis
+            {...axis}
             tickFormatter={formatBudgetTick}
             tick={{ fontSize: 11 }}
             width={58}
