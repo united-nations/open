@@ -118,6 +118,8 @@ export function CebAssessmentsTreemap() {
       borderFraction:
         layoutValue > assessed ? assessed / layoutValue : undefined,
       paleFill: fill < layoutValue,
+      // The label can cross from the paid fill into the unpaid white area.
+      labelHalo: darkFillBehindLabel && fill < layoutValue,
       textColor: darkFillBehindLabel ? "#fff" : "var(--color-gray-900)",
       valueLabel,
       listValueLabel: assessedAmount,
