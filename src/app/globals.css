@@ -113,7 +113,6 @@
 
 /* shadcn theming */
 :root {
-
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: black;
@@ -343,15 +342,27 @@ html:has([data-detail-drawer-layout="modal"]) {
 }
 
 /* Side detail panel (DetailDrawer layout "responsive", >= 1024px): the panel
-   is fixed at the inline end and the page narrows beside it, so the selected
-   tile stays visible. Charts measure their containers again. */
+   is fixed at the inline end and the page narrows beside it only as much as
+   needed, so the selected tile stays visible. The page content is centred and
+   at most 72rem wide, with 4rem of inner padding; the panel may cover half of
+   it, so a 2rem gap stays between the content and the panel. On
+   wide screens the free margin holds the panel and the page does not move.
+   (Percent padding is of the width without the scroll bar.)
+   Charts measure their containers again. */
 :root {
   --detail-panel-width: clamp(420px, 32vw, 520px);
+  --detail-panel-content-width: 68rem;
 }
 
 @media (min-width: 1024px) {
   html[data-detail-panel="side"] body {
-    padding-inline-end: var(--detail-panel-width);
+    padding-inline-end: clamp(
+      0px,
+      calc(
+        2 * var(--detail-panel-width) + var(--detail-panel-content-width) - 100%
+      ),
+      var(--detail-panel-width)
+    );
   }
 }
 
