@@ -72,3 +72,23 @@ export function parseFiscalYearLabel(label: string): FiscalYear {
     throw new Error(`Fiscal year label "${label}" is not one July-June cycle`);
   return end;
 }
+
+/** Key of a peacekeeping dataset (first year of the cycle) for a calendar year. */
+export function peacekeepingKey(calendarYear: number): number {
+  return calendarYear - 1;
+}
+
+/** Calendar year (the year the cycle ends) for a peacekeeping dataset key. */
+export function peacekeepingCalendarYear(key: number): number {
+  return key + 1;
+}
+
+/** "2024/25" for the calendar year 2025. */
+export function cycleLabel(calendarYear: number): string {
+  return `${calendarYear - 1}/${String(calendarYear).slice(2)}`;
+}
+
+/** "Jul 2024 – Jun 2025" for the calendar year 2025. */
+export function cycleMonths(calendarYear: number): string {
+  return `Jul ${calendarYear - 1} – Jun ${calendarYear}`;
+}

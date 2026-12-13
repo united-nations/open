@@ -8,6 +8,13 @@ import { formatBudget } from "@/lib/contributors";
 import { FINANCING_INSTRUMENT_COLORS } from "@/lib/financingInstruments";
 import { REGULAR_BUDGET_STATUS_STYLES } from "@/lib/regularBudgetContributors";
 
+/**
+ * CEB assessment data (assessments, receipts and outstanding balances) is
+ * shown only for these years, on every view and in the downloads. Earlier
+ * years in the source are not reliable enough to show.
+ */
+export const CEB_ASSESSMENT_DISPLAY_YEARS: readonly number[] = [2024, 2025];
+
 export const CEB_ASSESSMENTS_HASH = "assessment";
 export const CEB_ASSESSMENTS_SECTION = "ceb-assessments";
 export const CEB_ASSESSMENT_COLORS = {

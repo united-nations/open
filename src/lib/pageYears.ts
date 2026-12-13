@@ -5,8 +5,9 @@
  * cycle key to the calendar year in which the cycle ends.
  */
 import manifest from "../../public/data/manifest.json";
-import { peacekeepingCalendarYear, type BudgetStage } from "@/lib/globalYear";
-import { CEB_ASSESSMENT_DISPLAY_YEARS } from "@/lib/useYearRanges";
+import type { BudgetStage } from "@/lib/globalYear";
+import { peacekeepingCalendarYear } from "@/lib/fiscalYears";
+import { CEB_ASSESSMENT_DISPLAY_YEARS } from "@/lib/cebAssessments";
 
 export type YearKind = "calendar" | "peacekeeping";
 

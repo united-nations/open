@@ -102,25 +102,12 @@ export function setBudgetStage(
   writeParam(STAGE_PARAM, stage, history);
 }
 
-/** Key of a peacekeeping dataset (first year of the cycle) for a calendar year. */
-export function peacekeepingKey(calendarYear: number): number {
-  return calendarYear - 1;
-}
-
-/** Calendar year (the year the cycle ends) for a peacekeeping dataset key. */
-export function peacekeepingCalendarYear(key: number): number {
-  return key + 1;
-}
-
-/** "2024/25" for the calendar year 2025. */
-export function cycleLabel(calendarYear: number): string {
-  return `${calendarYear - 1}/${String(calendarYear).slice(2)}`;
-}
-
-/** "Jul 2024 – Jun 2025" for the calendar year 2025. */
-export function cycleMonths(calendarYear: number): string {
-  return `Jul ${calendarYear - 1} – Jun ${calendarYear}`;
-}
+export {
+  cycleLabel,
+  cycleMonths,
+  peacekeepingCalendarYear,
+  peacekeepingKey,
+} from "@/lib/fiscalYears";
 
 /** Years with data, nearest to `year` first (newer first on a tie). */
 export function nearestYears(
