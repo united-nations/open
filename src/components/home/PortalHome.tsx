@@ -23,7 +23,7 @@ export function PortalHome() {
       key: "secretariat",
       title: "UN Secretariat",
       scope:
-        "A closer look at the UN Secretariat, one organization within the UN System: its departments and offices, peacekeeping operations and special political missions.",
+        "A closer look at the UN Secretariat: its departments and offices, peacekeeping operations and special political missions.",
       links: visibleSecretariatNav(),
     },
   ];
