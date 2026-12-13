@@ -40,11 +40,16 @@ interface YearRanges {
   budgetPkoProposed: YearRange;
 }
 
-const assessmentDisplayYears = [2024, 2025];
+/**
+ * CEB assessment data (assessments, receipts and outstanding balances) is
+ * shown only for these years, on every view and in the downloads. Earlier
+ * years in the source are not reliable enough to show.
+ */
+export const CEB_ASSESSMENT_DISPLAY_YEARS: readonly number[] = [2024, 2025];
 
 function assessmentDisplayRange(range: YearRange): YearRange {
   const years = range.years.filter((year) =>
-    assessmentDisplayYears.includes(year),
+    CEB_ASSESSMENT_DISPLAY_YEARS.includes(year),
   );
   const min = years[0];
   const max = years[years.length - 1];
@@ -55,15 +60,14 @@ export const CEB_ASSESSMENT_YEAR_RANGE = assessmentDisplayRange(
   manifest.cebAssessments,
 );
 
-export const CEB_ASSESSMENT_OUTSTANDING_HISTORY_YEAR_RANGE =
-  manifest.cebAssessmentOutstanding;
+export const CEB_ASSESSMENT_OUTSTANDING_YEAR_RANGE = assessmentDisplayRange(
+  manifest.cebAssessmentOutstanding,
+);
 
 const YEAR_RANGES: YearRanges = {
   ...manifest,
   cebAssessments: CEB_ASSESSMENT_YEAR_RANGE,
-  cebAssessmentOutstanding: assessmentDisplayRange(
-    manifest.cebAssessmentOutstanding,
-  ),
+  cebAssessmentOutstanding: CEB_ASSESSMENT_OUTSTANDING_YEAR_RANGE,
 };
 
 export function useYearRanges(): YearRanges {

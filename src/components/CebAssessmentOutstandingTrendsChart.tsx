@@ -9,9 +9,9 @@ import {
   loadCebAssessmentOutstanding,
   outstandingHistory,
 } from "@/lib/cebAssessmentOutstanding";
-import { CEB_ASSESSMENT_OUTSTANDING_HISTORY_YEAR_RANGE } from "@/lib/useYearRanges";
+import { CEB_ASSESSMENT_OUTSTANDING_YEAR_RANGE } from "@/lib/useYearRanges";
 
-const { years } = CEB_ASSESSMENT_OUTSTANDING_HISTORY_YEAR_RANGE;
+const { years } = CEB_ASSESSMENT_OUTSTANDING_YEAR_RANGE;
 
 export function CebAssessmentOutstandingTrendsChart() {
   const [selected, setSelected] = useState("UN Secretariat");

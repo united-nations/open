@@ -137,8 +137,8 @@ They remain separate from the annual assessments-and-receipts dataset. The
 Assessed Contributions view shows these as a separate ranked bar chart beside
 the annual payment trend, below the organization treemap. Each organization
 sidebar shows the selected reported balance and its history for 2024 and 2025.
-The overview keeps dates in tooltips. A separate half-width plot uses the full manifest coverage
-(2020–2025) and a searchable organization selector, initially showing the UN
+The overview keeps dates in tooltips. A separate half-width plot covers the same years (2024 and 2025;
+earlier years are not reliable enough to show) and has a searchable organization selector, initially showing the UN
 Secretariat. It reuses the sidebar plot, preserves missing observations as gaps,
 and displays repeated balances as separate points without connecting them across
 reports. IRMCT remains excluded throughout this trend and ICAO is excluded only
@@ -566,7 +566,7 @@ Totals sum the organizations’ reported figures. ITC and UN Women include alloc
 
 The reported trend shows receipts in the year CEB records them, with payments toward that year and earlier years shown separately. Grey shows assessed amounts with blank current-year receipts. CEB groups earlier-year receipts together by year received.
 
-Reported outstanding assessments come from Table 7 of CEB’s reports on the budgetary and financial situation of the UN system. They include current and prior assessment years. The portal preserves CEB’s reported amounts and displays the original table footnotes for the selected year below the charts for 2024 and 2025. A separate organization-filtered trend shows reported balances for 2020–2025, with reporting dates and source citations in tooltips. IRMCT is excluded throughout this trend and ICAO is excluded in 2024. Missing balances remain gaps, and separate reported balances are shown as separate points without connecting them across reports.
+Reported outstanding assessments come from Table 7 of CEB’s reports on the budgetary and financial situation of the UN system. They include current and prior assessment years. The portal preserves CEB’s reported amounts and displays the original table footnotes for the selected year below the charts for 2024 and 2025. A separate organization-filtered trend shows reported balances for 2024 and 2025, with reporting dates and source citations in tooltips. IRMCT is excluded throughout this trend and ICAO is excluded in 2024. Missing balances remain gaps, and separate reported balances are shown as separate points without connecting them across reports.
 
 Outstanding-balance sources: [A/77/507 (2020–2021)](<https://unsceb.org/assets/media/reports/report-3755-A77507-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-5-Oct-2022.pdf#page=140>), [A/79/494 (2022–2023)](<https://unsceb.org/assets/media/reports/report-3825-A79494-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2024.pdf#page=29>), and [A/81/408 (2024–2025)](<https://www.unsceb.org/assets/media/reports/report-3983-A81408-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2026.pdf#page=28>).
 
