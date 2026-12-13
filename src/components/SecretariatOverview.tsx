@@ -63,13 +63,12 @@ const OVERVIEW_LAYOUT = {
 function drawnValue(
   row: GroupedTreemapRow<string, SecretariatGroup, OverviewTile, never>,
 ) {
-  return (row.subgroups ?? []).reduce(
-    (sum, subgroup) =>
-      sum +
-      subgroup.leaves.reduce(
-        (leafSum, leaf) => leafSum + (leaf.value > 0 ? leaf.value : 0),
-        0,
-      ),
+  // Rows hold leaves directly, or subgroups of leaves when the entity
+  // categories are shown.
+  const leaves =
+    row.leaves ?? (row.subgroups ?? []).flatMap((subgroup) => subgroup.leaves);
+  return leaves.reduce(
+    (sum, leaf) => sum + (leaf.value > 0 ? leaf.value : 0),
     0,
   );
 }
