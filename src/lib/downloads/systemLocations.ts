@@ -142,7 +142,7 @@ const locations: DownloadBuilder = {
     "location_expenditure: each row is the expenditure of one organization at one location, in one year, as CEB reports it. Global, regional and subregional rows are not divided among countries.",
     "If the source reports a location under more than one region, the location has one row for each source region (column source_region).",
     "Totals by location can differ from the organization totals on the Organizations page. They come from a different CEB source file. In this file, the source reports: no peacekeeping expenditure in 2011; UN-Habitat under UN Secretariat in 2012–2017; peacekeeping under UN Secretariat in 2018–2019; some expenditure moved between UN Secretariat and Peacekeeping Operations in 2020–2022.",
-    "function_by_location_level: expenditure of all organizations by CEB function and reporting level. It comes from the same source file as location_expenditure. For each year, its sum for each level is equal to the sum of location_expenditure for that level.",
+    "function_by_location_level: expenditure of all organizations by CEB function and reporting level. It comes from the same source file as location_expenditure. For each year, its sum for each level is equal to the sum of location_expenditure for that level. Its level “regional” is the levels “region” and “subregion” of location_expenditure together.",
     "Before 2020, the source does not give a function for all expenditure. This expenditure is in the rows with function “unreported”.",
     "Do not compare function_by_location_level with the Functions page: the Functions page uses a different CEB source file.",
   ],

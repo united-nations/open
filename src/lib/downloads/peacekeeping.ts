@@ -400,7 +400,7 @@ export const peacekeepingBudget: DownloadBuilder = {
         },
       ],
       sourceDates: [...releases].map((value) => ({
-        label: "Budget data release",
+        label: "Source document",
         value,
       })),
     };

@@ -158,7 +158,12 @@ const overview: DownloadBuilder = {
           fund_codes: record.arrangement?.fund_codes?.join("; ") || null,
           notes: record.note || null,
           expenditure_usd: cents(record.amount),
-          row_type: "reported_named",
+          // The source gives these as one figure for the entity, with no
+          // named fund or convention.
+          row_type:
+            family === "unitemized" || family === "unresolved"
+              ? "reported_aggregate"
+              : "reported_named",
           source_reference: record.reference,
         });
       }

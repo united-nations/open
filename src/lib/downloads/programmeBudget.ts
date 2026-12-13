@@ -500,7 +500,7 @@ export const programmeBudget: DownloadBuilder = {
     "Proposed and approved figures cover the regular budget only. Other assessed and extrabudgetary figures are for expenditure only.",
     "Each stage comes from a different edition of the proposed programme budget: proposed figures from the edition of the budget year, approved figures from the next edition, expenditure from the edition two years later. The column source_edition gives the edition.",
     "ITC prints some extrabudgetary expenditure in Swiss francs (CHF). Open UN divides it by the UN budget rate of the next year. The US dollar equivalent is in extrabudgetary_usd. The printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents, not US dollar amounts that the source reports.",
-    "Rows for which the source prints no figure at a stage are not in the file. The 2025 expenditure document names the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone without a figure, so they have no rows.",
+    "Rows for which the source prints no figure at a stage are not in the file. The 2025 expenditure document gives no separate figure for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone. Their expenditure is in one combined row in section 8 (“… (combined expenditure)”).",
     "In 2025 expenditure (A/81/6), the printed regular budget total is 100 US dollars more than the sum of the printed parts. The file keeps both figures.",
     "The table programme_budget_sources gives the document, page, table, row and column of each figure.",
   ],

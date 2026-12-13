@@ -162,10 +162,10 @@ const assessments: DownloadBuilder = {
       );
       if (raw.year !== year)
         throw new Error(`ceb-assessments-${year}: year ${raw.year}`);
-      sourceDates.push({
-        label: `CEB assessments file for ${year} (SHA-256 ${raw.sha256})`,
-        value: raw.source,
-      });
+      // One source file can cover several years: list it once.
+      const label = `CEB assessments source file (SHA-256 ${raw.sha256})`;
+      if (!sourceDates.some((entry) => entry.label === label))
+        sourceDates.push({ label, value: raw.source });
       const data = assessmentsForDisplay(raw);
       const observations = new Map<string, number>();
       for (const contributor of data.contributors)
@@ -209,11 +209,14 @@ const assessments: DownloadBuilder = {
       if (raw.year !== year || raw.currency !== "USD")
         throw new Error(`ceb-assessment-outstanding-${year}: year or currency`);
       const data = assessmentOutstandingForDisplay(raw);
-      sourceDates.push({
-        label: `CEB report ${data.source.symbol}, table ${data.source.table} (SHA-256 ${data.source.sha256})`,
-        value: data.source.url,
-      });
-      for (const note of outstandingFootnotes(data))
+      const reportLabel = `CEB report ${data.source.symbol}, table ${data.source.table} (SHA-256 ${data.source.sha256})`;
+      // Two years can come from the same report: give its notes once.
+      const newReport = !sourceDates.some(
+        (entry) => entry.label === reportLabel,
+      );
+      if (newReport)
+        sourceDates.push({ label: reportLabel, value: data.source.url });
+      for (const note of newReport ? outstandingFootnotes(data) : [])
         sourceDates.push({
           label: `${data.source.symbol}, table ${data.source.table}, note ${note.marker} (page ${note.pdfPage})`,
           value: note.text,
