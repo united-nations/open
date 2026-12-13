@@ -13,6 +13,7 @@ const portalChecks = [
   "list-bars",
   "ceb-methodology",
   "related-data-pages",
+  "downloads",
   "page-notes",
   "data-disclosures",
   "ceb-refresh",
