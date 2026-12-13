@@ -280,3 +280,6 @@ public/data/system-flow-spending/
 
 # MPTF full webpages are an optional cache; canonical profile metadata is tracked.
 /data/mptf/fund-pages/
+
+# Data downloads, made by scripts/build-downloads.mjs
+/public/downloads/data/

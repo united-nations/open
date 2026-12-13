@@ -58,6 +58,8 @@
     "baseline-browser-mapping": "^2.8.32",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.0.8",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
     "playwright": "^1.63.0",
     "prettier": "3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.1",

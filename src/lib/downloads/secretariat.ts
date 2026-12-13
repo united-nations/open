@@ -1,0 +1,186 @@
+/** Table builders for the Secretariat pages. */
+import manifest from "../../../public/data/manifest.json";
+import {
+  cents,
+  ROW_TYPE_COLUMN,
+  type Column,
+  type DownloadBuilder,
+  type Row,
+} from "@/lib/downloads/types";
+
+const FUNDING_SOURCE_LABELS: Record<string, string> = {
+  regular_budget: "Regular budget",
+  other_assessed: "Other assessed",
+  extrabudgetary: "Extrabudgetary",
+};
+
+interface OverviewRecord {
+  id: string;
+  year: number;
+  financial_year: string;
+  original_code: string;
+  code: string;
+  name: string;
+  priority_area: string;
+  funding_source: string;
+  source_type: string;
+  reference: string;
+  note: string | null;
+  amount: number;
+  arrangement?: {
+    family?: string;
+    label?: string;
+    fund_codes?: string[];
+  };
+}
+
+interface OverviewData {
+  meta: {
+    total: number;
+    funding_families: Record<string, string>;
+    source: { label: string; url: string };
+  };
+  records: OverviewRecord[];
+}
+
+const OVERVIEW_COLUMNS: readonly Column[] = [
+  {
+    key: "year",
+    type: "year",
+    description: "Calendar year of the annual report.",
+  },
+  {
+    key: "financial_year",
+    type: "text",
+    description:
+      "Financial period as reported. Peacekeeping rows can use the July–June period, for example 2024/25.",
+  },
+  {
+    key: "entity_code",
+    type: "text",
+    description: "Open UN code of the Secretariat entity.",
+  },
+  {
+    key: "source_entity_code",
+    type: "text",
+    description: "Entity code as the source reports it.",
+  },
+  { key: "entity_name", type: "text", description: "Name of the entity." },
+  {
+    key: "priority_area",
+    type: "text",
+    description: "Priority area of the Organization, as the source reports it.",
+  },
+  {
+    key: "funding_source",
+    type: "text",
+    description: "Regular budget, Other assessed or Extrabudgetary.",
+  },
+  {
+    key: "source_funding_type",
+    type: "text",
+    description: "Funding type as the source reports it.",
+  },
+  {
+    key: "funding_arrangement",
+    type: "text",
+    description:
+      "Budget or fund family: programme budget, peacekeeping budget, trust funds and others.",
+  },
+  {
+    key: "funding_arrangement_name",
+    type: "text",
+    description: "Name of the budget, fund or arrangement.",
+  },
+  {
+    key: "fund_codes",
+    type: "text",
+    description: "Fund codes of the arrangement, separated by “; ”.",
+  },
+  { key: "note", type: "text", description: "Note in the source row." },
+  {
+    key: "expenditure_usd",
+    type: "usd",
+    description: "Expenditure in US dollars. Negative values are as reported.",
+  },
+  ROW_TYPE_COLUMN,
+  {
+    key: "source_reference",
+    type: "text",
+    description:
+      "Source of the figure: a document symbol (for example A/80/6) or Financial Statement.",
+  },
+  {
+    key: "source_record_id",
+    type: "text",
+    description: "Open UN identifier of the source record.",
+  },
+];
+
+const overview: DownloadBuilder = {
+  route: "/secretariat",
+  notes: [
+    "Each row is one record of the annual report data. The page shows the same records, grouped by entity, priority area and funding source.",
+    "Peacekeeping figures run from July to June. The overview places each period in the calendar year in which the annual report shows it.",
+    "Do not add these figures to the programme budget, peacekeeping budget or trust fund downloads: they overlap.",
+  ],
+  build(reader) {
+    const rows: Row[] = [];
+    const sources = new Set<string>();
+    for (const year of manifest.secretariatOverview.years) {
+      const data = reader.json<OverviewData>(
+        `secretariat-overview-${year}.json`,
+      );
+      sources.add(`${data.meta.source.label}: ${data.meta.source.url}`);
+      let sum = 0;
+      for (const record of data.records) {
+        const fundingSource = FUNDING_SOURCE_LABELS[record.funding_source];
+        if (!fundingSource)
+          throw new Error(`Unknown funding source: ${record.funding_source}`);
+        const family = record.arrangement?.family;
+        sum += record.amount;
+        rows.push({
+          year: record.year,
+          financial_year: record.financial_year,
+          entity_code: record.code,
+          source_entity_code: record.original_code,
+          entity_name: record.code === "STA" ? "Staff Assessment" : record.name,
+          priority_area: record.priority_area,
+          funding_source: fundingSource,
+          source_funding_type: record.source_type,
+          funding_arrangement: family
+            ? (data.meta.funding_families[family] ?? family)
+            : null,
+          funding_arrangement_name: record.arrangement?.label ?? null,
+          fund_codes: record.arrangement?.fund_codes?.join("; ") || null,
+          note: record.note || null,
+          expenditure_usd: cents(record.amount),
+          row_type: "reported_named",
+          source_reference: record.reference,
+          source_record_id: record.id,
+        });
+      }
+      if (Math.abs(sum - data.meta.total) > 0.5)
+        throw new Error(
+          `secretariat-overview-${year}: records sum to ${sum}, total is ${data.meta.total}`,
+        );
+    }
+    return {
+      tables: [
+        {
+          name: "secretariat_expenditure",
+          description:
+            "Expenditure of one Secretariat entity, for one priority area, funding source and arrangement, in one year.",
+          columns: OVERVIEW_COLUMNS,
+          rows,
+        },
+      ],
+      sourceDates: [...sources].map((value) => ({
+        label: "Source",
+        value,
+      })),
+    };
+  },
+};
+
+export const SECRETARIAT_BUILDERS: readonly DownloadBuilder[] = [overview];
