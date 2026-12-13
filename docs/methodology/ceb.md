@@ -253,6 +253,11 @@ separately sourced; their scopes and accounting bases are not interchangeable wi
 Adjusted organization labels and explicit parent relationships follow the shared
 maps described in [revenue processing](ceb.md#organization-identity-and-reporting-scope).
 A reporting parent and its detail are not added together as separate totals.
+Each exported figure keeps the CEB organization codes as the source files print
+them (`source_codes` / `sourceCodes`), and each contributor keeps its CEB
+spellings (`sourceNames`). One Open UN organization can have more than one code:
+a sub-unit that reports through its parent, or a different spelling in another
+source file. The data downloads show these codes on each row.
 Signed source amounts remain included. The portal does not independently remove
 inter-agency transfers or infer an alternative consolidated accounting basis.
 

@@ -12,7 +12,7 @@ import pandas as pd
 
 from revenue_categories import rev_category
 from utils import MEMBERSHIP_NAME_ALIASES, normalize_entity
-from ceb_data import revenue_controls
+from ceb_data import revenue_controls, revenue_control_source_codes, split_source_codes
 
 YEARS = []
 OUT = Path("public/data")
@@ -62,6 +62,20 @@ def _unresolved_record(row):
     return record
 
 
+def _source_codes(rows):
+    """CEB entity codes as the source rows print them (several for roll-ups and aliases)."""
+    if "source_entity_codes" not in rows:
+        return []
+    return sorted(set().union(*map(split_source_codes, rows.source_entity_codes)))
+
+
+def _source_names(rows):
+    """Distinct CEB contributor spellings; calculated balances have none."""
+    if "source_donor_name" not in rows:
+        return []
+    return sorted({str(name) for name in rows.source_donor_name if pd.notna(name)})
+
+
 def export_donors_json(df, state_info):
     for path in OUT.glob("donors-*.json"):
         suffix = path.stem.removeprefix("donors-")
@@ -92,6 +106,8 @@ def export_donors_json(df, state_info):
             donor["total"] = _sum_contributions(donor["contributions"])
             donor["unresolvedTotal"] = sum(donor["unresolvedContributions"].values())
             donor["financingIncomplete"] = bool(donor["unresolvedContributions"])
+            donor["sourceCodes"] = {entity: _source_codes(group) for entity, group in rows.groupby("entity", sort=True)}
+            donor["sourceNames"] = {entity: _source_names(group) for entity, group in rows.groupby("entity", sort=True)}
             donors[name] = donor
         (OUT / f"donors-{year}.json").write_text(json.dumps(donors, indent=2, allow_nan=False) + "\n")
         print(f"donors-{year}.json: {len(donors)} contributors")
@@ -113,6 +129,7 @@ def load_financing_controls():
 def export_entity_revenue_json(df):
     control_years = set(pd.read_csv("data/ceb/clean/revenue.csv").calendar_year)
     controls = load_financing_controls()
+    control_codes = revenue_control_source_codes()
     for year in sorted(control_years):
         entities = {}
         for entity, rows in df[df.year == year].groupby("entity", sort=True):
@@ -126,10 +143,12 @@ def export_entity_revenue_json(df):
                 entry = {"donor": name, "total": float(observed.amount.sum()),
                          "record_kind": _kind(observations.iloc[0]),
                          **{key: float(value) for key, value in observed.groupby("rev_cat").amount.sum().items()},
-                         "unresolvedTotal": float(unresolved.amount.sum()), "financingIncomplete": not unresolved.empty}
+                         "unresolvedTotal": float(unresolved.amount.sum()), "financingIncomplete": not unresolved.empty,
+                         "source_codes": _source_codes(observations), "source_names": _source_names(observations)}
                 by_donor.append(entry)
             entities[entity] = {"total": float(rows.amount.sum()), "year": int(year),
-                                "by_type": by_type, "by_donor": sorted(by_donor, key=lambda row: (-row["total"], row["donor"]))}
+                                "by_type": by_type, "by_donor": sorted(by_donor, key=lambda row: (-row["total"], row["donor"])),
+                                "source_codes": sorted(set(_source_codes(rows)) | control_codes.get((int(year), entity), set()))}
         (OUT / f"entity-revenue-{year}.json").write_text(json.dumps(entities, indent=2, allow_nan=False) + "\n")
         print(f"entity-revenue-{year}.json: {len(entities)} organizations")
 

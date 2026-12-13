@@ -59,7 +59,53 @@
     "unresolvedFinancingRecords": [],
     "total": 292150682.0,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "PAHO": [
+        "PAHO"
+      ],
+      "UN Secretariat": [
+        "UN"
+      ],
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "UNESCO": [
+        "UNESCO"
+      ],
+      "WHO": [
+        "WHO"
+      ]
+    },
+    "sourceNames": {
+      "ILO": [
+        "Bill & Melinda Gates Foundation"
+      ],
+      "PAHO": [
+        "Bill & Melinda Gates Foundation"
+      ],
+      "UN Secretariat": [
+        "Bill & Melinda Gates Foundation"
+      ],
+      "UNAIDS": [
+        "Bill & Melinda Gates Foundation"
+      ],
+      "UNDP": [
+        "Bill & Melinda Gates Foundation"
+      ],
+      "UNESCO": [
+        "Bill & Melinda Gates Foundation"
+      ],
+      "WHO": [
+        "Bill & Melinda Gates Foundation"
+      ]
+    }
   },
   "European Union": {
     "status": "organization",
@@ -153,7 +199,83 @@
     "unresolvedFinancingRecords": [],
     "total": 657296692.54,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "IAEA": [
+        "IAEA"
+      ],
+      "ICAO": [
+        "ICAO"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "PAHO": [
+        "PAHO"
+      ],
+      "UN Secretariat": [
+        "UN"
+      ],
+      "UN-Habitat": [
+        "UN-HABITAT"
+      ],
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "UNESCO": [
+        "UNESCO"
+      ],
+      "UNRWA": [
+        "UNRWA"
+      ],
+      "WHO": [
+        "WHO"
+      ],
+      "WTO": [
+        "WTO"
+      ]
+    },
+    "sourceNames": {
+      "IAEA": [
+        "European Union"
+      ],
+      "ICAO": [
+        "European Union"
+      ],
+      "ILO": [
+        "European Union"
+      ],
+      "PAHO": [
+        "European Union"
+      ],
+      "UN Secretariat": [
+        "European Union"
+      ],
+      "UN-Habitat": [
+        "European Union"
+      ],
+      "UNAIDS": [
+        "European Union"
+      ],
+      "UNDP": [
+        "European Union"
+      ],
+      "UNESCO": [
+        "European Union"
+      ],
+      "UNRWA": [
+        "European Union"
+      ],
+      "WHO": [
+        "European Union"
+      ],
+      "WTO": [
+        "European Union"
+      ]
+    }
   },
   "GAVI, The Vaccine Alliance": {
     "status": "organization",
@@ -185,7 +307,23 @@
     "unresolvedFinancingRecords": [],
     "total": 93376109.0,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "PAHO": [
+        "PAHO"
+      ],
+      "WHO": [
+        "WHO"
+      ]
+    },
+    "sourceNames": {
+      "PAHO": [
+        "Gavi Alliance"
+      ],
+      "WHO": [
+        "Gavi Alliance"
+      ]
+    }
   },
   "Global Environment Facility (thru UNDP or UNEP)": {
     "status": "organization",
@@ -211,7 +349,17 @@
     "unresolvedFinancingRecords": [],
     "total": 348783644.0,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "UNDP": [
+        "UNDP"
+      ]
+    },
+    "sourceNames": {
+      "UNDP": [
+        "Global Environment Facility (thru UNDP or UNEP)"
+      ]
+    }
   },
   "Multi Donor Trust Funds": {
     "status": "organization",
@@ -249,7 +397,29 @@
     "unresolvedFinancingRecords": [],
     "total": 252895074.0,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "UNESCO": [
+        "UNESCO"
+      ]
+    },
+    "sourceNames": {
+      "UNAIDS": [
+        "Multi Donor Trust Funds"
+      ],
+      "UNDP": [
+        "Multi Donor Trust Funds"
+      ],
+      "UNESCO": [
+        "Multi Donor Trust Funds"
+      ]
+    }
   },
   "Rotary International": {
     "status": "organization",
@@ -275,7 +445,17 @@
     "unresolvedFinancingRecords": [],
     "total": 42937124.0,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "WHO": [
+        "WHO"
+      ]
+    },
+    "sourceNames": {
+      "WHO": [
+        "Rotary International"
+      ]
+    }
   },
   "The Global Fund": {
     "status": "organization",
@@ -307,7 +487,23 @@
     "unresolvedFinancingRecords": [],
     "total": 524156225.0,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNDP": [
+        "UNDP"
+      ]
+    },
+    "sourceNames": {
+      "UNAIDS": [
+        "Global Fund to Fight"
+      ],
+      "UNDP": [
+        "Global Fund to Fight"
+      ]
+    }
   },
   "UN OCHA": {
     "status": "organization",
@@ -351,7 +547,35 @@
     "unresolvedFinancingRecords": [],
     "total": 67952788.0,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "PAHO": [
+        "PAHO"
+      ],
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "WHO": [
+        "WHO"
+      ]
+    },
+    "sourceNames": {
+      "PAHO": [
+        "UN OCHA"
+      ],
+      "UNAIDS": [
+        "UN OCHA"
+      ],
+      "UNDP": [
+        "UN OCHA"
+      ],
+      "WHO": [
+        "UN OCHA"
+      ]
+    }
   },
   "Unattributed": {
     "status": "organization",
@@ -719,7 +943,148 @@
     "unresolvedFinancingRecords": [],
     "total": 39834763203.08,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "FAO": [
+        "FAO"
+      ],
+      "IAEA": [
+        "IAEA"
+      ],
+      "ICAO": [
+        "ICAO"
+      ],
+      "IFAD": [
+        "IFAD"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "IMO": [
+        "IMO"
+      ],
+      "IOM": [
+        "IOM"
+      ],
+      "ITC": [
+        "ITC"
+      ],
+      "ITU": [
+        "ITU"
+      ],
+      "PAHO": [
+        "PAHO"
+      ],
+      "Peacekeeping Operations": [
+        "UN-DPO"
+      ],
+      "UN Secretariat": [
+        "UN"
+      ],
+      "UN Tourism": [
+        "UN Tourism"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UN-Habitat": [
+        "UN-HABITAT",
+        "UNHABITAT"
+      ],
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "UNEP": [
+        "UNEP"
+      ],
+      "UNESCO": [
+        "UNESCO"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNITAR": [
+        "UNITAR"
+      ],
+      "UNODC": [
+        "UNODC"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ],
+      "UNRWA": [
+        "UNRWA"
+      ],
+      "UNU": [
+        "UNU"
+      ],
+      "UPU": [
+        "UPU"
+      ],
+      "WFP": [
+        "WFP"
+      ],
+      "WHO": [
+        "WHO"
+      ],
+      "WIPO": [
+        "WIPO"
+      ],
+      "WMO": [
+        "WMO"
+      ],
+      "WTO": [
+        "WTO"
+      ]
+    },
+    "sourceNames": {
+      "FAO": [],
+      "IAEA": [],
+      "ICAO": [],
+      "IFAD": [],
+      "ILO": [],
+      "IMO": [],
+      "IOM": [],
+      "ITC": [],
+      "ITU": [],
+      "PAHO": [],
+      "Peacekeeping Operations": [],
+      "UN Secretariat": [],
+      "UN Tourism": [],
+      "UN Women": [],
+      "UN-Habitat": [],
+      "UNAIDS": [],
+      "UNDP": [],
+      "UNEP": [],
+      "UNESCO": [],
+      "UNFPA": [],
+      "UNHCR": [],
+      "UNICEF": [],
+      "UNIDO": [],
+      "UNITAR": [],
+      "UNODC": [],
+      "UNOPS": [],
+      "UNRWA": [],
+      "UNU": [],
+      "UPU": [],
+      "WFP": [],
+      "WHO": [],
+      "WIPO": [],
+      "WMO": [],
+      "WTO": []
+    }
   },
   "United Nations": {
     "status": "organization",
@@ -769,7 +1134,41 @@
     "unresolvedFinancingRecords": [],
     "total": 60213267.39,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "IAEA": [
+        "IAEA"
+      ],
+      "ICAO": [
+        "ICAO"
+      ],
+      "ITC": [
+        "ITC"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "UNRWA": [
+        "UNRWA"
+      ]
+    },
+    "sourceNames": {
+      "IAEA": [
+        "United Nations"
+      ],
+      "ICAO": [
+        "United Nations"
+      ],
+      "ITC": [
+        "United Nations"
+      ],
+      "UNDP": [
+        "United Nations"
+      ],
+      "UNRWA": [
+        "United Nations"
+      ]
+    }
   },
   "United Nations Development Programme": {
     "status": "organization",
@@ -837,6 +1236,58 @@
     "unresolvedFinancingRecords": [],
     "total": 149160166.35,
     "unresolvedTotal": 0,
-    "financingIncomplete": false
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "IAEA": [
+        "IAEA"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "PAHO": [
+        "PAHO"
+      ],
+      "UN Secretariat": [
+        "UN"
+      ],
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNESCO": [
+        "UNESCO"
+      ],
+      "UNITAR": [
+        "UNITAR"
+      ],
+      "WHO": [
+        "WHO"
+      ]
+    },
+    "sourceNames": {
+      "IAEA": [
+        "United Nations Development Programme"
+      ],
+      "ILO": [
+        "United Nations Development Programme"
+      ],
+      "PAHO": [
+        "United Nations Development Programme"
+      ],
+      "UN Secretariat": [
+        "United Nations Development Programme"
+      ],
+      "UNAIDS": [
+        "United Nations Development Programme"
+      ],
+      "UNESCO": [
+        "United Nations Development Programme"
+      ],
+      "UNITAR": [
+        "United Nations Development Programme"
+      ],
+      "WHO": [
+        "United Nations Development Programme"
+      ]
+    }
   }
 }

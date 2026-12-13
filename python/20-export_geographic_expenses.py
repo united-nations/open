@@ -78,17 +78,21 @@ def build_geography(frame):
                 point = (-52, -135)
                 notes.append('No verified display coordinate available; shown in the ocean reference area, not at an inferred location.')
             row = records.setdefault(key, dict(iso3=key, name=name, region=region, sourceRegion=parent, level=level,
-                 lat=point[0], long=point[1], entities={}, sourceRegions={}, notes=[], sourceLabels=[], sourceLocationTypes=[], sourceEntities=[]))
+                 lat=point[0], long=point[1], entities={}, sourceRegions={}, notes=[], sourceLabels=[], sourceLocationTypes=[], sourceEntities=[], sourceCodes={}))
             row['notes'] = sorted(set(row['notes'] + notes))
             row['sourceLabels'] = sorted(set(row['sourceLabels'] + [source_name.strip()]))
             row['sourceLocationTypes'] = sorted(set(row['sourceLocationTypes'] + source_types))
             row['sourceEntities'] = sorted(set(row['sourceEntities'] + rows.get('source_agency', rows.agency).tolist()))
+            # CEB agency codes as printed, for each displayed organization.
+            for entity, codes in rows.assign(source_code=rows.get('source_agency', rows.agency)).groupby('entity').source_code:
+                row['sourceCodes'][entity] = sorted(set(row['sourceCodes'].get(entity, [])) | set(codes.astype(str)))
             parent_entities = row['sourceRegions'].setdefault(parent, {})
             for entity, amount in rows.groupby('entity').amount.sum().items():
                 row['entities'][entity] = row['entities'].get(entity, 0) + float(amount)
                 parent_entities[entity] = parent_entities.get(entity, 0) + float(amount)
         for row in records.values():
             row['total'] = sum(row['entities'].values())
+            row['sourceCodes'] = dict(sorted(row['sourceCodes'].items()))
             row['sourceRegions'] = [
                 {'region': parent, 'total': sum(entities.values()), 'entities': entities}
                 for parent, entities in sorted(row['sourceRegions'].items())

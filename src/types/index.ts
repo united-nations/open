@@ -131,6 +131,10 @@ export interface DonorContribution {
   "Voluntary un-earmarked"?: number;
   Other?: number;
   Unresolved?: number;
+  /** CEB entity codes as the source rows print them. */
+  source_codes?: string[];
+  /** CEB contributor spellings; empty for calculated balances. */
+  source_names?: string[];
 }
 
 export type RegularBudgetPaymentStatus =
@@ -508,6 +512,8 @@ export interface EntityRevenue {
   year: number;
   by_type: Record<string, number>;
   by_donor: DonorContribution[];
+  /** CEB entity codes as the source rows print them. */
+  source_codes?: string[];
 }
 
 export interface CountryExpense {
@@ -518,6 +524,8 @@ export interface CountryExpense {
   long: number;
   total: number;
   entities: Record<string, number>;
+  /** CEB entity codes as the source rows print them, by organization. */
+  sourceCodes?: Record<string, string[]>;
 }
 
 export interface EntitySpendingBreakdown {
@@ -947,6 +955,8 @@ export interface CebAssessmentContributor {
   name: string;
   aliases: string[];
   rows: CebAssessmentRow[];
+  /** CEB entity codes as the workbook prints them, by organization. */
+  sourceCodes?: Record<string, string[]>;
 }
 
 export interface CebAssessmentsData {

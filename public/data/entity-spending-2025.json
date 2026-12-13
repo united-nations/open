@@ -3,282 +3,423 @@
     "entity": "CTBTO",
     "source": "ceb",
     "year": 2025,
-    "amount": 143356822.0
+    "amount": 143356822.0,
+    "source_codes": [
+      "CTBTO"
+    ]
   },
   {
     "entity": "FAO",
     "source": "ceb",
     "year": 2025,
-    "amount": 2167084708.3
+    "amount": 2167084708.3,
+    "source_codes": [
+      "FAO"
+    ]
   },
   {
     "entity": "IAEA",
     "source": "ceb",
     "year": 2025,
-    "amount": 866758823.529412
+    "amount": 866758823.529412,
+    "source_codes": [
+      "IAEA"
+    ]
   },
   {
     "entity": "IARC",
     "source": "ceb",
     "year": 2025,
-    "amount": 54177704.705881
+    "amount": 54177704.705881,
+    "source_codes": [
+      "IARC"
+    ]
   },
   {
     "entity": "ICAO",
     "source": "ceb",
     "year": 2025,
-    "amount": 250366832.40673
+    "amount": 250366832.40673,
+    "source_codes": [
+      "ICAO"
+    ]
   },
   {
     "entity": "ICC",
     "source": "ceb",
     "year": 2025,
-    "amount": 229970497.094117
+    "amount": 229970497.094117,
+    "source_codes": [
+      "ICC"
+    ]
   },
   {
     "entity": "IFAD",
     "source": "ceb",
     "year": 2025,
-    "amount": 263456000.0
+    "amount": 263456000.0,
+    "source_codes": [
+      "IFAD"
+    ]
   },
   {
     "entity": "ILO",
     "source": "ceb",
     "year": 2025,
-    "amount": 863040805.0
+    "amount": 863040805.0,
+    "source_codes": [
+      "ILO"
+    ]
   },
   {
     "entity": "IMO",
     "source": "ceb",
     "year": 2025,
-    "amount": 99940527.665316
+    "amount": 99940527.665316,
+    "source_codes": [
+      "IMO"
+    ]
   },
   {
     "entity": "IOM",
     "source": "ceb",
     "year": 2025,
-    "amount": 2951278308.75
+    "amount": 2951278308.75,
+    "source_codes": [
+      "IOM"
+    ]
   },
   {
     "entity": "IRMCT",
     "source": "ceb",
     "year": 2025,
-    "amount": 67593000.0
+    "amount": 67593000.0,
+    "source_codes": [
+      "IRMCT"
+    ]
   },
   {
     "entity": "ISA",
     "source": "ceb",
     "year": 2025,
-    "amount": 14344400.0
+    "amount": 14344400.0,
+    "source_codes": [
+      "ISA"
+    ]
   },
   {
     "entity": "ITLOS",
     "source": "ceb",
     "year": 2025,
-    "amount": 19217471.764703
+    "amount": 19217471.764703,
+    "source_codes": [
+      "ITLOS"
+    ]
   },
   {
     "entity": "ITU",
     "source": "ceb",
     "year": 2025,
-    "amount": 254833967.046894
+    "amount": 254833967.046894,
+    "source_codes": [
+      "ITU"
+    ]
   },
   {
     "entity": "OPCW",
     "source": "ceb",
     "year": 2025,
-    "amount": 106037558.317646
+    "amount": 106037558.317646,
+    "source_codes": [
+      "OPCW"
+    ]
   },
   {
     "entity": "PAHO",
     "source": "ceb",
     "year": 2025,
-    "amount": 1258109522.0
+    "amount": 1258109522.0,
+    "source_codes": [
+      "PAHO"
+    ]
   },
   {
     "entity": "Peacekeeping Operations",
     "source": "ceb",
     "year": 2025,
-    "amount": 6146167051.0
+    "amount": 6146167051.0,
+    "source_codes": [
+      "UN-DPO"
+    ]
   },
   {
     "entity": "UN Secretariat",
     "source": "ceb",
     "year": 2025,
-    "amount": 7440789754.009999
+    "amount": 7440789754.009999,
+    "source_codes": [
+      "UN"
+    ]
   },
   {
     "entity": "UN Tourism",
     "source": "ceb",
     "year": 2025,
-    "amount": 41963092.164705
+    "amount": 41963092.164705,
+    "source_codes": [
+      "UN Tourism"
+    ]
   },
   {
     "entity": "UN Women",
     "source": "ceb",
     "year": 2025,
-    "amount": 638438479.997
+    "amount": 638438479.997,
+    "source_codes": [
+      "UNWOMEN"
+    ]
   },
   {
     "entity": "UN-Habitat",
     "source": "ceb",
     "year": 2025,
-    "amount": 234714891.83
+    "amount": 234714891.83,
+    "source_codes": [
+      "UNHABITAT"
+    ]
   },
   {
     "entity": "UNAIDS",
     "source": "ceb",
     "year": 2025,
-    "amount": 181043327.0
+    "amount": 181043327.0,
+    "source_codes": [
+      "UNAIDS"
+    ]
   },
   {
     "entity": "UNCCD",
     "source": "ceb",
     "year": 2025,
-    "amount": 34052056.730000004
+    "amount": 34052056.730000004,
+    "source_codes": [
+      "UNCCD"
+    ]
   },
   {
     "entity": "UNCDF",
     "source": "ceb",
     "year": 2025,
-    "amount": 91108000.0
+    "amount": 91108000.0,
+    "source_codes": [
+      "UNCDF"
+    ]
   },
   {
     "entity": "UNDP",
     "source": "ceb",
     "year": 2025,
-    "amount": 5547424621.309999
+    "amount": 5547424621.309999,
+    "source_codes": [
+      "UNDP"
+    ]
   },
   {
     "entity": "UNEP",
     "source": "ceb",
     "year": 2025,
-    "amount": 802622623.5600001
+    "amount": 802622623.5600001,
+    "source_codes": [
+      "UNEP"
+    ]
   },
   {
     "entity": "UNESCO",
     "source": "ceb",
     "year": 2025,
-    "amount": 904505673.0
+    "amount": 904505673.0,
+    "source_codes": [
+      "UNESCO"
+    ]
   },
   {
     "entity": "UNFCCC",
     "source": "ceb",
     "year": 2025,
-    "amount": 145275238.0
+    "amount": 145275238.0,
+    "source_codes": [
+      "UNFCCC"
+    ]
   },
   {
     "entity": "UNFPA",
     "source": "ceb",
     "year": 2025,
-    "amount": 1498163160.0
+    "amount": 1498163160.0,
+    "source_codes": [
+      "UNFPA"
+    ]
   },
   {
     "entity": "UNHCR",
     "source": "ceb",
     "year": 2025,
-    "amount": 3977186528.633
+    "amount": 3977186528.633,
+    "source_codes": [
+      "UNHCR"
+    ]
   },
   {
     "entity": "UNICEF",
     "source": "ceb",
     "year": 2025,
-    "amount": 8576242650.0
+    "amount": 8576242650.0,
+    "source_codes": [
+      "UNICEF"
+    ]
   },
   {
     "entity": "UNICRI",
     "source": "ceb",
     "year": 2025,
-    "amount": 14365561.28
+    "amount": 14365561.28,
+    "source_codes": [
+      "UNICRI"
+    ]
   },
   {
     "entity": "UNIDO",
     "source": "ceb",
     "year": 2025,
-    "amount": 414514812.729412
+    "amount": 414514812.729412,
+    "source_codes": [
+      "UNIDO"
+    ]
   },
   {
     "entity": "UNITAID",
     "source": "ceb",
     "year": 2025,
-    "amount": 197191000.0
+    "amount": 197191000.0,
+    "source_codes": [
+      "UNITAID"
+    ]
   },
   {
     "entity": "UNITAR",
     "source": "ceb",
     "year": 2025,
-    "amount": 60992831.91
+    "amount": 60992831.91,
+    "source_codes": [
+      "UNITAR"
+    ]
   },
   {
     "entity": "UNODC",
     "source": "ceb",
     "year": 2025,
-    "amount": 472661407.59
+    "amount": 472661407.59,
+    "source_codes": [
+      "UNODC"
+    ]
   },
   {
     "entity": "UNOPS",
     "source": "ceb",
     "year": 2025,
-    "amount": 2914028398.99
+    "amount": 2914028398.99,
+    "source_codes": [
+      "UNOPS"
+    ]
   },
   {
     "entity": "UNRWA",
     "source": "ceb",
     "year": 2025,
-    "amount": 1252004415.1
+    "amount": 1252004415.1,
+    "source_codes": [
+      "UNRWA"
+    ]
   },
   {
     "entity": "UNSSC",
     "source": "ceb",
     "year": 2025,
-    "amount": 20438200.0
+    "amount": 20438200.0,
+    "source_codes": [
+      "UNSSC"
+    ]
   },
   {
     "entity": "UNU",
     "source": "ceb",
     "year": 2025,
-    "amount": 84117490.0
+    "amount": 84117490.0,
+    "source_codes": [
+      "UNU"
+    ]
   },
   {
     "entity": "UNV",
     "source": "ceb",
     "year": 2025,
-    "amount": 29695108.56
+    "amount": 29695108.56,
+    "source_codes": [
+      "UNV"
+    ]
   },
   {
     "entity": "UPU",
     "source": "ceb",
     "year": 2025,
-    "amount": 103906894.803548
+    "amount": 103906894.803548,
+    "source_codes": [
+      "UPU"
+    ]
   },
   {
     "entity": "WFP",
     "source": "ceb",
     "year": 2025,
-    "amount": 8576703495.1519985
+    "amount": 8576703495.1519985,
+    "source_codes": [
+      "WFP"
+    ]
   },
   {
     "entity": "WHO",
     "source": "ceb",
     "year": 2025,
-    "amount": 3429273527.0643005
+    "amount": 3429273527.0643005,
+    "source_codes": [
+      "WHO"
+    ]
   },
   {
     "entity": "WIPO",
     "source": "ceb",
     "year": 2025,
-    "amount": 513289794.2458791
+    "amount": 513289794.2458791,
+    "source_codes": [
+      "WIPO"
+    ]
   },
   {
     "entity": "WMO",
     "source": "ceb",
     "year": 2025,
-    "amount": 131148288.973374
+    "amount": 131148288.973374,
+    "source_codes": [
+      "WMO"
+    ]
   },
   {
     "entity": "WTO",
     "source": "ceb",
     "year": 2025,
-    "amount": 313148270.773129
+    "amount": 313148270.773129,
+    "source_codes": [
+      "WTO"
+    ]
   }
 ]

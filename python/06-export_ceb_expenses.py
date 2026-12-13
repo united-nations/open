@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from utils import normalize_entity
+from ceb_data import join_source_codes
 
 ceb_dir = Path("data/ceb")
 clean, fused = ceb_dir / "clean", ceb_dir / "fused"
@@ -16,14 +17,18 @@ clean, fused = ceb_dir / "clean", ceb_dir / "fused"
 def load_ceb() -> pd.DataFrame:
     df = pd.read_csv(clean / "expenses_sub_agency.csv")
     df = df.rename(columns={"agency": "entity", "calendar_year": "year"})
+    df["source_code"] = df["entity"].astype(str)
     df["entity"] = df["entity"].apply(normalize_entity)
-    return df[["year", "entity", "amount"]].copy()
+    return df[["year", "entity", "amount", "source_code"]].copy()
 
 
 def export_expenses() -> pd.DataFrame:
     ceb = load_ceb()
     df = ceb.groupby(["year", "entity"])["amount"].sum().reset_index()
     df["source"] = "ceb"
+    # CEB agency codes as printed, beside the Open UN name.
+    codes = ceb.groupby(["year", "entity"]).source_code.agg(join_source_codes).rename("source_codes")
+    df = df.merge(codes.reset_index(), on=["year", "entity"], how="left", validate="one_to_one")
     df = df.sort_values(["year", "entity"])
     validate(df, ceb)
     fused.mkdir(parents=True, exist_ok=True)

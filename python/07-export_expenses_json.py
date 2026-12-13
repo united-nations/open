@@ -1,7 +1,7 @@
 """Export expenses data to JSON for frontend consumption."""
 import json
 import pandas as pd
-from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_reporting_entities, resolve_geographic_reporting_entities
+from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_reporting_entities, resolve_geographic_reporting_entities, source_codes_by_entity, split_source_codes
 from pathlib import Path
 import country_converter as coco
 from utils import normalize_entity, normalize_country_name
@@ -20,6 +20,7 @@ def load_fused_expenses() -> pd.DataFrame:
 def load_sdg_expenses() -> pd.DataFrame:
     df = select_sdg_expenses(pd.read_csv("data/ceb/clean/expenses_sdgs.csv"))
     controls = pd.read_csv("data/ceb/clean/expenses_sub_agency.csv")
+    df["source_code"] = df["entity_code"].astype(str)
     df = resolve_reporting_entities(df, "entity_code", controls, [(controls, "agency", "sub_agency")])
     df = df.rename(columns={"calendar_year": "year", "entity_code": "entity", "sdg_goal": "sdg"})
     df["entity"] = df["entity"].apply(normalize_entity)
@@ -47,6 +48,9 @@ def export_entity_spending(expenses: pd.DataFrame):
     for year in years:
         df = expenses[expenses["year"] == year]
         data = df[["entity", "source", "year", "amount"]].to_dict(orient="records")
+        if "source_codes" in df:
+            for row, codes in zip(data, df["source_codes"]):
+                row["source_codes"] = sorted(split_source_codes(codes))
         with open(OUT / f"entity-spending-{year}.json", "w") as f:
             json.dump(data, f, indent=2)
         print(f"entity-spending-{year}.json: {len(data)} entities")
@@ -54,6 +58,7 @@ def export_entity_spending(expenses: pd.DataFrame):
 def load_ceb_expense_controls() -> pd.DataFrame:
     controls = pd.read_csv("data/ceb/clean/expenses_sub_agency.csv")
     controls = controls.rename(columns={"calendar_year": "year", "agency": "entity"})
+    controls["source_code"] = controls["entity"].astype(str)
     controls["entity"] = controls["entity"].map(normalize_entity)
     return controls
 
@@ -72,6 +77,8 @@ def build_sdg_expenses(sdg: pd.DataFrame, controls: pd.DataFrame) -> dict:
     if unknown:
         raise ValueError(f"Unknown SDG classifications: {sorted(unknown)}")
     output = {}
+    # Source codes are optional, so reduced test frames still reconcile.
+    with_codes = "source_code" in sdg and "source_code" in controls
     years = sorted(sdg["year"].unique())
     for year in years:
         df = sdg[sdg["year"] == year]
@@ -85,10 +92,13 @@ def build_sdg_expenses(sdg: pd.DataFrame, controls: pd.DataFrame) -> dict:
             sdg_df = df[df["sdg"].astype(str).str.lower() == key]
             entities = sdg_df.groupby("entity")["amount"].sum().to_dict()
             data[str(sdg_num)] = {"total": sum(entities.values()), "entities": entities}
+            if with_codes:
+                data[str(sdg_num)]["sourceCodes"] = source_codes_by_entity(sdg_df, "entity", "source_code")
             if "type_of_financial_information" in sdg_df:
                 data[str(sdg_num)]["financialInformationTypes"] = {
                     code: {"total": float(rows.amount.sum()),
-                           "entities": rows.groupby("entity").amount.sum().to_dict()}
+                           "entities": rows.groupby("entity").amount.sum().to_dict(),
+                           **({"sourceCodes": source_codes_by_entity(rows, "entity", "source_code")} if with_codes else {})}
                     for code, rows in sdg_df.groupby("type_of_financial_information")
                 }
         reported = data["non_sdg"]["entities"]
@@ -103,6 +113,13 @@ def build_sdg_expenses(sdg: pd.DataFrame, controls: pd.DataFrame) -> dict:
             "entities": adjustments,
             "basis": "CEB entity expenses minus reported accrual and budgetary-basis expenditure for SDGs 1-17 and reported Non-SDG (x00); includes missing SDG reporting and signed reconciliation differences.",
         }
+        if with_codes:
+            year_controls = controls[controls.year == year]
+            data["sdg_not_specified"]["sourceCodes"] = {
+                entity: sorted(set(year_controls.loc[year_controls.entity == entity, "source_code"])
+                               | set(df.loc[df.entity == entity, "source_code"]))
+                for entity in adjustments
+            }
         output[int(year)] = data
     return output
 
@@ -130,7 +147,9 @@ def export_country_expenses(country: pd.DataFrame):
                 "iso3": iso3, "name": name, "region": region,
                 "lat": coords[0], "long": coords[1],
                 "total": round(group["amount"].sum(), 2),
-                "entities": {k: round(v, 2) for k, v in entities.items()}
+                "entities": {k: round(v, 2) for k, v in entities.items()},
+                **({"sourceCodes": {entity: sorted(set(group.loc[group.entity == entity, "source_agency"].astype(str)))
+                                    for entity in entities}} if "source_agency" in group else {}),
             })
         data = sorted(data, key=lambda x: -x["total"])
         with open(OUT / f"country-expenses-{year}.json", "w") as f:

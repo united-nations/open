@@ -57,8 +57,10 @@ def export(workbook_bytes: bytes) -> None:
         raise ValueError("No assessment observations found")
 
     years = defaultdict(lambda: defaultdict(list))
+    source_codes = defaultdict(lambda: defaultdict(dict))
     for year, key, entity, amounts in observations:
         years[year][key].append([normalize_entity(entity), *amounts])
+        source_codes[year][key].setdefault(normalize_entity(entity), set()).add(str(entity))
 
     digest = sha256(workbook_bytes).hexdigest()
     for year, contributors in sorted(years.items()):
@@ -71,6 +73,8 @@ def export(workbook_bytes: bytes) -> None:
                 "name": name,
                 "aliases": sorted(set(labels.values()) - {name}),
                 "rows": sorted(rows, key=lambda row: row[0]),
+                # CEB entity codes as the workbook prints them.
+                "sourceCodes": {entity: sorted(codes) for entity, codes in sorted(source_codes[year][key].items())},
             })
         path = OUT / f"ceb-assessments-{year}.json"
         path.write_text(

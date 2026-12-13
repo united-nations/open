@@ -8,7 +8,7 @@ Tiered approach:
 import pandas as pd
 from pathlib import Path
 from revenue_categories import rev_category, UNRESOLVED_FINANCING_CODES
-from ceb_data import revenue_controls, select_contributor_reporting_entities
+from ceb_data import revenue_controls, select_contributor_reporting_entities, revenue_control_source_codes, join_source_codes, split_source_codes
 from utils import normalize_entity
 from utils import clean_donor_name, GENERIC_DONORS
 
@@ -102,6 +102,11 @@ def fuse_revenue():
     canonical = {"Assessed": "R01", "Voluntary un-earmarked": "R02", "Voluntary earmarked": "R03", "Other": "R04"}
     revenue["rev_code"] = revenue["rev_type"].map(lambda value: normalize_rev_type(value, rev_type_map))
     contrib_type["rev_code"] = contrib_type["rev_type"].map(lambda value: normalize_rev_type(value, rev_type_map))
+    # Keep each detail row's CEB entity code as printed; control codes come
+    # from the raw revenue file, because the clean one is already renamed.
+    for frame in [gov, nongov, contrib_type]:
+        frame["source_entity"] = frame["entity"].astype(str)
+    control_codes = revenue_control_source_codes()
     for frame in [revenue, gov, nongov, contrib_type]:
         frame["entity"] = frame["entity"].map(normalize_entity)
         frame["rev_code"] = frame["rev_code"].map(lambda code: "" if code in UNRESOLVED_FINANCING_CODES else canonical[rev_category(code)])
@@ -119,7 +124,10 @@ def fuse_revenue():
     for year, entity in sorted(keys):
         controls = revenue[(revenue.calendar_year == year) & (revenue.entity == entity)]
         rows = []
-        def add(code, rev, name, amount, kind, dtype=None, source=None, source_file=None):
+        entity_control_codes = control_codes.get((int(year), entity), set())
+        def codes_of(selected):
+            return set().union(*(split_source_codes(r["source_entity_codes"]) for r in selected))
+        def add(code, rev, name, amount, kind, dtype=None, source=None, source_file=None, codes=None):
             if pd.isna(amount):
                 return
             # A reported zero is an observation, not missing coverage. Suppress
@@ -134,7 +142,8 @@ def fuse_revenue():
                          "source_donor_name": source.get("government_donor", source.get("donor")),
                          "source_contrib_type": source.get("contrib_type"),
                          "source_rev_type": source.get("rev_type"),
-                         "source_row": source.get("source_row"), "source_file": source_file})
+                         "source_row": source.get("source_row"), "source_file": source_file,
+                         "source_entity_codes": join_source_codes(codes if codes is not None else [source["source_entity"]])})
         g = gov[(gov["calendar_year"] == year) & (gov["entity"] == entity)]
         n = nongov[(nongov["calendar_year"] == year) & (nongov["entity"] == entity)]
         for _, row in g.dropna(subset=["amount"]).iterrows():
@@ -163,17 +172,20 @@ def fuse_revenue():
             for (code, rev), group in ct.groupby(["contrib_type", "rev_code"]):
                 # Contributor-category controls supply identity detail, never
                 # override the authoritative entity/instrument control below.
-                named = sum(r["amount"] for r in rows if r["contrib_code"] == code and r["rev_type"] == rev)
+                named_rows = [r for r in rows if r["contrib_code"] == code and r["rev_type"] == rev]
+                named = sum(r["amount"] for r in named_rows)
+                group_codes = set(group["source_entity"])
                 category = code_to_name.get(code, code)
                 total = group["amount"].sum(min_count=1)
                 if code in detailed_categories:
-                    add(code, rev, balance_label(category), total - named, "calculated_balance")
+                    add(code, rev, balance_label(category), total - named, "calculated_balance",
+                        codes=group_codes | codes_of(named_rows))
                 else:
                     # Without contributor detail this is the reported category
                     # total itself, rather than a remainder within the category.
                     add(code, rev, category, total, "reported_aggregate",
                         source={"contrib_type": code, "rev_type": rev},
-                        source_file="revenue_contrib_type.csv")
+                        source_file="revenue_contrib_type.csv", codes=group_codes)
         amounts = controls.groupby("rev_code")["amount"].sum().to_dict()
         if year in control_years:
             if any(not r["financing_resolved"] for r in rows):
@@ -181,11 +193,14 @@ def fuse_revenue():
                 # allocation. The remaining unattributed balance is unresolved
                 # too; organization-level financing controls remain separate.
                 residual = sum(amounts.values()) - sum(r["amount"] for r in rows)
-                add("Unknown", "", "Unattributed", residual, "calculated_balance", "Unattributed")
+                add("Unknown", "", "Unattributed", residual, "calculated_balance", "Unattributed",
+                    codes=entity_control_codes | codes_of(rows))
             else:
                 for rev in sorted(set(amounts) | {r["rev_type"] for r in rows}):
-                    residual = amounts.get(rev, 0) - sum(r["amount"] for r in rows if r["rev_type"] == rev)
-                    add("Unknown", rev, "Unattributed", residual, "calculated_balance", "Unattributed")
+                    rev_rows = [r for r in rows if r["rev_type"] == rev]
+                    residual = amounts.get(rev, 0) - sum(r["amount"] for r in rev_rows)
+                    add("Unknown", rev, "Unattributed", residual, "calculated_balance", "Unattributed",
+                        codes=entity_control_codes | codes_of(rev_rows))
         results.extend(rows)
 
     df = pd.DataFrame(results)

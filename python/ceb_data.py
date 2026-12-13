@@ -175,3 +175,49 @@ def resolve_geographic_reporting_entities(frame: pd.DataFrame, controls: pd.Data
             if candidates:
                 frame.loc[(frame.calendar_year == year) & (frame.agency == entity), 'agency'] = next(iter(candidates))
     return frame
+
+
+# Source identifiers carried beside the Open UN organization names. A figure
+# keeps every CEB entity code that its source rows print, so roll-ups of
+# sub-entities and alias spellings (UNWTO, DPKO, DPO, UN-HABITAT) stay visible.
+SOURCE_CODE_SEPARATOR = '|'
+
+
+def join_source_codes(codes) -> str:
+    return SOURCE_CODE_SEPARATOR.join(sorted({str(code) for code in codes}))
+
+
+def split_source_codes(value) -> set[str]:
+    if value is None or (isinstance(value, float) and np.isnan(value)) or value == '':
+        return set()
+    return set(str(value).split(SOURCE_CODE_SEPARATOR))
+
+
+def source_codes_by_entity(frame: pd.DataFrame, entity_column: str, code_column: str) -> dict[str, list[str]]:
+    """Sorted distinct source codes for each displayed organization in frame."""
+    return {str(entity): sorted({str(code) for code in codes})
+            for entity, codes in frame.groupby(entity_column, sort=True)[code_column]}
+
+
+def revenue_control_source_codes(raw_path='data/ceb/raw/revenue.csv',
+                                 clean_path='data/ceb/clean/revenue.csv') -> dict[tuple[int, str], set[str]]:
+    """CEB agency codes of the revenue controls, read from the raw file.
+
+    The clean revenue file already carries Open UN names. The raw file must
+    give the same amounts for every year and organization, so the codes add
+    identity only and never change a figure.
+    """
+    from utils import normalize_entity
+    raw = pd.read_csv(raw_path)
+    clean = pd.read_csv(clean_path)
+    raw['name'] = raw.agency.map(normalize_entity)
+    raw_totals = raw.groupby(['calendar_year', 'name']).amount.sum(min_count=1)
+    clean_totals = clean.groupby(['calendar_year', 'agency']).amount.sum(min_count=1)
+    clean_totals.index.names = raw_totals.index.names
+    if set(raw_totals.index) != set(clean_totals.index):
+        raise ValueError('Raw and clean CEB revenue controls cover different organizations or years')
+    difference = raw_totals.subtract(clean_totals)
+    if (difference.abs() > 0).any() or (raw_totals.isna() != clean_totals.reindex(raw_totals.index).isna()).any():
+        raise ValueError('Raw and clean CEB revenue control amounts differ')
+    return {(int(year), str(name)): set(rows.agency.astype(str))
+            for (year, name), rows in raw.groupby(['calendar_year', 'name'])}

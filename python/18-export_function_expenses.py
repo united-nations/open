@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 from utils import normalize_entity
-from ceb_data import CEB_FUNCTIONS as FUNCTIONS
+from ceb_data import CEB_FUNCTIONS as FUNCTIONS, source_codes_by_entity
 
 SOURCE = Path('data/ceb/clean/expenses_sub_agency.csv')
 OUT = Path('public/data/function-expenses.json')
@@ -26,7 +26,8 @@ def build_export(frame: pd.DataFrame) -> dict:
         for entity, values in rows.groupby('entity', sort=True):
             entities[entity] = {key: float(value) for key, value in values.groupby('function').amount.sum().items()}
         totals = {key: float(value) for key, value in rows.groupby('function').amount.sum().items()}
-        years.append({'year': int(year), 'total': float(rows.amount.sum()), 'functions': totals, 'entities': entities})
+        years.append({'year': int(year), 'total': float(rows.amount.sum()), 'functions': totals, 'entities': entities,
+                      'sourceCodes': source_codes_by_entity(rows, 'entity', 'agency')})
     return {'meta': {
         'source': 'CEB Financial Statistics — Standard II: UN system function',
         'sourceUrl': 'https://unsceb.org/statistics/expenses-by-function/',

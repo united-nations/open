@@ -4,7 +4,7 @@ import pandas as pd
 from pathlib import Path
 from collections import defaultdict
 from utils import normalize_entity
-from ceb_data import revenue_controls
+from ceb_data import revenue_controls, revenue_control_source_codes
 
 DATA = Path("public/data")
 UNCATEGORIZED = "Uncategorized"
@@ -73,6 +73,18 @@ def main():
                      for e in all_entities}
     }
     
+    # CEB agency codes as printed in the raw revenue and the expense files.
+    expense_codes = pd.read_csv("data/ceb/clean/expenses_sub_agency.csv")
+    expense_codes["entity"] = expense_codes["agency"].apply(normalize_entity)
+    expense_codes = {key: sorted(set(rows.agency.astype(str)))
+                     for key, rows in expense_codes.groupby(["entity", "calendar_year"])}
+    revenue_codes = revenue_control_source_codes()
+    output["sourceCodes"] = {
+        e: [{"year": y, "revenue": sorted(revenue_codes.get((y, e), set())),
+             "expenses": expense_codes.get((e, y), [])} for y in YEARS]
+        for e in all_entities
+    }
+
     out_path = DATA / "entity-trends.json"
     out_path.write_text(json.dumps(output, indent=2))
     

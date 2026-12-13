@@ -8,17 +8,44 @@
       "UNICEF": 324055142.4,
       "UNIDO": 23398099.69
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 763569552.0,
         "entities": {
           "UNHCR": 763569552.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 49822539.48,
         "entities": {
           "ILO": 49822539.48
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -27,6 +54,17 @@
           "UN Women": 9520685.31,
           "UNICEF": 324055142.4,
           "UNIDO": 23398099.69
+        },
+        "sourceCodes": {
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ]
         }
       }
     }
@@ -42,17 +80,50 @@
       "WFP": 6626790499.0,
       "WHO": 33643109.0
     },
+    "sourceCodes": {
+      "IFAD": [
+        "IFAD"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ],
+      "WFP": [
+        "WFP"
+      ],
+      "WHO": [
+        "WHO"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 6626790499.0,
         "entities": {
           "WFP": 6626790499.0
+        },
+        "sourceCodes": {
+          "WFP": [
+            "WFP"
+          ]
         }
       },
       "BUG": {
         "total": 3581084.55,
         "entities": {
           "ILO": 3581084.55
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -63,6 +134,23 @@
           "UNIDO": 16861986.33,
           "UNOPS": 26730888.0,
           "WHO": 33643109.0
+        },
+        "sourceCodes": {
+          "IFAD": [
+            "IFAD"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ],
+          "WHO": [
+            "WHO"
+          ]
         }
       }
     }
@@ -81,17 +169,59 @@
       "UNOPS": 194029432.0,
       "WHO": 2962181035.0
     },
+    "sourceCodes": {
+      "IARC": [
+        "IARC"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNITAID": [
+        "UNITAID"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ],
+      "WHO": [
+        "WHO"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 292004510.0,
         "entities": {
           "UNHCR": 292004510.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 23611515.16,
         "entities": {
           "ILO": 23611515.16
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -105,6 +235,32 @@
           "UNITAID": 242026000.0,
           "UNOPS": 194029432.0,
           "WHO": 2962181035.0
+        },
+        "sourceCodes": {
+          "IARC": [
+            "IARC"
+          ],
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNFPA": [
+            "UNFPA"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNITAID": [
+            "UNITAID"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ],
+          "WHO": [
+            "WHO"
+          ]
         }
       }
     }
@@ -119,17 +275,47 @@
       "UNIDO": 700105.71,
       "UNOPS": 14894679.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 179470998.0,
         "entities": {
           "UNHCR": 179470998.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 27148654.88,
         "entities": {
           "ILO": 27148654.88
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -139,6 +325,20 @@
           "UNICEF": 1049752614.0,
           "UNIDO": 700105.71,
           "UNOPS": 14894679.0
+        },
+        "sourceCodes": {
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -154,17 +354,50 @@
       "UNIDO": 13521117.27,
       "UNOPS": 885723.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 102614528.0,
         "entities": {
           "UNHCR": 102614528.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 38689419.07,
         "entities": {
           "ILO": 38689419.07
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -175,6 +408,23 @@
           "UNICEF": 5023745.73,
           "UNIDO": 13521117.27,
           "UNOPS": 885723.0
+        },
+        "sourceCodes": {
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNFPA": [
+            "UNFPA"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -188,17 +438,44 @@
       "UNIDO": 85423.85,
       "UNOPS": 33836568.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 114286510.0,
         "entities": {
           "UNHCR": 114286510.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 54561.8,
         "entities": {
           "ILO": 54561.8
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -207,6 +484,17 @@
           "UNICEF": 899976335.2,
           "UNIDO": 85423.85,
           "UNOPS": 33836568.0
+        },
+        "sourceCodes": {
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -217,12 +505,28 @@
       "UNIDO": 30374135.65,
       "UNOPS": 25113217.0
     },
+    "sourceCodes": {
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "EXP": {
         "total": 55487352.65,
         "entities": {
           "UNIDO": 30374135.65,
           "UNOPS": 25113217.0
+        },
+        "sourceCodes": {
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -236,17 +540,44 @@
       "UNIDO": 2035412.06,
       "UNOPS": 6269172.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 119360921.0,
         "entities": {
           "UNHCR": 119360921.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 458505742.7,
         "entities": {
           "ILO": 458505742.7
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -255,6 +586,17 @@
           "UN Women": 18101772.65,
           "UNIDO": 2035412.06,
           "UNOPS": 6269172.0
+        },
+        "sourceCodes": {
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -268,11 +610,33 @@
       "UNIDO": 115144875.4,
       "UNOPS": 127625558.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "OPCW": [
+        "OPCW"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUG": {
         "total": 3249738.88,
         "entities": {
           "ILO": 3249738.88
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -282,6 +646,20 @@
           "UNICEF": 224882.96,
           "UNIDO": 115144875.4,
           "UNOPS": 127625558.0
+        },
+        "sourceCodes": {
+          "OPCW": [
+            "OPCW"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -297,17 +675,50 @@
       "UNOPS": 105949674.0,
       "WHO": 20825096.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ],
+      "WHO": [
+        "WHO"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 146690972.0,
         "entities": {
           "UNHCR": 146690972.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 42977108.99,
         "entities": {
           "ILO": 42977108.99
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -318,6 +729,23 @@
           "UNIDO": 299102.73,
           "UNOPS": 105949674.0,
           "WHO": 20825096.0
+        },
+        "sourceCodes": {
+          "UNFPA": [
+            "UNFPA"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ],
+          "WHO": [
+            "WHO"
+          ]
         }
       }
     }
@@ -332,17 +760,47 @@
       "UNIDO": 5059834.23,
       "UNOPS": 138472736.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 384380495.0,
         "entities": {
           "UNHCR": 384380495.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 66414.9,
         "entities": {
           "ILO": 66414.9
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -352,6 +810,20 @@
           "UNFPA": 16440509.28,
           "UNIDO": 5059834.23,
           "UNOPS": 138472736.0
+        },
+        "sourceCodes": {
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNFPA": [
+            "UNFPA"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -362,17 +834,35 @@
       "ILO": 1075130.38,
       "UNIDO": 13061276.36
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ]
+    },
     "financialInformationTypes": {
       "BUG": {
         "total": 1075130.38,
         "entities": {
           "ILO": 1075130.38
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
         "total": 13061276.36,
         "entities": {
           "UNIDO": 13061276.36
+        },
+        "sourceCodes": {
+          "UNIDO": [
+            "UNIDO"
+          ]
         }
       }
     }
@@ -387,11 +877,36 @@
       "UNIDO": 52924650.36,
       "UNOPS": 35344802.0
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNFCCC": [
+        "UNFCCC"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUG": {
         "total": 4436190.54,
         "entities": {
           "ILO": 4436190.54
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -402,6 +917,23 @@
           "UNICEF": 839266.44,
           "UNIDO": 52924650.36,
           "UNOPS": 35344802.0
+        },
+        "sourceCodes": {
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNFCCC": [
+            "UNFCCC"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -412,12 +944,28 @@
       "UNIDO": 401743.22,
       "UNOPS": 1942715.0
     },
+    "sourceCodes": {
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "EXP": {
         "total": 2344458.2199999997,
         "entities": {
           "UNIDO": 401743.22,
           "UNOPS": 1942715.0
+        },
+        "sourceCodes": {
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -428,12 +976,28 @@
       "UNIDO": 401743.11,
       "UNOPS": 205595.0
     },
+    "sourceCodes": {
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "EXP": {
         "total": 607338.11,
         "entities": {
           "UNIDO": 401743.11,
           "UNOPS": 205595.0
+        },
+        "sourceCodes": {
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -450,17 +1014,53 @@
       "UNIDO": 1142041.37,
       "UNOPS": 373270785.0
     },
+    "sourceCodes": {
+      "CTBTO": [
+        "CTBTO"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 386045992.0,
         "entities": {
           "UNHCR": 386045992.0
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ]
         }
       },
       "BUG": {
         "total": 34643875.63,
         "entities": {
           "ILO": 34643875.63
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -472,6 +1072,26 @@
           "UNICEF": 589667007.1,
           "UNIDO": 1142041.37,
           "UNOPS": 373270785.0
+        },
+        "sourceCodes": {
+          "CTBTO": [
+            "CTBTO"
+          ],
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNFPA": [
+            "UNFPA"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ]
         }
       }
     }
@@ -490,18 +1110,63 @@
       "WHO": 71151762.0,
       "WTO": 261310806.9
     },
+    "sourceCodes": {
+      "ILO": [
+        "ILO"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ],
+      "WFP": [
+        "WFP"
+      ],
+      "WHO": [
+        "WHO"
+      ],
+      "WTO": [
+        "WTO"
+      ]
+    },
     "financialInformationTypes": {
       "BUD": {
         "total": 1596685180.6200001,
         "entities": {
           "UNHCR": 452628551.0,
           "WFP": 1144056629.62
+        },
+        "sourceCodes": {
+          "UNHCR": [
+            "UNHCR"
+          ],
+          "WFP": [
+            "WFP"
+          ]
         }
       },
       "BUG": {
         "total": 16999768.05,
         "entities": {
           "ILO": 16999768.05
+        },
+        "sourceCodes": {
+          "ILO": [
+            "ILO"
+          ]
         }
       },
       "EXP": {
@@ -514,6 +1179,29 @@
           "UNOPS": 105688362.0,
           "WHO": 71151762.0,
           "WTO": 261310806.9
+        },
+        "sourceCodes": {
+          "UN Women": [
+            "UNWOMEN"
+          ],
+          "UNFPA": [
+            "UNFPA"
+          ],
+          "UNICEF": [
+            "UNICEF"
+          ],
+          "UNIDO": [
+            "UNIDO"
+          ],
+          "UNOPS": [
+            "UNOPS"
+          ],
+          "WHO": [
+            "WHO"
+          ],
+          "WTO": [
+            "WTO"
+          ]
         }
       }
     }
@@ -521,6 +1209,7 @@
   "non_sdg": {
     "total": 0,
     "entities": {},
+    "sourceCodes": {},
     "financialInformationTypes": {},
     "basis": "Reported CEB x00 expenditure (Non-SDG), including accrual and budgetary accounting bases."
   },
@@ -571,6 +1260,137 @@
       "WMO": 101411282.05,
       "WTO": -0.09000000357627869
     },
-    "basis": "CEB entity expenses minus reported accrual and budgetary-basis expenditure for SDGs 1-17 and reported Non-SDG (x00); includes missing SDG reporting and signed reconciliation differences."
+    "basis": "CEB entity expenses minus reported accrual and budgetary-basis expenditure for SDGs 1-17 and reported Non-SDG (x00); includes missing SDG reporting and signed reconciliation differences.",
+    "sourceCodes": {
+      "CTBTO": [
+        "CTBTO"
+      ],
+      "FAO": [
+        "FAO"
+      ],
+      "IAEA": [
+        "IAEA"
+      ],
+      "IARC": [
+        "IARC"
+      ],
+      "ICAO": [
+        "ICAO"
+      ],
+      "ICC": [
+        "ICC"
+      ],
+      "IFAD": [
+        "IFAD"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "IMO": [
+        "IMO"
+      ],
+      "IOM": [
+        "IOM"
+      ],
+      "ITC": [
+        "ITC"
+      ],
+      "ITLOS": [
+        "ITLOS"
+      ],
+      "ITU": [
+        "ITU"
+      ],
+      "OPCW": [
+        "OPCW"
+      ],
+      "PAHO": [
+        "PAHO"
+      ],
+      "Peacekeeping Operations": [
+        "UN-DPO"
+      ],
+      "UN Secretariat": [
+        "UN"
+      ],
+      "UN Tourism": [
+        "UN Tourism"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UN-Habitat": [
+        "UNHABITAT"
+      ],
+      "UNAIDS": [
+        "UNAIDS"
+      ],
+      "UNCDF": [
+        "UNCDF"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "UNEP": [
+        "UNEP"
+      ],
+      "UNESCO": [
+        "UNESCO"
+      ],
+      "UNFCCC": [
+        "UNFCCC"
+      ],
+      "UNFPA": [
+        "UNFPA"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
+      "UNIDO": [
+        "UNIDO"
+      ],
+      "UNITAID": [
+        "UNITAID"
+      ],
+      "UNITAR": [
+        "UNITAR"
+      ],
+      "UNODC": [
+        "UNODC"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ],
+      "UNRWA": [
+        "UNRWA"
+      ],
+      "UNSSC": [
+        "UNSSC"
+      ],
+      "UNU": [
+        "UNU"
+      ],
+      "UPU": [
+        "UPU"
+      ],
+      "WFP": [
+        "WFP"
+      ],
+      "WHO": [
+        "WHO"
+      ],
+      "WIPO": [
+        "WIPO"
+      ],
+      "WMO": [
+        "WMO"
+      ],
+      "WTO": [
+        "WTO"
+      ]
+    }
   }
 }
