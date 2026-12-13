@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DISCLAIMER_PARAGRAPHS, UN_TERMS_OF_USE } from "@/lib/disclaimer";
 import { SectionHeading } from "@/components/ContentHeading";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageHeading";
@@ -196,30 +197,16 @@ export default function AboutPage() {
             Disclaimer
           </SectionHeading>
           <div className="space-y-3 text-sm leading-relaxed text-gray-600">
-            <p>
-              Data on this website and in its downloads is not authoritative.
-              The portal compiles existing datasets and automatically extracts
-              figures from source documents. Consult the original datasets and
-              documents for authoritative figures, definitions, methodology and
-              limitations.
-            </p>
-            <p>
-              The portal provides data and visualizations as is, without
-              guarantees of accuracy, completeness or timeliness. Source data
-              may be revised, and reporting coverage and methods may vary by
-              source and year.
-            </p>
-            <p>
-              Cite the original source and add ‘via Open UN’ with the date you
-              accessed it. Follow the source’s terms of use.
-            </p>
+            {DISCLAIMER_PARAGRAPHS.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
             <p>
               See the{" "}
               <a
                 className="underline underline-offset-2"
-                href="https://www.un.org/en/about-us/terms-of-use"
+                href={UN_TERMS_OF_USE.href}
               >
-                United Nations Terms of Use
+                {UN_TERMS_OF_USE.label}
               </a>
               .
             </p>
