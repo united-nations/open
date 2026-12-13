@@ -45,7 +45,14 @@ const link = (source: PageSourceKey, label: string): PageFooterLink => ({
   label,
 });
 
-export function cebPageFooter(tab: FinancialTab): PageFooter {
+/**
+ * `financialOnly`: for the data downloads, which contain only CEB financial
+ * statistics, leave out the staff and UNINFO sources that the page also has.
+ */
+export function cebPageFooter(
+  tab: FinancialTab,
+  { financialOnly = false }: { financialOnly?: boolean } = {},
+): PageFooter {
   const bullets = [
     "Amounts are in nominal US dollars.",
     "Transfers between organizations can count twice in gross totals.",
@@ -57,8 +64,12 @@ export function cebPageFooter(tab: FinancialTab): PageFooter {
     bullets.push(
       "Organizations report Non-SDG expenditure. Open UN calculates the balance shown as Not specified.",
     );
-  const staff = SHOW_STAFF && (tab === "organizations" || tab === "locations");
-  const uninfo = SHOW_UNINFO && (tab === "locations" || tab === "goals");
+  const staff =
+    !financialOnly &&
+    SHOW_STAFF &&
+    (tab === "organizations" || tab === "locations");
+  const uninfo =
+    !financialOnly && SHOW_UNINFO && (tab === "locations" || tab === "goals");
   return {
     page: `system-${tab}`,
     anchor: "ceb-methodology",

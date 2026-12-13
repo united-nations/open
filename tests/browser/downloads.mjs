@@ -69,6 +69,8 @@ try {
       assert.equal(body.length, index.pages[item.route][format]);
       if (format === "json") {
         const data = JSON.parse(body.toString("utf8"));
+        for (const table of Object.values(data.tables))
+          assert.ok(Array.isArray(table.columns) && Array.isArray(table.rows));
         const headings = data.metadata.sections.map(({ heading }) => heading);
         for (const heading of ["Disclaimer", "Source", "How to cite"])
           assert.ok(headings.includes(heading), `${item.route}: ${heading}`);

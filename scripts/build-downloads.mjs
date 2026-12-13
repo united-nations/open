@@ -216,7 +216,18 @@ const jsonFile = (readme, tables, inputs) =>
       ),
       inputs,
     },
-    tables: Object.fromEntries(tables.map(({ name, rows }) => [name, rows])),
+    // Columns once, then each row as an array in column order: one object
+    // per row repeats every key and makes the files 2–3 times larger.
+    // pandas: pd.DataFrame(t["rows"], columns=t["columns"]).
+    tables: Object.fromEntries(
+      tables.map(({ name, columns, rows }) => [
+        name,
+        {
+          columns: columns.map(({ key }) => key),
+          rows: rows.map((row) => columns.map(({ key }) => row[key])),
+        },
+      ]),
+    ),
   }) + "\n";
 
 // ---- Pages --------------------------------------------------------------

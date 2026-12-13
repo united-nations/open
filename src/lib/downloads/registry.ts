@@ -14,12 +14,16 @@ import { SYSTEM_BUILDERS } from "@/lib/downloads/system";
 import type { DownloadBuilder } from "@/lib/downloads/types";
 
 const FOOTERS: Record<string, () => PageFooter> = {
-  "/system/organizations": () => cebPageFooter("organizations"),
-  "/system/contributors": () => cebPageFooter("contributors"),
+  "/system/organizations": () =>
+    cebPageFooter("organizations", { financialOnly: true }),
+  "/system/contributors": () =>
+    cebPageFooter("contributors", { financialOnly: true }),
   "/system/contributors/assessments": () => ASSESSMENTS_PAGE_FOOTER,
-  "/system/locations": () => cebPageFooter("locations"),
-  "/system/functions": () => cebPageFooter("functions"),
-  "/system/goals": () => cebPageFooter("goals"),
+  "/system/locations": () =>
+    cebPageFooter("locations", { financialOnly: true }),
+  "/system/functions": () =>
+    cebPageFooter("functions", { financialOnly: true }),
+  "/system/goals": () => cebPageFooter("goals", { financialOnly: true }),
   "/secretariat": () => secretariatPageFooter("overview"),
   "/secretariat/programme-budget": () =>
     secretariatPageFooter("programme-budget"),
