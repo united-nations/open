@@ -14,7 +14,7 @@ Rules, in order:
    (letters and digits only, case-insensitive).
 3. ``SHARED_UNITS``: a reviewed unit that also covers other entities.
 4. ``NO_UNIT``: reviewed entities that have no budget unit of their own, per year.
-5. Overview group ``spm``: the budget report shows special political missions
+5. Overview group ``spm``: the proposed programme budget shows special political missions
    together, in the "Special political missions" unit of section 3.
 6. Overview group ``pko``: peacekeeping budgets, not the programme budget.
 
@@ -72,7 +72,7 @@ SHARED_UNITS: dict[str, str] = {
     "UNDRR": "section-27~section-wide-allocations",
 }
 
-# Reviewed: the budget report has no budget unit for these entities.
+# Reviewed: the proposed programme budget has no budget unit for these entities.
 # Code -> (reason, years); years None: every year the entity is in the
 # overview. In a listed year, an acronym match stops the script, and an entry
 # that no year uses stops it too.

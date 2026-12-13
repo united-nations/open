@@ -141,7 +141,7 @@ test("excluded, each entity keeps what the Secretariat overview shows", () => {
       );
       assert.equal(xb(section), 0, `${year} section ${code} has no XB left`);
       assert.ok(section.amount > 0, `${year} section ${code} keeps its grant`);
-      // The budget report rounds to hundreds of dollars.
+      // The proposed programme budget rounds to hundreds of dollars.
       assert.ok(
         Math.abs(section.amount - overviewAmount) < 1000,
         `${year} ${entity}: ${section.amount} vs overview ${overviewAmount}`,

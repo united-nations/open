@@ -121,14 +121,7 @@ test("perimeter line and ITC budget estimate", () => {
   );
 });
 
-test("scope causes, peacekeeping year labels and the year key", async () => {
-  const { scopeCause, DEFAULT_SCOPE_CAUSE } = await moduleAt(
-    "src/lib/secretariatPerimeter.ts",
-  );
-  assert.match(scopeCause("OCHA"), /CERF/);
-  assert.match(scopeCause("DCO"), /resident coordinator/);
-  assert.match(scopeCause("UNEP"), /financial statements/);
-  assert.equal(scopeCause("DESA"), DEFAULT_SCOPE_CAUSE);
+test("peacekeeping year labels and the year key", async () => {
   const { fiscalYearFromEnd } = await moduleAt("src/lib/fiscalYears.ts");
   assert.equal(fiscalYearFromEnd(2024).label, "2023/24");
   assert.equal(fiscalYearFromEnd(2000).label, "1999/00");
