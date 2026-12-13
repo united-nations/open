@@ -7,12 +7,15 @@ export interface DownloadPage {
   /** File name stem: open-un_<slug>.xlsx, open-un_<slug>_csv.zip, open-un_<slug>.json */
   slug: string;
   title: string;
+  /** Shown in the download dialog: what the files do not contain. */
+  note?: string;
 }
 
-const page = (route: string, title: string): DownloadPage => ({
+const page = (route: string, title: string, note?: string): DownloadPage => ({
   route,
   slug: route.replace(/^\//, "").replaceAll("/", "_"),
   title,
+  ...(note ? { note } : {}),
 });
 
 export const DOWNLOAD_PAGES: readonly DownloadPage[] = [
@@ -32,7 +35,11 @@ export const DOWNLOAD_PAGES: readonly DownloadPage[] = [
     "UN System expenditure by Sustainable Development Goal",
   ),
   page("/secretariat", "UN Secretariat expenditure overview"),
-  page("/secretariat/programme-budget", "UN Secretariat programme budget"),
+  page(
+    "/secretariat/programme-budget",
+    "UN Secretariat programme budget",
+    "The files contain the budget as the documents publish it: by part, section and budget unit. The page’s “By entity” view is an Open UN projection of these figures and is not in the files.",
+  ),
   page(
     "/secretariat/programme-budget/contributors",
     "UN regular budget: assessments and payments",

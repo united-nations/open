@@ -331,9 +331,9 @@
     "question": "Can I download the data?",
     "group": "using-data",
     "rank": 6,
-    "aliases": ["download", "CSV", "data files", "export"],
-    "short": "You can download the UN System financial data from the source.",
-    "html": "<p>You can download the UN System financial data from CEB. For figures taken from documents, follow the source link next to the figure.</p>",
+    "aliases": ["download", "CSV", "Excel", "JSON", "data files", "export"],
+    "short": "Each data page has a “Download data” button in “About the data”.",
+    "html": "<p>Yes. Each data page has a “Download data” button in “About the data”. It gives two choices:</p>\n<ul>\n<li><strong>From the source:</strong> a link to the organization that publishes the data. Use the source for authoritative figures.</li>\n<li><strong>Open UN files:</strong> the figures that the page shows, for all its years, in Excel, CSV (in a ZIP file) or JSON. Each file includes the sources, the reading notes and the <a href=\"/about/#disclaimer\">disclaimer</a>. A column marks the figures that Open UN calculates.</li>\n</ul>\n<p>For a figure taken from a document, follow the source link next to the figure.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",

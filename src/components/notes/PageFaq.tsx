@@ -11,6 +11,7 @@ import { isNoteEnabled } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
 import type { PublicFaqId } from "@/lib/noteIds";
 import { getFaq } from "@/lib/notes/public";
+import { DataDownloads } from "@/components/notes/DataDownloads";
 
 export { ABOUT_QUESTIONS_HREF } from "@/components/notes/MoreAboutLinks";
 
@@ -21,8 +22,8 @@ export interface DataOwnerLink {
 
 /**
  * The end of every data page: "About the data" (who publishes the data, with
- * buttons to their site and to the methodology, then the reading notes and
- * the disclaimer), and the questions about the page.
+ * buttons to their site, to the data download and to the methodology, then
+ * the reading notes and the disclaimer), and the questions about the page.
  */
 export function PageFaq({
   ids,
@@ -30,6 +31,7 @@ export function PageFaq({
   explore,
   notes,
   methodologyHref,
+  downloadRoute,
 }: {
   ids: readonly PublicFaqId[];
   /** One sentence: who publishes the data. */
@@ -39,6 +41,8 @@ export function PageFaq({
   /** Reading notes and the disclaimer. */
   notes: ReactNode;
   methodologyHref: string;
+  /** The page's route, for its data download (if it has one). */
+  downloadRoute?: string;
 }) {
   // Gated questions (e.g. staff) are absent where their feature is off.
   const shown = ids.filter(isNoteEnabled);
@@ -59,6 +63,9 @@ export function PageFaq({
                 {item.label}
               </ExternalCta>
             ))}
+            {downloadRoute && (
+              <DataDownloads route={downloadRoute} sources={explore} />
+            )}
             <MethodologyCta href={methodologyHref} />
           </p>
           {notes}

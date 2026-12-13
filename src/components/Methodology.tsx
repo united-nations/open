@@ -32,6 +32,7 @@ function DataPageFooter({
     <PageFaq
       ids={PAGES[page].faq}
       methodologyHref={`/about/#${anchor}`}
+      downloadRoute={PAGES[page].path}
       credit={credit}
       explore={explore}
       notes={

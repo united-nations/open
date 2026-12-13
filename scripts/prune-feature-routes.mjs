@@ -14,6 +14,16 @@ const builtVariant = JSON.parse(
 if (variant !== builtVariant)
   throw new Error(`Export was built as ${builtVariant}, not ${variant}`);
 const out = path.resolve("out");
+
+// The data downloads (scripts/build-downloads.mjs) must come from the same
+// profile, or a file of a disabled page could be published.
+const downloads = JSON.parse(
+  fs.readFileSync(path.join(out, "downloads/data/index.json"), "utf8"),
+);
+if (downloads.siteVariant !== variant)
+  throw new Error(
+    `Downloads were made for ${downloads.siteVariant}, not ${variant}: run SITE_VARIANT=${variant} node scripts/build-downloads.mjs`,
+  );
 const removedData = new Set();
 const feature = (name) => {
   if (typeof config[variant][name] !== "boolean")
