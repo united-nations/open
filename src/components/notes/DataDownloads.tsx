@@ -78,11 +78,7 @@ export function DataDownloads({
   if (!page) return null;
   const files = downloadFiles(page);
   const entry = index?.pages[page.route];
-  const years = entry?.years
-    ? entry.years[0] === entry.years[1]
-      ? String(entry.years[0])
-      : `${entry.years[0]}–${entry.years[1]}`
-    : null;
+  const years = entry?.coverage ?? null;
 
   return (
     <Modal

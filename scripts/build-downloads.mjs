@@ -35,7 +35,8 @@ const only = onlyIndex > 0 ? process.argv[onlyIndex + 1] : null;
 if (!only) checkRegistry();
 
 const OUT = path.resolve("public" + DOWNLOADS_PATH);
-fs.rmSync(OUT, { recursive: true, force: true });
+// A full run replaces every file; --only keeps the other pages' files.
+if (!only) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 const generatedAt = new Date().toISOString();
@@ -220,6 +221,15 @@ const jsonFile = (readme, tables, inputs) =>
 
 // ---- Pages --------------------------------------------------------------
 const index = { siteVariant: variant, generatedAt, pages: {} };
+const indexFile = path.join(OUT, "index.json");
+if (only && fs.existsSync(indexFile)) {
+  const previous = JSON.parse(fs.readFileSync(indexFile, "utf8"));
+  if (previous.siteVariant !== variant)
+    throw new Error(
+      `The other downloads are for ${previous.siteVariant}; run without --only`,
+    );
+  index.pages = previous.pages;
+}
 for (const page of DOWNLOAD_PAGES) {
   if (only && page.route !== only) continue;
   if (!isRouteEnabled(page.route)) {
@@ -229,7 +239,8 @@ for (const page of DOWNLOAD_PAGES) {
   const started = Date.now();
   const builder = downloadBuilder(page.route);
   const read = reader();
-  const { tables, sourceDates } = builder.build(read);
+  const built = builder.build(read);
+  const { tables, sourceDates } = built;
   if (!tables.length) throw new Error(`${page.route}: no tables`);
   tables.forEach(checkTable);
   const inputs = Object.fromEntries([...read.files].sort());
@@ -282,23 +293,20 @@ for (const page of DOWNLOAD_PAGES) {
         .flatMap(({ key }) => table.rows.map((row) => row[key])),
     )
     .filter((value) => value !== null);
+  const first = years.length ? years.reduce((a, b) => Math.min(a, b)) : null;
+  const last = years.length ? years.reduce((a, b) => Math.max(a, b)) : null;
+  const coverage =
+    built.coverage ??
+    (first === null ? null : first === last ? `${first}` : `${first}–${last}`);
   index.pages[page.route] = {
     xlsx: write(files.xlsx, await excel(readme, tables)),
     csv: write(files.csv, zip),
     json: write(files.json, jsonFile(readme, tables, inputs)),
-    years: years.length
-      ? [
-          years.reduce((a, b) => Math.min(a, b)),
-          years.reduce((a, b) => Math.max(a, b)),
-        ]
-      : null,
+    coverage,
     rows: tables.reduce((sum, { rows }) => sum + rows.length, 0),
   };
   console.log(
     `Downloads: ${page.route}: ${tables.map((t) => `${t.name} ${t.rows.length}`).join(", ")} (${((Date.now() - started) / 1000).toFixed(1)} s)`,
   );
 }
-fs.writeFileSync(
-  path.join(OUT, "index.json"),
-  JSON.stringify(index, null, 2) + "\n",
-);
+fs.writeFileSync(indexFile, JSON.stringify(index, null, 2) + "\n");

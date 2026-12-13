@@ -1,0 +1,543 @@
+/** Table builder for /secretariat/programme-budget. */
+import { BUDGET_FUNDING_SOURCES } from "@/lib/budgetGroupings";
+import type { BudgetStage } from "@/lib/globalYear";
+import { SEPARATE_BUDGET_SECTIONS } from "@/lib/separateBudgets";
+import {
+  checkControl,
+  FUNDING_SOURCE_LABELS,
+  routeStageYears,
+  singlePage,
+  STAGES,
+  sum,
+} from "@/lib/downloads/secretariatCommon";
+import {
+  cents,
+  ROW_TYPE_COLUMN,
+  type Column,
+  type DownloadBuilder,
+  type Row,
+  type RowType,
+} from "@/lib/downloads/types";
+import type {
+  BudgetData,
+  BudgetFundingSource,
+  BudgetNode,
+  BudgetNodeSource,
+} from "@/types";
+
+const ROUTE = "/secretariat/programme-budget";
+
+/**
+ * Entities that the source names without a figure. They are not rows. A new
+ * entry stops the build, so that the README note stays true.
+ */
+const KNOWN_OMISSIONS: Record<string, readonly string[]> = {
+  "expenditure-2025": [
+    "Extraordinary Chambers in the Courts of Cambodia",
+    "Residual Special Court for Sierra Leone",
+  ],
+};
+
+/**
+ * Root minus the sum of its parts that the source prints (USD). The 2025
+ * expenditure total in A/81/6 is 100 USD more than the sum of its parts.
+ */
+const KNOWN_ROOT_DIFFERENCES: Record<string, number> = {
+  "expenditure-2025": 100,
+};
+
+const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
+  {
+    key: "stage",
+    type: "text",
+    description:
+      "Budget stage: proposed, approved or expenditure. Each stage comes from a different budget document.",
+  },
+  {
+    key: "budget_year",
+    type: "year",
+    description: "Calendar year of the budget or the expenditure.",
+  },
+  {
+    key: "source_edition",
+    type: "year",
+    description:
+      "Proposed programme budget edition that prints the figure. Proposed figures come from the edition of the same year, approved figures from the next edition, expenditure from the edition two years later.",
+  },
+  {
+    key: "source_document",
+    type: "text",
+    description: "Symbol of the budget document, for example A/81/6.",
+  },
+  {
+    key: "node_id",
+    type: "text",
+    description:
+      "Open UN identifier of the row in the budget tree for this stage and year.",
+  },
+  {
+    key: "parent_id",
+    type: "text",
+    description: "node_id of the row one level up. Empty for the whole budget.",
+  },
+  {
+    key: "level",
+    type: "text",
+    description:
+      "Level in the tree: whole, part, section, budget_unit or detail. Each level is a total of its own.",
+  },
+  {
+    key: "kind",
+    type: "text",
+    description:
+      "What the budget document calls the row: whole, part, section, entity, programme, component, subprogramme or allocation (a section-wide or unitemized amount).",
+  },
+  {
+    key: "part_code",
+    type: "text",
+    description:
+      "Code of the budget part that contains the row, for example VI.",
+  },
+  {
+    key: "section_code",
+    type: "text",
+    description: "Number of the budget section that contains the row.",
+  },
+  {
+    key: "code",
+    type: "text",
+    description: "Code of the row as the budget document prints it, if any.",
+  },
+  { key: "label", type: "text", description: "Name of the row." },
+  {
+    key: "path",
+    type: "text",
+    description:
+      "Names of the row and of all rows above it, separated by “ > ”. Rows are in tree order.",
+  },
+  {
+    key: "is_leaf",
+    type: "boolean",
+    description: "True if the row has no rows below it.",
+  },
+  {
+    key: "entity",
+    type: "text",
+    description:
+      "Acronym (or name) of the organization that the budget data ties to the row, if any.",
+  },
+  {
+    key: "entity_relationship",
+    type: "text",
+    description:
+      "Why the row has this entity: direct_financial_entity (the document prints the entity as this row), section_owner (the entity owns the whole section) or organizational_unit.",
+  },
+  {
+    key: "separate_budget",
+    type: "text",
+    description:
+      "UN-Women (section 17), UNHCR (section 25) or UNRWA (section 26): entities with budgets of their own. The page can leave out their extrabudgetary expenditure.",
+  },
+  {
+    key: "regular_budget_usd",
+    type: "usd",
+    description: "Regular budget amount in US dollars.",
+  },
+  {
+    key: "other_assessed_usd",
+    type: "usd",
+    description:
+      "Other assessed expenditure in US dollars. Expenditure stage only.",
+  },
+  {
+    key: "extrabudgetary_usd",
+    type: "usd",
+    description:
+      "Extrabudgetary expenditure in US dollars. Expenditure stage only. Includes the US dollar equivalent of amounts printed in Swiss francs (see chf_amount).",
+  },
+  {
+    key: "all_sources_usd",
+    type: "usd",
+    description:
+      "Expenditure from all funding sources, as the page shows it with all three sources selected. Expenditure stage only.",
+  },
+  {
+    key: "chf_amount",
+    type: "chf",
+    description:
+      "The part of extrabudgetary_usd that the budget document prints in Swiss francs (CHF), in CHF. Rows above an ITC row repeat it. It is already in extrabudgetary_usd; do not add it again.",
+  },
+  {
+    key: "chf_per_usd",
+    type: "number",
+    description:
+      "UN budget rate (CHF for one US dollar) that converts chf_amount to US dollars.",
+  },
+  {
+    key: "chf_rate_source",
+    type: "text",
+    description: "Document and page that publish the UN budget rate.",
+  },
+  {
+    key: "children_sum_usd",
+    type: "usd",
+    description:
+      "Sum of the regular budget amounts of the rows one level down, where it can be tested. Empty for rows with no rows below them.",
+  },
+  {
+    key: "children_difference_usd",
+    type: "usd",
+    description:
+      "regular_budget_usd minus children_sum_usd. A difference other than 0 is in the source (printed totals that do not add up) or is a part that the source does not itemize.",
+  },
+  {
+    key: "basis",
+    type: "text",
+    description:
+      "How the budget data gets the all-sources amount of the row, for example derived_available_funding_sum (the sum of the funding sources).",
+  },
+  {
+    ...ROW_TYPE_COLUMN,
+    description:
+      "reported_named if every funding-source amount in the row is one printed figure; derived_total if one of them is a sum of printed rows; calculated_balance if one of them is a remainder that Open UN calculates. The labels of the references in programme_budget_sources decide.",
+  },
+];
+
+const SOURCE_COLUMNS: readonly Column[] = [
+  {
+    key: "node_id",
+    type: "text",
+    description: "Row of programme_budget that this reference supports.",
+  },
+  {
+    key: "stage",
+    type: "text",
+    description: "Budget stage: proposed, approved or expenditure.",
+  },
+  {
+    key: "budget_year",
+    type: "year",
+    description: "Calendar year of the budget or the expenditure.",
+  },
+  {
+    key: "funding_source",
+    type: "text",
+    description: "Regular budget, Other assessed or Extrabudgetary.",
+  },
+  {
+    key: "reference_role",
+    type: "text",
+    description:
+      "printed figure (the amount itself), part of a calculated total (one of the rows that Open UN adds), part of a calculated remainder (one of the rows that Open UN subtracts) or printed in CHF.",
+  },
+  {
+    key: "document_symbol",
+    type: "text",
+    description:
+      "Symbol of the document, with the fascicle, for example A/81/6 (Sect. 25).",
+  },
+  { key: "url", type: "text", description: "Link to the document." },
+  {
+    key: "pdf_page",
+    type: "integer",
+    description: "Page in the PDF file that prints the figure.",
+  },
+  {
+    key: "table_title",
+    type: "text",
+    description: "Title of the table in the document.",
+  },
+  {
+    key: "row_label",
+    type: "text",
+    description: "Row label in the table of the document.",
+  },
+  {
+    key: "column_header",
+    type: "text",
+    description: "Column header in the table of the document.",
+  },
+  {
+    key: "amount_in_calculation",
+    type: "number",
+    description:
+      "Signed amount that this reference gives to the figure, in the currency of the next column.",
+  },
+  {
+    key: "currency",
+    type: "text",
+    description: "Currency of amount_in_calculation: USD or CHF.",
+  },
+];
+
+const ROLE_SUFFIXES: Record<string, string> = {
+  "supporting row for calculated total": "part of a calculated total",
+  "supporting reference for calculated remainder":
+    "part of a calculated remainder",
+  "printed in CHF": "printed in CHF",
+};
+
+/** The role of a reference, from its label ("regular budget — …"). */
+function referenceRole(source: BudgetNodeSource): string {
+  const suffix = source.label?.split(" — ")[1];
+  if (suffix === undefined) return "printed figure";
+  const role = ROLE_SUFFIXES[suffix];
+  if (!role) throw new Error(`Unknown reference label: ${source.label}`);
+  return role;
+}
+
+/** The row type of a node, from the roles of the references of its amounts. */
+function nodeRowType(roles: readonly string[]): RowType {
+  if (roles.includes("part of a calculated remainder"))
+    return "calculated_balance";
+  if (roles.includes("part of a calculated total")) return "derived_total";
+  return "reported_named";
+}
+
+function buildStageYear(
+  data: BudgetData,
+  stage: BudgetStage,
+  year: number,
+  rows: Row[],
+  sourceRows: Row[],
+): number {
+  const key = `${stage}-${year}`;
+  const { meta } = data;
+  if (meta.stream !== "ppb" || meta.measure !== stage || meta.year !== year)
+    throw new Error(
+      `budget-ppb-${key}: meta says ${meta.stream} ${meta.measure} ${meta.year}`,
+    );
+  const metric = meta.metrics?.[stage];
+  if (!metric) throw new Error(`budget-ppb-${key}: no metrics.${stage}`);
+
+  const omitted = (meta.omitted ?? []).map((item) => item.label).sort();
+  const expectedOmitted = [...(KNOWN_OMISSIONS[key] ?? [])].sort();
+  if (JSON.stringify(omitted) !== JSON.stringify(expectedOmitted))
+    throw new Error(
+      `budget-ppb-${key}: omitted entities changed (${omitted.join(", ") || "none"}); update the README note`,
+    );
+  for (const item of meta.omitted ?? [])
+    if (Object.keys(item.values).length)
+      throw new Error(`budget-ppb-${key}: omitted ${item.label} has figures`);
+
+  const children = new Map<string, BudgetNode[]>();
+  let root: BudgetNode | undefined;
+  for (const node of data.nodes) {
+    if (node.parentId === null) {
+      if (root) throw new Error(`budget-ppb-${key}: two roots`);
+      root = node;
+    } else {
+      const list = children.get(node.parentId) ?? [];
+      list.push(node);
+      children.set(node.parentId, list);
+    }
+  }
+  if (!root) throw new Error(`budget-ppb-${key}: no root`);
+
+  const values = (node: BudgetNode) => node.metricValues?.[stage] ?? {};
+  const hasFigures = (node: BudgetNode) =>
+    Object.values(values(node)).some((value) => value !== undefined);
+  const allSources = (node: BudgetNode) =>
+    node.allSourcesAmount ??
+    sum(Object.values(values(node)).filter((value) => value !== undefined));
+
+  // Control: the whole equals the sum of its parts, for each funding source.
+  const parts = children.get(root.id) ?? [];
+  if (parts.some((part) => part.tier !== "part"))
+    throw new Error(`budget-ppb-${key}: a child of the root is not a part`);
+  const rootValues = values(root);
+  for (const source of BUDGET_FUNDING_SOURCES) {
+    const total = rootValues[source];
+    if (total === undefined) continue;
+    const partsSum = sum(parts.map((part) => values(part)[source] ?? 0));
+    const known = source === "regular_budget" ? KNOWN_ROOT_DIFFERENCES[key] : 0;
+    checkControl(
+      `budget-ppb-${key} ${source}: parts`,
+      partsSum + (known ?? 0),
+      total,
+      1,
+    );
+  }
+  if (stage === "expenditure") {
+    checkControl(
+      `budget-ppb-${key}: all sources, parts`,
+      sum(parts.map(allSources)) + (KNOWN_ROOT_DIFFERENCES[key] ?? 0),
+      allSources(root),
+      1,
+    );
+    checkControl(`budget-ppb-${key}: meta.total`, allSources(root), meta.total);
+  } else {
+    checkControl(
+      `budget-ppb-${key}: meta.total`,
+      rootValues.regular_budget ?? NaN,
+      meta.total,
+    );
+  }
+
+  let skipped = 0;
+  const visit = (
+    node: BudgetNode,
+    labels: string[],
+    partCode: string | null,
+    sectionCode: string | null,
+  ) => {
+    const path = [...labels, node.label];
+    const part = node.tier === "part" ? node.code : partCode;
+    const section = node.tier === "section" ? node.code : sectionCode;
+    const kids = children.get(node.id) ?? [];
+    const nodeValues = values(node);
+    for (const source of Object.keys(nodeValues))
+      if (!BUDGET_FUNDING_SOURCES.includes(source as BudgetFundingSource))
+        throw new Error(`budget-ppb-${key}: unknown funding source ${source}`);
+    if (
+      stage !== "expenditure" &&
+      Object.keys(nodeValues).some((source) => source !== "regular_budget")
+    )
+      throw new Error(
+        `budget-ppb-${key} ${node.id}: ${stage} has a funding source other than the regular budget`,
+      );
+
+    if (!hasFigures(node)) {
+      // The source prints no figure for this row at this stage. The page
+      // draws nothing for it.
+      if (kids.some(hasFigures))
+        throw new Error(
+          `budget-ppb-${key} ${node.id}: no figures, but rows below it have figures`,
+        );
+      skipped += 1;
+    } else {
+      const roles: string[] = [];
+      for (const source of BUDGET_FUNDING_SOURCES) {
+        if (nodeValues[source] === undefined) continue;
+        const references = node.metricSources?.[stage]?.[source] ?? [];
+        if (!references.length)
+          throw new Error(
+            `budget-ppb-${key} ${node.id}: no reference for ${source}`,
+          );
+        for (const reference of references) {
+          const role = referenceRole(reference);
+          roles.push(role);
+          sourceRows.push({
+            node_id: node.id,
+            stage,
+            budget_year: year,
+            funding_source: FUNDING_SOURCE_LABELS[source],
+            reference_role: role,
+            document_symbol: reference.symbol,
+            url: reference.url,
+            pdf_page: singlePage(reference),
+            table_title: reference.tableTitle ?? null,
+            row_label: reference.rowLabel,
+            column_header: reference.columnHeader,
+            amount_in_calculation: reference.operand?.amount ?? null,
+            currency: reference.operand?.currency ?? null,
+          });
+        }
+      }
+
+      const breakdown = node.breakdowns?.regular_budget;
+      if (kids.length && nodeValues.regular_budget !== undefined && !breakdown)
+        throw new Error(
+          `budget-ppb-${key} ${node.id}: no regular-budget breakdown`,
+        );
+      const chf = node.chf;
+      if (chf && stage !== "expenditure")
+        throw new Error(
+          `budget-ppb-${key} ${node.id}: CHF outside expenditure`,
+        );
+      const chfPerUsd = chf ? Number(chf.chfPerUsd) : null;
+      if (chfPerUsd !== null && !(chfPerUsd > 0))
+        throw new Error(`budget-ppb-${key} ${node.id}: bad CHF rate`);
+      const entity = node.entity;
+      rows.push({
+        stage,
+        budget_year: year,
+        source_edition: metric.sourceEdition ?? meta.sourceEdition ?? null,
+        source_document: metric.sourceDocument ?? meta.sourceDocument ?? null,
+        node_id: node.id,
+        parent_id: node.parentId,
+        level: node.tier,
+        kind: node.kind,
+        part_code: part,
+        section_code: section,
+        code: node.code,
+        label: node.label,
+        path: path.join(" > "),
+        is_leaf: kids.length === 0,
+        entity: entity ? (entity.acronym ?? entity.name) : null,
+        entity_relationship: entity?.relationship ?? null,
+        separate_budget:
+          section !== null ? (SEPARATE_BUDGET_SECTIONS[section] ?? null) : null,
+        regular_budget_usd: cents(nodeValues.regular_budget),
+        other_assessed_usd: cents(nodeValues.other_assessed),
+        extrabudgetary_usd: cents(nodeValues.extrabudgetary),
+        all_sources_usd:
+          stage === "expenditure" ? cents(allSources(node)) : null,
+        chf_amount: chf ? cents(chf.amount) : null,
+        chf_per_usd: chfPerUsd,
+        chf_rate_source: chf
+          ? `${chf.rateSource.symbol}, page ${singlePage(chf.rateSource) ?? "?"}: ${chf.rateSource.columnHeader} (${chf.rateSource.url})`
+          : null,
+        children_sum_usd: kids.length ? cents(breakdown?.childAmount) : null,
+        children_difference_usd: kids.length
+          ? cents(breakdown?.difference)
+          : null,
+        basis: node.basis,
+        row_type: nodeRowType(roles),
+      });
+    }
+    for (const kid of kids) visit(kid, path, part, section);
+  };
+  visit(root, [], null, null);
+  return skipped;
+}
+
+export const programmeBudget: DownloadBuilder = {
+  route: ROUTE,
+  notes: [
+    "Each level is a total of its own. Do not add rows across levels or stages. To get a total, use the row of the level above, or add the rows of one level only.",
+    "The page's default “By entity” view is an Open UN projection of these rows and is not in this file.",
+    "Proposed and approved figures cover the regular budget only. Other assessed and extrabudgetary figures are for expenditure only.",
+    "Each stage comes from a different edition of the proposed programme budget: proposed figures from the edition of the budget year, approved figures from the next edition, expenditure from the edition two years later. The column source_edition gives the edition.",
+    "ITC prints some extrabudgetary expenditure in Swiss francs (CHF). Open UN divides it by the UN budget rate of the next year. The US dollar equivalent is in extrabudgetary_usd. The printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents, not US dollar amounts that the source reports.",
+    "Rows for which the source prints no figure at a stage are not in the file. The 2025 expenditure document names the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone without a figure, so they have no rows.",
+    "In 2025 expenditure (A/81/6), the printed regular budget total is 100 US dollars more than the sum of the printed parts. The file keeps both figures.",
+    "The table programme_budget_sources gives the document, page, table, row and column of each figure.",
+  ],
+  build(reader) {
+    const rows: Row[] = [];
+    const sourceRows: Row[] = [];
+    const releases = new Set<string>();
+    for (const stage of STAGES) {
+      for (const year of routeStageYears(ROUTE, stage)) {
+        const data = reader.json<BudgetData>(
+          `budget-ppb-${stage}-${year}.json`,
+        );
+        releases.add(`${data.meta.source.release}: ${data.meta.source.url}`);
+        buildStageYear(data, stage, year, rows, sourceRows);
+      }
+    }
+    return {
+      tables: [
+        {
+          name: "programme_budget",
+          description:
+            "One row of the programme budget tree (whole, part, section, budget unit or detail) for one stage and year.",
+          columns: PROGRAMME_BUDGET_COLUMNS,
+          rows,
+        },
+        {
+          name: "programme_budget_sources",
+          description:
+            "One document reference for one figure of programme_budget (row, stage, year and funding source).",
+          columns: SOURCE_COLUMNS,
+          rows: sourceRows,
+        },
+      ],
+      sourceDates: [...releases].map((value) => ({
+        label: "Programme budget data release",
+        value,
+      })),
+    };
+  },
+};

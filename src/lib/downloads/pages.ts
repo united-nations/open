@@ -82,7 +82,8 @@ export interface DownloadIndex {
       xlsx: number;
       csv: number;
       json: number;
-      years: [number, number] | null;
+      /** The years of the file, for example "2011–2025". */
+      coverage: string | null;
       rows: number;
     }
   >;

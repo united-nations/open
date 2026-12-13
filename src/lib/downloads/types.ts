@@ -53,6 +53,11 @@ export interface SourceDate {
 
 export interface PageTables {
   tables: Table[];
+  /**
+   * The years of the file, for the download dialog (for example
+   * "2022/23–2026/27"). Default: the range of the `year` columns.
+   */
+  coverage?: string;
   /** Retrieval or "as of" dates of the inputs, for the README. */
   sourceDates: SourceDate[];
 }

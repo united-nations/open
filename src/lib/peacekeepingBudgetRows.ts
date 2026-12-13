@@ -1,4 +1,12 @@
-import type { BudgetData, BudgetNode } from "@/types";
+import type {
+  BudgetData,
+  BudgetNode,
+  PeacekeepingBudgetAccount,
+  SecretariatEntitiesData,
+  SecretariatMissionLocation,
+} from "@/types";
+
+export type PeacekeepingAccountKind = PeacekeepingBudgetAccount["category"];
 
 /**
  * The rows of the peacekeeping budget view: one for each mission total, and
@@ -28,4 +36,34 @@ export function peacekeepingMetricLabel(data: BudgetData): string {
     : data.meta.measure === "proposed"
       ? "Proposed budget"
       : "Expenditure";
+}
+
+/** The location of a mission or account code (with aliases). */
+export function resolvePeacekeepingLocation(
+  code: string,
+  entities: SecretariatEntitiesData,
+): SecretariatMissionLocation | undefined {
+  const byCode = new Map(
+    entities.locations.map((location) => [location.code, location]),
+  );
+  if (byCode.has(code)) return byCode.get(code);
+  const aliased = entities.aliases[code];
+  if (aliased && byCode.has(aliased)) return byCode.get(aliased);
+  return undefined;
+}
+
+/** Mission, support office, service centre or support account. */
+export function peacekeepingAccountKind(
+  code: string,
+  location: SecretariatMissionLocation | undefined,
+): PeacekeepingAccountKind {
+  if (location?.budgetCategory === "field_mission") return "pko";
+  if (location?.budgetCategory === "support_center") return "support";
+  if (location?.budgetCategory === "support_office" || code === "UNSOS")
+    return "support_office";
+  if (location?.kind === "support") return "support";
+  if (code === "RSCE" || code === "UNGSC" || code === "UNLB") {
+    return "support";
+  }
+  return "pko";
 }

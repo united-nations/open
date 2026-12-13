@@ -1,18 +1,23 @@
 /** Table builders for the Secretariat pages. */
 import manifest from "../../../public/data/manifest.json";
 import {
+  peacekeepingAssessments,
+  peacekeepingBudget,
+} from "@/lib/downloads/peacekeeping";
+import { programmeBudget } from "@/lib/downloads/programmeBudget";
+import { regularBudgetContributors } from "@/lib/downloads/regularBudget";
+import { FUNDING_SOURCE_LABELS } from "@/lib/downloads/secretariatCommon";
+import {
+  trustFundContributions,
+  trustFundExpenses,
+} from "@/lib/downloads/trustFunds";
+import {
   cents,
   ROW_TYPE_COLUMN,
   type Column,
   type DownloadBuilder,
   type Row,
 } from "@/lib/downloads/types";
-
-const FUNDING_SOURCE_LABELS: Record<string, string> = {
-  regular_budget: "Regular budget",
-  other_assessed: "Other assessed",
-  extrabudgetary: "Extrabudgetary",
-};
 
 interface OverviewRecord {
   id: string;
@@ -134,7 +139,10 @@ const overview: DownloadBuilder = {
       sources.add(`${data.meta.source.label}: ${data.meta.source.url}`);
       let sum = 0;
       for (const record of data.records) {
-        const fundingSource = FUNDING_SOURCE_LABELS[record.funding_source];
+        const fundingSource =
+          FUNDING_SOURCE_LABELS[
+            record.funding_source as keyof typeof FUNDING_SOURCE_LABELS
+          ];
         if (!fundingSource)
           throw new Error(`Unknown funding source: ${record.funding_source}`);
         const family = record.arrangement?.family;
@@ -183,4 +191,12 @@ const overview: DownloadBuilder = {
   },
 };
 
-export const SECRETARIAT_BUILDERS: readonly DownloadBuilder[] = [overview];
+export const SECRETARIAT_BUILDERS: readonly DownloadBuilder[] = [
+  overview,
+  programmeBudget,
+  regularBudgetContributors,
+  peacekeepingBudget,
+  peacekeepingAssessments,
+  trustFundExpenses,
+  trustFundContributions,
+];

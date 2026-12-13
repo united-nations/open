@@ -1,9 +1,11 @@
 "use client";
 
 import {
+  peacekeepingAccountKind as pointKind,
   peacekeepingBudgetRowNodes,
   peacekeepingMetricLabel,
   peacekeepingMissionCode,
+  resolvePeacekeepingLocation as resolveLocation,
 } from "@/lib/peacekeepingBudgetRows";
 import { useMapSearch } from "@/components/MapSearch";
 import { viewOptionIcons } from "@/components/viewOptionIcons";
@@ -117,34 +119,6 @@ function proportionalAreaRadiusInput(amount: number) {
     DOLLARS_PER_RADIUS_PIXEL_SQUARED * MAX_MISSION_RADIUS_PX ** 2,
     MAX_MISSION_RADIUS_PX,
   );
-}
-
-function resolveLocation(
-  code: string,
-  entities: SecretariatEntitiesData,
-): SecretariatMissionLocation | undefined {
-  const byCode = new Map(
-    entities.locations.map((location) => [location.code, location]),
-  );
-  if (byCode.has(code)) return byCode.get(code);
-  const aliased = entities.aliases[code];
-  if (aliased && byCode.has(aliased)) return byCode.get(aliased);
-  return undefined;
-}
-
-function pointKind(
-  code: string,
-  location: SecretariatMissionLocation | undefined,
-): PointKind {
-  if (location?.budgetCategory === "field_mission") return "pko";
-  if (location?.budgetCategory === "support_center") return "support";
-  if (location?.budgetCategory === "support_office" || code === "UNSOS")
-    return "support_office";
-  if (location?.kind === "support") return "support";
-  if (code === "RSCE" || code === "UNGSC" || code === "UNLB") {
-    return "support";
-  }
-  return "pko";
 }
 
 interface CostItem {
