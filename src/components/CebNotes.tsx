@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 const CEB_NOTES_SOURCE =
   "https://unsceb.org/statistics/financial-statistics/?tab=revenue";
 
-const linkClass = "underline underline-offset-2";
+const linkClass = "break-all underline underline-offset-2";
 
 /**
  * The notes that CEB publishes with its financial statistics, in CEB's own
