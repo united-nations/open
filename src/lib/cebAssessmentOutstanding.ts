@@ -74,9 +74,16 @@ export function loadCebAssessmentOutstanding(year: number) {
   return request;
 }
 
+/**
+ * The date of the balance. A table note or the audited statements can give a
+ * date different from the table header: Peacekeeping balances are at 30 June,
+ * the end of its financial year, under a 31 December header.
+ */
 export function outstandingDate(record: CebAssessmentOutstandingRecord) {
   return formatAssessmentDate(
-    record.asOfBasis === "table_note" && record.asOf
+    (record.asOfBasis === "table_note" ||
+      record.asOfBasis === "audited_statements") &&
+      record.asOf
       ? record.asOf
       : record.reportedHeaderAsOf,
   );

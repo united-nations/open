@@ -124,7 +124,7 @@ test("annual assessment comparisons remain unavailable for incomplete, missing o
   assert.equal(outstandingAssessmentPercent(10, annual.get("Missing")), null);
 });
 
-test("public notes and dates follow the selected CEB year rather than external audit metadata", () => {
+test("public notes follow the selected CEB year; dates follow notes and audited statements", () => {
   const notes = [
     { marker: "a", text: "General", years: [2024, 2025] },
     { marker: "b", text: "2025 only", years: [2025] },
@@ -142,7 +142,7 @@ test("public notes and dates follow the selected CEB year rather than external a
       asOfBasis: "audited_statements",
       reportedHeaderAsOf: "2024-12-31",
     }),
-    "31 December 2024",
+    "30 June 2024",
   );
   assert.equal(
     outstandingDate({

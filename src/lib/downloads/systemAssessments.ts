@@ -98,7 +98,7 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     key: "as_of",
     type: "date",
     description:
-      "Date of the balance as the data records it. Empty if the source does not give it.",
+      "Date of the balance, as the page shows it. Peacekeeping balances are at 30 June: a note in the source table gives this for 2025, and the audited financial statements (A/80/5 Vol. II, note 7) confirm it for 2024. Empty if the date is not known.",
   },
   {
     key: "as_of_basis",
@@ -109,7 +109,8 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
   {
     key: "reported_header_as_of",
     type: "date",
-    description: "Date in the header of the source table.",
+    description:
+      "Date in the header of the source table. It can differ from as_of.",
   },
   {
     key: "accounting_basis",
