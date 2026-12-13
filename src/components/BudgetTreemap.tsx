@@ -10,6 +10,7 @@ import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { SHOW_ADDITIONAL_TRUST_FUNDS } from "@/lib/featureFlags";
 import {
+  isTrustFundAccountingNode,
   trustFundReportingData,
   trustFundScheduleGroups,
   type TrustFundGrouping,
@@ -2022,10 +2023,6 @@ export function BudgetTreemap({
     isMobile,
   ]);
 
-  // One accounting frontier: a net entity total or its additive fund rows.
-  const isTrustFundAccountingNode = (node: BudgetNode) =>
-    node.chartAsAggregate ||
-    (node.tier === "detail" && node.sourceGroup !== "separate_entities");
   const accountingNodes = (filteredData?.nodes ?? []).filter((node) =>
     usesSharedTrustFundExpenses
       ? isTrustFundAccountingNode(node) &&

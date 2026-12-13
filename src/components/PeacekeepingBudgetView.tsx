@@ -1,4 +1,10 @@
 "use client";
+
+import {
+  peacekeepingBudgetRowNodes,
+  peacekeepingMetricLabel,
+  peacekeepingMissionCode,
+} from "@/lib/peacekeepingBudgetRows";
 import { useMapSearch } from "@/components/MapSearch";
 import { viewOptionIcons } from "@/components/viewOptionIcons";
 import {
@@ -167,24 +173,12 @@ interface MissionCostClassLeaf {
 }
 
 function buildRows(data: BudgetData, entities: SecretariatEntitiesData) {
-  const metricLabel =
-    data.meta.measure === "appropriation"
-      ? "Approved budget"
-      : data.meta.measure === "proposed"
-        ? "Proposed budget"
-        : "Expenditure";
-  const accounts = data.peacekeepingSupplement?.accounts ?? [];
-  const supplementalCodes = new Set(accounts.map(({ code }) => code));
-  const missions = data.nodes.filter(
-    (node) =>
-      node.tier === "mission" &&
-      node.costClass === "total" &&
-      !supplementalCodes.has(node.code ?? node.mission ?? node.id),
-  );
+  const metricLabel = peacekeepingMetricLabel(data);
+  const { missions, accounts } = peacekeepingBudgetRowNodes(data);
   const classNodes = data.nodes.filter((node) => node.tier === "class");
   const itemNodes = data.nodes.filter((node) => node.tier === "item");
   const rows: MissionRow[] = missions.map((mission) => {
-    const code = mission.code ?? mission.mission ?? mission.id;
+    const code = peacekeepingMissionCode(mission);
     const location = resolveLocation(code, entities);
     const classes = Object.fromEntries(
       COST_CLASS_KEYS.map((key) => {

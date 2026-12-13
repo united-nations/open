@@ -125,3 +125,15 @@ export function trustFundReportingData(
       ),
   };
 }
+
+/**
+ * The trust-fund rows that add up to the page total: a net entity total shown
+ * as one aggregate, or its additive fund rows. Shared by the page and the
+ * data downloads.
+ */
+export function isTrustFundAccountingNode(node: BudgetNode): boolean {
+  return Boolean(
+    node.chartAsAggregate ||
+    (node.tier === "detail" && node.sourceGroup !== "separate_entities"),
+  );
+}

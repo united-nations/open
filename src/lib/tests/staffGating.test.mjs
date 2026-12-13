@@ -114,7 +114,7 @@ test("no preview page source names the HR dataset outside gated code", () => {
     "src/app/system/locations/page.tsx",
     "src/app/about/page.tsx",
     "src/components/PageSources.tsx",
-    "src/components/Methodology.tsx",
+    "src/lib/pageFooters.ts",
   ];
   for (const file of gated)
     assert.match(
