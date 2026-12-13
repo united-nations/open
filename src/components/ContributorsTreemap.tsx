@@ -489,8 +489,7 @@ export function ContributorsTreemap() {
                 )}
                 <ColorKeyDisclosure
                   title="Financing instruments"
-                  showLabel="Color by financing instrument"
-                  hideLabel="Back to contributor groups"
+                  label="Color by financing instrument"
                   note="Contributors are colored by financing instrument while this key is open. Close it to color them by contributor group again."
                   onActiveChange={setByFunding}
                   panelTarget={keyPanel}

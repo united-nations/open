@@ -168,8 +168,7 @@ export function RegularBudgetView() {
             >
               <ColorKeyDisclosure
                 title="Funding sources"
-                showLabel="Color by funding source"
-                hideLabel="Back to budget parts"
+                label="Color by funding source"
                 note="The budget is colored by funding source while this key is open. Close it to color it by programme budget part again."
                 onActiveChange={setFundingKeyActive}
                 items={(metric === "expenditure"

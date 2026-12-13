@@ -76,8 +76,7 @@ function Swatch({
  */
 export function ColorKeyDisclosure({
   title,
-  showLabel,
-  hideLabel,
+  label,
   items,
   note,
   className,
@@ -86,10 +85,12 @@ export function ColorKeyDisclosure({
 }: {
   /** Name of the breakdown, such as "Funding sources". */
   title: string;
-  /** Button text while closed, such as "Color by funding source". */
-  showLabel: string;
-  /** Button text while open, such as "Back to budget parts". */
-  hideLabel: string;
+  /**
+   * Button text, such as "Color by funding source". It stays the same while
+   * the key is open: the open button shows the current coloring, and the
+   * note under the items says how to go back.
+   */
+  label: string;
   items: readonly ColorKeyItem[];
   /** One line under the items. */
   note?: ReactNode;
@@ -243,7 +244,7 @@ export function ColorKeyDisclosure({
           if (event.pointerType === "mouse") startPreview();
         }}
         onPointerLeave={endPreview}
-        className="group flex min-h-[34px] w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-md border border-border bg-white px-3 py-1 text-left text-sm text-gray-900 transition-colors hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue aria-expanded:bg-gray-50 sm:inline-flex sm:w-auto"
+        className="group flex min-h-[34px] w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-md border border-border bg-white px-3 py-1 text-left text-sm text-gray-900 transition-colors hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue aria-expanded:border-gray-400 aria-expanded:bg-gray-50 sm:inline-flex sm:w-auto"
       >
         <Swatch
           colors={items
@@ -251,7 +252,7 @@ export function ColorKeyDisclosure({
             .map((item) => item.color)}
           className="w-16"
         />
-        <span className="font-medium">{open ? hideLabel : showLabel}</span>
+        <span className="font-medium">{label}</span>
         <span className="ms-auto flex items-center gap-1 text-gray-600 sm:ms-0">
           {/* On narrow screens "All shown" does not fit on the button's line. */}
           <span className={cn(allShown && "max-sm:sr-only")}>

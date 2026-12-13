@@ -479,8 +479,7 @@ export function EntitiesTreemap({
             {showRevenue && (
               <ColorKeyDisclosure
                 title="Financing instruments"
-                showLabel="Color by financing instrument"
-                hideLabel="Back to organization groups"
+                label="Color by financing instrument"
                 note="Organizations are colored by financing instrument while this key is open. Close it to color them by their group in the UN System Chart again."
                 onActiveChange={setFundingKeyActive}
                 panelTarget={keyPanel}

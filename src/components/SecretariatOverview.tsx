@@ -441,8 +441,7 @@ export function SecretariatOverview() {
         leadingControls={
           <ColorKeyDisclosure
             title="Funding sources"
-            showLabel="Color by funding source"
-            hideLabel="Back to priority areas"
+            label="Color by funding source"
             note="Entities are colored by funding source while this key is open. Close it to color them by priority area again."
             onActiveChange={setByFunding}
             panelTarget={keyPanel}
