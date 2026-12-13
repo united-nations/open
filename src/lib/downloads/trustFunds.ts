@@ -33,13 +33,13 @@ const CONTRIBUTIONS_ROUTE = "/secretariat/trust-funds/contributors";
 
 const SOURCE_COLUMNS: readonly Column[] = [
   {
-    key: "source_symbol",
+    key: "source_document",
     type: "text",
     description: "Document that prints the figure.",
   },
   { key: "source_url", type: "text", description: "Link to the document." },
   {
-    key: "source_pdf_page",
+    key: "source_page",
     type: "integer",
     description: "Page of the PDF that prints the figure.",
   },
@@ -52,9 +52,9 @@ const SOURCE_COLUMNS: readonly Column[] = [
 
 function sourceCells(source: BudgetNodeSource | undefined) {
   return {
-    source_symbol: source?.symbol ?? null,
+    source_document: source?.symbol ?? null,
     source_url: source?.url ?? null,
-    source_pdf_page: singlePage(source),
+    source_page: singlePage(source),
     source_table: source?.tableTitle ?? null,
   };
 }
@@ -103,7 +103,7 @@ const EXPENSE_COLUMNS: readonly Column[] = [
       "Code of the Secretariat entity that Open UN assigns the fund to.",
   },
   {
-    key: "entity_mapping",
+    key: "entity_mapping_status",
     type: "text",
     description:
       "How the fund gets its entity: trust_fund_crosswalk (Open UN list of funds and entities), fund_account, unmapped (no verified entity), or separate_financial_reporting_entity (an entity total from its own report).",
@@ -148,7 +148,7 @@ function expenseRows(raw: BudgetData, year: number): Row[] {
       schedule_group_code: node.scheduleGroup?.code ?? null,
       schedule_group: node.scheduleGroup?.label ?? null,
       entity_code: parent.entity?.acronym ?? parent.code ?? parent.label,
-      entity_mapping: parent.entity?.relationship ?? null,
+      entity_mapping_status: parent.entity?.relationship ?? null,
       expenses_usd: cents(node.amount),
       row_type: rowType,
       ...sourceCells(
@@ -179,7 +179,7 @@ export const trustFundExpenses: DownloadBuilder = {
     "The entity of a fund is an Open UN assignment, not part of the schedules.",
     ...(SHOW_ADDITIONAL_TRUST_FUNDS
       ? [
-          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file gives one total for each entity from its own financial report, as the page does (entity_mapping separate_financial_reporting_entity). UNEP, UNODC and UN-Habitat: audited expenditure without regular-budget expenses. ITC: gross extrabudgetary programme delivery.",
+          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file gives one total for each entity from its own financial report, as the page does (entity_mapping_status separate_financial_reporting_entity). UNEP, UNODC and UN-Habitat: audited expenditure without regular-budget expenses. ITC: gross extrabudgetary programme delivery.",
         ]
       : []),
   ],
@@ -271,7 +271,7 @@ const CONTRIBUTION_COLUMNS: readonly Column[] = [
       "Code of the Secretariat entity that Open UN assigns the fund to.",
   },
   {
-    key: "mapping_status",
+    key: "entity_mapping_status",
     type: "text",
     description:
       "mapped if the fund has a verified entity; unresolved if it has none.",
@@ -312,7 +312,7 @@ function contributionRows(data: TrustFundContributorsData, year: number) {
           fund_code: destination.fund_code,
           fund_name: destination.fund_name,
           entity_code: destination.entity_code,
-          mapping_status: destination.mapping_status ?? null,
+          entity_mapping_status: destination.mapping_status ?? null,
           amount_usd: cents(flow.amount_usd),
           row_type:
             flow.group === "unitemized"
@@ -342,10 +342,10 @@ function contributionRows(data: TrustFundContributorsData, year: number) {
     flow_group: null,
     fund_code: null,
     entity_code: null,
-    mapping_status: null,
-    source_symbol: meta.source.symbol,
+    entity_mapping_status: null,
+    source_document: meta.source.symbol,
     source_url: meta.source.url,
-    source_pdf_page: null,
+    source_page: null,
     source_table: null,
   };
   for (const adjustment of data.adjustments)

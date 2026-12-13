@@ -102,7 +102,7 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
     type: "text",
     description: "Fund codes of the arrangement, separated by “; ”.",
   },
-  { key: "note", type: "text", description: "Note in the source row." },
+  { key: "notes", type: "text", description: "Note in the source row." },
   {
     key: "expenditure_usd",
     type: "usd",
@@ -114,11 +114,6 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
     type: "text",
     description:
       "Source of the figure: a document symbol (for example A/80/6) or Financial Statement.",
-  },
-  {
-    key: "source_record_id",
-    type: "text",
-    description: "Open UN identifier of the source record.",
   },
 ];
 
@@ -161,11 +156,10 @@ const overview: DownloadBuilder = {
             : null,
           funding_arrangement_name: record.arrangement?.label ?? null,
           fund_codes: record.arrangement?.fund_codes?.join("; ") || null,
-          note: record.note || null,
+          notes: record.note || null,
           expenditure_usd: cents(record.amount),
           row_type: "reported_named",
           source_reference: record.reference,
-          source_record_id: record.id,
         });
       }
       if (Math.abs(sum - data.meta.total) > 0.5)

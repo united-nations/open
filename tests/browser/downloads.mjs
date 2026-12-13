@@ -55,8 +55,13 @@ try {
     );
     // Sizes appear when index.json is loaded.
     for (const format of ["xlsx", "csv", "json"]) {
-      const link = dialog.locator(`[data-download-file="${format}"]`);
-      await link.locator("text=/\\d+(\\.\\d)? (KB|MB)/").waitFor();
+      // A link (with its size) once index.json is loaded.
+      const link = dialog.locator(`a[data-download-file="${format}"]`);
+      await link.waitFor();
+      assert.match(
+        await link.getAttribute("aria-label"),
+        /^Download .+ file, \d+(\.\d)? (KB|MB)$/,
+      );
       const href = await link.getAttribute("href");
       assert.equal(
         href,
@@ -108,6 +113,7 @@ try {
       .getByRole("dialog", { name: "Download data" })
       .boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= 375, "dialog fits 375 px");
+    assert.ok(box.y >= 0 && box.y + box.height <= 740, "dialog fits 740 px");
   }
 
   assert.deepEqual(errors, []);

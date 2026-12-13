@@ -137,13 +137,13 @@ const BUDGET_COLUMNS: readonly Column[] = [
   },
   ROW_TYPE_COLUMN,
   {
-    key: "source_symbol",
+    key: "source_document",
     type: "text",
     description: "Symbol of the document that prints the figure.",
   },
   { key: "source_url", type: "text", description: "Link to the document." },
   {
-    key: "source_pdf_pages",
+    key: "source_pages",
     type: "text",
     description: "Pages of the PDF that print the figure, separated by “; ”.",
   },
@@ -156,9 +156,9 @@ const BUDGET_COLUMNS: readonly Column[] = [
 
 function sourceCells(source: BudgetNodeSource | undefined) {
   return {
-    source_symbol: source?.symbol ?? null,
+    source_document: source?.symbol ?? null,
     source_url: source?.url ?? null,
-    source_pdf_pages: pageList(source),
+    source_pages: pageList(source),
     source_row_label: source?.rowLabel ?? null,
   };
 }
@@ -445,12 +445,12 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
   },
   ROW_TYPE_COLUMN,
   {
-    key: "note",
+    key: "notes",
     type: "text",
     description: "Note on amounts that the source does not itemize.",
   },
   {
-    key: "source_symbol",
+    key: "source_document",
     type: "text",
     description: "Symbol of the assessment document.",
   },
@@ -516,10 +516,10 @@ function assessmentRows(data: PeacekeepingContributorsData, key: number) {
           mission.net_assessment - mission.gross_assessment,
         ),
         row_type: "reported_named",
-        note: mission.sections_without_row?.length
+        notes: mission.sections_without_row?.length
           ? `The source prints no row for this Member State in section ${mission.sections_without_row.join(", ")}. That amount is in the row with an empty member_state.`
           : null,
-        source_symbol: mission.source_symbol,
+        source_document: mission.source_symbol,
         source_url: mission.source_url,
         statement_urls: mission.source_statement_urls?.join("; ") || null,
       });
@@ -535,8 +535,8 @@ function assessmentRows(data: PeacekeepingContributorsData, key: number) {
       net_usd: cents(item.net),
       tax_equalization_usd: cents(item.net - item.gross),
       row_type: "reported_aggregate",
-      note: `Included in the printed total of section ${item.section} (pages ${item.pages.join(", ")}) without a row. Member States without a row: ${item.member_states_without_row.join(", ")}.`,
-      source_symbol: item.symbol,
+      notes: `Included in the printed total of section ${item.section} (pages ${item.pages.join(", ")}) without a row. Member States without a row: ${item.member_states_without_row.join(", ")}.`,
+      source_document: item.symbol,
       source_url: null,
       statement_urls: null,
     });

@@ -6,7 +6,9 @@ import type { Feature } from "@/lib/featureFlags";
 
 /**
  * How a column is written. `usd` and `chf` are amounts, rounded to the cent;
- * `percent_points` is a percentage written as a number (22.0 means 22 %).
+ * `percent_points` is a percentage written as a number (22.0 means 22 %);
+ * `rate` is an exchange rate (four decimals in Excel); `integer` is a count or
+ * a page number.
  */
 export type ColumnType =
   | "text"
@@ -16,6 +18,7 @@ export type ColumnType =
   | "usd"
   | "chf"
   | "percent_points"
+  | "rate"
   | "date"
   | "boolean";
 
@@ -75,9 +78,9 @@ export interface DownloadBuilder {
 export const ROW_TYPES = {
   reported_named: "A named figure as the source reports it.",
   reported_aggregate:
-    "A bucket that the source reports as one figure (for example “Private Donors / Private Sector” or Non-SDG expenditure).",
+    "A group of figures that the source reports as one figure, without the names of its parts.",
   calculated_balance:
-    "Open UN calculates this figure so that the parts equal a total that the source reports (for example “Unattributed”, “… (not itemized)” or “Not specified”).",
+    "Open UN calculates this figure so that the parts equal a total that the source reports. It is the difference between that total and the reported parts.",
   derived_total:
     "Open UN adds reported figures to make this total. It is not printed in the source as one figure.",
   memo: "A figure for reference that is not added with the other rows (for example a published total that differs from the sum of its parts).",
@@ -88,8 +91,7 @@ export type RowType = keyof typeof ROW_TYPES;
 export const ROW_TYPE_COLUMN: Column = {
   key: "row_type",
   type: "text",
-  description:
-    "What kind of figure this row is: reported_named, reported_aggregate, calculated_balance, derived_total or memo. See the README.",
+  description: "What kind of figure this row is. See “Row types” in this file.",
 };
 
 /** Rounds an amount to the cent; keeps null. */

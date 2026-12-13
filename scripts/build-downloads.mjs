@@ -117,12 +117,21 @@ const csv = (table) =>
 const UN_BLUE = "FF009EDB";
 const FORMATS = {
   year: "0",
-  integer: "#,##0",
-  number: "#,##0.##",
+  integer: "0",
+  number: "General",
   usd: "#,##0",
   chf: "#,##0",
   percent_points: "0.000",
+  rate: "0.0000",
+  date: "yyyy-mm-dd",
 };
+// An ISO date (2026-12-09) as an Excel date, so that date filters work.
+const excelValue = (type, value) =>
+  type === "date" &&
+  typeof value === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? new Date(`${value}T00:00:00Z`)
+    : value;
 
 async function excel(readme, tables) {
   const workbook = new ExcelJS.Workbook();
@@ -148,6 +157,12 @@ async function excel(readme, tables) {
     for (const paragraph of section.paragraphs) {
       const row = about.addRow([paragraph]);
       row.alignment = { wrapText: true, vertical: "top" };
+      // "Label: https://…": the whole cell links to the address.
+      const url = paragraph.match(/(https?:\/\/\S+)$/)?.[1];
+      if (url) {
+        row.getCell(1).value = { text: paragraph, hyperlink: url };
+        row.font = { color: { argb: UN_BLUE }, underline: true };
+      }
       // Excel does not size wrapped rows by itself.
       row.height = Math.max(15, Math.ceil(paragraph.length / 110) * 15);
     }
@@ -159,7 +174,7 @@ async function excel(readme, tables) {
     });
     table.columns.forEach((column, index) => {
       const values = table.rows
-        .slice(0, 2000)
+        .slice(0, 5000)
         .map((row) => row[column.key])
         .filter((value) => value !== null);
       const width = Math.max(
@@ -171,7 +186,7 @@ async function excel(readme, tables) {
         ),
       );
       const sheetColumn = sheet.getColumn(index + 1);
-      sheetColumn.width = Math.min(60, width);
+      sheetColumn.width = Math.min(50, width);
       if (FORMATS[column.type]) sheetColumn.numFmt = FORMATS[column.type];
     });
     sheet.addTable({
@@ -184,7 +199,9 @@ async function excel(readme, tables) {
         filterButton: true,
       })),
       rows: table.rows.length
-        ? table.rows.map((row) => table.columns.map(({ key }) => row[key]))
+        ? table.rows.map((row) =>
+            table.columns.map(({ key, type }) => excelValue(type, row[key])),
+          )
         : [table.columns.map(() => null)],
     });
   }
@@ -192,7 +209,7 @@ async function excel(readme, tables) {
 }
 
 // ---- JSON ---------------------------------------------------------------
-const jsonFile = (readme, tables, inputs) =>
+const jsonFile = (readme, tables) =>
   JSON.stringify({
     metadata: {
       title: readme.title,
@@ -214,7 +231,8 @@ const jsonFile = (readme, tables, inputs) =>
           },
         ]),
       ),
-      inputs,
+      table_layout:
+        "Each table has “columns” (the column names) and “rows” (one array for each row, in column order). In pandas: pd.DataFrame(table['rows'], columns=table['columns']).",
     },
     // Columns once, then each row as an array in column order: one object
     // per row repeats every key and makes the files 2–3 times larger.
@@ -260,14 +278,30 @@ for (const page of DOWNLOAD_PAGES) {
     .update(JSON.stringify(inputs))
     .digest("hex")
     .slice(0, 12);
+  const years = tables
+    .flatMap((table) =>
+      table.columns
+        .filter(({ type }) => type === "year")
+        .flatMap(({ key }) => table.rows.map((row) => row[key])),
+    )
+    .filter((value) => value !== null);
+  const first = years.length ? years.reduce((a, b) => Math.min(a, b)) : null;
+  const last = years.length ? years.reduce((a, b) => Math.max(a, b)) : null;
+  const coverage =
+    built.coverage ??
+    (first === null ? null : first === last ? `${first}` : `${first}–${last}`);
   const readme = buildReadme({
     page,
     footer: downloadFooter(page.route),
     notes: builder.notes,
     tables,
+    coverage,
     sourceDates: [
       ...sourceDates,
-      { label: "Open UN data version", value: version },
+      {
+        label: "Data version (give it when you ask Open UN about this file)",
+        value: version,
+      },
     ],
     generatedAt,
   });
@@ -297,22 +331,10 @@ for (const page of DOWNLOAD_PAGES) {
     },
     { level: 9, mtime: new Date(generatedAt) },
   );
-  const years = tables
-    .flatMap((table) =>
-      table.columns
-        .filter(({ type }) => type === "year")
-        .flatMap(({ key }) => table.rows.map((row) => row[key])),
-    )
-    .filter((value) => value !== null);
-  const first = years.length ? years.reduce((a, b) => Math.min(a, b)) : null;
-  const last = years.length ? years.reduce((a, b) => Math.max(a, b)) : null;
-  const coverage =
-    built.coverage ??
-    (first === null ? null : first === last ? `${first}` : `${first}–${last}`);
   index.pages[page.route] = {
     xlsx: write(files.xlsx, await excel(readme, tables)),
     csv: write(files.csv, zip),
-    json: write(files.json, jsonFile(readme, tables, inputs)),
+    json: write(files.json, jsonFile(readme, tables)),
     coverage,
     rows: tables.reduce((sum, { rows }) => sum + rows.length, 0),
   };

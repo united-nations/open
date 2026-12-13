@@ -20,23 +20,49 @@ const FORMATS = [
   {
     key: "xlsx",
     label: "Excel",
-    detail: "Formatted tables, with an About sheet first.",
+    detail:
+      "Opens in Excel. One sheet for each table. The About sheet explains the columns.",
   },
   {
     key: "csv",
     label: "CSV",
-    detail: "One CSV file for each table, and a README, in a ZIP file.",
+    detail:
+      "For any spreadsheet or statistics program. One file for each table, with a README, in a ZIP file.",
   },
   {
     key: "json",
     label: "JSON",
-    detail: "The tables and their metadata, for programs.",
+    detail: "For developers. All tables and their descriptions in one file.",
   },
 ] as const;
 
 function fileSize(bytes: number): string {
   if (bytes < 1_000_000) return `${Math.max(1, Math.round(bytes / 1000))} KB`;
   return `${(bytes / 1_000_000).toFixed(1)} MB`;
+}
+
+const FILE_CLASS =
+  "flex h-full flex-col gap-1 rounded-md border border-gray-200 p-3 hover:border-un-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue";
+
+function FileCard({
+  label,
+  detail,
+  size,
+}: {
+  label: string;
+  detail: string;
+  size: string;
+}) {
+  return (
+    <>
+      <span className="flex items-center justify-between gap-2 font-medium text-un-blue-dark">
+        {label}
+        <Download className="size-4 shrink-0" aria-hidden />
+      </span>
+      <span className="text-xs text-gray-600">{detail}</span>
+      <span className="text-xs text-gray-500">{size}</span>
+    </>
+  );
 }
 
 let indexRequest: Promise<DownloadIndex> | null = null;
@@ -85,6 +111,9 @@ export function DataDownloads({
       open={open}
       onOpenChange={setOpen}
       size="lg"
+      // The panel scrolls on small screens: it is fixed and can be taller
+      // than the viewport.
+      className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
       title="Download data"
       description={page.title}
       trigger={
@@ -95,6 +124,11 @@ export function DataDownloads({
       }
     >
       <div className="space-y-6 text-sm leading-relaxed text-gray-700">
+        <p>
+          Use the source for official figures and for citations. Use the Open UN
+          files to work with the figures of this page in a spreadsheet or a
+          program.
+        </p>
         <section aria-labelledby="download-source-heading">
           <h3
             id="download-source-heading"
@@ -145,24 +179,32 @@ export function DataDownloads({
             <ul className="mt-3 grid gap-2 sm:grid-cols-3">
               {FORMATS.map((format) => (
                 <li key={format.key}>
-                  <a
-                    href={`${basePath}${files[format.key]}`}
-                    download
-                    aria-disabled={!entry}
-                    className="flex h-full flex-col gap-1 rounded-md border border-gray-200 p-3 hover:border-un-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue aria-disabled:pointer-events-none aria-disabled:opacity-60"
-                    data-download-file={format.key}
-                  >
-                    <span className="flex items-center justify-between gap-2 font-medium text-un-blue-dark">
-                      {format.label}
-                      <Download className="size-4 shrink-0" aria-hidden />
+                  {entry ? (
+                    <a
+                      href={`${basePath}${files[format.key]}`}
+                      download
+                      aria-label={`Download ${format.label} file, ${fileSize(entry[format.key])}`}
+                      className={FILE_CLASS}
+                      data-download-file={format.key}
+                    >
+                      <FileCard
+                        label={format.label}
+                        detail={format.detail}
+                        size={fileSize(entry[format.key])}
+                      />
+                    </a>
+                  ) : (
+                    <span
+                      className={`${FILE_CLASS} opacity-60`}
+                      data-download-file={format.key}
+                    >
+                      <FileCard
+                        label={format.label}
+                        detail={format.detail}
+                        size="…"
+                      />
                     </span>
-                    <span className="text-xs text-gray-600">
-                      {format.detail}
-                    </span>
-                    <span className="text-xs text-gray-500">
-                      {entry ? fileSize(entry[format.key]) : "…"}
-                    </span>
-                  </a>
+                  )}
                 </li>
               ))}
             </ul>

@@ -28,10 +28,13 @@ export function buildReadme({
   footer,
   notes,
   tables,
+  coverage,
   sourceDates,
   generatedAt,
 }: {
   page: DownloadPage;
+  /** The years of the file, for example "2011–2025" or "2022/23–2026/27". */
+  coverage: string | null;
   footer: PageFooter;
   notes: readonly string[];
   tables: readonly Table[];
@@ -49,7 +52,8 @@ export function buildReadme({
       heading: "About this file",
       paragraphs: [
         `Open UN data download: ${page.title}.`,
-        `The figures that the Open UN page ${pageUrl} shows, for all years on the page. The format differs from the page; the content is the same.`,
+        `The figures that the Open UN page ${pageUrl} shows, for all its years, in a different format.`,
+        ...(coverage ? [`Years: ${coverage}.`] : []),
         `Made on ${generatedAt.slice(0, 10)}.`,
       ],
     },
@@ -75,7 +79,7 @@ export function buildReadme({
     {
       heading: "How to cite",
       paragraphs: [
-        `${getNote("how-to-cite").short} For example: “[Source], via Open UN (${pageUrl}), accessed [date].”`,
+        `For example: “[Source], via Open UN (${pageUrl}), accessed [date].”`,
       ],
     },
     {
@@ -83,8 +87,7 @@ export function buildReadme({
       paragraphs: [
         ...footer.bullets,
         ...notes,
-        getNote("gaps-are-not-zero").short +
-          " In the files, a missing figure is an empty cell (CSV, Excel) or null (JSON).",
+        "A missing figure is an empty cell (CSV, Excel) or null (JSON). It does not mean zero.",
         "Negative amounts are kept with their sign, as the source reports them.",
         "Amounts are rounded to the cent. Totals that you calculate can differ from the page by rounding.",
         "Do not add figures from different tables or different files: they can count the same money more than once.",

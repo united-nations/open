@@ -94,7 +94,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
   },
   ROW_TYPE_COLUMN,
   {
-    key: "source_symbol",
+    key: "source_document",
     type: "text",
     description: "Symbol of the assessment circular.",
   },
@@ -104,7 +104,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     description: "Link to the assessment circular.",
   },
   {
-    key: "source_pdf_page",
+    key: "source_page",
     type: "integer",
     description: "Page of the circular PDF that prints the Member State's row.",
   },
@@ -175,9 +175,9 @@ function assessments(reader: Parameters<DownloadBuilder["build"]>[0]) {
         due_date: meta.due_date,
         honour_roll_as_of: meta.as_of,
         row_type: "reported_named",
-        source_symbol: meta.sources.assessment_document.symbol,
+        source_document: meta.sources.assessment_document.symbol,
         source_url: meta.sources.assessment_document.url,
-        source_pdf_page: member.pdfPage ?? null,
+        source_page: member.pdfPage ?? null,
       });
     }
     const total = sum(data.contributors.map((item) => item.assessment_amount));

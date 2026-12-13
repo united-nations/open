@@ -83,7 +83,7 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     description: "Organization name as the source table prints it.",
   },
   {
-    key: "occurrence",
+    key: "observation",
     type: "integer",
     description:
       "1 for the first balance of the organization in the source table; 2 and up for more balances of the same organization. Do not add these balances: each is a separate figure.",
@@ -123,7 +123,7 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     description: "Note on the accounting basis of the balance.",
   },
   {
-    key: "source_symbol",
+    key: "source_document",
     type: "text",
     description: "Document symbol of the CEB report.",
   },
@@ -133,7 +133,7 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     description: "Link to the page of the source document.",
   },
   {
-    key: "pdf_page",
+    key: "source_page",
     type: "integer",
     description: "Page of the PDF file with the figure.",
   },
@@ -228,16 +228,16 @@ const assessments: DownloadBuilder = {
           year,
           organization: record.entity,
           source_entity: record.sourceEntity,
-          occurrence: record.sourceRowOccurrence,
+          observation: record.sourceRowOccurrence,
           outstanding_usd: cents(record.outstanding),
           as_of: record.asOf,
           as_of_basis: record.asOfBasis,
           reported_header_as_of: record.reportedHeaderAsOf,
           accounting_basis: record.accountingBasis?.kind ?? null,
           accounting_basis_note: record.accountingBasis?.note ?? null,
-          source_symbol: data.source.symbol,
+          source_document: data.source.symbol,
           source_url: outstandingSourceUrl(data, record),
-          pdf_page: record.pdfPage,
+          source_page: record.pdfPage,
           notes: record.notes.join(" ") || null,
           row_type: "reported_named",
         });
