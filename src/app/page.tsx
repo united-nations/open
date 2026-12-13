@@ -5,6 +5,7 @@ import { PageBody } from "@/components/PageBody";
 import { ResourceLink } from "@/components/ResourceLink";
 import { SectionHeading } from "@/components/ContentHeading";
 import { PortalHome } from "@/components/home/PortalHome";
+import { LegacyDownloads } from "@/components/LegacyDownloads";
 
 export const metadata: Metadata = {
   description: FEATURES.portal
@@ -17,6 +18,13 @@ export default function HomePage() {
     <>
       {FEATURES.portal ? <PortalHome /> : <PublicTeaser />}
       <PageBody className="pt-0 md:pb-16">
+        {FEATURES.portal && (
+          <LegacyDownloads
+            className="mb-12"
+            title="Datasets from the previous portal"
+            sectionHeading
+          />
+        )}
         <section aria-labelledby="further-resources">
           <SectionHeading id="further-resources">
             More UN resources
