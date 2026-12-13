@@ -400,7 +400,10 @@ export const peacekeepingBudget: DownloadBuilder = {
         },
       ],
       sourceDates: [...releases].map((value) => ({
-        label: "Source document",
+        // Most years come from the budget data release; some from a document.
+        label: value.includes("/releases/")
+          ? "Budget data release"
+          : "Source document",
         value,
       })),
     };
