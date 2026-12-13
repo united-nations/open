@@ -282,8 +282,8 @@
       "2025",
       "coverage"
     ],
-    "short": "The UN System financial data covers 2025, and 2024 is the latest year that includes the International Trade Centre.",
-    "html": "<p>The CEB financial data was retrieved on 29 October 2026. The International Trade Centre did not report for 2025.</p>\n<p>The regular-budget honour roll is dated 9 December 2026. The outstanding balances are dated 30 September 2026.</p>",
+    "short": "The UN System financial data covers years up to 2025, but not every organization reports every year.",
+    "html": "<p>The CEB financial data was retrieved on 29 October 2026. Not every organization reports every year. The notes published by CEB name the gaps.</p>\n<p>The regular-budget honour roll is dated 9 December 2026. The outstanding balances are dated 30 September 2026.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -385,15 +385,15 @@
     "rank": 3,
     "aliases": ["extrabudgetary", "voluntary", "trust funds", "which number"],
     "short": "The four figures cover voluntary revenue, trust fund expenditure, extrabudgetary expenditure in the overview and expenditure in the programme budget documents.",
-    "html": "<p>The pages use different measures. For 2024:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $3.2bn in voluntary revenue for the UN Secretariat.</li>\n<li><strong>Extrabudgetary page.</strong> The audited trust fund schedules show $3.4bn in expenditure.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $4.9bn in extrabudgetary expenditure.</li>\n<li><strong>Programme budget.</strong> The budget documents show $9.2bn in extrabudgetary expenditure.</li>\n</ul>",
+    "html": "<p>The pages use different measures. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $2.7bn in voluntary revenue for the UN Secretariat.</li>\n<li><strong>Extrabudgetary page.</strong> The audited trust fund schedules show $3.1bn in expenditure.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $4.6bn in extrabudgetary expenditure.</li>\n<li><strong>Programme budget.</strong> The budget documents show $8.4bn in extrabudgetary expenditure.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
         "url": "https://unsceb.org/financial-statistics"
       },
       {
-        "label": "A/80/6, proposed programme budget for 2026 (2024 expenditure)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/80/6(Introduction)&l=en&t=pdf"
+        "label": "A/81/6, proposed programme budget for 2027 (2025 expenditure)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/81/6(Introduction)&l=en&t=pdf"
       },
       {
         "label": "Audited schedules of individual trust funds",
@@ -492,7 +492,7 @@
       "specialized assistance"
     ],
     "short": "The four functions group expenditure by the type of work organizations report.",
-    "html": "<p>Organizations report expenditure to CEB by type of work. The 2024 amounts were as follows.</p>\n<ul>\n<li>Humanitarian assistance ($27.2bn)</li>\n<li>Development ($21.3bn)</li>\n<li>Peace operations ($8.7bn)</li>\n<li>Global agenda and specialized assistance ($8.8bn)</li>\n</ul>",
+    "html": "<p>Organizations report expenditure to CEB by type of work. The 2025 amounts were as follows.</p>\n<ul>\n<li>Humanitarian assistance ($25.1bn)</li>\n<li>Development ($22.5bn)</li>\n<li>Peace operations ($7.7bn)</li>\n<li>Global agenda and specialized assistance ($9.1bn)</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Data Standards, Standard II (UN System function)",
@@ -1013,15 +1013,15 @@
       "regular budget"
     ],
     "short": "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents.",
-    "html": "<p>The pages use different sources. For 2024:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.60bn for the UN Secretariat and $7.34bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $14.53bn.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.35bn in regular-budget expenditure.</li>\n</ul>",
+    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.68bn.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
         "url": "https://unsceb.org/financial-statistics"
       },
       {
-        "label": "A/80/6, proposed programme budget for 2026 (2024 expenditure)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/80/6(Introduction)&l=en&t=pdf"
+        "label": "A/81/6, proposed programme budget for 2027 (2025 expenditure)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/81/6(Introduction)&l=en&t=pdf"
       },
       {
         "label": "Report of the Secretary-General on the Work of the Organization",
@@ -1142,12 +1142,12 @@
       "whole UN",
       "system total",
       "double counting",
-      "66 billion",
+      "64 billion",
       "gross",
       "expenses"
     ],
-    "short": "For 2024, organizations reported $66.0bn in gross expenditure, which can count transfers between organizations twice.",
-    "html": "<p>Organizations reported <strong>$66.0bn</strong> in expenditure to CEB for 2024. The 2025 total of $64.4bn excludes the International Trade Centre, which did not report that year.</p>\n<p>These totals are gross. Transfers between organizations can count twice. CEB does not publish a net total.</p>",
+    "short": "For 2025, organizations reported $64.4bn in gross expenditure, which can count transfers between organizations twice.",
+    "html": "<p>Organizations reported <strong>$64.4bn</strong> in expenditure to CEB for 2025. Not every organization reports every year, so totals for different years can include different organizations.</p>\n<p>These totals are gross. Transfers between organizations can count twice. CEB does not publish a net total.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",

@@ -99,7 +99,12 @@ for (const [page, entry] of Object.entries(PAGES)) {
     `${page}: credit before FAQ`,
   );
   assert.match(block[1], /href="https:\/\//, `${page}: source owner link`);
-  const bulletCount = (block[1].match(/<li>/g) ?? []).length;
+  // The reading notes only; the CEB notes are a separate list.
+  const readingNotes = block[1].match(
+    /<ul[^>]*data-reading-notes[^>]*>([\s\S]*?)<\/ul>/,
+  );
+  assert.ok(readingNotes, `${page}: reading notes list`);
+  const bulletCount = (readingNotes[1].match(/<li>/g) ?? []).length;
   assert.ok(bulletCount >= 2 && bulletCount <= 4, `${page}: reading notes`);
   // The disclaimer is its own box at the bottom (ChartDataDisclaimer).
   assert.ok(

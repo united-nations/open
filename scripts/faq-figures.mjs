@@ -55,58 +55,65 @@ export function loadFaqFigures(root) {
       get: (entity) => need(byEntity.get(entity), `CEB ${year} ${entity}`),
     };
   };
-  const ceb2024 = ceb(2024);
-  const ceb2025 = ceb(2025);
-  add("ceb.2024.total", bn(ceb2024.total));
-  add("ceb.2025.total", bn(ceb2025.total));
-  add("ceb.2024.secretariat", bn(ceb2024.get("UN Secretariat"), 2));
-  add("ceb.2024.peacekeeping", bn(ceb2024.get("Peacekeeping Operations"), 2));
-  // CEB functions (2024: the totals include ITC).
-  const functions2024 = data("function-expenses.json").data.find(
-    (row) => row.year === 2024,
+  // FAQ examples use the latest year with every input below.
+  const year = 2025;
+  const cebYear = ceb(year);
+  add(`ceb.${year}.total`, bn(cebYear.total));
+  add(`ceb.${year}.secretariat`, bn(cebYear.get("UN Secretariat"), 2));
+  add(
+    `ceb.${year}.peacekeeping`,
+    bn(cebYear.get("Peacekeeping Operations"), 2),
   );
-  if (!functions2024) throw new Error("FAQ figures: no 2024 functions");
+  // CEB functions.
+  const functions = data("function-expenses.json").data.find(
+    (row) => row.year === year,
+  );
+  if (!functions) throw new Error(`FAQ figures: no ${year} functions`);
   for (const key of ["humanitarian", "development", "peace", "global"])
     add(
-      `functions.2024.${key}`,
-      bn(need(functions2024.functions[key], `function ${key}`)),
+      `functions.${year}.${key}`,
+      bn(need(functions.functions[key], `function ${key}`)),
     );
 
   // The four extrabudgetary measures come from the corresponding page data.
-  const revenue = data("entity-revenue-2024.json")["UN Secretariat"].by_type;
+  const revenue = data(`entity-revenue-${year}.json`)["UN Secretariat"].by_type;
   add(
-    "ceb.2024.voluntary",
+    `ceb.${year}.voluntary`,
     bn(
       need(revenue["Voluntary earmarked"], "earmarked revenue") +
         need(revenue["Voluntary un-earmarked"], "core revenue"),
     ),
   );
-  const funds = data("budget-trust-funds-2024.json").nodes.find(
+  const funds = data(`budget-trust-funds-${year}.json`).nodes.find(
     (node) => node.id === "trust-funds",
   );
-  add("trust-funds.2024.expenditure", bn(need(funds?.amount, "trust funds")));
+  add(
+    `trust-funds.${year}.expenditure`,
+    bn(need(funds?.amount, "trust funds")),
+  );
 
-  const overview = data("secretariat-overview-2024.json");
-  add("overview.2024.total", bn(need(overview.meta.total, "overview"), 2));
+  const overview = data(`secretariat-overview-${year}.json`);
+  add(`overview.${year}.total`, bn(need(overview.meta.total, "overview"), 2));
   const records = overview.records.filter(
     (row) => row.funding_source === "extrabudgetary",
   );
   if (!records.length)
     throw new Error("FAQ figures: no extrabudgetary records");
   add(
-    "overview.2024.extrabudgetary",
+    `overview.${year}.extrabudgetary`,
     bn(sum(records.map((row) => need(row.amount, "overview expenditure")))),
   );
 
-  const budget = data("budget-ppb-2024.json").nodes.find(
-    (node) => node.id === "whole",
-  );
+  const ppb = data(`budget-ppb-${year}.json`);
+  if (ppb.meta?.measure !== "expenditure")
+    throw new Error(`FAQ figures: budget-ppb-${year} is not expenditure`);
+  const budget = ppb.nodes.find((node) => node.id === "whole");
   add(
-    "ppb.2024.regular-budget",
+    `ppb.${year}.regular-budget`,
     bn(need(budget?.values.regular_budget, "regular-budget expenditure"), 2),
   );
   add(
-    "ppb.2024.extrabudgetary",
+    `ppb.${year}.extrabudgetary`,
     bn(need(budget?.values.extrabudgetary, "extrabudgetary expenditure")),
   );
 

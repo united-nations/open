@@ -359,10 +359,10 @@ trace a donor's money to a country or SDG. No donor × country, donor × SDG or
 SDG × country allocation is constructed through proportional splitting. UNINFO
 cross-dimensional information is separately identified as UNINFO.
 
-All displayed source amounts are nominal USD; CPI adjustment is disabled. Shared
-CEB source notes and the processing summary appear on About. Data pages link to
-that section and keep selected-year data details locally. The general
-CEB note includes the source's Kosovo qualification; there is no separate
+All displayed source amounts are nominal USD; CPI adjustment is disabled. The
+notes published by CEB appear on About and, in a section that opens, in "About
+the data" on every CEB data page. Data pages link to About and keep
+selected-year data details locally. The general CEB note includes the source's Kosovo qualification; there is no separate
 Kosovo-specific notice on individual records.
 
 ### Pipeline and checks
@@ -591,7 +591,7 @@ Source: [CEB Financial Statistics](<https://unsceb.org/statistics/financial-stat
 
 6. Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China. Please also refer to the official announcement by WTO at [https://www.wto.org/english/news_e/pres01_e/pr253_e.htm](<https://www.wto.org/english/news_e/pres01_e/pr253_e.htm>)
 
-   Portal terminology note: [Terminology has already been made consistent with United Nations terminology on this website: Taiwan Province of China.]
+   Portal terminology note: [Open UN uses the United Nations name, Taiwan Province of China.]
 
 7. References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).
 

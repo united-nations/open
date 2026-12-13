@@ -72,9 +72,10 @@ try {
       }
       assert.equal(
         await page
-          .getByRole("region", { name: "Notes published by CEB", exact: true })
+          .locator("details", { hasText: "Notes published by CEB" })
           .count(),
-        0,
+        route === "/" ? 0 : 1,
+        route + ": CEB notes in About the data",
       );
       if (route !== "/")
         assert.ok(

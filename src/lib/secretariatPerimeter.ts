@@ -91,24 +91,3 @@ export function convertedAmount(
       .join(", "),
   };
 }
-
-/**
- * Why an entity's Expenditure (overview) and Budget report totals differ,
- * where one cause is known (reconciliation for 2024, section 7.2).
- */
-const SCOPE_CAUSES: Readonly<Record<string, string>> = {
-  OCHA: "The overview includes CERF and the country-based pooled funds. The budget report leaves them out.",
-  DCO: "The overview includes the special purpose trust fund for the resident coordinator system. The budget report shows only the regular-budget part.",
-  UNEP: "The overview uses UNEP’s own audited financial statements. The budget report uses budget figures, which cover fewer funds.",
-  UNODC:
-    "The overview uses UNODC’s own audited financial statements. The budget report uses budget figures.",
-  "UN-Habitat":
-    "The overview uses UN-Habitat’s own audited financial statements. The budget report uses budget figures.",
-};
-
-export const DEFAULT_SCOPE_CAUSE =
-  "The overview uses the annual report data: budget figures for assessed money and the audited trust-fund accounts for extrabudgetary money. The budget report uses the budget document for all.";
-
-export function scopeCause(code: string): string {
-  return SCOPE_CAUSES[code] ?? DEFAULT_SCOPE_CAUSE;
-}

@@ -93,7 +93,7 @@
   },
   "data-currency": {
     "kind": "faq",
-    "short": "The UN System financial data covers 2025, and 2024 is the latest year that includes the International Trade Centre.",
+    "short": "The UN System financial data covers years up to 2025, but not every organization reports every year.",
     "question": "Which years and reporting dates do the figures cover?",
     "group": "using-data",
     "rank": 5,
@@ -349,7 +349,7 @@
   },
   "total-un-cost": {
     "kind": "faq",
-    "short": "For 2024, organizations reported $66.0bn in gross expenditure, which can count transfers between organizations twice.",
+    "short": "For 2025, organizations reported $64.4bn in gross expenditure, which can count transfers between organizations twice.",
     "question": "What is the total expenditure of the UN System?",
     "group": "which-number",
     "rank": 2,

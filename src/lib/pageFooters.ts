@@ -31,6 +31,8 @@ export interface PageFooter {
   bullets: readonly string[];
   /** Open UN extracts some figures from source documents automatically. */
   extracted: boolean;
+  /** Show the notes that CEB publishes with its financial statistics. */
+  cebNotes?: boolean;
 }
 
 export type FinancialTab =
@@ -75,6 +77,7 @@ export function cebPageFooter(
     anchor: "ceb-methodology",
     bullets,
     extracted: false,
+    cebNotes: true,
     credit:
       "The UN System Chief Executives Board for Coordination (CEB) publishes the financial statistics" +
       (staff ? " and the human resources statistics" : "") +
@@ -96,6 +99,7 @@ export const ASSESSMENTS_PAGE_FOOTER: PageFooter = {
   page: "system-assessments",
   anchor: CEB_ASSESSMENTS_SECTION,
   extracted: true,
+  cebNotes: true,
   credit:
     "The UN System Chief Executives Board for Coordination (CEB) publishes assessments, receipts and year-end outstanding balances.",
   explore: [

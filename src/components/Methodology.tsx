@@ -11,6 +11,7 @@ import {
   type SecretariatFooterPage,
 } from "@/lib/pageFooters";
 import { getNote } from "@/lib/notes/public";
+import { CebNotes } from "@/components/CebNotes";
 import { PAGES, type PageId } from "../../content/pages";
 
 function DataPageFooter({
@@ -20,6 +21,7 @@ function DataPageFooter({
   explore,
   bullets,
   extracted = false,
+  cebNotes = false,
 }: {
   page: PageId;
   anchor: string;
@@ -27,6 +29,8 @@ function DataPageFooter({
   explore: readonly DataOwnerLink[];
   bullets: readonly string[];
   extracted?: boolean;
+  /** Show the notes that CEB publishes with its financial statistics. */
+  cebNotes?: boolean;
 }) {
   return (
     <PageFaq
@@ -37,7 +41,7 @@ function DataPageFooter({
       explore={explore}
       notes={
         <>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul data-reading-notes className="list-disc space-y-1 pl-5">
             {bullets.map((text) => (
               <li key={text}>{text}</li>
             ))}
@@ -47,6 +51,7 @@ function DataPageFooter({
               {getNote("extraction-notice").short}
             </p>
           )}
+          {cebNotes && <CebNotes />}
         </>
       }
     />
@@ -65,6 +70,7 @@ function Footer({ footer }: { footer: PageFooter }) {
       }))}
       bullets={footer.bullets}
       extracted={footer.extracted}
+      cebNotes={footer.cebNotes}
     />
   );
 }

@@ -2,8 +2,8 @@
  * "Entities with separate budgets" on the Programme budget page.
  *
  * UN-Women (section 17), UNHCR (section 25) and UNRWA (section 26) get a
- * regular-budget grant, so they are budget sections. The budget report also
- * prints their extrabudgetary expenditure, which is most of the report's XB
+ * regular-budget grant, so they are budget sections. The proposed programme
+ * budget also prints their extrabudgetary expenditure, which is most of its XB
  * total (2024: 6.27bn of 9.24bn). Their own accounts and budgets cover that
  * money, so a reader can leave it out. The regular-budget grants stay.
  *
