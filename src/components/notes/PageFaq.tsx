@@ -20,9 +20,9 @@ export interface DataOwnerLink {
 }
 
 /**
- * The end of every data page: "About the data" (who publishes the data, with
- * buttons to their site and to the methodology, then the reading notes and
- * the disclaimer), and the questions about the page.
+ * The end of every data page: "About the data" (who publishes the data, the
+ * reading notes and the disclaimer, then buttons to the data owners' sites
+ * and to the methodology), and the questions about the page.
  */
 export function PageFaq({
   ids,
@@ -53,7 +53,8 @@ export function PageFaq({
         <SectionHeading id="about-the-data">About the data</SectionHeading>
         <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
           <p>{credit}</p>
-          <p className="flex flex-wrap gap-3">
+          {notes}
+          <p className="flex flex-wrap gap-3 pt-2">
             {explore.map((item) => (
               <ExternalCta key={item.href} href={item.href}>
                 {item.label}
@@ -61,7 +62,6 @@ export function PageFaq({
             ))}
             <MethodologyCta href={methodologyHref} />
           </p>
-          {notes}
         </div>
       </PageBody>
       {showQuestions && (

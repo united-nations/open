@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ContentHeading";
 import { PageBody } from "@/components/PageBody";
 import { PageTitle } from "@/components/PageHeading";
 import { PageSourceLink } from "@/components/PageSources";
+import { CebNotes } from "@/components/CebNotes";
 import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
 import {
   SHOW_ADDITIONAL_TRUST_FUNDS,
@@ -48,6 +49,7 @@ export default function AboutPage() {
             {cebMethodology.introduction} The data was retrieved on{" "}
             {longDate(cebSource.retrievedAt)}.
           </p>
+          <CebNotes open />
           <p id={CEB_ASSESSMENTS_SECTION} className="scroll-mt-20">
             CEB publishes{" "}
             <PageSourceLink

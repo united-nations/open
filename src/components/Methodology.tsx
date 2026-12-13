@@ -9,6 +9,7 @@ import { pageSourceHref, type PageSourceKey } from "@/components/PageSources";
 import { PageFaq, type DataOwnerLink } from "@/components/notes/PageFaq";
 import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
 import { getNote } from "@/lib/notes/public";
+import { CebNotes } from "@/components/CebNotes";
 import { PAGES, type PageId } from "../../content/pages";
 
 function DataPageFooter({
@@ -18,6 +19,7 @@ function DataPageFooter({
   explore,
   bullets,
   extracted = false,
+  cebNotes = false,
 }: {
   page: PageId;
   anchor: string;
@@ -25,6 +27,8 @@ function DataPageFooter({
   explore: readonly DataOwnerLink[];
   bullets: readonly string[];
   extracted?: boolean;
+  /** Show the notes that CEB publishes with its financial statistics. */
+  cebNotes?: boolean;
 }) {
   return (
     <PageFaq
@@ -34,7 +38,7 @@ function DataPageFooter({
       explore={explore}
       notes={
         <>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul data-reading-notes className="list-disc space-y-1 pl-5">
             {bullets.map((text) => (
               <li key={text}>{text}</li>
             ))}
@@ -44,6 +48,7 @@ function DataPageFooter({
               {getNote("extraction-notice").short}
             </p>
           )}
+          {cebNotes && <CebNotes />}
         </>
       }
     />
@@ -81,6 +86,7 @@ export function CebMethodologyLink({ tab }: { tab: FinancialTab }) {
       page={`system-${tab}`}
       anchor="ceb-methodology"
       bullets={bullets}
+      cebNotes
       credit={
         <>
           The UN System Chief Executives Board for Coordination (CEB) publishes
@@ -107,6 +113,7 @@ export function AssessmentsMethodologyLink() {
       page="system-assessments"
       anchor={CEB_ASSESSMENTS_SECTION}
       extracted
+      cebNotes
       credit="The UN System Chief Executives Board for Coordination (CEB) publishes assessments, receipts and year-end outstanding balances."
       explore={[
         explore("cebAssessments", "Explore CEB assessments and receipts"),

@@ -15,12 +15,12 @@ sources:
   - { label: "CEB Data Standards, Standard II (UN System function)", url: "https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf" }
 uses: [functions-2018-classification]
 owner: open-data
-last_checked: 2026-12-10
+last_checked: 2026-12-13
 status: current
 ---
-Organizations report expenditure to CEB by type of work. The 2024 amounts were as follows.
+Organizations report expenditure to CEB by type of work. The 2025 amounts were as follows.
 
-- Humanitarian assistance ({{functions.2024.humanitarian}})
-- Development ({{functions.2024.development}})
-- Peace operations ({{functions.2024.peace}})
-- Global agenda and specialized assistance ({{functions.2024.global}})
+- Humanitarian assistance ({{functions.2025.humanitarian}})
+- Development ({{functions.2025.development}})
+- Peace operations ({{functions.2025.peace}})
+- Global agenda and specialized assistance ({{functions.2025.global}})
