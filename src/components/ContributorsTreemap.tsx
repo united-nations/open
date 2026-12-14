@@ -317,6 +317,9 @@ export function ContributorsTreemap() {
       const hasNegativeAdjustment = breakdownEntries.some(
         ([, value]) => value < 0,
       );
+      // Tiles draw only the positive instruments, scaled to fill the tile.
+      // The signed breakdown stays in the sidebar.
+      const positiveEntries = breakdownEntries.filter(([, value]) => value > 0);
       const netTotal = getTotalContributions(contributor.contributions);
       return {
         key: `${contributor.name}:${contributor.category}`,
@@ -325,11 +328,11 @@ export function ContributorsTreemap() {
         value: netTotal,
         color: byFunding ? KEY_ACTIVE_GROUP_COLOR : row.color,
         textColor:
-          byFunding && !isUnattributed(contributor) && !hasNegativeAdjustment
+          byFunding && !isUnattributed(contributor)
             ? keyLabelColor(
                 // The label sits on the last drawn segment, the first
                 // financing instrument in order.
-                breakdownEntries.find(([, value]) => value > 0)?.[0],
+                positiveEntries[0]?.[0],
                 LIGHT_FINANCING_INSTRUMENTS,
               )
             : row.textColor,
@@ -337,20 +340,17 @@ export function ContributorsTreemap() {
           ? describeSignedBreakdown(breakdownEntries, netTotal)
           : undefined,
         data: contributor,
-        segments:
-          !isUnattributed(contributor) && !hasNegativeAdjustment
-            ? [...breakdownEntries].reverse().map(([type, value]) => ({
-                key: type,
-                label: getFinancingInstrumentLabel(type),
-                value,
-                // By default the tile keeps its group hue; the split shows
-                // only while the financing key is active.
-                color: byFunding
-                  ? getFinancingInstrumentColor(type)
-                  : row.color,
-                data: type,
-              }))
-            : undefined,
+        segments: !isUnattributed(contributor)
+          ? [...positiveEntries].reverse().map(([type, value]) => ({
+              key: type,
+              label: getFinancingInstrumentLabel(type),
+              value,
+              // By default the tile keeps its group hue; the split shows
+              // only while the financing key is active.
+              color: byFunding ? getFinancingInstrumentColor(type) : row.color,
+              data: type,
+            }))
+          : undefined,
         onActivate: () => open(contributor),
       };
     },
