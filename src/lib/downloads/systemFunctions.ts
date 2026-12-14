@@ -49,7 +49,7 @@ const COLUMNS: readonly Column[] = [
     key: "classification",
     type: "text",
     description:
-      "current: the CEB function classification from 2018. legacy: the classification before 2018, with the combined category “Other (combined Normative and Technical Cooperation)”.",
+      "current for the CEB function classification used from 2018, legacy for the one used before 2018, which has the combined category “Other (combined Normative and Technical Cooperation)”.",
   },
   SOURCE_ORGANIZATION_CODES_COLUMN,
   ROW_TYPE_COLUMN,
@@ -58,8 +58,8 @@ const COLUMNS: readonly Column[] = [
 const functions: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "Each row is the expenditure of one organization for one CEB function in one year. The rows of one organization and year add up to its expenditure on the Organizations page.",
-    "Before 2018, CEB used a different function classification. Open UN keeps the old category “Other (combined Normative and Technical Cooperation)” and does not divide it among the current functions. Compare years across 2018 with care.",
+    "Each row is one organization’s expenditure on one CEB function in one year. An organization’s rows for a year add up to its expenditure on the Organizations page.",
+    "CEB used a different function classification before 2018. Open UN keeps the old category “Other (combined Normative and Technical Cooperation)” as it is, without dividing it among the current functions, so comparisons across 2018 need care.",
   ],
   build(reader) {
     const data = reader.json<FunctionData>("function-expenses.json");
@@ -130,7 +130,7 @@ const functions: DownloadBuilder = {
         {
           name: "function_expenditure",
           description:
-            "Expenditure of one organization for one CEB function in one year.",
+            "One organization’s expenditure on one CEB function in one year.",
           columns: COLUMNS,
           rows,
         },

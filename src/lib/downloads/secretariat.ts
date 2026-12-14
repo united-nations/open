@@ -63,12 +63,12 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
   {
     key: "entity_code",
     type: "text",
-    description: "Code of the Secretariat entity, as the page uses it.",
+    description: "Code of the Secretariat entity, as used on the page.",
   },
   {
     key: "source_entity_code",
     type: "text",
-    description: "Entity code as the source reports it.",
+    description: "Entity code that the source reports.",
   },
   { key: "entity_name", type: "text", description: "Name of the entity." },
   {
@@ -84,7 +84,7 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
   {
     key: "source_funding_type",
     type: "text",
-    description: "Funding type as the source reports it.",
+    description: "Funding type that the source reports.",
   },
   {
     key: "funding_arrangement",
@@ -106,7 +106,8 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
   {
     key: "expenditure_usd",
     type: "usd",
-    description: "Expenditure in US dollars. Negative values are as reported.",
+    description:
+      "Expenditure in US dollars. Negative amounts appear as reported.",
   },
   ROW_TYPE_COLUMN,
   {
@@ -120,9 +121,9 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
 const overview: DownloadBuilder = {
   route: "/secretariat",
   notes: [
-    "Each row is one record of the annual report data. The page shows the same records, grouped by entity, priority area and funding source.",
-    "Peacekeeping figures run from July to June. The overview places each period in the calendar year in which the annual report shows it.",
-    "Do not add these figures to the programme budget, peacekeeping budget or trust fund downloads: they overlap.",
+    "Each row is one record from the annual report data. The page shows the same records grouped by entity, priority area and funding source.",
+    "Peacekeeping figures run from July to June. The overview puts each period in the calendar year in which the annual report shows it.",
+    "These figures overlap with the programme budget, peacekeeping budget and trust fund downloads, so don’t add them together.",
   ],
   build(reader) {
     const rows: Row[] = [];
@@ -177,7 +178,7 @@ const overview: DownloadBuilder = {
         {
           name: "secretariat_expenditure",
           description:
-            "Expenditure of one Secretariat entity, for one priority area, funding source and arrangement, in one year.",
+            "Expenditure of one Secretariat entity in one year, for one priority area, funding source and arrangement.",
           columns: OVERVIEW_COLUMNS,
           rows,
         },

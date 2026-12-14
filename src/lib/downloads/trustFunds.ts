@@ -76,7 +76,7 @@ const EXPENSE_COLUMNS: readonly Column[] = [
   {
     key: "fund_id",
     type: "text",
-    description: "Open UN identifier of the fund or account.",
+    description: "Identifier that Open UN gives the fund or account.",
   },
   {
     key: "fund_code",
@@ -106,13 +106,13 @@ const EXPENSE_COLUMNS: readonly Column[] = [
     key: "entity_mapping_status",
     type: "text",
     description:
-      "How the fund gets its entity: trust_fund_crosswalk (Open UN list of funds and entities), fund_account, unmapped (no verified entity), or separate_financial_reporting_entity (an entity total from its own report).",
+      "How the fund gets its entity: trust_fund_crosswalk (Open UN’s list of funds and entities), fund_account, unmapped (no verified entity) or separate_financial_reporting_entity (an entity total taken from the entity’s own report).",
   },
   {
     key: "expenses_usd",
     type: "usd",
     description:
-      "Total expenses of the fund for the year, in US dollars. Zero and negative amounts are as reported.",
+      "Total expenses of the fund for the year, in US dollars. Zero and negative amounts appear as reported.",
   },
   ROW_TYPE_COLUMN,
   ...SOURCE_COLUMNS,
@@ -173,13 +173,13 @@ export const trustFundExpenses: DownloadBuilder = {
   route: EXPENSES_ROUTE,
   flags: ["additionalTrustFunds"],
   notes: [
-    "Each row is one trust fund. The rows add up to the total of the page.",
-    "Expenses of a fund can include transfers to other funds. Transfers between funds can count the same money more than once.",
-    "Do not add these figures to the programme budget or the Secretariat overview: they overlap.",
-    "The entity of a fund is an Open UN assignment, not part of the schedules.",
+    "Each row is one trust fund, and the rows add up to the page total.",
+    "A fund’s expenses can include transfers to other funds, so the same money can be counted more than once.",
+    "Don’t add these figures to the programme budget or the Secretariat overview: they overlap.",
+    "Open UN assigns each fund to an entity; the schedules don’t give one.",
     ...(SHOW_ADDITIONAL_TRUST_FUNDS
       ? [
-          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file gives one total for each entity from its own financial report, as the page does (entity_mapping_status separate_financial_reporting_entity). UNEP, UNODC and UN-Habitat: audited expenditure without regular-budget expenses. ITC: gross extrabudgetary programme delivery.",
+          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file follows the page and gives one total per entity, taken from the entity’s own financial report (entity_mapping_status separate_financial_reporting_entity). For UNEP, UNODC and UN-Habitat this is audited expenditure without regular-budget expenses, and for ITC it is gross extrabudgetary programme delivery.",
         ]
       : []),
   ],
@@ -198,7 +198,7 @@ export const trustFundExpenses: DownloadBuilder = {
       tables: [
         {
           name: "trust_fund_expenses",
-          description: "The expenses of one trust fund in one year.",
+          description: "One trust fund’s expenses in one year.",
           columns: EXPENSE_COLUMNS,
           rows,
         },
@@ -233,13 +233,13 @@ const CONTRIBUTION_COLUMNS: readonly Column[] = [
     key: "contributor",
     type: "text",
     description:
-      "Contributor, as the page names it. Empty for adjustments and the residual.",
+      "Contributor, as named on the page. Empty for adjustments and the residual.",
   },
   {
     key: "counterparty_group",
     type: "text",
     description:
-      "Group of the contributor on the page: Government, Others, Mixed (several groups) or Unspecified.",
+      "The contributor’s group on the page: Government, Others, Mixed (several groups) or Unspecified.",
   },
   {
     key: "flow_type",
@@ -251,7 +251,7 @@ const CONTRIBUTION_COLUMNS: readonly Column[] = [
     key: "flow_group",
     type: "text",
     description:
-      "Group of the flow on the page: Government, Others, Category not reported, Inter-organizational arrangements, Internal transfers or Contributors unspecified.",
+      "The flow’s group on the page: Government, Others, Category not reported, Inter-organizational arrangements, Internal transfers or Contributors unspecified.",
   },
   {
     key: "fund_code",
@@ -280,7 +280,7 @@ const CONTRIBUTION_COLUMNS: readonly Column[] = [
     key: "amount_usd",
     type: "usd",
     description:
-      "Amount in US dollars, net of refunds. Negative amounts are as reported.",
+      "Amount in US dollars, net of refunds. Negative amounts appear as reported.",
   },
   ROW_TYPE_COLUMN,
   ...SOURCE_COLUMNS,
@@ -381,11 +381,11 @@ export const trustFundContributions: DownloadBuilder = {
   route: CONTRIBUTIONS_ROUTE,
   notes: [
     "Each row is one flow from one contributor to one fund in one year. The page total is the sum of the contributor rows.",
-    "Rows without a contributor are adjustments that the statement reports (row_type reported_aggregate) and the residual that the data does not allocate (row_type calculated_balance). With them, the rows add up to the total of contributions and transfers in the statement.",
-    "Inter-organizational arrangements and internal transfers move money between funds and organizations. They can count the same money again. They are not new external funding.",
-    "The flows include transfers from the UNDP Multi-Partner Trust Fund Office (MPTF). Do not add these figures to Pooled Funds data.",
-    "Receivables are not included. The flows are not cash receipts.",
-    "The entity of a fund is an Open UN assignment. It does not show that a contributor paid for a particular expense.",
+    "Rows without a contributor are either adjustments reported in the statement (row_type reported_aggregate) or the residual that the data does not allocate (row_type calculated_balance). Together with these, the rows add up to the statement’s total of contributions and transfers.",
+    "Inter-organizational arrangements and internal transfers move money between funds and organizations. They are not new external funding and can count the same money a second time.",
+    "The flows include transfers from the UNDP Multi-Partner Trust Fund Office (MPTF), so don’t add these figures to Pooled Funds data.",
+    "The flows do not include receivables, and they are not cash receipts.",
+    "Open UN assigns each fund to an entity. The assignment does not mean that a contributor paid for any particular expense.",
   ],
   build(reader) {
     const rows: Row[] = [];

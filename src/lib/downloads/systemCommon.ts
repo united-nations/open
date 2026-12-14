@@ -147,7 +147,7 @@ export function cebSourceDates(
 export const YEAR_COLUMN: Column = {
   key: "year",
   type: "year",
-  description: "Calendar year of the CEB report.",
+  description: "Calendar year that the CEB figure is for.",
 };
 
 export const ORGANIZATION_COLUMN: Column = {
@@ -161,12 +161,12 @@ export const SOURCE_ORGANIZATION_CODES_COLUMN: Column = {
   key: "source_organization_codes",
   type: "text",
   description:
-    "Organization codes as the CEB source rows print them, separated by “; ”. One organization can have more than one code.",
+    "Organization codes used in the CEB source rows, separated by “; ”. An organization can have more than one code.",
 };
 
 export const AMOUNT_COLUMN: Column = {
   key: "amount_usd",
   type: "usd",
   description:
-    "Amount in nominal US dollars. Negative values are as the source reports them.",
+    "Amount in nominal US dollars. Negative amounts appear as the source reports them.",
 };

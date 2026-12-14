@@ -62,7 +62,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "source_edition",
     type: "year",
     description:
-      "Proposed programme budget edition that prints the figure. Proposed figures come from the edition of the same year, approved figures from the next edition, expenditure from the edition two years later.",
+      "Edition of the proposed programme budget that prints the figure: the edition of the same year for proposed figures, the next edition for approved figures and the edition two years later for expenditure.",
   },
   {
     key: "source_document",
@@ -73,7 +73,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "node_id",
     type: "text",
     description:
-      "Open UN identifier of the row in the budget tree for this stage and year.",
+      "Identifier that Open UN gives the row in the budget tree for this stage and year.",
   },
   {
     key: "parent_id",
@@ -84,7 +84,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "level",
     type: "text",
     description:
-      "Level in the tree: whole, part, section, budget_unit or detail. Each level is a total of its own.",
+      "Level in the tree: whole, part, section, budget_unit or detail. Each level already includes the amounts of the level below.",
   },
   {
     key: "kind",
@@ -106,7 +106,8 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
   {
     key: "code",
     type: "text",
-    description: "Code of the row as the budget document prints it, if any.",
+    description:
+      "Code that the budget document prints for the row, if it has one.",
   },
   { key: "label", type: "text", description: "Name of the row." },
   {
@@ -124,7 +125,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "entity",
     type: "text",
     description:
-      "Acronym (or name) of the organization that the budget data ties to the row, if any.",
+      "Acronym (or name) of the organization that the budget data links to the row, if any.",
   },
   {
     key: "entity_relationship",
@@ -136,7 +137,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "separate_budget",
     type: "text",
     description:
-      "UN-Women (section 17), UNHCR (section 25) or UNRWA (section 26): entities with budgets of their own. The page can leave out their extrabudgetary expenditure.",
+      "UN-Women (section 17), UNHCR (section 25) or UNRWA (section 26), which have budgets of their own. The page can leave out their extrabudgetary expenditure.",
   },
   {
     key: "regular_budget_usd",
@@ -153,25 +154,25 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "extrabudgetary_usd",
     type: "usd",
     description:
-      "Extrabudgetary expenditure in US dollars. Expenditure stage only. Includes the US dollar equivalent of amounts printed in Swiss francs (see chf_amount).",
+      "Extrabudgetary expenditure in US dollars, including the US dollar equivalent of amounts printed in Swiss francs (see chf_amount). Expenditure stage only.",
   },
   {
     key: "all_sources_usd",
     type: "usd",
     description:
-      "Expenditure from all funding sources, as the page shows it with all three sources selected. Expenditure stage only.",
+      "Expenditure from all funding sources, as the page shows it when all three sources are selected. Expenditure stage only.",
   },
   {
     key: "chf_amount",
     type: "chf",
     description:
-      "The part of extrabudgetary_usd that the budget document prints in Swiss francs (CHF), in CHF. It repeats on each level above an ITC row: do not add it across levels. It is already in extrabudgetary_usd: do not add it again.",
+      "The part of extrabudgetary_usd that the budget document prints in Swiss francs, given in CHF. It repeats at each level above an ITC row, so don’t sum it across levels. extrabudgetary_usd already includes it.",
   },
   {
     key: "chf_per_usd",
     type: "rate",
     description:
-      "UN budget rate (CHF for one US dollar) that converts chf_amount to US dollars.",
+      "UN budget rate (CHF per US dollar) used to convert chf_amount to US dollars.",
   },
   {
     key: "chf_rate_source",
@@ -182,24 +183,24 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "children_sum_usd",
     type: "usd",
     description:
-      "Sum of the regular budget amounts of the rows one level down, where it can be tested. Empty for rows with no rows below them.",
+      "Sum of the regular budget amounts of the rows one level down, where Open UN can check it. Empty for rows that have no rows below them.",
   },
   {
     key: "children_difference_usd",
     type: "usd",
     description:
-      "regular_budget_usd minus children_sum_usd. A difference other than 0 is in the source (printed totals that do not add up) or is a part that the source does not itemize.",
+      "regular_budget_usd minus children_sum_usd. Where this is not 0, either the printed totals in the source do not add up or the source does not itemize part of the amount.",
   },
   {
     key: "basis",
     type: "text",
     description:
-      "How the budget data gets the all-sources amount of the row, for example derived_available_funding_sum (the sum of the funding sources).",
+      "How the budget data arrives at the all-sources amount of the row, for example derived_available_funding_sum (the sum of the funding sources).",
   },
   {
     ...ROW_TYPE_COLUMN,
     description:
-      "reported_named if every funding-source amount in the row is one printed figure; derived_total if one of them is a sum of printed rows; calculated_balance if one of them is a remainder that Open UN calculates. The references in programme_budget_sources show which.",
+      "reported_named if every funding-source amount in the row is a single printed figure, derived_total if one of them is a sum of printed rows, and calculated_balance if one of them is a remainder that Open UN calculates. The references in programme_budget_sources show which applies.",
   },
 ];
 
@@ -228,7 +229,7 @@ const SOURCE_COLUMNS: readonly Column[] = [
     key: "reference_role",
     type: "text",
     description:
-      "printed figure (the amount itself), part of a calculated total (one of the rows that Open UN adds), part of a calculated remainder (one of the rows that Open UN subtracts) or printed in CHF.",
+      "printed figure (the amount itself), part of a calculated total (one of the rows Open UN adds up), part of a calculated remainder (one of the rows Open UN subtracts) or printed in CHF.",
   },
   {
     key: "source_document",
@@ -240,7 +241,7 @@ const SOURCE_COLUMNS: readonly Column[] = [
   {
     key: "source_page",
     type: "integer",
-    description: "Page in the PDF file that prints the figure.",
+    description: "Page of the PDF that prints the figure.",
   },
   {
     key: "table_title",
@@ -250,18 +251,18 @@ const SOURCE_COLUMNS: readonly Column[] = [
   {
     key: "row_label",
     type: "text",
-    description: "Row label in the table of the document.",
+    description: "Row label in the document’s table.",
   },
   {
     key: "column_header",
     type: "text",
-    description: "Column header in the table of the document.",
+    description: "Column header in the document’s table.",
   },
   {
     key: "amount_in_calculation",
     type: "number",
     description:
-      "Signed amount that this reference gives to the figure, in the currency of the next column.",
+      "Signed amount that this reference contributes to the figure, in the currency given in the next column.",
   },
   {
     key: "currency",
@@ -495,14 +496,14 @@ function buildStageYear(
 export const programmeBudget: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "Each level is a total of its own. Do not add rows across levels or stages. To get a total, use the row of the level above, or add the rows of one level only.",
-    "The page’s “By entity” view regroups these rows. Open UN makes that view, and it is not in this file.",
-    "Proposed and approved figures cover the regular budget only. Other assessed and extrabudgetary figures are for expenditure only.",
-    "Each stage comes from a different edition of the proposed programme budget: proposed figures from the edition of the budget year, approved figures from the next edition, expenditure from the edition two years later. The column source_edition gives the edition.",
-    "ITC prints some extrabudgetary expenditure in Swiss francs (CHF). Open UN divides it by the UN budget rate of the next year. The US dollar equivalent is in extrabudgetary_usd. The printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents, not US dollar amounts that the source reports.",
-    "Rows for which the source prints no figure at a stage are not in the file. The 2025 expenditure document gives no separate figure for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone. Their expenditure is in one combined row in section 8 (“… (combined expenditure)”).",
-    "In 2025 expenditure (A/81/6), the printed regular budget total is 100 US dollars more than the sum of the printed parts. The file keeps both figures.",
-    "The table programme_budget_sources gives the document, page, table, row and column of each figure.",
+    "The rows form a tree, and each level already includes the amounts of the level below. To get a total, take the row one level up or add the rows of a single level. Don’t add rows from different levels or stages.",
+    "The “By entity” view on the page is Open UN’s own regrouping of these rows, and this file doesn’t include it.",
+    "Proposed and approved figures cover the regular budget only. Other assessed and extrabudgetary figures exist for expenditure only.",
+    "Each stage comes from a different edition of the proposed programme budget: proposed figures from the edition of the budget year, approved figures from the next edition and expenditure from the edition two years later. The column source_edition says which.",
+    "ITC prints some extrabudgetary expenditure in Swiss francs (CHF). Open UN converts it by dividing by the UN budget rate of the following year and puts the US dollar equivalent in extrabudgetary_usd; the printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents rather than US dollar amounts that the source reports.",
+    "The file leaves out rows for which the source prints no figure at a given stage. The 2025 expenditure document gives no separate figures for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone; their expenditure is in one combined row in section 8 (“… (combined expenditure)”).",
+    "In the 2025 expenditure (A/81/6), the printed regular budget total is 100 US dollars higher than the sum of the printed parts. The file keeps both figures.",
+    "The programme_budget_sources table gives the document, page, table, row and column for each figure.",
   ],
   build(reader) {
     const rows: Row[] = [];
@@ -529,7 +530,7 @@ export const programmeBudget: DownloadBuilder = {
         {
           name: "programme_budget_sources",
           description:
-            "One document reference for one figure of programme_budget (row, stage, year and funding source).",
+            "One document reference for one figure in programme_budget (row, stage, year and funding source).",
           columns: SOURCE_COLUMNS,
           rows: sourceRows,
         },

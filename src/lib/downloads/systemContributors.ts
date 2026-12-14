@@ -57,45 +57,45 @@ const COLUMNS: readonly Column[] = [
     key: "contributor",
     type: "text",
     description:
-      "Name of the contributor, of a group of contributors that the source reports as one figure, or of a calculated balance (Unattributed, “… (not itemized)”).",
+      "Name of the contributor. This can also be a group of contributors that the source reports as a single figure, or a calculated balance (Unattributed, “… (not itemized)”).",
   },
   {
     key: "contributor_band",
     type: "text",
     description:
-      "Band on the page: Government, Non-Government or Unattributed.",
+      "Grouping used on the page: Government, Non-Government or Unattributed.",
   },
   {
     key: "contributor_status",
     type: "text",
     description:
-      "Member State, Observer State, Non-Member State or Non-Government, as the page shows it for this contributor category.",
+      "Member State, Observer State, Non-Member State or Non-Government, as shown on the page for this contributor category.",
   },
   {
     key: "contributor_category",
     type: "text",
     description:
-      "Contributor category as the source reports it (for example Government, Foundations or Private Sector). One contributor can have rows in more than one category.",
+      "Contributor category that the source reports (for example Government, Foundations or Private Sector). A contributor can have rows in more than one category.",
   },
   ORGANIZATION_COLUMN,
   {
     key: "financing_instrument",
     type: "text",
     description:
-      "Financing instrument as the source data names it: Assessed, Voluntary un-earmarked, Voluntary earmarked, Other, or Unresolved for historical CEB codes outside these four.",
+      "Financing instrument under its name in the source data: Assessed, Voluntary un-earmarked, Voluntary earmarked or Other, or Unresolved for historical CEB codes outside these four.",
   },
   {
     key: "financing_instrument_label",
     type: "text",
     description:
-      "The label on the page (for example “Voluntary core” for Voluntary un-earmarked and “Other financing instruments” for Unresolved).",
+      "The label used on the page (for example “Voluntary core” for Voluntary un-earmarked and “Other financing instruments” for Unresolved).",
   },
   AMOUNT_COLUMN,
   {
     key: "financing_incomplete",
     type: "boolean",
     description:
-      "True if part of this contributor’s revenue to this organization in this year has a historical CEB financing code outside the four financing types.",
+      "True if part of this organization’s revenue from this contributor in this year falls under a historical CEB financing code outside the four financing types.",
   },
   ROW_TYPE_COLUMN,
   SOURCE_ORGANIZATION_CODES_COLUMN,
@@ -103,13 +103,13 @@ const COLUMNS: readonly Column[] = [
     key: "source_contributor_names",
     type: "text",
     description:
-      "Contributor names as the CEB source rows spell them for this organization, separated by “; ”. Empty for calculated balances and for some reported groups.",
+      "Contributor names as spelled in the CEB source rows for this organization, separated by “; ”. Empty for calculated balances and for some reported groups.",
   },
   {
     key: "source_financing_codes",
     type: "text",
     description:
-      "Rows with financing instrument Unresolved: the historical CEB financing codes (R05, R07–R12) of the source rows, separated by “; ”. Empty for other rows and for calculated balances.",
+      "For rows with financing instrument Unresolved, the historical CEB financing codes (R05, R07–R12) of the source rows, separated by “; ”. Empty for other rows and for calculated balances.",
   },
 ];
 
@@ -120,16 +120,15 @@ const governmentGapYears = manifest.donors.years.filter(
 const contributors: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "Each row is the revenue of one organization from one contributor, in one contributor category and one financing instrument, in one year. The rows of one year add up to the total revenue of all organizations on the Organizations page.",
-    "A contributor with more than one source category has rows in each category, as on the page.",
-    "“Unattributed” is the part of an organization’s revenue that the contributor detail does not explain. “… (not itemized)” is the part of a reported category total that the source does not give by contributor. Open UN calculates both.",
+    "Each row is one organization’s revenue from one contributor in one year, within one contributor category and one financing instrument. The rows for a year add up to the total revenue of all organizations on the Organizations page. This is the same money as the organization revenue in other downloads, so don’t add the two.",
+    "A contributor that the source reports under more than one category has rows in each of them, as on the page.",
+    "“Unattributed” is the part of an organization’s revenue that the contributor detail does not account for, and “… (not itemized)” is the part of a reported category total that the source does not break down by contributor. Open UN calculates both.",
     ...(governmentGapYears.length
       ? [
-          `${governmentGapYears.join(" and ")}: the source has no detail for government contributors. Government revenue for these years is in Unattributed. It is not non-government revenue.`,
+          `For ${governmentGapYears.join(" and ")}, the source has no detail on government contributors, so government revenue for these years is in Unattributed. Don’t read it as non-government revenue.`,
         ]
       : []),
-    "Some historical revenue has CEB financing codes R05 and R07–R12. These codes are outside the four financing types. The rows show them as “Other financing instruments” (financing_instrument Unresolved). In these years, part of the Unattributed balance also has no known financing type. The revenue totals of the organizations stay in the four CEB financing types.",
-    "Do not add these rows to the organization revenue in other files: they are the same money.",
+    "Some historical revenue carries the CEB financing codes R05 and R07–R12, which fall outside the four financing types. The rows show them as “Other financing instruments” (financing_instrument Unresolved). In the years concerned, part of the Unattributed balance has no known financing type either. The organizations’ revenue totals still use only the four CEB financing types.",
   ],
   build(reader) {
     const rows: Row[] = [];
@@ -261,7 +260,7 @@ const contributors: DownloadBuilder = {
         {
           name: "contributor_revenue",
           description:
-            "Revenue of one organization from one contributor, in one contributor category and financing instrument, in one year.",
+            "One organization’s revenue from one contributor in one year, within one contributor category and financing instrument.",
           columns: COLUMNS,
           rows,
         },

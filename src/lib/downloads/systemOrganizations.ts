@@ -58,31 +58,31 @@ const COLUMNS: readonly Column[] = [
     key: "system_grouping",
     type: "text",
     description:
-      "Group of the organization in the UN System (for example Funds and Programmes). “Uncategorized” if the group is not known.",
+      "The organization’s group within the UN System (for example Funds and Programmes), or “Uncategorized” if the group is not known.",
   },
   {
     key: "measure",
     type: "text",
-    description: "expenditure or revenue.",
+    description: "Either expenditure or revenue.",
   },
   {
     key: "financing_instrument",
     type: "text",
     description:
-      "Revenue rows: CEB financing type as the source data names it (Assessed, Voluntary un-earmarked, Voluntary earmarked, Other). Empty for expenditure.",
+      "For revenue rows, the CEB financing type under its name in the source data (Assessed, Voluntary un-earmarked, Voluntary earmarked or Other). Empty for expenditure rows.",
   },
   {
     key: "financing_instrument_label",
     type: "text",
     description:
-      "Revenue rows: the label on the page (for example “Voluntary core” for Voluntary un-earmarked). Empty for expenditure.",
+      "For revenue rows, the label used on the page (for example “Voluntary core” for Voluntary un-earmarked). Empty for expenditure rows.",
   },
   AMOUNT_COLUMN,
   {
     key: "financing_incomplete",
     type: "boolean",
     description:
-      "Revenue rows: true if the contributor detail of this organization and year has revenue with a historical CEB code outside the four financing types (shown as “Other financing instruments” on the Contributors page). Empty for expenditure.",
+      "For revenue rows, true if the contributor detail for this organization and year includes revenue under a historical CEB code outside the four financing types (shown as “Other financing instruments” on the Contributors page). Empty for expenditure rows.",
   },
   SOURCE_ORGANIZATION_CODES_COLUMN,
   ROW_TYPE_COLUMN,
@@ -91,10 +91,10 @@ const COLUMNS: readonly Column[] = [
 const organizations: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "Each row is one figure for one organization in one year: either its total expenditure, or its revenue from one financing type.",
-    "Revenue rows use the four CEB financing types of the organization revenue data. The revenue rows of one organization and year add up to its total revenue.",
-    "Do not add expenditure and revenue. Do not add rows across years.",
-    "An organization that did not report for a year has no row for that year. This is not a zero.",
+    "Each row is one figure for one organization in one year: either its total expenditure or its revenue from one financing type.",
+    "Revenue rows use the four CEB financing types of the organization revenue data, and an organization’s revenue rows for a year add up to its total revenue.",
+    "Don’t add expenditure and revenue, or rows from different years.",
+    "An organization that did not report for a year has no row for that year, which is not the same as a zero.",
   ],
   build(reader) {
     const metadata = organizationMetadata(reader);
@@ -167,7 +167,7 @@ const organizations: DownloadBuilder = {
         {
           name: "organization_finance",
           description:
-            "Expenditure of one organization in one year, or its revenue of one financing type in one year.",
+            "One organization’s expenditure in one year, or its revenue from one financing type in one year.",
           columns: COLUMNS,
           rows,
         },

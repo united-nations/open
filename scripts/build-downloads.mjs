@@ -232,7 +232,7 @@ const jsonFile = (readme, tables) =>
         ]),
       ),
       table_layout:
-        "Each table has “columns” (the column names) and “rows” (one array for each row, in column order). In pandas: pd.DataFrame(table['rows'], columns=table['columns']).",
+        "Each table has “columns” (the column names) and “rows” (one array per row, in column order). In pandas: pd.DataFrame(table['rows'], columns=table['columns']).",
     },
     // Columns once, then each row as an array in column order: one object
     // per row repeats every key and makes the files 2–3 times larger.

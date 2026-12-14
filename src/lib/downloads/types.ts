@@ -76,14 +76,14 @@ export interface DownloadBuilder {
 
 /** `row_type` values. The data's own `record_kind` words, plus two more. */
 export const ROW_TYPES = {
-  reported_named: "A named figure as the source reports it.",
+  reported_named: "A figure that the source reports for a named item.",
   reported_aggregate:
-    "A total that the source reports for a group as a whole, without listing its parts (for example several contributors together).",
+    "A total that the source reports for a group as a whole, without breaking it down (for example several contributors together).",
   calculated_balance:
-    "A remainder that we calculate: a total that the source reports, minus the parts that the source lists. With this row, the parts add up to the total.",
+    "A remainder that Open UN calculates: a total that the source reports, minus the parts that the source lists. With this row, the parts add up to the total.",
   derived_total:
-    "Open UN adds reported figures to make this total. It is not printed in the source as one figure.",
-  memo: "For information only. Do not add this row to the other rows: it is not part of the total (for example voluntary contributions in kind).",
+    "A total that Open UN gets by adding up reported figures. The source does not print it as a single figure.",
+  memo: "For information only. The row is not part of the total, so don’t add it to the other rows (for example voluntary contributions in kind).",
 } as const;
 
 export type RowType = keyof typeof ROW_TYPES;
@@ -91,7 +91,7 @@ export type RowType = keyof typeof ROW_TYPES;
 export const ROW_TYPE_COLUMN: Column = {
   key: "row_type",
   type: "text",
-  description: "What kind of figure this row is. See “Row types” in this file.",
+  description: "What kind of figure the row is; see “Row types”.",
 };
 
 /** Rounds an amount to the cent; keeps null. */

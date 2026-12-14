@@ -111,9 +111,9 @@ export function DataDownloads({
     >
       <div className="space-y-6 text-sm leading-relaxed text-gray-700">
         <p>
-          Use the source for official figures and for citations. Use the Open UN
-          files to work with the figures of this page in a spreadsheet or a
-          program.
+          For official figures and for citations, go to the source. The Open UN
+          files are for working with this page’s figures in a spreadsheet or in
+          code.
         </p>
         <section aria-labelledby="download-source-heading">
           <h3
@@ -123,8 +123,8 @@ export function DataDownloads({
             From the source
           </h3>
           <p className="mt-1 text-gray-600">
-            Authoritative figures, in the source’s own format and with its
-            definitions.
+            The authoritative figures, in the source’s own format and with its
+            own definitions.
           </p>
           <ul className="mt-2 space-y-1">
             {sources.map((source) => (
@@ -150,14 +150,14 @@ export function DataDownloads({
             Open UN files
           </h3>
           <p className="mt-1 text-gray-600">
-            The figures that this page shows
-            {years ? `, for ${years}` : ", for all its years"}. The figures are
-            not authoritative.
+            The figures shown on this page
+            {years ? `, for ${years}` : ", for all its years"}. They are not
+            authoritative.
           </p>
           {page.note && <p className="mt-2 text-gray-600">{page.note}</p>}
           {error ? (
             <p role="alert" className="mt-3 text-red-700">
-              The download files are not available. ({error})
+              The download files could not be loaded. ({error})
             </p>
           ) : (
             <ul className="mt-3 grid gap-2 sm:grid-cols-3">
@@ -190,7 +190,7 @@ export function DataDownloads({
           )}
           {index && !entry && (
             <p role="alert" className="mt-3 text-red-700">
-              The download files of this page are not available.
+              The download files for this page are not available.
             </p>
           )}
         </section>

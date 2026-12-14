@@ -63,24 +63,24 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     key: "assessment_usd",
     type: "usd",
     description:
-      "Assessed contribution to the regular budget for the year, in US dollars, from the column that amount_basis names.",
+      "Assessed contribution to the regular budget for the year, in US dollars, from the circular column that amount_basis names.",
   },
   {
     key: "amount_basis",
     type: "text",
     description:
-      "Column of the assessment circular that gives the amount: “Net contributions” up to 2024, “Total contributions” from 2025.",
+      "Column of the assessment circular that the amount comes from: “Net contributions” up to 2024, “Total contributions” from 2025.",
   },
   {
     key: "payment_status",
     type: "text",
     description:
-      "Paid in full on time, Paid in full after due date, or Not listed as paid in full (on the honour roll on honour_roll_as_of).",
+      "Paid in full on time, Paid in full after due date, or Not listed as paid in full (on the honour roll as of honour_roll_as_of).",
   },
   {
     key: "payment_date",
     type: "date",
-    description: "Date of full payment on the honour roll, if any.",
+    description: "Date of full payment according to the honour roll, if any.",
   },
   {
     key: "due_date",
@@ -106,7 +106,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
   {
     key: "source_page",
     type: "integer",
-    description: "Page of the circular PDF that prints the Member State's row.",
+    description: "Page of the circular PDF with the Member State’s row.",
   },
 ];
 
@@ -126,13 +126,13 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     key: "outstanding_usd",
     type: "usd",
     description:
-      "Regular budget contributions outstanding on the as_of date, in US dollars. Includes amounts from earlier years.",
+      "Regular budget contributions outstanding on the as_of date, in US dollars, including amounts from earlier years.",
   },
   {
     key: "basis",
     type: "text",
     description:
-      "Where the figure comes from: a balance in the list of the source, or 0 because the list names every Member State with a balance.",
+      "Where the figure comes from: either a balance in the source’s list, or 0 because that list names every Member State with a balance.",
   },
   ROW_TYPE_COLUMN,
   {
@@ -244,13 +244,13 @@ export const regularBudgetContributors: DownloadBuilder = {
   route: ROUTE,
   flags: ["regularBudgetOutstanding"],
   notes: [
-    "The amount column of the assessment circular changes in 2025. Up to 2024 the amount is “Net contributions”. From 2025 it is “Total contributions”, which includes the assessment for the Peacebuilding Fund. The column amount_basis gives the column for each year.",
-    "The payment status is the status on the honour roll on the date in honour_roll_as_of. “Not listed as paid in full” does not mean that the Member State paid nothing.",
+    "The assessment circular changes its amount column in 2025: up to 2024 the amount is “Net contributions”, and from 2025 it is “Total contributions”, which includes the assessment for the Peacebuilding Fund. The column amount_basis says which applies in each year.",
+    "The payment status is the one on the honour roll on the date in honour_roll_as_of. “Not listed as paid in full” does not mean that the Member State paid nothing.",
     ...(SHOW_REGULAR_BUDGET_OUTSTANDING
       ? [
-          "Outstanding balances are snapshots on the as_of date. Each balance includes amounts from earlier years. Never add balances across years.",
-          "In 2021, the balances in the list of the source add up to 1,254,267,798 US dollars. The source gives the total as 1,255 million US dollars.",
-          "A Member State that is not in the list of the source has a balance of 0 (row_type calculated_balance), because the list names every Member State with a balance.",
+          "Outstanding balances are snapshots on the as_of date, and each one includes amounts from earlier years, so never add balances across years.",
+          "In 2021, the balances in the source’s list add up to 1,254,267,798 US dollars, while the source gives the total as 1,255 million US dollars.",
+          "A Member State that is missing from the source’s list has a balance of 0 (row_type calculated_balance), because the list names every Member State with a balance.",
         ]
       : []),
   ],
@@ -260,7 +260,7 @@ export const regularBudgetContributors: DownloadBuilder = {
       {
         name: "regular_budget_assessments",
         description:
-          "The regular budget assessment of one Member State for one year, with its payment status.",
+          "One Member State’s regular budget assessment for one year, with its payment status.",
         columns: ASSESSMENT_COLUMNS,
         rows: assessed.rows,
       },
@@ -271,7 +271,7 @@ export const regularBudgetContributors: DownloadBuilder = {
       tables.push({
         name: "regular_budget_outstanding",
         description:
-          "The outstanding regular budget contributions of one Member State on the date of one financial situation presentation.",
+          "One Member State’s outstanding regular budget contributions on the date of one financial situation presentation.",
         columns: OUTSTANDING_COLUMNS,
         rows: balances.rows,
       });

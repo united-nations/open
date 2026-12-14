@@ -51,7 +51,7 @@ export function buildReadme({
     {
       heading: "About this file",
       paragraphs: [
-        `Open UN data download: ${page.title}.`,
+        `Data download from Open UN: ${page.title}.`,
         ...(coverage ? [`Years: ${coverage}.`] : []),
         `Created on ${generatedAt.slice(0, 10)}.`,
       ],
@@ -72,7 +72,7 @@ export function buildReadme({
           ({ source, label }) => `${label}: ${PAGE_SOURCES[source].href}`,
         ),
         ...sourceDates.map(({ label, value }) => `${label}: ${value}`),
-        "For authoritative figures, use the source.",
+        "For authoritative figures, go to the source.",
       ],
     },
     {
@@ -86,8 +86,8 @@ export function buildReadme({
       paragraphs: [
         ...footer.bullets,
         ...notes,
-        "An empty cell (CSV, Excel) or null (JSON) means that the source has no figure. It does not mean zero.",
-        "Do not add figures from different tables or different files: they can count the same money more than once.",
+        "An empty cell (CSV, Excel) or null (JSON) means the source has no figure, not that the figure is zero.",
+        "Don’t add figures from different tables or files: they can count the same money more than once.",
       ],
     },
     ...(rowTypes.size

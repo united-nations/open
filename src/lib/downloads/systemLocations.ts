@@ -58,7 +58,7 @@ const LOCATION_COLUMNS: readonly Column[] = [
     key: "location_code",
     type: "text",
     description:
-      "ISO 3166 alpha-3 code for a country or area; a code for global, regional and subregional rows.",
+      "ISO 3166 alpha-3 code for a country or area. Global, regional and subregional rows have a code of their own.",
   },
   {
     key: "location_name",
@@ -75,7 +75,7 @@ const LOCATION_COLUMNS: readonly Column[] = [
     key: "region",
     type: "text",
     description:
-      "Region in which the page shows the location. “Unresolved geographic classification” if the source places the location in more than one region.",
+      "Region under which the page shows the location, or “Unresolved geographic classification” if the source places it in more than one region.",
   },
   {
     key: "source_region",
@@ -87,13 +87,13 @@ const LOCATION_COLUMNS: readonly Column[] = [
     key: "source_location_names",
     type: "text",
     description:
-      "Location names as the CEB source prints them, separated by “; ”.",
+      "Location names as printed in the CEB source, separated by “; ”.",
   },
   {
     key: "source_location_types",
     type: "text",
     description:
-      "Location types as the CEB source gives them (COU country, REG region, SUB subregion), separated by “; ”.",
+      "Location types as given in the CEB source (COU country, REG region, SUB subregion), separated by “; ”.",
   },
   ORGANIZATION_COLUMN,
   AMOUNT_COLUMN,
@@ -101,7 +101,7 @@ const LOCATION_COLUMNS: readonly Column[] = [
     key: "notes",
     type: "text",
     description:
-      "Note where the source classifies the location in conflicting ways, and how the page shows it.",
+      "Where the source classifies the location in conflicting ways, a note on the conflict and on how the page shows the location.",
   },
   SOURCE_ORGANIZATION_CODES_COLUMN,
   ROW_TYPE_COLUMN,
@@ -113,12 +113,12 @@ const FUNCTION_COLUMNS: readonly Column[] = [
     key: "function",
     type: "text",
     description:
-      "Key of the CEB function; “unreported” for expenditure without a function in the source.",
+      "Key of the CEB function, or “unreported” for expenditure that has no function in the source.",
   },
   {
     key: "function_label",
     type: "text",
-    description: "Name of the function as the page shows it.",
+    description: "Name of the function as shown on the page.",
   },
   {
     key: "reporting_level",
@@ -131,7 +131,7 @@ const FUNCTION_COLUMNS: readonly Column[] = [
     key: "negative_adjustments_usd",
     type: "usd",
     description:
-      "The sum of the negative source rows that amount_usd includes, in US dollars.",
+      "Sum of the negative source rows included in amount_usd, in US dollars.",
   },
   ROW_TYPE_COLUMN,
 ];
@@ -139,12 +139,12 @@ const FUNCTION_COLUMNS: readonly Column[] = [
 const locations: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "location_expenditure: each row is the expenditure of one organization at one location, in one year, as CEB reports it. Global, regional and subregional rows are not divided among countries.",
-    "If the source reports a location under more than one region, the location has one row for each source region (column source_region).",
-    "Totals by location can differ from the organization totals on the Organizations page. They come from a different CEB source file. From 2012, the totals of all organizations are the same; the source only reports some expenditure under another organization: UN-Habitat (167–197 million USD a year) under UN Secretariat in 2012–2017; Peacekeeping Operations (7.8–8.0 billion USD) under UN Secretariat in 2018–2019; 17–51 million USD under Peacekeeping Operations instead of UN Secretariat in 2020–2022. In 2011, the totals are not the same: this file has 8.2 billion USD less. It has no Peacekeeping Operations (7.6 billion USD), and less for UNFPA (−518 million USD) and UNICEF (−322 million USD), but more for IFAD (+224 million USD). UN-Habitat (226 million USD) is under UN Secretariat.",
-    "function_by_location_level: expenditure of all organizations by CEB function and reporting level. It comes from the same source file as location_expenditure. For each year, its sum for each level is equal to the sum of location_expenditure for that level. Its level “regional” is the levels “region” and “subregion” of location_expenditure together.",
-    "Before 2020, the source does not give a function for all expenditure. This expenditure is in the rows with function “unreported”.",
-    "Do not compare function_by_location_level with the Functions page: the Functions page uses a different CEB source file.",
+    "location_expenditure: each row is one organization’s expenditure at one location in one year, as CEB reports it. Open UN does not divide global, regional or subregional amounts among countries.",
+    "Where the source reports a location under more than one region, the location has one row per source region (column source_region).",
+    "Totals by location can differ from the organization totals on the Organizations page, because they come from a different CEB source file. From 2012 onwards the total across all organizations is the same in both, but the source reports some expenditure under a different organization: UN-Habitat (167–197 million USD a year) under UN Secretariat in 2012–2017, Peacekeeping Operations (7.8–8.0 billion USD) under UN Secretariat in 2018–2019, and 17–51 million USD under Peacekeeping Operations instead of UN Secretariat in 2020–2022. In 2011 the totals do not match: this file has 8.2 billion USD less. It has no Peacekeeping Operations (7.6 billion USD) and less for UNFPA (−518 million USD) and UNICEF (−322 million USD), but more for IFAD (+224 million USD), and UN-Habitat (226 million USD) is under UN Secretariat.",
+    "function_by_location_level gives the expenditure of all organizations by CEB function and reporting level. It comes from the same source file as location_expenditure, so for each year and level the two tables add up to the same amount. Its level “regional” combines the levels “region” and “subregion” of location_expenditure.",
+    "Before 2020 the source does not give a function for all expenditure. Expenditure without one is in the rows with function “unreported”.",
+    "Don’t compare function_by_location_level with the Functions page, which uses a different CEB source file.",
   ],
   build(reader) {
     const locationRows: Row[] = [];
@@ -286,14 +286,14 @@ const locations: DownloadBuilder = {
         {
           name: "location_expenditure",
           description:
-            "Expenditure of one organization at one location (country, subregion, region or global), under one source region, in one year.",
+            "One organization’s expenditure at one location (country, subregion, region or global) in one year, under one source region.",
           columns: LOCATION_COLUMNS,
           rows: locationRows,
         },
         {
           name: "function_by_location_level",
           description:
-            "Expenditure of all organizations for one CEB function at one reporting level, in one year.",
+            "Expenditure of all organizations on one CEB function at one reporting level in one year.",
           columns: FUNCTION_COLUMNS,
           rows: functionRows,
         },

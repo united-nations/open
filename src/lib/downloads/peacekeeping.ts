@@ -110,19 +110,19 @@ const BUDGET_COLUMNS: readonly Column[] = [
     key: "account_kind",
     type: "text",
     description:
-      "Peacekeeping mission, Support office, Service centre or Peacekeeping support account, as the page groups them.",
+      "Peacekeeping mission, Support office, Service centre or Peacekeeping support account, as grouped on the page.",
   },
   {
     key: "level",
     type: "text",
     description:
-      "mission or account: the total of one mission or account (these rows add up to the page total). cost_class, item: parts of a mission. account_breakdown: parts of an account. published_total, published_total_adjustment, in_kind: memo rows.",
+      "mission or account for the total of one mission or account (these rows add up to the page total); cost_class and item for parts of a mission; account_breakdown for parts of an account; published_total, published_total_adjustment and in_kind for memo rows.",
   },
   {
     key: "cost_class",
     type: "text",
     description:
-      "Military and police personnel, Civilian personnel or Operational costs, for cost_class and item rows.",
+      "Military and police personnel, Civilian personnel or Operational costs. Filled for cost_class and item rows.",
   },
   {
     key: "item",
@@ -145,12 +145,12 @@ const BUDGET_COLUMNS: readonly Column[] = [
   {
     key: "source_pages",
     type: "text",
-    description: "Pages of the PDF that print the figure, separated by “; ”.",
+    description: "PDF pages that print the figure, separated by “; ”.",
   },
   {
     key: "source_row_label",
     type: "text",
-    description: "Row label in the table of the document.",
+    description: "Row label in the document’s table.",
   },
 ];
 
@@ -369,9 +369,9 @@ function budgetRows(
 export const peacekeepingBudget: DownloadBuilder = {
   route: BUDGET_ROUTE,
   notes: [
-    "Only the rows with level mission or account add up to the total of the page. Cost classes and items are parts of a mission; account_breakdown rows are parts of an account. Do not add rows across levels or stages.",
-    "Where an account is published separately for a mission (for example UNMISS in 2023/24), the account row replaces the mission row, as on the page. The cost classes of that mission are then not in the file, so that no amount counts twice.",
-    "Rows with row_type memo are not part of the total: voluntary contributions in kind, and a published total that a later decision changed (2025/26 approved: the final appropriation for the United Nations Support Office in Haiti).",
+    "Only the rows with level mission or account add up to the page total. Cost classes and items are parts of a mission, and account_breakdown rows are parts of an account, so don’t add rows from different levels or stages.",
+    "Where the source publishes an account separately for a mission (for example UNMISS in 2023/24), the account row replaces the mission row, as it does on the page. The file then leaves out that mission’s cost classes so that no amount counts twice.",
+    "Rows with row_type memo are not part of the total. They are voluntary contributions in kind and a published total that a later decision changed (2025/26 approved: the final appropriation for the United Nations Support Office in Haiti).",
     "The data files are keyed by the year in which the financial year starts. The page and its year selector use the year in which it ends (cycle_end).",
   ],
   build(reader) {
@@ -394,7 +394,7 @@ export const peacekeepingBudget: DownloadBuilder = {
         {
           name: "peacekeeping_budget",
           description:
-            "One figure of the peacekeeping budget: a mission or account total, or a part of it, for one stage and financial year.",
+            "One figure from the peacekeeping budget, either a mission or account total or a part of one, for one stage and financial year.",
           columns: BUDGET_COLUMNS,
           rows,
         },
@@ -416,7 +416,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     key: "member_state",
     type: "text",
     description:
-      "Member State. Empty for an amount that the source prints in a total without a row.",
+      "Member State. Empty for an amount that the source includes in a total without showing a row for it.",
   },
   {
     key: "mission_code",
@@ -438,13 +438,13 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     key: "net_usd",
     type: "usd",
     description:
-      "Net assessment in US dollars, after the staff assessment credit. The page shows this amount.",
+      "Net assessment in US dollars, after the staff assessment credit. This is the amount that the page shows.",
   },
   {
     key: "tax_equalization_usd",
     type: "usd",
     description:
-      "net_usd minus gross_usd: the staff assessment credit (tax equalization). It is 0 for the United States (see the README).",
+      "net_usd minus gross_usd, which is the staff assessment credit (tax equalization). It is 0 for the United States (see “How to read the data”).",
   },
   ROW_TYPE_COLUMN,
   {
@@ -466,7 +466,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     key: "statement_urls",
     type: "text",
     description:
-      "Links to the statements of each assessment period, separated by “; ” (from 2025/26).",
+      "Links to the statements for each assessment period, separated by “; ” (from 2025/26).",
   },
 ];
 
@@ -520,7 +520,7 @@ function assessmentRows(data: PeacekeepingContributorsData, key: number) {
         ),
         row_type: "reported_named",
         notes: mission.sections_without_row?.length
-          ? `The source prints no row for this Member State in section ${mission.sections_without_row.join(", ")}. That amount is in the row with an empty member_state.`
+          ? `The source has no row for this Member State in section ${mission.sections_without_row.join(", ")}; that amount is in the row with an empty member_state.`
           : null,
         source_document: mission.source_symbol,
         source_url: mission.source_url,
@@ -538,7 +538,7 @@ function assessmentRows(data: PeacekeepingContributorsData, key: number) {
       net_usd: cents(item.net),
       tax_equalization_usd: cents(item.net - item.gross),
       row_type: "reported_aggregate",
-      notes: `Included in the printed total of section ${item.section} (pages ${item.pages.join(", ")}) without a row. Member States without a row: ${item.member_states_without_row.join(", ")}.`,
+      notes: `Included in the printed total of section ${item.section} (pages ${item.pages.join(", ")}) but not shown as a row. Member States without a row: ${item.member_states_without_row.join(", ")}.`,
       source_document: item.symbol,
       source_url: null,
       statement_urls: null,
@@ -564,11 +564,11 @@ function assessmentRows(data: PeacekeepingContributorsData, key: number) {
 export const peacekeepingAssessments: DownloadBuilder = {
   route: ASSESSMENTS_ROUTE,
   notes: [
-    "Each row is the assessment of one Member State for one mission or account in one financial year. A year can have several assessment periods and credits; the row gives their sum.",
-    "The page shows net assessments (net_usd). The page total is the sum of the Member State rows.",
-    "For the United States, the net amount keeps its share of the staff assessment credits, which the UN holds for tax refunds. So the net amount equals the gross amount, and the sum of net amounts can be more than the net total in the summary of a circular.",
-    "The 2024/25 financial year uses two scales of assessment: the 2022–2024 rates for periods in 2024 and the 2025–2027 rates for periods in 2025. The file gives amounts, not rates, for this reason.",
-    "Rows with an empty member_state are amounts that the source prints in a section total without a row (row_type reported_aggregate). They are needed for the rows to add up to the published total.",
+    "Each row is one Member State’s assessment for one mission or account in one financial year: the sum of that year’s assessment periods and credits.",
+    "The page shows net assessments (net_usd), and its total is the sum of the Member State rows.",
+    "For the United States, the net amount keeps the country’s share of the staff assessment credits, which the UN holds for tax refunds. Its net amount therefore equals its gross amount, and the sum of net amounts can be higher than the net total in the summary of a circular.",
+    "The 2024/25 financial year uses two scales of assessment: the 2022–2024 rates for periods in 2024 and the 2025–2027 rates for periods in 2025. This is why the file gives amounts rather than rates.",
+    "Rows with an empty member_state are amounts that the source includes in a section total without showing a row for them (row_type reported_aggregate). Without them the rows would not add up to the published total.",
   ],
   build(reader: DataReader) {
     const rows: Row[] = [];
@@ -587,7 +587,7 @@ export const peacekeepingAssessments: DownloadBuilder = {
         {
           name: "peacekeeping_assessments",
           description:
-            "The peacekeeping assessment of one Member State for one mission or account in one financial year.",
+            "One Member State’s peacekeeping assessment for one mission or account in one financial year.",
           columns: ASSESSMENT_COLUMNS,
           rows,
         },
