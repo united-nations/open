@@ -299,7 +299,7 @@ for (const page of DOWNLOAD_PAGES) {
     sourceDates: [
       ...sourceDates,
       {
-        label: "Data version (give it when you ask Open UN about this file)",
+        label: "Data version",
         value: version,
       },
     ],

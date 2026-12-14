@@ -154,7 +154,7 @@ export const ORGANIZATION_COLUMN: Column = {
   key: "organization",
   type: "text",
   description:
-    "Open UN short name of the UN System organization that reports the figure.",
+    "Short name of the UN System organization that reports the figure.",
 };
 
 export const SOURCE_ORGANIZATION_CODES_COLUMN: Column = {

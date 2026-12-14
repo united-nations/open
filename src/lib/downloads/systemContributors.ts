@@ -57,7 +57,7 @@ const COLUMNS: readonly Column[] = [
     key: "contributor",
     type: "text",
     description:
-      "Open UN name of the contributor, of a contributor group that the source reports as one figure, or of an Open UN balance (Unattributed, “… (not itemized)”).",
+      "Name of the contributor, of a group of contributors that the source reports as one figure, or of a calculated balance (Unattributed, “… (not itemized)”).",
   },
   {
     key: "contributor_band",
@@ -103,7 +103,7 @@ const COLUMNS: readonly Column[] = [
     key: "source_contributor_names",
     type: "text",
     description:
-      "Contributor names as the CEB source rows spell them for this organization, separated by “; ”. Empty for Open UN balances and for some reported groups.",
+      "Contributor names as the CEB source rows spell them for this organization, separated by “; ”. Empty for calculated balances and for some reported groups.",
   },
   {
     key: "source_financing_codes",

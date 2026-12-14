@@ -20,19 +20,14 @@ const FORMATS = [
   {
     key: "xlsx",
     label: "Excel",
-    detail:
-      "Opens in Excel. One sheet for each table. The About sheet explains the columns.",
   },
   {
     key: "csv",
     label: "CSV",
-    detail:
-      "For any spreadsheet or statistics program. One file for each table, with a README, in a ZIP file.",
   },
   {
     key: "json",
     label: "JSON",
-    detail: "For developers. All tables and their descriptions in one file.",
   },
 ] as const;
 
@@ -44,22 +39,13 @@ function fileSize(bytes: number): string {
 const FILE_CLASS =
   "flex h-full flex-col gap-1 rounded-md border border-gray-200 p-3 hover:border-un-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue";
 
-function FileCard({
-  label,
-  detail,
-  size,
-}: {
-  label: string;
-  detail: string;
-  size: string;
-}) {
+function FileCard({ label, size }: { label: string; size: string }) {
   return (
     <>
       <span className="flex items-center justify-between gap-2 font-medium text-un-blue-dark">
         {label}
         <Download className="size-4 shrink-0" aria-hidden />
       </span>
-      <span className="text-xs text-gray-600">{detail}</span>
       <span className="text-xs text-gray-500">{size}</span>
     </>
   );
@@ -165,10 +151,8 @@ export function DataDownloads({
           </h3>
           <p className="mt-1 text-gray-600">
             The figures that this page shows
-            {years ? `, for ${years}` : ", for all its years"}. The files use
-            Open UN names and mark the figures that Open UN calculates. Each
-            file includes the sources, the reading notes and the disclaimer. The
-            figures are not authoritative.
+            {years ? `, for ${years}` : ", for all its years"}. The figures are
+            not authoritative.
           </p>
           {page.note && <p className="mt-2 text-gray-600">{page.note}</p>}
           {error ? (
@@ -189,7 +173,6 @@ export function DataDownloads({
                     >
                       <FileCard
                         label={format.label}
-                        detail={format.detail}
                         size={fileSize(entry[format.key])}
                       />
                     </a>
@@ -198,11 +181,7 @@ export function DataDownloads({
                       className={`${FILE_CLASS} opacity-60`}
                       data-download-file={format.key}
                     >
-                      <FileCard
-                        label={format.label}
-                        detail={format.detail}
-                        size="…"
-                      />
+                      <FileCard label={format.label} size="…" />
                     </span>
                   )}
                 </li>

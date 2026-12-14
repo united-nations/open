@@ -58,7 +58,7 @@ const COLUMNS: readonly Column[] = [
     key: "system_grouping",
     type: "text",
     description:
-      "Open UN group of the organization in the UN System (for example Funds and Programmes). “Uncategorized” if the group is not known.",
+      "Group of the organization in the UN System (for example Funds and Programmes). “Uncategorized” if the group is not known.",
   },
   {
     key: "measure",
@@ -91,7 +91,7 @@ const COLUMNS: readonly Column[] = [
 const organizations: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "Each row is one figure for one organization and one year: its total expenditure, or its revenue of one financing type.",
+    "Each row is one figure for one organization in one year: either its total expenditure, or its revenue from one financing type.",
     "Revenue rows use the four CEB financing types of the organization revenue data. The revenue rows of one organization and year add up to its total revenue.",
     "Do not add expenditure and revenue. Do not add rows across years.",
     "An organization that did not report for a year has no row for that year. This is not a zero.",

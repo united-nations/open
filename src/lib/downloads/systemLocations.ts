@@ -58,12 +58,12 @@ const LOCATION_COLUMNS: readonly Column[] = [
     key: "location_code",
     type: "text",
     description:
-      "ISO 3166 alpha-3 code for a country or area; Open UN key for global, regional and subregional rows.",
+      "ISO 3166 alpha-3 code for a country or area; a code for global, regional and subregional rows.",
   },
   {
     key: "location_name",
     type: "text",
-    description: "Open UN name of the location.",
+    description: "Name of the location.",
   },
   {
     key: "reporting_level",
@@ -101,7 +101,7 @@ const LOCATION_COLUMNS: readonly Column[] = [
     key: "notes",
     type: "text",
     description:
-      "Open UN note where the source classifies the location in conflicting ways, and how Open UN shows it.",
+      "Note where the source classifies the location in conflicting ways, and how the page shows it.",
   },
   SOURCE_ORGANIZATION_CODES_COLUMN,
   ROW_TYPE_COLUMN,

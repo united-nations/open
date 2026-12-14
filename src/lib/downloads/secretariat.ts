@@ -63,7 +63,7 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
   {
     key: "entity_code",
     type: "text",
-    description: "Open UN code of the Secretariat entity.",
+    description: "Code of the Secretariat entity, as the page uses it.",
   },
   {
     key: "source_entity_code",

@@ -78,12 +78,12 @@ export interface DownloadBuilder {
 export const ROW_TYPES = {
   reported_named: "A named figure as the source reports it.",
   reported_aggregate:
-    "A group of figures that the source reports as one figure, without the names of its parts.",
+    "A total that the source reports for a group as a whole, without listing its parts (for example several contributors together).",
   calculated_balance:
-    "Open UN calculates this figure so that the parts equal a total that the source reports. It is the difference between that total and the reported parts.",
+    "A remainder that we calculate: a total that the source reports, minus the parts that the source lists. With this row, the parts add up to the total.",
   derived_total:
     "Open UN adds reported figures to make this total. It is not printed in the source as one figure.",
-  memo: "A figure for reference that is not added with the other rows (for example a published total that differs from the sum of its parts).",
+  memo: "For information only. Do not add this row to the other rows: it is not part of the total (for example voluntary contributions in kind).",
 } as const;
 
 export type RowType = keyof typeof ROW_TYPES;
