@@ -325,3 +325,90 @@ test("inside-word matches need 3 characters", () => {
   assert.deepEqual(search(records, "xy"), []);
   assert.equal(search(records, "xyl")[0].records[0].id, "a");
 });
+
+const { describedAcronyms, fitsName, nameInitials } = await moduleAt(
+  "src/lib/search/aliases.ts",
+);
+
+test("aliases: acronyms in descriptions must stand for the name", () => {
+  const craf =
+    "Underlying the Complex Risk Analytics Fund (CRAF’d) is an integrated ecosystem.";
+  assert.deepEqual(describedAcronyms(craf, "Complex Risk Analytics Fund"), [
+    "CRAF",
+  ]);
+  // Lower-case letters continue a word.
+  assert.ok(fitsName("LoGIC", "Local Government Initiative on Climate Change"));
+  assert.ok(!fitsName("UNDP", "Complex Risk Analytics Fund"));
+  // The acronym of a predecessor whose name is not the record's name.
+  const untmis =
+    "The United Nations Transitional Assistance Mission in Somalia (UNTMIS) succeeded the United Nations Assistance Mission in Somalia (UNSOM).";
+  assert.deepEqual(
+    describedAcronyms(
+      untmis,
+      "United Nations Transitional Assistance Mission in Somalia",
+    ),
+    ["UNTMIS"],
+  );
+  // Generic acronyms, years and words are not aliases.
+  assert.deepEqual(
+    describedAcronyms(
+      "Supports the Sustainable Development Goals (SDGs) in the Democratic Republic of the Congo (DRC) (2015-2020) (One Fund)",
+      "DRC Sustainable Development Goals Fund",
+    ),
+    [],
+  );
+});
+
+test("aliases: initials skip stop words and match exactly only", () => {
+  assert.equal(nameInitials("Trust Fund for Peace in Colombia"), "TFPC");
+  assert.equal(nameInitials("Fund of the Sea"), undefined);
+  const records = prepare([
+    {
+      id: "a",
+      type: "pooledFund",
+      label: "Trust Fund for Peace in Colombia",
+      exactAliases: ["TFPC"],
+      targets: [],
+    },
+    { id: "b", type: "pooledFund", label: "TFPCX fund", targets: [] },
+  ]);
+  assert.deepEqual(
+    search(records, "tfpc")[0].records.map((r) => r.id),
+    ["a", "b"],
+  );
+  // Not by prefix or inside a word.
+  assert.deepEqual(
+    search(records, "tfp")[0].records.map((r) => r.id),
+    ["b"],
+  );
+});
+
+test("CRAF finds the Complex Risk Analytics Fund", () => {
+  for (const query of ["craf", "CRAF"]) {
+    const funds = search(prepared, query).find((g) => g.type === "pooledFund");
+    assert.equal(funds?.records[0].id, "fund:CRA00", query);
+  }
+});
+
+test("one Programme budget record per entity", () => {
+  const unama = search(prepared, "unama").find((g) => g.type === "budget");
+  assert.equal(unama.total, 1);
+  const [record] = unama.records;
+  assert.equal(
+    record.label,
+    "United Nations Assistance Mission in Afghanistan",
+  );
+  assert.equal(record.code, "UNAMA");
+  assert.match(record.context, /^Subprogramme · Section 3/);
+  // Every year with a UNAMA budget line opens it; one id per year.
+  const years = record.targets.flatMap((target) => targetYears(target));
+  assert.equal(new Set(years).size, years.length);
+  assert.deepEqual(
+    [...years].sort(),
+    Array.from({ length: 9 }, (_, index) => 2019 + index),
+  );
+  // No budget code is a bare subprogramme number.
+  for (const item of index.records)
+    if (item.type === "budget")
+      assert.ok(!/^Subprogramme/.test(item.code ?? ""), item.id);
+});

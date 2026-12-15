@@ -77,6 +77,11 @@ export interface SearchRecord {
   /** Acronym, ISO code or section number, shown next to the label. */
   code?: string;
   aliases?: string[];
+  /**
+   * Names that match only when typed in full, e.g. the initials of a fund
+   * ("CRAF"): as a prefix they would match too much.
+   */
+  exactAliases?: string[];
   /** One line under the label, e.g. "Section 24 · Human rights". */
   context?: string;
   /** First = default target. */
@@ -156,6 +161,7 @@ export function fold(text: string): string {
 export const SCORE = {
   exactCode: 1000,
   exact: 900,
+  exactAlias: 800,
   prefix: 700,
   wordStart: 500,
   substring: 300,
@@ -172,6 +178,7 @@ export interface PreparedRecord {
   code: string;
   names: string[];
   words: string[][];
+  exact: string[];
 }
 
 export function prepare(records: readonly SearchRecord[]): PreparedRecord[] {
@@ -184,6 +191,7 @@ export function prepare(records: readonly SearchRecord[]): PreparedRecord[] {
       code: record.code ? fold(record.code) : "",
       names,
       words: names.map((name) => name.split(" ")),
+      exact: (record.exactAliases ?? []).map(fold).filter(Boolean),
     };
   });
 }
@@ -205,6 +213,7 @@ export function scoreRecord(item: PreparedRecord, query: string): number {
     else if (query.length >= SUBSTRING_MIN && name.includes(query))
       best = Math.max(best, SCORE.substring);
   });
+  if (item.exact.includes(query)) best = Math.max(best, SCORE.exactAlias);
   if (!best && item.code.startsWith(query)) best = SCORE.prefix;
   return item.record.type === "question" ? Math.min(best, QUESTION_MAX) : best;
 }

@@ -102,12 +102,13 @@ export async function buildSearchIndex() {
   const { moduleAt } = await import("../src/lib/tests/moduleAt.mjs");
   const cwd = process.cwd();
   process.chdir(ROOT);
-  let navigation, functions, deepLinks, searchLib;
+  let navigation, functions, deepLinks, searchLib, aliasLib;
   try {
     navigation = await moduleAt("src/lib/navigation.ts");
     functions = await moduleAt("src/lib/functions.ts");
     deepLinks = await moduleAt("src/lib/deepLinks.ts");
     searchLib = await moduleAt("src/lib/search/index.ts");
+    aliasLib = await moduleAt("src/lib/search/aliases.ts");
   } finally {
     process.chdir(cwd);
   }
@@ -118,7 +119,8 @@ export async function buildSearchIndex() {
     SYSTEM_CONTRIBUTOR_NAV,
   } = navigation;
   const { personnelValue, staffCountryValue } = deepLinks;
-  const { compactYears } = searchLib;
+  const { compactYears, fold } = searchLib;
+  const { describedAcronyms, hasAcronymWord, nameInitials } = aliasLib;
 
   const manifest = read("public/data/manifest.json");
   const yearsOf = (dataset) => {
@@ -134,7 +136,7 @@ export async function buildSearchIndex() {
   };
   const loadStatic = (file) => readInput(file, "static");
   /**
-   * One dataset over all its years. `items(data)` yields [value, info]; the
+   * One dataset over all its years. `items(data, year)` yields [value, info]; the
    * result maps each value to the calendar years with it (peacekeeping:
    * `shift` 1, the year in which the cycle ends) and the info of its
    * latest year.
@@ -143,7 +145,7 @@ export async function buildSearchIndex() {
     const out = new Map();
     for (const year of years ?? yearsOf(dataset)) {
       const data = readInput(`public/data/${stem}-${year}.json`, dataset);
-      for (const [value, info] of items(data)) {
+      for (const [value, info] of items(data, year)) {
         const entry = out.get(value) ?? { years: new Set() };
         entry.years.add(year + shift);
         entry.info = info;
@@ -178,6 +180,32 @@ export async function buildSearchIndex() {
     if (records.has(record.id)) throw new Error(`duplicate id ${record.id}`);
     records.set(record.id, record);
     return record;
+  };
+  /**
+   * Acronyms that a description gives in parentheses and that fit the
+   * label become aliases ("CRAF" for the Complex Risk Analytics Fund). With
+   * `initials`, a record without a known acronym gets the initials of its
+   * label as an exact-only alias.
+   */
+  const addDerivedAliases = (
+    record,
+    description,
+    { initials = false } = {},
+  ) => {
+    const acronyms = description
+      ? describedAcronyms(description, record.label)
+      : [];
+    const known = new Set(
+      [record.label, record.code, ...(record.aliases ?? [])]
+        .filter(Boolean)
+        .map(fold),
+    );
+    const added = acronyms.filter((acronym) => !known.has(fold(acronym)));
+    if (added.length)
+      record.aliases = uniq([...(record.aliases ?? []), ...added]);
+    if (!initials || acronyms.length || hasAcronymWord(record.label)) return;
+    const letters = nameInitials(record.label);
+    if (letters && !known.has(fold(letters))) record.exactAliases = [letters];
   };
 
   // ---- Member States ---------------------------------------------------
@@ -232,6 +260,7 @@ export async function buildSearchIndex() {
       context: entity?.system_grouping ?? undefined,
       targets: [target("organization", code, years)],
     });
+    addDerivedAliases(record, entity?.entity_description);
     const staff = staffOrgs.get(code);
     if (staff)
       record.targets.push(
@@ -246,11 +275,18 @@ export async function buildSearchIndex() {
     ["budgetPpbApproved", "budget-ppb-approved"],
     ["budgetPpbProposed", "budget-ppb-proposed"],
   ];
+  // The stages (index in ppbStages) of each node id per year.
+  const ppbStagesOf = new Map();
   const ppbNodes = merged(
-    ...ppbStages.map(([dataset, stem]) =>
-      across(dataset, stem, (data) => {
+    ...ppbStages.map(([dataset, stem], stage) =>
+      across(dataset, stem, (data, year) => {
         const byId = new Map(data.nodes.map((node) => [node.id, node]));
-        return data.nodes.map((node) => [node.id, { node, byId }]);
+        return data.nodes.map((node) => {
+          const byYear = ppbStagesOf.get(node.id) ?? new Map();
+          byYear.set(year, (byYear.get(year) ?? new Set()).add(stage));
+          ppbStagesOf.set(node.id, byYear);
+          return [node.id, { node, byId }];
+        });
       }),
     ),
   );
@@ -301,17 +337,16 @@ export async function buildSearchIndex() {
       org.targets.push(...targets);
       continue;
     }
-    actorRecords.set(
-      code,
-      add({
-        id: `sec:${code}`,
-        type: "secretariatEntity",
-        label: entity.name && entity.name !== code ? entity.name : code,
-        code: entity.name && entity.name !== code ? code : undefined,
-        context: entity.primary_priority ?? undefined,
-        targets,
-      }),
-    );
+    const record = add({
+      id: `sec:${code}`,
+      type: "secretariatEntity",
+      label: entity.name && entity.name !== code ? entity.name : code,
+      code: entity.name && entity.name !== code ? code : undefined,
+      context: entity.primary_priority ?? undefined,
+      targets,
+    });
+    addDerivedAliases(record, entities.get(code)?.entity_description);
+    actorRecords.set(code, record);
   }
 
   // ---- Contributors -------------------------------------------------------
@@ -465,65 +500,211 @@ export async function buildSearchIndex() {
   }
 
   // ---- Programme budget: parts, sections, subprogrammes, units ----------
+  // One record per budget line. Node ids change between budget years
+  // (renamed or renumbered subprogrammes, special political missions that
+  // moved from budget units to subprogrammes): such ids are merged into one
+  // record with one target per id, never two ids for the same year.
   const sectionOf = (node, byId) => {
     let current = node;
     while (current && current.tier !== "section")
       current = byId.get(current.parentId);
     return current;
   };
+  /** The entity that a node is the budget of (not a section owner). */
+  const entityOf = (node) =>
+    node.entity?.acronym && node.entity.relationship !== "section_owner"
+      ? node.entity
+      : null;
+  const maxYear = (item) => Math.max(...item.years);
+  const minYear = (item) => Math.min(...item.years);
+  /** > 0 if item a is newer: later last year, later first year, then id. */
+  const newer = (a, b) =>
+    maxYear(a) - maxYear(b) ||
+    minYear(a) - minYear(b) ||
+    (a.id > b.id ? 1 : -1);
+  const latestOf = (items) => items.reduce((a, b) => (newer(b, a) > 0 ? b : a));
+  /**
+   * Budget targets of several node ids: each year opens one id, that of the
+   * page's default stage (expenditure, then approved, then proposed), then
+   * that of the newer id.
+   */
+  const budgetTargets = (ids) => {
+    const items = ids.map((id) => ({
+      id,
+      years: [...ppbStagesOf.get(id).keys()],
+    }));
+    const chosen = new Map();
+    for (const item of items)
+      for (const [year, stages] of ppbStagesOf.get(item.id)) {
+        const stage = Math.min(...stages);
+        const current = chosen.get(year);
+        if (
+          !current ||
+          stage < current.stage ||
+          (stage === current.stage && newer(item, current.item) > 0)
+        )
+          chosen.set(year, { item, stage });
+      }
+    const yearsById = new Map();
+    for (const [year, { item }] of chosen)
+      yearsById.set(item, [...(yearsById.get(item) ?? []), year]);
+    return [...yearsById]
+      .sort(([a], [b]) => newer(b, a))
+      .map(([item, years]) => target("budget", item.id, years));
+  };
+  /** Stage-years of a node id, e.g. "0:2021". */
+  const stageYears = (id) =>
+    [...ppbStagesOf.get(id)].flatMap(([year, stages]) =>
+      [...stages].map((stage) => `${stage}:${year}`),
+    );
+  const CONTENT_STOP = new Set(["and", "for", "the", "of", "on", "in", "to"]);
+  const contentWords = (label) =>
+    new Set(
+      fold(label)
+        .split(" ")
+        .filter((word) => word.length > 1 && !CONTENT_STOP.has(word)),
+    );
+  /** Renamed: equal, one contains the other, or half the words shared. */
+  const similarLabels = (a, b) => {
+    const fa = ` ${fold(a)} `;
+    const fb = ` ${fold(b)} `;
+    if (fa.includes(fb) || fb.includes(fa)) return true;
+    const wa = contentWords(a);
+    const wb = contentWords(b);
+    const shared = [...wa].filter((word) => wb.has(word)).length;
+    return shared * 2 >= new Set([...wa, ...wb]).size;
+  };
+
+  /**
+   * Two subprogrammes of a section are one line if their years meet and
+   * they have the same name, or the same unit and number and a similar
+   * name. The caller checks that they are never in the same budget.
+   */
+  const sameLine = (a, b) =>
+    minYear(a) <= maxYear(b) + 1 &&
+    minYear(b) <= maxYear(a) + 1 &&
+    (fold(a.node.label) === fold(b.node.label) ||
+      (a.unit === b.unit &&
+        a.node.code &&
+        a.node.code === b.node.code &&
+        similarLabels(a.node.label, b.node.label)));
+
+  const ppbItems = [];
   for (const [id, { years, info }] of ppbNodes) {
     const { node, byId } = info;
-    const budgetTarget = [target("budget", id, years)];
-    if (node.kind === "part") {
-      add({
-        id: `ppb:${id}`,
-        type: "budget",
+    const item = { id, years, node, section: sectionOf(node, byId) };
+    if (node.kind === "part" || node.kind === "section")
+      ppbItems.push({ ...item, kind: node.kind });
+    else if (node.kind === "subprogramme") {
+      const unit = byId.get(byId.get(node.parentId)?.parentId);
+      ppbItems.push({
+        ...item,
+        kind: "subprogramme",
+        entity: entityOf(node),
+        unit:
+          unit?.kind === "entity" ? (unit.entity?.acronym ?? unit.label) : null,
+      });
+    } else if (node.tier === "budget_unit" && !matchedUnits.has(id))
+      // A budget unit of the Entities view that is not a Secretariat entity.
+      ppbItems.push({ ...item, kind: "unit", entity: entityOf(node) });
+    else if (node.tier === "detail" && entityOf(node))
+      // A line of an entity, e.g. a discontinued mission: a target of the
+      // entity's record only.
+      ppbItems.push({ ...item, kind: "line", entity: entityOf(node) });
+  }
+  // Groups: an entity's lines in all years; the subprogrammes of a section
+  // that are one line (sameLine) and never in the same budget; otherwise
+  // one node.
+  const ppbGroups = new Map();
+  const renamed = new Map();
+  for (const item of ppbItems) {
+    if (item.entity) {
+      const key = `entity:${item.entity.acronym}`;
+      ppbGroups.set(key, [...(ppbGroups.get(key) ?? []), item]);
+    } else if (item.kind === "subprogramme" && item.section) {
+      const key = item.section.code;
+      renamed.set(key, [...(renamed.get(key) ?? []), item]);
+    } else ppbGroups.set(`id:${item.id}`, [item]);
+  }
+  for (const [key, items] of renamed) {
+    const groups = [];
+    for (const item of [...items].sort(
+      (a, b) => minYear(a) - minYear(b) || (a.id < b.id ? -1 : 1),
+    )) {
+      const own = new Set(stageYears(item.id));
+      const group = groups.find(
+        (group) =>
+          !group.some((other) =>
+            stageYears(other.id).some((year) => own.has(year)),
+          ) && group.some((other) => sameLine(item, other)),
+      );
+      if (group) group.push(item);
+      else groups.push([item]);
+    }
+    groups.forEach((group, index) =>
+      ppbGroups.set(`renamed:${key}#${index}`, group),
+    );
+  }
+  for (const group of ppbGroups.values()) {
+    const listed = group.filter((item) => item.kind !== "line");
+    if (!listed.length) continue;
+    const latest = latestOf(listed);
+    const { node, section } = latest;
+    const targets = budgetTargets(group.map((item) => item.id));
+    const sectionText = section && `Section ${section.code}`;
+    const numbers = uniq(
+      listed
+        .filter((item) => item.kind === "subprogramme")
+        .map((item) => item.node.code),
+    );
+    const subprogramme =
+      numbers.length === 1 ? `Subprogramme ${numbers[0]}` : "Subprogramme";
+    let record;
+    if (latest.kind === "part")
+      record = {
         label: node.label,
         code: `Part ${node.code}`,
         aliases: [`Part ${node.code}`],
         context: "Part of the programme budget",
-        targets: budgetTarget,
-      });
-    } else if (node.kind === "section") {
-      add({
-        id: `ppb:${id}`,
-        type: "budget",
+      };
+    else if (latest.kind === "section")
+      record = {
         label: node.label,
         code: `Section ${node.code}`,
         aliases: [`Section ${node.code}`],
         context: "Section of the programme budget",
-        targets: budgetTarget,
-      });
-    } else if (node.kind === "subprogramme") {
-      const section = sectionOf(node, byId);
-      const unit = byId.get(byId.get(node.parentId)?.parentId);
-      add({
-        id: `ppb:${id}`,
-        type: "budget",
-        label: node.label,
-        code: node.code ? `Subprogramme ${node.code}` : undefined,
+      };
+    else if (latest.kind === "subprogramme")
+      record = {
+        label: latest.entity?.name ?? node.label,
+        code: latest.entity?.acronym,
         context: uniq([
-          section && `Section ${section.code}`,
-          unit?.kind === "entity" ? (unit.entity?.acronym ?? unit.label) : null,
+          subprogramme,
+          sectionText,
+          latest.unit,
           section?.label,
         ]).join(" · "),
-        targets: budgetTarget,
-      });
-    } else if (node.tier === "budget_unit" && !matchedUnits.has(id)) {
-      // A budget unit of the Entities view that is not a Secretariat entity.
-      const section = sectionOf(node, byId);
-      add({
-        id: `ppb:${id}`,
-        type: "budget",
+      };
+    else
+      record = {
         label: node.entity?.name ?? node.label,
         code: node.entity?.acronym ?? undefined,
-        context: uniq([
-          "Programme budget unit",
-          section && `Section ${section.code}`,
-        ]).join(" · "),
-        targets: budgetTarget,
-      });
-    }
+        context: uniq(["Programme budget unit", sectionText]).join(" · "),
+      };
+    // Earlier names of the line stay searchable.
+    const known = new Set(
+      [record.label, record.code].filter(Boolean).map(fold),
+    );
+    const earlier = uniq(group.map((item) => item.node.label)).filter(
+      (label) => !known.has(fold(label)),
+    );
+    add({
+      id: `ppb:${latest.id}`,
+      type: "budget",
+      ...record,
+      aliases: uniq([...(record.aliases ?? []), ...earlier]),
+      targets,
+    });
   }
 
   // ---- Trust funds ------------------------------------------------------
@@ -531,7 +712,7 @@ export async function buildSearchIndex() {
     const { node } = info;
     if (node.tier === "detail") {
       const entity = id.match(/^trust-fund-entity:([^:]+):fund:/)?.[1];
-      add({
+      const record = add({
         id: `tf:${id}`,
         type: "trustFund",
         label: node.label,
@@ -539,6 +720,8 @@ export async function buildSearchIndex() {
         context: entity ? `Trust fund · ${entity}` : "Trust fund",
         targets: [target("trustFund", id, years)],
       });
+      // The description of the fund's latest year.
+      addDerivedAliases(record, node.description, { initials: true });
     } else if (
       node.tier === "budget_unit" &&
       node.kind === "entity" &&
@@ -593,7 +776,7 @@ export async function buildSearchIndex() {
   )) {
     const entry = mptfYears.get(fund.id);
     if (!entry) continue;
-    add({
+    const record = add({
       id: `fund:${fund.id}`,
       type: "pooledFund",
       label: fund.name,
@@ -605,6 +788,7 @@ export async function buildSearchIndex() {
       ]).join(" · "),
       targets: [target("pooledFund", fund.id, entry.years)],
     });
+    addDerivedAliases(record, fund.description, { initials: true });
   }
   const ochaYears = across("ochaFunds", "ocha-funds", (data) =>
     Object.keys(data.funds).map((id) => [id, null]),
@@ -775,13 +959,19 @@ export async function buildSearchIndex() {
       continue;
     }
     first.targets.push(...record.targets);
+    for (const key of ["aliases", "exactAliases"])
+      if (record[key])
+        first[key] = uniq([...(first[key] ?? []), ...record[key]]);
+    if (first.type === "budget")
+      first.targets = budgetTargets(first.targets.map((target) => target[1]));
     records.delete(record.id);
   }
   const out = [];
   for (const record of records.values()) {
     record.targets = record.targets.filter(enabled);
     if (!record.targets.length) continue;
-    if (record.aliases && !record.aliases.length) delete record.aliases;
+    for (const key of ["aliases", "exactAliases"])
+      if (record[key] && !record[key].length) delete record[key];
     for (const key of ["code", "context"])
       if (record[key] === undefined || record[key] === "") delete record[key];
     out.push(record);
