@@ -189,41 +189,47 @@ export function CebAssessmentsTreemap() {
           }
         />
       </div>
-      <div
-        role="group"
-        aria-label="Assessment measures"
-        className="mb-3 flex flex-wrap gap-2"
-      >
-        <LegendLabel
-          {...measures.assessed}
-          label={`${measures.assessed.label} in ${year}`}
-          color={colors.assessed}
-          marker={
-            <span
-              aria-hidden="true"
-              className="size-2.5 shrink-0 border-2"
-              style={{ borderColor: colors.assessed }}
-            />
-          }
-        />
-        <LegendLabel
-          {...measures.current}
-          color={colors.current}
-          selected={showCurrent}
-          onToggle={() => setShowCurrent((current) => !current)}
-        />
-        {unknown > 0 && (
-          <LegendLabel label="Payment status unknown" color={colors.unknown} />
-        )}
-        <LegendLabel
-          {...measures.prior}
-          color={colors.prior}
-          selected={showPrior}
-          onToggle={() => setShowPrior((current) => !current)}
-        />
-      </div>
       <GroupedTreemap
         search={chartSearch}
+        // Filter and colour key: directly above the chart, below search.
+        secondaryControls={
+          <div
+            role="group"
+            aria-label="Assessment measures"
+            className="mt-3 flex flex-wrap gap-2"
+          >
+            <LegendLabel
+              {...measures.assessed}
+              label={`${measures.assessed.label} in ${year}`}
+              color={colors.assessed}
+              marker={
+                <span
+                  aria-hidden="true"
+                  className="size-2.5 shrink-0 border-2"
+                  style={{ borderColor: colors.assessed }}
+                />
+              }
+            />
+            <LegendLabel
+              {...measures.current}
+              color={colors.current}
+              selected={showCurrent}
+              onToggle={() => setShowCurrent((current) => !current)}
+            />
+            {unknown > 0 && (
+              <LegendLabel
+                label="Payment status unknown"
+                color={colors.unknown}
+              />
+            )}
+            <LegendLabel
+              {...measures.prior}
+              color={colors.prior}
+              selected={showPrior}
+              onToggle={() => setShowPrior((current) => !current)}
+            />
+          </div>
+        }
         narrowView="chart"
         listOptions={listOptions}
         viewControlPlacement="start"

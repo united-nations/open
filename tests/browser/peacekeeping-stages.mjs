@@ -64,8 +64,7 @@ try {
   );
 
   const supportMarker = page.getByRole("button", {
-    name: "Support account",
-    exact: true,
+    name: /^Support account, /,
   });
   assert.equal(
     await supportMarker.locator("circle").evaluate((circle) => {

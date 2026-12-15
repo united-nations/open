@@ -56,6 +56,13 @@ interface FinancialBubbleMapProps<TPoint extends BubblePoint> {
   onSeriesMouseClick?: (point: TPoint | undefined) => void;
   onSeriesMouseOver?: (point: TPoint | undefined) => void;
   onPointerMoveCapture?: PointerEventHandler<HTMLDivElement>;
+  /** What one selects on the map, for the hint below it. */
+  subject: string;
+  /**
+   * Content over the map (bottom-right; static below it on phones), such as
+   * a data point without a location. Gets the narrow-screen radius scale.
+   */
+  overlay?: (radiusScale: number) => ReactNode;
 }
 
 /** Shared geographic presentation; callers own amounts, size references and selection. */
@@ -66,6 +73,8 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
   onPointerMoveCapture,
   radius,
   dimmedOpacity,
+  subject,
+  overlay,
   ...props
 }: FinancialBubbleMapProps<TPoint>) {
   const zoomContainer = useMapBubbleZoom();
@@ -92,13 +101,16 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
   const radiusScale =
     width === null ? 1 : Math.min(1, Math.max(0.4, (1.3 * width) / 1024));
   return (
-    <div
-      ref={container}
-      data-testid={testId}
-      className={cn("financial-bubble-map relative w-full bg-white", className)}
-      onPointerMoveCapture={onPointerMoveCapture}
-    >
-      <MapInteraction>
+    <MapInteraction subject={subject}>
+      <div
+        ref={container}
+        data-testid={testId}
+        className={cn(
+          "financial-bubble-map relative w-full bg-white",
+          className,
+        )}
+        onPointerMoveCapture={onPointerMoveCapture}
+      >
         <DotDensityMap
           {...props}
           {...(dimmedOpacity === undefined ? {} : { dimmedOpacity })}
@@ -131,7 +143,12 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
             },
           }}
         />
-      </MapInteraction>
-    </div>
+        {overlay && (
+          <div className="absolute right-3 bottom-3 z-10 max-sm:static max-sm:m-2 max-sm:w-fit">
+            {overlay(radiusScale)}
+          </div>
+        )}
+      </div>
+    </MapInteraction>
   );
 }

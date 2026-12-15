@@ -67,8 +67,6 @@ export function RegularBudgetPaymentTimelineCard({
             Payment status within the year
           </ChartHeading>
         </div>
-        {/* Keeps the rows aligned with the payment-status card beside it. */}
-        <div aria-hidden="true" />
         <div className="mb-3 flex items-start">
           {loaded && (
             <BinaryToggle
@@ -83,6 +81,9 @@ export function RegularBudgetPaymentTimelineCard({
             />
           )}
         </div>
+        {/* Keeps the rows aligned with the payment-status card beside it:
+            its status pills sit here, directly above its chart. */}
+        <div aria-hidden="true" />
       </div>
       <div>
         {data && (

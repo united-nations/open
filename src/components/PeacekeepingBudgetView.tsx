@@ -38,7 +38,6 @@ import { createPortal } from "react-dom";
 import {
   FinancialBubbleMap,
   MapBubbleLegendCircle,
-  mapBubbleLegendClassName,
 } from "@/components/FinancialBubbleMap";
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { PeacekeepingMissionSidebar } from "@/components/PeacekeepingMissionSidebar";
@@ -51,6 +50,7 @@ import {
 } from "@/hooks/useDeepLink";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
+import { cn } from "@/lib/utils";
 import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import {
   COST_CLASS_KEYS,
@@ -577,9 +577,18 @@ export function PeacekeepingBudgetView() {
         data: row,
       }));
   }, [visibleRows]);
+  // The support account has no location, but its marker on the map is found
+  // and highlighted like the located missions.
+  const searchItems = useMemo(
+    () =>
+      visibleRows
+        .filter((row) => row.location || row.kind === "support_account")
+        .map((row) => ({ label: row.code, data: row })),
+    [visibleRows],
+  );
   const mapSearch = useMapSearch(
-    points,
-    (point) => [point.data.code, point.data.name],
+    searchItems,
+    (item) => [item.data.code, item.data.name],
     "missions",
   );
 
@@ -657,13 +666,6 @@ export function PeacekeepingBudgetView() {
                   };
                 })}
               />
-              <div
-                role="group"
-                aria-label="Peacekeeping budget categories"
-                className="flex flex-wrap gap-2"
-              >
-                {missionFilters}
-              </div>
             </div>
             <ChartHeader
               controls={
@@ -779,6 +781,15 @@ export function PeacekeepingBudgetView() {
           </div>
         }
       >
+        {showMap && hasData && <div className="mb-3">{mapSearch.field}</div>}
+        {/* Filter and colour key: the control directly above the chart. */}
+        <div
+          role="group"
+          aria-label="Peacekeeping budget categories"
+          className="mb-3 flex flex-wrap gap-2"
+        >
+          {missionFilters}
+        </div>
         <div
           className="relative"
           aria-busy={hasData && waitingForData && !error}
@@ -842,9 +853,9 @@ export function PeacekeepingBudgetView() {
             </section>
           )}
           <section className="order-3" hidden={!showMap || !hasData}>
-            <div className="mb-3">{mapSearch.field}</div>
             <div className="relative">
               <FinancialBubbleMap
+                subject="mission"
                 className="pko-dot-map relative border border-gray-200 bg-white"
                 onPointerMoveCapture={(event) => {
                   mapPointer.current = { x: event.clientX, y: event.clientY };
@@ -877,29 +888,57 @@ export function PeacekeepingBudgetView() {
                   keepMapTooltip();
                   setMapTooltip({ mission: point.data, ...mapPointer.current });
                 }}
+                overlay={
+                  supportAccount &&
+                  ((radiusScale) => {
+                    const selected = selectedCode === supportAccount.code;
+                    // Dimmed like the map bubbles that the selection or the
+                    // search leaves out.
+                    const dimmed = selectedCode
+                      ? !selected
+                      : mapSearch.highlighted !== undefined &&
+                        !mapSearch.highlighted.includes(supportAccount.code);
+                    const amount = formatBudget(supportAccount.total);
+                    return (
+                      <Tooltip
+                        content={<MissionTooltip mission={supportAccount} />}
+                        interactive
+                        width={320}
+                      >
+                        <button
+                          type="button"
+                          aria-label={`Support account, ${amount}, no location`}
+                          data-map-overlay-point=""
+                          className={cn(
+                            "flex min-h-11 items-center gap-2 rounded-sm border bg-white/95 px-3 py-2 text-start text-xs text-gray-700 shadow-sm transition-opacity hover:border-gray-400 focus-visible:outline-2 focus-visible:outline-un-blue max-sm:shadow-none",
+                            selected
+                              ? "border-un-blue outline-2 outline-un-blue"
+                              : "border-gray-200",
+                            dimmed && "opacity-30",
+                          )}
+                          onClick={() => openMission(supportAccount.code)}
+                        >
+                          <MapBubbleLegendCircle
+                            color={KIND_COLOR.support_account}
+                            radius={
+                              Math.sqrt(
+                                Math.max(0, supportAccount.total) /
+                                  DOLLARS_PER_RADIUS_PIXEL_SQUARED,
+                              ) * radiusScale
+                            }
+                          />
+                          <span className="flex flex-col">
+                            <span className="font-medium text-gray-900">
+                              Support account
+                            </span>
+                            <span>{amount} · no location</span>
+                          </span>
+                        </button>
+                      </Tooltip>
+                    );
+                  })
+                }
               />
-              {supportAccount && (
-                <Tooltip
-                  content={<MissionTooltip mission={supportAccount} />}
-                  interactive
-                  width={320}
-                >
-                  <button
-                    type="button"
-                    className={`${mapBubbleLegendClassName} flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-un-blue`}
-                    onClick={() => openMission(supportAccount.code)}
-                  >
-                    <MapBubbleLegendCircle
-                      color={KIND_COLOR.support_account}
-                      radius={Math.sqrt(
-                        Math.max(0, supportAccount.total) /
-                          DOLLARS_PER_RADIUS_PIXEL_SQUARED,
-                      )}
-                    />
-                    Support account
-                  </button>
-                </Tooltip>
-              )}
             </div>
             <div
               className="mt-3 max-w-2xl space-y-2 text-xs leading-relaxed text-gray-500"

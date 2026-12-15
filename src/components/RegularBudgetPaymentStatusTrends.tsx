@@ -155,6 +155,18 @@ export function RegularBudgetPaymentStatusTrends({
           Payment status over the years
         </ChartHeading>
 
+        <div className="mb-3 flex items-start">
+          <BinaryToggle
+            variant="segmented"
+            label="Payment status measure"
+            options={[
+              { value: "amount", label: "Assessed amount" },
+              { value: "count", label: "Member States" },
+            ]}
+            value={measure}
+            onValueChange={setMeasure}
+          />
+        </div>
         <div
           className="mb-3 flex flex-wrap content-start items-start gap-2"
           role="group"
@@ -175,18 +187,6 @@ export function RegularBudgetPaymentStatusTrends({
               }
             />
           ))}
-        </div>
-        <div className="mb-3 flex items-start">
-          <BinaryToggle
-            variant="segmented"
-            label="Payment status measure"
-            options={[
-              { value: "amount", label: "Assessed amount" },
-              { value: "count", label: "Member States" },
-            ]}
-            value={measure}
-            onValueChange={setMeasure}
-          />
         </div>
       </div>
       {chartData.length > 0 ? (

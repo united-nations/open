@@ -377,6 +377,40 @@ html:has([data-detail-drawer-layout="modal"]) {
   }
 }
 
+/* DotDensityMap: svg > g (zoom layer) > g (country paths) and
+ * g[transform] (one per data point, with the click handler) > circle.
+ * The map background can be dragged; the data points can be selected. */
+[data-financial-map] svg:not([data-map-legend-circle]) {
+  cursor: grab;
+}
+
+[data-financial-map] svg:not([data-map-legend-circle]):active {
+  cursor: grabbing;
+}
+
+[data-financial-map] svg:not([data-map-legend-circle]) > g > g[transform] {
+  cursor: pointer;
+}
+
+[data-financial-map]
+  svg:not([data-map-legend-circle])
+  > g
+  > g[transform]:hover
+  > circle {
+  fill-opacity: 1 !important;
+  stroke-width: 3px;
+}
+
+/* Bubble maps keep a light fill (see above); hover makes it stronger. */
+[data-financial-map]
+  .financial-bubble-map
+  svg:not([data-map-legend-circle])
+  > g
+  > g[transform]:hover
+  > circle {
+  fill-opacity: 0.55 !important;
+}
+
 @media (any-pointer: coarse) {
   [data-financial-map] .zoom-buttons button {
     min-width: 44px;

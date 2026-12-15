@@ -405,7 +405,7 @@ export function FieldMissionsMap({
           }))}
         />
       ) : (
-        <MapInteraction>
+        <MapInteraction subject="mission">
           <div className="relative border border-gray-200 bg-white">
             <div
               className="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-sm border border-gray-200 bg-white/95 px-3 py-2 text-xs text-gray-700 shadow-sm max-sm:static max-sm:m-2 max-sm:w-fit max-sm:shadow-none"

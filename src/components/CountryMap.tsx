@@ -25,7 +25,6 @@ import { useEffect, useState, useMemo, type ReactNode } from "react";
 import {
   FinancialBubbleMap,
   MapBubbleLegendCircle,
-  mapBubbleLegendClassName,
 } from "@/components/FinancialBubbleMap";
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { CountrySidebar } from "@/components/CountrySidebar";
@@ -338,7 +337,8 @@ export function CountryMap({
       aria-label="Reporting level"
       className={
         showMap
-          ? `${mapBubbleLegendClassName} grid grid-cols-2 gap-x-2`
+          ? // Filter and colour key: the control directly above the map.
+            "mb-3 flex min-w-0 flex-wrap items-center gap-2"
           : "flex min-w-0 flex-wrap items-center gap-2 border-l border-gray-200 pl-3"
       }
     >
@@ -359,12 +359,8 @@ export function CountryMap({
                 : [...current, level.key],
             )
           }
-          className={
-            showMap
-              ? "flex min-h-11 items-center gap-1.5 rounded px-1 text-start text-xs focus-visible:outline-2 focus-visible:outline-un-blue aria-pressed:font-medium aria-[pressed=false]:opacity-55 sm:min-h-7"
-              : // Same look as the legend chips of the trend charts.
-                `inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs text-gray-900 pointer-coarse:min-h-9 ${levels.includes(level.key) ? "border-border bg-secondary" : "border-gray-200 bg-white opacity-50"}`
-          }
+          // Same look as the legend chips of the trend charts.
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs text-gray-900 focus-visible:outline-2 focus-visible:outline-un-blue pointer-coarse:min-h-9 ${levels.includes(level.key) ? "border-border bg-secondary" : "border-gray-200 bg-white opacity-50"}`}
         >
           <MapBubbleLegendCircle color={level.color} radius={showMap ? 5 : 4} />
           {level.label}
@@ -506,6 +502,7 @@ export function CountryMap({
           />
         ) : showMap ? (
           <div className="relative">
+            {reportingLevels}
             {mapData.length === 0 ? (
               <div
                 className="flex w-full items-center justify-center bg-gray-100 px-4 text-center"
@@ -518,6 +515,7 @@ export function CountryMap({
             ) : (
               <FinancialBubbleMap
                 testId="locations-map"
+                subject="location"
                 ariaLabel={`Map of UN System geographic expenditure in ${selectedYear}`}
                 data={mapData}
                 highlightedDataPoints={mapSearch.highlighted}
@@ -531,7 +529,6 @@ export function CountryMap({
                 onSeriesMouseClick={handleClick}
               />
             )}
-            {reportingLevels}
           </div>
         ) : (
           <>

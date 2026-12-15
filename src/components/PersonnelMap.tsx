@@ -240,6 +240,7 @@ export function PersonnelMap({
               colorDomain={["Staff"]}
               radius={referenceRadius}
               testId="personnel-map"
+              subject="country"
               ariaLabel={`Staff by country of duty station in ${data.year}`}
               tooltip={(point) => (
                 <div className="text-sm">
