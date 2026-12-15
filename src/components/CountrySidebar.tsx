@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState } from "react";
 import { formatBudget } from "@/lib/entities";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
+import memberStates from "@/lib/search/member-states.json";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelHeading,
@@ -145,6 +146,12 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
 
   const sidebarTitleId = `country-sidebar-title`;
 
+  // The contributor of the same name, for Member States only: the official
+  // name is the contributor's name in the CEB data.
+  const memberState = memberStates.memberStates.find(
+    (state) => state.iso3 === country.iso3,
+  );
+
   return (
     <DetailDrawer
       titleId={sidebarTitleId}
@@ -188,11 +195,29 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
           {hasYearData && (
             <div>
               <FinancialPanelHeading className="mb-3">
-                System-wide financials
+                UN System expenditure in {country.name}
               </FinancialPanelHeading>
+              <p className="mb-3 text-sm text-gray-600">
+                What UN System organizations spent in this location, not what{" "}
+                {country.name} contributes.
+                {memberState && (
+                  <>
+                    {" "}
+                    <button
+                      type="button"
+                      className="text-un-blue underline underline-offset-2 hover:text-un-blue-dark"
+                      onClick={() =>
+                        navigateToSidebar("donor", memberState.name)
+                      }
+                    >
+                      Contributions from {memberState.name}
+                    </button>
+                  </>
+                )}
+              </p>
               <div className="space-y-3">
                 <FinancialPanelTotalRow
-                  label="Total expenditure"
+                  label={`Expenditure in ${country.name}`}
                   value={
                     loadingYear ? (
                       "Loading…"

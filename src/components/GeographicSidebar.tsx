@@ -69,7 +69,7 @@ export function GeographicSidebar({
         ) : (
           <div className="space-y-5">
             <FinancialPanelTotalRow
-              label="Total expenditure"
+              label={`Expenditure in ${location.name}`}
               value={formatBudget(row.total)}
             />
             {row.notes.map((note) => (

@@ -1,6 +1,7 @@
 import { SystemPageSources } from "@/components/PageSources";
 import { FunctionGeographyChart } from "@/components/FunctionGeographyChart";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LocationsMap } from "@/components/LocationsMap";
 import { CebMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
@@ -27,7 +28,22 @@ export default function SystemLocationsPage() {
             ? "Where are funds spent and staff based?"
             : "Where are funds spent?"
         }
-        description={`Explore UN expenditure across countries, regions and global programmes. See ${SHOW_STAFF ? "where staff are based and " : ""}how expenditure is divided among different areas of work.`}
+        description={
+          <>
+            Explore UN System expenditure in countries, regions and global
+            programmes: where the money is spent, not what each country
+            contributes. See {SHOW_STAFF ? "where staff are based and " : ""}
+            how expenditure is divided among different areas of work.
+            Contributions are on the{" "}
+            <Link
+              href="/system/contributors/"
+              className="underline underline-offset-2"
+            >
+              Contributors
+            </Link>{" "}
+            page.
+          </>
+        }
       />
       <PageBody>
         <LocationsMap />
