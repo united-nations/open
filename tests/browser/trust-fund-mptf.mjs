@@ -55,7 +55,7 @@ try {
     await page.goto(`${portalUrl}/secretariat/trust-funds/`, {
       waitUntil: "networkidle",
     });
-    await page.getByRole("button", { name: /^Group by: / }).waitFor();
+    await page.getByRole("group", { name: "Group by" }).waitFor();
     await chooseYear(yearSelector(page), "2024");
     const separateSource = page
       .getByRole("group", { name: "Reporting source" })
@@ -104,10 +104,10 @@ try {
     await disclosure.locator(":scope > summary").click();
     assert.ok(await disclosure.locator('a[href$="#page=431"]').count());
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: /^Group by: / }).click();
     await page
-      .getByRole("menuitemradio", { name: "Entities", exact: true })
-      .click();
+      .getByRole("group", { name: "Group by" })
+      .getByRole("radio", { name: "Entities", exact: true })
+      .check({ force: true });
     await page.waitForTimeout(600); // Let the grouped layout transition finish.
     await page.getByRole("button", { name: peace.label, exact: true }).click();
     await panel.waitFor();

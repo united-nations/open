@@ -5,8 +5,10 @@ import { useState } from "react";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { BudgetTreemap } from "@/components/BudgetTreemap";
-import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
-import { toggleFundingSource } from "@/components/FundingSourcePills";
+import {
+  FundingSourcePills,
+  toggleFundingSource,
+} from "@/components/FundingSourcePills";
 import {
   BUDGET_FUNDING_SOURCES,
   type BudgetFundingSource,
@@ -20,27 +22,37 @@ import {
 import { pageYears } from "@/lib/pageYears";
 import type { BudgetMetricKey } from "@/types";
 
+/**
+ * Each stage of a budget year comes from a different edition of the proposed
+ * programme budget: the proposal from that year's edition, the approved
+ * budget from the next one, and expenditure from the one after that.
+ */
 const METRICS: Array<{
   key: BudgetMetricKey;
   label: string;
-  description: string;
+  editionOffset: number;
+  description: (year: number, edition: number) => string;
 }> = [
   {
     key: "proposed",
     label: "Proposed",
-    description: "Regular-budget proposal for the selected budget year.",
+    editionOffset: 0,
+    description: (year, edition) =>
+      `Proposed regular budget for ${year}, from the proposed programme budget for ${edition}.`,
   },
   {
     key: "approved",
     label: "Approved",
-    description:
-      "Approved or appropriated regular budget, reported in the following PPB edition.",
+    editionOffset: 1,
+    description: (year, edition) =>
+      `Approved regular budget for ${year}, as reported in the proposed programme budget for ${edition}.`,
   },
   {
     key: "expenditure",
     label: "Expenditure",
-    description:
-      "Actual expenditure reported two PPB editions after the selected budget year.",
+    editionOffset: 2,
+    description: (year, edition) =>
+      `Expenditure in ${year}, as reported in the proposed programme budget for ${edition}.`,
   },
 ];
 
@@ -84,7 +96,9 @@ export function RegularBudgetView() {
     ? available
     : ["regular_budget"];
   const [grouping, setGrouping] = useState<PpbGrouping>("entity");
-  const [fundingKeyActive, setFundingKeyActive] = useState(false);
+  // One source keeps the colors of the budget parts; with more, every tile
+  // shows its funding sources, and the pills are their key.
+  const byFundingSource = active.length > 1;
 
   return (
     <div>
@@ -92,61 +106,61 @@ export function RegularBudgetView() {
           panel show a StageNotice; the panel stays open. */}
       <BudgetTreemap
         toolbarControls={
-          <>
-            <SegmentedControl
-              label="Budget metric"
-              value={metric}
-              onValueChange={(value) => {
-                const nextMetric = METRICS.find(
-                  (item) => item.key === value,
-                )?.key;
-                if (nextMetric) setBudgetStage(nextMetric);
-              }}
-              // A stage without figures for the year stays selectable: the chart
-              // then names the years and stages that have figures.
-              options={METRICS.map((item) => {
-                const missing = !METRIC_YEARS[item.key].includes(year);
-                return {
-                  value: item.key,
-                  label: missing ? `${item.label} · no data` : item.label,
-                  description: missing
-                    ? `No ${item.label} figures for ${year}.`
-                    : item.description,
-                };
-              })}
-            />
-            <div
-              role="group"
-              aria-label="Filters"
-              className="flex flex-wrap items-center gap-x-4 gap-y-2"
-            >
-              <ColorKeyDisclosure
-                title="Funding sources"
-                label="Color by funding source"
-                note="The budget is colored by funding source while this key is open. Close it to color it by programme budget part again."
-                onActiveChange={setFundingKeyActive}
-                items={(metric === "expenditure"
+          <SegmentedControl
+            label="Budget metric"
+            value={metric}
+            onValueChange={(value) => {
+              const nextMetric = METRICS.find(
+                (item) => item.key === value,
+              )?.key;
+              if (nextMetric) setBudgetStage(nextMetric);
+            }}
+            // A stage without figures for the year stays selectable: the chart
+            // then names the years and stages that have figures.
+            options={METRICS.map((item) => {
+              const missing = !METRIC_YEARS[item.key].includes(year);
+              return {
+                value: item.key,
+                label: missing ? `${item.label} · no data` : item.label,
+                description: missing
+                  ? `No ${item.label} figures for ${year}.`
+                  : item.description(year, year + item.editionOffset),
+              };
+            })}
+          />
+        }
+        legendControls={
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="text-[0.8125rem] text-gray-700">
+              Funding sources
+            </span>
+            <FundingSourcePills
+              neutral={!byFundingSource}
+              sources={
+                metric === "expenditure"
                   ? fundingSourcesForYear(year)
                   : BUDGET_FUNDING_SOURCES
-                ).map((source) => {
-                  const disabled =
-                    metric !== "expenditure" && source !== "regular_budget";
-                  return {
-                    key: source,
-                    label: fundingSources[source].label,
-                    explanation: disabled
-                      ? `${fundingSources[source].explanation} Shown only in the Expenditure view.`
-                      : fundingSources[source].explanation,
-                    color: fundingSources[source].color,
-                    selected: active.includes(source),
-                    disabled,
-                    onToggle: () =>
-                      setActive(toggleFundingSource(active, source)),
-                  };
-                })}
-              />
-            </div>
-          </>
+              }
+              selected={active}
+              disabled={metric !== "expenditure"}
+              onToggle={(source) =>
+                setActive(toggleFundingSource(active, source))
+              }
+              explanations={Object.fromEntries(
+                BUDGET_FUNDING_SOURCES.map((source) => [
+                  source,
+                  metric === "expenditure"
+                    ? fundingSources[source].explanation
+                    : `${fundingSources[source].explanation} Shown only in the Expenditure view.`,
+                ]),
+              )}
+            />
+            {metric !== "expenditure" && (
+              <span className="text-xs text-gray-500">
+                Proposed and approved figures cover the regular budget only.
+              </span>
+            )}
+          </div>
         }
         dataset={DATASETS[metric]}
         hashPrefix="regular-budget"
@@ -159,7 +173,7 @@ export function RegularBudgetView() {
         headlineFundingSource="regular_budget"
         ppbGrouping={grouping}
         onPpbGroupingChange={setGrouping}
-        fundingKeyActive={fundingKeyActive}
+        fundingKeyActive={byFundingSource}
       />
     </div>
   );

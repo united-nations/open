@@ -32,15 +32,14 @@ try {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(`${portalUrl}/secretariat/trust-funds/`);
-    // "Group by" is a dropdown; its trigger names the current grouping.
-    const groupBy = page.getByRole("button", { name: /^Group by: / });
+    // "Group by" is a segmented control: one radio per grouping.
+    const groupBy = page.getByRole("group", { name: "Group by" });
     const groupByIs = async (label) =>
-      (await groupBy.getAttribute("aria-label")) === `Group by: ${label}`;
+      groupBy.getByRole("radio", { name: label, exact: true }).isChecked();
     const chooseGrouping = async (label) => {
-      await groupBy.click();
-      await page
-        .getByRole("menuitemradio", { name: label, exact: true })
-        .click();
+      await groupBy
+        .getByRole("radio", { name: label, exact: true })
+        .check({ force: true });
     };
     await groupBy.waitFor();
     const selector = yearSelector(page);

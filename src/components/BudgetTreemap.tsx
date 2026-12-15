@@ -824,6 +824,8 @@ interface BudgetTreemapProps {
    * above a missing-year notice and while loading, so they stay reachable.
    */
   toolbarControls?: ReactNode;
+  /** Filter pills that are also the color key: the row directly above the chart. */
+  legendControls?: ReactNode;
   /** Programme budget: color the tiles by funding source (key open or pointed at). */
   fundingKeyActive?: boolean;
 }
@@ -844,6 +846,7 @@ export function BudgetTreemap({
   onPpbGroupingChange,
   filterRow,
   toolbarControls,
+  legendControls,
   fundingKeyActive = false,
 }: BudgetTreemapProps) {
   const chartSearch = useChartSearch("budget items");
@@ -2382,6 +2385,29 @@ export function BudgetTreemap({
     0,
   );
 
+  // Programme budget: which year the figures are about and which edition of
+  // the proposed programme budget reports them.
+  const stageSource = isAlignedPpb ? meta.metrics?.[metric] : undefined;
+  const stageSentence =
+    stageSource?.sourceEdition && stageSource.sourceDocument ? (
+      <>
+        {metric === "expenditure"
+          ? `Expenditure in ${stageSource.dataYear ?? year}`
+          : `${metric === "approved" ? "Approved" : "Proposed"} regular budget for ${stageSource.dataYear ?? year}`}
+        , {metric === "proposed" ? "from" : "as reported in"} the proposed
+        programme budget for {stageSource.sourceEdition} (
+        <a
+          className="underline decoration-gray-400 underline-offset-2 hover:text-un-blue"
+          href={`https://docs.un.org/${stageSource.sourceDocument}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {stageSource.sourceDocument}
+        </a>
+        ).
+      </>
+    ) : null;
+
   if (usesSharedTreemap) {
     const reportingSourceFilters =
       usesSharedTrustFundExpenses && SHOW_ADDITIONAL_TRUST_FUNDS ? (
@@ -2421,8 +2447,8 @@ export function BudgetTreemap({
       />
     ) : undefined;
     // Programme budget (pilot of the site-wide controls): grouping is a
-    // "Group by" dropdown first in the toolbar, filters are one row below
-    // it, and Chart / List is a small icon toggle at the very left.
+    // "Group by" segmented control after the measure, and Chart / List is a
+    // small icon toggle at the very left.
     const ppbGroupingControl =
       isAlignedPpb && onPpbGroupingChange ? (
         <GroupBySelect<PpbGrouping>
@@ -2541,6 +2567,10 @@ export function BudgetTreemap({
             controlsClassName={CONTROL_ROW_CLASS}
             secondaryControls={
               <>
+                {stageSentence && (
+                  <p className="mt-2 text-sm text-gray-600">{stageSentence}</p>
+                )}
+                {legendControls && <div className="mt-3">{legendControls}</div>}
                 <div ref={setKeyPanel} />
                 {reportingSourceFilters && (
                   <div className="mt-3">{reportingSourceFilters}</div>
