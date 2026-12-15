@@ -2317,8 +2317,9 @@ export function BudgetTreemap({
   );
 
   const standaloneControls = toolbarControls && (
-    <div className="mb-4 flex flex-wrap items-center gap-3">
-      {toolbarControls}
+    <div className="mb-4 space-y-3">
+      <div className="flex flex-wrap items-center gap-3">{toolbarControls}</div>
+      {legendControls}
     </div>
   );
 

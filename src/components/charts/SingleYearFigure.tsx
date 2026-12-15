@@ -22,7 +22,11 @@ export function SingleYearFigure({
   formatValue: (value: number) => string;
 }) {
   return (
-    <div className="text-sm text-gray-700" role="group">
+    <div
+      className="text-sm text-gray-700"
+      role="group"
+      aria-label={`Data for ${year} only`}
+    >
       {total ? (
         <>
           <p>
