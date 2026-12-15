@@ -111,7 +111,9 @@ export function panelFocusPath<T extends FocusNode<T>>(
   const body = chain.findLastIndex(
     (node) => node.tagName.toLowerCase() === "section",
   );
-  if (body < 1) return null;
+  // The owner must hold the anchor: when the anchor itself is a child of the
+  // page body, no chart owns the panel, and nothing is dimmed.
+  if (body < 2) return null;
   return { owner: chain[body - 1], path: [...chain.slice(body), main] };
 }
 

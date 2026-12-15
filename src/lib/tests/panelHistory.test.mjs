@@ -158,6 +158,8 @@ test("panel focus: the owner is the child of the page body", () => {
   });
   // A panel outside a page body (PanelHosts) does not dim the page.
   assert.equal(panelFocusPath(node("SPAN", column), main), null);
+  // An anchor that is itself a child of the page body has no owning chart.
+  assert.equal(panelFocusPath(node("SPAN", body), main), null);
   // Not inside main at all.
   assert.equal(panelFocusPath(node("SPAN", null), main), null);
 });

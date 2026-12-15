@@ -7,13 +7,16 @@
  * element is dimmed. Wide screens only: below 1024px the panel is a modal
  * with its own backdrop.
  *
- * Opacity 0.7 keeps gray-700 body text near 4.5:1 on white.
+ * De-emphasis mostly through color (saturation) and only a light fade, so
+ * that dimmed text stays readable: opacity 0.8 keeps gray-700 text above
+ * 6:1 and gray-500 text near 3.5:1 on white.
  */
 @media (min-width: 1024px) {
   html[data-panel-focus="on"]
     [data-panel-focus-path]
     > :not([data-panel-focus-path], [data-panel-focus-source]) {
-    opacity: 0.7;
+    opacity: 0.8;
+    filter: saturate(0.4);
   }
 }
 
@@ -21,6 +24,8 @@
   html[data-panel-focus]
     [data-panel-focus-path]
     > :not([data-panel-focus-path], [data-panel-focus-source]) {
-    transition: opacity 200ms ease;
+    transition:
+      opacity 200ms ease,
+      filter 200ms ease;
   }
 }

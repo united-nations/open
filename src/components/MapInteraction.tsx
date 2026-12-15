@@ -81,7 +81,8 @@ export function MapInteraction({
     const step = (svg: SVGSVGElement, x: number, y: number, now: number) => {
       if (now - lastStep < STEP_INTERVAL_MS) return;
       lastStep = now;
-      zoomAt(svg, x, y, distance < 0);
+      // Wheel up (and a pinch that spreads) leaves a positive distance.
+      zoomAt(svg, x, y, distance > 0);
       distance = 0;
     };
 
@@ -136,8 +137,14 @@ export function MapInteraction({
     };
 
     container.addEventListener("wheel", onWheel, { passive: false });
-    container.addEventListener("gesturestart", onGestureStart);
-    container.addEventListener("gesturechange", onGestureChange);
+    // Only a trackpad pinch in desktop Safari. On touch screens, Safari sends
+    // the same events for a two-finger pinch: that stays the page zoom (or
+    // d3's own pinch, after "Enable map panning").
+    const trackpad = window.matchMedia("(pointer: fine)").matches;
+    if (trackpad) {
+      container.addEventListener("gesturestart", onGestureStart);
+      container.addEventListener("gesturechange", onGestureChange);
+    }
     return () => {
       container.removeEventListener("wheel", onWheel);
       container.removeEventListener("gesturestart", onGestureStart);

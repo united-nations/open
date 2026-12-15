@@ -908,6 +908,7 @@ export function PeacekeepingBudgetView() {
                         <button
                           type="button"
                           aria-label={`Support account, ${amount}, no location`}
+                          aria-current={selected ? "true" : undefined}
                           data-map-overlay-point=""
                           className={cn(
                             "flex min-h-11 items-center gap-2 rounded-sm border bg-white/95 px-3 py-2 text-start text-xs text-gray-700 shadow-sm transition-opacity hover:border-gray-400 focus-visible:outline-2 focus-visible:outline-un-blue max-sm:shadow-none",
