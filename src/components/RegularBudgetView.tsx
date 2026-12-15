@@ -1,23 +1,17 @@
 "use client";
 import manifest from "../../public/data/manifest.json";
 
-import { useEffect, useId, useLayoutEffect, useState } from "react";
+import { useState } from "react";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { BudgetTreemap } from "@/components/BudgetTreemap";
 import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
 import { toggleFundingSource } from "@/components/FundingSourcePills";
-import { Switch } from "@/components/ui/switch";
 import {
   BUDGET_FUNDING_SOURCES,
   type BudgetFundingSource,
   type PpbGrouping,
 } from "@/lib/budgetGroupings";
-import {
-  separateFromSearch,
-  withSeparate,
-  type SeparateBudgets,
-} from "@/lib/separateBudgets";
 import {
   setBudgetStage,
   useBudgetStage,
@@ -25,11 +19,6 @@ import {
 } from "@/lib/globalYear";
 import { pageYears } from "@/lib/pageYears";
 import type { BudgetMetricKey } from "@/types";
-
-// The switch removes only their extrabudgetary expenditure, never the
-// regular-budget grant: the same scope as the Secretariat overview.
-const SEPARATE_LABEL =
-  "Leave out the extrabudgetary expenditure of UNHCR, UNRWA and UN-Women";
 
 const METRICS: Array<{
   key: BudgetMetricKey;
@@ -95,42 +84,7 @@ export function RegularBudgetView() {
     ? available
     : ["regular_budget"];
   const [grouping, setGrouping] = useState<PpbGrouping>("entity");
-  const [separate, setSeparate] = useState<SeparateBudgets>("include");
   const [fundingKeyActive, setFundingKeyActive] = useState(false);
-  const separateId = useId();
-
-  // ?separate= from the URL. A layout effect runs before the browser paints,
-  // so the page does not show the default state first. The static HTML has
-  // the defaults, so reading during render would not hydrate.
-  useLayoutEffect(() => {
-    if (separateFromSearch(window.location.search) === "exclude") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one URL read before paint
-      setSeparate("exclude");
-      // The choice shows only with extrabudgetary money, so turn it on. A year
-      // without extrabudgetary figures leaves it out (see `active`).
-      setActive((current) =>
-        current.includes("extrabudgetary")
-          ? current
-          : [...current, "extrabudgetary"],
-      );
-    }
-  }, []);
-
-  // The choice matters only where the chart shows extrabudgetary expenditure.
-  const showSeparate =
-    metric === "expenditure" && active.includes("extrabudgetary");
-  const excludeSeparate = showSeparate && separate === "exclude";
-
-  // The URL shows what the chart shows: no key while the toggle is hidden.
-  useEffect(() => {
-    const { pathname, search, hash } = window.location;
-    const next = withSeparate(
-      `${pathname}${search}${hash}`,
-      excludeSeparate ? "exclude" : "include",
-    );
-    if (next !== `${pathname}${search}${hash}`)
-      window.history.replaceState(window.history.state, "", next);
-  }, [excludeSeparate]);
 
   return (
     <div>
@@ -191,23 +145,6 @@ export function RegularBudgetView() {
                   };
                 })}
               />
-              {showSeparate && (
-                <div className="flex items-center gap-2">
-                  <Switch
-                    id={separateId}
-                    checked={separate === "exclude"}
-                    onCheckedChange={(checked) =>
-                      setSeparate(checked ? "exclude" : "include")
-                    }
-                  />
-                  <label
-                    htmlFor={separateId}
-                    className="cursor-pointer text-sm text-gray-700"
-                  >
-                    {SEPARATE_LABEL}
-                  </label>
-                </div>
-              )}
             </div>
           </>
         }
@@ -222,7 +159,6 @@ export function RegularBudgetView() {
         headlineFundingSource="regular_budget"
         ppbGrouping={grouping}
         onPpbGroupingChange={setGrouping}
-        excludeSeparateBudgets={excludeSeparate}
         fundingKeyActive={fundingKeyActive}
       />
     </div>

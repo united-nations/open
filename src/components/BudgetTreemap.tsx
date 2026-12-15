@@ -125,7 +125,6 @@ import {
   type PpbGrouping,
   type PkoLens,
 } from "@/lib/budgetGroupings";
-import { withoutSeparateBudgets } from "@/lib/separateBudgets";
 import {
   BAND_PALETTE,
   budgetPartStyles,
@@ -818,8 +817,6 @@ interface BudgetTreemapProps {
   ppbGrouping?: PpbGrouping;
   /** Changes the Programme Budget leaf display without changing its section hierarchy. */
   onPpbGroupingChange?: (grouping: PpbGrouping) => void;
-  /** Programme budget: leave out the XB of the entities with separate budgets (s.17, 25, 26). */
-  excludeSeparateBudgets?: boolean;
   /** Filters of the chart, in one row below its toolbar. */
   filterRow?: ReactNode;
   /**
@@ -845,7 +842,6 @@ export function BudgetTreemap({
   trustFundLevel = "entity",
   ppbGrouping = "section",
   onPpbGroupingChange,
-  excludeSeparateBudgets = false,
   filterRow,
   toolbarControls,
   fundingKeyActive = false,
@@ -882,23 +878,9 @@ export function BudgetTreemap({
     (keyedByCycleStart ? peacekeepingKey(globalYear) : globalYear);
   const years = availableYears ?? range.years;
   const hasYear = years.includes(year);
-  const [loadedData, setData] = useState<BudgetData | null>(null);
+  const [data, setData] = useState<BudgetData | null>(null);
   // The year before, for the change figures beside the band names.
-  const [loadedPrevious, setPrevious] = useState<BudgetData | null>(null);
-  const data = useMemo(
-    () =>
-      loadedData && excludeSeparateBudgets && isAlignedPpb
-        ? withoutSeparateBudgets(loadedData)
-        : loadedData,
-    [excludeSeparateBudgets, isAlignedPpb, loadedData],
-  );
-  const previous = useMemo(
-    () =>
-      loadedPrevious && excludeSeparateBudgets && isAlignedPpb
-        ? withoutSeparateBudgets(loadedPrevious)
-        : loadedPrevious,
-    [excludeSeparateBudgets, isAlignedPpb, loadedPrevious],
-  );
+  const [previous, setPrevious] = useState<BudgetData | null>(null);
   const [lens, setLens] = useState<PkoLens>("mission");
   const [hovered, setHovered] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
