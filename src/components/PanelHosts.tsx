@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
 import { EntitySidebar } from "@/components/EntitySidebar";
 import { FunctionSidebar } from "@/components/FunctionsChart";
@@ -47,7 +47,22 @@ function useHostLink(kind: PanelKind) {
     setLink(null);
     clearSidebarHash();
   }, [setLink]);
-  return { link, close };
+  return { link, close, setLink };
+}
+
+/**
+ * A link to an item without data opens no panel. Remove its hash (replace, no
+ * history entry), so the invisible panel does not take a Back press.
+ */
+function useClearUnknown(
+  unknown: boolean,
+  setLink: (value: string | null) => void,
+) {
+  useEffect(() => {
+    if (!unknown) return;
+    setLink(null);
+    clearSidebarHash("replace");
+  }, [unknown, setLink]);
 }
 
 function LoadError({ what }: { what: string }) {
@@ -85,7 +100,7 @@ function EntityHost() {
 
 function DonorHost() {
   const ranges = useYearRanges();
-  const { link, close } = useHostLink("donor");
+  const { link, close, setLink } = useHostLink("donor");
   const name = link ?? "";
   // Only the contributor's identity is read here; the panel loads the data
   // of the page year itself. The identity comes from the page year, else
@@ -112,13 +127,12 @@ function DonorHost() {
         (isGovernmentDonor(info.status) ? "Government" : "Non-Government"),
     };
   }, [name, year, latest]);
-  const { value: contributor, error } = useYearResource<Contributor | null>(
-    name,
-    null,
-    !name,
-    load,
-    null,
-  );
+  const {
+    value: contributor,
+    error,
+    loading,
+  } = useYearResource<Contributor | null>(name, null, !name, load, null);
+  useClearUnknown(!!name && !loading && !error && !contributor, setLink);
   if (error) return <LoadError what="Contributor" />;
   if (!name || !contributor) return null;
   return (
@@ -127,7 +141,7 @@ function DonorHost() {
 }
 
 function GoalHost() {
-  const { link, close } = useHostLink("sdg");
+  const { link, close, setLink } = useHostLink("sdg");
   const number = link ? Number(link) : NaN;
   const load = useCallback(() => loadStaticData<SDG[]>("sdgs.json"), []);
   const { value: goals, error } = useYearResource<SDG[] | null>(
@@ -137,9 +151,13 @@ function GoalHost() {
     load,
     null,
   );
-  if (error) return <LoadError what="Goal" />;
   const sdg =
     goals && !Number.isNaN(number) ? getSDGDetail(number, goals) : undefined;
+  useClearUnknown(
+    link !== null && (Number.isNaN(number) || (goals !== null && !sdg)),
+    setLink,
+  );
+  if (error) return <LoadError what="Goal" />;
   if (!sdg) return null;
   return (
     <SDGModal
@@ -153,10 +171,11 @@ function GoalHost() {
 
 function FunctionHost() {
   const { data, error } = useFunctionExpenses();
-  const { link, close } = useHostLink("function");
+  const { link, close, setLink } = useHostLink("function");
+  const definition = UN_FUNCTIONS.find((item) => item.key === link);
+  useClearUnknown(link !== null && !definition, setLink);
   if (error && link) return <LoadError what="Function" />;
   if (!link || !data) return null;
-  const definition = UN_FUNCTIONS.find((item) => item.key === link);
   if (!definition) return null;
   return (
     <FunctionSidebar

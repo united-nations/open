@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SourceOverlayLoader } from "@/components/sources/SourceOverlayLoader";
 // Note: @undp/data-viz styles are bundled with the components
 import "./globals.css";
+import "./panel-focus.css";
 
 // https://fonts.google.com/specimen/Roboto
 // 100 (Thin), 300 (Light), 400 (Regular), 500 (Medium), 700 (Bold), 800 (ExtraBold), 900 (Black)

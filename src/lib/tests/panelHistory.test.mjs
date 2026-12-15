@@ -5,10 +5,16 @@ import { moduleAt } from "./moduleAt.mjs";
 const {
   closeHistoryAction,
   decodePanelValue,
+  endPanelLanding,
+  isPanelLanding,
+  markPanelLanding,
   isPanelHash,
   nextHistoryAction,
+  PANEL_HISTORY_KEY,
+  panelFocusPath,
   panelHash,
   panelHashValue,
+  withoutPanelMarker,
 } = await moduleAt("src/lib/panelHistory.ts");
 
 test("opening a panel pushes, so Back closes it", () => {
@@ -88,4 +94,82 @@ test("panel hashes are parsed and encoded", () => {
   assert.ok(isPanelHash("#regular-budget-contributor=France"));
   assert.ok(!isPanelHash("#main-content"));
   assert.ok(!isPanelHash(""));
+});
+
+test("a new entry for a year change does not copy the panel marker", () => {
+  const next = { __NA: true, tree: ["x"] };
+  assert.deepEqual(
+    withoutPanelMarker({ ...next, [PANEL_HISTORY_KEY]: true }),
+    next,
+  );
+  assert.equal(withoutPanelMarker({ [PANEL_HISTORY_KEY]: true }), null);
+  assert.equal(withoutPanelMarker(null), null);
+  // Without a marker, the state is passed on as it is.
+  assert.equal(withoutPanelMarker(next), next);
+});
+
+test("panel, year change, close: the panel closes and Back undoes the year", () => {
+  // Browser history: each entry has a URL and a state.
+  const stack = [{ search: "", hash: "", state: null }];
+  const current = () => stack.at(-1);
+  const pushed = () => current().state?.[PANEL_HISTORY_KEY] === true;
+  const open = (hash) => {
+    if (nextHistoryAction(current().hash, hash) === "push")
+      stack.push({ ...current(), hash, state: { [PANEL_HISTORY_KEY]: true } });
+  };
+  // writeParam(…, "push") in globalYear.ts.
+  const setYear = (year) =>
+    stack.push({
+      ...current(),
+      search: `?year=${year}`,
+      state: withoutPanelMarker(current().state),
+    });
+  // The close button of the panel (a user action).
+  const close = () => {
+    const action = closeHistoryAction(current().hash, pushed(), true);
+    if (action === "back") stack.pop();
+    if (action === "replace")
+      stack[stack.length - 1] = { ...current(), hash: "" };
+  };
+  open(panelHash("entity", "WFP"));
+  setYear(2022);
+  close();
+  assert.equal(current().hash, "", "the panel is closed");
+  assert.equal(current().search, "?year=2022", "the year stays");
+  stack.pop(); // Back
+  assert.deepEqual(current(), {
+    search: "",
+    hash: "#entity=WFP",
+    state: { [PANEL_HISTORY_KEY]: true },
+  });
+});
+
+test("panel focus: the owner is the child of the page body", () => {
+  const node = (tagName, parentElement) => ({ tagName, parentElement });
+  const main = node("MAIN", null);
+  const column = node("DIV", main);
+  const body = node("SECTION", column);
+  const chart = node("DIV", body);
+  const inner = node("SECTION", chart);
+  const anchor = node("SPAN", inner);
+  assert.deepEqual(panelFocusPath(anchor, main), {
+    owner: chart,
+    path: [body, column, main],
+  });
+  // A panel outside a page body (PanelHosts) does not dim the page.
+  assert.equal(panelFocusPath(node("SPAN", column), main), null);
+  // Not inside main at all.
+  assert.equal(panelFocusPath(node("SPAN", null), main), null);
+});
+
+test("a landing matches its panel in any encoding until it ends", () => {
+  markPanelLanding("#donor=C%C3%B4te%20d'Ivoire");
+  assert.ok(isPanelLanding("#donor=C%C3%B4te%20d%27Ivoire"));
+  assert.ok(!isPanelLanding("#donor=France"));
+  assert.ok(!isPanelLanding("#entity=C%C3%B4te%20d'Ivoire"));
+  markPanelLanding("#faq-totals");
+  assert.ok(!isPanelLanding("#faq-totals"));
+  markPanelLanding("#entity=WFP");
+  endPanelLanding();
+  assert.ok(!isPanelLanding("#entity=WFP"));
 });

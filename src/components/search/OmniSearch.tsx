@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
-import { decodePanelValue } from "@/lib/panelHistory";
+import { decodePanelValue, markPanelLanding } from "@/lib/panelHistory";
 import { withQueryParam } from "@/lib/urlParams";
 import {
   useCallback,
@@ -311,6 +311,9 @@ export function OmniSearch() {
       const query = carried.toString();
       router.push(`${url.pathname}${query ? `?${query}` : ""}${url.hash}`);
     }
+    // A panel opened from the search is a landing (see DetailDrawer). After
+    // navigateToSidebar, which ends any earlier landing.
+    markPanelLanding(url.hash);
   };
 
   const hitsById = new Map<string, Hit>();

@@ -10,6 +10,7 @@ import {
 import {
   closeHistoryAction,
   decodePanelValue,
+  endPanelLanding,
   nextHistoryAction,
   PANEL_HISTORY_KEY,
   panelHash,
@@ -26,7 +27,7 @@ interface UseDeepLinkOptions<T> {
 }
 
 /** Fired after this module changes the panel hash without a hashchange event. */
-const PANEL_HASH_EVENT = "open:panel-hash";
+export const PANEL_HASH_EVENT = "open:panel-hash";
 
 function pushedByPanel() {
   const state: unknown = window.history.state;
@@ -42,6 +43,7 @@ function pushedByPanel() {
  * when another item is selected while it is open.
  */
 function writePanelHash(type: string, value: string | number) {
+  endPanelLanding();
   const hash = panelHash(type, value);
   const action = nextHistoryAction(window.location.hash, hash);
   if (action === "push") {
@@ -91,6 +93,7 @@ export function markPanelUserAction() {
  * replaces the hash at once, so a synchronous hashchange after it is safe.
  */
 export function clearSidebarHash(mode: "auto" | "replace" = "auto") {
+  endPanelLanding();
   const action = closeHistoryAction(
     window.location.hash,
     pushedByPanel(),

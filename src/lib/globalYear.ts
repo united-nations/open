@@ -9,6 +9,7 @@
  * year of the cycle, so their key is the calendar year minus one.
  */
 import { useSyncExternalStore } from "react";
+import { withoutPanelMarker } from "@/lib/panelHistory";
 import { YEAR_PARAM } from "@/lib/yearParam";
 
 export const DEFAULT_YEAR = 2025;
@@ -62,8 +63,11 @@ function writeParam(key: string, value: string, history: "push" | "replace") {
   const url = new URL(window.location.href);
   if (url.searchParams.get(key) === value) return;
   url.searchParams.set(key, value);
+  // A new entry is not the entry that opened a panel: drop the panel marker,
+  // so the close button closes the panel (replace) and Back undoes the year.
+  // A replaced entry keeps its state, marker included.
   if (history === "push")
-    window.history.pushState(window.history.state, "", url);
+    window.history.pushState(withoutPanelMarker(window.history.state), "", url);
   else window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }

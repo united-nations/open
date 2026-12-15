@@ -16,6 +16,21 @@ export const PANEL_HISTORY_KEY = "openPanel";
 export type PanelOpenAction = "push" | "replace" | "none";
 export type PanelCloseAction = "back" | "replace" | "none";
 
+/**
+ * `history.state` for a new entry that does not open a panel (for example a
+ * year change while a panel is open). It keeps every other key (Next.js keeps
+ * its router state there) but not the panel marker: the marker belongs to the
+ * entry that opened the panel. With a copied marker, the close button would go
+ * Back to the same panel in the previous year, or to the panel before it.
+ */
+export function withoutPanelMarker(state: unknown): unknown {
+  if (typeof state !== "object" || state === null) return state;
+  if (!Object.hasOwn(state, PANEL_HISTORY_KEY)) return state;
+  const rest: Record<string, unknown> = { ...state };
+  delete rest[PANEL_HISTORY_KEY];
+  return Object.keys(rest).length ? rest : null;
+}
+
 /** True for a hash that names a panel, such as `#entity=WFP`. */
 export function isPanelHash(hash: string): boolean {
   return /^#[A-Za-z][\w-]*=/.test(hash);
@@ -68,4 +83,71 @@ export function panelHashValue(hash: string, prefix: string): string | null {
   const start = `#${prefix}=`;
   if (!hash.startsWith(start)) return null;
   return decodePanelValue(hash.slice(start.length));
+}
+
+/** The DOM a panel focus needs (an Element; plain objects in tests). */
+export interface FocusNode<T> {
+  readonly parentElement: T | null;
+  readonly tagName: string;
+}
+
+/**
+ * The chart that owns a panel, for panel focus. `anchor` is where the owner
+ * renders the panel; `main` is `#main-content`. The page body (PageBody) is
+ * the outermost `<section>` between them; the owner is its child that holds
+ * the anchor. `path` lists the owner's ancestors from the page body up to
+ * `main`: their other children are dimmed. Null when the panel is not inside
+ * a page body (for example the panels of PanelHosts).
+ */
+export function panelFocusPath<T extends FocusNode<T>>(
+  anchor: T,
+  main: T,
+): { owner: T; path: T[] } | null {
+  const chain: T[] = [];
+  for (let node: T | null = anchor; node !== main; node = node.parentElement) {
+    if (node === null) return null;
+    chain.push(node);
+  }
+  const body = chain.findLastIndex(
+    (node) => node.tagName.toLowerCase() === "section",
+  );
+  if (body < 1) return null;
+  return { owner: chain[body - 1], path: [...chain.slice(body), main] };
+}
+
+/**
+ * A panel the reader landed on: its hash was in the URL when the page first
+ * loaded, or the site search opened it (markPanelLanding). DetailDrawer gives
+ * such a panel focus (see `panelFocus` in config/features.json). Any other
+ * panel change, a close, or Back/Forward ends the landing.
+ */
+let landingKey: string | null = null;
+
+/** The panel prefix and decoded value of a hash, so encodings compare equal. */
+function panelKey(hash: string): string | null {
+  if (!isPanelHash(hash)) return null;
+  const split = hash.indexOf("=");
+  const value = decodePanelValue(hash.slice(split + 1));
+  return value === null ? null : `${hash.slice(1, split)}=${value}`;
+}
+
+if (typeof window !== "undefined") {
+  landingKey = panelKey(window.location.hash);
+  window.addEventListener("popstate", () => {
+    landingKey = null;
+  });
+}
+
+/** The site search opens the panel `hash` (a landing, not a normal click). */
+export function markPanelLanding(hash: string) {
+  landingKey = panelKey(hash);
+}
+
+/** True when the open panel `hash` is a landing. */
+export function isPanelLanding(hash: string): boolean {
+  return landingKey !== null && panelKey(hash) === landingKey;
+}
+
+export function endPanelLanding() {
+  landingKey = null;
 }

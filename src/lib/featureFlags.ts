@@ -36,6 +36,10 @@ export const SHOW_STAFF = FEATURES.staff;
 // Full variant only: the flows option and the overview treemap subgroups.
 export const SHOW_SECRETARIAT_ENTITY_CATEGORIES =
   FEATURES.secretariatEntityCategories;
+// Experimental: a panel the reader lands on (link with a panel hash, or the
+// site search) dims the rest of the page except the chart that owns it, on
+// wide screens. See DetailDrawer and panel-focus.css.
+export const PANEL_FOCUS = FEATURES.panelFocus;
 
 const DRAWER_FEATURES = profiles.drawers as Readonly<Record<string, Feature>>;
 const NOTE_FEATURES = profiles.notes as Readonly<Record<string, Feature>>;
