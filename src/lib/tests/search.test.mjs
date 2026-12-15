@@ -412,3 +412,51 @@ test("one Programme budget record per entity", () => {
     if (item.type === "budget")
       assert.ok(!/^Subprogramme/.test(item.code ?? ""), item.id);
 });
+
+test("every programme budget part, section and subprogramme stays a target", () => {
+  const targets = new Set(
+    index.records.flatMap((record) =>
+      record.targets
+        .filter((target) => target[0] === "budget")
+        .map((target) => target[1]),
+    ),
+  );
+  const stems = [
+    ["budgetPpb", "budget-ppb-expenditure"],
+    ["budgetPpbApproved", "budget-ppb-approved"],
+    ["budgetPpbProposed", "budget-ppb-proposed"],
+  ];
+  const missing = new Set();
+  for (const [dataset, stem] of stems)
+    for (const year of manifest[dataset].years)
+      for (const node of read(`public/data/${stem}-${year}.json`).nodes)
+        if (["part", "section", "subprogramme"].includes(node.kind))
+          if (!targets.has(node.id)) missing.add(node.id);
+  assert.deepEqual([...missing], []);
+  // Lines of the same name in one budget stay apart and can be told apart.
+  const docs = index.records.filter(
+    (record) =>
+      record.type === "budget" && record.label === "Documentation services",
+  );
+  assert.equal(docs.length, 4);
+  assert.equal(new Set(docs.map((record) => record.context)).size, 4);
+});
+
+test("initials name one record only", () => {
+  const names = new Map();
+  for (const record of index.records)
+    for (const name of [
+      record.label,
+      record.code,
+      ...(record.aliases ?? []),
+      ...(record.exactAliases ?? []),
+    ])
+      if (name)
+        names.set(
+          fold(name),
+          (names.get(fold(name)) ?? new Set()).add(record.id),
+        );
+  for (const record of index.records)
+    for (const name of record.exactAliases ?? [])
+      assert.deepEqual([...names.get(fold(name))], [record.id], name);
+});
