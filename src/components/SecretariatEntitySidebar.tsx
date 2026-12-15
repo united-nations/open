@@ -17,6 +17,7 @@ import {
   type FinancingInstrumentDataPoint,
 } from "@/components/SidebarStackedTrend";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
+import { yearsWithData } from "@/components/charts/trendCoverage";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { Src } from "@/components/sources/Sourced";
@@ -274,7 +275,11 @@ function SecretariatEntityDetails({
   const titleId = "secretariat-entity-sidebar-title";
   const hasTrend =
     fundingTrend !== null &&
-    fundingTrend.length >= 2 &&
+    // The panel already shows the selected year: count years with data.
+    yearsWithData(
+      fundingTrend,
+      FUNDING_SOURCE_TREND_SERIES.map((series) => series.key),
+    ).length >= 2 &&
     FUNDING_SOURCE_TREND_SERIES.some((series) =>
       fundingTrend.some(
         (point) =>

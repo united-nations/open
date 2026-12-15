@@ -14,6 +14,9 @@ import { sourcePages, sourcePageUrl } from "@/lib/sourceReferences";
 import { useId, useState } from "react";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FinancingInstrumentLabel } from "../FinancingInstrumentLabel";
+import { isolatedDot } from "./isolatedDot";
+import { SingleYearFigure } from "./SingleYearFigure";
+import { isReported, trendTotalLabel, yearsWithData } from "./trendCoverage";
 
 import {
   AreaChart,
@@ -110,7 +113,13 @@ interface FinancingInstrumentChartProps {
   stackOffset?: "none" | "sign";
   variant?: "area" | "bar";
   tooltipValueFormatter?: (value: number) => string;
+  /**
+   * The tooltip shows a total row whenever more than one series is drawn.
+   * Set true or false only to override that.
+   */
   showTooltipTotal?: boolean;
+  /** The series overlap, so the total row is labelled as a sum that is not consolidated. */
+  unconsolidatedTotal?: boolean;
   valueFormatter?: (value: number) => string;
   tooltipSources?: (year: string, visibleKeys: string[]) => BudgetNodeSource[];
   accessibleTableLabel?: string;
@@ -180,7 +189,8 @@ export function FinancingInstrumentChart({
   valueFormatter,
   yAxisMax,
   tooltipValueFormatter,
-  showTooltipTotal = false,
+  showTooltipTotal,
+  unconsolidatedTotal = false,
   allowNegative = false,
   omitNegativeFromPlot = false,
   stackOffset,
@@ -213,7 +223,16 @@ export function FinancingInstrumentChart({
       !hiddenSeriesKeys?.includes(s.key) &&
       (!filterable || !hiddenKeys.includes(s.key)),
   );
+  const visibleKeys = visibleSeries.map((s) => s.key);
+  const selectedOnly = visibleSeries.length < activeSeries.length;
+  const signedChart = allowNegative || omitNegativeFromPlot;
+  const showTotal = showTooltipTotal ?? visibleSeries.length > 1;
+  // Recharts draws no area for a single year, so one year gets a figure.
+  const reportedYears = yearsWithData(data, visibleKeys);
+  const singleYear =
+    variant === "area" && reportedYears.length === 1 ? reportedYears[0] : null;
   const showNegativeNote =
+    !singleYear &&
     showShareToggle &&
     omitNegativeFromPlot &&
     data.some((row) => {
@@ -310,6 +329,66 @@ export function FinancingInstrumentChart({
   const formatTooltipValue =
     tooltipValueFormatter ?? valueFormatter ?? formatYAxis;
 
+  /** The label of the summed reported values of the drawn series in a year. */
+  function totalLabelFor(row: FinancingInstrumentDataPoint | undefined) {
+    const values = visibleKeys.map((key) => row?.[key]);
+    return trendTotalLabel({
+      selected: selectedOnly,
+      net:
+        signedChart || values.some((value) => isReported(value) && value < 0),
+      partial: values.some((value) => !isReported(value)),
+      unconsolidated: unconsolidatedTotal,
+      share: showShare,
+    });
+  }
+  const tableTotalLabel = trendTotalLabel({
+    selected: selectedOnly,
+    net:
+      signedChart ||
+      data.some((row) =>
+        visibleKeys.some((key) => isReported(row[key]) && row[key] < 0),
+      ),
+    unconsolidated: unconsolidatedTotal,
+    share: showShare,
+  });
+
+  function singleYearFigure(year: string) {
+    const row = data.find((point) => point.year === year);
+    const items = visibleSeries.flatMap((s) => {
+      const value = row?.[s.key];
+      return isReported(value)
+        ? [
+            {
+              key: s.key,
+              label: getFinancingInstrumentLabel(s.label),
+              color: s.color,
+              value,
+            },
+          ]
+        : [];
+    });
+    return (
+      <SingleYearFigure
+        year={year}
+        items={items}
+        total={
+          items.length > 1
+            ? {
+                label: trendTotalLabel({
+                  selected: selectedOnly,
+                  net: signedChart || items.some((item) => item.value < 0),
+                  partial: items.length < visibleSeries.length,
+                  unconsolidated: unconsolidatedTotal,
+                }),
+                value: items.reduce((sum, item) => sum + item.value, 0),
+              }
+            : undefined
+        }
+        formatValue={formatTooltipValue}
+      />
+    );
+  }
+
   function shareDetail(
     amount: number,
     share: FinancingInstrumentDataPoint[string] | undefined,
@@ -396,7 +475,7 @@ export function FinancingInstrumentChart({
         </div>
       )}
       <div className="relative">
-        {showShareToggle && (
+        {showShareToggle && !singleYear && (
           // Phones: above the plot, so it does not cover the data.
           <fieldset className="z-10 mb-2 flex w-fit overflow-hidden rounded-full border border-slate-300 bg-white sm:absolute sm:start-3 sm:top-3 sm:mb-0">
             <legend className="sr-only">
@@ -436,159 +515,160 @@ export function FinancingInstrumentChart({
             ))}
           </fieldset>
         )}
-        <div style={{ height: chartHeight }} className="relative w-full">
-          {visibleSeries.length === 0 ? (
-            <div
-              className="flex h-full items-center justify-center text-sm text-gray-500"
-              role="status"
-            >
-              {emptySelectionMessage}
-            </div>
-          ) : (
-            <ResponsiveContainer width="100%" height="100%">
-              <Chart
-                // Re-register areas in series order when filters change; restored
-                // series otherwise append to Recharts' internal stack registry.
-                key={`${displayMode}:${visibleSeries.map((series) => series.key).join("|")}`}
-                data={plotData}
-                margin={TREND_CHART_MARGIN}
-                stackOffset={offset}
-                onClick={years.onClick}
-                className={years.className}
+        {singleYear ? (
+          singleYearFigure(singleYear)
+        ) : (
+          <div style={{ height: chartHeight }} className="relative w-full">
+            {visibleSeries.length === 0 ? (
+              <div
+                className="flex h-full items-center justify-center text-sm text-gray-500"
+                role="status"
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis
-                  dataKey="year"
-                  interval="preserveEnd"
-                  ticks={yearTicks(plotData.map((row) => row.year))}
-                  tick={{ fontSize: compact ? 10 : 12 }}
-                  tickLine={false}
-                  axisLine={{ stroke: "#e5e7eb" }}
-                />
-                <YAxis
-                  orientation="right"
-                  width={1}
-                  tick={{
-                    fontSize: compact ? 9 : 11,
-                    fill: "#6b7280",
-                    dx: -5,
-                    dy: allowNegative && !showShare ? -2 : -8,
-                  }}
-                  tickLine={false}
-                  axisLine={false}
-                  domain={
-                    showShare
-                      ? [0, 100]
-                      : allowNegative
-                        ? [signedMinimum, signedTicks.top]
-                        : [0, positiveTicks.at(-1) ?? 1]
-                  }
-                  allowDataOverflow={showShare}
-                  ticks={
-                    showShare
-                      ? shareTicks
-                      : allowNegative
-                        ? signedTicks.ticks
-                        : positiveTicks
-                  }
-                  tickFormatter={(value: number) =>
-                    (showShare
-                      ? formatShare
-                      : (valueFormatter ?? formatBudgetTick))(value).replaceAll(
-                      " ",
-                      "\u00a0",
-                    )
-                  }
-                  mirror
-                />
-                {years.selected && (
-                  <ReferenceLine
-                    x={years.selected}
-                    stroke="var(--color-un-blue)"
-                    strokeDasharray="4 3"
-                    ifOverflow="extendDomain"
+                {emptySelectionMessage}
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <Chart
+                  // Re-register areas in series order when filters change; restored
+                  // series otherwise append to Recharts' internal stack registry.
+                  key={`${displayMode}:${visibleSeries.map((series) => series.key).join("|")}`}
+                  data={plotData}
+                  margin={TREND_CHART_MARGIN}
+                  stackOffset={offset}
+                  onClick={years.onClick}
+                  className={years.className}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis
+                    dataKey="year"
+                    interval="preserveEnd"
+                    ticks={yearTicks(plotData.map((row) => row.year))}
+                    tick={{ fontSize: compact ? 10 : 12 }}
+                    tickLine={false}
+                    axisLine={{ stroke: "#e5e7eb" }}
                   />
-                )}
-                <SourceAwareTrendTooltip
-                  key={`${visibleSeries.map((series) => series.key).join("|")}`}
-                  interactive={Boolean(tooltipSources)}
-                  constrainToViewport={
-                    Boolean(tooltipSources) || visibleSeries.length > 10
-                  }
-                  filterNull={!showShare}
-                  content={(props) => {
-                    const year = String(props.label ?? "");
-                    const index =
-                      showShare || omitNegativeFromPlot
-                        ? data.findIndex((row) => row.year === year)
-                        : -1;
-                    const reported = data[index];
-                    const plotted = plotData[index];
-                    return (
-                      <FinancialChartTooltip
-                        {...props}
-                        payload={props.payload?.map((entry) => {
-                          const series = visibleSeries.find(
-                            (series) => series.key === entry.dataKey,
-                          );
-                          const value =
-                            series && reported
-                              ? reported[series.key]
-                              : entry.value;
-                          return {
-                            ...entry,
-                            value,
-                            color: series?.color ?? entry.color,
-                            formattedValue:
-                              showShare && series && typeof value === "number"
-                                ? `${formatTooltipValue(value)} · ${shareDetail(value, plotted?.[series.key])}`
-                                : undefined,
-                          };
-                        })}
-                        formatValue={formatTooltipValue}
-                        totalLabel={
-                          showTooltipTotal ? "Selected total" : undefined
-                        }
-                        showBars={!showShare && !omitNegativeFromPlot}
-                        hint={years.hint(year)}
-                        sources={tooltipSources?.(
-                          year,
-                          visibleSeries.map((series) => series.key),
-                        )}
+                  <YAxis
+                    orientation="right"
+                    width={1}
+                    tick={{
+                      fontSize: compact ? 9 : 11,
+                      fill: "#6b7280",
+                      dx: -5,
+                      dy: allowNegative && !showShare ? -2 : -8,
+                    }}
+                    tickLine={false}
+                    axisLine={false}
+                    domain={
+                      showShare
+                        ? [0, 100]
+                        : allowNegative
+                          ? [signedMinimum, signedTicks.top]
+                          : [0, positiveTicks.at(-1) ?? 1]
+                    }
+                    allowDataOverflow={showShare}
+                    ticks={
+                      showShare
+                        ? shareTicks
+                        : allowNegative
+                          ? signedTicks.ticks
+                          : positiveTicks
+                    }
+                    tickFormatter={(value: number) =>
+                      (showShare
+                        ? formatShare
+                        : (valueFormatter ?? formatBudgetTick))(
+                        value,
+                      ).replaceAll(" ", "\u00a0")
+                    }
+                    mirror
+                  />
+                  {years.selected && (
+                    <ReferenceLine
+                      x={years.selected}
+                      stroke="var(--color-un-blue)"
+                      strokeDasharray="4 3"
+                      ifOverflow="extendDomain"
+                    />
+                  )}
+                  <SourceAwareTrendTooltip
+                    key={`${visibleSeries.map((series) => series.key).join("|")}`}
+                    interactive={Boolean(tooltipSources)}
+                    constrainToViewport={
+                      Boolean(tooltipSources) || visibleSeries.length > 10
+                    }
+                    filterNull={!showShare}
+                    content={(props) => {
+                      const year = String(props.label ?? "");
+                      const index = data.findIndex((row) => row.year === year);
+                      const reported = data[index];
+                      const plotted = plotData[index];
+                      return (
+                        <FinancialChartTooltip
+                          {...props}
+                          payload={props.payload?.map((entry) => {
+                            const series = visibleSeries.find(
+                              (series) => series.key === entry.dataKey,
+                            );
+                            const value =
+                              series && reported
+                                ? reported[series.key]
+                                : entry.value;
+                            return {
+                              ...entry,
+                              value,
+                              color: series?.color ?? entry.color,
+                              formattedValue:
+                                showShare && series && typeof value === "number"
+                                  ? `${formatTooltipValue(value)} · ${shareDetail(value, plotted?.[series.key])}`
+                                  : undefined,
+                            };
+                          })}
+                          formatValue={formatTooltipValue}
+                          totalLabel={
+                            showTotal ? totalLabelFor(reported) : undefined
+                          }
+                          showBars={!showShare && !omitNegativeFromPlot}
+                          hint={years.hint(year)}
+                          sources={tooltipSources?.(
+                            year,
+                            visibleSeries.map((series) => series.key),
+                          )}
+                        />
+                      );
+                    }}
+                  />
+                  {visibleSeries.map((s) =>
+                    variant === "bar" ? (
+                      <Bar
+                        key={s.key}
+                        dataKey={s.key}
+                        name={getFinancingInstrumentLabel(s.label)}
+                        fill={s.color}
+                        stackId="1"
+                        maxBarSize={32}
+                        radius={4}
                       />
-                    );
-                  }}
-                />
-                {visibleSeries.map((s) =>
-                  variant === "bar" ? (
-                    <Bar
-                      key={s.key}
-                      dataKey={s.key}
-                      name={getFinancingInstrumentLabel(s.label)}
-                      fill={s.color}
-                      stackId="1"
-                      maxBarSize={32}
-                      radius={4}
-                    />
-                  ) : (
-                    <Area
-                      key={s.key}
-                      type="monotone"
-                      connectNulls={false}
-                      dataKey={s.key}
-                      name={getFinancingInstrumentLabel(s.label)}
-                      stackId="1"
-                      stroke="white"
-                      strokeWidth={2}
-                      fill={s.color}
-                      fillOpacity={1}
-                    />
-                  ),
-                )}
-              </Chart>
-            </ResponsiveContainer>
-          )}
-        </div>
+                    ) : (
+                      <Area
+                        key={s.key}
+                        type="monotone"
+                        connectNulls={false}
+                        dataKey={s.key}
+                        name={getFinancingInstrumentLabel(s.label)}
+                        stackId="1"
+                        stroke="white"
+                        strokeWidth={2}
+                        fill={s.color}
+                        fillOpacity={1}
+                        dot={isolatedDot(plotData, s.key, s.color)}
+                      />
+                    ),
+                  )}
+                </Chart>
+              </ResponsiveContainer>
+            )}
+          </div>
+        )}
       </div>
       {showNegativeNote && (
         <p className="mt-2 text-xs text-gray-500">
@@ -610,7 +690,12 @@ export function FinancingInstrumentChart({
                     {getFinancingInstrumentLabel(item.label)}
                   </th>
                 ))}
-                <th>Total{tooltipSources && " (sum of displayed series)"}</th>
+                {visibleSeries.length > 1 && (
+                  <th>
+                    {tableTotalLabel}
+                    {tooltipSources && " (sum of displayed series)"}
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -635,25 +720,27 @@ export function FinancingInstrumentChart({
                         : "Unavailable"}
                     </td>
                   ))}
-                  <td>
-                    {visibleSeries.every(
-                      (item) => typeof row[item.key] === "number",
-                    )
-                      ? tableAmount(
-                          row.year,
-                          visibleSeries.map((item) => item.key),
-                          visibleSeries.reduce(
-                            (sum, item) =>
-                              sum +
-                              (typeof row[item.key] === "number"
-                                ? Number(row[item.key])
-                                : 0),
-                            0,
-                          ),
-                          "Calculated total",
-                        )
-                      : "Unavailable"}
-                  </td>
+                  {visibleSeries.length > 1 && (
+                    <td>
+                      {visibleSeries.every(
+                        (item) => typeof row[item.key] === "number",
+                      )
+                        ? tableAmount(
+                            row.year,
+                            visibleSeries.map((item) => item.key),
+                            visibleSeries.reduce(
+                              (sum, item) =>
+                                sum +
+                                (typeof row[item.key] === "number"
+                                  ? Number(row[item.key])
+                                  : 0),
+                              0,
+                            ),
+                            tableTotalLabel,
+                          )
+                        : "Unavailable"}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

@@ -173,7 +173,6 @@ export function FunctionsTrendsChart() {
         series={FUNCTION_SERIES}
         accessibleTableLabel="Expenditure by function"
         filterable
-        showTooltipTotal
         showShareToggle
       />
       <p className="text-sm text-slate-600">

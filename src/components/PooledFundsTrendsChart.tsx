@@ -62,6 +62,9 @@ export function PooledFundsTrendsChart({
       }))}
       allowNegative
       filterable
+      // Transfers and expenditure include transfers between funds, so their
+      // category sum is not consolidated. Deposits exclude feeder-fund deposits.
+      unconsolidatedTotal={metric !== "deposits"}
       yAxisMax={yAxisMax}
       height={240}
       accessibleTableLabel={`MPTF Office ${definition.label.toLowerCase()} by fund category`}

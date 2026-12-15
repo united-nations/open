@@ -8,6 +8,7 @@ import {
 import type { BudgetNodeSource } from "@/types";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FUNDING_SOURCES } from "@/lib/budgetGroupings";
+import { yearsWithData } from "@/components/charts/trendCoverage";
 
 export type { FinancingInstrumentDataPoint, FinancingSeries };
 
@@ -53,8 +54,13 @@ export function SidebarStackedTrend({
     );
   }
 
+  // The panel already shows the selected year, so a trend needs two years
+  // with reported values. Count years with data, not rows.
   const hasTrend =
-    data.length >= 2 &&
+    yearsWithData(
+      data,
+      series.map((item) => item.key),
+    ).length >= 2 &&
     series.some((item) =>
       data.some(
         (point) =>

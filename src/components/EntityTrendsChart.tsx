@@ -9,6 +9,10 @@ import {
   TREND_CHART_MARGIN,
 } from "@/components/charts/trendLayout";
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
+import { isolatedDot } from "./charts/isolatedDot";
+import { SingleYearFigure } from "./charts/SingleYearFigure";
+import { isReported } from "./charts/trendCoverage";
+import { formatBudget } from "@un-eosg/ui/format-budget";
 import { useTrendYearSelect } from "./charts/useTrendYearSelect";
 
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
@@ -323,7 +327,21 @@ export function EntityTrendsChart() {
     [colorMap],
   );
 
-  // Y-axis tick formatter
+  // Recharts draws no line for a single year, so one year gets a figure.
+  const singleSeries = [
+    ...(showRevenue ? [{ key: "Revenue", color: METRIC_COLORS.revenue }] : []),
+    ...(showExpenses
+      ? [{ key: "Expenditure", color: METRIC_COLORS.expenses }]
+      : []),
+  ];
+  const singleOnlyYear = onlyYear(
+    revenueExpensesData,
+    singleSeries.map((series) => series.key),
+  );
+  const compareOnlyYear = onlyYear(
+    compareData,
+    compareLines.map((line) => line.dataKey),
+  );
 
   return (
     <>
@@ -380,6 +398,12 @@ export function EntityTrendsChart() {
               <div className="flex h-full items-center justify-center text-gray-500">
                 No data available for {getSelectedLabel(selectedEntity)}
               </div>
+            ) : singleOnlyYear ? (
+              <SingleYearFigure
+                year={singleOnlyYear.year}
+                items={figureItems(singleOnlyYear.row, singleSeries)}
+                formatValue={formatBudget}
+              />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
@@ -433,7 +457,11 @@ export function EntityTrendsChart() {
                       dataKey="Revenue"
                       stroke={METRIC_COLORS.revenue}
                       strokeWidth={2}
-                      dot={false}
+                      dot={isolatedDot(
+                        revenueExpensesData,
+                        "Revenue",
+                        METRIC_COLORS.revenue,
+                      )}
                       activeDot={{ r: 4, strokeWidth: 0 }}
                       connectNulls={false}
                     />
@@ -444,7 +472,11 @@ export function EntityTrendsChart() {
                       dataKey="Expenditure"
                       stroke={METRIC_COLORS.expenses}
                       strokeWidth={2}
-                      dot={false}
+                      dot={isolatedDot(
+                        revenueExpensesData,
+                        "Expenditure",
+                        METRIC_COLORS.expenses,
+                      )}
                       activeDot={{ r: 4, strokeWidth: 0 }}
                       connectNulls={false}
                     />
@@ -485,6 +517,18 @@ export function EntityTrendsChart() {
               <div className="flex h-full items-center justify-center text-gray-500 max-sm:py-6">
                 Select at least one organization to view trends
               </div>
+            ) : compareOnlyYear ? (
+              <SingleYearFigure
+                year={compareOnlyYear.year}
+                items={figureItems(
+                  compareOnlyYear.row,
+                  compareLines.map((line) => ({
+                    key: line.dataKey,
+                    color: line.color,
+                  })),
+                )}
+                formatValue={formatBudget}
+              />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
@@ -537,7 +581,7 @@ export function EntityTrendsChart() {
                       dataKey={line.dataKey}
                       stroke={line.color}
                       strokeWidth={2}
-                      dot={false}
+                      dot={isolatedDot(compareData, line.dataKey, line.color)}
                       activeDot={{ r: 4, strokeWidth: 0 }}
                       connectNulls={false}
                     />
@@ -550,4 +594,29 @@ export function EntityTrendsChart() {
       </div>
     </>
   );
+}
+
+type YearRow = Readonly<Record<string, unknown>>;
+
+/** The year and row when exactly one year has a value for the keys. */
+function onlyYear(
+  rows: readonly YearRow[],
+  keys: readonly string[],
+): { year: string; row: YearRow } | null {
+  const reported = rows.filter((row) =>
+    keys.some((key) => isReported(row[key])),
+  );
+  return reported.length === 1
+    ? { year: String(reported[0].year), row: reported[0] }
+    : null;
+}
+
+function figureItems(
+  row: YearRow,
+  series: readonly { key: string; color: string }[],
+) {
+  return series.flatMap(({ key, color }) => {
+    const value = row[key];
+    return isReported(value) ? [{ key, label: key, color, value }] : [];
+  });
 }

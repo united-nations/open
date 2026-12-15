@@ -76,7 +76,6 @@ export async function SDGsTrendsChart() {
         series={series}
         height={240}
         filterable
-        showTooltipTotal
         allowNegative
         omitNegativeFromPlot
         showShareToggle
