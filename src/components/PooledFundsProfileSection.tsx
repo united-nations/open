@@ -5,6 +5,7 @@ import {
   OchaFundsProfileSection,
   ochaFundRows,
 } from "@/components/OchaFundsProfileSection";
+import { unnamedUnAgencyGrants } from "@/lib/ochaFunds";
 import {
   FinancialPanelHeading,
   FinancialPanelTotalRow,
@@ -115,6 +116,9 @@ export function PooledFundsProfileSection({
               : undefined
           }
           snapshotAt={ochaYear.value?.snapshotAt}
+          unnamedUnAgencies={
+            ochaYear.value ? unnamedUnAgencyGrants(ochaYear.value.funds) : 0
+          }
         />
       )}
     </section>

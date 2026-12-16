@@ -11,6 +11,10 @@ export interface PooledFundAmounts {
   category?: string | null;
   typology?: string | null;
   scope?: string | null;
+  /** False for a fund with no row in the fund totals (refund-only funds). */
+  inFundTotals?: boolean;
+  /** Category from the same fund in other years (no same-year recipient row). */
+  categoryFromOtherYears?: boolean;
 }
 export interface PooledFundIdentity {
   id: string;
@@ -140,6 +144,8 @@ export interface DonorContribution {
   missingSourceCells?: number;
   /** Source rows withheld by a reviewed correction behind this balance. */
   withheldSourceCells?: number;
+  /** Why a reported category total is a large negative amount. */
+  notes?: string[];
 }
 
 export type RegularBudgetPaymentStatus =

@@ -1,4 +1,5 @@
 /** Table builder for /secretariat/programme-budget/contributors. */
+import { regularBudgetCreditDownloadNotes } from "@/lib/regularBudgetCredits";
 import manifest from "../../../public/data/manifest.json";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { REGULAR_BUDGET_STATUS_STYLES } from "@/lib/regularBudgetContributors";
@@ -246,6 +247,7 @@ export const regularBudgetContributors: DownloadBuilder = {
   notes: [
     "The assessment circular changes its amount column in 2025: up to 2024 the amount is “Net contributions”, and from 2025 it is “Total contributions”, which includes the assessment for the Peacebuilding Fund. The column amount_basis says which applies in each year.",
     "The payment status is the one on the honour roll on the date in honour_roll_as_of. “Not listed as paid in full” does not mean that the Member State paid nothing.",
+    ...regularBudgetCreditDownloadNotes(),
     ...(SHOW_REGULAR_BUDGET_OUTSTANDING
       ? [
           "Outstanding balances are snapshots on the as_of date, and each one includes amounts from earlier years, so never add balances across years.",

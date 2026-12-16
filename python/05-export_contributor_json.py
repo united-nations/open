@@ -57,6 +57,33 @@ def load_withheld():
     return withheld
 
 
+NEGATIVE_NOTE_MINIMUM = 1_000_000
+
+
+def negative_aggregate_notes(df, controls):
+    """Notes for large negative reported category totals (C-08).
+
+    A negative source category such as "Other contributors" carries the
+    difference when the other contributor rows of a financing type add up to
+    more than the organization's revenue of that type.
+    """
+    notes = defaultdict(list)
+    aggregates = df[(df.apply(_kind, axis=1) == "reported_aggregate") & df.rev_cat.notna()]
+    for (year, entity, name, rev_cat), rows in aggregates.groupby(["year", "entity", "donor_name", "rev_cat"]):
+        amount = float(rows.amount.sum())
+        if amount > -NEGATIVE_NOTE_MINIMUM:
+            continue
+        control = float(controls[(controls.calendar_year == year) & (controls.agency == entity)
+                                 & (controls.rev_cat == rev_cat)].amount.sum())
+        others = control - amount
+        notes[(int(year), entity, name)].append(
+            f"{rev_cat} {int(year)}: the CEB source reports “{name}” at {entity} as USD {amount / 1e6:,.1f} million. "
+            f"The other contributor rows of this financing type add up to USD {others / 1e6:,.1f} million, more than "
+            f"{entity}'s {rev_cat.lower()} revenue of USD {control / 1e6:,.1f} million, and the negative category "
+            f"carries the difference.")
+    return notes
+
+
 def _withheld_entries(rows):
     """Withheld organization x financing type pairs, amount unknown."""
     return [{"entity": entity, "type": rev_cat, "rows": int(len(group)), "note": group.note.iloc[0]}
@@ -139,6 +166,7 @@ def _missing_cells(rows):
 
 def export_donors_json(df, state_info):
     withheld = load_withheld()
+    category_notes = negative_aggregate_notes(df, load_financing_controls())
     for path in OUT.glob("donors-*.json"):
         suffix = path.stem.removeprefix("donors-")
         if suffix.isdigit() and int(suffix) not in YEARS:
@@ -173,6 +201,10 @@ def export_donors_json(df, state_info):
                 # Blank source cells behind this figure: the amount is partial.
                 donor["partial"] = True
                 donor["missingSourceCells"] = missing
+            notes = {entity: category_notes[(year, entity, name)] for entity in donor["contributions"]
+                     if (year, entity, name) in category_notes}
+            if notes:
+                donor["categoryNotes"] = notes
             withheld_rows = withheld[(withheld.year == year) & (withheld.donor_name == name)]
             if len(withheld_rows):
                 # Reviewed source errors: these contributions exist, amount unknown.
@@ -203,6 +235,7 @@ def export_entity_revenue_json(df):
     controls = load_financing_controls()
     control_codes = revenue_control_source_codes()
     withheld = load_withheld()
+    category_notes = negative_aggregate_notes(df, controls)
     for year in sorted(control_years):
         entities = {}
         for entity, rows in df[df.year == year].groupby("entity", sort=True):
@@ -221,6 +254,8 @@ def export_entity_revenue_json(df):
                 missing = sum(_missing_cells(observations).values())
                 if missing:
                     entry.update(partial=True, missingSourceCells=missing)
+                if (int(year), entity, name) in category_notes:
+                    entry["notes"] = category_notes[(int(year), entity, name)]
                 if "withheld_source_cells" in observations and observations.withheld_source_cells.sum() > 0:
                     # Withheld rows (reviewed source errors) are in this balance.
                     entry["withheldSourceCells"] = int(observations.withheld_source_cells.sum())
@@ -254,9 +289,14 @@ def export_coverage_json():
         notes = []
         if year not in sources["government"]:
             notes.append("Government donor detail is unavailable. Remaining revenue is Unattributed, not non-government funding.")
+        # Member States with no contributor row at all in a year with
+        # government detail (C-05: Côte d'Ivoire 2013-2017, under any spelling).
+        present = {member_state_name(name) for name in fused.loc[fused.year == year, "donor_name"].unique()}
+        missing_states = sorted(MEMBER_STATE_NAMES - present) if year in sources["government"] else []
         coverage[year] = {key: year in values for key, values in sources.items()} | {
             "note": " ".join(notes) or None, "unresolvedFinancingRows": len(unresolved),
             "unresolvedFinancingAmount": float(unresolved.amount.sum()),
+            "memberStatesWithoutRecords": missing_states,
         }
     (OUT / "revenue-coverage.json").write_text(json.dumps(coverage, indent=2) + "\n")
 

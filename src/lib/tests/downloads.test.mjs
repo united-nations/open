@@ -107,6 +107,16 @@ for (const variant of ["preview", "full"]) {
         ({ name }) => name === "regular_budget_outstanding",
       ),
     );
+    // The 2026 circular credits a 2024 surplus back (PK-01).
+    assert.match(contributors.text, /298,939,700 US dollars/);
+    // Reviewed printed-report differences go with the CEB downloads (C-01).
+    for (const route of ["/system/organizations", "/system/contributors"])
+      assert.ok(
+        result[route].tables.some(
+          ({ name }) => name === "printed_report_differences",
+        ),
+        route,
+      );
     // Extracted data carries the extraction notice; CEB financial data does not.
     assert.match(
       result["/secretariat/programme-budget"].text,

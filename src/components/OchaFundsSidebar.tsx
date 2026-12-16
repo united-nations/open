@@ -17,7 +17,11 @@ import { useGlobalYear } from "@/lib/globalYear";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { YearNotice } from "@/components/YearNotice";
 import { formatPooledAmount } from "@/lib/pooledFunds";
-import { OCHA_SOURCE, OCHA_METRICS } from "@/lib/ochaFunds";
+import {
+  isUnnamedOchaRecipient,
+  OCHA_SOURCE,
+  OCHA_METRICS,
+} from "@/lib/ochaFunds";
 import type { OchaIndex, OchaMetric } from "@/types/ocha";
 
 export function OchaFundsSidebar({
@@ -39,11 +43,18 @@ export function OchaFundsSidebar({
   const identity = data.funds[fundId];
   const fund = resource.value?.funds[fundId];
   const allocationRows = (
-    rows: { name: string; amount: number; portalName?: string | null }[],
+    rows: {
+      name: string;
+      amount: number;
+      portalName?: string | null;
+      sourceType?: string | null;
+    }[],
   ) =>
     rows.map((row) => ({
       id: row.name,
-      name: row.name,
+      name: isUnnamedOchaRecipient(row)
+        ? `${row.name} (name not given in the source)`
+        : row.name,
       amount: row.amount,
       panel: row.portalName
         ? { kind: "entity" as const, value: row.portalName }
@@ -175,6 +186,14 @@ export function OchaFundsSidebar({
                 rows={allocationRows(fund.organizations)}
                 color="#bb663c"
               />
+              {fund.organizations.some(isUnnamedOchaRecipient) && (
+                <p className="text-sm text-gray-600">
+                  For some grants the Data Hub gives only the recipient’s
+                  organization type (UN agency, international NGO or national
+                  NGO), not its name. These grants are not assigned to any
+                  organization, and UN organization panels do not include them.
+                </p>
+              )}
               <PooledFundsRankedRows
                 title="Grants approved by sector"
                 rows={allocationRows(fund.sectors)}

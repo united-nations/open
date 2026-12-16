@@ -52,10 +52,13 @@ export function OchaFundsProfileSection({
   rows,
   status,
   snapshotAt,
+  unnamedUnAgencies = 0,
 }: {
   kind: ProfileKind;
   year: number;
   rows: PooledRankedRow[];
+  /** Grants that year to UN agencies the source does not name. */
+  unnamedUnAgencies?: number;
   /** Loading or failure message, shown instead of the figures. */
   status?: string;
   snapshotAt?: string;
@@ -98,6 +101,15 @@ export function OchaFundsProfileSection({
         These amounts overlap with other financial sources and must not be added
         to MPTF Office or CEB totals.
       </p>
+      {kind === "organization" && unnamedUnAgencies !== 0 && (
+        <p className="text-sm text-gray-600">
+          In {year}, OCHA funds also approved{" "}
+          {formatPooledAmount(unnamedUnAgencies)} in grants to UN agencies that
+          the Data Hub does not name; it gives only the type “UN Agency”. These
+          grants are not assigned to any organization, so this figure can be
+          incomplete.
+        </p>
+      )}
       <div className="space-y-1">
         <Link
           className="inline-flex min-h-10 items-center text-sm text-un-blue underline"

@@ -3,6 +3,10 @@ import json
 from pathlib import Path
 from collections import defaultdict
 import country_converter as coco
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from utils import UN_COUNTRY_NAMES_BY_ISO3, canonical_country_name  # noqa: E402
 
 RAW = Path("data/uninfo/raw")
 OUT = Path("public/data")
@@ -207,6 +211,7 @@ def export_per_country(data: dict) -> dict:
             # Partial totals: the count of SDG rows without the metric. When
             # no row reports it, the total itself is not reported.
             totals["notReportedRows"] = partial
+            totals["rows"] = len(sdgs)
             if none := [key for key, count in partial.items() if count == len(sdgs)]:
                 totals["notReported"] = none
         
@@ -228,7 +233,9 @@ def export_per_country(data: dict) -> dict:
         country_data = {
             **scope,
             "workspace_id": ws_id,
-            "name": country,
+            # Site-wide UN name (M-05); the UNINFO spelling stays in sourceName.
+            "name": UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country)),
+            "sourceName": country,
             "totals": {k: v if isinstance(v, (dict, list)) else round(v, 2) for k, v in totals.items()},
             "sdgs": sdgs,
             "projects": projects,
@@ -244,7 +251,8 @@ def export_per_country(data: dict) -> dict:
         countries_index[iso3] = {
             **scope,
             "workspace_id": ws_id,
-            "name": country,
+            "name": UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country)),
+            "sourceName": country,
             "totals": country_data["totals"],
             "project_count": len({p["id"] for p in projects}),
             "has_framework": framework is not None,
@@ -279,7 +287,9 @@ def export_sdgs(data: dict, countries_index: dict) -> dict:
                     country_breakdown[iso3] = cdata["sdgs"][sdg_id]
         
         # Top underfunded = highest gap (required - available)
-        gaps = [(iso3, c["required"] - c["available"]) for iso3, c in country_breakdown.items()]
+        # A gap with an unreported input is unknown, not a gap from zero (M-03).
+        gaps = [(iso3, c["required"] - c["available"]) for iso3, c in country_breakdown.items()
+                if not {"required", "available"} & set(c.get("notReported", []))]
         top_underfunded = [iso3 for iso3, _ in sorted(gaps, key=lambda x: -x[1])[:10]]
         
         provenance_path = RAW / "period-provenance.json"

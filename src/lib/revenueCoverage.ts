@@ -5,6 +5,8 @@ interface RevenueCoverage {
   government: boolean;
   nonGovernment: boolean;
   note: string | null;
+  /** Member States with no CEB contributor row in a year with government detail. */
+  memberStatesWithoutRecords?: string[];
 }
 export function revenueCoverage(year: number): RevenueCoverage | undefined {
   return (coverage as Record<string, RevenueCoverage>)[String(year)];

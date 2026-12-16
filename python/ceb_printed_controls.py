@@ -162,6 +162,70 @@ def check_detail(data: Path = DATA) -> pd.DataFrame:
     return differences
 
 
+NOTES = DATA / "ceb-printed-differences.json"
+MEASURE_LABELS = {"total_revenue": "Total revenue", "assessed": "Assessed contributions",
+                  "voluntary_unearmarked": "Voluntary core (un-earmarked) contributions",
+                  "voluntary_earmarked": "Voluntary earmarked contributions", "other_revenue": "Other revenue",
+                  "total_expenses": "Total expenditure"}
+# Public reason per reviewed class. small_print_difference (under USD 2,000)
+# is not material and gets no note; withheld rows have their own note.
+PUBLIC_REASONS = {
+    "raw_ne_print:value": "The two CEB sources differ. The site shows the CEB data.",
+    "raw_ne_print:restatement_not_applied": "The printed figure is a later restatement. The CEB data keep the earlier figure.",
+    "raw_ne_print:category_split": "The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data.",
+    "raw_ne_print:scope_UNRISD_in_UN": "The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately.",
+    "stale_printed_control": "The printed total leaves out earmarked contributions that a later CEB report prints. The figure shown includes them.",
+    "print_suspect": "The later printings are exactly ten times the first printing (A/67/215) for 2010 and 2011, and UNOPS 2011 revenue (USD 77.5 million) agrees with the CEB data. The site shows the CEB data.",
+}
+NO_NOTE = {"small_print_difference", "withheld_local_currency"}
+# Reviewed reasons for single cases that the class text does not explain.
+PUBLIC_OVERRIDES = {
+    ("UNICEF", 2016): "UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement.",
+    ("UNFPA", 2024): "The CEB financing-instrument data give a lower amount, and a balance of USD -77.6 million under “Government (not itemized)” offsets the difference. The site shows the CEB government data.",
+}
+
+
+def money(value: float) -> str:
+    return f"USD {value / 1e6:,.1f} million"
+
+
+def export_notes(data: Path = DATA) -> dict:
+    """Panel notes for every material reviewed difference (organization and contributor panels)."""
+    organizations, contributors = {}, {}
+    for row in pd.read_csv(REVIEWED).itertuples(index=False):
+        if row[8] in NO_NOTE:
+            continue
+        reason = PUBLIC_OVERRIDES.get((row.organization, int(row.year)), PUBLIC_REASONS[row[8]])
+        shown = "no figure" if pd.isna(row.published_usd) else money(row.published_usd)
+        table = row.table
+        text = (f"{MEASURE_LABELS[row.measure]} {int(row.year)}: the CEB report {row.report} ({table}, page {int(row.page)}) "
+                f"prints {money(row.printed_usd)}; the CEB data shown give {shown}. {reason}")
+        organizations.setdefault(str(int(row.year)), {}).setdefault(row.organization, []).append(
+            {"measure": row.measure, "printed": int(row.printed_usd),
+             "shown": None if pd.isna(row.published_usd) else float(row.published_usd),
+             "report": row.report, "table": table, "page": int(row.page), "class": row[8], "note": text})
+    for row in pd.read_csv(DETAIL_REVIEWED).itertuples(index=False):
+        if row[6] in NO_NOTE:
+            continue
+        reason = PUBLIC_OVERRIDES.get((row.organization, int(row.year)), PUBLIC_REASONS[row[6]])
+        shown = "no figure" if pd.isna(row.published_usd) else money(row.published_usd)
+        source = "CEB's Table 2A data" if row.report == "CEB T2A xlsx" else f"the CEB report {row.report} (Table 2A)"
+        text = (f"Voluntary earmarked contributions from {row.contributor} to {row.organization} in {int(row.year)}: "
+                f"{source} gives {money(row.printed_usd)}; the CEB data shown give {shown}. {reason}")
+        entry = {"contributor": row.contributor, "organization": row.organization, "printed": int(row.printed_usd),
+                 "shown": None if pd.isna(row.published_usd) else float(row.published_usd),
+                 "report": row.report, "class": row[6], "note": text}
+        contributors.setdefault(str(int(row.year)), {}).setdefault(row.contributor, []).append(entry)
+        organizations.setdefault(str(int(row.year)), {}).setdefault(row.organization, []).append(
+            {"measure": "contributor_detail", **{k: entry[k] for k in ("printed", "shown", "report", "class", "note")}})
+    notes = {"description": "Reviewed differences between the CEB data shown and the printed CEB reports "
+                            "(data/ceb/printed-control-differences.csv, printed-detail-differences.csv). "
+                            "Differences under USD 2,000 have no note.",
+             "organizations": organizations, "contributors": contributors}
+    NOTES.write_text(json.dumps(notes, indent=1, ensure_ascii=False) + "\n")
+    return notes
+
+
 if __name__ == "__main__":
     result = check()
     detail = check_detail()

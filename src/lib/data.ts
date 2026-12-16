@@ -38,6 +38,14 @@ export interface UninfoMetrics {
   notReported?: UninfoMetricKey[];
 }
 
+/** Country totals: summed SDG rows; some rows can lack a metric. */
+export interface UninfoTotals extends UninfoMetrics {
+  /** Per metric, how many summed rows did not report it (partial totals). */
+  notReportedRows?: Partial<Record<UninfoMetricKey, number>>;
+  /** Number of summed rows, given when a total is partial. */
+  rows?: number;
+}
+
 export interface UninfoProject {
   id: number;
   row_key: string;
@@ -67,8 +75,11 @@ export interface UninfoScope {
 // Full country data (loaded per-country)
 export interface UninfoCountryFull extends UninfoScope {
   workspace_id: number;
+  /** UN name used across the site. */
   name: string;
-  totals: UninfoMetrics;
+  /** UNINFO spelling of the workspace or country. */
+  sourceName: string;
+  totals: UninfoTotals;
   sdgs: Record<string, UninfoMetrics>;
   projects: UninfoProject[];
   framework?: FrameworkNode[];
@@ -77,8 +88,11 @@ export interface UninfoCountryFull extends UninfoScope {
 // Index entry (for quick lookups)
 export interface UninfoCountryIndex extends UninfoScope {
   workspace_id: number;
+  /** UN name used across the site. */
   name: string;
-  totals: UninfoMetrics;
+  /** UNINFO spelling of the workspace or country. */
+  sourceName: string;
+  totals: UninfoTotals;
   project_count: number;
 }
 

@@ -38,6 +38,7 @@ import {
   regularBudgetAssessmentSources,
 } from "@/lib/regularBudgetContributors";
 import { RegularBudgetContributorSidebar } from "@/components/RegularBudgetContributorSidebar";
+import { regularBudgetCreditNote } from "@/lib/regularBudgetCredits";
 import { RegularBudgetOutstandingView } from "@/components/RegularBudgetOutstandingView";
 import {
   useDeepLink,
@@ -324,6 +325,17 @@ export function RegularBudgetContributorsTreemap() {
               </div>
             }
           />
+          {regularBudgetCreditNote(
+            data.meta.year,
+            data.meta.assessment_total,
+          ) && (
+            <p className="mt-2 text-sm text-gray-500" data-assessment-credit>
+              {regularBudgetCreditNote(
+                data.meta.year,
+                data.meta.assessment_total,
+              )}
+            </p>
+          )}
         </>
       )}
 

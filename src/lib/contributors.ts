@@ -76,6 +76,8 @@ export interface ContributorData {
   missingSourceCells?: Record<string, number>;
   /** Contributions withheld by a reviewed source correction: amount unknown. */
   withheld?: WithheldContribution[];
+  /** By organization: why a reported category total is a large negative amount. */
+  categoryNotes?: Record<string, string[]>;
 }
 
 /** A contribution the CEB source reports, withheld as a clear source error. */
@@ -100,7 +102,8 @@ export function withheldContributionNotes(
       `${item.type.toLowerCase()} contributions to ${item.entity}`,
     ]);
   return [...byNote].map(
-    ([note, items]) => `Not shown (amount unknown): ${items.join("; ")}. ${note}`,
+    ([note, items]) =>
+      `Not shown (amount unknown): ${items.join("; ")}. ${note}`,
   );
 }
 

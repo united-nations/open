@@ -22,6 +22,7 @@ import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { RegularBudgetContributorsData } from "@/types";
+import { regularBudgetCreditNote } from "@/lib/regularBudgetCredits";
 import {
   REGULAR_BUDGET_STATUS_STYLES,
   formatAssessmentDate,
@@ -150,6 +151,11 @@ export function RegularBudgetContributorSidebar({
                   This view uses the amount in the assessment circular.
                 </p>
               ))}
+            {regularBudgetCreditNote(year, file.meta.assessment_total) && (
+              <p className="mt-3 text-sm text-gray-500" data-assessment-credit>
+                {regularBudgetCreditNote(year, file.meta.assessment_total)}
+              </p>
+            )}
             <dl className="mt-3 grid grid-cols-[1fr_auto] gap-2 text-sm">
               <dt>Assessment rate</dt>
               <dd className="text-end">

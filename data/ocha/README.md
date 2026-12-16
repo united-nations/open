@@ -64,6 +64,16 @@ coverage. Source category labels are never inferred from names. Generic recipien
 and NGOs stay distinct from named UN organizations. No pooled donor contributions
 are attributed to downstream recipients, projects or countries.
 
+The contributor **European Commission** links to the CEB contributor
+**European Union** (CEB category "EU and European Commission"). For some CBPF
+grants (Syria Cross-border, Sudan and Myanmar; USD 4–76 million a year in
+2019–2025) the project details give only the organization type as the name
+("UN Agency", "International NGO", "National NGO") and a blank agency short
+name. The Data Hub does not give the reason. These grants are not assigned to
+any organization: the fund panel marks them "name not given in the source", and
+the OCHA part of an organization panel gives that year's total to unnamed UN
+agencies.
+
 ## Overlap and presentation
 
 Allocations are neither expenditure nor cash transfers. Contributions and

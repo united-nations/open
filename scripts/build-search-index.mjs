@@ -866,7 +866,9 @@ export async function buildSearchIndex() {
     loadStatic("public/data/pooled-funds.json").funds,
   )) {
     const entry = mptfYears.get(fund.id);
-    if (!entry) continue;
+    // "-" is the source placeholder for rows without a fund (review M-11):
+    // the amounts stay in the totals, but it is not a fund to search for.
+    if (!entry || fund.id === "-") continue;
     const record = add({
       id: `fund:${fund.id}`,
       type: "pooledFund",

@@ -1,0 +1,1444 @@
+{
+ "description": "Reviewed differences between the CEB data shown and the printed CEB reports (data/ceb/printed-control-differences.csv, printed-detail-differences.csv). Differences under USD 2,000 have no note.",
+ "organizations": {
+  "2011": {
+   "UNEP": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 226843565.0,
+     "report": "A/67/215",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2011: the CEB report A/67/215 (Table 2, page 13) prints USD 0.0 million; the CEB data shown give USD 226.8 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 226844000,
+     "shown": 0.0,
+     "report": "A/67/215",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2011: the CEB report A/67/215 (Table 2, page 13) prints USD 226.8 million; the CEB data shown give USD 0.0 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "UNRWA": [
+    {
+     "measure": "other_revenue",
+     "printed": 10188000,
+     "shown": 25634000.0,
+     "report": "A/67/215",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Other revenue 2011: the CEB report A/67/215 (Table 2, page 13) prints USD 10.2 million; the CEB data shown give USD 25.6 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "total_expenses",
+     "printed": 617407000,
+     "shown": 617275000.0,
+     "report": "A/71/583",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2011: the CEB report A/71/583 (Table 3A, page 50) prints USD 617.4 million; the CEB data shown give USD 617.3 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 400591000,
+     "shown": 416037184.0,
+     "report": "A/67/215",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2011: the CEB report A/67/215 (Table 2, page 13) prints USD 400.6 million; the CEB data shown give USD 416.0 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UNOPS": [
+    {
+     "measure": "total_expenses",
+     "printed": 760420000,
+     "shown": 76042471.0,
+     "report": "A/71/583",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "print_suspect",
+     "note": "Total expenditure 2011: the CEB report A/71/583 (Table 3A, page 50) prints USD 760.4 million; the CEB data shown give USD 76.0 million. The later printings are exactly ten times the first printing (A/67/215) for 2010 and 2011, and UNOPS 2011 revenue (USD 77.5 million) agrees with the CEB data. The site shows the CEB data."
+    }
+   ],
+   "IFAD": [
+    {
+     "measure": "total_revenue",
+     "printed": 237927000,
+     "shown": 439414000.0,
+     "report": "A/67/215",
+     "table": "Table 2",
+     "page": 13,
+     "class": "stale_printed_control",
+     "note": "Total revenue 2011: the CEB report A/67/215 (Table 2, page 13) prints USD 237.9 million; the CEB data shown give USD 439.4 million. The printed total leaves out earmarked contributions that a later CEB report prints. The figure shown includes them."
+    }
+   ]
+  },
+  "2012": {
+   "IAEA": [
+    {
+     "measure": "assessed",
+     "printed": 427244000,
+     "shown": 428923951.9,
+     "report": "A/73/460",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2012: the CEB report A/73/460 (Table 4, page 52) prints USD 427.2 million; the CEB data shown give USD 428.9 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "ICAO": [
+    {
+     "measure": "assessed",
+     "printed": 84499000,
+     "shown": 84495928.03,
+     "report": "A/73/460",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2012: the CEB report A/73/460 (Table 4, page 52) prints USD 84.5 million; the CEB data shown give USD 84.5 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "UN Tourism": [
+    {
+     "measure": "assessed",
+     "printed": 14772000,
+     "shown": 14630626.35,
+     "report": "A/73/460",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2012: the CEB report A/73/460 (Table 4, page 52) prints USD 14.8 million; the CEB data shown give USD 14.6 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "UNESCO": [
+    {
+     "measure": "assessed",
+     "printed": 326516000,
+     "shown": 352970673.0,
+     "report": "A/73/460",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2012: the CEB report A/73/460 (Table 4, page 52) prints USD 326.5 million; the CEB data shown give USD 353.0 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "WTO": [
+    {
+     "measure": "assessed",
+     "printed": 209737000,
+     "shown": 214890545.2,
+     "report": "A/73/460",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2012: the CEB report A/73/460 (Table 4, page 52) prints USD 209.7 million; the CEB data shown give USD 214.9 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "IFAD": [
+    {
+     "measure": "other_revenue",
+     "printed": 0,
+     "shown": 66462000.0,
+     "report": "A/69/305",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Other revenue 2012: the CEB report A/69/305 (Table 2, page 14) prints USD 0.0 million; the CEB data shown give USD 66.5 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 655680000,
+     "shown": 721842000.0,
+     "report": "A/69/305",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2012: the CEB report A/69/305 (Table 2, page 14) prints USD 655.7 million; the CEB data shown give USD 721.8 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "Peacekeeping Operations": [
+    {
+     "measure": "other_revenue",
+     "printed": 0,
+     "shown": 32351000.0,
+     "report": "A/69/305",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Other revenue 2012: the CEB report A/69/305 (Table 2, page 14) prints USD 0.0 million; the CEB data shown give USD 32.4 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 32351000,
+     "shown": 0.0,
+     "report": "A/69/305",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2012: the CEB report A/69/305 (Table 2, page 14) prints USD 32.4 million; the CEB data shown give USD 0.0 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ]
+  },
+  "2013": {
+   "ILO": [
+    {
+     "measure": "assessed",
+     "printed": 408005000,
+     "shown": 430834231.0,
+     "report": "A/75/373",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2013: the CEB report A/75/373 (Table 4, page 52) prints USD 408.0 million; the CEB data shown give USD 430.8 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "UN Tourism": [
+    {
+     "measure": "assessed",
+     "printed": 15547000,
+     "shown": 16621421.72,
+     "report": "A/75/373",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2013: the CEB report A/75/373 (Table 4, page 52) prints USD 15.5 million; the CEB data shown give USD 16.6 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    },
+    {
+     "measure": "total_expenses",
+     "printed": 24150000,
+     "shown": 25115563.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 50) prints USD 24.1 million; the CEB data shown give USD 25.1 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UNESCO": [
+    {
+     "measure": "assessed",
+     "printed": 326516000,
+     "shown": 358615806.6,
+     "report": "A/75/373",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2013: the CEB report A/75/373 (Table 4, page 52) prints USD 326.5 million; the CEB data shown give USD 358.6 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    },
+    {
+     "measure": "total_expenses",
+     "printed": 810813000,
+     "shown": 813871576.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 50) prints USD 810.8 million; the CEB data shown give USD 813.9 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 369197000,
+     "shown": 369512959.0,
+     "report": "A/73/460",
+     "table": "Table 2C",
+     "page": 45,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Voluntary earmarked contributions 2013: the CEB report A/73/460 (Table 2C, page 45) prints USD 369.2 million; the CEB data shown give USD 369.5 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "UNIDO": [
+    {
+     "measure": "assessed",
+     "printed": 105626000,
+     "shown": 105572550.2,
+     "report": "A/75/373",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Assessed contributions 2013: the CEB report A/75/373 (Table 4, page 52) prints USD 105.6 million; the CEB data shown give USD 105.6 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    },
+    {
+     "measure": "total_expenses",
+     "printed": 318053000,
+     "shown": 330774686.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 50) prints USD 318.1 million; the CEB data shown give USD 330.8 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "IOM": [
+    {
+     "measure": "other_revenue",
+     "printed": 113029000,
+     "shown": 112647455.0,
+     "report": "A/69/305",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:value",
+     "note": "Other revenue 2013: the CEB report A/69/305 (Table 2, page 14) prints USD 113.0 million; the CEB data shown give USD 112.6 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "IAEA": [
+    {
+     "measure": "total_expenses",
+     "printed": 606003000,
+     "shown": 630242601.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 50) prints USD 606.0 million; the CEB data shown give USD 630.2 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "ICAO": [
+    {
+     "measure": "total_expenses",
+     "printed": 248662000,
+     "shown": 231416933.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 50) prints USD 248.7 million; the CEB data shown give USD 231.4 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "IMO": [
+    {
+     "measure": "total_expenses",
+     "printed": 76909000,
+     "shown": 78688695.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 50) prints USD 76.9 million; the CEB data shown give USD 78.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "ITU": [
+    {
+     "measure": "total_expenses",
+     "printed": 213125000,
+     "shown": 218892602.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 50) prints USD 213.1 million; the CEB data shown give USD 218.9 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "WIPO": [
+    {
+     "measure": "total_expenses",
+     "printed": 369351000,
+     "shown": 379346424.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 51,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 51) prints USD 369.4 million; the CEB data shown give USD 379.3 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "WMO": [
+    {
+     "measure": "total_expenses",
+     "printed": 83739000,
+     "shown": 86004836.0,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 51,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 51) prints USD 83.7 million; the CEB data shown give USD 86.0 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "WTO": [
+    {
+     "measure": "total_expenses",
+     "printed": 297446000,
+     "shown": 305493746.25,
+     "report": "A/73/460",
+     "table": "Table 3A",
+     "page": 51,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2013: the CEB report A/73/460 (Table 3A, page 51) prints USD 297.4 million; the CEB data shown give USD 305.5 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "IFAD": [
+    {
+     "measure": "total_revenue",
+     "printed": 476619000,
+     "shown": 518024000.0,
+     "report": "A/69/305",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2013: the CEB report A/69/305 (Table 2, page 14) prints USD 476.6 million; the CEB data shown give USD 518.0 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 97477000,
+     "shown": 101529000.0,
+     "report": "A/73/460",
+     "table": "Table 2C",
+     "page": 45,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2013: the CEB report A/73/460 (Table 2C, page 45) prints USD 97.5 million; the CEB data shown give USD 101.5 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 379142000,
+     "shown": 416495000.0,
+     "report": "A/69/305",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary core (un-earmarked) contributions 2013: the CEB report A/69/305 (Table 2, page 14) prints USD 379.1 million; the CEB data shown give USD 416.5 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "WHO": [
+    {
+     "measure": "contributor_detail",
+     "printed": 1511560000,
+     "shown": 179744341.0,
+     "report": "A/69/305",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United States of America to WHO in 2013: the CEB report A/69/305 (Table 2A) gives USD 1,511.6 million; the CEB data shown give USD 179.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ]
+  },
+  "2014": {
+   "ITU": [
+    {
+     "measure": "assessed",
+     "printed": 128455000,
+     "shown": 111195154.2,
+     "report": "A/75/373",
+     "table": "Table 4",
+     "page": 52,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2014: the CEB report A/75/373 (Table 4, page 52) prints USD 128.5 million; the CEB data shown give USD 111.2 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "other_revenue",
+     "printed": 42127000,
+     "shown": 59387077.08,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Other revenue 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 42.1 million; the CEB data shown give USD 59.4 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "ITC": [
+    {
+     "measure": "other_revenue",
+     "printed": 1120000,
+     "shown": 1164000.0,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Other revenue 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 1.1 million; the CEB data shown give USD 1.2 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "total_expenses",
+     "printed": 101872000,
+     "shown": 88418000.0,
+     "report": "A/75/373",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2014: the CEB report A/75/373 (Table 3A, page 50) prints USD 101.9 million; the CEB data shown give USD 88.4 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 109574000,
+     "shown": 107250792.0,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 109.6 million; the CEB data shown give USD 107.3 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 52895000,
+     "shown": 50480793.0,
+     "report": "A/75/373",
+     "table": "Table 2C",
+     "page": 45,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2014: the CEB report A/75/373 (Table 2C, page 45) prints USD 52.9 million; the CEB data shown give USD 50.5 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 15048000,
+     "shown": 15094999.0,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary core (un-earmarked) contributions 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 15.0 million; the CEB data shown give USD 15.1 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UNU": [
+    {
+     "measure": "other_revenue",
+     "printed": 6355000,
+     "shown": 6187000.0,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Other revenue 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 6.4 million; the CEB data shown give USD 6.2 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "total_expenses",
+     "printed": 75686000,
+     "shown": 75608000.0,
+     "report": "A/75/373",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2014: the CEB report A/75/373 (Table 3A, page 50) prints USD 75.7 million; the CEB data shown give USD 75.6 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 64356000,
+     "shown": 71871390.0,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 64.4 million; the CEB data shown give USD 71.9 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 58001000,
+     "shown": 65684390.0,
+     "report": "A/75/373",
+     "table": "Table 2C",
+     "page": 45,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2014: the CEB report A/75/373 (Table 2C, page 45) prints USD 58.0 million; the CEB data shown give USD 65.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "IAEA": [
+    {
+     "measure": "total_expenses",
+     "printed": 578573000,
+     "shown": 580516029.0,
+     "report": "A/75/373",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2014: the CEB report A/75/373 (Table 3A, page 50) prints USD 578.6 million; the CEB data shown give USD 580.5 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UNHCR": [
+    {
+     "measure": "total_expenses",
+     "printed": 3360494000,
+     "shown": 3360740751.0,
+     "report": "A/75/373",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2014: the CEB report A/75/373 (Table 3A, page 50) prints USD 3,360.5 million; the CEB data shown give USD 3,360.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UNITAR": [
+    {
+     "measure": "total_expenses",
+     "printed": 24785000,
+     "shown": 23737000.0,
+     "report": "A/75/373",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2014: the CEB report A/75/373 (Table 3A, page 50) prints USD 24.8 million; the CEB data shown give USD 23.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UNRWA": [
+    {
+     "measure": "total_expenses",
+     "printed": 1301085000,
+     "shown": 1298494000.0,
+     "report": "A/75/373",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2014: the CEB report A/75/373 (Table 3A, page 50) prints USD 1,301.1 million; the CEB data shown give USD 1,298.5 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "IFAD": [
+    {
+     "measure": "total_revenue",
+     "printed": 446395000,
+     "shown": 382414000.0,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 446.4 million; the CEB data shown give USD 382.4 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 102125000,
+     "shown": 29691000.0,
+     "report": "A/75/373",
+     "table": "Table 2C",
+     "page": 45,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2014: the CEB report A/75/373 (Table 2C, page 45) prints USD 102.1 million; the CEB data shown give USD 29.7 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 344270000,
+     "shown": 352723000.0,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary core (un-earmarked) contributions 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 344.3 million; the CEB data shown give USD 352.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UNIDO": [
+    {
+     "measure": "total_revenue",
+     "printed": 270264000,
+     "shown": 271219065.24,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2014: the CEB report A/71/583 (Table 2, page 13) prints USD 270.3 million; the CEB data shown give USD 271.2 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 182495000,
+     "shown": 183450078.1,
+     "report": "A/75/373",
+     "table": "Table 2C",
+     "page": 45,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2014: the CEB report A/75/373 (Table 2C, page 45) prints USD 182.5 million; the CEB data shown give USD 183.5 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ]
+  },
+  "2015": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 27879716.86,
+     "report": "A/77/507",
+     "table": "Table 4",
+     "page": 54,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2015: the CEB report A/77/507 (Table 4, page 54) prints USD 0.0 million; the CEB data shown give USD 27.9 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 577592000,
+     "shown": 549712130.1,
+     "report": "A/71/583",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2015: the CEB report A/71/583 (Table 2, page 13) prints USD 577.6 million; the CEB data shown give USD 549.7 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "ILO": [
+    {
+     "measure": "total_expenses",
+     "printed": 659747000,
+     "shown": 658908917.0,
+     "report": "A/75/373",
+     "table": "Table 3A",
+     "page": 50,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2015: the CEB report A/75/373 (Table 3A, page 50) prints USD 659.7 million; the CEB data shown give USD 658.9 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ]
+  },
+  "2016": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 28598617.56,
+     "report": "A/77/507",
+     "table": "Table 4",
+     "page": 54,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2016: the CEB report A/77/507 (Table 4, page 54) prints USD 0.0 million; the CEB data shown give USD 28.6 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 608674000,
+     "shown": 580075536.4,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2016: the CEB report A/73/460 (Table 2, page 14) prints USD 608.7 million; the CEB data shown give USD 580.1 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "IFAD": [
+    {
+     "measure": "other_revenue",
+     "printed": 7444000,
+     "shown": 0.0,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Other revenue 2016: the CEB report A/73/460 (Table 2, page 13) prints USD 7.4 million; the CEB data shown give USD 0.0 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 101060000,
+     "shown": 108504000.0,
+     "report": "A/77/507",
+     "table": "Table 2C",
+     "page": 47,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary earmarked contributions 2016: the CEB report A/77/507 (Table 2C, page 47) prints USD 101.1 million; the CEB data shown give USD 108.5 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "UNICEF": [
+    {
+     "measure": "total_revenue",
+     "printed": 5191295000,
+     "shown": 4883697719.6,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2016: the CEB report A/73/460 (Table 2, page 13) prints USD 5,191.3 million; the CEB data shown give USD 4,883.7 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 3874255000,
+     "shown": 3571337357.0,
+     "report": "A/77/507",
+     "table": "Table 2C",
+     "page": 47,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2016: the CEB report A/77/507 (Table 2C, page 47) prints USD 3,874.3 million; the CEB data shown give USD 3,571.3 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 1190634000,
+     "shown": 1185963513.0,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary core (un-earmarked) contributions 2016: the CEB report A/73/460 (Table 2, page 13) prints USD 1,190.6 million; the CEB data shown give USD 1,186.0 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "contributor_detail",
+     "printed": 198998000,
+     "shown": 135927304.2,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Canada to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 199.0 million; the CEB data shown give USD 135.9 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "contributor_detail",
+     "printed": 383632000,
+     "shown": 214640582.3,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Germany to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 383.6 million; the CEB data shown give USD 214.6 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "contributor_detail",
+     "printed": 173010000,
+     "shown": 173108377.8,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Japan to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 173.0 million; the CEB data shown give USD 173.1 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "contributor_detail",
+     "printed": 83713000,
+     "shown": 99578810.96,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Netherlands to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 83.7 million; the CEB data shown give USD 99.6 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "contributor_detail",
+     "printed": 68715000,
+     "shown": 154106335.4,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Norway to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 68.7 million; the CEB data shown give USD 154.1 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "contributor_detail",
+     "printed": 580126000,
+     "shown": 350560512.99,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United Kingdom of Great Britain and Northern Ireland to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 580.1 million; the CEB data shown give USD 350.6 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    },
+    {
+     "measure": "contributor_detail",
+     "printed": 583358000,
+     "shown": 525882236.7,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United States of America to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 583.4 million; the CEB data shown give USD 525.9 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ],
+   "UN Women": [
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 141660000,
+     "shown": 140177012.0,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2016: the CEB report A/73/460 (Table 2, page 14) prints USD 141.7 million; the CEB data shown give USD 140.2 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ]
+  },
+  "2017": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 30429897.53,
+     "report": "A/79/494",
+     "table": "Table 4",
+     "page": 28,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2017: the CEB report A/79/494 (Table 4, page 28) prints USD 0.0 million; the CEB data shown give USD 30.4 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 624913000,
+     "shown": 594482972.5,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2017: the CEB report A/73/460 (Table 2, page 14) prints USD 624.9 million; the CEB data shown give USD 594.5 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "UN Secretariat": [
+    {
+     "measure": "total_expenses",
+     "printed": 5788872000,
+     "shown": 5790918528.0,
+     "report": "A/77/507",
+     "table": "Table 3A",
+     "page": 52,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total expenditure 2017: the CEB report A/77/507 (Table 3A, page 52) prints USD 5,788.9 million; the CEB data shown give USD 5,790.9 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 5480493000,
+     "shown": 5482667989.5,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total revenue 2017: the CEB report A/73/460 (Table 2, page 13) prints USD 5,480.5 million; the CEB data shown give USD 5,482.7 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 2279256000,
+     "shown": 2279527317.0,
+     "report": "A/77/507",
+     "table": "Table 2C",
+     "page": 47,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary earmarked contributions 2017: the CEB report A/77/507 (Table 2C, page 47) prints USD 2,279.3 million; the CEB data shown give USD 2,279.5 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 0,
+     "shown": 1903909.0,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary core (un-earmarked) contributions 2017: the CEB report A/73/460 (Table 2, page 13) prints USD 0.0 million; the CEB data shown give USD 1.9 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    }
+   ],
+   "UNRISD": [
+    {
+     "measure": "total_expenses",
+     "printed": 2046000,
+     "shown": null,
+     "report": "A/77/507",
+     "table": "Table 3A",
+     "page": 52,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total expenditure 2017: the CEB report A/77/507 (Table 3A, page 52) prints USD 2.0 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 2175000,
+     "shown": null,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total revenue 2017: the CEB report A/73/460 (Table 2, page 14) prints USD 2.2 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 271000,
+     "shown": null,
+     "report": "A/77/507",
+     "table": "Table 2C",
+     "page": 47,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary earmarked contributions 2017: the CEB report A/77/507 (Table 2C, page 47) prints USD 0.3 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 1904000,
+     "shown": null,
+     "report": "A/73/460",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary core (un-earmarked) contributions 2017: the CEB report A/73/460 (Table 2, page 14) prints USD 1.9 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    }
+   ]
+  },
+  "2018": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 28570582.93,
+     "report": "A/79/494",
+     "table": "Table 4",
+     "page": 28,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2018: the CEB report A/79/494 (Table 4, page 28) prints USD 0.0 million; the CEB data shown give USD 28.6 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 829884000,
+     "shown": 801313469.1,
+     "report": "A/75/373",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2018: the CEB report A/75/373 (Table 2, page 14) prints USD 829.9 million; the CEB data shown give USD 801.3 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "UN Secretariat": [
+    {
+     "measure": "total_expenses",
+     "printed": 6236300000,
+     "shown": 6238507587.54,
+     "report": "A/79/494",
+     "table": "Table 3A",
+     "page": 25,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total expenditure 2018: the CEB report A/79/494 (Table 3A, page 25) prints USD 6,236.3 million; the CEB data shown give USD 6,238.5 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 6024396000,
+     "shown": 6026818217.25,
+     "report": "A/75/373",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total revenue 2018: the CEB report A/75/373 (Table 2, page 13) prints USD 6,024.4 million; the CEB data shown give USD 6,026.8 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 2897671000,
+     "shown": 2898175374.05,
+     "report": "A/79/494",
+     "table": "Table 2C",
+     "page": 19,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary earmarked contributions 2018: the CEB report A/79/494 (Table 2C, page 19) prints USD 2,897.7 million; the CEB data shown give USD 2,898.2 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 0,
+     "shown": 1917919.0,
+     "report": "A/75/373",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary core (un-earmarked) contributions 2018: the CEB report A/75/373 (Table 2, page 13) prints USD 0.0 million; the CEB data shown give USD 1.9 million. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    }
+   ],
+   "UNRISD": [
+    {
+     "measure": "total_expenses",
+     "printed": 2207000,
+     "shown": null,
+     "report": "A/79/494",
+     "table": "Table 3A",
+     "page": 25,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total expenditure 2018: the CEB report A/79/494 (Table 3A, page 25) prints USD 2.2 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 2423000,
+     "shown": null,
+     "report": "A/75/373",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Total revenue 2018: the CEB report A/75/373 (Table 2, page 14) prints USD 2.4 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 505000,
+     "shown": null,
+     "report": "A/79/494",
+     "table": "Table 2C",
+     "page": 19,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary earmarked contributions 2018: the CEB report A/79/494 (Table 2C, page 19) prints USD 0.5 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 1918000,
+     "shown": null,
+     "report": "A/75/373",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:scope_UNRISD_in_UN",
+     "note": "Voluntary core (un-earmarked) contributions 2018: the CEB report A/75/373 (Table 2, page 14) prints USD 1.9 million; the CEB data shown give no figure. The CEB data include UNRISD in the UN Secretariat; the printed report shows UNRISD separately."
+    }
+   ]
+  },
+  "2019": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 29418040.19,
+     "report": "A/81/408",
+     "table": "Table 4",
+     "page": 27,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2019: the CEB report A/81/408 (Table 4, page 27) prints USD 0.0 million; the CEB data shown give USD 29.4 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 604504000,
+     "shown": 575086312.8,
+     "report": "A/75/373",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2019: the CEB report A/75/373 (Table 2, page 14) prints USD 604.5 million; the CEB data shown give USD 575.1 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "WFP": [
+    {
+     "measure": "other_revenue",
+     "printed": 250841000,
+     "shown": 272142625.6,
+     "report": "A/75/373",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Other revenue 2019: the CEB report A/75/373 (Table 2, page 14) prints USD 250.8 million; the CEB data shown give USD 272.1 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 7578507000,
+     "shown": 7557205336.81,
+     "report": "A/79/494",
+     "table": "Table 2C",
+     "page": 20,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary earmarked contributions 2019: the CEB report A/79/494 (Table 2C, page 20) prints USD 7,578.5 million; the CEB data shown give USD 7,557.2 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ]
+  },
+  "2021": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 30878862.0,
+     "report": "A/81/408",
+     "table": "Table 4",
+     "page": 27,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2021: the CEB report A/81/408 (Table 4, page 27) prints USD 0.0 million; the CEB data shown give USD 30.9 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 677426000,
+     "shown": 646546919.18,
+     "report": "A/77/507",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2021: the CEB report A/77/507 (Table 2, page 14) prints USD 677.4 million; the CEB data shown give USD 646.5 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "UNEP": [
+    {
+     "measure": "other_revenue",
+     "printed": 27076000,
+     "shown": 22943573.0,
+     "report": "A/77/507",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Other revenue 2021: the CEB report A/77/507 (Table 2, page 13) prints USD 27.1 million; the CEB data shown give USD 22.9 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 489509000,
+     "shown": 400027385.0,
+     "report": "A/81/408",
+     "table": "Table 2C",
+     "page": 18,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary earmarked contributions 2021: the CEB report A/81/408 (Table 2C, page 18) prints USD 489.5 million; the CEB data shown give USD 400.0 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": -5435000,
+     "shown": 88178933.0,
+     "report": "A/77/507",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2021: the CEB report A/77/507 (Table 2, page 13) prints USD -5.4 million; the CEB data shown give USD 88.2 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "UNFPA": [
+    {
+     "measure": "total_expenses",
+     "printed": 1323551000,
+     "shown": 1300677929.72,
+     "report": "A/81/408",
+     "table": "Table 3A",
+     "page": 24,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Total expenditure 2021: the CEB report A/81/408 (Table 3A, page 24) prints USD 1,323.6 million; the CEB data shown give USD 1,300.7 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ]
+  },
+  "2022": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 34666658.0,
+     "report": "A/81/408",
+     "table": "Table 4",
+     "page": 27,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2022: the CEB report A/81/408 (Table 4, page 27) prints USD 0.0 million; the CEB data shown give USD 34.7 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 734147000,
+     "shown": 699480498.0,
+     "report": "A/79/494",
+     "table": "Table 2",
+     "page": 15,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2022: the CEB report A/79/494 (Table 2, page 15) prints USD 734.1 million; the CEB data shown give USD 699.5 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ],
+   "UNFPA": [
+    {
+     "measure": "other_revenue",
+     "printed": 91488000,
+     "shown": 111696960.0,
+     "report": "A/79/494",
+     "table": "Table 2",
+     "page": 15,
+     "class": "raw_ne_print:value",
+     "note": "Other revenue 2022: the CEB report A/79/494 (Table 2, page 15) prints USD 91.5 million; the CEB data shown give USD 111.7 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 1751108000,
+     "shown": 1613462210.0,
+     "report": "A/79/494",
+     "table": "Table 2",
+     "page": 15,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2022: the CEB report A/79/494 (Table 2, page 15) prints USD 1,751.1 million; the CEB data shown give USD 1,613.5 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 1177630000,
+     "shown": 1110846857.0,
+     "report": "A/81/408",
+     "table": "Table 2C",
+     "page": 18,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2022: the CEB report A/81/408 (Table 2C, page 18) prints USD 1,177.6 million; the CEB data shown give USD 1,110.8 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 481990000,
+     "shown": 390918393.0,
+     "report": "A/79/494",
+     "table": "Table 2",
+     "page": 15,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary core (un-earmarked) contributions 2022: the CEB report A/79/494 (Table 2, page 15) prints USD 482.0 million; the CEB data shown give USD 390.9 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ]
+  },
+  "2023": {
+   "UNRWA": [
+    {
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 38091907.62,
+     "report": "A/81/408",
+     "table": "Table 4",
+     "page": 27,
+     "class": "raw_ne_print:category_split",
+     "note": "Assessed contributions 2023: the CEB report A/81/408 (Table 4, page 27) prints USD 0.0 million; the CEB data shown give USD 38.1 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 755648000,
+     "shown": 717555817.4,
+     "report": "A/79/494",
+     "table": "Table 2",
+     "page": 15,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2023: the CEB report A/79/494 (Table 2, page 15) prints USD 755.6 million; the CEB data shown give USD 717.6 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ]
+  },
+  "2025": {
+   "IARC": [
+    {
+     "measure": "other_revenue",
+     "printed": 5991000,
+     "shown": 5999044.71,
+     "report": "A/81/408",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Other revenue 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 6.0 million; the CEB data shown give USD 6.0 million. The two CEB sources differ. The site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 29390000,
+     "shown": 29381192.94,
+     "report": "A/81/408",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 29.4 million; the CEB data shown give USD 29.4 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "UN Secretariat": [
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 2438833000,
+     "shown": 1489645922.2,
+     "report": "A/81/408",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary earmarked contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 2,438.8 million; the CEB data shown give USD 1,489.6 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    },
+    {
+     "measure": "voluntary_unearmarked",
+     "printed": 227016000,
+     "shown": 1176204116.81,
+     "report": "A/81/408",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:category_split",
+     "note": "Voluntary core (un-earmarked) contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 227.0 million; the CEB data shown give USD 1,176.2 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+    }
+   ]
+  },
+  "2020": {
+   "UNV": [
+    {
+     "measure": "total_revenue",
+     "printed": 43660000,
+     "shown": 43689498.8,
+     "report": "A/77/507",
+     "table": "Table 2",
+     "page": 14,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2020: the CEB report A/77/507 (Table 2, page 14) prints USD 43.7 million; the CEB data shown give USD 43.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ],
+   "Peacekeeping Operations": [
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 341857000,
+     "shown": 324277578.27,
+     "report": "A/81/408",
+     "table": "Table 2C",
+     "page": 18,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Voluntary earmarked contributions 2020: the CEB report A/81/408 (Table 2C, page 18) prints USD 341.9 million; the CEB data shown give USD 324.3 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ],
+   "UN Secretariat": [
+    {
+     "measure": "voluntary_earmarked",
+     "printed": 2708093000,
+     "shown": 2726514181.5,
+     "report": "A/81/408",
+     "table": "Table 2C",
+     "page": 18,
+     "class": "raw_ne_print:restatement_not_applied",
+     "note": "Voluntary earmarked contributions 2020: the CEB report A/81/408 (Table 2C, page 18) prints USD 2,708.1 million; the CEB data shown give USD 2,726.5 million. The printed figure is a later restatement. The CEB data keep the earlier figure."
+    }
+   ]
+  },
+  "2024": {
+   "UNFPA": [
+    {
+     "measure": "contributor_detail",
+     "printed": 118347077,
+     "shown": 195926198.7,
+     "report": "CEB T2A xlsx",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United States of America to UNFPA in 2024: CEB's Table 2A data gives USD 118.3 million; the CEB data shown give USD 195.9 million. The CEB financing-instrument data give a lower amount, and a balance of USD -77.6 million under “Government (not itemized)” offsets the difference. The site shows the CEB government data."
+    }
+   ]
+  }
+ },
+ "contributors": {
+  "2013": {
+   "United States of America": [
+    {
+     "contributor": "United States of America",
+     "organization": "WHO",
+     "printed": 1511560000,
+     "shown": 179744341.0,
+     "report": "A/69/305",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United States of America to WHO in 2013: the CEB report A/69/305 (Table 2A) gives USD 1,511.6 million; the CEB data shown give USD 179.7 million. The two CEB sources differ. The site shows the CEB data."
+    }
+   ]
+  },
+  "2016": {
+   "Canada": [
+    {
+     "contributor": "Canada",
+     "organization": "UNICEF",
+     "printed": 198998000,
+     "shown": 135927304.2,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Canada to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 199.0 million; the CEB data shown give USD 135.9 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ],
+   "Germany": [
+    {
+     "contributor": "Germany",
+     "organization": "UNICEF",
+     "printed": 383632000,
+     "shown": 214640582.3,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Germany to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 383.6 million; the CEB data shown give USD 214.6 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ],
+   "Japan": [
+    {
+     "contributor": "Japan",
+     "organization": "UNICEF",
+     "printed": 173010000,
+     "shown": 173108377.8,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Japan to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 173.0 million; the CEB data shown give USD 173.1 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ],
+   "Netherlands": [
+    {
+     "contributor": "Netherlands",
+     "organization": "UNICEF",
+     "printed": 83713000,
+     "shown": 99578810.96,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Netherlands to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 83.7 million; the CEB data shown give USD 99.6 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ],
+   "Norway": [
+    {
+     "contributor": "Norway",
+     "organization": "UNICEF",
+     "printed": 68715000,
+     "shown": 154106335.4,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from Norway to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 68.7 million; the CEB data shown give USD 154.1 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ],
+   "United Kingdom of Great Britain and Northern Ireland": [
+    {
+     "contributor": "United Kingdom of Great Britain and Northern Ireland",
+     "organization": "UNICEF",
+     "printed": 580126000,
+     "shown": 350560512.99,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United Kingdom of Great Britain and Northern Ireland to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 580.1 million; the CEB data shown give USD 350.6 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ],
+   "United States of America": [
+    {
+     "contributor": "United States of America",
+     "organization": "UNICEF",
+     "printed": 583358000,
+     "shown": 525882236.7,
+     "report": "A/73/460",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United States of America to UNICEF in 2016: the CEB report A/73/460 (Table 2A) gives USD 583.4 million; the CEB data shown give USD 525.9 million. UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement."
+    }
+   ]
+  },
+  "2024": {
+   "United States of America": [
+    {
+     "contributor": "United States of America",
+     "organization": "UNFPA",
+     "printed": 118347077,
+     "shown": 195926198.7,
+     "report": "CEB T2A xlsx",
+     "class": "raw_ne_print:value",
+     "note": "Voluntary earmarked contributions from United States of America to UNFPA in 2024: CEB's Table 2A data gives USD 118.3 million; the CEB data shown give USD 195.9 million. The CEB financing-instrument data give a lower amount, and a balance of USD -77.6 million under “Government (not itemized)” offsets the difference. The site shows the CEB government data."
+    }
+   ]
+  }
+ }
+}
