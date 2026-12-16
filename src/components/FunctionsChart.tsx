@@ -204,7 +204,8 @@ export function FunctionSidebar({
   const maximum = Math.max(1, ...entities.map((item) => Math.abs(item.amount)));
   const trends = data.data.map((item) => ({
     year: String(item.year),
-    [functionKey]: item.functions[functionKey] ?? 0,
+    // An organization-year without this function stays a gap, not 0.
+    [functionKey]: item.functions[functionKey] ?? null,
   }));
   return (
     <DetailDrawer
@@ -239,7 +240,11 @@ export function FunctionSidebar({
           {row && (
             <FinancialPanelTotalRow
               label="Total expenditure"
-              value={formatBudget(row.functions[functionKey] ?? 0)}
+              value={
+                row.functions[functionKey] == null
+                  ? "Not reported"
+                  : formatBudget(row.functions[functionKey])
+              }
             />
           )}
           {row && (

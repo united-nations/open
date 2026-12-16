@@ -18,6 +18,7 @@ import { useTrendYearSelect } from "./charts/useTrendYearSelect";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 
 import * as React from "react";
+import { loadStaticData } from "@/lib/data";
 import {
   LineChart,
   Line,
@@ -70,6 +71,7 @@ interface EntityTrendsData {
 export function EntityTrendsChart() {
   const [data, setData] = React.useState<EntityTrendsData | null>(null);
   const [loading, setLoading] = React.useState(true);
+  const [loadError, setLoadError] = React.useState(false);
 
   const [showRevenue, setShowRevenue] = React.useState(true);
   const [showExpenses, setShowExpenses] = React.useState(true);
@@ -130,18 +132,13 @@ export function EntityTrendsChart() {
 
   // Load data on mount
   React.useEffect(() => {
-    async function loadData() {
-      try {
-        const response = await fetch("/data/entity-trends.json");
-        const json = await response.json();
-        setData(json);
-      } catch (error) {
+    loadStaticData<EntityTrendsData>("entity-trends.json")
+      .then(setData)
+      .catch((error: unknown) => {
         console.error("Failed to load entity trends:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadData();
+        setLoadError(true);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   // Set default selection to top 4 system groups by expenses (once data loads)
@@ -387,6 +384,13 @@ export function EntityTrendsChart() {
               <div className="flex h-full items-center justify-center text-gray-500">
                 Loading trends...
               </div>
+            ) : loadError ? (
+              <div
+                className="flex h-full items-center justify-center text-red-700"
+                role="alert"
+              >
+                Trend data could not be loaded.
+              </div>
             ) : !showRevenue && !showExpenses ? (
               <div
                 className="flex h-full items-center justify-center text-gray-500"
@@ -512,6 +516,13 @@ export function EntityTrendsChart() {
             {loading ? (
               <div className="flex h-full items-center justify-center text-gray-500">
                 Loading trends...
+              </div>
+            ) : loadError ? (
+              <div
+                className="flex h-full items-center justify-center text-red-700"
+                role="alert"
+              >
+                Trend data could not be loaded.
               </div>
             ) : compareSelected.size === 0 ? (
               <div className="flex h-full items-center justify-center text-gray-500 max-sm:py-6">
