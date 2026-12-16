@@ -7,7 +7,7 @@ charts: [secretariat-overview, trust-fund-contributors]
 aliases: [double counting, transfers between funds, United Nations General Fund, consolidation]
 short: "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again when the trust fund spends it."
 sources:
-  - { label: "Schedules of individual trust funds, 2025, schedule 6.22.1 (Special Purpose Trust Fund for the Reinvigorated Resident Coordinator System)", url: "https://www.un.org/en/ga/fifth/" }
+  - { label: "United Nations financial statements for the year ended 31 December 2025, schedule 6.22.1 (Special Purpose Trust Fund for the Reinvigorated Resident Coordinator System)", url: "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf", page: 410 }
 owner: open-data
 last_checked: 2026-12-16
 status: current
