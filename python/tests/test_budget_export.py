@@ -88,5 +88,47 @@ class SubtractionRemainderTest(unittest.TestCase):
         self.assertEqual(resolve(node, "regular_budget", "approved"), 2000)
 
 
+class PruneUnpricedNodesTest(unittest.TestCase):
+    """B-04: an RB-only stage keeps no node without a value."""
+
+    def payload(self):
+        def node(node_id, parent, values, tier="detail"):
+            return {"id": node_id, "parentId": parent, "tier": tier,
+                    "label": node_id, "values": values}
+        return {
+            "meta": {"measure": "approved", "label": "fixture"},
+            "nodes": [
+                node("whole", None, {"regular_budget": 10}, "whole"),
+                node("unit", "whole", {"regular_budget": 10}, "budget_unit"),
+                node("unit~priced", "unit", {"regular_budget": 10}),
+                node("unit~printed-zero", "unit", {"regular_budget": 0}),
+                node("unit~xb-only", "unit", {}),
+                node("unit~xb-only~child", "unit~xb-only", {}),
+                node("unit~empty-wrapper", "unit", {}),
+                node("unit~empty-wrapper~priced", "unit~empty-wrapper", {"regular_budget": 1}),
+            ],
+        }
+
+    def test_prunes_empty_branches_and_lists_them(self):
+        payload = self.payload()
+        EXPORTER.prune_unpriced_nodes(payload)
+        kept = [node["id"] for node in payload["nodes"]]
+        self.assertNotIn("unit~xb-only", kept)
+        self.assertNotIn("unit~xb-only~child", kept)
+        self.assertIn("unit~printed-zero", kept)
+        self.assertIn("unit~empty-wrapper", kept)
+        self.assertEqual(
+            [item["id"] for item in payload["meta"]["prunedNodes"]],
+            ["unit~xb-only", "unit~xb-only~child"],
+        )
+        self.assertEqual(payload["meta"]["metricCoverage"]["budgetUnits"], 1)
+
+    def test_refuses_expenditure(self):
+        payload = self.payload()
+        payload["meta"]["measure"] = "expenditure"
+        with self.assertRaises(AssertionError):
+            EXPORTER.prune_unpriced_nodes(payload)
+
+
 if __name__ == "__main__":
     unittest.main()

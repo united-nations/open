@@ -23,7 +23,7 @@
     "metricCoverage": {
       "budgetUnits": 83,
       "byMetric": {
-        "approved": 82
+        "approved": 83
       }
     },
     "fundingSources": [
@@ -81,7 +81,64 @@
     "sourceNote": "2026 approved regular budget, reported in PPB 2027 (A/81/6), published in 2026.",
     "sourceEdition": 2027,
     "sourcePublicationYear": 2026,
-    "sourceDocument": "A/81/6"
+    "sourceDocument": "A/81/6",
+    "prunedNodes": [
+      {
+        "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
+        "parentId": "section-26~section-wide-allocations",
+        "label": "Executive direction and management/Programme of work/ Programme support"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~policy-and-analysis",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
+        "label": "Policy and analysis"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
+        "label": "Coordination of humanitarian action and emergency responsea"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~emergency-support-services",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
+        "label": "Emergency support services"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~humanitarian-emergency-information-and-advocacy",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
+        "label": "Humanitarian emergency information and advocacy"
+      },
+      {
+        "id": "section-4~section-wide-allocations~multilateral-negotiations-and-deliberations-on-disarmament-a",
+        "parentId": "section-4~section-wide-allocations",
+        "label": "Multilateral negotiations and deliberations on disarmament and arms limitation"
+      },
+      {
+        "id": "section-4~section-wide-allocations~weapons-of-mass-destruction",
+        "parentId": "section-4~section-wide-allocations",
+        "label": "Weapons of mass destruction"
+      },
+      {
+        "id": "section-4~section-wide-allocations~conventional-arms",
+        "parentId": "section-4~section-wide-allocations",
+        "label": "Conventional arms"
+      },
+      {
+        "id": "section-4~section-wide-allocations~regional-disarmament-capacity-building-and-outreach-formerly",
+        "parentId": "section-4~section-wide-allocations",
+        "label": "Regional disarmament, capacity-building and outreach (formerly Information and outreach)"
+      },
+      {
+        "id": "section-4~section-wide-allocations~regional-disarmament-to-be-discontinued-in-2027",
+        "parentId": "section-4~section-wide-allocations",
+        "label": "Regional disarmament (to be discontinued in 2027)"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~programme-of-work~technology-innovation-connectivity-and-infrastructure",
+        "parentId": "section-18~economic-commission-for-africa~programme-of-work",
+        "label": "Technology, innovation, connectivity and infrastructure"
+      }
+    ]
   },
   "nodes": [
     {
@@ -614,25 +671,6 @@
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
-      }
-    },
-    {
-      "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
-      "parentId": "section-26~section-wide-allocations",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Executive direction and management/Programme of work/ Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -1612,25 +1650,6 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~policy-and-analysis",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "1",
-      "label": "Policy and analysis",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
       "tier": "detail",
@@ -1866,63 +1885,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1845200
-      }
-    },
-    {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~coordination-of-humanitarian-action-and-emergency-responsea",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~emergency-support-services",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Emergency support services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~humanitarian-emergency-information-and-advocacy",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Humanitarian emergency information and advocacy",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -12802,25 +12764,6 @@
       }
     },
     {
-      "id": "section-4~section-wide-allocations~multilateral-negotiations-and-deliberations-on-disarmament-a",
-      "parentId": "section-4~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "1",
-      "label": "Multilateral negotiations and deliberations on disarmament and arms limitation",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-4~section-wide-allocations~programme-of-work",
       "parentId": "section-4~section-wide-allocations",
       "tier": "detail",
@@ -13102,82 +13045,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 3122600
-      }
-    },
-    {
-      "id": "section-4~section-wide-allocations~weapons-of-mass-destruction",
-      "parentId": "section-4~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Weapons of mass destruction",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-4~section-wide-allocations~conventional-arms",
-      "parentId": "section-4~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Conventional arms",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-4~section-wide-allocations~regional-disarmament-capacity-building-and-outreach-formerly",
-      "parentId": "section-4~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Regional disarmament, capacity-building and outreach (formerly Information and outreach)",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-4~section-wide-allocations~regional-disarmament-to-be-discontinued-in-2027",
-      "parentId": "section-4~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "5",
-      "label": "Regional disarmament (to be discontinued in 2027)",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -21742,25 +21609,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 3204800
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~technology-innovation-connectivity-and-infrastructure",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Technology, innovation, connectivity and infrastructure",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {

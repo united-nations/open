@@ -81,7 +81,54 @@
     "sourceNote": "2022 approved regular budget, reported in PPB 2023 (A/77/6), published in 2022.",
     "sourceEdition": 2023,
     "sourcePublicationYear": 2022,
-    "sourceDocument": "A/77/6"
+    "sourceDocument": "A/77/6",
+    "prunedNodes": [
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Planning and coordination of conference services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Documentation services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Meetings and publishing services"
+      },
+      {
+        "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~executive-management-and-direction",
+        "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+        "label": "Executive management and direction"
+      },
+      {
+        "id": "section-27~section-wide-allocations~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
+        "parentId": "section-27~section-wide-allocations~executive-direction-and-management",
+        "label": "Extrabudgetary lower-level breakdown not published"
+      },
+      {
+        "id": "section-27~section-wide-allocations~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
+        "parentId": "section-27~section-wide-allocations~programme-of-work",
+        "label": "Coordination of humanitarian action and emergency responsea"
+      },
+      {
+        "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-old-secretariat-of-the-headquarters-committee-on",
+        "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+        "label": "Component 3 (old): Secretariat of the Headquarters Committee on Contracts and the Headquarters Property Survey Board"
+      },
+      {
+        "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-4-old-management-evaluation-component-for-the-admi",
+        "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+        "label": "Component 4 (old): Management evaluation component for the administration of justice"
+      },
+      {
+        "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-new-management-advisory-services",
+        "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+        "label": "Component 3 (new): Management advisory services"
+      }
+    ]
   },
   "nodes": [
     {
@@ -5975,63 +6022,6 @@
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Planning and coordination of conference services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Documentation services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Meetings and publishing services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -25014,25 +25004,6 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~executive-management-and-direction",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
-      "tier": "detail",
-      "kind": "component",
-      "code": "B",
-      "label": "Executive management and direction",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-24~committee-on-missing-persons-in-cyprus",
       "parentId": "section-24",
       "tier": "budget_unit",
@@ -25850,25 +25821,6 @@
       }
     },
     {
-      "id": "section-27~section-wide-allocations~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
-      "parentId": "section-27~section-wide-allocations~executive-direction-and-management",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Extrabudgetary lower-level breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-27~section-wide-allocations~programme-of-work",
       "parentId": "section-27~section-wide-allocations",
       "tier": "detail",
@@ -25966,25 +25918,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 653500
-      }
-    },
-    {
-      "id": "section-27~section-wide-allocations~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-      "parentId": "section-27~section-wide-allocations~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -28379,63 +28312,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2826300
-      }
-    },
-    {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-old-secretariat-of-the-headquarters-committee-on",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
-      "tier": "detail",
-      "kind": "component",
-      "code": null,
-      "label": "Component 3 (old): Secretariat of the Headquarters Committee on Contracts and the Headquarters Property Survey Board",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-4-old-management-evaluation-component-for-the-admi",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
-      "tier": "detail",
-      "kind": "component",
-      "code": null,
-      "label": "Component 4 (old): Management evaluation component for the administration of justice",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-new-management-advisory-services",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
-      "tier": "detail",
-      "kind": "component",
-      "code": null,
-      "label": "Component 3 (new): Management advisory services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {

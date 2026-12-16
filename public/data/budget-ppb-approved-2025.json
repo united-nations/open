@@ -81,7 +81,39 @@
     "sourceNote": "2025 approved regular budget, reported in PPB 2026 (A/80/6), published in 2025.",
     "sourceEdition": 2026,
     "sourcePublicationYear": 2025,
-    "sourceDocument": "A/80/6"
+    "sourceDocument": "A/80/6",
+    "prunedNodes": [
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Planning and coordination of conference services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Documentation services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Meetings and publishing services"
+      },
+      {
+        "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
+        "parentId": "section-26~section-wide-allocations",
+        "label": "Executive direction and management/ Programme of work/Programme support"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
+        "label": "Executive direction and management"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
+        "label": "Coordination of humanitarian action and emergency responsea"
+      }
+    ]
   },
   "nodes": [
     {
@@ -6452,63 +6484,6 @@
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Planning and coordination of conference services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Documentation services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Meetings and publishing services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -26190,25 +26165,6 @@
       }
     },
     {
-      "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
-      "parentId": "section-26~section-wide-allocations",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Executive direction and management/ Programme of work/Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-support",
       "parentId": "section-26~section-wide-allocations",
       "tier": "detail",
@@ -26391,25 +26347,6 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
-      "tier": "detail",
-      "kind": "component",
-      "code": "A",
-      "label": "Executive direction and management",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-managementa",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
       "tier": "detail",
@@ -26553,25 +26490,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 717500
-      }
-    },
-    {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {

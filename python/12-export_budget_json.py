@@ -1294,6 +1294,48 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
     return result
 
 
+def prune_unpriced_nodes(payload: dict) -> None:
+    """Remove nodes with no value for an approved or proposed stage.
+
+    These stages carry the regular budget only. The expenditure tree also holds
+    rows that print only other assessed or extrabudgetary amounts (for example
+    the extrabudgetary subprogramme rows of Sect. 4 and Sect. 27). With no
+    regular-budget value they would show as $0. A node goes when it has no
+    value and no descendant with a value; `meta.prunedNodes` lists each one.
+    A printed zero is a value and stays.
+    """
+    metric = payload["meta"]["measure"]
+    assert metric in ("approved", "proposed"), f"no pruning for the {metric} stage"
+    nodes = payload["nodes"]
+    children: dict[str, list[dict]] = {}
+    for node in nodes:
+        children.setdefault(node["parentId"], []).append(node)
+    keep: dict[str, bool] = {}
+
+    def has_value(node: dict) -> bool:
+        if node["id"] not in keep:
+            own = bool(node.get("values"))
+            below = [has_value(child) for child in children.get(node["id"], [])]
+            keep[node["id"]] = own or any(below)
+        return keep[node["id"]]
+
+    for node in nodes:
+        has_value(node)
+    pruned = [node for node in nodes if not keep[node["id"]]]
+    root = next(node for node in nodes if node["parentId"] is None)
+    assert keep[root["id"]], f"{payload['meta']['label']}: no value at all"
+    payload["nodes"] = [node for node in nodes if keep[node["id"]]]
+    payload["meta"]["prunedNodes"] = [
+        {"id": node["id"], "parentId": node["parentId"], "label": node["label"]}
+        for node in pruned
+    ]
+    units = [node for node in payload["nodes"] if node["tier"] == "budget_unit"]
+    payload["meta"]["metricCoverage"] = {
+        "budgetUnits": len(units),
+        "byMetric": {metric: sum(bool(node["values"]) for node in units)},
+    }
+
+
 # --------------------------------------------------------------------------
 # Peacekeeping (PKO)
 # --------------------------------------------------------------------------
@@ -1609,6 +1651,8 @@ def export(*, pdf_page_index: bool = True) -> None:
         for metric in ("proposed", "approved", "expenditure"):
             annual = annual_metric_payload(payload, metric)
             apply_annual_exceptions(annual, metric, financial, citation_source)
+            if metric != "expenditure":
+                prune_unpriced_nodes(annual)
             inherit_metric_sources(annual["nodes"])
             if edition >= 2021:
                 add_chf_layout(annual, financial, citation_source)

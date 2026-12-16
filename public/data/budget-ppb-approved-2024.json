@@ -81,7 +81,79 @@
     "sourceNote": "2024 approved regular budget, reported in PPB 2025 (A/79/6), published in 2024.",
     "sourceEdition": 2025,
     "sourcePublicationYear": 2024,
-    "sourceDocument": "A/79/6"
+    "sourceDocument": "A/79/6",
+    "prunedNodes": [
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Planning and coordination of conference services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Documentation services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Meetings and publishing services"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-support-officeb",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
+        "label": "Peacebuilding Support Officeb"
+      },
+      {
+        "id": "section-14~section-wide-allocations~office-of-the-executive-director",
+        "parentId": "section-14~section-wide-allocations",
+        "label": "Office of the Executive Director"
+      },
+      {
+        "id": "section-14~section-wide-allocations~united-nations-scientific-committee-on-the-effects-of-atomic",
+        "parentId": "section-14~section-wide-allocations",
+        "label": "United Nations Scientific Committee on the Effects of Atomic Radiation"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~a-subregional-activities-in-north-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(a) Subregional activities in North Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~b-subregional-activities-in-west-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(b) Subregional activities in West Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~c-subregional-activities-in-central-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(c) Subregional activities in Central Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~d-subregional-activities-in-east-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(d) Subregional activities in East Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~e-subregional-activities-in-southern-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(e) Subregional activities in Southern Africa"
+      },
+      {
+        "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
+        "parentId": "section-26~section-wide-allocations",
+        "label": "Executive direction and management/Programme of work/Programme support"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
+        "label": "Extrabudgetary lower-level breakdown not published"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
+        "label": "Coordination of humanitarian action and emergency responsea"
+      }
+    ]
   },
   "nodes": [
     {
@@ -6237,63 +6309,6 @@
       }
     },
     {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Planning and coordination of conference services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Documentation services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Meetings and publishing services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-2~section-wide-allocations~conference-management-vienna~regular-budget-lower-level-breakdown-not-published",
       "parentId": "section-2~section-wide-allocations~conference-management-vienna",
       "tier": "detail",
@@ -7624,25 +7639,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 3130800
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-support-officeb",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "6",
-      "label": "Peacebuilding Support Officeb",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -16612,25 +16608,6 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~office-of-the-executive-director",
-      "parentId": "section-14~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "1",
-      "label": "Office of the Executive Director",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-14~section-wide-allocations~executive-direction-and-management",
       "parentId": "section-14~section-wide-allocations",
       "tier": "detail",
@@ -16774,25 +16751,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1022400
-      }
-    },
-    {
-      "id": "section-14~section-wide-allocations~united-nations-scientific-committee-on-the-effects-of-atomic",
-      "parentId": "section-14~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "United Nations Scientific Committee on the Effects of Atomic Radiation",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -20309,101 +20267,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 3357600
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~a-subregional-activities-in-north-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "a",
-      "label": "(a) Subregional activities in North Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~b-subregional-activities-in-west-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "b",
-      "label": "(b) Subregional activities in West Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~c-subregional-activities-in-central-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "c",
-      "label": "(c) Subregional activities in Central Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~d-subregional-activities-in-east-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "d",
-      "label": "(d) Subregional activities in East Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~e-subregional-activities-in-southern-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "e",
-      "label": "(e) Subregional activities in Southern Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -25631,25 +25494,6 @@
       }
     },
     {
-      "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
-      "parentId": "section-26~section-wide-allocations",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Executive direction and management/Programme of work/Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-support",
       "parentId": "section-26~section-wide-allocations",
       "tier": "detail",
@@ -26024,25 +25868,6 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Extrabudgetary lower-level breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
       "tier": "detail",
@@ -26140,25 +25965,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 696300
-      }
-    },
-    {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {

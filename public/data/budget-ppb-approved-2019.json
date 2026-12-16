@@ -21,7 +21,7 @@
       }
     },
     "metricCoverage": {
-      "budgetUnits": 45,
+      "budgetUnits": 42,
       "byMetric": {
         "approved": 42
       }
@@ -48,7 +48,24 @@
     "sourceNote": "2019 approved regular budget, reported in PPB 2020 (A/74/6), published in 2019.",
     "sourceEdition": 2020,
     "sourcePublicationYear": 2019,
-    "sourceDocument": "A/74/6"
+    "sourceDocument": "A/74/6",
+    "prunedNodes": [
+      {
+        "id": "section-4~lower-level-allocation-not-itemized",
+        "parentId": "section-4",
+        "label": "Lower-level allocation not itemized"
+      },
+      {
+        "id": "section-20~lower-level-allocation-not-itemized",
+        "parentId": "section-20",
+        "label": "Lower-level allocation not itemized"
+      },
+      {
+        "id": "section-17~lower-level-allocation-not-itemized",
+        "parentId": "section-17",
+        "label": "Lower-level allocation not itemized"
+      }
+    ]
   },
   "nodes": [
     {
@@ -4688,28 +4705,6 @@
       }
     },
     {
-      "id": "section-4~lower-level-allocation-not-itemized",
-      "parentId": "section-4",
-      "tier": "budget_unit",
-      "kind": "allocation",
-      "code": null,
-      "label": "Lower-level allocation not itemized",
-      "amount": 0,
-      "basis": "derived",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "unitType": "unassigned",
-      "role": "coverage_remainder",
-      "isRemainder": true,
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-5",
       "parentId": "part-II",
       "tier": "section",
@@ -7386,28 +7381,6 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "approved": 2926000
-      }
-    },
-    {
-      "id": "section-20~lower-level-allocation-not-itemized",
-      "parentId": "section-20",
-      "tier": "budget_unit",
-      "kind": "allocation",
-      "code": null,
-      "label": "Lower-level allocation not itemized",
-      "amount": 0,
-      "basis": "derived",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "unitType": "unassigned",
-      "role": "coverage_remainder",
-      "isRemainder": true,
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -10656,28 +10629,6 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "approved": 101300
-      }
-    },
-    {
-      "id": "section-17~lower-level-allocation-not-itemized",
-      "parentId": "section-17",
-      "tier": "budget_unit",
-      "kind": "allocation",
-      "code": null,
-      "label": "Lower-level allocation not itemized",
-      "amount": 0,
-      "basis": "derived",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "unitType": "unassigned",
-      "role": "coverage_remainder",
-      "isRemainder": true,
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {

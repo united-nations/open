@@ -879,6 +879,8 @@ export interface BudgetMeta {
   /** Source-evidenced organization lookup for every displayed PPB edition. */
   entityDimension?: BudgetEntityDimension | null;
   omitted?: BudgetOmission[];
+  /** PPB approved/proposed only: expenditure-tree nodes with no value for this stage, left out of the file. */
+  prunedNodes?: Array<{ id: string; parentId: string | null; label: string }>;
   verification?: Record<string, string>;
   source: { repo: string; release: string; url: string };
 }

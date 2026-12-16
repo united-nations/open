@@ -81,7 +81,79 @@
     "sourceNote": "2023 approved regular budget, reported in PPB 2024 (A/78/6), published in 2023.",
     "sourceEdition": 2024,
     "sourcePublicationYear": 2023,
-    "sourceDocument": "A/78/6"
+    "sourceDocument": "A/78/6",
+    "prunedNodes": [
+      {
+        "id": "section-30~section-wide-allocations~programme-of-work",
+        "parentId": "section-30~section-wide-allocations",
+        "label": "Programme of work"
+      },
+      {
+        "id": "section-30~section-wide-allocations~programme-of-work~internal-audit",
+        "parentId": "section-30~section-wide-allocations~programme-of-work",
+        "label": "Internal audit"
+      },
+      {
+        "id": "section-30~section-wide-allocations~programme-of-work~inspection-and-evaluation",
+        "parentId": "section-30~section-wide-allocations~programme-of-work",
+        "label": "Inspection and evaluation"
+      },
+      {
+        "id": "section-30~section-wide-allocations~programme-of-work~investigations",
+        "parentId": "section-30~section-wide-allocations~programme-of-work",
+        "label": "Investigations"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Planning and coordination of conference services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Documentation services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Meetings and publishing services"
+      },
+      {
+        "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
+        "parentId": "section-26~section-wide-allocations",
+        "label": "Executive direction and management/Programme of work/Programme support"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
+        "label": "Extrabudgetary lower-level breakdown not published"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
+        "label": "Coordination of humanitarian action and emergency responsea"
+      },
+      {
+        "id": "section-29D~section-wide-allocations~programme-planning-finance-and-budget",
+        "parentId": "section-29D~section-wide-allocations",
+        "label": "Programme planning, finance and budget"
+      },
+      {
+        "id": "section-29D~section-wide-allocations~human-resources-management",
+        "parentId": "section-29D~section-wide-allocations",
+        "label": "Human resources management"
+      },
+      {
+        "id": "section-29D~section-wide-allocations~support-services",
+        "parentId": "section-29D~section-wide-allocations",
+        "label": "Support services"
+      },
+      {
+        "id": "section-29D~section-wide-allocations~information-and-communications-technology",
+        "parentId": "section-29D~section-wide-allocations",
+        "label": "Information and communications technology"
+      }
+    ]
   },
   "nodes": [
     {
@@ -2468,90 +2540,6 @@
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
-      }
-    },
-    {
-      "id": "section-30~section-wide-allocations~programme-of-work",
-      "parentId": "section-30~section-wide-allocations",
-      "tier": "detail",
-      "kind": "component",
-      "code": "B",
-      "label": "Programme of work",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "incomplete",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 0,
-          "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
-        }
-      }
-    },
-    {
-      "id": "section-30~section-wide-allocations~programme-of-work~internal-audit",
-      "parentId": "section-30~section-wide-allocations~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "1",
-      "label": "Internal audit",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-30~section-wide-allocations~programme-of-work~inspection-and-evaluation",
-      "parentId": "section-30~section-wide-allocations~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Inspection and evaluation",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-30~section-wide-allocations~programme-of-work~investigations",
-      "parentId": "section-30~section-wide-allocations~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Investigations",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -6274,63 +6262,6 @@
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Planning and coordination of conference services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Documentation services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Meetings and publishing services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -25714,25 +25645,6 @@
       }
     },
     {
-      "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
-      "parentId": "section-26~section-wide-allocations",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Executive direction and management/Programme of work/Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-support",
       "parentId": "section-26~section-wide-allocations",
       "tier": "detail",
@@ -26107,25 +26019,6 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Extrabudgetary lower-level breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
       "tier": "detail",
@@ -26223,25 +26116,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 650600
-      }
-    },
-    {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {
@@ -29131,25 +29005,6 @@
       }
     },
     {
-      "id": "section-29D~section-wide-allocations~programme-planning-finance-and-budget",
-      "parentId": "section-29D~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "1",
-      "label": "Programme planning, finance and budget",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
       "id": "section-29D~section-wide-allocations~programme-of-work",
       "parentId": "section-29D~section-wide-allocations",
       "tier": "detail",
@@ -29385,63 +29240,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1523600
-      }
-    },
-    {
-      "id": "section-29D~section-wide-allocations~human-resources-management",
-      "parentId": "section-29D~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Human resources management",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-29D~section-wide-allocations~support-services",
-      "parentId": "section-29D~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Support services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
-      }
-    },
-    {
-      "id": "section-29D~section-wide-allocations~information-and-communications-technology",
-      "parentId": "section-29D~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Information and communications technology",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "approved": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 0
       }
     },
     {

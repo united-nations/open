@@ -81,7 +81,109 @@
     "sourceNote": "2022 proposed regular budget from PPB 2022 (A/76/6), published in 2021.",
     "sourceEdition": 2022,
     "sourcePublicationYear": 2021,
-    "sourceDocument": "A/76/6"
+    "sourceDocument": "A/76/6",
+    "prunedNodes": [
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~prevention-management-and-resolution-of-conflicts",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
+        "label": "Prevention, management and resolution of conflicts"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~electoral-assistance",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
+        "label": "Electoral assistance"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~security-council-affairs",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
+        "label": "Security Council affairs"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~decolonization",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
+        "label": "Decolonization"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~question-of-palestine",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
+        "label": "Question of Palestine"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~peacebuilding-support-office",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
+        "label": "Peacebuilding Support Office"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~cooperation-between-the-united-nations-and-the-league-of-ara",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
+        "label": "Cooperation between the United Nations and the League of Arab States"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
+        "parentId": "section-18~economic-commission-for-africa~programme-of-work",
+        "label": "Subregional activities for developmenta"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~a-subregional-activities-in-north-africa",
+        "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
+        "label": "(a) Subregional activities in North Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~b-subregional-activities-in-west-africa",
+        "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
+        "label": "(b) Subregional activities in West Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~c-subregional-activities-in-central-africa",
+        "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
+        "label": "(c) Subregional activities in Central Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~d-subregional-activities-in-east-africa",
+        "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
+        "label": "(d) Subregional activities in East Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~e-subregional-activities-in-southern-africa",
+        "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
+        "label": "(e) Subregional activities in Southern Africa"
+      },
+      {
+        "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+        "parentId": "section-22~section-wide-allocations",
+        "label": "Discontinued programmatic structure (discontinued subprogammes)a"
+      },
+      {
+        "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~social-development",
+        "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+        "label": "Social development"
+      },
+      {
+        "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~technology-for-development-and-regional-integration",
+        "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+        "label": "Technology for development and regional integration"
+      },
+      {
+        "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~statistics-for-evidence-based-policymaking",
+        "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+        "label": "Statistics for evidence-based policymaking"
+      },
+      {
+        "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~advancement-of-women",
+        "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+        "label": "Advancement of women"
+      },
+      {
+        "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~executive-management-and-direction",
+        "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+        "label": "Executive management and direction"
+      },
+      {
+        "id": "section-27~section-wide-allocations~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
+        "parentId": "section-27~section-wide-allocations~programme-of-work",
+        "label": "Coordination of humanitarian action and emergency responsea"
+      }
+    ]
   },
   "nodes": [
     {
@@ -6830,25 +6932,6 @@
       }
     },
     {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~prevention-management-and-resolution-of-conflicts",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "1",
-      "label": "Prevention, management and resolution of conflicts",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
       "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
       "tier": "detail",
@@ -7222,120 +7305,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 298100
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~electoral-assistance",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Electoral assistance",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~security-council-affairs",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Security Council affairs",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~decolonization",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Decolonization",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~question-of-palestine",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "5",
-      "label": "Question of Palestine",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~peacebuilding-support-office",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "6",
-      "label": "Peacebuilding Support Office",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~cooperation-between-the-united-nations-and-the-league-of-ara",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "7",
-      "label": "Cooperation between the United Nations and the League of Arab States",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -19527,128 +19496,6 @@
       }
     },
     {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "7",
-      "label": "Subregional activities for developmenta",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "incomplete",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 0,
-          "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
-        }
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~a-subregional-activities-in-north-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "a",
-      "label": "(a) Subregional activities in North Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~b-subregional-activities-in-west-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "b",
-      "label": "(b) Subregional activities in West Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~c-subregional-activities-in-central-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "c",
-      "label": "(c) Subregional activities in Central Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~d-subregional-activities-in-east-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "d",
-      "label": "(d) Subregional activities in East Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~e-subregional-activities-in-southern-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "e",
-      "label": "(e) Subregional activities in Southern Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-development",
       "parentId": "section-18~economic-commission-for-africa~programme-of-work",
       "tier": "detail",
@@ -22972,109 +22819,6 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
-      "parentId": "section-22~section-wide-allocations",
-      "tier": "detail",
-      "kind": "programme",
-      "code": null,
-      "label": "Discontinued programmatic structure (discontinued subprogammes)a",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "incomplete",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 0,
-          "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
-        }
-      }
-    },
-    {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~social-development",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Social development",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~technology-for-development-and-regional-integration",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Technology for development and regional integration",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~statistics-for-evidence-based-policymaking",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "5",
-      "label": "Statistics for evidence-based policymaking",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~advancement-of-women",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "6",
-      "label": "Advancement of women",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm",
       "parentId": "section-22~section-wide-allocations",
       "tier": "detail",
@@ -25678,25 +25422,6 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~executive-management-and-direction",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
-      "tier": "detail",
-      "kind": "component",
-      "code": "B",
-      "label": "Executive management and direction",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-24~committee-on-missing-persons-in-cyprus",
       "parentId": "section-24",
       "tier": "budget_unit",
@@ -26611,25 +26336,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 640300
-      }
-    },
-    {
-      "id": "section-27~section-wide-allocations~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-      "parentId": "section-27~section-wide-allocations~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {

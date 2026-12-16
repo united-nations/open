@@ -81,7 +81,29 @@
     "sourceNote": "2021 proposed regular budget from PPB 2021 (A/75/6), published in 2020.",
     "sourceEdition": 2021,
     "sourcePublicationYear": 2020,
-    "sourceDocument": "A/75/6"
+    "sourceDocument": "A/75/6",
+    "prunedNodes": [
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~extrabudgetary-lower-level-breakdown-not-published",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
+        "label": "Extrabudgetary lower-level breakdown not published"
+      },
+      {
+        "id": "section-8~office-of-legal-affairs~programme-of-work~lower-level-funding-breakdown-not-published",
+        "parentId": "section-8~office-of-legal-affairs~programme-of-work",
+        "label": "Lower-level funding breakdown not published"
+      },
+      {
+        "id": "section-10~section-wide-allocations~programme-support",
+        "parentId": "section-10~section-wide-allocations",
+        "label": "Programme support"
+      },
+      {
+        "id": "section-25~section-wide-allocations~programme-support",
+        "parentId": "section-25~section-wide-allocations",
+        "label": "Programme support"
+      }
+    ]
   },
   "nodes": [
     {
@@ -6968,25 +6990,6 @@
       }
     },
     {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~extrabudgetary-lower-level-breakdown-not-published",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Extrabudgetary lower-level breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-support",
       "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
       "tier": "detail",
@@ -11457,25 +11460,6 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~lower-level-funding-breakdown-not-published",
-      "parentId": "section-8~office-of-legal-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Lower-level funding breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-8~office-of-legal-affairs~policymaking-organs",
       "parentId": "section-8~office-of-legal-affairs",
       "tier": "detail",
@@ -13427,25 +13411,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 748400
-      }
-    },
-    {
-      "id": "section-10~section-wide-allocations~programme-support",
-      "parentId": "section-10~section-wide-allocations",
-      "tier": "detail",
-      "kind": "component",
-      "code": "C",
-      "label": "Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -23443,25 +23408,6 @@
             }
           ]
         }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-25~section-wide-allocations~programme-support",
-      "parentId": "section-25~section-wide-allocations",
-      "tier": "detail",
-      "kind": "component",
-      "code": "C",
-      "label": "Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
