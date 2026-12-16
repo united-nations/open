@@ -9,6 +9,9 @@ from unittest.mock import patch
 
 import pandas as pd
 
+# Fixtures have no rows withheld by a reviewed correction (step 02).
+NO_WITHHELD = pd.DataFrame(columns=["file", "source_row", "correction_id"])
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 from revenue_categories import UNRESOLVED_FINANCING_CODES, rev_category
@@ -53,7 +56,7 @@ class SourceAttributionTests(unittest.TestCase):
                    "revenue_government_donors.csv": gov, "revenue_non_gov_donors.csv": nongov,
                    "revenue_contrib_type.csv": categories,
                    "revenue_by_financing_instruments_and_government_contributors.csv": pd.DataFrame()}
-        with patch.object(fusion, "load", side_effect=lambda name: sources[name].copy()), \
+        with patch.object(fusion, "load", side_effect=lambda name: sources.get(name, NO_WITHHELD).copy()), \
                 patch.object(pd.DataFrame, "to_csv"):
             frame = fusion.fuse_revenue()
         self.assertEqual(set(frame.entity), {"UN Secretariat"})
@@ -94,7 +97,7 @@ class SourceAttributionTests(unittest.TestCase):
                 columns=["calendar_year", "entity", "sub_entity"]),
             "expenses_sub_agency.csv": pd.DataFrame(columns=["calendar_year", "agency", "sub_agency"]),
         }
-        with patch.object(fusion, "load", side_effect=lambda name: sources[name].copy()), \
+        with patch.object(fusion, "load", side_effect=lambda name: sources.get(name, NO_WITHHELD).copy()), \
                 patch.object(pd.DataFrame, "to_csv"):
             frame = fusion.fuse_revenue()
         self.assertEqual(frame.amount.sum(), 265)
@@ -112,7 +115,9 @@ class SourceAttributionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             with patch.object(export, "OUT", out), patch.object(export, "YEARS", [2024]), \
-                    patch.object(pd, "read_csv", return_value=controls):
+                    patch.object(pd, "read_csv", return_value=controls), \
+                    patch.object(export, "load_withheld", return_value=pd.DataFrame(
+                        columns=["year", "entity", "donor_name", "rev_cat", "note"])):
                 export.export_donors_json(frame, {})
                 export.export_entity_revenue_json(frame)
                 export.export_contributor_trends_json(frame)
@@ -146,7 +151,7 @@ class SourceAttributionTests(unittest.TestCase):
                    "revenue_contrib_type.csv": pd.DataFrame(columns=["calendar_year", "entity", "contrib_type", "rev_type", "amount"]),
                    "revenue_by_financing_instruments_and_government_contributors.csv": pd.DataFrame(columns=["calendar_year", "entity", "sub_entity"]),
                    "expenses_sub_agency.csv": pd.DataFrame(columns=["calendar_year", "agency", "sub_agency"])}
-        with patch.object(fusion, "load", side_effect=lambda name: sources[name].copy()), patch.object(pd.DataFrame, "to_csv"):
+        with patch.object(fusion, "load", side_effect=lambda name: sources.get(name, NO_WITHHELD).copy()), patch.object(pd.DataFrame, "to_csv"):
             frame = fusion.fuse_revenue()
         self.assertEqual(frame.loc[frame.financing_resolved, "amount"].sum(), 50)
         self.assertEqual(frame.loc[~frame.financing_resolved, "amount"].sum(), 50)
@@ -156,7 +161,9 @@ class SourceAttributionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             with patch.object(export, "OUT", out), patch.object(export, "YEARS", [2016]), \
-                    patch.object(pd, "read_csv", return_value=controls):
+                    patch.object(pd, "read_csv", return_value=controls), \
+                    patch.object(export, "load_withheld", return_value=pd.DataFrame(
+                        columns=["year", "entity", "donor_name", "rev_cat", "note"])):
                 export.export_donors_json(frame, {})
                 export.export_entity_revenue_json(frame)
                 export.export_contributor_trends_json(frame)

@@ -5,17 +5,22 @@ FAO,2011,other_revenue,78001000,A/67/215,Table 2,13
 FAO,2011,total_expenses,1500342000,A/71/583,Table 3A,50
 FAO,2011,total_revenue,1484615000,A/67/215,Table 2,13
 FAO,2011,voluntary_earmarked,899151000,A/71/583,Table 2C,45
+FAO,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 IAEA,2011,assessed,402749000,A/73/460,Table 4,52
 IAEA,2011,other_revenue,4215000,A/67/215,Table 2,13
 IAEA,2011,total_expenses,522306000,A/71/583,Table 3A,50
 IAEA,2011,total_revenue,703178000,A/67/215,Table 2,13
 IAEA,2011,voluntary_earmarked,296213000,A/71/583,Table 2C,45
+IAEA,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 ICAO,2011,assessed,79081000,A/73/460,Table 4,52
 ICAO,2011,other_revenue,15858000,A/67/215,Table 2,13
 ICAO,2011,total_expenses,212854000,A/71/583,Table 3A,50
 ICAO,2011,total_revenue,205403000,A/67/215,Table 2,13
 ICAO,2011,voluntary_earmarked,110463000,A/71/583,Table 2C,45
+ICAO,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 ICC,2011,assessed,0,A/73/460,Table 4,52
+IFAD,2011,assessed,0,A/67/215,Table 2,13
+IFAD,2011,other_revenue,0,A/67/215,Table 2,13
 IFAD,2011,total_expenses,935562000,A/71/583,Table 3A,50
 IFAD,2011,total_revenue,237927000,A/67/215,Table 2,13
 IFAD,2011,voluntary_earmarked,201487000,A/71/583,Table 2C,45
@@ -25,11 +30,13 @@ ILO,2011,other_revenue,14900000,A/67/215,Table 2,13
 ILO,2011,total_expenses,634617000,A/71/583,Table 3A,50
 ILO,2011,total_revenue,696961000,A/67/215,Table 2,13
 ILO,2011,voluntary_earmarked,270638000,A/71/583,Table 2C,45
+ILO,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 IMO,2011,assessed,45230000,A/73/460,Table 4,52
 IMO,2011,other_revenue,18464000,A/67/215,Table 2,13
 IMO,2011,total_expenses,70977000,A/71/583,Table 3A,50
 IMO,2011,total_revenue,71521000,A/67/215,Table 2,13
 IMO,2011,voluntary_earmarked,7828000,A/71/583,Table 2C,45
+IMO,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 IOM,2011,assessed,41428000,A/73/460,Table 4,52
 IOM,2011,other_revenue,87308000,A/67/215,Table 2,13
 IOM,2011,total_expenses,1309710000,A/71/583,Table 3A,50
@@ -41,50 +48,62 @@ ITC,2011,other_revenue,1662000,A/67/215,Table 2,13
 ITC,2011,total_expenses,86996000,A/71/583,Table 3A,50
 ITC,2011,total_revenue,83659000,A/67/215,Table 2,13
 ITC,2011,voluntary_earmarked,43762000,A/71/583,Table 2C,45
+ITC,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 ITU,2011,assessed,135603000,A/73/460,Table 4,52
 ITU,2011,other_revenue,46053000,A/67/215,Table 2,13
 ITU,2011,total_expenses,207808000,A/71/583,Table 3A,50
 ITU,2011,total_revenue,192574000,A/67/215,Table 2,13
 ITU,2011,voluntary_earmarked,10919000,A/71/583,Table 2C,45
+ITU,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 PAHO,2011,assessed,98325000,A/73/460,Table 4,52
 PAHO,2011,other_revenue,8105000,A/67/215,Table 2,13
 PAHO,2011,total_expenses,836321000,A/71/583,Table 3A,50
 PAHO,2011,total_revenue,759405000,A/67/215,Table 2,13
 PAHO,2011,voluntary_earmarked,652976000,A/71/583,Table 2C,45
+PAHO,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 Peacekeeping Operations,2011,assessed,7573269000,A/67/215,Table 2,13
 Peacekeeping Operations,2011,other_revenue,88387000,A/67/215,Table 2,13
 Peacekeeping Operations,2011,total_revenue,7693945000,A/67/215,Table 2,13
 Peacekeeping Operations,2011,voluntary_earmarked,32289000,A/67/215,Table 2,13
+Peacekeeping Operations,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 UN Secretariat,2011,assessed,2414657000,A/73/460,Table 4,52
 UN Secretariat,2011,other_revenue,90137000,A/67/215,Table 2,13
 UN Secretariat,2011,total_expenses,4356846000,A/71/583,Table 3A,50
 UN Secretariat,2011,total_revenue,3927092000,A/67/215,Table 2,13
 UN Secretariat,2011,voluntary_earmarked,1422298000,A/71/583,Table 2C,45
+UN Secretariat,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 UN Tourism,2011,assessed,16107000,A/73/460,Table 4,52
 UN Tourism,2011,other_revenue,1505000,A/67/215,Table 2,14
 UN Tourism,2011,total_expenses,23255000,A/71/583,Table 3A,50
 UN Tourism,2011,total_revenue,22681000,A/67/215,Table 2,14
 UN Tourism,2011,voluntary_earmarked,5069000,A/71/583,Table 2C,45
+UN Tourism,2011,voluntary_unearmarked,0,A/67/215,Table 2,14
+UN Women,2011,assessed,0,A/67/215,Table 2,14
 UN Women,2011,other_revenue,9047000,A/67/215,Table 2,14
 UN Women,2011,total_expenses,198315000,A/71/583,Table 3A,50
 UN Women,2011,total_revenue,236223000,A/67/215,Table 2,14
 UN Women,2011,voluntary_earmarked,102561000,A/71/583,Table 2C,45
 UN Women,2011,voluntary_unearmarked,124615000,A/67/215,Table 2,14
+UN-Habitat,2011,assessed,0,A/67/215,Table 2,13
 UN-Habitat,2011,other_revenue,3733000,A/67/215,Table 2,13
 UN-Habitat,2011,total_expenses,226340000,A/71/583,Table 3A,50
 UN-Habitat,2011,total_revenue,232545000,A/67/215,Table 2,13
 UN-Habitat,2011,voluntary_earmarked,199654000,A/71/583,Table 2C,45
 UN-Habitat,2011,voluntary_unearmarked,29159000,A/67/215,Table 2,13
+UNAIDS,2011,assessed,0,A/67/215,Table 2,13
 UNAIDS,2011,other_revenue,4946000,A/67/215,Table 2,13
 UNAIDS,2011,total_expenses,320801000,A/71/583,Table 3A,50
 UNAIDS,2011,total_revenue,269213000,A/67/215,Table 2,13
 UNAIDS,2011,voluntary_earmarked,22378000,A/71/583,Table 2C,45
 UNAIDS,2011,voluntary_unearmarked,241889000,A/67/215,Table 2,13
+UNDP,2011,assessed,0,A/67/215,Table 2,13
 UNDP,2011,other_revenue,440793000,A/67/215,Table 2,13
 UNDP,2011,total_expenses,5516014000,A/71/583,Table 3A,50
 UNDP,2011,total_revenue,5499569000,A/67/215,Table 2,13
 UNDP,2011,voluntary_earmarked,4083972000,A/71/583,Table 2C,45
 UNDP,2011,voluntary_unearmarked,974804000,A/67/215,Table 2,13
+UNEP,2011,assessed,0,A/67/215,Table 2,13
+UNEP,2011,other_revenue,0,A/67/215,Table 2,13
 UNEP,2011,total_expenses,611373000,A/71/583,Table 3A,50
 UNEP,2011,total_revenue,386281000,A/67/215,Table 2,13
 UNEP,2011,voluntary_earmarked,159437000,A/71/583,Table 2C,45
@@ -94,7 +113,9 @@ UNESCO,2011,other_revenue,68002000,A/67/215,Table 2,13
 UNESCO,2011,total_expenses,937842000,A/71/583,Table 3A,50
 UNESCO,2011,total_revenue,733422000,A/67/215,Table 2,13
 UNESCO,2011,voluntary_earmarked,308946000,A/71/583,Table 2C,45
+UNESCO,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
 UNFCCC,2011,assessed,0,A/73/460,Table 4,52
+UNFPA,2011,assessed,0,A/67/215,Table 2,13
 UNFPA,2011,other_revenue,38600000,A/67/215,Table 2,13
 UNFPA,2011,total_expenses,824500000,A/71/583,Table 3A,50
 UNFPA,2011,total_revenue,939901000,A/67/215,Table 2,13
@@ -106,6 +127,7 @@ UNHCR,2011,total_expenses,2181100000,A/71/583,Table 3A,50
 UNHCR,2011,total_revenue,2177732000,A/67/215,Table 2,13
 UNHCR,2011,voluntary_earmarked,1599819000,A/71/583,Table 2C,45
 UNHCR,2011,voluntary_unearmarked,488456000,A/67/215,Table 2,13
+UNICEF,2011,assessed,0,A/67/215,Table 2,13
 UNICEF,2011,other_revenue,429116000,A/67/215,Table 2,13
 UNICEF,2011,total_expenses,3793737000,A/71/583,Table 3A,50
 UNICEF,2011,total_revenue,3691689000,A/67/215,Table 2,13
@@ -116,33 +138,44 @@ UNIDO,2011,other_revenue,2913000,A/67/215,Table 2,13
 UNIDO,2011,total_expenses,245598000,A/71/583,Table 3A,50
 UNIDO,2011,total_revenue,353498000,A/67/215,Table 2,13
 UNIDO,2011,voluntary_earmarked,249417000,A/71/583,Table 2C,45
+UNIDO,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
+UNITAR,2011,assessed,0,A/67/215,Table 2,13
 UNITAR,2011,other_revenue,1376000,A/67/215,Table 2,13
 UNITAR,2011,total_expenses,22351000,A/71/583,Table 3A,50
 UNITAR,2011,total_revenue,21121000,A/67/215,Table 2,13
 UNITAR,2011,voluntary_earmarked,19301000,A/71/583,Table 2C,45
 UNITAR,2011,voluntary_unearmarked,444000,A/67/215,Table 2,13
+UNODC,2011,assessed,0,A/67/215,Table 2,13
 UNODC,2011,other_revenue,4982000,A/67/215,Table 2,13
 UNODC,2011,total_expenses,239197000,A/71/583,Table 3A,50
 UNODC,2011,total_revenue,264302000,A/67/215,Table 2,13
 UNODC,2011,voluntary_earmarked,249080000,A/71/583,Table 2C,45
 UNODC,2011,voluntary_unearmarked,10240000,A/67/215,Table 2,13
+UNOPS,2011,assessed,0,A/67/215,Table 2,13
 UNOPS,2011,other_revenue,77510000,A/67/215,Table 2,13
 UNOPS,2011,total_expenses,760420000,A/71/583,Table 3A,50
 UNOPS,2011,total_revenue,77510000,A/67/215,Table 2,13
+UNOPS,2011,voluntary_earmarked,0,A/71/583,Table 2C,45
+UNOPS,2011,voluntary_unearmarked,0,A/67/215,Table 2,13
+UNRWA,2011,assessed,0,A/67/215,Table 2,13
 UNRWA,2011,other_revenue,10188000,A/67/215,Table 2,13
 UNRWA,2011,total_expenses,617407000,A/71/583,Table 3A,50
 UNRWA,2011,total_revenue,400591000,A/67/215,Table 2,13
 UNRWA,2011,voluntary_earmarked,12181000,A/71/583,Table 2C,45
 UNRWA,2011,voluntary_unearmarked,378222000,A/67/215,Table 2,13
+UNU,2011,assessed,0,A/67/215,Table 2,14
 UNU,2011,other_revenue,17185000,A/67/215,Table 2,14
 UNU,2011,total_expenses,55155000,A/71/583,Table 3A,50
 UNU,2011,total_revenue,66025000,A/67/215,Table 2,14
 UNU,2011,voluntary_earmarked,48840000,A/71/583,Table 2C,45
+UNU,2011,voluntary_unearmarked,0,A/67/215,Table 2,14
 UPU,2011,assessed,38367000,A/73/460,Table 4,52
 UPU,2011,other_revenue,1951000,A/67/215,Table 2,14
 UPU,2011,total_expenses,56837000,A/71/583,Table 3A,50
 UPU,2011,total_revenue,40317000,A/67/215,Table 2,14
 UPU,2011,voluntary_earmarked,0,A/71/583,Table 2C,45
+UPU,2011,voluntary_unearmarked,0,A/67/215,Table 2,14
+WFP,2011,assessed,0,A/67/215,Table 2,14
 WFP,2011,other_revenue,21775000,A/67/215,Table 2,14
 WFP,2011,total_expenses,4181023000,A/71/583,Table 3A,50
 WFP,2011,total_revenue,3736066000,A/67/215,Table 2,14
@@ -159,16 +192,19 @@ WIPO,2011,other_revenue,282751000,A/67/215,Table 2,14
 WIPO,2011,total_expenses,340952000,A/71/583,Table 3A,50
 WIPO,2011,total_revenue,310264000,A/67/215,Table 2,14
 WIPO,2011,voluntary_earmarked,9101000,A/71/583,Table 2C,46
+WIPO,2011,voluntary_unearmarked,0,A/67/215,Table 2,14
 WMO,2011,assessed,66085000,A/73/460,Table 4,52
 WMO,2011,other_revenue,3238000,A/67/215,Table 2,14
 WMO,2011,total_expenses,83419000,A/71/583,Table 3A,50
 WMO,2011,total_revenue,111286000,A/67/215,Table 2,14
 WMO,2011,voluntary_earmarked,41963000,A/71/583,Table 2C,46
+WMO,2011,voluntary_unearmarked,0,A/67/215,Table 2,14
 WTO,2011,assessed,205608000,A/73/460,Table 4,52
 WTO,2011,other_revenue,2192000,A/67/215,Table 2,14
 WTO,2011,total_expenses,230501000,A/71/583,Table 3A,50
 WTO,2011,total_revenue,231284000,A/67/215,Table 2,14
 WTO,2011,voluntary_earmarked,23483000,A/71/583,Table 2C,46
+WTO,2011,voluntary_unearmarked,0,A/67/215,Table 2,14
 CTBTO,2012,assessed,0,A/73/460,Table 4,52
 CTBTO,2012,total_expenses,0,A/73/460,Table 3A,50
 CTBTO,2012,voluntary_earmarked,0,A/73/460,Table 2C,45
@@ -177,19 +213,24 @@ FAO,2012,other_revenue,47142000,A/69/305,Table 2,14
 FAO,2012,total_expenses,1343398000,A/73/460,Table 3A,50
 FAO,2012,total_revenue,1333269000,A/69/305,Table 2,14
 FAO,2012,voluntary_earmarked,774508000,A/73/460,Table 2C,45
+FAO,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 IAEA,2012,assessed,427244000,A/73/460,Table 4,52
 IAEA,2012,other_revenue,3973000,A/69/305,Table 2,14
 IAEA,2012,total_expenses,591756000,A/73/460,Table 3A,50
 IAEA,2012,total_revenue,641426000,A/69/305,Table 2,14
 IAEA,2012,voluntary_earmarked,208530000,A/73/460,Table 2C,45
+IAEA,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 ICAO,2012,assessed,84499000,A/73/460,Table 4,52
 ICAO,2012,other_revenue,15770000,A/69/305,Table 2,14
 ICAO,2012,total_expenses,220499000,A/73/460,Table 3A,50
 ICAO,2012,total_revenue,212941000,A/69/305,Table 2,14
 ICAO,2012,voluntary_earmarked,112675000,A/73/460,Table 2C,45
+ICAO,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 ICC,2012,assessed,0,A/73/460,Table 4,52
 ICC,2012,total_expenses,0,A/73/460,Table 3A,50
 ICC,2012,voluntary_earmarked,0,A/73/460,Table 2C,45
+IFAD,2012,assessed,0,A/69/305,Table 2,14
+IFAD,2012,other_revenue,0,A/69/305,Table 2,14
 IFAD,2012,total_expenses,186158000,A/73/460,Table 3A,50
 IFAD,2012,total_revenue,655680000,A/69/305,Table 2,14
 IFAD,2012,voluntary_earmarked,75222000,A/73/460,Table 2C,45
@@ -199,11 +240,13 @@ ILO,2012,other_revenue,19300000,A/69/305,Table 2,14
 ILO,2012,total_expenses,629255000,A/73/460,Table 3A,50
 ILO,2012,total_revenue,721458000,A/69/305,Table 2,14
 ILO,2012,voluntary_earmarked,271348000,A/73/460,Table 2C,45
+ILO,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 IMO,2012,assessed,46861000,A/73/460,Table 4,52
 IMO,2012,other_revenue,19109000,A/69/305,Table 2,14
 IMO,2012,total_expenses,80009000,A/73/460,Table 3A,50
 IMO,2012,total_revenue,78856000,A/69/305,Table 2,14
 IMO,2012,voluntary_earmarked,12886000,A/73/460,Table 2C,45
+IMO,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 IOM,2012,assessed,41693000,A/73/460,Table 4,52
 IOM,2012,other_revenue,95607000,A/69/305,Table 2,14
 IOM,2012,total_expenses,1230644000,A/73/460,Table 3A,50
@@ -221,12 +264,15 @@ ITU,2012,other_revenue,64484000,A/69/305,Table 2,14
 ITU,2012,total_expenses,215244000,A/73/460,Table 3A,50
 ITU,2012,total_revenue,195675000,A/69/305,Table 2,14
 ITU,2012,voluntary_earmarked,11025000,A/73/460,Table 2C,45
+ITU,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 PAHO,2012,assessed,106245000,A/73/460,Table 4,52
 PAHO,2012,other_revenue,31879000,A/69/305,Table 2,14
 PAHO,2012,total_expenses,908104000,A/73/460,Table 3A,50
 PAHO,2012,total_revenue,916980000,A/69/305,Table 2,14
 PAHO,2012,voluntary_earmarked,778855000,A/73/460,Table 2C,45
+PAHO,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 Peacekeeping Operations,2012,assessed,7923213000,A/69/305,Table 2,14
+Peacekeeping Operations,2012,other_revenue,0,A/69/305,Table 2,14
 Peacekeeping Operations,2012,total_revenue,8023457000,A/69/305,Table 2,14
 Peacekeeping Operations,2012,voluntary_earmarked,67893000,A/69/305,Table 2,14
 Peacekeeping Operations,2012,voluntary_unearmarked,32351000,A/69/305,Table 2,14
@@ -235,6 +281,7 @@ UN Secretariat,2012,other_revenue,165143000,A/69/305,Table 2,14
 UN Secretariat,2012,total_expenses,4204721000,A/73/460,Table 3A,50
 UN Secretariat,2012,total_revenue,3964878000,A/69/305,Table 2,14
 UN Secretariat,2012,voluntary_earmarked,1387715000,A/73/460,Table 2C,45
+UN Secretariat,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 UN Tourism,2012,assessed,14772000,A/73/460,Table 4,52
 UN Tourism,2012,other_revenue,2559000,A/69/305,Table 2,15
 UN Tourism,2012,total_expenses,23899000,A/73/460,Table 3A,50
@@ -253,6 +300,7 @@ UN-Habitat,2012,total_expenses,180441000,A/73/460,Table 3A,50
 UN-Habitat,2012,total_revenue,171506000,A/69/305,Table 2,14
 UN-Habitat,2012,voluntary_earmarked,135680000,A/73/460,Table 2C,45
 UN-Habitat,2012,voluntary_unearmarked,10950000,A/69/305,Table 2,14
+UNAIDS,2012,assessed,0,A/69/305,Table 2,14
 UNAIDS,2012,other_revenue,5671000,A/69/305,Table 2,14
 UNAIDS,2012,total_expenses,279913000,A/73/460,Table 3A,50
 UNAIDS,2012,total_revenue,253544000,A/69/305,Table 2,14
@@ -260,6 +308,7 @@ UNAIDS,2012,voluntary_earmarked,30454000,A/73/460,Table 2C,45
 UNAIDS,2012,voluntary_unearmarked,217420000,A/69/305,Table 2,14
 UNCDF,2012,total_expenses,0,A/73/460,Table 3A,50
 UNCDF,2012,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNDP,2012,assessed,0,A/69/305,Table 2,14
 UNDP,2012,other_revenue,348174000,A/69/305,Table 2,14
 UNDP,2012,total_expenses,5244435000,A/73/460,Table 3A,50
 UNDP,2012,total_revenue,5089353000,A/69/305,Table 2,14
@@ -270,14 +319,17 @@ UNEP,2012,other_revenue,8241000,A/69/305,Table 2,14
 UNEP,2012,total_expenses,479042000,A/73/460,Table 3A,50
 UNEP,2012,total_revenue,561360000,A/69/305,Table 2,14
 UNEP,2012,voluntary_earmarked,371328000,A/73/460,Table 2C,45
+UNEP,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 UNESCO,2012,assessed,326516000,A/73/460,Table 4,52
 UNESCO,2012,other_revenue,48191000,A/69/305,Table 2,14
 UNESCO,2012,total_expenses,806166000,A/73/460,Table 3A,50
 UNESCO,2012,total_revenue,792201000,A/69/305,Table 2,14
 UNESCO,2012,voluntary_earmarked,391039000,A/73/460,Table 2C,45
+UNESCO,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 UNFCCC,2012,assessed,0,A/73/460,Table 4,52
 UNFCCC,2012,total_expenses,0,A/73/460,Table 3A,50
 UNFCCC,2012,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNFPA,2012,assessed,0,A/69/305,Table 2,14
 UNFPA,2012,other_revenue,9000000,A/69/305,Table 2,14
 UNFPA,2012,total_expenses,810711000,A/73/460,Table 3A,50
 UNFPA,2012,total_revenue,980100000,A/69/305,Table 2,14
@@ -289,6 +341,7 @@ UNHCR,2012,total_expenses,2305929000,A/73/460,Table 3A,50
 UNHCR,2012,total_revenue,2436865000,A/69/305,Table 2,14
 UNHCR,2012,voluntary_earmarked,1712425000,A/73/460,Table 2C,45
 UNHCR,2012,voluntary_unearmarked,699011000,A/69/305,Table 2,14
+UNICEF,2012,assessed,0,A/69/305,Table 2,14
 UNICEF,2012,other_revenue,76443000,A/69/305,Table 2,14
 UNICEF,2012,total_expenses,3613226000,A/73/460,Table 3A,50
 UNICEF,2012,total_revenue,3987417000,A/69/305,Table 2,14
@@ -299,22 +352,28 @@ UNIDO,2012,other_revenue,1912000,A/69/305,Table 2,14
 UNIDO,2012,total_expenses,315344000,A/73/460,Table 3A,50
 UNIDO,2012,total_revenue,293029000,A/69/305,Table 2,14
 UNIDO,2012,voluntary_earmarked,189555000,A/73/460,Table 2C,45
+UNIDO,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
+UNITAR,2012,assessed,0,A/69/305,Table 2,14
 UNITAR,2012,other_revenue,1309000,A/69/305,Table 2,14
 UNITAR,2012,total_expenses,21032000,A/73/460,Table 3A,50
 UNITAR,2012,total_revenue,21329000,A/69/305,Table 2,14
 UNITAR,2012,voluntary_earmarked,19711000,A/73/460,Table 2C,45
 UNITAR,2012,voluntary_unearmarked,309000,A/69/305,Table 2,14
+UNODC,2012,assessed,0,A/69/305,Table 2,14
 UNODC,2012,other_revenue,10335000,A/69/305,Table 2,14
 UNODC,2012,total_expenses,265618000,A/73/460,Table 3A,50
 UNODC,2012,total_revenue,362886000,A/69/305,Table 2,14
 UNODC,2012,voluntary_earmarked,320965000,A/73/460,Table 2C,45
 UNODC,2012,voluntary_unearmarked,31586000,A/69/305,Table 2,14
+UNOPS,2012,assessed,0,A/69/305,Table 2,14
 UNOPS,2012,other_revenue,683160000,A/69/305,Table 2,14
 UNOPS,2012,total_expenses,676615000,A/73/460,Table 3A,50
 UNOPS,2012,total_revenue,683160000,A/69/305,Table 2,14
 UNOPS,2012,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNOPS,2012,voluntary_unearmarked,0,A/69/305,Table 2,14
 UNRISD,2012,total_expenses,0,A/73/460,Table 3A,50
 UNRISD,2012,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNRWA,2012,assessed,0,A/69/305,Table 2,14
 UNRWA,2012,other_revenue,46183000,A/69/305,Table 2,14
 UNRWA,2012,total_expenses,664041000,A/73/460,Table 3A,50
 UNRWA,2012,total_revenue,966105000,A/69/305,Table 2,14
@@ -322,15 +381,19 @@ UNRWA,2012,voluntary_earmarked,375847000,A/73/460,Table 2C,45
 UNRWA,2012,voluntary_unearmarked,544075000,A/69/305,Table 2,14
 UNSSC,2012,total_expenses,0,A/73/460,Table 3A,50
 UNSSC,2012,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNU,2012,assessed,0,A/69/305,Table 2,15
 UNU,2012,other_revenue,17965000,A/69/305,Table 2,15
 UNU,2012,total_expenses,62403000,A/73/460,Table 3A,50
 UNU,2012,total_revenue,69203000,A/69/305,Table 2,15
 UNU,2012,voluntary_earmarked,51238000,A/73/460,Table 2C,45
+UNU,2012,voluntary_unearmarked,0,A/69/305,Table 2,15
 UPU,2012,assessed,38463000,A/73/460,Table 4,52
 UPU,2012,other_revenue,9127000,A/69/305,Table 2,15
 UPU,2012,total_expenses,74012000,A/73/460,Table 3A,50
 UPU,2012,total_revenue,68518000,A/69/305,Table 2,15
 UPU,2012,voluntary_earmarked,20928000,A/73/460,Table 2C,45
+UPU,2012,voluntary_unearmarked,0,A/69/305,Table 2,15
+WFP,2012,assessed,0,A/69/305,Table 2,15
 WFP,2012,other_revenue,162165000,A/69/305,Table 2,15
 WFP,2012,total_expenses,4450013000,A/73/460,Table 3A,50
 WFP,2012,total_revenue,4211407000,A/69/305,Table 2,15
@@ -347,16 +410,20 @@ WIPO,2012,other_revenue,342116000,A/69/305,Table 2,15
 WIPO,2012,total_expenses,352674000,A/73/460,Table 3A,51
 WIPO,2012,total_revenue,372795000,A/69/305,Table 2,15
 WIPO,2012,voluntary_earmarked,11416000,A/73/460,Table 2C,46
+WIPO,2012,voluntary_unearmarked,0,A/69/305,Table 2,15
 WMO,2012,assessed,71629000,A/73/460,Table 4,52
 WMO,2012,other_revenue,3770000,A/69/305,Table 2,15
 WMO,2012,total_expenses,92719000,A/73/460,Table 3A,51
 WMO,2012,total_revenue,102774000,A/69/305,Table 2,15
 WMO,2012,voluntary_earmarked,27375000,A/73/460,Table 2C,46
+WMO,2012,voluntary_unearmarked,0,A/69/305,Table 2,15
 WTO,2012,assessed,209737000,A/73/460,Table 4,52
 WTO,2012,other_revenue,2430000,A/69/305,Table 2,15
 WTO,2012,total_expenses,263243000,A/73/460,Table 3A,51
 WTO,2012,total_revenue,241402000,A/69/305,Table 2,15
 WTO,2012,voluntary_earmarked,24081000,A/73/460,Table 2C,46
+WTO,2012,voluntary_unearmarked,0,A/69/305,Table 2,15
+CTBTO,2013,assessed,0,A/75/373,Table 4,52
 CTBTO,2013,total_expenses,0,A/73/460,Table 3A,50
 CTBTO,2013,voluntary_earmarked,0,A/73/460,Table 2C,45
 FAO,2013,assessed,511620000,A/75/373,Table 4,52
@@ -364,18 +431,25 @@ FAO,2013,other_revenue,78512000,A/69/305,Table 2,14
 FAO,2013,total_expenses,1379994000,A/73/460,Table 3A,50
 FAO,2013,total_revenue,1333689000,A/69/305,Table 2,14
 FAO,2013,voluntary_earmarked,743558000,A/73/460,Table 2C,45
+FAO,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 IAEA,2013,assessed,451550000,A/75/373,Table 4,52
 IAEA,2013,other_revenue,4263000,A/69/305,Table 2,14
 IAEA,2013,total_expenses,606003000,A/73/460,Table 3A,50
 IAEA,2013,total_revenue,683122000,A/69/305,Table 2,14
 IAEA,2013,voluntary_earmarked,227310000,A/73/460,Table 2C,45
+IAEA,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
+IARC,2013,assessed,0,A/75/373,Table 4,52
 ICAO,2013,assessed,81952000,A/75/373,Table 4,52
 ICAO,2013,other_revenue,14796000,A/69/305,Table 2,14
 ICAO,2013,total_expenses,248662000,A/73/460,Table 3A,50
 ICAO,2013,total_revenue,228783000,A/69/305,Table 2,14
 ICAO,2013,voluntary_earmarked,132035000,A/73/460,Table 2C,45
+ICAO,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
+ICC,2013,assessed,0,A/75/373,Table 4,52
 ICC,2013,total_expenses,0,A/73/460,Table 3A,50
 ICC,2013,voluntary_earmarked,0,A/73/460,Table 2C,45
+IFAD,2013,assessed,0,A/69/305,Table 2,14
+IFAD,2013,other_revenue,0,A/69/305,Table 2,14
 IFAD,2013,total_expenses,186908000,A/73/460,Table 3A,50
 IFAD,2013,total_revenue,476619000,A/69/305,Table 2,14
 IFAD,2013,voluntary_earmarked,97477000,A/73/460,Table 2C,45
@@ -385,11 +459,13 @@ ILO,2013,other_revenue,14500000,A/69/305,Table 2,14
 ILO,2013,total_expenses,723820000,A/73/460,Table 3A,50
 ILO,2013,total_revenue,726518000,A/69/305,Table 2,14
 ILO,2013,voluntary_earmarked,281184000,A/73/460,Table 2C,45
+ILO,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 IMO,2013,assessed,49868000,A/75/373,Table 4,52
 IMO,2013,other_revenue,20252000,A/69/305,Table 2,14
 IMO,2013,total_expenses,76909000,A/73/460,Table 3A,50
 IMO,2013,total_revenue,77810000,A/69/305,Table 2,14
 IMO,2013,voluntary_earmarked,7691000,A/73/460,Table 2C,45
+IMO,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 IOM,2013,assessed,43254000,A/75/373,Table 4,52
 IOM,2013,other_revenue,113029000,A/69/305,Table 2,14
 IOM,2013,total_expenses,1232654000,A/73/460,Table 3A,50
@@ -402,25 +478,31 @@ ITC,2013,total_expenses,79353000,A/73/460,Table 3A,50
 ITC,2013,total_revenue,83817000,A/69/305,Table 2,14
 ITC,2013,voluntary_earmarked,26164000,A/73/460,Table 2C,45
 ITC,2013,voluntary_unearmarked,17442000,A/69/305,Table 2,14
+ITLOS,2013,assessed,0,A/75/373,Table 4,52
 ITU,2013,assessed,123687000,A/75/373,Table 4,52
 ITU,2013,other_revenue,79050000,A/69/305,Table 2,14
 ITU,2013,total_expenses,213125000,A/73/460,Table 3A,50
 ITU,2013,total_revenue,222235000,A/69/305,Table 2,14
 ITU,2013,voluntary_earmarked,19498000,A/73/460,Table 2C,45
+ITU,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
+OPCW,2013,assessed,0,A/75/373,Table 4,52
 PAHO,2013,assessed,106245000,A/75/373,Table 4,52
 PAHO,2013,other_revenue,7444000,A/69/305,Table 2,14
 PAHO,2013,total_expenses,1070222000,A/73/460,Table 3A,50
 PAHO,2013,total_revenue,1067563000,A/69/305,Table 2,14
 PAHO,2013,voluntary_earmarked,953874000,A/73/460,Table 2C,45
+PAHO,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 Peacekeeping Operations,2013,assessed,7257894000,A/69/305,Table 2,14
 Peacekeeping Operations,2013,other_revenue,47045000,A/69/305,Table 2,14
 Peacekeeping Operations,2013,total_revenue,7335213000,A/69/305,Table 2,14
 Peacekeeping Operations,2013,voluntary_earmarked,30274000,A/69/305,Table 2,14
+Peacekeeping Operations,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 UN Secretariat,2013,assessed,2606141000,A/75/373,Table 4,52
 UN Secretariat,2013,other_revenue,79418000,A/69/305,Table 2,14
 UN Secretariat,2013,total_expenses,4310390000,A/73/460,Table 3A,50
 UN Secretariat,2013,total_revenue,4125252000,A/69/305,Table 2,14
 UN Secretariat,2013,voluntary_earmarked,1439693000,A/73/460,Table 2C,45
+UN Secretariat,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 UN Tourism,2013,assessed,15547000,A/75/373,Table 4,52
 UN Tourism,2013,other_revenue,3527000,A/69/305,Table 2,15
 UN Tourism,2013,total_expenses,24150000,A/73/460,Table 3A,50
@@ -439,6 +521,7 @@ UN-Habitat,2013,total_expenses,168201000,A/73/460,Table 3A,50
 UN-Habitat,2013,total_revenue,206501000,A/69/305,Table 2,14
 UN-Habitat,2013,voluntary_earmarked,173124000,A/73/460,Table 2C,45
 UN-Habitat,2013,voluntary_unearmarked,8560000,A/69/305,Table 2,14
+UNAIDS,2013,assessed,0,A/69/305,Table 2,14
 UNAIDS,2013,other_revenue,3127000,A/69/305,Table 2,14
 UNAIDS,2013,total_expenses,295195000,A/73/460,Table 3A,50
 UNAIDS,2013,total_revenue,283469000,A/69/305,Table 2,14
@@ -446,6 +529,7 @@ UNAIDS,2013,voluntary_earmarked,45786000,A/73/460,Table 2C,45
 UNAIDS,2013,voluntary_unearmarked,234555000,A/69/305,Table 2,14
 UNCDF,2013,total_expenses,0,A/73/460,Table 3A,50
 UNCDF,2013,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNDP,2013,assessed,0,A/69/305,Table 2,14
 UNDP,2013,other_revenue,316046000,A/69/305,Table 2,14
 UNDP,2013,total_expenses,5244451000,A/73/460,Table 3A,50
 UNDP,2013,total_revenue,5145958000,A/69/305,Table 2,14
@@ -456,13 +540,17 @@ UNEP,2013,other_revenue,5448000,A/69/305,Table 2,14
 UNEP,2013,total_expenses,601965000,A/73/460,Table 3A,50
 UNEP,2013,total_revenue,630910000,A/69/305,Table 2,14
 UNEP,2013,voluntary_earmarked,440309000,A/73/460,Table 2C,45
+UNEP,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 UNESCO,2013,assessed,326516000,A/75/373,Table 4,52
 UNESCO,2013,other_revenue,56129000,A/69/305,Table 2,14
 UNESCO,2013,total_expenses,810813000,A/73/460,Table 3A,50
 UNESCO,2013,total_revenue,784258000,A/69/305,Table 2,14
 UNESCO,2013,voluntary_earmarked,369197000,A/73/460,Table 2C,45
+UNESCO,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
+UNFCCC,2013,assessed,0,A/75/373,Table 4,52
 UNFCCC,2013,total_expenses,0,A/73/460,Table 3A,50
 UNFCCC,2013,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNFPA,2013,assessed,0,A/69/305,Table 2,14
 UNFPA,2013,other_revenue,49000000,A/69/305,Table 2,14
 UNFPA,2013,total_expenses,913340000,A/73/460,Table 3A,50
 UNFPA,2013,total_revenue,1013300000,A/69/305,Table 2,14
@@ -474,6 +562,7 @@ UNHCR,2013,total_expenses,2704187000,A/73/460,Table 3A,50
 UNHCR,2013,total_revenue,3164591000,A/69/305,Table 2,14
 UNHCR,2013,voluntary_earmarked,2389066000,A/73/460,Table 2C,45
 UNHCR,2013,voluntary_unearmarked,716453000,A/69/305,Table 2,14
+UNICEF,2013,assessed,0,A/69/305,Table 2,14
 UNICEF,2013,other_revenue,158359000,A/69/305,Table 2,14
 UNICEF,2013,total_expenses,4082101000,A/73/460,Table 3A,50
 UNICEF,2013,total_revenue,4853168000,A/69/305,Table 2,14
@@ -484,22 +573,28 @@ UNIDO,2013,other_revenue,1448000,A/69/305,Table 2,14
 UNIDO,2013,total_expenses,318053000,A/73/460,Table 3A,50
 UNIDO,2013,total_revenue,264210000,A/69/305,Table 2,14
 UNIDO,2013,voluntary_earmarked,157190000,A/73/460,Table 2C,45
+UNIDO,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
+UNITAR,2013,assessed,0,A/69/305,Table 2,14
 UNITAR,2013,other_revenue,1666000,A/69/305,Table 2,14
 UNITAR,2013,total_expenses,21130000,A/73/460,Table 3A,50
 UNITAR,2013,total_revenue,21955000,A/69/305,Table 2,14
 UNITAR,2013,voluntary_earmarked,19942000,A/73/460,Table 2C,45
 UNITAR,2013,voluntary_unearmarked,348000,A/69/305,Table 2,14
+UNODC,2013,assessed,0,A/69/305,Table 2,14
 UNODC,2013,other_revenue,3224000,A/69/305,Table 2,14
 UNODC,2013,total_expenses,257638000,A/73/460,Table 3A,50
 UNODC,2013,total_revenue,318807000,A/69/305,Table 2,14
 UNODC,2013,voluntary_earmarked,281791000,A/73/460,Table 2C,45
 UNODC,2013,voluntary_unearmarked,33792000,A/69/305,Table 2,14
+UNOPS,2013,assessed,0,A/69/305,Table 2,14
 UNOPS,2013,other_revenue,711170000,A/69/305,Table 2,14
 UNOPS,2013,total_expenses,703639000,A/73/460,Table 3A,50
 UNOPS,2013,total_revenue,717136000,A/69/305,Table 2,14
 UNOPS,2013,voluntary_earmarked,5966000,A/69/305,Table 2,14
+UNOPS,2013,voluntary_unearmarked,0,A/69/305,Table 2,14
 UNRISD,2013,total_expenses,0,A/73/460,Table 3A,50
 UNRISD,2013,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNRWA,2013,assessed,0,A/69/305,Table 2,14
 UNRWA,2013,other_revenue,56766000,A/69/305,Table 2,14
 UNRWA,2013,total_expenses,710501000,A/73/460,Table 3A,50
 UNRWA,2013,total_revenue,1178501000,A/69/305,Table 2,14
@@ -507,15 +602,19 @@ UNRWA,2013,voluntary_earmarked,548357000,A/73/460,Table 2C,45
 UNRWA,2013,voluntary_unearmarked,573378000,A/69/305,Table 2,14
 UNSSC,2013,total_expenses,0,A/73/460,Table 3A,50
 UNSSC,2013,voluntary_earmarked,0,A/73/460,Table 2C,45
+UNU,2013,assessed,0,A/69/305,Table 2,15
 UNU,2013,other_revenue,37056000,A/69/305,Table 2,15
 UNU,2013,total_expenses,66854000,A/73/460,Table 3A,50
 UNU,2013,total_revenue,83093000,A/69/305,Table 2,15
 UNU,2013,voluntary_earmarked,46037000,A/73/460,Table 2C,45
+UNU,2013,voluntary_unearmarked,0,A/69/305,Table 2,15
 UPU,2013,assessed,39504000,A/75/373,Table 4,52
 UPU,2013,other_revenue,9374000,A/69/305,Table 2,15
 UPU,2013,total_expenses,76015000,A/73/460,Table 3A,50
 UPU,2013,total_revenue,70372000,A/69/305,Table 2,15
 UPU,2013,voluntary_earmarked,21494000,A/73/460,Table 2C,45
+UPU,2013,voluntary_unearmarked,0,A/69/305,Table 2,15
+WFP,2013,assessed,0,A/69/305,Table 2,15
 WFP,2013,other_revenue,154996000,A/69/305,Table 2,15
 WFP,2013,total_expenses,4767693000,A/73/460,Table 3A,50
 WFP,2013,total_revenue,4535849000,A/69/305,Table 2,15
@@ -532,16 +631,21 @@ WIPO,2013,other_revenue,367922000,A/69/305,Table 2,15
 WIPO,2013,total_expenses,369351000,A/73/460,Table 3A,51
 WIPO,2013,total_revenue,398183000,A/69/305,Table 2,15
 WIPO,2013,voluntary_earmarked,10474000,A/73/460,Table 2C,46
+WIPO,2013,voluntary_unearmarked,0,A/69/305,Table 2,15
 WMO,2013,assessed,73592000,A/75/373,Table 4,52
 WMO,2013,other_revenue,3948000,A/69/305,Table 2,15
 WMO,2013,total_expenses,83739000,A/73/460,Table 3A,51
 WMO,2013,total_revenue,110599000,A/69/305,Table 2,15
 WMO,2013,voluntary_earmarked,33058000,A/73/460,Table 2C,46
+WMO,2013,voluntary_unearmarked,0,A/69/305,Table 2,15
 WTO,2013,assessed,220404000,A/75/373,Table 4,52
 WTO,2013,other_revenue,55702000,A/69/305,Table 2,15
 WTO,2013,total_expenses,297446000,A/73/460,Table 3A,51
 WTO,2013,total_revenue,299772000,A/69/305,Table 2,15
 WTO,2013,voluntary_earmarked,23666000,A/73/460,Table 2C,46
+WTO,2013,voluntary_unearmarked,0,A/69/305,Table 2,15
+CTBTO,2014,assessed,0,A/75/373,Table 4,52
+CTBTO,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 FAO,2014,assessed,511974000,A/75/373,Table 4,52
 FAO,2014,other_revenue,46392000,A/71/583,Table 2,13
 FAO,2014,total_expenses,1245513000,A/75/373,Table 3A,50
@@ -554,12 +658,16 @@ IAEA,2014,total_expenses,578573000,A/75/373,Table 3A,50
 IAEA,2014,total_revenue,625134000,A/71/583,Table 2,13
 IAEA,2014,voluntary_earmarked,205328000,A/75/373,Table 2C,45
 IAEA,2014,voluntary_unearmarked,0,A/71/583,Table 2,13
+IARC,2014,assessed,0,A/75/373,Table 4,52
+IARC,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 ICAO,2014,assessed,78023000,A/75/373,Table 4,52
 ICAO,2014,other_revenue,17976000,A/71/583,Table 2,13
 ICAO,2014,total_expenses,222195000,A/75/373,Table 3A,50
 ICAO,2014,total_revenue,226729000,A/71/583,Table 2,13
 ICAO,2014,voluntary_earmarked,130729000,A/75/373,Table 2C,45
 ICAO,2014,voluntary_unearmarked,0,A/71/583,Table 2,13
+ICC,2014,assessed,0,A/75/373,Table 4,52
+ICC,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 IFAD,2014,assessed,0,A/71/583,Table 2,13
 IFAD,2014,other_revenue,0,A/71/583,Table 2,13
 IFAD,2014,total_expenses,183085000,A/75/373,Table 3A,50
@@ -590,12 +698,16 @@ ITC,2014,total_expenses,101872000,A/75/373,Table 3A,50
 ITC,2014,total_revenue,109574000,A/71/583,Table 2,13
 ITC,2014,voluntary_earmarked,52895000,A/75/373,Table 2C,45
 ITC,2014,voluntary_unearmarked,15048000,A/71/583,Table 2,13
+ITLOS,2014,assessed,0,A/75/373,Table 4,52
+ITLOS,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 ITU,2014,assessed,128455000,A/75/373,Table 4,52
 ITU,2014,other_revenue,42127000,A/71/583,Table 2,13
 ITU,2014,total_expenses,188091000,A/75/373,Table 3A,50
 ITU,2014,total_revenue,182477000,A/71/583,Table 2,13
 ITU,2014,voluntary_earmarked,11894000,A/75/373,Table 2C,45
 ITU,2014,voluntary_unearmarked,0,A/71/583,Table 2,13
+OPCW,2014,assessed,0,A/75/373,Table 4,52
+OPCW,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 PAHO,2014,assessed,105620000,A/75/373,Table 4,52
 PAHO,2014,other_revenue,743790000,A/71/583,Table 2,13
 PAHO,2014,total_expenses,1645689000,A/75/373,Table 3A,50
@@ -638,6 +750,7 @@ UNAIDS,2014,total_expenses,295725000,A/75/373,Table 3A,50
 UNAIDS,2014,total_revenue,277646000,A/71/583,Table 2,13
 UNAIDS,2014,voluntary_earmarked,40431000,A/75/373,Table 2C,45
 UNAIDS,2014,voluntary_unearmarked,230348000,A/71/583,Table 2,13
+UNCDF,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNDP,2014,assessed,0,A/71/583,Table 2,13
 UNDP,2014,other_revenue,356470000,A/71/583,Table 2,13
 UNDP,2014,total_expenses,5314300000,A/75/373,Table 3A,50
@@ -656,6 +769,8 @@ UNESCO,2014,total_expenses,802166000,A/75/373,Table 3A,50
 UNESCO,2014,total_revenue,782419000,A/71/583,Table 2,13
 UNESCO,2014,voluntary_earmarked,365096000,A/75/373,Table 2C,45
 UNESCO,2014,voluntary_unearmarked,0,A/71/583,Table 2,13
+UNFCCC,2014,assessed,0,A/75/373,Table 4,52
+UNFCCC,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNFPA,2014,assessed,0,A/71/583,Table 2,13
 UNFPA,2014,other_revenue,61476000,A/71/583,Table 2,13
 UNFPA,2014,total_expenses,1002115000,A/75/373,Table 3A,50
@@ -680,6 +795,7 @@ UNIDO,2014,total_expenses,232721000,A/75/373,Table 3A,50
 UNIDO,2014,total_revenue,270264000,A/71/583,Table 2,13
 UNIDO,2014,voluntary_earmarked,182495000,A/75/373,Table 2C,45
 UNIDO,2014,voluntary_unearmarked,0,A/71/583,Table 2,13
+UNITAID,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNITAR,2014,assessed,0,A/71/583,Table 2,13
 UNITAR,2014,other_revenue,9225000,A/71/583,Table 2,13
 UNITAR,2014,total_expenses,24785000,A/75/373,Table 3A,50
@@ -698,12 +814,14 @@ UNOPS,2014,total_expenses,666675000,A/75/373,Table 3A,50
 UNOPS,2014,total_revenue,673819000,A/71/583,Table 2,13
 UNOPS,2014,voluntary_earmarked,3816000,A/75/373,Table 2C,45
 UNOPS,2014,voluntary_unearmarked,0,A/71/583,Table 2,13
+UNRISD,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNRWA,2014,assessed,0,A/71/583,Table 2,13
 UNRWA,2014,other_revenue,20993000,A/71/583,Table 2,13
 UNRWA,2014,total_expenses,1301085000,A/75/373,Table 3A,50
 UNRWA,2014,total_revenue,1342181000,A/71/583,Table 2,13
 UNRWA,2014,voluntary_earmarked,874724000,A/75/373,Table 2C,45
 UNRWA,2014,voluntary_unearmarked,446463000,A/71/583,Table 2,13
+UNSSC,2014,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNU,2014,assessed,0,A/71/583,Table 2,13
 UNU,2014,other_revenue,6355000,A/71/583,Table 2,13
 UNU,2014,total_expenses,75686000,A/75/373,Table 3A,50
@@ -747,6 +865,7 @@ WTO,2014,total_revenue,244866000,A/71/583,Table 2,14
 WTO,2014,voluntary_earmarked,21473000,A/75/373,Table 2C,46
 WTO,2014,voluntary_unearmarked,0,A/71/583,Table 2,14
 CTBTO,2015,assessed,0,A/77/507,Table 4,54
+CTBTO,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 FAO,2015,assessed,496623000,A/77/507,Table 4,54
 FAO,2015,other_revenue,10288000,A/71/583,Table 2,13
 FAO,2015,total_expenses,1219235000,A/75/373,Table 3A,50
@@ -760,6 +879,7 @@ IAEA,2015,total_revenue,617904000,A/71/583,Table 2,13
 IAEA,2015,voluntary_earmarked,235748000,A/75/373,Table 2C,45
 IAEA,2015,voluntary_unearmarked,0,A/71/583,Table 2,13
 IARC,2015,assessed,0,A/77/507,Table 4,54
+IARC,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 ICAO,2015,assessed,67646000,A/77/507,Table 4,54
 ICAO,2015,other_revenue,22635000,A/71/583,Table 2,13
 ICAO,2015,total_expenses,194804000,A/75/373,Table 3A,50
@@ -767,6 +887,7 @@ ICAO,2015,total_revenue,196572000,A/71/583,Table 2,13
 ICAO,2015,voluntary_earmarked,106290000,A/75/373,Table 2C,45
 ICAO,2015,voluntary_unearmarked,0,A/71/583,Table 2,13
 ICC,2015,assessed,0,A/77/507,Table 4,54
+ICC,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 IFAD,2015,assessed,0,A/71/583,Table 2,13
 IFAD,2015,other_revenue,0,A/71/583,Table 2,13
 IFAD,2015,total_expenses,168226000,A/75/373,Table 3A,50
@@ -799,12 +920,15 @@ ITC,2015,total_revenue,70627000,A/71/583,Table 2,13
 ITC,2015,voluntary_earmarked,25023000,A/75/373,Table 2C,45
 ITC,2015,voluntary_unearmarked,6785000,A/71/583,Table 2,13
 ITLOS,2015,assessed,0,A/77/507,Table 4,54
+ITLOS,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 ITU,2015,assessed,127595000,A/77/507,Table 4,54
 ITU,2015,other_revenue,42623000,A/71/583,Table 2,13
 ITU,2015,total_expenses,191833000,A/75/373,Table 3A,50
 ITU,2015,total_revenue,175891000,A/71/583,Table 2,13
 ITU,2015,voluntary_earmarked,5612000,A/75/373,Table 2C,45
 ITU,2015,voluntary_unearmarked,59000,A/71/583,Table 2,13
+OPCW,2015,assessed,0,A/77/507,Table 4,54
+OPCW,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 PAHO,2015,assessed,105620000,A/77/507,Table 4,54
 PAHO,2015,other_revenue,613857000,A/71/583,Table 2,13
 PAHO,2015,total_expenses,1379322000,A/75/373,Table 3A,50
@@ -848,6 +972,7 @@ UNAIDS,2015,total_revenue,225907000,A/71/583,Table 2,13
 UNAIDS,2015,voluntary_earmarked,23291000,A/75/373,Table 2C,45
 UNAIDS,2015,voluntary_unearmarked,196250000,A/71/583,Table 2,13
 UNCCD,2015,assessed,0,A/77/507,Table 4,54
+UNCDF,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNDP,2015,assessed,0,A/71/583,Table 2,13
 UNDP,2015,other_revenue,348265000,A/71/583,Table 2,13
 UNDP,2015,total_expenses,5057414000,A/75/373,Table 3A,50
@@ -867,6 +992,7 @@ UNESCO,2015,total_revenue,742457000,A/71/583,Table 2,13
 UNESCO,2015,voluntary_earmarked,351554000,A/75/373,Table 2C,45
 UNESCO,2015,voluntary_unearmarked,0,A/71/583,Table 2,13
 UNFCCC,2015,assessed,0,A/77/507,Table 4,54
+UNFCCC,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNFPA,2015,assessed,0,A/71/583,Table 2,13
 UNFPA,2015,other_revenue,57280000,A/71/583,Table 2,13
 UNFPA,2015,total_expenses,977376000,A/75/373,Table 3A,50
@@ -891,6 +1017,7 @@ UNIDO,2015,total_expenses,244141000,A/75/373,Table 3A,50
 UNIDO,2015,total_revenue,333823000,A/71/583,Table 2,13
 UNIDO,2015,voluntary_earmarked,250305000,A/75/373,Table 2C,45
 UNIDO,2015,voluntary_unearmarked,0,A/71/583,Table 2,13
+UNITAID,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNITAR,2015,assessed,0,A/71/583,Table 2,13
 UNITAR,2015,other_revenue,16000,A/71/583,Table 2,13
 UNITAR,2015,total_expenses,23473000,A/75/373,Table 3A,50
@@ -909,12 +1036,14 @@ UNOPS,2015,total_expenses,671526000,A/75/373,Table 3A,50
 UNOPS,2015,total_revenue,683276000,A/71/583,Table 2,13
 UNOPS,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNOPS,2015,voluntary_unearmarked,396000,A/71/583,Table 2,13
+UNRISD,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNRWA,2015,assessed,0,A/77/507,Table 4,54
 UNRWA,2015,other_revenue,23689000,A/71/583,Table 2,13
 UNRWA,2015,total_expenses,1333775000,A/75/373,Table 3A,50
 UNRWA,2015,total_revenue,1212730000,A/71/583,Table 2,13
 UNRWA,2015,voluntary_earmarked,611449000,A/75/373,Table 2C,45
 UNRWA,2015,voluntary_unearmarked,577592000,A/71/583,Table 2,13
+UNSSC,2015,voluntary_earmarked,0,A/75/373,Table 2C,45
 UNU,2015,assessed,0,A/71/583,Table 2,13
 UNU,2015,other_revenue,2439000,A/71/583,Table 2,13
 UNU,2015,total_expenses,74632000,A/75/373,Table 3A,50
@@ -1031,6 +1160,7 @@ ITU,2016,total_expenses,183605000,A/77/507,Table 3A,52
 ITU,2016,total_revenue,172197000,A/73/460,Table 2,13
 ITU,2016,voluntary_earmarked,4746000,A/77/507,Table 2C,47
 ITU,2016,voluntary_unearmarked,382000,A/73/460,Table 2,13
+OPCW,2016,assessed,0,A/77/507,Table 4,54
 OPCW,2016,total_expenses,0,A/77/507,Table 3A,52
 OPCW,2016,voluntary_earmarked,0,A/77/507,Table 2C,47
 PAHO,2016,assessed,102393000,A/77/507,Table 4,54
@@ -1106,6 +1236,7 @@ UNFCCC,2016,assessed,0,A/77/507,Table 4,54
 UNFCCC,2016,other_revenue,0,A/73/460,Table 2,13
 UNFCCC,2016,total_expenses,0,A/77/507,Table 3A,52
 UNFCCC,2016,total_revenue,0,A/73/460,Table 2,13
+UNFCCC,2016,voluntary_earmarked,0,A/77/507,Table 2C,47
 UNFCCC,2016,voluntary_unearmarked,0,A/73/460,Table 2,13
 UNFPA,2016,assessed,0,A/73/460,Table 2,13
 UNFPA,2016,other_revenue,56722000,A/73/460,Table 2,13
@@ -1168,6 +1299,7 @@ UNSSC,2016,assessed,0,A/73/460,Table 2,14
 UNSSC,2016,other_revenue,0,A/73/460,Table 2,14
 UNSSC,2016,total_expenses,0,A/77/507,Table 3A,52
 UNSSC,2016,total_revenue,0,A/73/460,Table 2,14
+UNSSC,2016,voluntary_earmarked,0,A/77/507,Table 2C,47
 UNSSC,2016,voluntary_unearmarked,0,A/73/460,Table 2,14
 UNU,2016,assessed,0,A/73/460,Table 2,14
 UNU,2016,other_revenue,16653000,A/73/460,Table 2,14
@@ -1797,6 +1929,7 @@ ILO,2019,other_revenue,47020000,A/75/373,Table 2,13
 ILO,2019,total_expenses,704861000,A/79/494,Table 3A,25
 ILO,2019,total_revenue,727034000,A/75/373,Table 2,13
 ILO,2019,voluntary_earmarked,294242000,A/79/494,Table 2C,19
+ILO,2019,voluntary_unearmarked,0,A/75/373,Table 2,13
 IMO,2019,assessed,43567000,A/81/408,Table 4,27
 IMO,2019,other_revenue,20732000,A/75/373,Table 2,13
 IMO,2019,total_expenses,60224000,A/79/494,Table 3A,25
@@ -3179,171 +3312,205 @@ WTO,2023,voluntary_earmarked,25945000,A/81/408,Table 2C,19
 WTO,2023,voluntary_unearmarked,0,A/79/494,Table 2,15
 CTBTO,2024,assessed,134023000,A/81/408,Table 2,13
 CTBTO,2024,other_revenue,12314000,A/81/408,Table 2,13
+CTBTO,2024,total_expenses,134038000,A/81/408,Table 3A,24
 CTBTO,2024,total_revenue,152516000,A/81/408,Table 2,13
 CTBTO,2024,voluntary_earmarked,6178000,A/81/408,Table 2,13
 CTBTO,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 FAO,2024,assessed,509858000,A/81/408,Table 2,13
 FAO,2024,other_revenue,10034000,A/81/408,Table 2,13
+FAO,2024,total_expenses,2186387000,A/81/408,Table 3A,24
 FAO,2024,total_revenue,2320370000,A/81/408,Table 2,13
 FAO,2024,voluntary_earmarked,1761512000,A/81/408,Table 2,13
 FAO,2024,voluntary_unearmarked,38965000,A/81/408,Table 2,13
 IAEA,2024,assessed,440926000,A/81/408,Table 2,13
 IAEA,2024,other_revenue,43956000,A/81/408,Table 2,13
+IAEA,2024,total_expenses,778995000,A/81/408,Table 3A,24
 IAEA,2024,total_revenue,754273000,A/81/408,Table 2,13
 IAEA,2024,voluntary_earmarked,269391000,A/81/408,Table 2,13
 IAEA,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 IARC,2024,assessed,25162000,A/81/408,Table 2,13
 IARC,2024,other_revenue,5421000,A/81/408,Table 2,13
+IARC,2024,total_expenses,55072000,A/81/408,Table 3A,24
 IARC,2024,total_revenue,57425000,A/81/408,Table 2,13
 IARC,2024,voluntary_earmarked,26729000,A/81/408,Table 2,13
 IARC,2024,voluntary_unearmarked,112000,A/81/408,Table 2,13
 ICAO,2024,assessed,79602000,A/81/408,Table 2,13
 ICAO,2024,other_revenue,44045000,A/81/408,Table 2,13
+ICAO,2024,total_expenses,214537000,A/81/408,Table 3A,24
 ICAO,2024,total_revenue,223517000,A/81/408,Table 2,13
 ICAO,2024,voluntary_earmarked,99870000,A/81/408,Table 2,13
 ICAO,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 ICC,2024,assessed,190404000,A/81/408,Table 2,13
 ICC,2024,other_revenue,4089000,A/81/408,Table 2,13
+ICC,2024,total_expenses,203061000,A/81/408,Table 3A,24
 ICC,2024,total_revenue,209617000,A/81/408,Table 2,13
 ICC,2024,voluntary_earmarked,15124000,A/81/408,Table 2,13
 ICC,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 IFAD,2024,assessed,0,A/81/408,Table 2,13
 IFAD,2024,other_revenue,230619000,A/81/408,Table 2,13
+IFAD,2024,total_expenses,245195000,A/81/408,Table 3A,24
 IFAD,2024,total_revenue,999297000,A/81/408,Table 2,13
 IFAD,2024,voluntary_earmarked,271801000,A/81/408,Table 2,13
 IFAD,2024,voluntary_unearmarked,496877000,A/81/408,Table 2,13
 ILO,2024,assessed,480325000,A/81/408,Table 2,13
 ILO,2024,other_revenue,117312000,A/81/408,Table 2,13
+ILO,2024,total_expenses,858210000,A/81/408,Table 3A,24
 ILO,2024,total_revenue,1050076000,A/81/408,Table 2,13
 ILO,2024,voluntary_earmarked,436008000,A/81/408,Table 2,13
 ILO,2024,voluntary_unearmarked,16432000,A/81/408,Table 2,13
 IMO,2024,assessed,44695000,A/81/408,Table 2,13
 IMO,2024,other_revenue,25702000,A/81/408,Table 2,13
+IMO,2024,total_expenses,87074000,A/81/408,Table 3A,24
 IMO,2024,total_revenue,95121000,A/81/408,Table 2,13
 IMO,2024,voluntary_earmarked,24724000,A/81/408,Table 2,13
 IMO,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 IOM,2024,assessed,92351000,A/81/408,Table 2,13
 IOM,2024,other_revenue,223980000,A/81/408,Table 2,13
+IOM,2024,total_expenses,3672507000,A/81/408,Table 3A,24
 IOM,2024,total_revenue,3709382000,A/81/408,Table 2,13
 IOM,2024,voluntary_earmarked,3367769000,A/81/408,Table 2,13
 IOM,2024,voluntary_unearmarked,25282000,A/81/408,Table 2,13
 IRMCT,2024,assessed,56561000,A/81/408,Table 2,13
 IRMCT,2024,other_revenue,8265000,A/81/408,Table 2,13
+IRMCT,2024,total_expenses,95155000,A/81/408,Table 3A,24
 IRMCT,2024,total_revenue,64826000,A/81/408,Table 2,13
 IRMCT,2024,voluntary_earmarked,0,A/81/408,Table 2,13
 IRMCT,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 ISA,2024,assessed,8884000,A/81/408,Table 2,13
 ISA,2024,other_revenue,3021000,A/81/408,Table 2,13
+ISA,2024,total_expenses,12694000,A/81/408,Table 3A,24
 ISA,2024,total_revenue,12946000,A/81/408,Table 2,13
 ISA,2024,voluntary_earmarked,840000,A/81/408,Table 2,13
 ISA,2024,voluntary_unearmarked,202000,A/81/408,Table 2,13
 ITC,2024,assessed,43254000,A/81/408,Table 2,13
 ITC,2024,other_revenue,8037000,A/81/408,Table 2,13
+ITC,2024,total_expenses,172302000,A/81/408,Table 3A,24
 ITC,2024,total_revenue,177673000,A/81/408,Table 2,13
 ITC,2024,voluntary_earmarked,124660000,A/81/408,Table 2,13
 ITC,2024,voluntary_unearmarked,1722000,A/81/408,Table 2,13
 ITLOS,2024,assessed,12098000,A/81/408,Table 2,13
 ITLOS,2024,other_revenue,337000,A/81/408,Table 2,13
+ITLOS,2024,total_expenses,19685000,A/81/408,Table 3A,24
 ITLOS,2024,total_revenue,16586000,A/81/408,Table 2,13
 ITLOS,2024,voluntary_earmarked,821000,A/81/408,Table 2,13
 ITLOS,2024,voluntary_unearmarked,3330000,A/81/408,Table 2,13
 ITU,2024,assessed,145302000,A/81/408,Table 2,13
 ITU,2024,other_revenue,46552000,A/81/408,Table 2,13
+ITU,2024,total_expenses,246411000,A/81/408,Table 3A,24
 ITU,2024,total_revenue,215484000,A/81/408,Table 2,13
 ITU,2024,voluntary_earmarked,23630000,A/81/408,Table 2,13
 ITU,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 OPCW,2024,assessed,79550000,A/81/408,Table 2,13
 OPCW,2024,other_revenue,563000,A/81/408,Table 2,13
+OPCW,2024,total_expenses,86551000,A/81/408,Table 3A,24
 OPCW,2024,total_revenue,93903000,A/81/408,Table 2,13
 OPCW,2024,voluntary_earmarked,13790000,A/81/408,Table 2,13
 OPCW,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 PAHO,2024,assessed,104295000,A/81/408,Table 2,13
 PAHO,2024,other_revenue,879983000,A/81/408,Table 2,13
+PAHO,2024,total_expenses,1120053000,A/81/408,Table 3A,24
 PAHO,2024,total_revenue,1195033000,A/81/408,Table 2,13
 PAHO,2024,voluntary_earmarked,199628000,A/81/408,Table 2,13
 PAHO,2024,voluntary_unearmarked,11127000,A/81/408,Table 2,13
 Peacekeeping Operations,2024,assessed,6296373000,A/81/408,Table 2,13
 Peacekeeping Operations,2024,other_revenue,154939000,A/81/408,Table 2,13
+Peacekeeping Operations,2024,total_expenses,7341052000,A/81/408,Table 3A,24
 Peacekeeping Operations,2024,total_revenue,6799166000,A/81/408,Table 2,13
 Peacekeeping Operations,2024,voluntary_earmarked,347854000,A/81/408,Table 2,13
 Peacekeeping Operations,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 UN Secretariat,2024,assessed,3305004000,A/81/408,Table 2,13
 UN Secretariat,2024,other_revenue,1088230000,A/81/408,Table 2,13
+UN Secretariat,2024,total_expenses,7600990000,A/81/408,Table 3A,24
 UN Secretariat,2024,total_revenue,7639456000,A/81/408,Table 2,13
 UN Secretariat,2024,voluntary_earmarked,3035750000,A/81/408,Table 2,13
 UN Secretariat,2024,voluntary_unearmarked,210471000,A/81/408,Table 2,13
 UN Tourism,2024,assessed,15593000,A/81/408,Table 2,13
 UN Tourism,2024,other_revenue,3555000,A/81/408,Table 2,13
+UN Tourism,2024,total_expenses,33356000,A/81/408,Table 3A,25
 UN Tourism,2024,total_revenue,36916000,A/81/408,Table 2,13
 UN Tourism,2024,voluntary_earmarked,17736000,A/81/408,Table 2,13
 UN Tourism,2024,voluntary_unearmarked,31000,A/81/408,Table 2,13
 UN Women,2024,assessed,10788000,A/81/408,Table 2,14
 UN Women,2024,other_revenue,31024000,A/81/408,Table 2,14
+UN Women,2024,total_expenses,622770000,A/81/408,Table 3A,25
 UN Women,2024,total_revenue,520495000,A/81/408,Table 2,14
 UN Women,2024,voluntary_earmarked,381066000,A/81/408,Table 2,14
 UN Women,2024,voluntary_unearmarked,97616000,A/81/408,Table 2,14
 UN-Habitat,2024,assessed,15619000,A/81/408,Table 2,14
 UN-Habitat,2024,other_revenue,24880000,A/81/408,Table 2,14
+UN-Habitat,2024,total_expenses,188264000,A/81/408,Table 3A,24
 UN-Habitat,2024,total_revenue,227364000,A/81/408,Table 2,14
 UN-Habitat,2024,voluntary_earmarked,180474000,A/81/408,Table 2,14
 UN-Habitat,2024,voluntary_unearmarked,6391000,A/81/408,Table 2,14
 UNAIDS,2024,assessed,0,A/81/408,Table 2,13
 UNAIDS,2024,other_revenue,4565000,A/81/408,Table 2,13
+UNAIDS,2024,total_expenses,203716000,A/81/408,Table 3A,24
 UNAIDS,2024,total_revenue,230867000,A/81/408,Table 2,13
 UNAIDS,2024,voluntary_earmarked,81857000,A/81/408,Table 2,13
 UNAIDS,2024,voluntary_unearmarked,144445000,A/81/408,Table 2,13
 UNCCD,2024,assessed,8551000,A/81/408,Table 2,13
 UNCCD,2024,other_revenue,2248000,A/81/408,Table 2,13
+UNCCD,2024,total_expenses,40130000,A/81/408,Table 3A,24
 UNCCD,2024,total_revenue,61000000,A/81/408,Table 2,13
 UNCCD,2024,voluntary_earmarked,50202000,A/81/408,Table 2,13
 UNCCD,2024,voluntary_unearmarked,0,A/81/408,Table 2,13
 UNCDF,2024,assessed,0,A/81/408,Table 2,13
 UNCDF,2024,other_revenue,13745000,A/81/408,Table 2,13
+UNCDF,2024,total_expenses,84897000,A/81/408,Table 3A,24
 UNCDF,2024,total_revenue,102546000,A/81/408,Table 2,13
 UNCDF,2024,voluntary_earmarked,87690000,A/81/408,Table 2,13
 UNCDF,2024,voluntary_unearmarked,1111000,A/81/408,Table 2,13
 UNDP,2024,assessed,0,A/81/408,Table 2,13
 UNDP,2024,other_revenue,644646000,A/81/408,Table 2,13
+UNDP,2024,total_expenses,5315327000,A/81/408,Table 3A,24
 UNDP,2024,total_revenue,5294056000,A/81/408,Table 2,13
 UNDP,2024,voluntary_earmarked,4156747000,A/81/408,Table 2,13
 UNDP,2024,voluntary_unearmarked,492662000,A/81/408,Table 2,13
 UNEP,2024,assessed,231882000,A/81/408,Table 2,13
 UNEP,2024,other_revenue,122176000,A/81/408,Table 2,13
+UNEP,2024,total_expenses,808064000,A/81/408,Table 3A,24
 UNEP,2024,total_revenue,1077833000,A/81/408,Table 2,13
 UNEP,2024,voluntary_earmarked,653928000,A/81/408,Table 2,13
 UNEP,2024,voluntary_unearmarked,69848000,A/81/408,Table 2,13
 UNESCO,2024,assessed,349108000,A/81/408,Table 2,13
 UNESCO,2024,other_revenue,96428000,A/81/408,Table 2,13
+UNESCO,2024,total_expenses,848684000,A/81/408,Table 3A,24
 UNESCO,2024,total_revenue,916689000,A/81/408,Table 2,13
 UNESCO,2024,voluntary_earmarked,411770000,A/81/408,Table 2,13
 UNESCO,2024,voluntary_unearmarked,59383000,A/81/408,Table 2,13
 UNFCCC,2024,assessed,40800000,A/81/408,Table 2,14
 UNFCCC,2024,other_revenue,15140000,A/81/408,Table 2,14
+UNFCCC,2024,total_expenses,122382000,A/81/408,Table 3A,24
 UNFCCC,2024,total_revenue,130464000,A/81/408,Table 2,14
 UNFCCC,2024,voluntary_earmarked,73672000,A/81/408,Table 2,14
 UNFCCC,2024,voluntary_unearmarked,851000,A/81/408,Table 2,14
 UNFPA,2024,assessed,0,A/81/408,Table 2,14
 UNFPA,2024,other_revenue,192224000,A/81/408,Table 2,14
+UNFPA,2024,total_expenses,1528013000,A/81/408,Table 3A,24
 UNFPA,2024,total_revenue,1740065000,A/81/408,Table 2,14
 UNFPA,2024,voluntary_earmarked,1316769000,A/81/408,Table 2,14
 UNFPA,2024,voluntary_unearmarked,231072000,A/81/408,Table 2,14
 UNHCR,2024,assessed,50497000,A/81/408,Table 2,14
 UNHCR,2024,other_revenue,161745000,A/81/408,Table 2,14
+UNHCR,2024,total_expenses,4894644000,A/81/408,Table 3A,24
 UNHCR,2024,total_revenue,4735829000,A/81/408,Table 2,14
 UNHCR,2024,voluntary_earmarked,3937609000,A/81/408,Table 2,14
 UNHCR,2024,voluntary_unearmarked,585978000,A/81/408,Table 2,14
 UNICEF,2024,assessed,0,A/81/408,Table 2,14
 UNICEF,2024,other_revenue,482362000,A/81/408,Table 2,14
+UNICEF,2024,total_expenses,8514715000,A/81/408,Table 3A,24
 UNICEF,2024,total_revenue,8611609000,A/81/408,Table 2,14
 UNICEF,2024,voluntary_earmarked,6913749000,A/81/408,Table 2,14
 UNICEF,2024,voluntary_unearmarked,1215498000,A/81/408,Table 2,14
 UNICRI,2024,assessed,0,A/81/408,Table 2,14
 UNICRI,2024,other_revenue,2015000,A/81/408,Table 2,14
+UNICRI,2024,total_expenses,12358000,A/81/408,Table 3A,24
 UNICRI,2024,total_revenue,16107000,A/81/408,Table 2,14
 UNICRI,2024,voluntary_earmarked,11827000,A/81/408,Table 2,14
 UNICRI,2024,voluntary_unearmarked,2265000,A/81/408,Table 2,14
 UNIDO,2024,assessed,82196000,A/81/408,Table 2,14
 UNIDO,2024,other_revenue,32995000,A/81/408,Table 2,14
+UNIDO,2024,total_expenses,324951000,A/81/408,Table 3A,24
 UNIDO,2024,total_revenue,320466000,A/81/408,Table 2,14
 UNIDO,2024,voluntary_earmarked,205276000,A/81/408,Table 2,14
 UNIDO,2024,voluntary_unearmarked,0,A/81/408,Table 2,14
@@ -3354,236 +3521,283 @@ UNITAID,2024,voluntary_earmarked,30298000,A/81/408,Table 2,14
 UNITAID,2024,voluntary_unearmarked,125815000,A/81/408,Table 2,14
 UNITAR,2024,assessed,0,A/81/408,Table 2,14
 UNITAR,2024,other_revenue,3110000,A/81/408,Table 2,14
+UNITAR,2024,total_expenses,57388000,A/81/408,Table 3A,24
 UNITAR,2024,total_revenue,65284000,A/81/408,Table 2,14
 UNITAR,2024,voluntary_earmarked,61862000,A/81/408,Table 2,14
 UNITAR,2024,voluntary_unearmarked,311000,A/81/408,Table 2,14
 UNODC,2024,assessed,37180000,A/81/408,Table 2,14
 UNODC,2024,other_revenue,76704000,A/81/408,Table 2,14
+UNODC,2024,total_expenses,472441000,A/81/408,Table 3A,24
 UNODC,2024,total_revenue,560601000,A/81/408,Table 2,14
 UNODC,2024,voluntary_earmarked,442763000,A/81/408,Table 2,14
 UNODC,2024,voluntary_unearmarked,3954000,A/81/408,Table 2,14
 UNOPS,2024,assessed,0,A/81/408,Table 2,14
 UNOPS,2024,other_revenue,1568890000,A/81/408,Table 2,14
+UNOPS,2024,total_expenses,1481769000,A/81/408,Table 3A,24
 UNOPS,2024,total_revenue,1568890000,A/81/408,Table 2,14
 UNOPS,2024,voluntary_earmarked,0,A/81/408,Table 2,14
 UNOPS,2024,voluntary_unearmarked,0,A/81/408,Table 2,14
 UNRWA,2024,assessed,71309000,A/81/408,Table 2,14
 UNRWA,2024,other_revenue,43951000,A/81/408,Table 2,14
+UNRWA,2024,total_expenses,1273234000,A/81/408,Table 3A,24
 UNRWA,2024,total_revenue,1376718000,A/81/408,Table 2,14
 UNRWA,2024,voluntary_earmarked,698869000,A/81/408,Table 2,14
 UNRWA,2024,voluntary_unearmarked,562589000,A/81/408,Table 2,14
 UNSSC,2024,assessed,0,A/81/408,Table 2,14
 UNSSC,2024,other_revenue,1625000,A/81/408,Table 2,14
+UNSSC,2024,total_expenses,21569000,A/81/408,Table 3A,24
 UNSSC,2024,total_revenue,21819000,A/81/408,Table 2,14
 UNSSC,2024,voluntary_earmarked,15471000,A/81/408,Table 2,14
 UNSSC,2024,voluntary_unearmarked,4724000,A/81/408,Table 2,14
 UNU,2024,assessed,0,A/81/408,Table 2,14
 UNU,2024,other_revenue,44663000,A/81/408,Table 2,14
+UNU,2024,total_expenses,80480000,A/81/408,Table 3A,24
 UNU,2024,total_revenue,114879000,A/81/408,Table 2,14
 UNU,2024,voluntary_earmarked,24618000,A/81/408,Table 2,14
 UNU,2024,voluntary_unearmarked,45598000,A/81/408,Table 2,14
 UNV,2024,assessed,0,A/81/408,Table 2,14
 UNV,2024,other_revenue,5047000,A/81/408,Table 2,14
+UNV,2024,total_expenses,27195000,A/81/408,Table 3A,24
 UNV,2024,total_revenue,32877000,A/81/408,Table 2,14
 UNV,2024,voluntary_earmarked,27830000,A/81/408,Table 2,14
 UNV,2024,voluntary_unearmarked,0,A/81/408,Table 2,14
 UPU,2024,assessed,42660000,A/81/408,Table 2,14
 UPU,2024,other_revenue,28432000,A/81/408,Table 2,14
+UPU,2024,total_expenses,91055000,A/81/408,Table 3A,25
 UPU,2024,total_revenue,96816000,A/81/408,Table 2,14
 UPU,2024,voluntary_earmarked,25724000,A/81/408,Table 2,14
 UPU,2024,voluntary_unearmarked,0,A/81/408,Table 2,14
 WFP,2024,assessed,0,A/81/408,Table 2,14
 WFP,2024,other_revenue,638117000,A/81/408,Table 2,14
+WFP,2024,total_expenses,9158083000,A/81/408,Table 3A,25
 WFP,2024,total_revenue,10373125000,A/81/408,Table 2,14
 WFP,2024,voluntary_earmarked,9125559000,A/81/408,Table 2,14
 WFP,2024,voluntary_unearmarked,609449000,A/81/408,Table 2,14
 WHO,2024,assessed,469989000,A/81/408,Table 2,14
 WHO,2024,other_revenue,48868000,A/81/408,Table 2,14
+WHO,2024,total_expenses,3763353000,A/81/408,Table 3A,25
 WHO,2024,total_revenue,3172439000,A/81/408,Table 2,14
 WHO,2024,voluntary_earmarked,2376238000,A/81/408,Table 2,14
 WHO,2024,voluntary_unearmarked,277344000,A/81/408,Table 2,14
 WIPO,2024,assessed,19550000,A/81/408,Table 2,14
 WIPO,2024,other_revenue,519387000,A/81/408,Table 2,14
+WIPO,2024,total_expenses,436828000,A/81/408,Table 3A,25
 WIPO,2024,total_revenue,556373000,A/81/408,Table 2,14
 WIPO,2024,voluntary_earmarked,17436000,A/81/408,Table 2,14
 WIPO,2024,voluntary_unearmarked,0,A/81/408,Table 2,14
 WMO,2024,assessed,77317000,A/81/408,Table 2,14
 WMO,2024,other_revenue,8330000,A/81/408,Table 2,14
+WMO,2024,total_expenses,124775000,A/81/408,Table 3A,25
 WMO,2024,total_revenue,120753000,A/81/408,Table 2,14
 WMO,2024,voluntary_earmarked,33031000,A/81/408,Table 2,14
 WMO,2024,voluntary_unearmarked,2075000,A/81/408,Table 2,14
 WTO,2024,assessed,226126000,A/81/408,Table 2,14
 WTO,2024,other_revenue,5722000,A/81/408,Table 2,14
+WTO,2024,total_expenses,201589000,A/81/408,Table 3A,25
 WTO,2024,total_revenue,254157000,A/81/408,Table 2,14
 WTO,2024,voluntary_earmarked,22309000,A/81/408,Table 2,14
 WTO,2024,voluntary_unearmarked,0,A/81/408,Table 2,14
 CTBTO,2025,assessed,141331000,A/81/408,Table 2,13
 CTBTO,2025,other_revenue,10084000,A/81/408,Table 2,13
+CTBTO,2025,total_expenses,143357000,A/81/408,Table 3A,24
 CTBTO,2025,total_revenue,155834000,A/81/408,Table 2,13
 CTBTO,2025,voluntary_earmarked,4419000,A/81/408,Table 2,13
 CTBTO,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 FAO,2025,assessed,496322000,A/81/408,Table 2,13
 FAO,2025,other_revenue,31270000,A/81/408,Table 2,13
+FAO,2025,total_expenses,2167085000,A/81/408,Table 3A,24
 FAO,2025,total_revenue,2356914000,A/81/408,Table 2,13
 FAO,2025,voluntary_earmarked,1829321000,A/81/408,Table 2,13
 FAO,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 IAEA,2025,assessed,513592000,A/81/408,Table 2,13
 IAEA,2025,other_revenue,30728000,A/81/408,Table 2,13
+IAEA,2025,total_expenses,866759000,A/81/408,Table 3A,24
 IAEA,2025,total_revenue,833171000,A/81/408,Table 2,13
 IAEA,2025,voluntary_earmarked,288851000,A/81/408,Table 2,13
 IAEA,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 IARC,2025,assessed,29255000,A/81/408,Table 2,13
 IARC,2025,other_revenue,5991000,A/81/408,Table 2,13
+IARC,2025,total_expenses,54178000,A/81/408,Table 3A,24
 IARC,2025,total_revenue,64760000,A/81/408,Table 2,13
 IARC,2025,voluntary_earmarked,29390000,A/81/408,Table 2,13
 IARC,2025,voluntary_unearmarked,125000,A/81/408,Table 2,13
 ICAO,2025,assessed,94913000,A/81/408,Table 2,13
 ICAO,2025,other_revenue,36807000,A/81/408,Table 2,13
+ICAO,2025,total_expenses,250367000,A/81/408,Table 3A,24
 ICAO,2025,total_revenue,249244000,A/81/408,Table 2,13
 ICAO,2025,voluntary_earmarked,117524000,A/81/408,Table 2,13
 ICAO,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 ICC,2025,assessed,223863000,A/81/408,Table 2,13
 ICC,2025,other_revenue,1632000,A/81/408,Table 2,13
+ICC,2025,total_expenses,229970000,A/81/408,Table 3A,24
 ICC,2025,total_revenue,233675000,A/81/408,Table 2,13
 ICC,2025,voluntary_earmarked,8180000,A/81/408,Table 2,13
 ICC,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 IFAD,2025,assessed,0,A/81/408,Table 2,13
 IFAD,2025,other_revenue,239733000,A/81/408,Table 2,13
+IFAD,2025,total_expenses,263456000,A/81/408,Table 3A,24
 IFAD,2025,total_revenue,966547000,A/81/408,Table 2,13
 IFAD,2025,voluntary_earmarked,263174000,A/81/408,Table 2,13
 IFAD,2025,voluntary_unearmarked,463640000,A/81/408,Table 2,13
 ILO,2025,assessed,437185000,A/81/408,Table 2,13
 ILO,2025,other_revenue,107580000,A/81/408,Table 2,13
+ILO,2025,total_expenses,863041000,A/81/408,Table 3A,24
 ILO,2025,total_revenue,984188000,A/81/408,Table 2,13
 ILO,2025,voluntary_earmarked,421555000,A/81/408,Table 2,13
 ILO,2025,voluntary_unearmarked,17868000,A/81/408,Table 2,13
 IMO,2025,assessed,50717000,A/81/408,Table 2,13
 IMO,2025,other_revenue,29763000,A/81/408,Table 2,13
+IMO,2025,total_expenses,99941000,A/81/408,Table 3A,24
 IMO,2025,total_revenue,105214000,A/81/408,Table 2,13
 IMO,2025,voluntary_earmarked,24734000,A/81/408,Table 2,13
 IMO,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 IOM,2025,assessed,98640000,A/81/408,Table 2,13
 IOM,2025,other_revenue,197878000,A/81/408,Table 2,13
+IOM,2025,total_expenses,2951278000,A/81/408,Table 3A,24
 IOM,2025,total_revenue,2840208000,A/81/408,Table 2,13
 IOM,2025,voluntary_earmarked,2494363000,A/81/408,Table 2,13
 IOM,2025,voluntary_unearmarked,49328000,A/81/408,Table 2,13
 IRMCT,2025,assessed,53512000,A/81/408,Table 2,13
 IRMCT,2025,other_revenue,7038000,A/81/408,Table 2,13
+IRMCT,2025,total_expenses,67593000,A/81/408,Table 3A,24
 IRMCT,2025,total_revenue,60550000,A/81/408,Table 2,13
 IRMCT,2025,voluntary_earmarked,0,A/81/408,Table 2,13
 IRMCT,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 ISA,2025,assessed,10727000,A/81/408,Table 2,13
 ISA,2025,other_revenue,3473000,A/81/408,Table 2,13
+ISA,2025,total_expenses,14344000,A/81/408,Table 3A,24
 ISA,2025,total_revenue,15283000,A/81/408,Table 2,13
 ISA,2025,voluntary_earmarked,654000,A/81/408,Table 2,13
 ISA,2025,voluntary_unearmarked,428000,A/81/408,Table 2,13
 ITC,2025,assessed,0,A/81/408,Table 2,13
 ITC,2025,other_revenue,0,A/81/408,Table 2,13
+ITC,2025,total_expenses,0,A/81/408,Table 3A,24
 ITC,2025,total_revenue,0,A/81/408,Table 2,13
 ITC,2025,voluntary_earmarked,0,A/81/408,Table 2,13
 ITC,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 ITLOS,2025,assessed,15581000,A/81/408,Table 2,13
 ITLOS,2025,other_revenue,3429000,A/81/408,Table 2,13
+ITLOS,2025,total_expenses,19217000,A/81/408,Table 3A,24
 ITLOS,2025,total_revenue,23666000,A/81/408,Table 2,13
 ITLOS,2025,voluntary_earmarked,877000,A/81/408,Table 2,13
 ITLOS,2025,voluntary_unearmarked,3779000,A/81/408,Table 2,13
 ITU,2025,assessed,165267000,A/81/408,Table 2,13
 ITU,2025,other_revenue,50810000,A/81/408,Table 2,13
+ITU,2025,total_expenses,254834000,A/81/408,Table 3A,24
 ITU,2025,total_revenue,248772000,A/81/408,Table 2,13
 ITU,2025,voluntary_earmarked,32695000,A/81/408,Table 2,13
 ITU,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 OPCW,2025,assessed,78066000,A/81/408,Table 2,13
 OPCW,2025,other_revenue,486000,A/81/408,Table 2,13
+OPCW,2025,total_expenses,106038000,A/81/408,Table 3A,24
 OPCW,2025,total_revenue,93167000,A/81/408,Table 2,13
 OPCW,2025,voluntary_earmarked,14615000,A/81/408,Table 2,13
 OPCW,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 PAHO,2025,assessed,104295000,A/81/408,Table 2,13
 PAHO,2025,other_revenue,971963000,A/81/408,Table 2,13
+PAHO,2025,total_expenses,1258110000,A/81/408,Table 3A,24
 PAHO,2025,total_revenue,1302086000,A/81/408,Table 2,13
 PAHO,2025,voluntary_earmarked,213703000,A/81/408,Table 2,13
 PAHO,2025,voluntary_unearmarked,12126000,A/81/408,Table 2,13
 Peacekeeping Operations,2025,assessed,5544768000,A/81/408,Table 2,13
 Peacekeeping Operations,2025,other_revenue,143672000,A/81/408,Table 2,13
+Peacekeeping Operations,2025,total_expenses,6146167000,A/81/408,Table 3A,24
 Peacekeeping Operations,2025,total_revenue,6018837000,A/81/408,Table 2,13
 Peacekeeping Operations,2025,voluntary_earmarked,330397000,A/81/408,Table 2,13
 Peacekeeping Operations,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 UN Secretariat,2025,assessed,3407100000,A/81/408,Table 2,13
 UN Secretariat,2025,other_revenue,1273324000,A/81/408,Table 2,13
+UN Secretariat,2025,total_expenses,7440790000,A/81/408,Table 3A,24
 UN Secretariat,2025,total_revenue,7346274000,A/81/408,Table 2,13
 UN Secretariat,2025,voluntary_earmarked,2438833000,A/81/408,Table 2,13
 UN Secretariat,2025,voluntary_unearmarked,227016000,A/81/408,Table 2,13
 UN Tourism,2025,assessed,18862000,A/81/408,Table 2,13
 UN Tourism,2025,other_revenue,2167000,A/81/408,Table 2,13
+UN Tourism,2025,total_expenses,41963000,A/81/408,Table 3A,25
 UN Tourism,2025,total_revenue,47208000,A/81/408,Table 2,13
 UN Tourism,2025,voluntary_earmarked,26140000,A/81/408,Table 2,13
 UN Tourism,2025,voluntary_unearmarked,38000,A/81/408,Table 2,13
 UN Women,2025,assessed,9727000,A/81/408,Table 2,14
 UN Women,2025,other_revenue,32621000,A/81/408,Table 2,14
+UN Women,2025,total_expenses,638438000,A/81/408,Table 3A,25
 UN Women,2025,total_revenue,597367000,A/81/408,Table 2,14
 UN Women,2025,voluntary_earmarked,413058000,A/81/408,Table 2,14
 UN Women,2025,voluntary_unearmarked,141962000,A/81/408,Table 2,14
 UN-Habitat,2025,assessed,16609000,A/81/408,Table 2,14
 UN-Habitat,2025,other_revenue,38299000,A/81/408,Table 2,14
+UN-Habitat,2025,total_expenses,234715000,A/81/408,Table 3A,24
 UN-Habitat,2025,total_revenue,219434000,A/81/408,Table 2,14
 UN-Habitat,2025,voluntary_earmarked,159779000,A/81/408,Table 2,14
 UN-Habitat,2025,voluntary_unearmarked,4747000,A/81/408,Table 2,14
 UNAIDS,2025,assessed,0,A/81/408,Table 2,13
 UNAIDS,2025,other_revenue,5332000,A/81/408,Table 2,13
+UNAIDS,2025,total_expenses,181043000,A/81/408,Table 3A,24
 UNAIDS,2025,total_revenue,94329000,A/81/408,Table 2,13
 UNAIDS,2025,voluntary_earmarked,28303000,A/81/408,Table 2,13
 UNAIDS,2025,voluntary_unearmarked,60694000,A/81/408,Table 2,13
 UNCCD,2025,assessed,8709000,A/81/408,Table 2,13
 UNCCD,2025,other_revenue,5260000,A/81/408,Table 2,13
+UNCCD,2025,total_expenses,34052000,A/81/408,Table 3A,24
 UNCCD,2025,total_revenue,46066000,A/81/408,Table 2,13
 UNCCD,2025,voluntary_earmarked,32097000,A/81/408,Table 2,13
 UNCCD,2025,voluntary_unearmarked,0,A/81/408,Table 2,13
 UNCDF,2025,assessed,0,A/81/408,Table 2,13
 UNCDF,2025,other_revenue,13622000,A/81/408,Table 2,13
+UNCDF,2025,total_expenses,91108000,A/81/408,Table 3A,24
 UNCDF,2025,total_revenue,143991000,A/81/408,Table 2,13
 UNCDF,2025,voluntary_earmarked,127364000,A/81/408,Table 2,13
 UNCDF,2025,voluntary_unearmarked,3005000,A/81/408,Table 2,13
 UNDP,2025,assessed,0,A/81/408,Table 2,13
 UNDP,2025,other_revenue,580503000,A/81/408,Table 2,13
+UNDP,2025,total_expenses,5547425000,A/81/408,Table 3A,24
 UNDP,2025,total_revenue,5385515000,A/81/408,Table 2,13
 UNDP,2025,voluntary_earmarked,4397778000,A/81/408,Table 2,13
 UNDP,2025,voluntary_unearmarked,407234000,A/81/408,Table 2,13
 UNEP,2025,assessed,234954000,A/81/408,Table 2,13
 UNEP,2025,other_revenue,120716000,A/81/408,Table 2,13
+UNEP,2025,total_expenses,802623000,A/81/408,Table 3A,24
 UNEP,2025,total_revenue,1127994000,A/81/408,Table 2,13
 UNEP,2025,voluntary_earmarked,687482000,A/81/408,Table 2,13
 UNEP,2025,voluntary_unearmarked,84842000,A/81/408,Table 2,13
 UNESCO,2025,assessed,339348000,A/81/408,Table 2,13
 UNESCO,2025,other_revenue,125286000,A/81/408,Table 2,13
+UNESCO,2025,total_expenses,904506000,A/81/408,Table 3A,24
 UNESCO,2025,total_revenue,913112000,A/81/408,Table 2,13
 UNESCO,2025,voluntary_earmarked,397357000,A/81/408,Table 2,13
 UNESCO,2025,voluntary_unearmarked,51121000,A/81/408,Table 2,13
 UNFCCC,2025,assessed,37810000,A/81/408,Table 2,14
 UNFCCC,2025,other_revenue,19228000,A/81/408,Table 2,14
+UNFCCC,2025,total_expenses,145275000,A/81/408,Table 3A,24
 UNFCCC,2025,total_revenue,120222000,A/81/408,Table 2,14
 UNFCCC,2025,voluntary_earmarked,62383000,A/81/408,Table 2,14
 UNFCCC,2025,voluntary_unearmarked,801000,A/81/408,Table 2,14
 UNFPA,2025,assessed,0,A/81/408,Table 2,14
 UNFPA,2025,other_revenue,217130000,A/81/408,Table 2,14
+UNFPA,2025,total_expenses,1498163000,A/81/408,Table 3A,24
 UNFPA,2025,total_revenue,1637487000,A/81/408,Table 2,14
 UNFPA,2025,voluntary_earmarked,881493000,A/81/408,Table 2,14
 UNFPA,2025,voluntary_unearmarked,538864000,A/81/408,Table 2,14
 UNHCR,2025,assessed,51091000,A/81/408,Table 2,14
 UNHCR,2025,other_revenue,145658000,A/81/408,Table 2,14
+UNHCR,2025,total_expenses,3977187000,A/81/408,Table 3A,24
 UNHCR,2025,total_revenue,4112475000,A/81/408,Table 2,14
 UNHCR,2025,voluntary_earmarked,3132471000,A/81/408,Table 2,14
 UNHCR,2025,voluntary_unearmarked,783255000,A/81/408,Table 2,14
 UNICEF,2025,assessed,0,A/81/408,Table 2,14
 UNICEF,2025,other_revenue,475116000,A/81/408,Table 2,14
+UNICEF,2025,total_expenses,8576243000,A/81/408,Table 3A,24
 UNICEF,2025,total_revenue,7870623000,A/81/408,Table 2,14
 UNICEF,2025,voluntary_earmarked,5984914000,A/81/408,Table 2,14
 UNICEF,2025,voluntary_unearmarked,1410593000,A/81/408,Table 2,14
 UNICRI,2025,assessed,0,A/81/408,Table 2,14
 UNICRI,2025,other_revenue,2200000,A/81/408,Table 2,14
+UNICRI,2025,total_expenses,14366000,A/81/408,Table 3A,24
 UNICRI,2025,total_revenue,16958000,A/81/408,Table 2,14
 UNICRI,2025,voluntary_earmarked,11353000,A/81/408,Table 2,14
 UNICRI,2025,voluntary_unearmarked,3405000,A/81/408,Table 2,14
 UNIDO,2025,assessed,92466000,A/81/408,Table 2,14
 UNIDO,2025,other_revenue,52340000,A/81/408,Table 2,14
+UNIDO,2025,total_expenses,414515000,A/81/408,Table 3A,24
 UNIDO,2025,total_revenue,517532000,A/81/408,Table 2,14
 UNIDO,2025,voluntary_earmarked,372726000,A/81/408,Table 2,14
 UNIDO,2025,voluntary_unearmarked,0,A/81/408,Table 2,14
@@ -3594,66 +3808,79 @@ UNITAID,2025,voluntary_earmarked,64524000,A/81/408,Table 2,14
 UNITAID,2025,voluntary_unearmarked,123915000,A/81/408,Table 2,14
 UNITAR,2025,assessed,0,A/81/408,Table 2,14
 UNITAR,2025,other_revenue,13048000,A/81/408,Table 2,14
+UNITAR,2025,total_expenses,60993000,A/81/408,Table 3A,24
 UNITAR,2025,total_revenue,63241000,A/81/408,Table 2,14
 UNITAR,2025,voluntary_earmarked,49796000,A/81/408,Table 2,14
 UNITAR,2025,voluntary_unearmarked,396000,A/81/408,Table 2,14
 UNODC,2025,assessed,36166000,A/81/408,Table 2,14
 UNODC,2025,other_revenue,86019000,A/81/408,Table 2,14
+UNODC,2025,total_expenses,472661000,A/81/408,Table 3A,24
 UNODC,2025,total_revenue,603058000,A/81/408,Table 2,14
 UNODC,2025,voluntary_earmarked,477425000,A/81/408,Table 2,14
 UNODC,2025,voluntary_unearmarked,3448000,A/81/408,Table 2,14
 UNOPS,2025,assessed,0,A/81/408,Table 2,14
 UNOPS,2025,other_revenue,2953794000,A/81/408,Table 2,14
+UNOPS,2025,total_expenses,2914028000,A/81/408,Table 3A,24
 UNOPS,2025,total_revenue,2953794000,A/81/408,Table 2,14
 UNOPS,2025,voluntary_earmarked,0,A/81/408,Table 2,14
 UNOPS,2025,voluntary_unearmarked,0,A/81/408,Table 2,14
 UNRWA,2025,assessed,76896000,A/81/408,Table 2,14
 UNRWA,2025,other_revenue,73278000,A/81/408,Table 2,14
+UNRWA,2025,total_expenses,1252004000,A/81/408,Table 3A,24
 UNRWA,2025,total_revenue,982011000,A/81/408,Table 2,14
 UNRWA,2025,voluntary_earmarked,344404000,A/81/408,Table 2,14
 UNRWA,2025,voluntary_unearmarked,487433000,A/81/408,Table 2,14
 UNSSC,2025,assessed,0,A/81/408,Table 2,14
 UNSSC,2025,other_revenue,2054000,A/81/408,Table 2,14
+UNSSC,2025,total_expenses,20438000,A/81/408,Table 3A,24
 UNSSC,2025,total_revenue,21107000,A/81/408,Table 2,14
 UNSSC,2025,voluntary_earmarked,12617000,A/81/408,Table 2,14
 UNSSC,2025,voluntary_unearmarked,6435000,A/81/408,Table 2,14
 UNU,2025,assessed,0,A/81/408,Table 2,14
 UNU,2025,other_revenue,71710000,A/81/408,Table 2,14
+UNU,2025,total_expenses,84117000,A/81/408,Table 3A,24
 UNU,2025,total_revenue,136948000,A/81/408,Table 2,14
 UNU,2025,voluntary_earmarked,24574000,A/81/408,Table 2,14
 UNU,2025,voluntary_unearmarked,40665000,A/81/408,Table 2,14
 UNV,2025,assessed,0,A/81/408,Table 2,14
 UNV,2025,other_revenue,5484000,A/81/408,Table 2,14
+UNV,2025,total_expenses,29695000,A/81/408,Table 3A,24
 UNV,2025,total_revenue,30065000,A/81/408,Table 2,14
 UNV,2025,voluntary_earmarked,24581000,A/81/408,Table 2,14
 UNV,2025,voluntary_unearmarked,0,A/81/408,Table 2,14
 UPU,2025,assessed,48744000,A/81/408,Table 2,14
 UPU,2025,other_revenue,37704000,A/81/408,Table 2,14
+UPU,2025,total_expenses,103907000,A/81/408,Table 3A,25
 UPU,2025,total_revenue,98217000,A/81/408,Table 2,14
 UPU,2025,voluntary_earmarked,11769000,A/81/408,Table 2,14
 UPU,2025,voluntary_unearmarked,0,A/81/408,Table 2,14
 WFP,2025,assessed,0,A/81/408,Table 2,14
 WFP,2025,other_revenue,573663000,A/81/408,Table 2,14
+WFP,2025,total_expenses,8576703000,A/81/408,Table 3A,25
 WFP,2025,total_revenue,6925379000,A/81/408,Table 2,14
 WFP,2025,voluntary_earmarked,5907384000,A/81/408,Table 2,14
 WFP,2025,voluntary_unearmarked,444333000,A/81/408,Table 2,14
 WHO,2025,assessed,411779000,A/81/408,Table 2,14
 WHO,2025,other_revenue,45878000,A/81/408,Table 2,14
+WHO,2025,total_expenses,3429274000,A/81/408,Table 3A,25
 WHO,2025,total_revenue,3137757000,A/81/408,Table 2,14
 WHO,2025,voluntary_earmarked,2572633000,A/81/408,Table 2,14
 WHO,2025,voluntary_unearmarked,107468000,A/81/408,Table 2,14
 WIPO,2025,assessed,22309000,A/81/408,Table 2,14
 WIPO,2025,other_revenue,595428000,A/81/408,Table 2,14
+WIPO,2025,total_expenses,513290000,A/81/408,Table 3A,25
 WIPO,2025,total_revenue,630920000,A/81/408,Table 2,14
 WIPO,2025,voluntary_earmarked,13183000,A/81/408,Table 2,14
 WIPO,2025,voluntary_unearmarked,0,A/81/408,Table 2,14
 WMO,2025,assessed,88292000,A/81/408,Table 2,14
 WMO,2025,other_revenue,1782000,A/81/408,Table 2,14
+WMO,2025,total_expenses,131148000,A/81/408,Table 3A,25
 WMO,2025,total_revenue,132390000,A/81/408,Table 2,14
 WMO,2025,voluntary_earmarked,39946000,A/81/408,Table 2,14
 WMO,2025,voluntary_unearmarked,2370000,A/81/408,Table 2,14
 WTO,2025,assessed,258187000,A/81/408,Table 2,14
 WTO,2025,other_revenue,4967000,A/81/408,Table 2,14
+WTO,2025,total_expenses,313148000,A/81/408,Table 3A,25
 WTO,2025,total_revenue,286893000,A/81/408,Table 2,14
 WTO,2025,voluntary_earmarked,23740000,A/81/408,Table 2,14
 WTO,2025,voluntary_unearmarked,0,A/81/408,Table 2,14

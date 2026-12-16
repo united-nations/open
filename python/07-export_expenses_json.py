@@ -179,5 +179,7 @@ if __name__ == "__main__":
     import ceb_printed_controls
     differences = ceb_printed_controls.check()
     print(f"\nCEB printed-control check: {len(differences)} reviewed differences, none unlisted")
+    detail = ceb_printed_controls.check_detail()
+    print(f"CEB printed detail check: {len(detail)} reviewed differences, none unlisted")
 
     print("\nDone.")

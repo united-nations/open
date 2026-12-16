@@ -40,6 +40,29 @@ def load_data():
     return fused, state_info
 
 
+def load_withheld():
+    """Rows withheld by a reviewed correction (step 02): unknown amounts with a public note."""
+    path = Path("data/ceb/fused/withheld_contributions.csv")
+    if not path.exists():
+        return pd.DataFrame(columns=["year", "entity", "donor_name", "rev_cat", "note"])
+    withheld = pd.read_csv(path)
+    corrections = json.loads(Path("data/ceb/reviewed-source-corrections.json").read_text(encoding="utf-8"))["corrections"]
+    notes = {item["id"]: item["publicNote"] for item in corrections if "publicNote" in item}
+    unknown = set(withheld.correction_id) - set(notes)
+    if unknown:
+        raise ValueError(f"Withheld rows without a public note: {sorted(unknown)}")
+    withheld["entity"] = withheld.entity.map(normalize_entity)
+    withheld["rev_cat"] = withheld.rev_type.map(rev_category)
+    withheld["note"] = withheld.correction_id.map(notes)
+    return withheld
+
+
+def _withheld_entries(rows):
+    """Withheld organization x financing type pairs, amount unknown."""
+    return [{"entity": entity, "type": rev_cat, "rows": int(len(group)), "note": group.note.iloc[0]}
+            for (entity, rev_cat), group in rows.groupby(["entity", "rev_cat"], sort=True)]
+
+
 def contributor_status(name, categories, kind, state_info):
     """Reviewed status; every Government-category name must be classified.
 
@@ -115,6 +138,7 @@ def _missing_cells(rows):
 
 
 def export_donors_json(df, state_info):
+    withheld = load_withheld()
     for path in OUT.glob("donors-*.json"):
         suffix = path.stem.removeprefix("donors-")
         if suffix.isdigit() and int(suffix) not in YEARS:
@@ -149,7 +173,14 @@ def export_donors_json(df, state_info):
                 # Blank source cells behind this figure: the amount is partial.
                 donor["partial"] = True
                 donor["missingSourceCells"] = missing
+            withheld_rows = withheld[(withheld.year == year) & (withheld.donor_name == name)]
+            if len(withheld_rows):
+                # Reviewed source errors: these contributions exist, amount unknown.
+                donor["withheld"] = _withheld_entries(withheld_rows)
             donors[name] = donor
+        missing_donors = set(withheld.loc[withheld.year == year, "donor_name"]) - set(donors)
+        if missing_donors:
+            raise ValueError(f"Withheld rows for contributors without other {year} records: {sorted(missing_donors)}")
         (OUT / f"donors-{year}.json").write_text(json.dumps(donors, indent=2, allow_nan=False) + "\n")
         print(f"donors-{year}.json: {len(donors)} contributors")
 
@@ -171,6 +202,7 @@ def export_entity_revenue_json(df):
     control_years = set(pd.read_csv("data/ceb/clean/revenue.csv").calendar_year)
     controls = load_financing_controls()
     control_codes = revenue_control_source_codes()
+    withheld = load_withheld()
     for year in sorted(control_years):
         entities = {}
         for entity, rows in df[df.year == year].groupby("entity", sort=True):
@@ -189,10 +221,20 @@ def export_entity_revenue_json(df):
                 missing = sum(_missing_cells(observations).values())
                 if missing:
                     entry.update(partial=True, missingSourceCells=missing)
+                if "withheld_source_cells" in observations and observations.withheld_source_cells.sum() > 0:
+                    # Withheld rows (reviewed source errors) are in this balance.
+                    entry["withheldSourceCells"] = int(observations.withheld_source_cells.sum())
                 by_donor.append(entry)
             entities[entity] = {"total": float(rows.amount.sum()), "year": int(year),
                                 "by_type": by_type, "by_donor": sorted(by_donor, key=lambda row: (-row["total"], row["donor"])),
                                 "source_codes": sorted(set(_source_codes(rows)) | control_codes.get((int(year), entity), set()))}
+            withheld_rows = withheld[(withheld.year == year) & (withheld.entity == entity)]
+            if len(withheld_rows):
+                notes = sorted(set(withheld_rows.note))
+                entities[entity]["withheldDetail"] = {
+                    "rows": int(len(withheld_rows)), "contributors": int(withheld_rows.donor_name.nunique()),
+                    "byType": {str(k): int(v) for k, v in withheld_rows.groupby("rev_cat").size().items()},
+                    "notes": notes}
             blanks = entity_controls.groupby("rev_cat")["missing_cells"].sum() if "missing_cells" in entity_controls else pd.Series(dtype=int)
             if (blanks > 0).any():
                 # The financing control sums the reported cells; blanks are unknown.
@@ -245,6 +287,7 @@ def export_contributor_trends_json(df):
     nongov = attributed[attributed.donor_type != "Government"]
     categories = sorted(nongov.donor_type.unique().tolist())
     aggregates = {key: [] for key in ["gov", "non-gov", "unattributed", "all", *[f"cat:{category}" for category in categories]]}
+    government_years = set(pd.read_csv("data/ceb/clean/revenue_government_donors.csv").calendar_year)
     for year in YEARS:
         rows = df[df.year == year]
         year_balance = (rows.donor_name == "Unattributed") & (rows.apply(_kind, axis=1) == "calculated_balance")
@@ -257,6 +300,9 @@ def export_contributor_trends_json(df):
             if key.startswith("cat:") and group.empty:
                 # No observation of this source category in this year (the CEB
                 # category scheme changed in 2018 and 2021): unknown, not zero.
+                point = {**dict.fromkeys(point, None), "year": int(year), "available": False}
+            if key == "gov" and year not in government_years:
+                # No government detail in the source this year (C-14): unknown, not zero.
                 point = {**dict.fromkeys(point, None), "year": int(year), "available": False}
             if key == "all":
                 # Overall instrument totals come directly from the main revenue

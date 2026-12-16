@@ -95,6 +95,7 @@ const organizations: DownloadBuilder = {
     "Revenue rows use the four CEB financing types of the organization revenue data, and an organization’s revenue rows for a year add up to its total revenue.",
     "Don’t add expenditure and revenue, or rows from different years.",
     "An organization that did not report for a year has no row for that year, which is not the same as a zero.",
+    "Organization totals use the CEB controls. In 2015 the government contributor detail of IAEA, ICAO, IMO, ITU, UN Tourism, UNIDO, WIPO, WMO and WTO, and in 2016 one FAO row, are clear source errors and are not shown by contributor (see the contributors download); the totals do not change.",
   ],
   build(reader) {
     const metadata = organizationMetadata(reader);

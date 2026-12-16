@@ -23,6 +23,7 @@ import { partsId } from "@/lib/sources/parts";
 import { cebFrom, contributorAggregate } from "@/lib/sources/cebSrc";
 import {
   blankSourceCellsNote,
+  withheldContributionNotes,
   contributorOriginLabel,
   contributorFinancingPoint,
   Contributor,
@@ -379,6 +380,13 @@ export function ContributorSidebar({
                       "this amount",
                     )}
                   </p>
+                )}
+                {withheldContributionNotes(displayContributor.withheld).map(
+                  (note) => (
+                    <p key={note} className="mt-1 text-xs text-gray-500">
+                      {note}
+                    </p>
+                  ),
                 )}
 
                 <div className="mt-4">

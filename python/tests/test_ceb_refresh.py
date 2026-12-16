@@ -9,6 +9,9 @@ from unittest.mock import patch
 
 import pandas as pd
 
+# Fixtures have no rows withheld by a reviewed correction (step 02).
+NO_WITHHELD = pd.DataFrame(columns=["file", "source_row", "correction_id"])
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'python'))
 from ceb_data import normalize_frame, revenue_controls, resolve_reporting_entities, select_geographic_totals, select_sdg_expenses
@@ -76,7 +79,7 @@ class CebRefreshTests(unittest.TestCase):
                    'revenue_contrib_type.csv': ct,
                    'revenue_by_financing_instruments_and_government_contributors.csv': breakdown,
                    'expenses_sub_agency.csv': expenses}
-        with patch.object(revenue, 'load', side_effect=lambda name: sources[name].copy()), patch.object(pd.DataFrame, 'to_csv'):
+        with patch.object(revenue, 'load', side_effect=lambda name: sources.get(name, NO_WITHHELD).copy()), patch.object(pd.DataFrame, 'to_csv'):
             result = revenue.fuse_revenue()
         self.assertNotIn('Austria', set(result.donor_name))
         residual = result[result.donor_name == 'Unattributed'].iloc[0]
@@ -86,7 +89,7 @@ class CebRefreshTests(unittest.TestCase):
         self.assertTrue(result.amount.notna().all())
         # A signed discrepancy must not be clipped or reassigned to Other financing.
         gov.loc[1, 'amount'] = 120
-        with patch.object(revenue, 'load', side_effect=lambda name: sources[name].copy()), patch.object(pd.DataFrame, 'to_csv'):
+        with patch.object(revenue, 'load', side_effect=lambda name: sources.get(name, NO_WITHHELD).copy()), patch.object(pd.DataFrame, 'to_csv'):
             result = revenue.fuse_revenue()
         self.assertEqual(result.loc[result.donor_name == 'Unattributed', 'amount'].iloc[0], -20)
 

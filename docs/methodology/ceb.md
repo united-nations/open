@@ -410,35 +410,55 @@ partial records and are not published as complete system totals.
 The CEB data files can differ from the tables printed in the CEB
 financial-statistics reports to the General Assembly. `data/ceb/printed-controls.csv`
 holds the latest printing of each organization × year cell of the revenue table
-by financing type (Table 2, or Tables 2C and 4 where they print the cell later)
-and of the expense table (Table 3A), from A/67/215 to A/81/408. After the
-exports, step 07 compares the published organization figures with these cells
-(tolerance USD 500 for a cell and USD 3,000 for a total, for rounding to
-thousands). Each difference must be in the reviewed list
-`data/ceb/printed-control-differences.csv`, with both values and a reason; an
-unlisted difference, or a listed difference that changed or disappeared, stops
-the pipeline. The listed differences keep the values of the data files: the
-data files are the current release, and the reasons include later restatements,
-other splits between financing types and other reporting scopes (for example,
-UNRISD inside the UN Secretariat in 2017–2018).
+by financing type (Table 2, or Tables 2C and 4 where they print the cell later;
+a printed dash is a control of 0) and of the expense table (Table 3A), from
+A/67/215 to A/81/408. Peacekeeping expenses for 2011–2013 are not printed and
+have no control. `data/ceb/printed-detail-controls.csv` holds the printed cells
+of USD 50 million or more of Table 2A (earmarked revenue by government
+contributor) from 2013; the data files have no government detail for 2011–2012.
+
+After the exports, step 07 compares the published figures with these cells.
+Printed cells are in thousands: CEB rounds some and cuts others to thousands,
+so a cell matches when the difference is USD 500 or less, or when the printed
+value is the published value cut to thousands; a total matches within USD 3,000.
+Each other difference must be in the reviewed lists
+`data/ceb/printed-control-differences.csv` and
+`data/ceb/printed-detail-differences.csv`, with both values, a class and a
+reason. An unlisted difference, or a listed difference that changed or
+disappeared, stops the pipeline. The listed differences keep the values of the
+data files. Their classes: the data file differs from the latest printing;
+the data file keeps an earlier printing (restatement); another split between
+financing types with the same total; UNRISD inside the UN Secretariat in
+2017–2018; an out-of-date printed total (IFAD 2011); differences under USD 2,000;
+and one suspect printing (UNOPS 2011, below).
 
 Only clear errors in the data files are corrected, in step 02, from
 `data/ceb/reviewed-source-corrections.json`. Each correction cites the printed
-source and must match the raw rows exactly, or the step fails:
+source and must match the raw rows exactly, or the step fails. Corrected rows
+become unknown, not deleted, and are listed in `data/ceb/clean/withheld_rows.csv`:
 
-- UNOPS 2011 expenses: the data files copy the first printing (USD 76.0 million);
-  A/69/305 and A/71/583 print USD 760.4 million, which is used.
 - FAO 2016, Ecuador: a second earmarked row of USD 130.9 million has no printed
-  counterpart (A/73/460, Table 2A, page 21, prints USD 0.56 million, equal to the other
-  row). The row is withheld as unknown; the FAO control is not changed, so the
-  amount stays in the Unattributed balance, which is marked partial.
+  counterpart (A/73/460, Table 2A, page 21, prints USD 0.56 million, equal to the
+  other row).
 - 2015 government contributions to IAEA, UNIDO, UN Tourism, ICAO, IMO, ITU,
-  WIPO, WMO and WTO, other than assessed contributions: the rows are in the
-  organization's local currency (EUR, CAD, GBP or CHF) although they are labelled
-  USD (A/71/583, Table 2A). No citable year-end exchange rate per organization is
-  available to the pipeline, so the rows are withheld as unknown and not
-  converted. The organization controls do not change; the amounts are in the
-  Unattributed balance, which is marked partial.
+  WIPO, WMO and WTO, other than assessed contributions (391 rows): the rows are
+  in the organization's own currency (EUR, CAD, GBP or CHF) although they are
+  labelled USD (A/71/583, Table 2A). No citable year-end exchange rate per
+  organization is available to the pipeline, so the rows are withheld and not
+  converted.
+
+The organization controls do not change; the withheld amounts are in the
+Unattributed balance. The exports flag them (`withheld` on the contributor,
+`withheldDetail` on the organization, `withheldSourceCells` on the balance),
+the contributor and organization panels show the note, and the contributors
+download lists them in the table `withheld_contributions`.
+
+UNOPS 2011 expenses are not corrected. The data files give USD 76.0 million,
+as in the first printing (A/67/215). A/69/305 and A/71/583 print UNOPS 2010
+and 2011 at exactly ten times the first printing (654,280 and 760,420
+thousand), but UNOPS 2011 revenue (USD 77.5 million) and its location detail
+(USD 72.3 million) agree with the data files. The difference is a reviewed
+difference and an open question.
 
 `public/data/ceb-source.json` lists the applied corrections under
 `reviewedCorrections`.

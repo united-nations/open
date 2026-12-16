@@ -113,6 +113,32 @@ const COLUMNS: readonly Column[] = [
   },
 ];
 
+const WITHHELD_COLUMNS: readonly Column[] = [
+  YEAR_COLUMN,
+  {
+    key: "contributor",
+    type: "text",
+    description: "Name of the contributor in the CEB source row.",
+  },
+  ORGANIZATION_COLUMN,
+  {
+    key: "financing_instrument",
+    type: "text",
+    description: "Financing instrument of the source rows.",
+  },
+  {
+    key: "source_rows",
+    type: "integer",
+    description: "Number of CEB source rows not shown.",
+  },
+  {
+    key: "note",
+    type: "text",
+    description:
+      "Why the amount is not shown. The amount is unknown and is part of the organization’s Unattributed balance.",
+  },
+];
+
 const governmentGapYears = manifest.donors.years.filter(
   (year) => revenueCoverage(year)?.government === false,
 );
@@ -128,10 +154,12 @@ const contributors: DownloadBuilder = {
           `For ${governmentGapYears.join(" and ")}, the source has no detail on government contributors, so government revenue for these years is in Unattributed. Don’t read it as non-government revenue.`,
         ]
       : []),
+    "A few CEB source rows are clear source errors and are not shown: the 2015 government contributor detail of IAEA, ICAO, IMO, ITU, UN Tourism, UNIDO, WIPO, WMO and WTO, which the source gives in local currency, and one FAO 2016 row from Ecuador that is not in the printed CEB report. Their amounts are unknown and are part of the organization’s Unattributed balance. The table withheld_contributions lists them.",
     "Some historical revenue carries the CEB financing codes R05 and R07–R12, which fall outside the four financing types. The rows show them as “Other financing instruments” (financing_instrument Unresolved). In the years concerned, part of the Unattributed balance has no known financing type either. The organizations’ revenue totals still use only the four CEB financing types.",
   ],
   build(reader) {
     const rows: Row[] = [];
+    const withheldRows: Row[] = [];
     for (const year of datasetYears(ROUTE, manifest.donors.years)) {
       const donors = reader.json<Record<string, DonorRecord>>(
         `donors-${year}.json`,
@@ -148,6 +176,18 @@ const contributors: DownloadBuilder = {
       let yearSum = 0;
       for (const [name, info] of Object.entries(donors)) {
         const where = `donors-${year} ${name}`;
+        for (const item of info.withheld ?? []) {
+          if (!item.note || !(item.rows > 0))
+            throw new Error(`${where}: withheld entry without note or rows`);
+          withheldRows.push({
+            year,
+            contributor: name,
+            organization: item.entity,
+            financing_instrument: item.type,
+            source_rows: item.rows,
+            note: item.note,
+          });
+        }
         const kind = info.record_kind;
         if (!kind || !RECORD_KINDS.includes(kind))
           throw new Error(`${where}: record_kind ${kind}`);
@@ -263,6 +303,13 @@ const contributors: DownloadBuilder = {
             "One organization’s revenue from one contributor in one year, within one contributor category and financing instrument.",
           columns: COLUMNS,
           rows,
+        },
+        {
+          name: "withheld_contributions",
+          description:
+            "Contributions that the CEB source reports but that are not shown, because the source rows are clear errors. Amounts unknown.",
+          columns: WITHHELD_COLUMNS,
+          rows: withheldRows,
         },
       ],
       sourceDates: cebSourceDates(reader, [

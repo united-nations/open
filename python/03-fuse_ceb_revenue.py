@@ -179,6 +179,15 @@ def fuse_revenue():
     nongov = load("revenue_non_gov_donors.csv")
     nongov["source_row"] = nongov.index + 2
     gov["source_row"] = gov.index + 2
+    # Rows withheld by a reviewed correction (step 02) are unknown, but not
+    # source blanks: count them apart and list them for the exports.
+    withheld_rows = load("withheld_rows.csv")
+    for frame, filename in ((gov, "revenue_government_donors.csv"), (nongov, "revenue_non_gov_donors.csv")):
+        marked = withheld_rows[withheld_rows.file == filename].set_index("source_row").correction_id
+        frame["withheld_by"] = frame.source_row.map(marked)
+        if frame.loc[frame.withheld_by.notna(), "amount"].notna().any():
+            raise ValueError(f"Withheld rows of {filename} still have amounts")
+    withheld_records = []
     nongov["contrib_code"] = nongov["contrib_type"].apply(lambda x: normalize_contrib_type(x, desc_to_code))
     nongov["rev_code"] = nongov["rev_type"].apply(lambda x: normalize_rev_type(x, rev_type_map))
     
@@ -220,7 +229,7 @@ def fuse_revenue():
         entity_control_codes = control_codes.get((int(year), entity), set())
         def codes_of(selected):
             return set().union(*(split_source_codes(r["source_entity_codes"]) for r in selected))
-        def add(code, rev, name, amount, kind, dtype=None, source=None, source_file=None, codes=None, missing=0):
+        def add(code, rev, name, amount, kind, dtype=None, source=None, source_file=None, codes=None, missing=0, withheld=0):
             if pd.isna(amount):
                 return
             # A reported zero is an observation, not missing coverage. Suppress
@@ -238,7 +247,9 @@ def fuse_revenue():
                          "source_row": source.get("source_row"), "source_file": source_file,
                          "source_entity_codes": join_source_codes(codes if codes is not None else [source["source_entity"]]),
                          # Blank source cells behind a calculated figure: it is partial.
-                         "missing_source_cells": int(missing)})
+                         "missing_source_cells": int(missing),
+                         # Rows withheld by a reviewed correction behind this balance.
+                         "withheld_source_cells": int(withheld)})
         g = gov[(gov["calendar_year"] == year) & (gov["entity"] == entity)]
         n = nongov[(nongov["calendar_year"] == year) & (nongov["entity"] == entity)]
         for _, row in g.dropna(subset=["amount"]).iterrows():
@@ -284,9 +295,19 @@ def fuse_revenue():
                         source_file="revenue_contrib_type.csv", codes=group_codes, missing=blanks)
         amounts = controls.groupby("rev_code")["amount"].sum().to_dict()
         # Blank control cells and blank donor cells leave the balance partial.
-        blank_detail = pd.concat([g[g["amount"].isna()], n[n["amount"].isna()]])
+        unknown_detail = pd.concat([g[g["amount"].isna()], n[n["amount"].isna()]])
+        blank_detail = unknown_detail[unknown_detail.withheld_by.isna()]
+        withheld_detail = unknown_detail[unknown_detail.withheld_by.notna()]
         detail_blanks = len(blank_detail)
         detail_blanks_by_rev = blank_detail.groupby("rev_code").size().to_dict() if detail_blanks else {}
+        withheld_by_rev = withheld_detail.groupby("rev_code").size().to_dict() if len(withheld_detail) else {}
+        for _, row in withheld_detail.iterrows():
+            is_gov = "government_donor" in row and pd.notna(row.get("government_donor"))
+            name = clean_donor_name(row["government_donor"]) if is_gov else get_donor_info(row.get("donor"), row.get("contrib_code"), code_to_name)[0]
+            code = normalize_contrib_type(row.get("contrib_type", "Government"), desc_to_code) if is_gov else row.get("contrib_code")
+            withheld_records.append({"year": year, "entity": entity, "donor_name": name,
+                                     "donor_type": code_to_name.get(code, code), "rev_type": row["rev_code"],
+                                     "source_row": int(row["source_row"]), "correction_id": row["withheld_by"]})
         control_blanks = controls.groupby("rev_code")["missing_cells"].sum().to_dict() if "missing_cells" in controls else {}
         if year in control_years:
             if any(not r["financing_resolved"] for r in rows):
@@ -295,19 +316,26 @@ def fuse_revenue():
                 # too; organization-level financing controls remain separate.
                 residual = sum(amounts.values()) - sum(r["amount"] for r in rows)
                 add("Unknown", "", "Unattributed", residual, "calculated_balance", "Unattributed",
-                    codes=entity_control_codes | codes_of(rows), missing=detail_blanks + sum(control_blanks.values()))
+                    codes=entity_control_codes | codes_of(rows), missing=detail_blanks + sum(control_blanks.values()),
+                    withheld=len(withheld_detail))
             else:
                 for rev in sorted(set(amounts) | {r["rev_type"] for r in rows}):
                     rev_rows = [r for r in rows if r["rev_type"] == rev]
                     residual = amounts.get(rev, 0) - sum(r["amount"] for r in rev_rows)
                     add("Unknown", rev, "Unattributed", residual, "calculated_balance", "Unattributed",
-                        codes=entity_control_codes | codes_of(rev_rows), missing=detail_blanks_by_rev.get(rev, 0) + control_blanks.get(rev, 0))
+                        codes=entity_control_codes | codes_of(rev_rows), missing=detail_blanks_by_rev.get(rev, 0) + control_blanks.get(rev, 0),
+                        withheld=withheld_by_rev.get(rev, 0))
         results.extend(rows)
 
     df = pd.DataFrame(results)
     df = df.sort_values(["year", "entity", "donor_type", "rev_type", "amount"], ascending=[True, True, True, True, False])
     validate(df, revenue, years)
     df.to_csv(fused / "revenue_by_contributor.csv", index=False)
+    withheld = pd.DataFrame(withheld_records, columns=["year", "entity", "donor_name", "donor_type", "rev_type",
+                                                       "source_row", "correction_id"])
+    if len(withheld) != len(withheld_rows):
+        raise ValueError(f"{len(withheld_rows)} withheld source rows, {len(withheld)} listed for the exports")
+    withheld.to_csv(fused / "withheld_contributions.csv", index=False)
     print(f"Wrote {len(df)} rows to {fused / 'revenue_by_contributor.csv'}")
     
     return df

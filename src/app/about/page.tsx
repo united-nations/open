@@ -167,8 +167,10 @@ export default function AboutPage() {
               currency conversions, labelled balances and reviewed corrections.
               A few clear source errors, such as rows printed against the wrong
               Member State, are corrected from the same or a later official
-              document: in CEB statistics, peacekeeping assessment circulars and
-              the Secretariat overview. The methodology lists each correction.
+              document, in peacekeeping assessment circulars and the Secretariat
+              overview. In CEB statistics, a few contributor rows that are clear
+              source errors are not shown, and the contributor and organization
+              panels say so. The methodology lists each correction.
             </li>
             <li>
               Totals are sums of the source figures. Where the parts and the
