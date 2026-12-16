@@ -127,19 +127,19 @@ export default function AboutPage() {
             <PageSourceLink
               source="peacekeepingAssessments"
               label="peacekeeping assessment circulars"
-            />
-            , the <PageSourceLink source="honourRoll" />
+            />{" "}
+            and the <PageSourceLink source="honourRoll" />.
             {SHOW_REGULAR_BUDGET_OUTSTANDING && (
               <>
                 {" "}
-                and{" "}
+                The UN Secretariat gives outstanding balances in its{" "}
                 <PageSourceLink
                   source="financialSituation"
                   label="financial situation presentations"
                 />
+                .
               </>
             )}
-            .
           </p>
           <p id="secretariat-trust-funds" className="scroll-mt-20">
             The Secretariat publishes{" "}

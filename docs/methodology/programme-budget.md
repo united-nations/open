@@ -175,7 +175,7 @@ after adding coverage. `data/regular-budget-outstanding/observations.csv` retain
 the normalized observations and source locations; each JSON retains the source
 SHA-256. Download caches in that directory's `raw/` subdirectory are ignored.
 
-The sources are the October financial situation presentations linked from
+The sources are the October presentations on the financial situation of the UN, given by the Under-Secretary-General for Management (2018) and for Management Strategy, Policy and Compliance (2019–2026), and linked from
 https://www.un.org/en/ga/contributions/financial.shtml. Cutoffs are 4 October 2019,
 8 October 2021, and 30 September otherwise. The 2019 PowerPoint's embedded
 `Microsoft_Excel_Worksheet2.xlsx`, `Table4`, backs slide 6. Other sheets contain

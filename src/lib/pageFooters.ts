@@ -164,11 +164,10 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "programme-budget-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The Committee on Contributions publishes the assessment circulars and the honour roll" +
+      "The Committee on Contributions publishes the assessment circulars and the honour roll." +
       (SHOW_REGULAR_BUDGET_OUTSTANDING
-        ? ", and presentations on the financial situation"
-        : "") +
-      ".",
+        ? " The UN Secretariat presents the financial situation, with outstanding balances."
+        : ""),
     explore: [
       link("regularAssessments", "Explore the assessment circulars"),
       link("honourRoll", "See the honour roll"),

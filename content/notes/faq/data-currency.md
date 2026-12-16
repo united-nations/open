@@ -12,7 +12,7 @@ short: "The UN System financial data covers years up to 2025, but not every orga
 sources:
   - { label: "CEB Financial Statistics", url: "https://unsceb.org/financial-statistics" }
   - { label: "Committee on Contributions: honour roll", url: "https://www.un.org/en/ga/contributions/honourroll.shtml" }
-  - { label: "Committee on Contributions, financial situation presentations", url: "https://www.un.org/en/ga/contributions/financial.shtml" }
+  - { label: "UN Secretariat, financial situation presentations", url: "https://www.un.org/en/ga/contributions/financial.shtml" }
 uses: [ceb-coverage-by-year, rb-outstanding-snapshot]
 owner: open-data
 last_checked: 2026-12-13

@@ -269,7 +269,7 @@
   },
   "outstanding-over-100": {
     "kind": "faq",
-    "short": "The balance includes amounts the Committee on Contributions shows as outstanding for the current year and earlier years.",
+    "short": "The balance includes amounts the UN Secretariat shows as outstanding for the current year and earlier years.",
     "question": "What does a regular-budget outstanding balance include?",
     "group": "payments",
     "rank": 3,
@@ -313,7 +313,7 @@
   },
   "rb-outstanding-snapshot": {
     "kind": "definition",
-    "short": "The Committee on Contributions shows the amount outstanding at the end of September (4 October in 2019, 8 October in 2021), including earlier years.",
+    "short": "The UN Secretariat’s financial situation presentations show the amount outstanding at the end of September (4 October in 2019, 8 October in 2021), including earlier years.",
     "charts": ["rb-contributors"]
   },
   "regular-budget-definition": {

@@ -294,7 +294,7 @@
         "url": "https://www.un.org/en/ga/contributions/honourroll.shtml"
       },
       {
-        "label": "Committee on Contributions, financial situation presentations",
+        "label": "UN Secretariat, financial situation presentations",
         "url": "https://www.un.org/en/ga/contributions/financial.shtml"
       }
     ],
@@ -839,11 +839,11 @@
       "honour roll date",
       "unpaid"
     ],
-    "short": "The balance includes amounts the Committee on Contributions shows as outstanding for the current year and earlier years.",
-    "html": "<p>It is the amount that the Committee on Contributions shows as outstanding for a Member State on the reporting date. It includes earlier years, so it can be more than one year’s assessment.</p>",
+    "short": "The balance includes amounts the UN Secretariat shows as outstanding for the current year and earlier years.",
+    "html": "<p>It is the amount that the UN Secretariat shows as outstanding for a Member State on the reporting date, in its presentation on the financial situation of the UN. It includes earlier years, so it can be more than one year’s assessment.</p>",
     "sources": [
       {
-        "label": "Committee on Contributions, financial situation presentations",
+        "label": "UN Secretariat, financial situation presentations",
         "url": "https://www.un.org/en/ga/contributions/financial.shtml"
       }
     ],
@@ -1028,7 +1028,7 @@
     "kind": "definition",
     "term": "Outstanding balance",
     "aliases": ["arrears", "unpaid", "debt", "balance"],
-    "short": "The Committee on Contributions shows the amount outstanding at the end of September (4 October in 2019, 8 October in 2021), including earlier years.",
+    "short": "The UN Secretariat’s financial situation presentations show the amount outstanding at the end of September (4 October in 2019, 8 October in 2021), including earlier years.",
     "html": "",
     "sources": [],
     "see": [],
