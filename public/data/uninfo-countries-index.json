@@ -1,536 +1,417 @@
 {
-  "FSM": {
+  "AFG": {
     "year": 2024,
     "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Micronesia (Federated States of)",
-    "sourceName": "Micronesia, Federated States of",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "PLW": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Palau",
-    "sourceName": "Palau",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "MHL": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Marshall Islands",
-    "sourceName": "Marshall Islands",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "KIR": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Kiribati",
-    "sourceName": "Kiribati",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "NRU": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Nauru",
-    "sourceName": "Nauru",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "WSM": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Samoa",
-    "sourceName": "Samoa",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "COK": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Cook Islands",
-    "sourceName": "Cook Islands",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "NIU": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Niue",
-    "sourceName": "Niue",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "TKL": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Cook Islands",
-      "Kiribati",
-      "Marshall Islands",
-      "Micronesia, Federated States of",
-      "Nauru",
-      "Niue",
-      "Palau",
-      "Samoa",
-      "Tokelau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 241,
-    "name": "Tokelau",
-    "sourceName": "Tokelau",
-    "totals": {
-      "required": 272824263.01,
-      "available": 215533947.99,
-      "spent": 77949011.95
-    },
-    "project_count": 1437,
-    "has_framework": true
-  },
-  "PSE": {
-    "year": 2024,
-    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "occupied Palestinian territory"
+      "Afghanistan"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 233,
-    "name": "State of Palestine",
-    "sourceName": "occupied Palestinian territory",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 21,
+    "name": "Afghanistan",
+    "sourceName": "Afghanistan",
     "totals": {
-      "required": 620000,
-      "available": 420000,
-      "spent": 0,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 2,
-      "notReported": [
-        "spent"
-      ]
+      "required": 3281813856.0,
+      "available": 1594246313.01,
+      "spent": 1336140805.99
     },
-    "project_count": 3,
-    "has_framework": true
-  },
-  "XKX": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Kosovo"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 230,
-    "name": "Kosovo",
-    "sourceName": "Kosovo",
-    "totals": {
-      "required": 32299786.02,
-      "available": 28296636.01,
-      "spent": 25366182.01
-    },
-    "project_count": 142,
-    "has_framework": true
-  },
-  "SLV": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "El Salvador"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 228,
-    "name": "El Salvador",
-    "sourceName": "El Salvador",
-    "totals": {
-      "required": 147286478.99,
-      "available": 125531617.99,
-      "spent": 104331400.01,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 18
-    },
-    "project_count": 209,
-    "has_framework": true
-  },
-  "AGO": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Angola"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 221,
-    "name": "Angola",
-    "sourceName": "Angola",
-    "totals": {
-      "required": 143784437.01,
-      "available": 108919029.0,
-      "spent": 81634083.01
-    },
-    "project_count": 107,
+    "project_count": 166,
     "has_framework": true
   },
   "ALB": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Albania"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 220,
     "name": "Albania",
     "sourceName": "Albania",
     "totals": {
-      "required": 83171503.0,
-      "available": 76485526.99,
-      "spent": 68306429.0
+      "required": 82921503.0,
+      "available": 76235526.99,
+      "spent": 68097972.0
     },
-    "project_count": 201,
+    "project_count": 200,
+    "has_framework": true
+  },
+  "DZA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Algeria"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 177,
+    "name": "Algeria",
+    "sourceName": "Algeria",
+    "totals": {
+      "required": 18461807.98,
+      "available": 15198838.99,
+      "spent": 13780179.0
+    },
+    "project_count": 114,
+    "has_framework": true
+  },
+  "AGO": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Angola"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 221,
+    "name": "Angola",
+    "sourceName": "Angola",
+    "totals": {
+      "required": 132410663.99,
+      "available": 102755256.01,
+      "spent": 77435604.99
+    },
+    "project_count": 101,
+    "has_framework": true
+  },
+  "AIA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Anguilla",
+    "sourceName": "Anguilla (United Kingdom)",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "ATG": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Antigua and Barbuda",
+    "sourceName": "Antigua and Barbuda",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
     "has_framework": true
   },
   "ARG": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Argentina"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 217,
     "name": "Argentina",
     "sourceName": "Argentina",
     "totals": {
-      "required": 476483420.98,
-      "available": 428257428.98,
-      "spent": 366501974.99
+      "required": 476720420.98,
+      "available": 428494428.98,
+      "spent": 366538974.99
     },
-    "project_count": 123,
+    "project_count": 125,
     "has_framework": true
   },
   "ARM": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Armenia"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 216,
     "name": "Armenia",
     "sourceName": "Armenia",
     "totals": {
-      "required": 65609964.0,
-      "available": 56482902.0,
-      "spent": 51749125.0
+      "required": 64671672.0,
+      "available": 56007029.0,
+      "spent": 51749332.0
     },
-    "project_count": 144,
+    "project_count": 134,
+    "has_framework": true
+  },
+  "ABW": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Aruba",
+    "sourceName": "Aruba",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
     "has_framework": true
   },
   "AZE": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Azerbaijan"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 212,
     "name": "Azerbaijan",
     "sourceName": "Azerbaijan",
     "totals": {
       "required": 35196910.99,
-      "available": 29435241.99,
-      "spent": 23525758.98
+      "available": 29165446.99,
+      "spent": 23343281.98
     },
     "project_count": 125,
     "has_framework": true
   },
-  "BDI": {
+  "BHS": {
     "year": 2024,
     "period_status": "year_filtered",
-    "geographic_scope": "country",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
     "workspace_countries": [
-      "Burundi"
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 211,
-    "name": "Burundi",
-    "sourceName": "Burundi",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Bahamas",
+    "sourceName": "Bahamas",
     "totals": {
-      "required": 239278297.0,
-      "available": 203816957.0,
-      "spent": 173711833.0
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
     },
-    "project_count": 188,
+    "project_count": 737,
     "has_framework": true
   },
-  "BEN": {
+  "BHR": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Benin"
+      "Bahrain"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 209,
-    "name": "Benin",
-    "sourceName": "Benin",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 205,
+    "name": "Bahrain",
+    "sourceName": "Bahrain",
     "totals": {
-      "required": 204689773.98,
-      "available": 161056131.02,
-      "spent": 104613754.01
+      "required": 18612817.0,
+      "available": 4983377.0,
+      "spent": 3613344.0,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "rows": 17
     },
-    "project_count": 100,
-    "has_framework": true
-  },
-  "BFA": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Burkina Faso"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 208,
-    "name": "Burkina Faso",
-    "sourceName": "Burkina Faso",
-    "totals": {
-      "required": 370562719.98,
-      "available": 282509706.97,
-      "spent": 235392944.98
-    },
-    "project_count": 739,
+    "project_count": 52,
     "has_framework": true
   },
   "BGD": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Bangladesh"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 207,
     "name": "Bangladesh",
     "sourceName": "Bangladesh",
     "totals": {
-      "required": 292552907.01,
-      "available": 244796368.03,
-      "spent": 215019043.0
+      "required": 292622778.01,
+      "available": 245466239.03,
+      "spent": 210176773.0
     },
     "project_count": 174,
     "has_framework": true
   },
-  "BIH": {
+  "BRB": {
     "year": 2024,
     "period_status": "year_filtered",
-    "geographic_scope": "country",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
     "workspace_countries": [
-      "Bosnia and Herzegovina"
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 203,
-    "name": "Bosnia and Herzegovina",
-    "sourceName": "Bosnia and Herzegovina",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Barbados",
+    "sourceName": "Barbados",
     "totals": {
-      "required": 106246007.0,
-      "available": 92241661.0,
-      "spent": 87334116.02
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
     },
-    "project_count": 157,
+    "project_count": 737,
     "has_framework": true
   },
   "BLR": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Belarus"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 202,
     "name": "Belarus",
     "sourceName": "Belarus",
@@ -546,163 +427,341 @@
     "project_count": 109,
     "has_framework": true
   },
-  "BOL": {
+  "BLZ": {
     "year": 2024,
     "period_status": "year_filtered",
-    "geographic_scope": "country",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
     "workspace_countries": [
-      "Bolivia, Plurinational State of"
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 199,
-    "name": "Bolivia (Plurinational State of)",
-    "sourceName": "Bolivia, Plurinational State of",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Belize",
+    "sourceName": "Belize",
     "totals": {
-      "required": 66875794.01,
-      "available": 56241075.01,
-      "spent": 52184879.01
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
     },
-    "project_count": 256,
+    "project_count": 737,
     "has_framework": true
   },
-  "BRA": {
+  "BEN": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Brazil"
+      "Benin"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 198,
-    "name": "Brazil",
-    "sourceName": "Brazil",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 209,
+    "name": "Benin",
+    "sourceName": "Benin",
     "totals": {
-      "required": 208956082.0,
-      "available": 185005899.99,
-      "spent": 168060535.99
+      "required": 203064773.98,
+      "available": 159757791.02,
+      "spent": 103676723.0
     },
-    "project_count": 360,
+    "project_count": 99,
+    "has_framework": true
+  },
+  "BMU": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Bermuda",
+    "sourceName": "Bermuda",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
     "has_framework": true
   },
   "BTN": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Bhutan"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 195,
     "name": "Bhutan",
     "sourceName": "Bhutan",
     "totals": {
-      "required": 30044060.97,
-      "available": 29476916.97,
-      "spent": 25892011.99,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 17
-    },
-    "project_count": 93,
-    "has_framework": true
-  },
-  "BWA": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Botswana"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 193,
-    "name": "Botswana",
-    "sourceName": "Botswana",
-    "totals": {
-      "required": 13279693.01,
-      "available": 11169511.0,
-      "spent": 9407710.0,
+      "required": 29921061.0,
+      "available": 29422917.0,
+      "spent": 25838312.02,
       "notReportedRows": {
         "spent": 1
       },
       "rows": 16
     },
-    "project_count": 116,
+    "project_count": 92,
     "has_framework": true
   },
-  "CAF": {
+  "BOL": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Central African Republic"
+      "Bolivia, Plurinational State of"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 192,
-    "name": "Central African Republic",
-    "sourceName": "Central African Republic",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 199,
+    "name": "Bolivia (Plurinational State of)",
+    "sourceName": "Bolivia, Plurinational State of",
     "totals": {
-      "required": 446261635.0,
-      "available": 291775161.0,
-      "spent": 199852915.01
+      "required": 66423332.01,
+      "available": 55788649.01,
+      "spent": 52270379.01
     },
-    "project_count": 132,
+    "project_count": 258,
     "has_framework": true
   },
-  "CHL": {
+  "BIH": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Chile"
+      "Bosnia and Herzegovina"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 190,
-    "name": "Chile",
-    "sourceName": "Chile",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 203,
+    "name": "Bosnia and Herzegovina",
+    "sourceName": "Bosnia and Herzegovina",
     "totals": {
-      "required": 109228552.01,
-      "available": 48656323.99,
-      "spent": 45052089.01
+      "required": 105164483.0,
+      "available": 91510137.0,
+      "spent": 87201409.52
     },
-    "project_count": 232,
+    "project_count": 157,
     "has_framework": true
   },
-  "CIV": {
+  "BWA": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "C\u00f4te d'Ivoire"
+      "Botswana"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 189,
-    "name": "C\u00f4te d'Ivoire",
-    "sourceName": "C\u00f4te d'Ivoire",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 193,
+    "name": "Botswana",
+    "sourceName": "Botswana",
     "totals": {
-      "required": 184176913.98,
-      "available": 157651954.97,
-      "spent": 125515292.99
+      "required": 14333242.0,
+      "available": 12308694.0,
+      "spent": 10483023.0,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 16
     },
-    "project_count": 298,
+    "project_count": 119,
+    "has_framework": true
+  },
+  "BRA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Brazil"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 198,
+    "name": "Brazil",
+    "sourceName": "Brazil",
+    "totals": {
+      "required": 209456220.0,
+      "available": 185382362.99,
+      "spent": 168732868.98
+    },
+    "project_count": 362,
+    "has_framework": true
+  },
+  "BRN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Brunei Darussalam",
+      "Malaysia",
+      "Singapore"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 26,
+    "name": "Brunei Darussalam",
+    "sourceName": "Brunei Darussalam",
+    "totals": {
+      "required": 52860229.01,
+      "available": 53236901.0,
+      "spent": 40244735.0
+    },
+    "project_count": 150,
+    "has_framework": true
+  },
+  "BFA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Burkina Faso"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 208,
+    "name": "Burkina Faso",
+    "sourceName": "Burkina Faso",
+    "totals": {
+      "required": 370562719.98,
+      "available": 285359706.97,
+      "spent": 238246944.98
+    },
+    "project_count": 739,
+    "has_framework": true
+  },
+  "BDI": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Burundi"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 211,
+    "name": "Burundi",
+    "sourceName": "Burundi",
+    "totals": {
+      "required": 238785270.0,
+      "available": 203887929.0,
+      "spent": 173783806.0
+    },
+    "project_count": 188,
+    "has_framework": true
+  },
+  "CPV": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Cabo Verde"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 28,
+    "name": "Cabo Verde",
+    "sourceName": "Cabo Verde",
+    "totals": {
+      "required": 18487776.0,
+      "available": 16807538.0,
+      "spent": 12885075.0
+    },
+    "project_count": 143,
+    "has_framework": true
+  },
+  "KHM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Cambodia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 133,
+    "name": "Cambodia",
+    "sourceName": "Cambodia",
+    "totals": {
+      "required": 133032435.02,
+      "available": 122419553.0,
+      "spent": 106202353.01
+    },
+    "project_count": 249,
     "has_framework": true
   },
   "CMR": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Cameroon"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 188,
     "name": "Cameroon",
     "sourceName": "Cameroon",
@@ -718,1639 +777,121 @@
     "project_count": 255,
     "has_framework": true
   },
-  "COG": {
+  "CYM": {
     "year": 2024,
     "period_status": "year_filtered",
-    "geographic_scope": "country",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
     "workspace_countries": [
-      "Congo"
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 187,
-    "name": "Congo",
-    "sourceName": "Congo",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Cayman Islands",
+    "sourceName": "Cayman Islands",
     "totals": {
-      "required": 117825028.99,
-      "available": 69801655.01,
-      "spent": 0,
-      "notReportedRows": {
-        "spent": 16
-      },
-      "rows": 16,
-      "notReported": [
-        "spent"
-      ]
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
     },
-    "project_count": 85,
+    "project_count": 737,
     "has_framework": true
   },
-  "COL": {
+  "CAF": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Colombia"
+      "Central African Republic"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 186,
-    "name": "Colombia",
-    "sourceName": "Colombia",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 192,
+    "name": "Central African Republic",
+    "sourceName": "Central African Republic",
     "totals": {
-      "required": 351213274.02,
-      "available": 208057685.0,
-      "spent": 89432170.0,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 17
+      "required": 446808478.0,
+      "available": 295387736.0,
+      "spent": 204384969.01
     },
-    "project_count": 140,
-    "has_framework": true
-  },
-  "COM": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Comoros"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 185,
-    "name": "Comoros",
-    "sourceName": "Comoros",
-    "totals": {
-      "required": 667536,
-      "available": 667536,
-      "spent": 374580,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 4
-    },
-    "project_count": 11,
-    "has_framework": true
-  },
-  "CRI": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Costa Rica"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 184,
-    "name": "Costa Rica",
-    "sourceName": "Costa Rica",
-    "totals": {
-      "required": 103633998.99,
-      "available": 78481365.0,
-      "spent": 60109872.98
-    },
-    "project_count": 254,
-    "has_framework": true
-  },
-  "CUB": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Cuba"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 183,
-    "name": "Cuba",
-    "sourceName": "Cuba",
-    "totals": {
-      "required": 106402714.0,
-      "available": 82035599.99,
-      "spent": 59302449.97
-    },
-    "project_count": 182,
-    "has_framework": true
-  },
-  "DOM": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Dominican Republic"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 178,
-    "name": "Dominican Republic",
-    "sourceName": "Dominican Republic",
-    "totals": {
-      "required": 68603825.99,
-      "available": 68104783.0,
-      "spent": 60950249.99
-    },
-    "project_count": 168,
-    "has_framework": true
-  },
-  "DZA": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Algeria"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 177,
-    "name": "Algeria",
-    "sourceName": "Algeria",
-    "totals": {
-      "required": 19321919.98,
-      "available": 15208950.99,
-      "spent": 14141943.0
-    },
-    "project_count": 117,
-    "has_framework": true
-  },
-  "ECU": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Ecuador"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 176,
-    "name": "Ecuador",
-    "sourceName": "Ecuador",
-    "totals": {
-      "required": 313697956.0,
-      "available": 209729585.02,
-      "spent": 175863093.69
-    },
-    "project_count": 277,
-    "has_framework": true
-  },
-  "EGY": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Egypt"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 175,
-    "name": "Egypt",
-    "sourceName": "Egypt",
-    "totals": {
-      "required": 271377957.0,
-      "available": 240866839.99,
-      "spent": 173282011.01
-    },
-    "project_count": 299,
-    "has_framework": true
-  },
-  "ERI": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Eritrea"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 174,
-    "name": "Eritrea",
-    "sourceName": "Eritrea",
-    "totals": {
-      "required": 97338484.0,
-      "available": 70572317.0,
-      "spent": 37568882.99
-    },
-    "project_count": 189,
-    "has_framework": true
-  },
-  "GAB": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Gabon"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 166,
-    "name": "Gabon",
-    "sourceName": "Gabon",
-    "totals": {
-      "required": 17577064.99,
-      "available": 16909319.0,
-      "spent": 15004673.99
-    },
-    "project_count": 121,
-    "has_framework": true
-  },
-  "GEO": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Georgia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 165,
-    "name": "Georgia",
-    "sourceName": "Georgia",
-    "totals": {
-      "required": 70562961.99,
-      "available": 65146208.99,
-      "spent": 50623623.99
-    },
-    "project_count": 169,
-    "has_framework": true
-  },
-  "GIN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Guinea"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 162,
-    "name": "Guinea",
-    "sourceName": "Guinea",
-    "totals": {
-      "required": 172410684.99,
-      "available": 134856176.02,
-      "spent": 103159805.01
-    },
-    "project_count": 73,
-    "has_framework": true
-  },
-  "GMB": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Gambia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 161,
-    "name": "Gambia",
-    "sourceName": "Gambia",
-    "totals": {
-      "required": 41221604.0,
-      "available": 32137983.0,
-      "spent": 13545659.0
-    },
-    "project_count": 191,
-    "has_framework": true
-  },
-  "GNB": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Guinea-Bissau"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 160,
-    "name": "Guinea-Bissau",
-    "sourceName": "Guinea-Bissau",
-    "totals": {
-      "required": 67843827.01,
-      "available": 60856237.01,
-      "spent": 45605616.02,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 16
-    },
-    "project_count": 69,
-    "has_framework": true
-  },
-  "GNQ": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Equatorial Guinea"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 159,
-    "name": "Equatorial Guinea",
-    "sourceName": "Equatorial Guinea",
-    "totals": {
-      "required": 46206359.0,
-      "available": 28196292,
-      "spent": 15496905.01,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 13
-    },
-    "project_count": 129,
-    "has_framework": true
-  },
-  "GTM": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Guatemala"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 155,
-    "name": "Guatemala",
-    "sourceName": "Guatemala",
-    "totals": {
-      "required": 339506884.99,
-      "available": 292056441.01,
-      "spent": 212762603.99
-    },
-    "project_count": 184,
-    "has_framework": true
-  },
-  "HND": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Honduras"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 151,
-    "name": "Honduras",
-    "sourceName": "Honduras",
-    "totals": {
-      "required": 235245760.99,
-      "available": 194094494.0,
-      "spent": 152696503.0
-    },
-    "project_count": 168,
-    "has_framework": true
-  },
-  "HTI": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Haiti"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 149,
-    "name": "Haiti",
-    "sourceName": "Haiti",
-    "totals": {
-      "required": 597097147.0,
-      "available": 462089863.0,
-      "spent": 254863299.99
-    },
-    "project_count": 166,
-    "has_framework": true
-  },
-  "IDN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Indonesia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 147,
-    "name": "Indonesia",
-    "sourceName": "Indonesia",
-    "totals": {
-      "required": 254321166.97,
-      "available": 231829576.97,
-      "spent": 160370251.99
-    },
-    "project_count": 258,
-    "has_framework": true
-  },
-  "IND": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "India"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 146,
-    "name": "India",
-    "sourceName": "India",
-    "totals": {
-      "required": 288130745.01,
-      "available": 259609507.01,
-      "spent": 206889981.99
-    },
-    "project_count": 128,
-    "has_framework": true
-  },
-  "IRN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Iran, Islamic Republic of"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 144,
-    "name": "Iran (Islamic Republic of)",
-    "sourceName": "Iran, Islamic Republic of",
-    "totals": {
-      "required": 39386396.0,
-      "available": 26225929.0,
-      "spent": 22328595.0
-    },
-    "project_count": 159,
-    "has_framework": true
-  },
-  "KEN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Kenya"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 135,
-    "name": "Kenya",
-    "sourceName": "Kenya",
-    "totals": {
-      "required": 1035223959.01,
-      "available": 664406011.01,
-      "spent": 528618722.99
-    },
-    "project_count": 119,
-    "has_framework": true
-  },
-  "KGZ": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Kyrgyzstan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 134,
-    "name": "Kyrgyzstan",
-    "sourceName": "Kyrgyzstan",
-    "totals": {
-      "required": 75020016.99,
-      "available": 66882473.01,
-      "spent": 57287683.01
-    },
-    "project_count": 193,
-    "has_framework": true
-  },
-  "KHM": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Cambodia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 133,
-    "name": "Cambodia",
-    "sourceName": "Cambodia",
-    "totals": {
-      "required": 133063663.02,
-      "available": 122450781.0,
-      "spent": 105945745.01
-    },
-    "project_count": 248,
-    "has_framework": true
-  },
-  "LAO": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Lao People's Democratic Republic"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 129,
-    "name": "Lao People's Democratic Republic",
-    "sourceName": "Lao People's Democratic Republic",
-    "totals": {
-      "required": 137549354.0,
-      "available": 118218323.0,
-      "spent": 67131995.0,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 16
-    },
-    "project_count": 150,
-    "has_framework": true
-  },
-  "LBN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Lebanon"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 128,
-    "name": "Lebanon",
-    "sourceName": "Lebanon",
-    "totals": {
-      "required": 1812711123.99,
-      "available": 863295256.0,
-      "spent": 467966475.99,
-      "notReportedRows": {
-        "available": 1,
-        "spent": 2
-      },
-      "rows": 18
-    },
-    "project_count": 319,
-    "has_framework": true
-  },
-  "LBR": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Liberia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 127,
-    "name": "Liberia",
-    "sourceName": "Liberia",
-    "totals": {
-      "required": 132312503.0,
-      "available": 101547215.0,
-      "spent": 75016672.0
-    },
-    "project_count": 129,
-    "has_framework": true
-  },
-  "LBY": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Libya"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 126,
-    "name": "Libya",
-    "sourceName": "Libya",
-    "totals": {
-      "required": 243220053.0,
-      "available": 153164855.0,
-      "spent": 109369091.02,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 17
-    },
-    "project_count": 264,
-    "has_framework": true
-  },
-  "LKA": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Sri Lanka"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 123,
-    "name": "Sri Lanka",
-    "sourceName": "Sri Lanka",
-    "totals": {
-      "required": 117213421.99,
-      "available": 98102358.99,
-      "spent": 81293866.98
-    },
-    "project_count": 206,
-    "has_framework": true
-  },
-  "LSO": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Lesotho"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 122,
-    "name": "Lesotho",
-    "sourceName": "Lesotho",
-    "totals": {
-      "required": 28117822.0,
-      "available": 17744597.0,
-      "spent": 13565983.01,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 16
-    },
-    "project_count": 172,
-    "has_framework": true
-  },
-  "MDA": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Moldova, Republic of"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 116,
-    "name": "Republic of Moldova",
-    "sourceName": "Moldova, Republic of",
-    "totals": {
-      "required": 180952370.0,
-      "available": 174340541.0,
-      "spent": 169762135.98
-    },
-    "project_count": 243,
-    "has_framework": true
-  },
-  "MDG": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Madagascar"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 115,
-    "name": "Madagascar",
-    "sourceName": "Madagascar",
-    "totals": {
-      "required": 335024607.0,
-      "available": 290336252.01,
-      "spent": 213007190.99
-    },
-    "project_count": 187,
-    "has_framework": true
-  },
-  "MDV": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Maldives"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 114,
-    "name": "Maldives",
-    "sourceName": "Maldives",
-    "totals": {
-      "required": 65885454.0,
-      "available": 54218828.0,
-      "spent": 36766250.99
-    },
-    "project_count": 102,
-    "has_framework": true
-  },
-  "MEX": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Mexico"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 113,
-    "name": "Mexico",
-    "sourceName": "Mexico",
-    "totals": {
-      "required": 247156630.99,
-      "available": 192387555.01,
-      "spent": 139121620.98
-    },
-    "project_count": 279,
-    "has_framework": true
-  },
-  "MLI": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Mali"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 111,
-    "name": "Mali",
-    "sourceName": "Mali",
-    "totals": {
-      "required": 724178555.99,
-      "available": 563447827.0,
-      "spent": 106551580.0,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 16
-    },
-    "project_count": 274,
-    "has_framework": true
-  },
-  "MNE": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Montenegro"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 108,
-    "name": "Montenegro",
-    "sourceName": "Montenegro",
-    "totals": {
-      "required": 24137664.01,
-      "available": 21864916.02,
-      "spent": 17721097.01
-    },
-    "project_count": 152,
-    "has_framework": true
-  },
-  "MNG": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Mongolia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 107,
-    "name": "Mongolia",
-    "sourceName": "Mongolia",
-    "totals": {
-      "required": 55135602.99,
-      "available": 52972146.99,
-      "spent": 46372606.99
-    },
-    "project_count": 143,
-    "has_framework": true
-  },
-  "MRT": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Mauritania"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 106,
-    "name": "Mauritania",
-    "sourceName": "Mauritania",
-    "totals": {
-      "required": 131015324.0,
-      "available": 99019145.99,
-      "spent": 72280930.99
-    },
-    "project_count": 52,
-    "has_framework": true
-  },
-  "MUS": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Mauritius"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 105,
-    "name": "Mauritius",
-    "sourceName": "Mauritius",
-    "totals": {
-      "required": 8478510.01,
-      "available": 7105278.01,
-      "spent": 4305806.01
-    },
-    "project_count": 89,
-    "has_framework": true
-  },
-  "SYC": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Seychelles"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 54,
-    "name": "Seychelles",
-    "sourceName": "Seychelles",
-    "totals": {
-      "required": 8390408.02,
-      "available": 5445016.02,
-      "spent": 4499429.0,
-      "notReportedRows": {
-        "available": 2,
-        "spent": 2
-      },
-      "rows": 16
-    },
-    "project_count": 78,
-    "has_framework": true
-  },
-  "NER": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Niger"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 102,
-    "name": "Niger",
-    "sourceName": "Niger",
-    "totals": {
-      "required": 478826299.99,
-      "available": 358442937.01,
-      "spent": 201388387.99
-    },
-    "project_count": 77,
-    "has_framework": true
-  },
-  "NPL": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Nepal"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 96,
-    "name": "Nepal",
-    "sourceName": "Nepal",
-    "totals": {
-      "required": 169317135.0,
-      "available": 148205069.01,
-      "spent": 122376448.0
-    },
-    "project_count": 270,
-    "has_framework": true
-  },
-  "PAK": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Pakistan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 92,
-    "name": "Pakistan",
-    "sourceName": "Pakistan",
-    "totals": {
-      "required": 1266082199.0,
-      "available": 921033527.99,
-      "spent": 641589535.01
-    },
-    "project_count": 125,
-    "has_framework": true
-  },
-  "PAN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Panama"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 91,
-    "name": "Panama",
-    "sourceName": "Panama",
-    "totals": {
-      "required": 96052456.01,
-      "available": 88694583.02,
-      "spent": 78317986.0
-    },
-    "project_count": 119,
-    "has_framework": true
-  },
-  "PER": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Peru"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 89,
-    "name": "Peru",
-    "sourceName": "Peru",
-    "totals": {
-      "required": 220057291.99,
-      "available": 183224459.99,
-      "spent": 20281444.0,
-      "notReportedRows": {
-        "spent": 3
-      },
-      "rows": 17
-    },
-    "project_count": 258,
-    "has_framework": true
-  },
-  "PHL": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Philippines"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 88,
-    "name": "Philippines",
-    "sourceName": "Philippines",
-    "totals": {
-      "required": 214760153.99,
-      "available": 165296124.0,
-      "spent": 143536311.0
-    },
-    "project_count": 179,
-    "has_framework": true
-  },
-  "PNG": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Papua New Guinea"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 86,
-    "name": "Papua New Guinea",
-    "sourceName": "Papua New Guinea",
-    "totals": {
-      "required": 221881235.02,
-      "available": 139381502.02,
-      "spent": 82243599.0
-    },
-    "project_count": 213,
-    "has_framework": true
-  },
-  "PRY": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Paraguay"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 81,
-    "name": "Paraguay",
-    "sourceName": "Paraguay",
-    "totals": {
-      "required": 109366924.0,
-      "available": 100905546.99,
-      "spent": 70391874.0
-    },
-    "project_count": 152,
-    "has_framework": true
-  },
-  "SAU": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Saudi Arabia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 74,
-    "name": "Saudi Arabia",
-    "sourceName": "Saudi Arabia",
-    "totals": {
-      "required": 90464268.98,
-      "available": 80632818.99,
-      "spent": 78401707.01
-    },
-    "project_count": 80,
-    "has_framework": true
-  },
-  "SDN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Sudan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 73,
-    "name": "Sudan",
-    "sourceName": "Sudan",
-    "totals": {
-      "required": 34528500.01,
-      "available": 8784500.01,
-      "spent": 84000,
-      "notReportedRows": {
-        "spent": 16
-      },
-      "rows": 17
-    },
-    "project_count": 210,
-    "has_framework": true
-  },
-  "SEN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Senegal"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 72,
-    "name": "Senegal",
-    "sourceName": "Senegal",
-    "totals": {
-      "required": 93366089.0,
-      "available": 93188749.0,
-      "spent": 62423020.99
-    },
-    "project_count": 43,
-    "has_framework": true
-  },
-  "SRB": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Serbia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 62,
-    "name": "Serbia",
-    "sourceName": "Serbia",
-    "totals": {
-      "required": 118538365.99,
-      "available": 118538365.99,
-      "spent": 94991405.98
-    },
-    "project_count": 157,
-    "has_framework": true
-  },
-  "SSD": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "South Sudan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 61,
-    "name": "South Sudan",
-    "sourceName": "South Sudan",
-    "totals": {
-      "required": 1010950685.01,
-      "available": 506439660.02,
-      "spent": 289389867.01,
-      "notReportedRows": {
-        "available": 1,
-        "spent": 2
-      },
-      "rows": 15
-    },
-    "project_count": 202,
-    "has_framework": true
-  },
-  "STP": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "S\u00e3o Tom\u00e9 and Pr\u00edncipe"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 60,
-    "name": "Sao Tome and Principe",
-    "sourceName": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
-    "totals": {
-      "required": 27575548.02,
-      "available": 24259967.01,
-      "spent": 18663390.01
-    },
-    "project_count": 108,
-    "has_framework": true
-  },
-  "SWZ": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Eswatini"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 55,
-    "name": "Eswatini",
-    "sourceName": "Eswatini",
-    "totals": {
-      "required": 62956801,
-      "available": 3802885,
-      "spent": 1378947.01,
-      "notReportedRows": {
-        "spent": 4
-      },
-      "rows": 11
-    },
-    "project_count": 20,
+    "project_count": 132,
     "has_framework": true
   },
   "TCD": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Chad"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 52,
     "name": "Chad",
     "sourceName": "Chad",
     "totals": {
-      "required": 888714625.01,
-      "available": 391297769.01,
-      "spent": 276777814.01
+      "required": 888686768.01,
+      "available": 391846911.01,
+      "spent": 286433164.0
     },
-    "project_count": 395,
+    "project_count": 394,
     "has_framework": true
   },
-  "TGO": {
+  "CHL": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Togo"
+      "Chile"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 51,
-    "name": "Togo",
-    "sourceName": "Togo",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 190,
+    "name": "Chile",
+    "sourceName": "Chile",
     "totals": {
-      "required": 74583111.0,
-      "available": 53707733.99,
-      "spent": 32963590.99,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 15
+      "required": 109228552.01,
+      "available": 48656323.99,
+      "spent": 45052089.01
     },
-    "project_count": 81,
-    "has_framework": true
-  },
-  "THA": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Thailand"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 50,
-    "name": "Thailand",
-    "sourceName": "Thailand",
-    "totals": {
-      "required": 142050174.02,
-      "available": 102290156.03,
-      "spent": 80084450.99
-    },
-    "project_count": 114,
-    "has_framework": true
-  },
-  "TJK": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Tajikistan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 49,
-    "name": "Tajikistan",
-    "sourceName": "Tajikistan",
-    "totals": {
-      "required": 107549109.02,
-      "available": 101226198.0,
-      "spent": 74079042.01
-    },
-    "project_count": 157,
-    "has_framework": true
-  },
-  "TKM": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Turkmenistan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 47,
-    "name": "Turkmenistan",
-    "sourceName": "Turkmenistan",
-    "totals": {
-      "required": 79458135.01,
-      "available": 77838920.01,
-      "spent": 73546085.98
-    },
-    "project_count": 179,
-    "has_framework": true
-  },
-  "TLS": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Timor-Leste"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 46,
-    "name": "Timor-Leste",
-    "sourceName": "Timor-Leste",
-    "totals": {
-      "required": 75096678.99,
-      "available": 59966159.99,
-      "spent": 41189701.99
-    },
-    "project_count": 100,
-    "has_framework": true
-  },
-  "TUR": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Turkiye"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 43,
-    "name": "T\u00fcrkiye",
-    "sourceName": "Turkiye",
-    "totals": {
-      "required": 496941553.99,
-      "available": 320277281.0,
-      "spent": 254279482.99
-    },
-    "project_count": 247,
-    "has_framework": true
-  },
-  "URY": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Uruguay"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 41,
-    "name": "Uruguay",
-    "sourceName": "Uruguay",
-    "totals": {
-      "required": 170307354.98,
-      "available": 166510288.98,
-      "spent": 164221486.99
-    },
-    "project_count": 186,
-    "has_framework": true
-  },
-  "VEN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Venezuela, Bolivarian Republic of"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 40,
-    "name": "Venezuela (Bolivarian Republic of)",
-    "sourceName": "Venezuela, Bolivarian Republic of",
-    "totals": {
-      "required": 319975108.98,
-      "available": 168201471.0,
-      "spent": 138003350.99,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 16
-    },
-    "project_count": 190,
-    "has_framework": true
-  },
-  "VNM": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Viet Nam"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 37,
-    "name": "Viet Nam",
-    "sourceName": "Viet Nam",
-    "totals": {
-      "required": 112342399.02,
-      "available": 93245890.02,
-      "spent": 83613225.02
-    },
-    "project_count": 180,
-    "has_framework": true
-  },
-  "TZA": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Tanzania, United Republic of"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 36,
-    "name": "United Republic of Tanzania",
-    "sourceName": "Tanzania, United Republic of",
-    "totals": {
-      "required": 358758577.01,
-      "available": 218551245.97,
-      "spent": 134232613.98
-    },
-    "project_count": 554,
-    "has_framework": true
-  },
-  "UZB": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Uzbekistan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 34,
-    "name": "Uzbekistan",
-    "sourceName": "Uzbekistan",
-    "totals": {
-      "required": 129672856.02,
-      "available": 94760453.0,
-      "spent": 72441916.01
-    },
-    "project_count": 273,
-    "has_framework": true
-  },
-  "ZAF": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "South Africa"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 32,
-    "name": "South Africa",
-    "sourceName": "South Africa",
-    "totals": {
-      "required": 5315884.01,
-      "available": 5215884.01,
-      "spent": 1080487.99,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 12
-    },
-    "project_count": 17,
-    "has_framework": true
-  },
-  "MOZ": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Mozambique"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 31,
-    "name": "Mozambique",
-    "sourceName": "Mozambique",
-    "totals": {
-      "required": 642218605.01,
-      "available": 547657381.0,
-      "spent": 411028691.0
-    },
-    "project_count": 260,
-    "has_framework": true
-  },
-  "ZMB": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Zambia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 30,
-    "name": "Zambia",
-    "sourceName": "Zambia",
-    "totals": {
-      "required": 448986969.03,
-      "available": 233199983.01,
-      "spent": 88039435.99
-    },
-    "project_count": 119,
-    "has_framework": true
-  },
-  "TUN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Tunisia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 29,
-    "name": "Tunisia",
-    "sourceName": "Tunisia",
-    "totals": {
-      "required": 197124211.99,
-      "available": 163513093.99,
-      "spent": 77334741.0
-    },
-    "project_count": 209,
-    "has_framework": true
-  },
-  "CPV": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Cabo Verde"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 28,
-    "name": "Cabo Verde",
-    "sourceName": "Cabo Verde",
-    "totals": {
-      "required": 18562878.0,
-      "available": 16882640.0,
-      "spent": 12960177.0
-    },
-    "project_count": 143,
-    "has_framework": true
-  },
-  "MWI": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Malawi"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 27,
-    "name": "Malawi",
-    "sourceName": "Malawi",
-    "totals": {
-      "required": 555245479.99,
-      "available": 375150831.99,
-      "spent": 186451937.98
-    },
-    "project_count": 46,
-    "has_framework": true
-  },
-  "MYS": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Brunei Darussalam",
-      "Malaysia",
-      "Singapore"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 26,
-    "name": "Malaysia",
-    "sourceName": "Malaysia",
-    "totals": {
-      "required": 52571058.0,
-      "available": 52913745.01,
-      "spent": 39502001.01
-    },
-    "project_count": 146,
-    "has_framework": true
-  },
-  "BRN": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Brunei Darussalam",
-      "Malaysia",
-      "Singapore"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 26,
-    "name": "Brunei Darussalam",
-    "sourceName": "Brunei Darussalam",
-    "totals": {
-      "required": 52571058.0,
-      "available": 52913745.01,
-      "spent": 39502001.01
-    },
-    "project_count": 146,
-    "has_framework": true
-  },
-  "SGP": {
-    "year": 2024,
-    "period_status": "year_filtered",
-    "geographic_scope": "workspace",
-    "workspace_countries": [
-      "Brunei Darussalam",
-      "Malaysia",
-      "Singapore"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 26,
-    "name": "Singapore",
-    "sourceName": "Singapore",
-    "totals": {
-      "required": 52571058.0,
-      "available": 52913745.01,
-      "spent": 39502001.01
-    },
-    "project_count": 146,
+    "project_count": 232,
     "has_framework": true
   },
   "CHN": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "China"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 24,
     "name": "China",
     "sourceName": "China",
@@ -2369,144 +910,3158 @@
     "project_count": 162,
     "has_framework": true
   },
-  "MAR": {
+  "COL": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Morocco"
+      "Colombia"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 23,
-    "name": "Morocco",
-    "sourceName": "Morocco",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 186,
+    "name": "Colombia",
+    "sourceName": "Colombia",
     "totals": {
-      "required": 73165048.0,
-      "available": 70049541.99,
-      "spent": 49883725.99
+      "required": 523227750.01,
+      "available": 231249504.0,
+      "spent": 97893041.02,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 17
     },
-    "project_count": 159,
+    "project_count": 187,
     "has_framework": true
   },
-  "NGA": {
+  "COM": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Nigeria"
+      "Comoros"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 22,
-    "name": "Nigeria",
-    "sourceName": "Nigeria",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 185,
+    "name": "Comoros",
+    "sourceName": "Comoros",
     "totals": {
-      "required": 767599453.99,
-      "available": 475262348.01,
-      "spent": 358827133.99
+      "required": 667536,
+      "available": 667536,
+      "spent": 374580,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "rows": 4
     },
-    "project_count": 305,
+    "project_count": 11,
     "has_framework": true
   },
-  "AFG": {
+  "COG": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "Afghanistan"
+      "Congo"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 21,
-    "name": "Afghanistan",
-    "sourceName": "Afghanistan",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 187,
+    "name": "Congo",
+    "sourceName": "Congo",
     "totals": {
-      "required": 3281813944.0,
-      "available": 1594246313.01,
-      "spent": 1336140804.99
+      "required": 117825028.99,
+      "available": 69801655.01,
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 16
+      },
+      "rows": 16,
+      "notReported": [
+        "spent"
+      ]
     },
-    "project_count": 166,
+    "project_count": 85,
+    "has_framework": true
+  },
+  "COD": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Congo, The Democratic Republic of the"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 251,
+    "name": "Democratic Republic of the Congo",
+    "sourceName": "Congo, The Democratic Republic of the",
+    "totals": {
+      "required": 1466587833.01,
+      "available": 808760074.01,
+      "spent": 12061211.01,
+      "notReportedRows": {
+        "spent": 11
+      },
+      "rows": 16
+    },
+    "project_count": 173,
+    "has_framework": true
+  },
+  "COK": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Cook Islands",
+    "sourceName": "Cook Islands",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "CRI": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Costa Rica"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 184,
+    "name": "Costa Rica",
+    "sourceName": "Costa Rica",
+    "totals": {
+      "required": 103605999.0,
+      "available": 78548365.0,
+      "spent": 60166095.99
+    },
+    "project_count": 254,
+    "has_framework": true
+  },
+  "CUB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Cuba"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 183,
+    "name": "Cuba",
+    "sourceName": "Cuba",
+    "totals": {
+      "required": 106402714.0,
+      "available": 82258599.99,
+      "spent": 57873003.97
+    },
+    "project_count": 182,
+    "has_framework": true
+  },
+  "CUW": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Cura\u00e7ao",
+    "sourceName": "Cura\u00e7ao",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "CIV": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "C\u00f4te d'Ivoire"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 189,
+    "name": "C\u00f4te d'Ivoire",
+    "sourceName": "C\u00f4te d'Ivoire",
+    "totals": {
+      "required": 184586609.98,
+      "available": 159061650.97,
+      "spent": 133191405.99
+    },
+    "project_count": 298,
+    "has_framework": true
+  },
+  "DMA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Dominica",
+    "sourceName": "Dominica",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "DOM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Dominican Republic"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 178,
+    "name": "Dominican Republic",
+    "sourceName": "Dominican Republic",
+    "totals": {
+      "required": 67594623.0,
+      "available": 67031845.01,
+      "spent": 61264307.99
+    },
+    "project_count": 168,
+    "has_framework": true
+  },
+  "ECU": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Ecuador"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 176,
+    "name": "Ecuador",
+    "sourceName": "Ecuador",
+    "totals": {
+      "required": 290336290.01,
+      "available": 207313076.02,
+      "spent": 176011733.71
+    },
+    "project_count": 276,
+    "has_framework": true
+  },
+  "EGY": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Egypt"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 175,
+    "name": "Egypt",
+    "sourceName": "Egypt",
+    "totals": {
+      "required": 269132334.0,
+      "available": 238646216.99,
+      "spent": 173282011.01
+    },
+    "project_count": 298,
+    "has_framework": true
+  },
+  "SLV": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "El Salvador"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 228,
+    "name": "El Salvador",
+    "sourceName": "El Salvador",
+    "totals": {
+      "required": 148016823.99,
+      "available": 126893110.99,
+      "spent": 104492150.01,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 210,
+    "has_framework": true
+  },
+  "GNQ": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Equatorial Guinea"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 159,
+    "name": "Equatorial Guinea",
+    "sourceName": "Equatorial Guinea",
+    "totals": {
+      "required": 39997359.0,
+      "available": 22772292,
+      "spent": 15463646.01,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 13
+    },
+    "project_count": 127,
+    "has_framework": true
+  },
+  "ERI": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Eritrea"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 174,
+    "name": "Eritrea",
+    "sourceName": "Eritrea",
+    "totals": {
+      "required": 85409716.0,
+      "available": 58527548.99,
+      "spent": 38915875.0,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 17
+    },
+    "project_count": 190,
+    "has_framework": true
+  },
+  "SWZ": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Eswatini"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 55,
+    "name": "Eswatini",
+    "sourceName": "Eswatini",
+    "totals": {
+      "required": 62956801,
+      "available": 3802885,
+      "spent": 1378947.01,
+      "notReportedRows": {
+        "spent": 4
+      },
+      "rows": 11
+    },
+    "project_count": 20,
+    "has_framework": true
+  },
+  "ETH": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Ethiopia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 170,
+    "name": "Ethiopia",
+    "sourceName": "Ethiopia",
+    "totals": {
+      "required": 1939179657.0,
+      "available": 1036492905.99,
+      "spent": 907509211.0
+    },
+    "project_count": 219,
+    "has_framework": true
+  },
+  "FJI": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Fiji",
+    "sourceName": "Fiji",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "GAB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Gabon"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 166,
+    "name": "Gabon",
+    "sourceName": "Gabon",
+    "totals": {
+      "required": 17577064.99,
+      "available": 16909319.0,
+      "spent": 15004673.99
+    },
+    "project_count": 121,
+    "has_framework": true
+  },
+  "GMB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Gambia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 161,
+    "name": "Gambia",
+    "sourceName": "Gambia",
+    "totals": {
+      "required": 46444604.0,
+      "available": 31873983.0,
+      "spent": 13905890.0
+    },
+    "project_count": 202,
+    "has_framework": true
+  },
+  "GEO": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Georgia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 165,
+    "name": "Georgia",
+    "sourceName": "Georgia",
+    "totals": {
+      "required": 70265218.99,
+      "available": 64733907.99,
+      "spent": 51207697.99
+    },
+    "project_count": 170,
     "has_framework": true
   },
   "GHA": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Ghana"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 20,
     "name": "Ghana",
     "sourceName": "Ghana",
     "totals": {
-      "required": 179699770.03,
-      "available": 151172240.02,
-      "spent": 95995315.01
+      "required": 182199771.03,
+      "available": 153632241.02,
+      "spent": 99267897.02
     },
-    "project_count": 378,
+    "project_count": 380,
     "has_framework": true
   },
-  "MKD": {
+  "GRD": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Grenada",
+    "sourceName": "Grenada",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "GTM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
-      "North Macedonia, Republic of"
+      "Guatemala"
     ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 19,
-    "name": "North Macedonia",
-    "sourceName": "North Macedonia, Republic of",
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 155,
+    "name": "Guatemala",
+    "sourceName": "Guatemala",
     "totals": {
-      "required": 35397800.0,
-      "available": 31524811.01,
-      "spent": 27594334.0
+      "required": 336986066.98,
+      "available": 288913819.0,
+      "spent": 213031716.98
     },
-    "project_count": 151,
+    "project_count": 184,
+    "has_framework": true
+  },
+  "GIN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Guinea"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 162,
+    "name": "Guinea",
+    "sourceName": "Guinea",
+    "totals": {
+      "required": 172410684.99,
+      "available": 134856176.02,
+      "spent": 103159805.01
+    },
+    "project_count": 73,
+    "has_framework": true
+  },
+  "GNB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Guinea-Bissau"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 160,
+    "name": "Guinea-Bissau",
+    "sourceName": "Guinea-Bissau",
+    "totals": {
+      "required": 67275879.01,
+      "available": 59562971.01,
+      "spent": 44782946.02,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 16
+    },
+    "project_count": 74,
+    "has_framework": true
+  },
+  "GUY": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Guyana",
+    "sourceName": "Guyana",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "HTI": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Haiti"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 149,
+    "name": "Haiti",
+    "sourceName": "Haiti",
+    "totals": {
+      "required": 619897627.0,
+      "available": 490346108.01,
+      "spent": 273815540.0
+    },
+    "project_count": 178,
+    "has_framework": true
+  },
+  "HND": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Honduras"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 151,
+    "name": "Honduras",
+    "sourceName": "Honduras",
+    "totals": {
+      "required": 234078143.99,
+      "available": 192926877.0,
+      "spent": 152083913.99
+    },
+    "project_count": 170,
+    "has_framework": true
+  },
+  "IND": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "India"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 146,
+    "name": "India",
+    "sourceName": "India",
+    "totals": {
+      "required": 288197764.01,
+      "available": 259676526.01,
+      "spent": 206889981.99
+    },
+    "project_count": 128,
+    "has_framework": true
+  },
+  "IDN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Indonesia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 147,
+    "name": "Indonesia",
+    "sourceName": "Indonesia",
+    "totals": {
+      "required": 254321166.97,
+      "available": 231829576.97,
+      "spent": 160370251.99
+    },
+    "project_count": 258,
+    "has_framework": true
+  },
+  "IRN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Iran, Islamic Republic of"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 144,
+    "name": "Iran (Islamic Republic of)",
+    "sourceName": "Iran, Islamic Republic of",
+    "totals": {
+      "required": 39098880.0,
+      "available": 26264413.01,
+      "spent": 23310122.0
+    },
+    "project_count": 158,
+    "has_framework": true
+  },
+  "IRQ": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Iraq"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 143,
+    "name": "Iraq",
+    "sourceName": "Iraq",
+    "totals": {
+      "required": 544268264.01,
+      "available": 424912112.01,
+      "spent": 355032055.0
+    },
+    "project_count": 416,
+    "has_framework": true
+  },
+  "JAM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Jamaica",
+    "sourceName": "Jamaica",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
     "has_framework": true
   },
   "KAZ": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Kazakhstan"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 18,
     "name": "Kazakhstan",
     "sourceName": "Kazakhstan",
     "totals": {
-      "required": 48100363.0,
-      "available": 43659860.99,
-      "spent": 39035256.0
+      "required": 47944043.99,
+      "available": 43464691.0,
+      "spent": 39572894.0
     },
-    "project_count": 222,
+    "project_count": 223,
+    "has_framework": true
+  },
+  "KEN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Kenya"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 135,
+    "name": "Kenya",
+    "sourceName": "Kenya",
+    "totals": {
+      "required": 1035223959.01,
+      "available": 664406011.01,
+      "spent": 528618722.99
+    },
+    "project_count": 119,
+    "has_framework": true
+  },
+  "KIR": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Kiribati",
+    "sourceName": "Kiribati",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "XKX": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Kosovo"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 230,
+    "name": "Kosovo",
+    "sourceName": "Kosovo",
+    "totals": {
+      "required": 33676533.01,
+      "available": 29673383.01,
+      "spent": 26662929.0
+    },
+    "project_count": 146,
+    "has_framework": true
+  },
+  "KGZ": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Kyrgyzstan"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 134,
+    "name": "Kyrgyzstan",
+    "sourceName": "Kyrgyzstan",
+    "totals": {
+      "required": 75020016.99,
+      "available": 66882473.01,
+      "spent": 57287683.01
+    },
+    "project_count": 193,
+    "has_framework": true
+  },
+  "LAO": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Lao People's Democratic Republic"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 129,
+    "name": "Lao People's Democratic Republic",
+    "sourceName": "Lao People's Democratic Republic",
+    "totals": {
+      "required": 131501217.0,
+      "available": 112887586.98,
+      "spent": 69667453.0
+    },
+    "project_count": 154,
+    "has_framework": true
+  },
+  "LBN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Lebanon"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 128,
+    "name": "Lebanon",
+    "sourceName": "Lebanon",
+    "totals": {
+      "required": 1866731882.0,
+      "available": 882282214.97,
+      "spent": 566434829.0,
+      "notReportedRows": {
+        "available": 1,
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 321,
+    "has_framework": true
+  },
+  "LSO": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Lesotho"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 122,
+    "name": "Lesotho",
+    "sourceName": "Lesotho",
+    "totals": {
+      "required": 28117822.0,
+      "available": 17744597.0,
+      "spent": 13667832.01
+    },
+    "project_count": 172,
+    "has_framework": true
+  },
+  "LBR": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Liberia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 127,
+    "name": "Liberia",
+    "sourceName": "Liberia",
+    "totals": {
+      "required": 132312503.0,
+      "available": 101547215.0,
+      "spent": 75016672.0
+    },
+    "project_count": 129,
+    "has_framework": true
+  },
+  "LBY": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Libya"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 126,
+    "name": "Libya",
+    "sourceName": "Libya",
+    "totals": {
+      "required": 245192462.0,
+      "available": 152655165.0,
+      "spent": 112385684.02,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "rows": 17
+    },
+    "project_count": 267,
+    "has_framework": true
+  },
+  "MDG": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Madagascar"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 115,
+    "name": "Madagascar",
+    "sourceName": "Madagascar",
+    "totals": {
+      "required": 321439971.01,
+      "available": 285233789.01,
+      "spent": 208971929.0
+    },
+    "project_count": 188,
+    "has_framework": true
+  },
+  "MWI": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Malawi"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 27,
+    "name": "Malawi",
+    "sourceName": "Malawi",
+    "totals": {
+      "required": 424551944.99,
+      "available": 226113103.0,
+      "spent": 95009305.01,
+      "notReportedRows": {
+        "available": 1,
+        "spent": 2
+      },
+      "rows": 15
+    },
+    "project_count": 110,
+    "has_framework": true
+  },
+  "MYS": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Brunei Darussalam",
+      "Malaysia",
+      "Singapore"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 26,
+    "name": "Malaysia",
+    "sourceName": "Malaysia",
+    "totals": {
+      "required": 52860229.01,
+      "available": 53236901.0,
+      "spent": 40244735.0
+    },
+    "project_count": 150,
+    "has_framework": true
+  },
+  "MDV": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Maldives"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 114,
+    "name": "Maldives",
+    "sourceName": "Maldives",
+    "totals": {
+      "required": 65860454.0,
+      "available": 54208828.0,
+      "spent": 36766250.99
+    },
+    "project_count": 101,
+    "has_framework": true
+  },
+  "MLI": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Mali"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 111,
+    "name": "Mali",
+    "sourceName": "Mali",
+    "totals": {
+      "required": 724178555.99,
+      "available": 563447827.0,
+      "spent": 106551580.0,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 16
+    },
+    "project_count": 274,
+    "has_framework": true
+  },
+  "MHL": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Marshall Islands",
+    "sourceName": "Marshall Islands",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "MRT": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Mauritania"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 106,
+    "name": "Mauritania",
+    "sourceName": "Mauritania",
+    "totals": {
+      "required": 131022824.0,
+      "available": 99026645.99,
+      "spent": 72288430.99
+    },
+    "project_count": 52,
+    "has_framework": true
+  },
+  "MUS": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Mauritius"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 105,
+    "name": "Mauritius",
+    "sourceName": "Mauritius",
+    "totals": {
+      "required": 8099137.01,
+      "available": 7316150.01,
+      "spent": 4833600.01
+    },
+    "project_count": 84,
+    "has_framework": true
+  },
+  "MEX": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Mexico"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 113,
+    "name": "Mexico",
+    "sourceName": "Mexico",
+    "totals": {
+      "required": 247044081.99,
+      "available": 192834082.0,
+      "spent": 138868841.98
+    },
+    "project_count": 280,
+    "has_framework": true
+  },
+  "FSM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Micronesia (Federated States of)",
+    "sourceName": "Micronesia, Federated States of",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "MDA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Moldova, Republic of"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 116,
+    "name": "Republic of Moldova",
+    "sourceName": "Moldova, Republic of",
+    "totals": {
+      "required": 180283212.0,
+      "available": 173678383.0,
+      "spent": 169791135.98
+    },
+    "project_count": 245,
+    "has_framework": true
+  },
+  "MNG": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Mongolia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 107,
+    "name": "Mongolia",
+    "sourceName": "Mongolia",
+    "totals": {
+      "required": 55963550.99,
+      "available": 53630834.99,
+      "spent": 45897858.99
+    },
+    "project_count": 143,
+    "has_framework": true
+  },
+  "MNE": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Montenegro"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 108,
+    "name": "Montenegro",
+    "sourceName": "Montenegro",
+    "totals": {
+      "required": 24137664.01,
+      "available": 21864916.02,
+      "spent": 17721097.01
+    },
+    "project_count": 153,
+    "has_framework": true
+  },
+  "MSR": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Montserrat",
+    "sourceName": "Montserrat",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "MAR": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Morocco"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 23,
+    "name": "Morocco",
+    "sourceName": "Morocco",
+    "totals": {
+      "required": 74666039.0,
+      "available": 71238532.99,
+      "spent": 53140816.98
+    },
+    "project_count": 171,
+    "has_framework": true
+  },
+  "MOZ": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Mozambique"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 31,
+    "name": "Mozambique",
+    "sourceName": "Mozambique",
+    "totals": {
+      "required": 666980275.04,
+      "available": 574174639.02,
+      "spent": 431233169.01
+    },
+    "project_count": 271,
+    "has_framework": true
+  },
+  "NAM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Namibia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 104,
+    "name": "Namibia",
+    "sourceName": "Namibia",
+    "totals": {
+      "required": 19365409.0,
+      "available": 14836432.0,
+      "spent": 13876557.0
+    },
+    "project_count": 125,
+    "has_framework": true
+  },
+  "NRU": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Nauru",
+    "sourceName": "Nauru",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "NPL": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Nepal"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 96,
+    "name": "Nepal",
+    "sourceName": "Nepal",
+    "totals": {
+      "required": 158144296.0,
+      "available": 137032230.01,
+      "spent": 111330641.0
+    },
+    "project_count": 270,
+    "has_framework": true
+  },
+  "NER": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Niger"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 102,
+    "name": "Niger",
+    "sourceName": "Niger",
+    "totals": {
+      "required": 482651370.99,
+      "available": 368515983.01,
+      "spent": 243257981.99
+    },
+    "project_count": 82,
+    "has_framework": true
+  },
+  "NGA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Nigeria"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 22,
+    "name": "Nigeria",
+    "sourceName": "Nigeria",
+    "totals": {
+      "required": 767332134.99,
+      "available": 474886568.01,
+      "spent": 358752544.99
+    },
+    "project_count": 305,
+    "has_framework": true
+  },
+  "NIU": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Niue",
+    "sourceName": "Niue",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "MKD": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "North Macedonia, Republic of"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 19,
+    "name": "North Macedonia",
+    "sourceName": "North Macedonia, Republic of",
+    "totals": {
+      "required": 35270776.0,
+      "available": 31483436.01,
+      "spent": 27303928.0
+    },
+    "project_count": 149,
+    "has_framework": true
+  },
+  "PAK": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Pakistan"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 92,
+    "name": "Pakistan",
+    "sourceName": "Pakistan",
+    "totals": {
+      "required": 1266108914.0,
+      "available": 921060242.99,
+      "spent": 641589535.01
+    },
+    "project_count": 126,
+    "has_framework": true
+  },
+  "PLW": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Palau",
+    "sourceName": "Palau",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "PAN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Panama"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 91,
+    "name": "Panama",
+    "sourceName": "Panama",
+    "totals": {
+      "required": 96222369.01,
+      "available": 88546496.02,
+      "spent": 78393986.0
+    },
+    "project_count": 119,
+    "has_framework": true
+  },
+  "PNG": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Papua New Guinea"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 86,
+    "name": "Papua New Guinea",
+    "sourceName": "Papua New Guinea",
+    "totals": {
+      "required": 216570251.02,
+      "available": 133935568.01,
+      "spent": 81887665.01
+    },
+    "project_count": 211,
+    "has_framework": true
+  },
+  "PRY": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Paraguay"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 81,
+    "name": "Paraguay",
+    "sourceName": "Paraguay",
+    "totals": {
+      "required": 109366924.0,
+      "available": 100905546.99,
+      "spent": 70391874.0
+    },
+    "project_count": 152,
+    "has_framework": true
+  },
+  "PER": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Peru"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 89,
+    "name": "Peru",
+    "sourceName": "Peru",
+    "totals": {
+      "required": 219483012.99,
+      "available": 183132018.99,
+      "spent": 20272110.0,
+      "notReportedRows": {
+        "spent": 3
+      },
+      "rows": 17
+    },
+    "project_count": 254,
+    "has_framework": true
+  },
+  "PHL": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Philippines"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 88,
+    "name": "Philippines",
+    "sourceName": "Philippines",
+    "totals": {
+      "required": 181719404.99,
+      "available": 163857833.0,
+      "spent": 143850624.0
+    },
+    "project_count": 183,
+    "has_framework": true
+  },
+  "RWA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Rwanda"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 75,
+    "name": "Rwanda",
+    "sourceName": "Rwanda",
+    "totals": {
+      "required": 2751359.0,
+      "available": 2651359.0,
+      "spent": 1433756.0,
+      "notReportedRows": {
+        "available": 1,
+        "spent": 1
+      },
+      "rows": 6
+    },
+    "project_count": 12,
+    "has_framework": true
+  },
+  "KNA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Saint Kitts and Nevis",
+    "sourceName": "Saint Kitts and Nevis",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "LCA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Saint Lucia",
+    "sourceName": "Saint Lucia",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "VCT": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Saint Vincent and the Grenadines",
+    "sourceName": "Saint Vincent and the Grenadines",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "WSM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Samoa",
+    "sourceName": "Samoa",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "SAU": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Saudi Arabia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 74,
+    "name": "Saudi Arabia",
+    "sourceName": "Saudi Arabia",
+    "totals": {
+      "required": 90499577.98,
+      "available": 80668127.99,
+      "spent": 78516185.02
+    },
+    "project_count": 81,
+    "has_framework": true
+  },
+  "SEN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Senegal"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 72,
+    "name": "Senegal",
+    "sourceName": "Senegal",
+    "totals": {
+      "required": 89620314.99,
+      "available": 89554700.0,
+      "spent": 61301579.01
+    },
+    "project_count": 35,
+    "has_framework": true
+  },
+  "SRB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Serbia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 62,
+    "name": "Serbia",
+    "sourceName": "Serbia",
+    "totals": {
+      "required": 118538365.99,
+      "available": 118538365.99,
+      "spent": 94991405.98
+    },
+    "project_count": 157,
+    "has_framework": true
+  },
+  "SYC": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Seychelles"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 54,
+    "name": "Seychelles",
+    "sourceName": "Seychelles",
+    "totals": {
+      "required": 8531309.0,
+      "available": 5278903.0,
+      "spent": 4471409.0,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "rows": 16
+    },
+    "project_count": 79,
+    "has_framework": true
+  },
+  "SLE": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Sierra Leone"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 66,
+    "name": "Sierra Leone",
+    "sourceName": "Sierra Leone",
+    "totals": {
+      "required": 128336238.99,
+      "available": 114388789.01,
+      "spent": 103012942.99
+    },
+    "project_count": 132,
+    "has_framework": true
+  },
+  "SGP": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Brunei Darussalam",
+      "Malaysia",
+      "Singapore"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 26,
+    "name": "Singapore",
+    "sourceName": "Singapore",
+    "totals": {
+      "required": 52860229.01,
+      "available": 53236901.0,
+      "spent": 40244735.0
+    },
+    "project_count": 150,
+    "has_framework": true
+  },
+  "SXM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Sint Maarten (Dutch part)",
+    "sourceName": "Sint Maarten (Dutch part)",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "SLB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Solomon Islands",
+    "sourceName": "Solomon Islands",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "SOM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Somalia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 63,
+    "name": "Somalia",
+    "sourceName": "Somalia",
+    "totals": {
+      "required": 1595541977.02,
+      "available": 1007609594.01,
+      "spent": 623320321.99
+    },
+    "project_count": 298,
+    "has_framework": true
+  },
+  "ZAF": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "South Africa"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 32,
+    "name": "South Africa",
+    "sourceName": "South Africa",
+    "totals": {
+      "required": 5315884.01,
+      "available": 5215884.01,
+      "spent": 1080487.99,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 12
+    },
+    "project_count": 17,
+    "has_framework": true
+  },
+  "SSD": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "South Sudan"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 61,
+    "name": "South Sudan",
+    "sourceName": "South Sudan",
+    "totals": {
+      "required": 1010950685.01,
+      "available": 506439660.02,
+      "spent": 289489867.01,
+      "notReportedRows": {
+        "available": 1,
+        "spent": 2
+      },
+      "rows": 15
+    },
+    "project_count": 202,
+    "has_framework": true
+  },
+  "LKA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Sri Lanka"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 123,
+    "name": "Sri Lanka",
+    "sourceName": "Sri Lanka",
+    "totals": {
+      "required": 111888731.99,
+      "available": 95958718.99,
+      "spent": 81293866.98
+    },
+    "project_count": 204,
+    "has_framework": true
+  },
+  "SDN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Sudan"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 73,
+    "name": "Sudan",
+    "sourceName": "Sudan",
+    "totals": {
+      "required": 2477036895.01,
+      "available": 798681103.99,
+      "spent": 537735704.01,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "rows": 17
+    },
+    "project_count": 132,
+    "has_framework": true
+  },
+  "SUR": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Suriname",
+    "sourceName": "Suriname",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "STP": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "S\u00e3o Tom\u00e9 and Pr\u00edncipe"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 60,
+    "name": "Sao Tome and Principe",
+    "sourceName": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+    "totals": {
+      "required": 27575548.02,
+      "available": 24259967.01,
+      "spent": 19001076.0
+    },
+    "project_count": 108,
+    "has_framework": true
+  },
+  "TJK": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Tajikistan"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 49,
+    "name": "Tajikistan",
+    "sourceName": "Tajikistan",
+    "totals": {
+      "required": 105892024.02,
+      "available": 101366198.0,
+      "spent": 74234442.01
+    },
+    "project_count": 158,
+    "has_framework": true
+  },
+  "TZA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Tanzania, United Republic of"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 36,
+    "name": "United Republic of Tanzania",
+    "sourceName": "Tanzania, United Republic of",
+    "totals": {
+      "required": 358758577.01,
+      "available": 218551245.97,
+      "spent": 134232613.98
+    },
+    "project_count": 553,
+    "has_framework": true
+  },
+  "THA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Thailand"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 50,
+    "name": "Thailand",
+    "sourceName": "Thailand",
+    "totals": {
+      "required": 141394392.01,
+      "available": 95175774.01,
+      "spent": 83301576.99
+    },
+    "project_count": 121,
+    "has_framework": true
+  },
+  "TLS": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Timor-Leste"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 46,
+    "name": "Timor-Leste",
+    "sourceName": "Timor-Leste",
+    "totals": {
+      "required": 75096678.99,
+      "available": 59966159.99,
+      "spent": 41189701.99
+    },
+    "project_count": 99,
+    "has_framework": true
+  },
+  "TGO": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Togo"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 51,
+    "name": "Togo",
+    "sourceName": "Togo",
+    "totals": {
+      "required": 74693611.0,
+      "available": 53870764.99,
+      "spent": 32996521.99,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "rows": 15
+    },
+    "project_count": 83,
+    "has_framework": true
+  },
+  "TKL": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Tokelau",
+    "sourceName": "Tokelau",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "TON": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Tonga",
+    "sourceName": "Tonga",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "TTO": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Trinidad and Tobago",
+    "sourceName": "Trinidad and Tobago",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "TUN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Tunisia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 29,
+    "name": "Tunisia",
+    "sourceName": "Tunisia",
+    "totals": {
+      "required": 194914188.99,
+      "available": 161303070.98,
+      "spent": 77334741.0
+    },
+    "project_count": 207,
+    "has_framework": true
+  },
+  "TUR": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Turkiye"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 43,
+    "name": "T\u00fcrkiye",
+    "sourceName": "Turkiye",
+    "totals": {
+      "required": 498436322.0,
+      "available": 320668201.0,
+      "spent": 256831506.99
+    },
+    "project_count": 255,
+    "has_framework": true
+  },
+  "TKM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Turkmenistan"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 47,
+    "name": "Turkmenistan",
+    "sourceName": "Turkmenistan",
+    "totals": {
+      "required": 106965146.01,
+      "available": 105370931.01,
+      "spent": 75376292.98
+    },
+    "project_count": 174,
+    "has_framework": true
+  },
+  "TCA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "Turks and Caicos Islands",
+    "sourceName": "Turks and Caicos Islands",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "TUV": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Tuvalu",
+    "sourceName": "Tuvalu",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "UGA": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Uganda"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 15,
+    "name": "Uganda",
+    "sourceName": "Uganda",
+    "totals": {
+      "required": 294742056.01,
+      "available": 265270443.0,
+      "spent": 238553218.0
+    },
+    "project_count": 284,
+    "has_framework": true
+  },
+  "UKR": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Ukraine"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 35,
+    "name": "Ukraine",
+    "sourceName": "Ukraine",
+    "totals": {
+      "required": 1362098868.0,
+      "available": 936575328.01,
+      "spent": 685817830.0
+    },
+    "project_count": 239,
+    "has_framework": true
+  },
+  "URY": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Uruguay"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 41,
+    "name": "Uruguay",
+    "sourceName": "Uruguay",
+    "totals": {
+      "required": 170307354.98,
+      "available": 166510288.98,
+      "spent": 164221486.99
+    },
+    "project_count": 186,
+    "has_framework": true
+  },
+  "UZB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Uzbekistan"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 34,
+    "name": "Uzbekistan",
+    "sourceName": "Uzbekistan",
+    "totals": {
+      "required": 129672856.02,
+      "available": 94760453.0,
+      "spent": 72441916.01
+    },
+    "project_count": 273,
+    "has_framework": true
+  },
+  "VUT": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Cook Islands",
+      "Fiji",
+      "Kiribati",
+      "Marshall Islands",
+      "Micronesia, Federated States of",
+      "Nauru",
+      "Niue",
+      "Palau",
+      "Samoa",
+      "Solomon Islands",
+      "Tokelau",
+      "Tonga",
+      "Tuvalu",
+      "Vanuatu"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 241,
+    "name": "Vanuatu",
+    "sourceName": "Vanuatu",
+    "totals": {
+      "required": 352962433.99,
+      "available": 295477069.0,
+      "spent": 185650982.95,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 18
+    },
+    "project_count": 1469,
+    "has_framework": true
+  },
+  "VEN": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Venezuela, Bolivarian Republic of"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 40,
+    "name": "Venezuela (Bolivarian Republic of)",
+    "sourceName": "Venezuela, Bolivarian Republic of",
+    "totals": {
+      "required": 319578165.98,
+      "available": 167791041.0,
+      "spent": 138003350.99,
+      "notReportedRows": {
+        "spent": 1
+      },
+      "rows": 16
+    },
+    "project_count": 191,
+    "has_framework": true
+  },
+  "VNM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Viet Nam"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 37,
+    "name": "Viet Nam",
+    "sourceName": "Viet Nam",
+    "totals": {
+      "required": 111698981.01,
+      "available": 93523245.01,
+      "spent": 84513741.02
+    },
+    "project_count": 193,
+    "has_framework": true
+  },
+  "VGB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "workspace",
+    "workspace_countries": [
+      "Anguilla (United Kingdom)",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bahamas",
+      "Barbados",
+      "Belize",
+      "Bermuda",
+      "Cayman Islands",
+      "Cura\u00e7ao",
+      "Dominica",
+      "Grenada",
+      "Guyana",
+      "Jamaica",
+      "Montserrat",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Vincent and the Grenadines",
+      "Sint Maarten (Dutch part)",
+      "Suriname",
+      "Trinidad and Tobago",
+      "Turks and Caicos Islands",
+      "Virgin Islands, British"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 252,
+    "name": "British Virgin Islands",
+    "sourceName": "Virgin Islands, British",
+    "totals": {
+      "required": 220023664.02,
+      "available": 187669359.0,
+      "spent": 100248207.02
+    },
+    "project_count": 737,
+    "has_framework": true
+  },
+  "YEM": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Yemen"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 33,
+    "name": "Yemen",
+    "sourceName": "Yemen",
+    "totals": {
+      "required": 2109812744.0,
+      "available": 1174655394.0,
+      "spent": 786891599.01
+    },
+    "project_count": 49,
+    "has_framework": true
+  },
+  "ZMB": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "Zambia"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 30,
+    "name": "Zambia",
+    "sourceName": "Zambia",
+    "totals": {
+      "required": 448986969.03,
+      "available": 233199983.01,
+      "spent": 88039435.99
+    },
+    "project_count": 119,
     "has_framework": true
   },
   "ZWE": {
     "year": 2024,
     "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
     "geographic_scope": "country",
     "workspace_countries": [
       "Zimbabwe"
     ],
-    "projects_year": null,
-    "framework_year": null,
+    "projects_year": 2024,
+    "framework_year": 2024,
     "workspace_id": 14,
     "name": "Zimbabwe",
     "sourceName": "Zimbabwe",
     "totals": {
-      "required": 346547942.0,
-      "available": 250867868.99,
-      "spent": 186205390.99
+      "required": 478353779.0,
+      "available": 382693705.99,
+      "spent": 318064777.99
     },
     "project_count": 192,
+    "has_framework": true
+  },
+  "PSE": {
+    "year": 2024,
+    "period_status": "year_filtered",
+    "retrievedAt": "2026-12-16T22:43:12+00:00",
+    "geographic_scope": "country",
+    "workspace_countries": [
+      "occupied Palestinian territory"
+    ],
+    "projects_year": 2024,
+    "framework_year": 2024,
+    "workspace_id": 233,
+    "name": "State of Palestine",
+    "sourceName": "occupied Palestinian territory",
+    "totals": {
+      "required": 620000,
+      "available": 420000,
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "rows": 2,
+      "notReported": [
+        "spent"
+      ]
+    },
+    "project_count": 3,
     "has_framework": true
   }
 }
