@@ -19,7 +19,8 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(len(self.records), 2450)
         self.assertEqual(len({r["id"] for r in self.records}), 2450)
         # Round 3: the SWE fund rows are the Joint Inspection Unit, not SWEO.
-        self.assertEqual(len({r["code"] for r in self.records}), 159)
+        # Review r6: the 2025 UIC row is OTHER as in 2019-2024 (no UNOCI tile).
+        self.assertEqual(len({r["code"] for r in self.records}), 158)
         self.assertEqual(Counter(r["arrangement"]["family"] for r in self.records
                                  if r["source_type"] == "Voluntary"),
                          {"trust_funds": 1100, "treaty": 12, "unitemized": 28, "unresolved": 3})

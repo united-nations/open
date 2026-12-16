@@ -13,6 +13,6 @@ last_checked: 2026-12-16
 status: current
 ---
 
-The overview adds regular-budget expenditure and trust-fund expenses without eliminating transfers between them. For example, in 2025 the regular budget transferred $66.8 million to the trust fund for the resident coordinator system; that amount is in the regular-budget expenditure of the Development Coordination Office and again in the expenses of the trust fund. From 2019 to 2024, the transfer was about $13.4 million a year.
+The overview adds regular-budget expenditure and trust-fund expenses without eliminating transfers between them. For example, in 2025 the regular budget transferred $66.8 million to the trust fund for the resident coordinator system; that amount is in the regular-budget expenditure of the Development Coordination Office and again in the expenses of the trust fund. From 2019 to 2024, the transfer was $13.4 million to $13.6 million a year.
 
 The trust-fund contributor view lists such transfers, and transfers from missions and from other trust funds, together with external contributors. For example, the United Nations General Fund transferred $69.5 million to trust funds in 2025. These amounts are not new money from outside the Secretariat.
