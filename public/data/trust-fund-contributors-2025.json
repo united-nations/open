@@ -76873,7 +76873,7 @@
       ]
     },
     {
-      "name": "Patrick J McGovern",
+      "name": "Patrick J. McGovern Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -77629,7 +77629,7 @@
       ]
     },
     {
-      "name": "Catalonia",
+      "name": "Catalonia Government",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -80357,7 +80357,7 @@
       ]
     },
     {
-      "name": "Flanders",
+      "name": "Government of Flanders",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -85131,6 +85131,94 @@
       ]
     },
     {
+      "name": "Children's Investment Fund Foundation",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 500000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "SVD — Voluntary contributions",
+              "rowLabel": "The Children's Investment Fund",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.37.1 — Voluntary contributions",
+              "pdfPage": 104,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 500000,
+      "positive_amount_usd": 500000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "The Children's Investment Fund"
+      ],
+      "destinations": [
+        {
+          "fund_code": "SVD",
+          "fund_name": "Trust Fund in Support of the Special Representative of the Secretary-General on Violence against Children",
+          "entity_code": "OSRSG-VAC",
+          "entity_name": "Office of the Special Representative of the Secretary-General on Violence against Children",
+          "entity_id": "trust-fund-entity:OSRSG-VAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 500000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "SVD — Voluntary contributions",
+                  "rowLabel": "The Children's Investment Fund",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.37.1 — Voluntary contributions",
+                  "pdfPage": 104,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 500000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 500000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "SVD — Voluntary contributions",
+              "rowLabel": "The Children's Investment Fund",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.37.1 — Voluntary contributions",
+              "pdfPage": 104,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Global Impact",
       "flows": [
         {
@@ -85207,94 +85295,6 @@
               "columnHeader": "Total",
               "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
               "pdfPage": 322,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 500000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "The Children's Investment Fund",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 500000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "SVD — Voluntary contributions",
-              "rowLabel": "The Children's Investment Fund",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.37.1 — Voluntary contributions",
-              "pdfPage": 104,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 500000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 500000,
-      "positive_amount_usd": 500000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "The Children's Investment Fund"
-      ],
-      "destinations": [
-        {
-          "fund_code": "SVD",
-          "fund_name": "Trust Fund in Support of the Special Representative of the Secretary-General on Violence against Children",
-          "entity_code": "OSRSG-VAC",
-          "entity_name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-          "entity_id": "trust-fund-entity:OSRSG-VAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 500000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "SVD — Voluntary contributions",
-                  "rowLabel": "The Children's Investment Fund",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.37.1 — Voluntary contributions",
-                  "pdfPage": 104,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 500000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 500000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "SVD — Voluntary contributions",
-              "rowLabel": "The Children's Investment Fund",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.37.1 — Voluntary contributions",
-              "pdfPage": 104,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
@@ -87750,7 +87750,7 @@
       ]
     },
     {
-      "name": "New Caledonia",
+      "name": "New Caledonia Government",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -90288,7 +90288,7 @@
       ]
     },
     {
-      "name": "Basque",
+      "name": "Basque Government",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -106722,7 +106722,7 @@
       ]
     },
     {
-      "name": "Internet Corporation for Assigned Names & Numbers - ICANN",
+      "name": "Internet Corporation for Assigned Names and Numbers - ICANN",
       "flows": [
         {
           "type": "voluntary_contribution",

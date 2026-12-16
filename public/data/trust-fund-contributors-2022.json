@@ -59590,6 +59590,473 @@
       ]
     },
     {
+      "name": "World Bank",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": -1626,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "World Bank - WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 256,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -936,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "WVZ — Voluntary contributions",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.38.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -690,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 1742313,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 144384,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HCA — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 355385,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HDM — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
+              "pdfPage": 206,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -58415,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "TXB — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+              "pdfPage": 257,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1261959,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "WVZ — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.38.1 — Inter-agency contributions and transfers",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 39000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 1740687,
+      "positive_amount_usd": 1800728,
+      "negative_amount_usd": -60041,
+      "reported_names": [
+        "World Bank - WB",
+        "World Bank - WB- WB"
+      ],
+      "destinations": [
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": -936,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "World Bank - WB",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 256,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -936,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 1261959,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "TXB — Inter-agency contributions and transfers",
+                  "rowLabel": "World Bank - WB",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 257,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1261959,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1261023,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "World Bank - WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 256,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -936,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "TXB — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+              "pdfPage": 257,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1261959,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 355385,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "HCA — Inter-agency contributions and transfers",
+                  "rowLabel": "World Bank - WB",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 309,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 355385,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 355385,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HCA — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 355385,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BTS",
+          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
+          "entity_code": "ECLAC",
+          "entity_name": "Economic Commission for Latin America and the Caribbean",
+          "entity_id": "trust-fund-entity:ECLAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 144384,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "BTS — Inter-agency contributions and transfers",
+                  "rowLabel": "World Bank - WB- WB",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 185,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 144384,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 144384,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 144384,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "WVZ",
+          "fund_name": "ESCWA - Technical Cooperation Trust Fund",
+          "entity_code": "ESCWA",
+          "entity_name": "Economic and Social Commission for Western Asia",
+          "entity_id": "trust-fund-entity:ESCWA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": -690,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "WVZ — Voluntary contributions",
+                  "rowLabel": "World Bank - WB- WB",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.38.1 — Voluntary contributions",
+                  "pdfPage": 268,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -690,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 39000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "WVZ — Inter-agency contributions and transfers",
+                  "rowLabel": "World Bank - WB- WB",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.38.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 268,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 39000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 38310,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "WVZ — Voluntary contributions",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.38.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -690,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "WVZ — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.38.1 — Inter-agency contributions and transfers",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 39000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HDM",
+          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -58415,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "HDM — Inter-agency contributions and transfers",
+                  "rowLabel": "World Bank - WB- WB",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 206,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -58415,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -58415,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HDM — Inter-agency contributions and transfers",
+              "rowLabel": "World Bank - WB- WB",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
+              "pdfPage": 206,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -58415,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Nippon Foundation",
       "flows": [
         {
@@ -60066,221 +60533,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 80000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "World Bank",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -936,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "World Bank - WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 256,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -936,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 1617344,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HCA — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 355385,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "TXB — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-              "pdfPage": 257,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1261959,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 1616408,
-      "positive_amount_usd": 1617344,
-      "negative_amount_usd": -936,
-      "reported_names": [
-        "World Bank - WB"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -936,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "World Bank - WB",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 256,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -936,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 1261959,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "TXB — Inter-agency contributions and transfers",
-                  "rowLabel": "World Bank - WB",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 257,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1261959,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1261023,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "World Bank - WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 256,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -936,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "TXB — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-              "pdfPage": 257,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1261959,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 355385,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "HCA — Inter-agency contributions and transfers",
-                  "rowLabel": "World Bank - WB",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 309,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 355385,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 355385,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HCA — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 355385,
                 "currency": "USD"
               }
             }
@@ -64095,7 +64347,7 @@
       ]
     },
     {
-      "name": "The Children's Investment Fund",
+      "name": "Children's Investment Fund Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -64241,6 +64493,161 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 147736,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Open Society Foundation",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 1096143,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BTS — Voluntary contributions",
+              "rowLabel": "Open Society Foundation",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 988079,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "Open Society",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 278,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 108064,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 1096143,
+      "positive_amount_usd": 1096143,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Open Society",
+        "Open Society Foundation"
+      ],
+      "destinations": [
+        {
+          "fund_code": "BTS",
+          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
+          "entity_code": "ECLAC",
+          "entity_name": "Economic Commission for Latin America and the Caribbean",
+          "entity_id": "trust-fund-entity:ECLAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 988079,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "BTS — Voluntary contributions",
+                  "rowLabel": "Open Society Foundation",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
+                  "pdfPage": 185,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 988079,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 988079,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BTS — Voluntary contributions",
+              "rowLabel": "Open Society Foundation",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 988079,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "IDP",
+          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 108064,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "IDP — Voluntary contributions",
+                  "rowLabel": "Open Society",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+                  "pdfPage": 278,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 108064,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 108064,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "Open Society",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 278,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 108064,
                 "currency": "USD"
               }
             }
@@ -65305,94 +65712,6 @@
       ]
     },
     {
-      "name": "Open Society Foundation",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 988079,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "Open Society Foundation",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 185,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 988079,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 988079,
-      "positive_amount_usd": 988079,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Open Society Foundation"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 988079,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "BTS — Voluntary contributions",
-                  "rowLabel": "Open Society Foundation",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-                  "pdfPage": 185,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 988079,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 988079,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "Open Society Foundation",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 185,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 988079,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Colombia",
       "flows": [
         {
@@ -66339,7 +66658,7 @@
       ]
     },
     {
-      "name": "Catalonia",
+      "name": "Catalonia Government",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -70079,7 +70398,7 @@
       ]
     },
     {
-      "name": "Flanders",
+      "name": "Government of Flanders",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -74056,7 +74375,7 @@
       ]
     },
     {
-      "name": "New Caledonia",
+      "name": "New Caledonia Government",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -76625,7 +76944,7 @@
       ]
     },
     {
-      "name": "Basque",
+      "name": "Basque Government",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -81095,6 +81414,161 @@
       ]
     },
     {
+      "name": "Vital Strategies",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 146286,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Vital Strategies Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 391,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 28086,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HDM — Voluntary contributions",
+              "rowLabel": "Vital Strategies",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Voluntary contributions",
+              "pdfPage": 206,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 118200,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 146286,
+      "positive_amount_usd": 146286,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Vital Strategies",
+        "Vital Strategies Inc"
+      ],
+      "destinations": [
+        {
+          "fund_code": "HDM",
+          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 118200,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "HDM — Voluntary contributions",
+                  "rowLabel": "Vital Strategies",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.15.1 — Voluntary contributions",
+                  "pdfPage": 206,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 118200,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 118200,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HDM — Voluntary contributions",
+              "rowLabel": "Vital Strategies",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Voluntary contributions",
+              "pdfPage": 206,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 118200,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 28086,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "DSA — Voluntary contributions",
+                  "rowLabel": "Vital Strategies Inc",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+                  "pdfPage": 391,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 28086,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 28086,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Vital Strategies Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 391,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 28086,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Panama",
       "flows": [
         {
@@ -82767,287 +83241,6 @@
       ]
     },
     {
-      "name": "World Bank - WB- WB",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -690,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "WVZ — Voluntary contributions",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.38.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -690,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 124969,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 185,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 144384,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HDM — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
-              "pdfPage": 206,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -58415,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "WVZ — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.38.1 — Inter-agency contributions and transfers",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 39000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 124279,
-      "positive_amount_usd": 183384,
-      "negative_amount_usd": -59105,
-      "reported_names": [
-        "World Bank - WB- WB"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 144384,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "BTS — Inter-agency contributions and transfers",
-                  "rowLabel": "World Bank - WB- WB",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 185,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 144384,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 144384,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 185,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 144384,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "WVZ",
-          "fund_name": "ESCWA - Technical Cooperation Trust Fund",
-          "entity_code": "ESCWA",
-          "entity_name": "Economic and Social Commission for Western Asia",
-          "entity_id": "trust-fund-entity:ESCWA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -690,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "WVZ — Voluntary contributions",
-                  "rowLabel": "World Bank - WB- WB",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.38.1 — Voluntary contributions",
-                  "pdfPage": 268,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -690,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 39000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "WVZ — Inter-agency contributions and transfers",
-                  "rowLabel": "World Bank - WB- WB",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.38.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 268,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 39000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 38310,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "WVZ — Voluntary contributions",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.38.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -690,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "WVZ — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.38.1 — Inter-agency contributions and transfers",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 39000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HDM",
-          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -58415,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "HDM — Inter-agency contributions and transfers",
-                  "rowLabel": "World Bank - WB- WB",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 206,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -58415,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -58415,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HDM — Inter-agency contributions and transfers",
-              "rowLabel": "World Bank - WB- WB",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
-              "pdfPage": 206,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -58415,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Organisation Internationale de la Francophonie - OIF",
       "flows": [
         {
@@ -83392,94 +83585,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -2608,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Vital Strategies",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 118200,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HDM — Voluntary contributions",
-              "rowLabel": "Vital Strategies",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Voluntary contributions",
-              "pdfPage": 206,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 118200,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 118200,
-      "positive_amount_usd": 118200,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Vital Strategies"
-      ],
-      "destinations": [
-        {
-          "fund_code": "HDM",
-          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 118200,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "HDM — Voluntary contributions",
-                  "rowLabel": "Vital Strategies",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.15.1 — Voluntary contributions",
-                  "pdfPage": 206,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 118200,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 118200,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HDM — Voluntary contributions",
-              "rowLabel": "Vital Strategies",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Voluntary contributions",
-              "pdfPage": 206,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 118200,
                 "currency": "USD"
               }
             }
@@ -84866,94 +84971,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 109133,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Open Society",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 108064,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "Open Society",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 278,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 108064,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 108064,
-      "positive_amount_usd": 108064,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Open Society"
-      ],
-      "destinations": [
-        {
-          "fund_code": "IDP",
-          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 108064,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "IDP — Voluntary contributions",
-                  "rowLabel": "Open Society",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-                  "pdfPage": 278,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 108064,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 108064,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "Open Society",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 278,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 108064,
                 "currency": "USD"
               }
             }
@@ -90372,7 +90389,7 @@
       ]
     },
     {
-      "name": "Omidyar Network Fund",
+      "name": "Omidyar Network Fund Inc",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -95006,94 +95023,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 2500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Vital Strategies Inc",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 28086,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Vital Strategies Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 391,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 28086,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 28086,
-      "positive_amount_usd": 28086,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Vital Strategies Inc"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 28086,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "DSA — Voluntary contributions",
-                  "rowLabel": "Vital Strategies Inc",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-                  "pdfPage": 391,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 28086,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 28086,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Vital Strategies Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 391,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 28086,
                 "currency": "USD"
               }
             }
@@ -100676,7 +100605,7 @@
       ]
     },
     {
-      "name": "Global Energy Interconnection Group Company Ltd",
+      "name": "Global Energy Interconnection Group Company Limited",
       "flows": [
         {
           "type": "voluntary_contribution",

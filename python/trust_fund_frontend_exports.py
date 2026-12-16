@@ -70,6 +70,32 @@ COUNTERPARTY_ALIASES = {
     "united states of america": "United States of America",
     # Review S3-08: the foundation's full name; schedules also print the short form.
     "education above all": "Education Above All Foundation",
+    # Decision C6 (review M-12): one name per contributor across years where
+    # the schedules print the same contributor in two spellings. The target is
+    # a printed spelling.
+    "world bank - wb- wb": "World Bank",
+    "flanders": "Government of Flanders",
+    "internet corporation for assigned names & numbers - icann": "Internet Corporation for Assigned Names and Numbers - ICANN",
+    "global energy interconnection group company ltd": "Global Energy Interconnection Group Company Limited",
+    "port authority of valencia": "Port Authority of Valencia - Spain",
+    "the autonomous port of cotonou": "Autonomous Port of Cotonou - Benin",
+    "the autonomous port of dakar": "Autonomous Port of Dakar - Senegal",
+    "the autonomous port of lome": "Autonomous Port of Lome - Togo",
+    "the children's investment fund": "Children's Investment Fund Foundation",
+    "pelindo i - pt persero pelabuhan indonesia i": "Pelindo I - Pt Pelabuhan Indonesia I Persero Indonesia",
+    "pelindo ii - pt persero pelabuhan indonesia ii": "Pelindo II - Pt Pelabuhan Indonesia II Persero Indonesia",
+    "pelindo iii - pt persero pelabuhan indonesia iii": "Pelindo III - Pt Pelabuhan Indonesia III Persero Indonesia",
+    "pelindo iv - pt persero pelabuhan indonesia iv": "Pelindo IV - Pt Pelabuhan Indonesia IV Persero Indonesia",
+    "omidyar network fund": "Omidyar Network Fund Inc",
+    "open society": "Open Society Foundation",
+    "vital strategies inc": "Vital Strategies",
+    "basque": "Basque Government",
+    "catalonia": "Catalonia Government",
+    "new caledonia": "New Caledonia Government",
+    "gibraltar": "Gibraltar Government",
+    "african export import bank - afreximbank": "African Export-Import Bank",
+    "patrick j mcgovern": "Patrick J. McGovern Foundation",
+    "minderoo foundation ltd": "Minderoo Foundation Limited",
 }
 
 # Trailing acronyms that name a second institution, not the first one

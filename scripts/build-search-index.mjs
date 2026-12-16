@@ -403,9 +403,12 @@ export async function buildSearchIndex() {
     if (!record) throw new Error(`contributor-entities: no entity ${code}`);
     return record;
   };
+  // One record per contributor name, whatever its letter case ("THE END
+  // FUND" in CEB, "The End Fund" in the trust-fund schedules).
   const contributors = new Map();
   const contributorRecord = (name, context) => {
-    let record = contributors.get(name);
+    const key = name.toLowerCase();
+    let record = contributors.get(key);
     if (!record) {
       record = add({
         id: `contributor:${name}`,
@@ -414,7 +417,7 @@ export async function buildSearchIndex() {
         context,
         targets: [],
       });
-      contributors.set(name, record);
+      contributors.set(key, record);
     }
     return record;
   };
@@ -485,11 +488,9 @@ export async function buildSearchIndex() {
     if (!state) throw new Error(`PKO contributor ${name} not matched`);
     state.targets.push(target("peacekeepingContributor", name, years));
   }
-  // Trust fund contributors are free-text names in the source. Names of
-  // Member States and UN entities are searched in all years; other names
-  // only in the latest year, so the index stays small.
-  const trustFundYears = yearsOf("trustFundContributors");
-  const latestTrustFundYear = trustFundYears.at(-1);
+  // Trust fund contributors are free-text names in the source; the export
+  // gives one name per contributor in all years (decision C6). Every name is
+  // searched in every year in which it contributes.
   for (const [name, { years }] of across(
     "trustFundContributors",
     "trust-fund-contributors",
@@ -497,7 +498,6 @@ export async function buildSearchIndex() {
   )) {
     const state = stateByName.get(name);
     const actor = !state && actorOf(name);
-    if (!state && !actor && !years.has(latestTrustFundYear)) continue;
     (state ?? actor ?? contributorRecord(name)).targets.push(
       target(
         "trustFundContributor",
@@ -548,7 +548,7 @@ export async function buildSearchIndex() {
     "src/lib/search/contributor-places.json",
   ).contributors;
   for (const [name, iso3] of Object.entries(contributorPlaces)) {
-    if (!contributors.has(name))
+    if (!contributors.has(name.toLowerCase()))
       throw new Error(`contributor-places: no contributor ${name}`);
     if (!records.has(`country:${iso3}`))
       throw new Error(`contributor-places: no country ${iso3} (${name})`);
@@ -557,7 +557,8 @@ export async function buildSearchIndex() {
   for (const record of records.values())
     if (record.type === "country")
       countryByName.set(fold(record.label), record);
-  for (const [name, record] of contributors) {
+  for (const [key, record] of contributors) {
+    const name = record.label;
     const iso3 = contributorPlaces[name];
     const place = iso3
       ? records.get(`country:${iso3}`)
@@ -567,7 +568,7 @@ export async function buildSearchIndex() {
     if (fold(name) !== fold(place.label))
       place.aliases = uniq([...(place.aliases ?? []), name]);
     records.delete(record.id);
-    contributors.delete(name);
+    contributors.delete(key);
   }
 
   // ---- Programme budget: parts, sections, subprogrammes, units ----------

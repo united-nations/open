@@ -400,6 +400,14 @@ class TrustFundFrontendExportTests(unittest.TestCase):
                 text = re.sub(r"\bcentre\b", "center", text)
                 loose.setdefault(re.sub(r"[^a-z0-9]+", "", text), set()).add(name)
         self.assertEqual({k: v for k, v in loose.items() if len(v) > 1}, {})
+        # Decision C6: a reviewed alias source spelling is never published.
+        from trust_fund_frontend_exports import COUNTERPARTY_ALIASES
+        published = {name.casefold(): name for names in every_year.values() for name in names}
+        self.assertEqual({k: published[k] for k, v in COUNTERPARTY_ALIASES.items()
+                          if k in published and published[k] != v}, {})
+        for merged in ("Pelindo I - Pt Pelabuhan Indonesia I Persero Indonesia", "Open Society Foundation",
+                       "Government of Flanders", "African Export-Import Bank"):
+            self.assertIn(name_key(merged), every_year)
 
 
     def test_published_fund_labels_are_current(self) -> None:
