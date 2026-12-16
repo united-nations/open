@@ -52,7 +52,9 @@ discrepancy under `source_rate_anomalies`.
 Two circulars print amounts on the wrong Member State. In
 `ST/ADM/SER.B/1058` (2023/24), sections B (page 13) and C (page 18) shift eight
 rows by one line between Tajikistan and Türkiye: each printed rate pair belongs
-to the next State in alphabetical order, and the amounts follow the rates. In
+to the previous State in alphabetical order (the Thailand line carries the
+rates of Tajikistan), the Tajikistan line carries the rates of Türkiye, and the
+amounts follow the rates. In
 `ST/ADM/SER.B/1064`, section C (page 18) swaps the Türkiye and Turkmenistan
 rows. The exporter checks every row: the regular-budget rate must equal the
 State's scale for that period and the rate pair must equal the State's pair in
