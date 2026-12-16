@@ -49,6 +49,20 @@ cent. The United States gross credit of $2,715,387 implies the rate used was
 printed rate as metadata, uses the printed dollar amount, and records the
 discrepancy under `source_rate_anomalies`.
 
+Two circulars print amounts on the wrong Member State. In
+`ST/ADM/SER.B/1058` (2023/24), sections B (page 13) and C (page 18) shift eight
+rows by one line between Tajikistan and Türkiye: each printed rate pair belongs
+to the next State in alphabetical order, and the amounts follow the rates. In
+`ST/ADM/SER.B/1064`, section C (page 18) swaps the Türkiye and Turkmenistan
+rows. The exporter checks every row: the regular-budget rate must equal the
+State's scale for that period and the rate pair must equal the State's pair in
+the other sections. A row that fails stops the export unless it is in the
+reviewed file `data/peacekeeping-source-corrections.json`. That file reassigns
+the 18 shifted rows to the State whose rates they print, lists accepted rate
+variants and the printed rate error in `ST/ADM/SER.B/1065`. Section and cycle
+totals do not change. Each corrected mission entry carries
+`source_corrections`, and the Member State's sidebar notes it.
+
 The circulars are not one-table documents. A circular can contain ordinary half-year
 assessments, a credit from an earlier unencumbered balance, and additional
 assessments. The exporter treats these as signed ledger components: assessment

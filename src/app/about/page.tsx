@@ -161,8 +161,11 @@ export default function AboutPage() {
           </SectionHeading>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
-              Open UN shows the figures as the source publishes them. It does
-              not correct or estimate them.
+              Figures are shown as the source publishes them, without
+              estimates. A few clear source errors, such as rows printed
+              against the wrong Member State, are corrected from the same or a
+              later official document. The methodology lists each correction,
+              and the affected detail panels note it.
             </li>
             <li>
               Totals are sums of the source figures. Where the parts and the
