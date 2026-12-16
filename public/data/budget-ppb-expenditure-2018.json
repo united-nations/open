@@ -45,58 +45,66 @@
       {
         "kind": "section",
         "code": "6",
+        "parentId": "part-II",
         "label": "Peaceful uses of outer space",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "allocation",
         "code": null,
+        "parentId": "section-29F",
         "label": "Section-wide allocations",
         "values": {},
-        "reason": "The budget prints no expenditure for this allocation."
+        "reason": "The source release has no expenditure amount for this allocation."
       },
       {
         "kind": "section",
         "code": "29A",
+        "parentId": "part-VIII",
         "label": "Department of Management Strategy, Policy and Compliance",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "section",
         "code": "29B",
+        "parentId": "part-VIII",
         "label": "Department of Operational Support",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "section",
         "code": "29C",
+        "parentId": "part-VIII",
         "label": "Office of Information and Communications Technology",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "entity",
         "code": "I",
+        "parentId": "section-31",
         "label": "International Civil Service Commission",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no expenditure amount for this entity."
       },
       {
         "kind": "entity",
         "code": "III",
+        "parentId": "section-31",
         "label": "United Nations System Chief Executives Board for Coordination",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no expenditure amount for this entity."
       },
       {
         "kind": "allocation",
         "code": null,
+        "parentId": "section-31",
         "label": "Section-wide/shared allocations",
         "values": {},
-        "reason": "The budget prints no expenditure for this allocation."
+        "reason": "The source release has no expenditure amount for this allocation."
       }
     ],
     "source": {
@@ -28301,7 +28309,7 @@
         "columnHeader": "2018 expenditure",
         "tableTitle": "Evolution of financial resources by component and main category of expenditure"
       },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
+      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders. Regular budget: A/74/6 (Sect. 8), Table 8.29 (p. 87), prints 2018 expenditure of $10,300,000 for the Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone. The section schedules from which these units come do not include it, so it is not shown here.",
       "metricAmounts": {
         "expenditure": 26071700
       }
@@ -29168,7 +29176,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar~component",
@@ -29287,7 +29298,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar~component~programme-of-work",
@@ -29400,7 +29414,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",
@@ -29521,7 +29538,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815~component",
@@ -29640,7 +29660,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815~component~programme-of-work",
@@ -29753,7 +29776,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-7",

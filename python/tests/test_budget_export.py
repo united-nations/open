@@ -258,5 +258,84 @@ class ReleaseVerdictTest(unittest.TestCase):
             EXPORTER.REVIEWED_RELEASE_VERDICTS.update(saved)
 
 
+class IntroductionControlTest(unittest.TestCase):
+    """Expenditure sections that differ from the Introduction are disclosed; a new difference raises."""
+
+    def payload(self):
+        import json
+        data = json.loads((ROOT / "public/data/budget-ppb-expenditure-2024.json").read_text())
+        for node in data["nodes"]:
+            node.pop("controlDifference", None)
+            node.pop("note", None)
+        return data
+
+    def test_reviewed_differences_are_disclosed(self):
+        import budget_source_exceptions as exceptions
+        data = self.payload()
+        exceptions.disclose_introduction_expenditure_differences(data)
+        section = next(n for n in data["nodes"] if n["id"] == "section-30")
+        self.assertEqual(section["controlDifference"]["difference"], 219200)
+        self.assertEqual(
+            section["controlDifference"]["printedAmount"] - section["controlDifference"]["difference"],
+            section["values"]["regular_budget"],
+        )
+        self.assertIn("A/80/6 (Introduction)", section["note"])
+
+    def test_new_difference_raises(self):
+        import budget_source_exceptions as exceptions
+        data = self.payload()
+        section = next(n for n in data["nodes"] if n["id"] == "section-1")
+        section["values"]["regular_budget"] += 5000
+        with self.assertRaises(ValueError):
+            exceptions.disclose_introduction_expenditure_differences(data)
+
+
+class OmittedIsTrueTest(unittest.TestCase):
+    """meta.omitted never names a node that the file publishes, unless it says where it is included."""
+
+    def test_published_files(self):
+        import json
+        files = sorted((ROOT / "public/data").glob("budget-ppb-*.json"))
+        self.assertTrue(files)
+        for path in files:
+            data = json.loads(path.read_text())
+            nodes = {n["id"]: n for n in data["nodes"]}
+            for item in data["meta"].get("omitted", []):
+                label = item["label"].casefold()
+                self.assertIn("parentId", item, path.name)
+                parent = nodes.get(item["parentId"])
+                if parent and label in parent["label"].casefold():
+                    self.assertEqual(item.get("includedIn"), parent["id"], f"{path.name}: {item['label']}")
+                for node in data["nodes"]:
+                    if node["parentId"] != item["parentId"]:
+                        continue
+                    self.assertNotEqual(node["label"].casefold(), label, f"{path.name}: {item['label']}")
+                    if label in node["label"].casefold():
+                        self.assertEqual(item.get("includedIn"), node["id"], f"{path.name}: {item['label']}")
+                        self.assertIn("no separate expenditure", item["reason"])
+                if item.get("includedIn"):
+                    self.assertIn(item["includedIn"], nodes)
+
+    def test_combined_row_is_named(self):
+        item = {"kind": "entity", "code": None, "parentId": "s8", "label": "Court A",
+                "values": {}, "reason": "The source release has no expenditure amount for this entity."}
+        nodes = [{"id": "s8~ab", "parentId": "s8", "label": "Court A and Court B (combined expenditure)"}]
+        EXPORTER.reconcile_omissions([item], nodes, 2027)
+        self.assertEqual(item["includedIn"], "s8~ab")
+        self.assertIn("no separate expenditure", item["reason"])
+
+    def test_child_of_combined_row_is_named(self):
+        item = {"kind": "entity", "code": None, "parentId": "s8~ab", "label": "Court B",
+                "values": {}, "reason": ""}
+        nodes = [{"id": "s8~ab", "parentId": "s8", "label": "Court A and Court B (combined expenditure)"}]
+        EXPORTER.reconcile_omissions([item], nodes, 2027)
+        self.assertEqual(item["includedIn"], "s8~ab")
+
+    def test_same_label_published_raises(self):
+        item = {"kind": "entity", "code": None, "parentId": "s8", "label": "Court A", "values": {}, "reason": ""}
+        with self.assertRaises(AssertionError):
+            EXPORTER.reconcile_omissions([item], [{"id": "x", "parentId": "s8", "label": "Court A"}], 2027)
+
+
 if __name__ == "__main__":
     unittest.main()

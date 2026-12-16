@@ -95,7 +95,20 @@
     "basis": {
       "recosting": "estimate_before_recosting",
       "label": "Proposed, before recosting",
-      "rowsOnOtherBasisOnly": []
+      "rowsOnOtherBasisOnly": [],
+      "requirementsRows": {
+        "count": 56,
+        "measure": "requirements",
+        "control": {
+          "nodeId": "section-3",
+          "symbol": "A/80/6 (Introduction)",
+          "table": "Table 2",
+          "column": "2026 estimate",
+          "pdfPage": 11,
+          "amount": 778071600
+        },
+        "note": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Table 2, column \"2026 estimate\") prints $778,071,600 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget."
+      }
     },
     "prunedNodes": [
       {
@@ -6459,7 +6472,7 @@
       "values": {
         "regular_budget": 29254100
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 29254100
@@ -6496,8 +6509,8 @@
         "regular_budget": {
           "childAmount": 29254100,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -7182,6 +7195,11 @@
           "outcome": "exact",
           "completeness": "complete"
         }
+      },
+      "basisNote": {
+        "text": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Table 2, column \"2026 estimate\") prints $778,071,600 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget.",
+        "symbol": "A/80/6 (Introduction)",
+        "pdfPage": 11
       }
     },
     {
@@ -11297,7 +11315,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~unitad",
@@ -11350,7 +11371,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~unitams",
@@ -11403,7 +11427,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~panel-of-experts-on-mali",
@@ -11456,7 +11483,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
@@ -11509,7 +11539,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~uniogbis",
@@ -11562,7 +11595,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~organisation-for-the-prohibition-of-chemical-weapons-e965c6b",
@@ -11615,7 +11651,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~united-nations-mission-in-colombia",
@@ -11668,7 +11707,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~united-nations-electoral-observer-mission-in-burundi",
@@ -11721,7 +11763,10 @@
       },
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~provision-for-the-share-of-special-political-mission-31697f7",
@@ -12347,7 +12392,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-5~united-nations-military-observer-group-in-india-and-pakistan",
@@ -12680,7 +12728,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-4~section-wide-allocations~executive-direction-and-management",
@@ -16620,7 +16671,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-12~section-wide-allocations~programme-of-work",
@@ -20162,7 +20216,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-w-d79be0c~private-sector-development-and-finance",
@@ -20208,7 +20265,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-w-d79be0c~technology-climate-and-natural-resources-management",
@@ -20254,7 +20314,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~2025-and-2026-programmatic-structure",
@@ -26056,7 +26119,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-support",
@@ -26179,7 +26245,7 @@
       "values": {
         "regular_budget": 86518000
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 86518000
@@ -26225,8 +26291,8 @@
         "regular_budget": {
           "childAmount": 86518000,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -26361,7 +26427,7 @@
       "values": {
         "regular_budget": 18605900
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 18605900
@@ -26407,8 +26473,8 @@
         "regular_budget": {
           "childAmount": 18605900,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -26470,7 +26536,7 @@
       "values": {
         "regular_budget": 14660700
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 14660700
@@ -26507,8 +26573,8 @@
         "regular_budget": {
           "childAmount": 14660700,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -29444,7 +29510,7 @@
         "regular_budget": {
           "childAmount": 19015400,
           "difference": -200,
-          "outcome": "unreconciled_difference",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       }
@@ -29624,7 +29690,7 @@
         "regular_budget": {
           "childAmount": 17882500,
           "difference": 200,
-          "outcome": "unreconciled_difference",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       }
@@ -33373,7 +33439,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~global-standardization-upgrade-of-conferencing-syste-db442a5~headquarters",
@@ -33419,7 +33488,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~safety-and-security",
@@ -34092,6 +34164,11 @@
       "metricAmounts": {
         "proposed": 0
       },
+      "basisNote": {
+        "text": "The table prints a dash for this row: indicative amounts for 2026 for the major construction projects are in the annex of this section, for information purposes only (footnote b). They are not part of the proposed amount.",
+        "symbol": "A/80/6 (Sect. 33)",
+        "pdfPage": 6
+      },
       "breakdowns": {
         "regular_budget": {
           "childAmount": 0,
@@ -34099,7 +34176,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~strategic-heritage-plan-of-unog",
@@ -34145,7 +34225,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~replacement-of-office-blocks-a-to-j-at-unon",
@@ -34191,7 +34274,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-conference-services-facilities-at-unon",
@@ -34237,7 +34323,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
@@ -34283,7 +34372,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-north-building-at-eclac",
@@ -34329,7 +34421,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-africa-hall-at-eca",
@@ -34375,7 +34470,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "part-XIII",

@@ -95,7 +95,20 @@
     "basis": {
       "recosting": "estimate_before_recosting",
       "label": "Proposed, before recosting",
-      "rowsOnOtherBasisOnly": []
+      "rowsOnOtherBasisOnly": [],
+      "requirementsRows": {
+        "count": 49,
+        "measure": "requirements",
+        "control": {
+          "nodeId": "section-3",
+          "symbol": "A/78/6 (Introduction)",
+          "table": "Table 2",
+          "column": "2024 estimate (before recosting)",
+          "pdfPage": 13,
+          "amount": 851187100
+        },
+        "note": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Table 2, column \"2024 estimate (before recosting)\") prints $851,187,100 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget."
+      }
     },
     "prunedNodes": [
       {
@@ -2438,7 +2451,7 @@
       "values": {
         "regular_budget": 22134600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 22134600
@@ -2552,8 +2565,8 @@
         "regular_budget": {
           "childAmount": 22134600,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -6237,7 +6250,7 @@
       "values": {
         "regular_budget": 25141400
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 25141400
@@ -6274,8 +6287,8 @@
         "regular_budget": {
           "childAmount": 25141400,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -6960,6 +6973,11 @@
           "outcome": "exact",
           "completeness": "complete"
         }
+      },
+      "basisNote": {
+        "text": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Table 2, column \"2024 estimate (before recosting)\") prints $851,187,100 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget.",
+        "symbol": "A/78/6 (Introduction)",
+        "pdfPage": 13
       }
     },
     {
@@ -10933,7 +10951,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~unama-and-unami~provision-for-the-share-of-special-political-mission-1d9a3e8",
@@ -25485,7 +25506,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-support",
@@ -25608,7 +25632,7 @@
       "values": {
         "regular_budget": 55176800
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 55176800
@@ -25654,8 +25678,8 @@
         "regular_budget": {
           "childAmount": 55176800,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25853,7 +25877,7 @@
       "values": {
         "regular_budget": 12900300
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 12900300
@@ -25890,8 +25914,8 @@
         "regular_budget": {
           "childAmount": 12900300,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -26045,7 +26069,7 @@
       "values": {
         "regular_budget": 11162500
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 11162500
@@ -26082,8 +26106,8 @@
         "regular_budget": {
           "childAmount": 11162500,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -28905,7 +28929,7 @@
       "values": {
         "regular_budget": 15279300
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 15279300
@@ -28968,8 +28992,8 @@
         "regular_budget": {
           "childAmount": 15279300,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -33397,7 +33421,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb",
@@ -33529,6 +33556,11 @@
       "metricAmounts": {
         "proposed": 0
       },
+      "basisNote": {
+        "text": "The table prints a dash for this row: indicative amounts for 2024 for the major construction projects are in the annex of this section, for information purposes only (footnote b). They are not part of the proposed amount.",
+        "symbol": "A/78/6 (Sect. 33)",
+        "pdfPage": 4
+      },
       "breakdowns": {
         "regular_budget": {
           "childAmount": 0,
@@ -33536,7 +33568,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~strategic-heritage-plan-of-unoga",
@@ -33582,7 +33617,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~replacement-of-office-blocks-a-to-j-at-unon",
@@ -33628,7 +33666,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-conference-services-facilities-at-unon",
@@ -33674,7 +33715,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
@@ -33720,7 +33764,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-north-building-at-eclac",
@@ -33766,7 +33813,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-africa-hall-at-eca",
@@ -33812,7 +33862,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "part-XIII",

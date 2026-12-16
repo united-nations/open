@@ -2433,7 +2433,7 @@
       "values": {
         "regular_budget": 22134600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 22134600
@@ -2547,8 +2547,8 @@
         "regular_budget": {
           "childAmount": 22134600,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -5060,7 +5060,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~office-of-data-protection-and-privacy~programme-of-work",
@@ -5106,7 +5109,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~office-of-the-director-general-united-nations-office-34e2b77",
@@ -6232,7 +6238,7 @@
       "values": {
         "regular_budget": 26162800
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 26162800
@@ -6269,8 +6275,8 @@
         "regular_budget": {
           "childAmount": 26162800,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -10928,7 +10934,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~unama-and-unami~provision-for-the-share-of-special-political-mission-1d9a3e8",
@@ -25480,7 +25489,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-support",
@@ -25603,7 +25615,7 @@
       "values": {
         "regular_budget": 39704000
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 39704000
@@ -25649,8 +25661,8 @@
         "regular_budget": {
           "childAmount": 39704000,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25848,7 +25860,7 @@
       "values": {
         "regular_budget": 13024900
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 13024900
@@ -25885,8 +25897,8 @@
         "regular_budget": {
           "childAmount": 13024900,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -26040,7 +26052,7 @@
       "values": {
         "regular_budget": 11150900
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 11150900
@@ -26077,8 +26089,8 @@
         "regular_budget": {
           "childAmount": 11150900,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -28900,7 +28912,7 @@
       "values": {
         "regular_budget": 19014600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 19014600
@@ -28963,8 +28975,8 @@
         "regular_budget": {
           "childAmount": 19014600,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -32234,7 +32246,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~untso",
@@ -32280,7 +32295,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~information-and-communications-technology",

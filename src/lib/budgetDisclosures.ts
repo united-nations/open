@@ -1,4 +1,8 @@
-import type { BudgetNode, BudgetNodeSource } from "@/types";
+import type {
+  BudgetFundingSource,
+  BudgetNode,
+  BudgetNodeSource,
+} from "@/types";
 
 /**
  * Sentences that the programme-budget release writes on thousands of nodes
@@ -191,4 +195,34 @@ export function budgetBreakdownOutcome(
       ? "printed_source_discrepancy"
       : "unreconciled_difference";
   return difference ? "rounding_difference" : "exact";
+}
+
+/** How the panel and the chart show a zero that the document prints as a dash. */
+export const PRINTED_NIL_LABEL = "– (nil in the source)";
+
+/**
+ * True when every funding amount of the node is 0 and the document prints
+ * each of them as a dash (`printedNil`). A computed or printed "0" is not nil.
+ */
+export function isPrintedNilNode(node: BudgetNode): boolean {
+  const nil = node.printedNil;
+  if (!nil?.length || node.amount !== 0) return false;
+  const amounts = Object.entries(node.values ?? {}).filter(
+    ([, amount]) => typeof amount === "number",
+  );
+  return (
+    amounts.length > 0 &&
+    amounts.every(
+      ([source, amount]) =>
+        amount === 0 && (nil as readonly string[]).includes(source),
+    )
+  );
+}
+
+/** True when this funding amount is 0 and the document prints it as a dash. */
+export function isPrintedNilFunding(
+  node: BudgetNode,
+  source: BudgetFundingSource,
+): boolean {
+  return node.values?.[source] === 0 && !!node.printedNil?.includes(source);
 }

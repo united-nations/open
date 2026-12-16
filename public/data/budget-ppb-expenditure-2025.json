@@ -80,16 +80,20 @@
       {
         "kind": "entity",
         "code": null,
+        "parentId": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77",
         "label": "Extraordinary Chambers in the Courts of Cambodia",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no separate expenditure amount for this entity. It is included in \"Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)\".",
+        "includedIn": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77"
       },
       {
         "kind": "entity",
         "code": null,
+        "parentId": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77",
         "label": "Residual Special Court for Sierra Leone",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no separate expenditure amount for this entity. It is included in \"Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)\".",
+        "includedIn": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77"
       }
     ],
     "source": {
@@ -2382,7 +2386,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 822400
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-of-work",
@@ -2502,7 +2509,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2779291300
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-support",
@@ -4314,7 +4324,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 48655800
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~supporting-human-rights-treaty-bodies",
@@ -4493,7 +4506,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 35641700
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~executive-direction-and-management",
@@ -4672,7 +4688,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 46170700
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-support",
@@ -4851,7 +4870,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 15972800
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~policymaking-organs",
@@ -5030,7 +5052,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 8398500
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~independent-institution-on-missing-persons-in-the-sy-8be4210",
@@ -5477,7 +5502,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-27",
@@ -11004,7 +11032,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 313000
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-16~section-wide-allocations~executive-direction-and-management",
@@ -14262,7 +14293,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2026-2029-programmatic-structure~housing-land-basic-services-and-urban-environment",
@@ -14382,7 +14417,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2026-2029-programmatic-structure~planning-finance-policy-localization-and-governance",
@@ -14502,7 +14541,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2026-2029-programmatic-structure~knowledge-data-digitalization-and-capacity-development",
@@ -14622,7 +14665,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2026-2029-programmatic-structure~partnerships-coalitions-advocacy-and-communication",
@@ -14742,7 +14789,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~programme-support",
@@ -15380,7 +15431,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1272300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-9~section-wide-allocations~executive-direction-and-management",
@@ -17344,7 +17398,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 80500
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-12~section-wide-allocations~executive-direction-and-management",
@@ -19134,7 +19191,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1726600
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-10~section-wide-allocations~programme-of-work",
@@ -19740,7 +19800,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-11",
@@ -20556,7 +20620,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1016500
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-suppo-7870ff2",
@@ -20676,7 +20743,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1220400
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "part-II",
@@ -21863,7 +21933,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 272200
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~executive-direction-and-management",
@@ -22709,7 +22782,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2735500
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-and-peace-support-office",
@@ -22949,7 +23025,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 281300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-support",
@@ -25178,7 +25257,10 @@
       },
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~cluster-ii",
@@ -26731,7 +26813,10 @@
       },
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-9dea129",
@@ -30685,7 +30770,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1376900
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-5~united-nations-military-observer-group-in-india-and-pakistan",
@@ -38089,7 +38177,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 7271200
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
@@ -38734,7 +38825,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 5477300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-2-services-to-the-fifth-committee-of-the-g-957cefb",
@@ -38913,7 +39007,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 2483300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-29A~section-wide-allocations~subprogramme-3-human-resources",
@@ -40223,7 +40320,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1844300
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-29E",
@@ -46557,7 +46657,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 195300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-2~section-wide-allocations~executive-direction-and-management",
@@ -56638,7 +56741,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 88700
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~executive-direction-and-management",
@@ -57658,7 +57764,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1085900
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-development",
@@ -58144,7 +58253,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 3622700
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-development~d-subregional-activities-in-eastern-africa",
@@ -58384,7 +58496,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2736400
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~programme-of-work~economic-development-and-planning",
@@ -59358,7 +59473,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 177700
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-19~section-wide-allocations~executive-direction-and-management",
@@ -61322,7 +61440,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 284400
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-21~section-wide-allocations~executive-direction-and-management",
@@ -63128,7 +63249,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 995000
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-21~section-wide-allocations~programme-support",
@@ -65456,7 +65580,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 61600
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~executive-direction-and-management",
@@ -66302,7 +66429,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1605000
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~programme-of-work~governance-and-conflict-prevention",
@@ -72261,7 +72391,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 12141800
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-or-16c446c",
@@ -72619,7 +72752,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 5114300
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~programme-of-work~custody-registration-and-publication-of-treaties",
@@ -72798,7 +72934,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 4530200
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-sy-3fa8d45",
@@ -73156,7 +73295,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 4042900
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~executive-direction-and-management",
@@ -73514,7 +73656,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1518900
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~policymaking-organs",
@@ -73693,7 +73838,11 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 981600
-      }
+      },
+      "printedNil": [
+        "other_assessed",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar",
@@ -76265,7 +76414,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 32307600
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-28~section-wide-allocations~programme-support",
@@ -76444,7 +76596,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 4114600
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-28~section-wide-allocations~executive-direction-and-management",
@@ -76623,7 +76778,11 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 3036200
-      }
+      },
+      "printedNil": [
+        "other_assessed",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "part-IX",
@@ -78199,7 +78358,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1760700
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-30~section-wide-allocations~executive-direction-and-management",
@@ -78378,7 +78540,11 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1460200
-      }
+      },
+      "printedNil": [
+        "other_assessed",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "part-XI",
@@ -79505,7 +79671,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~unoga",
@@ -79679,7 +79848,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~unov",
@@ -80114,7 +80286,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~unsco",
@@ -80201,7 +80376,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~untso",
@@ -80744,7 +80922,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~information-and-communications-technology~unon",
@@ -81185,7 +81366,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~technology-upgrade-and-replacement-of-furniture-and-88a2594~headquarters",
@@ -81272,7 +81456,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~safety-and-security",
@@ -81658,7 +81845,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~safety-and-security~unon",
@@ -81832,7 +82022,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~safety-and-security~eca",
@@ -82180,7 +82373,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb",

@@ -111,6 +111,20 @@ def attach_supplement(payload: dict, view: dict, documents: dict) -> None:
     })
 
 
+def no_breakdown_note(account: dict) -> dict:
+    """Basis note for an account whose source prints only a total."""
+    citation = account["citation"]
+    return {
+        "text": (
+            f"{citation['symbol']}, {citation['tableTitle']} ({citation['columnHeader']}), prints only "
+            f"this total for \"{citation['rowLabel']}\". There is no breakdown by class of "
+            "expenditure, so none is shown."
+        ),
+        "symbol": citation["symbol"],
+        "pdfPage": citation["pdfPage"],
+    }
+
+
 def add_account_nodes(payload: dict, view: dict, accounts: dict, total: int) -> None:
     """Make the tree add to the stage total (meta.total).
 
@@ -134,6 +148,8 @@ def add_account_nodes(payload: dict, view: dict, accounts: dict, total: int) -> 
                 "basis": "directly_printed", "category": account["category"],
                 "source": account["source"],
                 **({"note": account["note"]} if "note" in account else {}),
+                **({"basisNote": no_breakdown_note(source_accounts[code])}
+                   if not source_accounts[code].get("breakdown") else {}),
             })
             continue
         mission = next(

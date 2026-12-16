@@ -865,12 +865,16 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             omitted.append({
                 "kind": n["kind"],
                 "code": code or None,
+                "parentId": ids.get(parent_tree_id) if parent_tree_id else None,
                 "label": clean_label(n["label"], code),
                 "values": published,
                 "reason": (
-                    f"The budget prints no combined total for this {n['kind']}."
+                    # The release, not necessarily the printed budget: edition
+                    # 2020 prints Sect. 6 2018 expenditure that the release
+                    # does not carry.
+                    f"The source release has no combined total for this {n['kind']}."
                     if published else
-                    f"The budget prints no expenditure for this {n['kind']}."
+                    f"The source release has no expenditure amount for this {n['kind']}."
                 ),
             })
             continue
@@ -1055,6 +1059,8 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
         if spm_identity:
             entry["entity"] = spm_identity
         nodes.append(entry)
+
+    reconcile_omissions(omitted, nodes, edition)
 
     # A generated wrapper or roll-up may not own a physical source row.  Fill
     # only those missing metric/funding cells by summing its already mapped
@@ -1405,6 +1411,67 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
     return result
 
 
+def reconcile_omissions(omitted: list[dict], nodes: list[dict], edition: int) -> None:
+    """Make meta.omitted true next to the published nodes.
+
+    The release can carry one row per entity without an amount and a
+    combined row with the amount (e.g. ECCC and RSCSL, combined
+    expenditure). Such an entity is not missing: its record names the
+    published node that includes it. A published sibling with the same label
+    as an omitted node is a contradiction and stops the export.
+    """
+    for item in omitted:
+        siblings = [n for n in nodes if n["parentId"] == item["parentId"]]
+        label = item["label"].casefold()
+        same = [n["id"] for n in siblings if n["label"].casefold() == label]
+        if same:
+            raise AssertionError(f"PPB {edition}: omitted {item['label']} is also published as {same}")
+        parent = [n for n in nodes if n["id"] == item["parentId"] and label in n["label"].casefold()]
+        containers = parent or [n for n in siblings if label in n["label"].casefold()]
+        if not containers:
+            continue
+        if item["values"] or len(containers) > 1:
+            raise AssertionError(
+                f"PPB {edition}: omitted {item['label']} overlaps {[n['id'] for n in containers]}"
+            )
+        item["includedIn"] = containers[0]["id"]
+        item["reason"] = (
+            f"The source release has no separate expenditure amount for this {item['kind']}. "
+            f"It is included in \"{containers[0]['label']}\"."
+        )
+
+
+def mark_printed_nil(payload: dict, financial: dict) -> None:
+    """Flag zero values that the source prints as a dash ("–", nil).
+
+    The release turns a printed dash into an arithmetic zero
+    (valueState printed_dash_to_arithmetic_zero). The value stays 0, so sums
+    stay correct; `printedNil` lists the funding sources whose 0 comes only
+    from dashes, so the page can show the dash instead of "$0".
+    """
+    states = {o["observationId"]: o.get("valueState") for o in financial["observations"]}
+    cell_state = {
+        c["sourceCellId"]: states.get(c["observationId"])
+        for c in financial["sourceCells"] if c.get("observationId")
+    }
+    metric = payload["meta"]["measure"]
+    for node in payload["nodes"]:
+        nil = []
+        for funding, amount in node["values"].items():
+            if amount != 0:
+                continue
+            cells = [
+                source.get("sourceCellId")
+                for source in node.get("metricSources", {}).get(metric, {}).get(funding, [])
+            ]
+            if cells and all(cell_state.get(cell) == "printed_dash_to_arithmetic_zero" for cell in cells):
+                nil.append(funding)
+        if nil:
+            node["printedNil"] = nil
+        else:
+            node.pop("printedNil", None)
+
+
 def prune_unpriced_nodes(payload: dict) -> None:
     """Remove nodes with no value for an approved or proposed stage.
 
@@ -1440,6 +1507,23 @@ def prune_unpriced_nodes(payload: dict) -> None:
         {"id": node["id"], "parentId": node["parentId"], "label": node["label"]}
         for node in pruned
     ]
+    # A parent whose only unpriced rows were removed is now complete when its
+    # remaining rows add up exactly.
+    lost_children = {node["parentId"] for node in pruned}
+    remaining: dict[str, list[dict]] = {}
+    for node in payload["nodes"]:
+        remaining.setdefault(node["parentId"], []).append(node)
+    for node in payload["nodes"]:
+        if node["id"] not in lost_children or node["id"] not in remaining:
+            continue
+        breakdown = (node.get("breakdowns") or {}).get("regular_budget")
+        if not breakdown:
+            continue
+        rows = remaining[node["id"]]
+        if all("regular_budget" in row["values"] for row in rows) and breakdown["difference"] == 0:
+            breakdown["completeness"] = "complete"
+            node["completeness"] = "complete"
+
     units = [node for node in payload["nodes"] if node["tier"] == "budget_unit"]
     payload["meta"]["metricCoverage"] = {
         "budgetUnits": len(units),
@@ -1798,6 +1882,7 @@ def export(*, pdf_page_index: bool = True) -> None:
             if metric != "expenditure":
                 prune_unpriced_nodes(annual)
             inherit_metric_sources(annual["nodes"])
+            mark_printed_nil(annual, financial)
             if edition >= 2021:
                 add_chf_layout(annual, financial, citation_source)
             year = annual["meta"]["year"]

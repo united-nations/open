@@ -2448,9 +2448,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 13) prints $3,361,198,500, $6,211,900 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 12983161482.24
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 13,
+        "printedAmount": 3361198500,
+        "difference": 6211900
       },
       "chf": {
         "amount": 102991900,
@@ -5406,7 +5412,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 27450400
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-28~section-wide-allocations~programme-support",
@@ -5585,7 +5594,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 4677800
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-28~section-wide-allocations~executive-direction-and-management",
@@ -5764,7 +5776,11 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 3336700
-      }
+      },
+      "printedNil": [
+        "other_assessed",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "part-IX",
@@ -6140,9 +6156,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 13) prints $24,303,700, $219,200 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 70448500
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 13,
+        "printedAmount": 24303700,
+        "difference": 219200
       }
     },
     {
@@ -7340,7 +7362,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 2080300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-30~section-wide-allocations~executive-direction-and-management",
@@ -7519,7 +7544,11 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1506800
-      }
+      },
+      "printedNil": [
+        "other_assessed",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "part-I",
@@ -11890,7 +11919,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-1~office-for-digital-and-emerging-technologies~programme-of-work",
@@ -12010,7 +12043,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-1~office-of-the-director-general-united-nations-office-116f9b3",
@@ -13675,7 +13712,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 4948800
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~united-nations-alliance-of-civilizations~programme-of-work",
@@ -13795,7 +13835,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 4948800
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~united-nations-youth-office",
@@ -15076,7 +15119,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~office-of-the-special-envoy-of-the-secretary-general-14d02d5~programme-of-work",
@@ -15163,7 +15209,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~resident-coordinator-system",
@@ -16214,7 +16263,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 180400
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-2~section-wide-allocations~executive-direction-and-management",
@@ -19546,9 +19598,15 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The main-fascicle entities are separately evidenced; special political missions remain a parallel programme.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 11) prints $761,369,700, $1,658,100 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 850717500
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 11,
+        "printedAmount": 761369700,
+        "difference": 1658100
       }
     },
     {
@@ -20177,7 +20235,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 207600
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~executive-direction-and-management",
@@ -21125,7 +21186,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2710100
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-support-office",
@@ -21365,7 +21429,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 246200
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-support",
@@ -21995,7 +22062,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 3399600
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-3~office-of-the-united-nations-special-coordinator-for-784a619",
@@ -23483,7 +23553,10 @@
       },
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~cluster-ii",
@@ -24925,7 +24998,10 @@
       },
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-9dea129",
@@ -27994,9 +28070,15 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The peacekeeping policy and observer entities are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 11) prints $56,208,300, $28,200 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 223111800
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 11,
+        "printedAmount": 56208300,
+        "difference": 28200
       }
     },
     {
@@ -29680,7 +29762,12 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "other_assessed",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-5~united-nations-military-observer-group-in-india-and-pakistan",
@@ -30004,9 +30091,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%204%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 11) prints $14,250,500, $4,300 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 35645100
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 11,
+        "printedAmount": 14250500,
+        "difference": -4300
       }
     },
     {
@@ -30364,7 +30457,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-4~section-wide-allocations~executive-direction-and-management",
@@ -32216,12 +32313,13 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction)) prints $63,414,600 for this section, $4,222,900 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 11) prints $63,414,600, $4,222,900 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 86741400
       },
       "controlDifference": {
-        "control": "A/80/6 (Introduction)",
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 11,
         "printedAmount": 63414600,
         "difference": 4222900
       }
@@ -32867,7 +32965,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 12385400
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-or-16c446c",
@@ -33404,7 +33505,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 5161400
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~programme-of-work~custody-registration-and-publication-of-treaties",
@@ -33583,7 +33687,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 4387700
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-internat-2c14736",
@@ -33762,7 +33869,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 4110300
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~executive-direction-and-management",
@@ -34120,7 +34230,11 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1743000
-      }
+      },
+      "printedNil": [
+        "other_assessed",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-8~office-of-legal-affairs~programme-support",
@@ -34299,7 +34413,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1208900
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar",
@@ -36235,7 +36352,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1226000
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-9~section-wide-allocations~executive-direction-and-management",
@@ -38105,7 +38225,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1542000
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-10~section-wide-allocations~programme-of-work",
@@ -38711,7 +38834,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-11",
@@ -39501,7 +39628,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 876100
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-suppo-7870ff2",
@@ -39621,7 +39751,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1470300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-12",
@@ -40113,7 +40246,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 152900
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-12~section-wide-allocations~executive-direction-and-management",
@@ -40479,7 +40615,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1442800
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-12~section-wide-allocations~programme-of-work",
@@ -41805,9 +41944,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2014%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 12) prints $20,465,200, $1,100 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 663194700
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 12,
+        "printedAmount": 20465200,
+        "difference": -1100
       }
     },
     {
@@ -45447,7 +45592,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 482700
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-16~section-wide-allocations~executive-direction-and-management",
@@ -48687,7 +48835,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 253200
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~executive-direction-and-management",
@@ -49965,7 +50116,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~2025-and-2026-programmatic-structure~data-and-statistics",
@@ -50205,7 +50360,11 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget",
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~2025-and-2026-programmatic-structure~gender-equality-and-women-s-empowerment",
@@ -50325,7 +50484,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1069500
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~2025-and-2026-programmatic-structure~subregional-activities-for-development",
@@ -50811,7 +50973,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 3591000
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-18~economic-commission-for-africa~2025-and-2026-programmatic-structure~subregional-activities-for-development~d-subregional-activities-in-east-africa",
@@ -51639,9 +51804,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2019%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 12) prints $53,097,700, $20,300 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 80696300
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 12,
+        "printedAmount": 53097700,
+        "difference": 20300
       }
     },
     {
@@ -51999,7 +52170,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 274300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-19~section-wide-allocations~executive-direction-and-management",
@@ -53577,9 +53751,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2020%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 12) prints $36,843,400, $2,000 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 64666600
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 12,
+        "printedAmount": 36843400,
+        "difference": 2000
       }
     },
     {
@@ -55241,9 +55421,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2021%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 12) prints $56,916,300, $54,200 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 70139600
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 12,
+        "printedAmount": 56916300,
+        "difference": 54200
       }
     },
     {
@@ -55601,7 +55787,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 589300
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-21~section-wide-allocations~executive-direction-and-management",
@@ -57407,7 +57596,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 985800
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-21~section-wide-allocations~programme-support",
@@ -58019,7 +58211,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 117400
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~executive-direction-and-management",
@@ -58865,7 +59060,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2358400
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~programme-of-work~governance-and-conflict-prevention",
@@ -61921,7 +62119,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 45999200
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~supporting-human-rights-treaty-bodies",
@@ -62100,7 +62301,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 34573700
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~executive-direction-and-management",
@@ -62279,7 +62483,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 47039500
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-support",
@@ -62458,7 +62665,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 14401700
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~policymaking-organs",
@@ -62637,7 +62847,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 9454500
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-24~committee-on-missing-persons-in-cyprus",
@@ -63287,7 +63500,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 719800
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-of-work",
@@ -63407,7 +63623,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 3935241500
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-support",
@@ -72087,7 +72306,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 7351800
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-29A~section-wide-allocations~subprogramme-3-human-resources",
@@ -73326,7 +73548,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 4961000
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-2-services-to-the-fifth-committee-of-the-g-957cefb",
@@ -73505,7 +73730,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 2209800
-      }
+      },
+      "printedNil": [
+        "extrabudgetary"
+      ]
     },
     {
       "id": "section-29A~section-wide-allocations~business-transformation-and-accountability",
@@ -74221,7 +74449,10 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "expenditure": 1624500
-      }
+      },
+      "printedNil": [
+        "other_assessed"
+      ]
     },
     {
       "id": "section-29D",
@@ -74353,9 +74584,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029D%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 13) prints $19,100,900, $1,300 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 47019900
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 13,
+        "printedAmount": 19100900,
+        "difference": -1300
       }
     },
     {
@@ -75383,9 +75620,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029E%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 13) prints $80,081,800, $13,300 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 135333500
+      },
+      "controlDifference": {
+        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
+        "pdfPage": 13,
+        "printedAmount": 80081800,
+        "difference": 13300
       }
     },
     {
@@ -80779,7 +81022,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~untso",
@@ -82845,7 +83091,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~major-construction-projectsb",

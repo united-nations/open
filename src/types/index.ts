@@ -768,6 +768,8 @@ export interface BudgetNode {
   completeness?: string;
   /** The document prints this row as a lump, without itemizing it. */
   isRemainder?: boolean;
+  /** Funding sources whose 0 the document prints as a dash ("–", nil). */
+  printedNil?: BudgetFundingSource[];
   /** What the release says about how this figure was arrived at. */
   note?: string;
   /** Reviewed note on what this printed figure includes (e.g. commitment authority), with its source. */
@@ -777,6 +779,8 @@ export interface BudgetNode {
     control: string;
     printedAmount: number;
     difference: number;
+    /** Physical PDF page of the printed control, when the exporter records it. */
+    pdfPage?: number;
   };
   /** A printed subtotal that differs from its printed rows; the node shows the sum of the rows. */
   sourceDiscrepancy?: {
@@ -885,6 +889,10 @@ export interface BudgetOmission {
   label: string;
   values: Record<string, number>;
   reason: string;
+  /** Id of the parent node, when the parent is published. */
+  parentId?: string | null;
+  /** The published node that includes this one (e.g. a combined row). */
+  includedIn?: string;
 }
 
 export interface BudgetMeta {
@@ -945,7 +953,25 @@ export interface BudgetMeta {
   /** PKO only: views of the same fiscal lens from earlier release cycles that this view replaces. */
   supersedes?: Array<{ cycle: number; total: number }>;
   /** PPB proposed only: the one recosting basis of the edition's proposed estimates. */
-  basis?: { recosting: string; label: string; rowsOnOtherBasisOnly: string[] };
+  basis?: {
+    recosting: string;
+    label: string;
+    rowsOnOtherBasisOnly: string[];
+    /** Rows (Sect. 3 special political missions) that use a requirements column without a recosting split. */
+    requirementsRows?: {
+      count: number;
+      measure: string;
+      control: {
+        nodeId: string;
+        symbol: string;
+        table: string;
+        column: string;
+        pdfPage: number;
+        amount: number;
+      } | null;
+      note: string;
+    };
+  };
   /** PPB approved/proposed only: expenditure-tree nodes with no value for this stage, left out of the file. */
   prunedNodes?: Array<{ id: string; parentId: string | null; label: string }>;
   verification?: Record<string, string>;

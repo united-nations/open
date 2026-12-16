@@ -4273,7 +4273,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~office-of-the-united-nations-special-coordinator-on-638ca7c~programme-of-work",
@@ -4319,7 +4322,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-1~office-of-the-victims-rights-advocate",
@@ -5992,7 +5998,7 @@
       "values": {
         "regular_budget": 27087400
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 27087400
@@ -6029,8 +6035,8 @@
         "regular_budget": {
           "childAmount": 27087400,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -10587,6 +10593,11 @@
       },
       "metricAmounts": {
         "approved": 44900
+      },
+      "basisNote": {
+        "text": "The 2022 appropriation shown ($44,900) is only the UNAMA share of the additional resources for the ICSC decisions (resolution 76/246 A, section XIV). For 2022 the General Assembly approved a commitment authority of $107,636,800 for UNAMA in resolution 76/246 A, not an appropriation (table 5, footnote c, and paragraph before it).",
+        "symbol": "A/77/6 (Sect. 3)/Add.1",
+        "pdfPage": 31
       }
     },
     {
@@ -10781,7 +10792,10 @@
       },
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinued-missions~uniogbis",
@@ -10834,7 +10848,10 @@
       },
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-3~special-political-missions~discontinued-missions~provision-for-the-share-of-special-political-mission-1d9a3e8",
@@ -14524,7 +14541,7 @@
         "regular_budget": {
           "childAmount": 7320100,
           "difference": 100,
-          "outcome": "unreconciled_difference",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       }
@@ -14704,7 +14721,7 @@
         "regular_budget": {
           "childAmount": 5818100,
           "difference": -100,
-          "outcome": "unreconciled_difference",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       }
@@ -16553,7 +16570,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-14~section-wide-allocations~2021-programmatic-structure-mainstreamed-into-other-d5d7847~resilience-to-disasters-and-conflicts",
@@ -16599,7 +16619,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-14~section-wide-allocations~2023-programmatic-structure",
@@ -24540,7 +24563,7 @@
       "values": {
         "regular_budget": 133952700
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 133952700
@@ -24586,8 +24609,8 @@
         "regular_budget": {
           "childAmount": 133952700,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25323,7 +25346,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~programme-support",
@@ -25701,7 +25727,7 @@
       "values": {
         "regular_budget": 4018600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 4018600
@@ -25738,8 +25764,8 @@
         "regular_budget": {
           "childAmount": 4018600,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25847,7 +25873,7 @@
       "values": {
         "regular_budget": 12814000
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 12814000
@@ -25884,8 +25910,8 @@
         "regular_budget": {
           "childAmount": 12814000,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -28115,7 +28141,7 @@
       "values": {
         "regular_budget": 7703300
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 7703300
@@ -28186,8 +28212,8 @@
         "regular_budget": {
           "childAmount": 7703300,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -32056,7 +32082,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~united-nations-enterprise-networks~unog",
@@ -32148,7 +32177,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~united-nations-enterprise-networks~eclac",
@@ -32194,7 +32226,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~united-nations-enterprise-networks~escwa",
@@ -32240,7 +32275,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~standardized-access-control-project-and-other-relate-7c16c05",
@@ -32522,7 +32560,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~standardized-access-control-project-and-other-relate-7c16c05~unog",
@@ -33259,7 +33300,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "part-XIII",

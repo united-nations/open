@@ -132,6 +132,10 @@ REVIEWED_SOURCE_DIFFERENCES = {
 }
 
 
+# Same tolerance as check_tree in 12-export_budget_json.py and the frontend.
+ROUNDING_TOLERANCE = 5000
+
+
 def _fmt(amount):
     return f'${amount:,}'
 
@@ -141,14 +145,75 @@ def _fmt(amount):
 # which the tree is built, do not itemize them. Values read from the DOCX by
 # the independent review harness (CONTROL vs_introduction).
 # (metric, year) -> (section value in the tree, Introduction value, document).
+# Expenditure years: data/ppb-introduction-expenditure-controls.json.
 SECTION8_INTRODUCTION_CONTROLS = {
-    ('expenditure', 2019): (30091200, 38801200, 'A/75/6 (Introduction)'),
-    ('expenditure', 2020): (48880100, 58277400, 'A/76/6 (Introduction)'),
-    ('expenditure', 2021): (49883200, 74552400, 'A/77/6 (Introduction)'),
     ('approved', 2022): (58331100, 64331100, 'A/77/6 (Introduction)'),
-    ('expenditure', 2023): (58904800, 67279000, 'A/79/6 (Introduction)'),
-    ('expenditure', 2024): (59191700, 63414600, 'A/80/6 (Introduction)'),
 }
+INTRODUCTION_EXPENDITURE_CONTROLS = json.loads(
+    (Path(__file__).resolve().parent.parent / 'data' / 'ppb-introduction-expenditure-controls.json').read_text()
+)
+SECTION8_SUBVENTIONS = (
+    'The fascicle schedules do not itemize the difference: the Introduction includes the '
+    'subventions to the special courts in this section.'
+)
+
+
+def _add_note(node, note):
+    node['note'] = f"{node['note']} {note}" if node.get('note') else note
+
+
+def disclose_introduction_expenditure_differences(payload):
+    """controlDifference and a note where the Introduction prints another expenditure total.
+
+    The tree is built from the section fascicles. The Introduction of a later
+    budget prints the same year's expenditure by section; where the two differ
+    by more than $1,000 the node keeps the fascicle amount and records the
+    printed control. The reviewed differences are fixed: a change stops the export.
+    """
+    year = str(payload['meta']['year'])
+    fascicle = INTRODUCTION_EXPENDITURE_CONTROLS['fascicleControls'].get(year)
+    if fascicle:
+        section = next(n for n in payload['nodes'] if n['id'] == f"section-{fascicle['section']}")
+        _add_note(section, (
+            f"Regular budget: {fascicle['symbol']}, {fascicle['table']} (p. {fascicle['pdfPage']}), prints "
+            f"{fascicle['column']} of {_fmt(fascicle['amount'])} for the {fascicle['label']}. "
+            'The section schedules from which these units come do not include it, so it is not shown here.'
+        ))
+    control = INTRODUCTION_EXPENDITURE_CONTROLS['years'].get(year)
+    if not control:
+        return
+    nodes = {n['id']: n for n in payload['nodes']}
+    root = next(n for n in payload['nodes'] if n['parentId'] is None)
+    printed = {f'section-{code}': amount for code, amount in control['sections'].items()}
+    printed[root['id']] = control['whole']
+    found = {}
+    for node_id, amount in printed.items():
+        node = nodes[node_id]
+        tree_value = node['values'].get('regular_budget')
+        if tree_value is None or abs(amount - tree_value) > 1000:
+            key = 'whole' if node is root else node_id.removeprefix('section-')
+            found[key] = None if tree_value is None else amount - tree_value
+    if found != control['reviewedDifferences']:
+        raise ValueError(
+            f"Expenditure {year}: Introduction differences changed: {found} != {control['reviewedDifferences']}"
+        )
+    where = f"{control['symbol']}, {control['table']}, column \"{control['column']}\""
+    for key, difference in found.items():
+        node = root if key == 'whole' else nodes[f'section-{key}']
+        page = control['wholePdfPage'] if key == 'whole' else control['sectionPdfPages'][key]
+        amount = control['whole'] if key == 'whole' else control['sections'][key]
+        node['controlDifference'] = {
+            'control': where, 'pdfPage': page, 'printedAmount': amount, 'difference': difference,
+        }
+        direction = 'more' if difference > 0 else 'less'
+        note = (
+            f"Regular budget: the Introduction ({where}, p. {page}) prints {_fmt(amount)}, "
+            f"{_fmt(abs(difference))} {direction} than the amount shown here, which comes from the "
+            'section fascicles.'
+        )
+        if key == '8':
+            note += ' ' + SECTION8_SUBVENTIONS
+        _add_note(node, note)
 
 
 def disclose_section8_introduction_difference(payload, metric):
@@ -170,17 +235,36 @@ def disclose_section8_introduction_difference(payload, metric):
         )
     difference = printed - tree_value
     section['controlDifference'] = {'control': symbol, 'printedAmount': printed, 'difference': difference}
-    note = (
+    _add_note(section, (
         f'Regular budget: the Introduction ({symbol}) prints {_fmt(printed)} for this section, '
-        f'{_fmt(difference)} more than the units shown. The fascicle schedules do not itemize the '
-        'difference: the Introduction includes the subventions to the special courts in this section.'
-    )
-    section['note'] = f"{section['note']} {note}" if section.get('note') else note
+        f'{_fmt(difference)} more than the units shown. ' + SECTION8_SUBVENTIONS
+    ))
 
 
 # Reviewed basis notes on single figures: what the printed amount includes.
 # (metric, year, node id) -> (note, symbol, pdf page).
+SECTION33_MAJOR_CONSTRUCTION = 'section-33~section-special-purpose-allocations~major-construction-projectsb'
 REVIEWED_BASIS_NOTES = {
+    ('approved', 2022, 'section-3~special-political-missions~unama-and-unami~unama'): (
+        'The 2022 appropriation shown ($44,900) is only the UNAMA share of the additional resources '
+        'for the ICSC decisions (resolution 76/246 A, section XIV). For 2022 the General Assembly '
+        'approved a commitment authority of $107,636,800 for UNAMA in resolution 76/246 A, not an '
+        'appropriation (table 5, footnote c, and paragraph before it).',
+        'A/77/6 (Sect. 3)/Add.1', 31,
+    ),
+    **{
+        ('proposed', year, SECTION33_MAJOR_CONSTRUCTION): (
+            f'The table prints a dash for this row: indicative {"amounts" if year < 2027 else "proposed resources"} '
+            f'for {year} for the major construction projects are in the annex of this section, for '
+            'information purposes only (footnote b). They are not part of the proposed amount.',
+            symbol, page,
+        )
+        for year, symbol, page in (
+            (2022, 'A/76/6 (Sect. 33)', 5), (2023, 'A/77/6 (Sect. 33)', 4),
+            (2024, 'A/78/6 (Sect. 33)', 4), (2025, 'A/79/6 (Sect. 33)', 5),
+            (2026, 'A/80/6 (Sect. 33)', 6), (2027, 'A/81/6 (Sect. 33)', 4),
+        )
+    },
     ('expenditure', 2025, 'section-1~resident-coordinator-system'): (
         'Includes expenditure of $53 million under the commitment authority of General Assembly '
         'resolution 79/258 A (commitments not exceeding $53 million for the resident coordinator '
@@ -198,10 +282,76 @@ def add_basis_notes(payload, metric):
         node['basisNote'] = {'text': text, 'symbol': symbol, 'pdfPage': page}
 
 
+# Proposed Sect. 3: the special political missions addenda print one
+# requirements column per mission, with no before/after recosting split. The
+# exporter uses it next to the edition basis of the other rows. The
+# Introduction prints the same total, so it counts the mission requirements on
+# the edition basis. (edition) -> (node id, amount, symbol, table, column, pdf page).
+SECTION3_PROPOSED_BASIS = {
+    # Edition 2020: the source set has no Introduction (A/74/6), so there is
+    # no printed control; the rows are labelled only.
+    2020: None,
+    2021: ('section-3', 769777700, 'A/75/6 (Introduction)', 'Schedule 2', '2021 estimate (after recosting)', 63),
+    2022: ('section-3', 793298400, 'A/76/6 (Introduction)', 'Table 2', '2022 estimate (before recosting)', 20),
+    2023: ('section-3', 835382200, 'A/77/6 (Introduction)', 'Table 2', '2023 estimate (before recosting)', 11),
+    2024: ('section-3', 851187100, 'A/78/6 (Introduction)', 'Table 2', '2024 estimate (before recosting)', 13),
+    2025: ('section-3', 843173800, 'A/79/6 (Introduction)', 'Table 2', '2025 estimate (before recosting)', 11),
+    2026: ('section-3', 778071600, 'A/80/6 (Introduction)', 'Table 2', '2026 estimate', 11),
+    2027: ('section-3~special-political-missions', 422671000, 'A/81/6 (Introduction)', 'Table 2', '2027 estimate', 12),
+}
+
+
+def label_section3_requirements_basis(payload, metric):
+    if metric != 'proposed':
+        return
+    edition = payload['meta']['edition']
+    rows = [
+        n['id'] for n in payload['nodes']
+        if any('equirement' in (source.get('columnHeader') or '')
+               for source in n.get('metricSources', {}).get('proposed', {}).get('regular_budget', []))
+    ]
+    if edition not in SECTION3_PROPOSED_BASIS:
+        if rows:
+            raise ValueError(f'Proposed {edition}: {len(rows)} requirements rows without a reviewed basis')
+        return
+    if not rows:
+        raise ValueError(f'Proposed {edition}: no requirements rows in Section 3')
+    if SECTION3_PROPOSED_BASIS[edition] is None:
+        payload['meta']['basis']['requirementsRows'] = {
+            'count': len(rows), 'measure': 'requirements', 'control': None,
+            'note': ('Special political missions: the Sect. 3 addenda print one requirements column per '
+                     'mission, with no before/after recosting split, and these rows use it. The source set '
+                     'has no Introduction for this edition, so no printed total confirms the basis.'),
+        }
+        return
+    node_id, amount, symbol, table, column, page = SECTION3_PROPOSED_BASIS[edition]
+    node = next(n for n in payload['nodes'] if n['id'] == node_id)
+    if node['values'].get('regular_budget') != amount:
+        raise ValueError(
+            f"Proposed {edition} {node_id}: {node['values'].get('regular_budget')} is not the "
+            f"Introduction amount {amount}"
+        )
+    text = (
+        'Special political missions: the Sect. 3 addenda print one requirements column per mission, '
+        'with no before/after recosting split, and these rows use it. The Introduction '
+        f'({table}, column "{column}") prints {_fmt(amount)} for this node, the amount shown: it '
+        'counts the mission requirements on the same basis as the rest of the budget.'
+    )
+    node['basisNote'] = {'text': text, 'symbol': symbol, 'pdfPage': page}
+    payload['meta']['basis']['requirementsRows'] = {
+        'count': len(rows),
+        'measure': 'requirements',
+        'control': {'nodeId': node_id, 'symbol': symbol, 'table': table, 'column': column,
+                    'pdfPage': page, 'amount': amount},
+        'note': text,
+    }
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
     add_basis_notes(payload, metric)
     disclose_section8_introduction_difference(payload, metric)
     if metric == 'expenditure':
+        disclose_introduction_expenditure_differences(payload)
         return
     year = payload['meta']['year']
     nodes = {n['id']: n for n in payload['nodes']}
@@ -542,7 +692,16 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         # Signed as the producer signs it: parent minus children.
         difference = node['values'].get('regular_budget', 0) - total
         complete = len(published) == len(items) and difference == 0
-        outcome = 'exact' if complete else 'unreconciled_difference'
+        # The outcome is about the arithmetic of the printed parent and its
+        # priced rows; rows without a value are pruned after this step. The
+        # parent keeps its printed amount; printed thousands may not add up by
+        # up to $5,000 (the exporter's rounding tolerance).
+        if difference == 0:
+            outcome = 'exact'
+        elif abs(difference) <= ROUNDING_TOLERANCE:
+            outcome = 'rounding_difference'
+        else:
+            outcome = 'unreconciled_difference'
         if node['id'] in source_discrepancies:
             difference = node['amount'] - total
             if len(published) != len(items) or difference != source_discrepancies[node['id']]:
@@ -554,3 +713,4 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
     root = next(n for n in payload['nodes'] if n['parentId'] is None)
     payload['meta']['total'] = root['amount']
     payload['meta']['metrics'][metric]['total'] = root['amount']
+    label_section3_requirements_basis(payload, metric)

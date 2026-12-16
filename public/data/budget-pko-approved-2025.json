@@ -6311,7 +6311,12 @@
         "url": "https://documents.un.org/api/symbol/access?s=A%2FRES%2F80%2F241%20B&l=en&t=pdf",
         "pdfPageScope": "table"
       },
-      "note": "Final nine-month appropriation, from 1 October 2025 through 30 June 2026."
+      "note": "Final nine-month appropriation, from 1 October 2025 through 30 June 2026.",
+      "basisNote": {
+        "text": "A/RES/80/241 B, Paragraph 12 (Appropriation \u00b7 1 October 2025 to 30 June 2026), prints only this total for \"Maintenance of the Support Office\". There is no breakdown by class of expenditure, so none is shown.",
+        "symbol": "A/RES/80/241 B",
+        "pdfPage": 3
+      }
     }
   ],
   "peacekeepingSupplement": {

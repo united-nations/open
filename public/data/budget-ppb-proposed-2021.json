@@ -99,7 +99,20 @@
         "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0012|r5|regular_budget",
         "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0020|r5|regular_budget",
         "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0032|r5|regular_budget"
-      ]
+      ],
+      "requirementsRows": {
+        "count": 42,
+        "measure": "requirements",
+        "control": {
+          "nodeId": "section-3",
+          "symbol": "A/75/6 (Introduction)",
+          "table": "Schedule 2",
+          "column": "2021 estimate (after recosting)",
+          "pdfPage": 63,
+          "amount": 769777700
+        },
+        "note": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Schedule 2, column \"2021 estimate (after recosting)\") prints $769,777,700 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget."
+      }
     },
     "prunedNodes": [
       {
@@ -5465,6 +5478,11 @@
           "outcome": "exact",
           "completeness": "complete"
         }
+      },
+      "basisNote": {
+        "text": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Schedule 2, column \"2021 estimate (after recosting)\") prints $769,777,700 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget.",
+        "symbol": "A/75/6 (Introduction)",
+        "pdfPage": 63
       }
     },
     {
@@ -5743,7 +5761,7 @@
       "values": {
         "regular_budget": 43247300
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 43247300
@@ -5780,8 +5798,8 @@
         "regular_budget": {
           "childAmount": 43247300,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -10259,7 +10277,7 @@
       "values": {
         "regular_budget": 22799800
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 22799800
@@ -10296,8 +10314,8 @@
         "regular_budget": {
           "childAmount": 22799800,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -12225,7 +12243,7 @@
       "values": {
         "regular_budget": 6571200
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 6571200
@@ -12288,8 +12306,8 @@
         "regular_budget": {
           "childAmount": 6571200,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -14918,7 +14936,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2018-2019-programmatic-structure~urban-legislation-land-and-governance",
@@ -14964,7 +14985,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2018-2019-programmatic-structure~urban-planning-and-design",
@@ -15010,7 +15034,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2018-2019-programmatic-structure~urban-economy-and-municipal-finance",
@@ -15056,7 +15083,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2018-2019-programmatic-structure~urban-basic-services",
@@ -15102,7 +15132,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2018-2019-programmatic-structure~housing-and-slum-upgrading",
@@ -15148,7 +15181,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2018-2019-programmatic-structure~risk-reduction-rehabilitation-and-urban-resilience",
@@ -15194,7 +15230,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2018-2019-programmatic-structure~urban-research-and-capacity-development",
@@ -15240,7 +15279,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-15~section-wide-allocations~2021-programmatic-structure",
@@ -20723,7 +20765,10 @@
           "outcome": "exact",
           "completeness": "complete"
         }
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~2020-programmatic-structure-discontinued-subprogrammes~social-development",
@@ -20769,7 +20814,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~2020-programmatic-structure-discontinued-subprogrammes~technology-for-development-and-regional-integration",
@@ -20815,7 +20863,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~2020-programmatic-structure-discontinued-subprogrammes~statistics-for-evidence-based-policymaking",
@@ -20861,7 +20912,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~2020-programmatic-structure-discontinued-subprogrammes~advancement-of-women",
@@ -20907,7 +20961,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-22~section-wide-allocations~2021-programmatic-structure",
@@ -22355,7 +22412,7 @@
       "values": {
         "regular_budget": 40394200
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 40394200
@@ -22435,8 +22492,8 @@
         "regular_budget": {
           "childAmount": 40394200,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -22530,7 +22587,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-25~section-wide-allocations~c-programme-support",
@@ -23270,7 +23330,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-27~section-wide-allocations~programme-support",
@@ -28963,7 +29026,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~eclac",
@@ -29289,7 +29355,10 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
-      }
+      },
+      "printedNil": [
+        "regular_budget"
+      ]
     },
     {
       "id": "section-33~section-special-purpose-allocations~escwa",
