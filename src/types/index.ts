@@ -680,6 +680,11 @@ export interface BudgetNode {
   label: string;
   /** USD amount, including budget-rate equivalents of any CHF source amounts. */
   amount: number;
+  /**
+   * Set by the page: the source publishes no value for the selected stage
+   * (the amount is 0 for layout only and is shown as "Not published").
+   */
+  notPublished?: boolean;
   chf?: BudgetChfConversion;
   /** Source USD amount before adding the explicitly identified CHF conversion. */
   publishedUsdAmount?: number;

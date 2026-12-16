@@ -1179,7 +1179,14 @@ export function BudgetTreemap({
         };
       }
       if (dataset.startsWith("budget-ppb")) {
-        return { ...node, values: {}, amount: 0, breakdown: undefined };
+        // No value for this stage: "Not published", never "$0".
+        return {
+          ...node,
+          values: {},
+          amount: 0,
+          notPublished: true,
+          breakdown: undefined,
+        };
       }
       return isPko && Object.keys(node.values ?? {}).length === 0
         ? { ...node, values: { other_assessed: node.amount } }

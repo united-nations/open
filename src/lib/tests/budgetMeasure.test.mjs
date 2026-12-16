@@ -92,3 +92,10 @@ test("approved and proposed nodes in every year have no gaps note", () => {
     assert.ok(checked > 100, `${stem}: ${checked}`);
   }
 });
+
+test("a node without a published value is 'Not published', never $0", async () => {
+  const { formatBudgetNode } = await moduleAt("src/lib/budgetFunding.ts");
+  const node = { id: "x", amount: 0, values: {}, notPublished: true };
+  assert.equal(formatBudgetNode(node), "Not published");
+  assert.equal(formatBudgetNode({ ...node, notPublished: false }), "$0");
+});
