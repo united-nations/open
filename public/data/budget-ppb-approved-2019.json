@@ -8,22 +8,22 @@
     "year": 2019,
     "fiscalYear": "2019",
     "currency": "USD",
-    "total": 2382810000,
+    "total": 2366408500,
     "metrics": {
       "approved": {
         "label": "Approved",
         "yearOffset": -1,
         "description": "Approved or appropriated regular-budget resources.",
         "dataYear": 2019,
-        "total": 2382810000,
+        "total": 2366408500,
         "sourceEdition": 2020,
         "sourceDocument": "A/74/6"
       }
     },
     "metricCoverage": {
-      "budgetUnits": 42,
+      "budgetUnits": 41,
       "byMetric": {
-        "approved": 42
+        "approved": 41
       }
     },
     "fundingSources": [
@@ -32,14 +32,90 @@
     "fundingStates": {
       "regular_budget": "available"
     },
-    "partial": false,
-    "scopeLabel": "Approved regular budget",
-    "scopeWarning": "2019 approved regular budget, reported in PPB 2020 (A/74/6), published in 2019.",
+    "partial": true,
+    "scopeLabel": "Approved regular budget (incomplete)",
+    "scopeWarning": "This file is incomplete: against Schedule 2 of A/74/6 (Introduction) ($2,947,478,500), the source release leaves out sections 6, 13, 29A, 29B, 29C and draws sections 1, 3, 5, 18, 24 only in part. meta.omitted and meta.incompleteSections list the printed amounts.",
     "hierarchyProjection": "USD whole/Part/section hierarchy with RB, OA and XB side by side, followed by a stable budget-unit tier. Printed entities remain entities; section-wide, programme, special-purpose and unitemized scopes use explicit neutral wrappers. Deeper rows preserve each selected source schedule instead of claiming one universal entity/component/subprogramme order. Selected lower outline: 40 source tables, 274 printed observations and 224 materialized lower nodes; 102 parallel tables and 0 other-currency tables remain outside additive arithmetic.",
     "entityDimension": null,
     "documentSymbol": "A/74/6",
     "documentUrl": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%201%29&l=en&t=docx",
-    "omitted": [],
+    "omitted": [
+      {
+        "kind": "section",
+        "code": "6",
+        "parentId": "part-II",
+        "label": "Peaceful uses of outer space",
+        "values": {},
+        "printedAmount": 3914300,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 57
+        },
+        "reason": "The source release draws no amount for this section; Schedule 2 prints $3,914,300."
+      },
+      {
+        "kind": "section",
+        "code": "13",
+        "parentId": "part-IV",
+        "label": "International Trade Centre",
+        "values": {},
+        "printedAmount": 19110900,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 57
+        },
+        "reason": "The source release draws no amount for this section; Schedule 2 prints $19,110,900."
+      },
+      {
+        "kind": "section",
+        "code": "29A",
+        "parentId": "part-VIII",
+        "label": "Department of Management Strategy, Policy and Compliance",
+        "values": {},
+        "printedAmount": 55153600,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 59
+        },
+        "reason": "The source release draws no amount for this section; Schedule 2 prints $55,153,600."
+      },
+      {
+        "kind": "section",
+        "code": "29B",
+        "parentId": "part-VIII",
+        "label": "Department of Operational Support",
+        "values": {},
+        "printedAmount": 97162800,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 59
+        },
+        "reason": "The source release draws no amount for this section; Schedule 2 prints $97,162,800."
+      },
+      {
+        "kind": "section",
+        "code": "29C",
+        "parentId": "part-VIII",
+        "label": "Office of Information and Communications Technology",
+        "values": {},
+        "printedAmount": 47834300,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 59
+        },
+        "reason": "The source release draws no amount for this section; Schedule 2 prints $47,834,300."
+      }
+    ],
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
@@ -55,10 +131,98 @@
         "reviewedException": "Every edition of financial-data-v1.8 is an unverified snapshot (verdict fail). It stays the published input until its successor release replaces it."
       }
     },
-    "sourceNote": "2019 approved regular budget, reported in PPB 2020 (A/74/6), published in 2019.",
+    "sourceNote": "This file is incomplete: against Schedule 2 of A/74/6 (Introduction) ($2,947,478,500), the source release leaves out sections 6, 13, 29A, 29B, 29C and draws sections 1, 3, 5, 18, 24 only in part. meta.omitted and meta.incompleteSections list the printed amounts.",
     "sourceEdition": 2020,
     "sourcePublicationYear": 2019,
     "sourceDocument": "A/74/6",
+    "incompleteSections": [
+      {
+        "code": "1",
+        "id": "section-1",
+        "label": "Overall policymaking, direction and coordination",
+        "publishedAmount": 40651700,
+        "printedAmount": 75995800,
+        "difference": 35344100,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 57
+        },
+        "reason": "The source release draws only part of the units of this section."
+      },
+      {
+        "code": "3",
+        "id": "section-3",
+        "label": "Political affairs",
+        "publishedAmount": 440937200,
+        "printedAmount": 715666300,
+        "difference": 274729100,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 57
+        },
+        "reason": "The source release draws only part of the units of this section."
+      },
+      {
+        "code": "5",
+        "id": "section-5",
+        "label": "Peacekeeping operations",
+        "publishedAmount": 5376300,
+        "printedAmount": 51596800,
+        "difference": 46220500,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 57
+        },
+        "reason": "The source release draws only part of the units of this section."
+      },
+      {
+        "code": "18",
+        "id": "section-18",
+        "label": "Economic and social development in Africa",
+        "publishedAmount": 83152700,
+        "printedAmount": 84176700,
+        "difference": 1024000,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 58
+        },
+        "reason": "The source release draws only part of the units of this section."
+      },
+      {
+        "code": "24",
+        "id": "section-24",
+        "label": "Human rights",
+        "publishedAmount": 111057300,
+        "printedAmount": 111633700,
+        "difference": 576400,
+        "control": {
+          "symbol": "A/74/6 (Introduction)",
+          "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+          "column": "2019 appropriation",
+          "pdfPage": 58
+        },
+        "reason": "The source release draws only part of the units of this section."
+      }
+    ],
+    "printedControl": {
+      "symbol": "A/74/6 (Introduction)",
+      "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+      "column": "2019 appropriation",
+      "pdfPage": 59,
+      "printedAmount": 2947478500,
+      "printedSectionsAmount": 2947478500,
+      "publishedAmount": 2366408500,
+      "omittedAmount": 223175900,
+      "incompleteDifference": 357894100
+    },
     "prunedNodes": [
       {
         "id": "section-4~lower-level-allocation-not-itemized",
@@ -85,24 +249,30 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 2382810000,
+      "amount": 2366408500,
       "basis": "derived",
       "values": {
-        "regular_budget": 2382810000
+        "regular_budget": 2366408500
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 2382810000
+          "regular_budget": 2366408500
         }
       },
-      "note": "Exact sum of the displayed children for published coverage; one or more funding streams are incomplete or not published, so this is not a complete all-sources allocation.",
+      "note": "Exact sum of the displayed children for published coverage; one or more funding streams are incomplete or not published, so this is not a complete all-sources allocation. Regular budget: the Introduction (A/74/6 (Introduction), Schedule 2, p. 59) prints $2,947,478,500. This file draws $2,366,408,500: the source release leaves out 5 sections and draws 5 only in part.",
       "metricAmounts": {
-        "approved": 2382810000
+        "approved": 2366408500
+      },
+      "controlDifference": {
+        "control": "A/74/6 (Introduction), Schedule 2. Summary of the proposed programme budget for 2020, column \"2019 appropriation\"",
+        "pdfPage": 59,
+        "printedAmount": 2947478500,
+        "difference": 581070000
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 2382810000,
+          "childAmount": 2366408500,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -1064,21 +1234,20 @@
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0014|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 approved",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (jointly financed activities)",
+              "symbol": "A/74/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20(Introduction)&l=en&t=pdf#page=59",
+              "pdfPage": 59,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "34. Safety and security",
+              "columnHeader": "2019 appropriation",
+              "tableTitle": "Schedule 2. Summary of the proposed programme budget for 2020",
+              "label": "regular budget \u2014 supporting row for calculated total",
               "operand": {
-                "amount": 137464100,
+                "amount": 121062600,
                 "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              }
             },
             {
               "symbol": "A/74/6 (Sect. 29E)",
@@ -2139,9 +2308,15 @@
           ]
         }
       },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
+      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders. Regular budget: the Introduction (A/74/6 (Introduction), Schedule 2, p. 57) prints $75,995,800 for this section, $35,344,100 more than the units the source release draws. The difference is not itemized here.",
       "metricAmounts": {
         "approved": 40651700
+      },
+      "controlDifference": {
+        "control": "A/74/6 (Introduction), Schedule 2. Summary of the proposed programme budget for 2020, column \"2019 appropriation\"",
+        "pdfPage": 57,
+        "printedAmount": 75995800,
+        "difference": 35344100
       },
       "breakdowns": {
         "regular_budget": {
@@ -3347,9 +3522,15 @@
           ]
         }
       },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
+      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders. Regular budget: the Introduction (A/74/6 (Introduction), Schedule 2, p. 57) prints $715,666,300 for this section, $274,729,100 more than the units the source release draws. The difference is not itemized here.",
       "metricAmounts": {
         "approved": 440937200
+      },
+      "controlDifference": {
+        "control": "A/74/6 (Introduction), Schedule 2. Summary of the proposed programme budget for 2020, column \"2019 appropriation\"",
+        "pdfPage": 57,
+        "printedAmount": 715666300,
+        "difference": 274729100
       },
       "breakdowns": {
         "regular_budget": {
@@ -3366,7 +3547,7 @@
       "tier": "budget_unit",
       "kind": "allocation",
       "code": null,
-      "label": "Lower-level allocation not itemized",
+      "label": "Special political missions in A/74/6 (Sect. 3)/Add.2-4 and Add.7, less the units drawn separately (calculated balance)",
       "amount": 391932400,
       "basis": "derived",
       "values": {
@@ -3846,7 +4027,7 @@
       "unitType": "unassigned",
       "role": "coverage_remainder",
       "isRemainder": true,
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
+      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls. Calculated: the totals of the mission tables in A/74/6 (Sect. 3)/Add.2, Add.3, Add.4 and Add.7, less the Department of Political and Peacebuilding Affairs and the shared allocations, which are shown as their own tiles. It is not one printed allocation.",
       "metricAmounts": {
         "approved": 391932400
       }
@@ -4789,9 +4970,15 @@
           ]
         }
       },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
+      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders. Regular budget: the Introduction (A/74/6 (Introduction), Schedule 2, p. 57) prints $51,596,800 for this section, $46,220,500 more than the units the source release draws. The difference is not itemized here.",
       "metricAmounts": {
         "approved": 5376300
+      },
+      "controlDifference": {
+        "control": "A/74/6 (Introduction), Schedule 2. Summary of the proposed programme budget for 2020, column \"2019 appropriation\"",
+        "pdfPage": 57,
+        "printedAmount": 51596800,
+        "difference": 46220500
       },
       "breakdowns": {
         "regular_budget": {
@@ -5298,9 +5485,15 @@
           ]
         }
       },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
+      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders. Regular budget: the Introduction (A/74/6 (Introduction), Schedule 2, p. 58) prints $84,176,700 for this section, $1,024,000 more than the units the source release draws. The difference is not itemized here.",
       "metricAmounts": {
         "approved": 83152700
+      },
+      "controlDifference": {
+        "control": "A/74/6 (Introduction), Schedule 2. Summary of the proposed programme budget for 2020, column \"2019 appropriation\"",
+        "pdfPage": 58,
+        "printedAmount": 84176700,
+        "difference": 1024000
       },
       "breakdowns": {
         "regular_budget": {
@@ -11321,9 +11514,15 @@
           ]
         }
       },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
+      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders. Regular budget: the Introduction (A/74/6 (Introduction), Schedule 2, p. 58) prints $111,633,700 for this section, $576,400 more than the units the source release draws. The difference is not itemized here.",
       "metricAmounts": {
         "approved": 111057300
+      },
+      "controlDifference": {
+        "control": "A/74/6 (Introduction), Schedule 2. Summary of the proposed programme budget for 2020, column \"2019 appropriation\"",
+        "pdfPage": 58,
+        "printedAmount": 111633700,
+        "difference": 576400
       },
       "breakdowns": {
         "regular_budget": {
@@ -12607,47 +12806,46 @@
       "kind": "part",
       "code": "XII",
       "label": "Safety and security",
-      "amount": 137464100,
+      "amount": 121062600,
       "basis": "derived",
       "values": {
-        "regular_budget": 137464100
+        "regular_budget": 121062600
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 137464100
+          "regular_budget": 121062600
         }
       },
       "metricSources": {
         "approved": {
           "regular_budget": [
             {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0014|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 approved",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (jointly financed activities)",
+              "symbol": "A/74/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20(Introduction)&l=en&t=pdf#page=59",
+              "pdfPage": 59,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "34. Safety and security",
+              "columnHeader": "2019 appropriation",
+              "tableTitle": "Schedule 2. Summary of the proposed programme budget for 2020",
+              "label": "regular budget",
               "operand": {
-                "amount": 137464100,
+                "amount": 121062600,
                 "currency": "USD"
-              },
-              "label": "regular budget"
+              }
             }
           ]
         }
       },
       "note": "Exact sum of the displayed children for published coverage; one or more funding streams are incomplete or not published, so this is not a complete all-sources allocation.",
       "metricAmounts": {
-        "approved": 137464100
+        "approved": 121062600
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 137464100,
+          "childAmount": 121062600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -12661,47 +12859,46 @@
       "kind": "section",
       "code": "34",
       "label": "Safety and security",
-      "amount": 137464100,
-      "basis": "derived",
+      "amount": 121062600,
+      "basis": "printed",
       "values": {
-        "regular_budget": 137464100
+        "regular_budget": 121062600
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 137464100
+          "regular_budget": 121062600
         }
       },
       "metricSources": {
         "approved": {
           "regular_budget": [
             {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0014|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 approved",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (jointly financed activities)",
+              "symbol": "A/74/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20(Introduction)&l=en&t=pdf#page=59",
+              "pdfPage": 59,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "34. Safety and security",
+              "columnHeader": "2019 appropriation",
+              "tableTitle": "Schedule 2. Summary of the proposed programme budget for 2020",
+              "label": "Regular budget",
               "operand": {
-                "amount": 137464100,
+                "amount": 121062600,
                 "currency": "USD"
-              },
-              "label": "regular budget"
+              }
             }
           ]
         }
       },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
+      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders. Regular budget only (A/74/6 (Sect. 34), Table 34.5). The source release took the section total from Table 34.6, the gross budget of the jointly financed activities, which is $16,401,500 higher; that excess is not regular budget and is not shown.",
       "metricAmounts": {
-        "approved": 137464100
+        "approved": 121062600
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 137464100,
+          "childAmount": 121062600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -13022,106 +13219,6 @@
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "approved": 3136100
-      }
-    },
-    {
-      "id": "section-34~lower-level-allocation-not-itemized",
-      "parentId": "section-34",
-      "tier": "budget_unit",
-      "kind": "allocation",
-      "code": null,
-      "label": "Lower-level allocation not itemized",
-      "amount": 16401500,
-      "basis": "derived",
-      "values": {
-        "regular_budget": 16401500
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "approved": {
-          "regular_budget": 16401500
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0014|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 approved",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (jointly financed activities)",
-              "operand": {
-                "amount": 137464100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0004|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Executive direction and management",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
-              "operand": {
-                "amount": -3271200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme of work",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
-              "operand": {
-                "amount": -114655300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0006|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme support",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
-              "operand": {
-                "amount": -3136100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "unitType": "unassigned",
-      "role": "coverage_remainder",
-      "isRemainder": true,
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
-      "metricAmounts": {
-        "approved": 16401500
       }
     },
     {
