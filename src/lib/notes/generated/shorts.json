@@ -27,7 +27,7 @@
   },
   "ceb-accrual-basis": {
     "kind": "method",
-    "short": "CEB figures are revenue and expenditure as recorded in audited financial statements, by calendar year.",
+    "short": "CEB figures are revenue and expenditure from audited financial statements, by financial year (peacekeeping: July to June). The Goals data also includes budgetary-basis expenditure.",
     "charts": []
   },
   "ceb-assessments-vs-revenue": {
@@ -349,7 +349,7 @@
   },
   "system-chart-grouping": {
     "kind": "method",
-    "short": "Organizations are grouped as in the official UN System Chart.",
+    "short": "The groups are based on the official UN System Chart. Organizations that the chart does not show, or shows only as subsidiary bodies, are placed in one of these groups.",
     "charts": ["entities-treemap"]
   },
   "system-vs-secretariat": {
