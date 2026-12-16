@@ -75225,7 +75225,7 @@
           "type": "other_transfer_allocation_internal_transfers",
           "group": "internal",
           "label": "Internal transfers",
-          "amount_usd": 1104894,
+          "amount_usd": 1098982,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
@@ -75305,6 +75305,21 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "NNA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.25.1 — Internal transfers",
+              "pdfPage": 73,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -5912,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
               "label": "WVZ — Internal transfers",
               "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
               "columnHeader": "Total",
@@ -75321,9 +75336,9 @@
         }
       ],
       "counterparty_group": "Mixed",
-      "amount_usd": 1104894,
+      "amount_usd": 1098982,
       "positive_amount_usd": 1111454,
-      "negative_amount_usd": -6560,
+      "negative_amount_usd": -12472,
       "reported_names": [
         "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
         "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)"
@@ -75579,6 +75594,57 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 47345,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "NNA",
+          "fund_name": "Trust Fund for Children and Armed Conflict",
+          "entity_code": "OSRSG-CAAC",
+          "entity_name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
+          "entity_id": "trust-fund-entity:OSRSG-CAAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": -5912,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "NNA — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.25.1 — Internal transfers",
+                  "pdfPage": 73,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -5912,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -5912,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "NNA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.25.1 — Internal transfers",
+              "pdfPage": 73,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -5912,
                 "currency": "USD"
               }
             }
@@ -115752,94 +115818,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -4364,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Internal From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": -5912,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "NNA — Internal transfers",
-              "rowLabel": "Internal From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.25.1 — Internal transfers",
-              "pdfPage": 73,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -5912,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": -5912,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -5912,
-      "reported_names": [
-        "Internal From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "NNA",
-          "fund_name": "Trust Fund for Children and Armed Conflict",
-          "entity_code": "OSRSG-CAAC",
-          "entity_name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-          "entity_id": "trust-fund-entity:OSRSG-CAAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": -5912,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "NNA — Internal transfers",
-                  "rowLabel": "Internal From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.25.1 — Internal transfers",
-                  "pdfPage": 73,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -5912,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -5912,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "NNA — Internal transfers",
-              "rowLabel": "Internal From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.25.1 — Internal transfers",
-              "pdfPage": 73,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -5912,
                 "currency": "USD"
               }
             }

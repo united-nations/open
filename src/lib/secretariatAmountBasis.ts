@@ -8,6 +8,9 @@ export const AMOUNT_BASES = {
   budget_document_expenditure: "expenditure",
   performance_report_expenditure: "expenditure",
   approved_budget: "approved budget",
+  preliminary_expenditure: "preliminary expenditure",
+  unreconciled_expenditure:
+    "expenditure not equal to the cited budget document",
 } as const;
 
 export type AmountMeasure = (typeof AMOUNT_BASES)[keyof typeof AMOUNT_BASES];

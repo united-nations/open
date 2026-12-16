@@ -451,8 +451,8 @@ export interface SecretariatOverviewCell {
   funding_source: SecretariatFundingSource;
   amount: number;
   /** What the amount measures (python/secretariat_ledger.py amount_basis).
-   * "converted_expenditure": printed in Swiss francs, converted at the budget
-   * rate (see isConvertedAmount). */
+   * "converted_expenditure": printed in Swiss francs, divided by the UN budget
+   * rate of the following year (see isConvertedAmount). */
   amountBasis?: SecretariatAmountBasis;
   /** Document that prints the amount, e.g. "A/80/6 (Sect. 13), table 13.4". */
   basisSource?: string;
@@ -464,6 +464,8 @@ export type SecretariatAmountBasis =
   | "financial_statement_expenses"
   | "converted_expenditure"
   | "approved_budget"
+  | "preliminary_expenditure"
+  | "unreconciled_expenditure"
   | "estimate";
 
 export interface SecretariatOverviewEntity {

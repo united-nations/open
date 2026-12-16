@@ -426,7 +426,7 @@ function SecretariatEntityDetails({
                   {formatBudget(estimate.amount)}
                 </Src>
                 {/^A\/\d+\/6\b/.test(estimate.reference)
-                  ? `, is the expenditure that ${estimate.reference} reports in Swiss francs, converted at the budget exchange rate.`
+                  ? `, is the expenditure that ${estimate.reference} reports in Swiss francs, divided by the UN budget rate of the following year that the document prints.`
                   : `, is an estimate (${estimate.reference}).`}{" "}
                 The organization’s own report in US dollars can differ.
               </li>

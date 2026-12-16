@@ -4,19 +4,29 @@ Three checks, each per year (run by 11-export_secretariat_json.py and by
 python/tests/test_secretariat_controls.py):
 
 * regular_budget_section: Regular assessed rows summed by budget section ==
-  the section's regular-budget expenditure in the programme budget that the
-  rows cite (public/data/budget-ppb-expenditure-{year}.json, whose sections
-  add up to the Introduction total), within $1,000.
+  the section's regular-budget expenditure printed in the Introduction to the
+  programme budget two years later (data/regular-budget-introduction-
+  controls.json: one DOCX table per year, with the PDF page of each row),
+  within $1,000. The section fascicles (budget-ppb-expenditure-{year}.json)
+  are not the control: some fascicle totals differ from the Introduction.
 * peacekeeping_component: mission, UNLB/UNGSC and RSCE rows == printed
   expenditure by peacekeeping component in the consolidated overview report;
   support-account rows summed == the printed support-account expenditure
   (data/peacekeeping-overview-controls.json), within $1.
 * trust_fund_expenses: voluntary rows of one named trust fund == the fund's
   "Total expenses" in the audited trust-fund schedules
-  (data/trust-fund-schedules/stage2/statement-facts.csv). The annual-report
-  rows use a slightly different measure, so only material differences count:
-  more than $1 million, or the overview higher than the schedule by more than
-  $1,000.
+  (data/trust-fund-schedules/stage2/statement-facts.csv), within $1,000.
+* mptf_fund_expenses: voluntary rows of a Multi-Partner Trust Fund Office fund
+  == the fund's "Total expenses" in the MPTF schedule of the same volume
+  (mptf-statement-facts.csv), within $1,000.
+* entity_statement_expenses: the voluntary row of UNEP, UNODC or UN-Habitat
+  == expenses outside the regular budget in the entity's audited statement
+  (data/trust-fund-source-candidates/stage2/derived-xb-controls.csv), where
+  that control exists, within $1,000.
+* voluntary_without_control: every other voluntary row (no fund code and no
+  printed control above). ITC rows converted from Swiss francs are checked by
+  reconcile_arwo_chf_rates.py and are not listed here. Each remaining row must
+  be listed with a reason.
 
 A difference that is not listed in data/secretariat-overview-reviewed-
 differences.json fails the build; so does a listed difference that changed or
@@ -39,16 +49,30 @@ PKO_CONTROLS = ROOT / "data/peacekeeping-overview-controls.json"
 MISSION_REFERENCES = {"A/74/736", "A/75/786", "A/76/717", "A/77/779", "A/78/726", "A/79/788", "A/80/643"}
 SUPPORT_REFERENCES = {"A/74/743", "A/75/656", "A/76/596", "A/77/631", "A/78/638", "A/79/680", "A/80/631"}
 SECTION_TOLERANCE = 1_000
-FUND_MATERIAL = 1_000_000
-FUND_OVER = 1_000
+FUND_TOLERANCE = 1_000
+# Annual-report fund names -> MPTF schedule fund names (one fund, several spellings).
+MPTF_FUNDS = {
+    "MPTF - Peacebuilding Fund": "UN Peacebuilding Fund",
+    "MPTF - Human Rights and Humanitarian Affairs": "Common Humanitarian Fund",
+    "MPTF - Humananitarian Funds": "Common Humanitarian Fund",
+    "MPTF - COVID-19": "UN COVID-19 Response & Recovery Fund",
+    "MPTF - UN COVID-19 Multi Partner Trust Fund": "UN COVID-19 Response & Recovery Fund",
+    "MPTF - Haiti Cholera Response Fund": "UN Haiti Cholera Response Fund",
+    "MPTF - Digital Cooperation Fund": "Digital Cooperation Fund",
+    "Spotlight Initiative 2.0 Trust Fund": "Spotlight Initiative 2.0 Fund",
+    "MPTF on Migration": "UN MPTF on Migration",
+}
+
+
+INTRODUCTION_CONTROLS = ROOT / "data/regular-budget-introduction-controls.json"
 
 
 def regular_budget_section_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     out = {}
+    controls = json.loads(INTRODUCTION_CONTROLS.read_text())["years"]
     regular = frame[frame.SOURCE_TYPE == "Regular assessed"]
     for year in sorted(regular.YEAR.unique()):
-        ppb = json.loads((ROOT / f"public/data/budget-ppb-expenditure-{year}.json").read_text())
-        printed = {n["code"]: n["values"].get("regular_budget", 0) for n in ppb["nodes"] if n["tier"] == "section"}
+        printed = {code: row["amount"] for code, row in controls[str(int(year))]["sections"].items()}
         rows = regular[regular.YEAR == year]
         reported = rows.groupby(rows.SECTION_ID.astype(str)).AMOUNT.sum().to_dict()
         for section in sorted(set(printed) | set(reported)):
@@ -83,6 +107,10 @@ def peacekeeping_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     return out
 
 
+def _note(value) -> str:
+    return "" if pd.isna(value) else str(value)
+
+
 def trust_fund_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     arrangements = json.loads((ROOT / "data/secretariat-funding-arrangements.json").read_text())
     facts = pd.read_csv(ROOT / "data/trust-fund-schedules/stage2/statement-facts.csv")
@@ -92,22 +120,92 @@ def trust_fund_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     voluntary = frame[frame.SOURCE_TYPE == "Voluntary"]
     sums: dict[tuple, float] = defaultdict(float)
     for row in voluntary.itertuples():
-        arrangement = arrangements.get(normalize_fund_name("" if pd.isna(row.NOTE) else row.NOTE), {})
+        arrangement = arrangements.get(normalize_fund_name(_note(row.NOTE)), {})
         codes = tuple(arrangement.get("fund_codes", []))
         if codes and int(row.YEAR) <= last_year:
             sums[(int(row.YEAR), row.ENTITY, codes)] += row.AMOUNT
     out = {}
     for (year, entity, codes), amount in sorted(sums.items()):
         difference = amount - sum(printed.get((year, code), 0) for code in codes)
-        if abs(difference) > FUND_MATERIAL or difference > FUND_OVER:
+        if abs(difference) > FUND_TOLERANCE:
             out[("trust_fund_expenses", year, f"{entity}:{'+'.join(codes)}")] = round(difference)
     return out
+
+
+def mptf_differences(frame: pd.DataFrame) -> dict[tuple, int]:
+    facts = pd.read_csv(ROOT / "data/trust-fund-schedules/stage2/mptf-statement-facts.csv")
+    expenses = facts[(facts.line_item == "Total expenses") & (facts.calendar_year == facts.period_year)]
+    # One fund prints as "... & Recovery" and "... and Recovery" in different years.
+    names = expenses.fund_name.str.replace(" and ", " & ", regex=False)
+    printed = dict(zip(zip(expenses.calendar_year, names), expenses.amount_usd))
+    if len(printed) != len(expenses):
+        raise ValueError("Duplicate MPTF total-expense facts")
+    voluntary = frame[frame.SOURCE_TYPE == "Voluntary"]
+    sums: dict[tuple, float] = defaultdict(float)
+    for row in voluntary.itertuples():
+        fund = MPTF_FUNDS.get(_note(row.NOTE))
+        if fund is not None:
+            sums[(int(row.YEAR), fund)] += row.AMOUNT
+    out = {}
+    for (year, fund), amount in sorted(sums.items()):
+        if (year, fund) not in printed:
+            out[("mptf_fund_expenses", year, fund)] = round(amount)
+            continue
+        difference = amount - printed[(year, fund)]
+        if abs(difference) > FUND_TOLERANCE:
+            out[("mptf_fund_expenses", year, fund)] = round(difference)
+    return out
+
+
+ENTITY_STATEMENTS = {"UNEP", "UNODC", "UN-HABITAT"}
+
+
+def entity_statement_controls() -> dict[tuple, int]:
+    derived = pd.read_csv(ROOT / "data/trust-fund-source-candidates/stage2/derived-xb-controls.csv")
+    derived = derived[(derived.metric == "audited_expenses_excluding_regular_budget") & ~derived.is_comparative]
+    controls = {}
+    for row in derived.itertuples():
+        key = (row.reporting_entity, int(row.period_year))
+        if controls.setdefault(key, int(row.amount_usd)) != int(row.amount_usd):
+            raise ValueError(f"Two entity-statement controls for {key}")
+    return controls
+
+
+def entity_statement_differences(frame: pd.DataFrame) -> dict[tuple, int]:
+    controls = entity_statement_controls()
+    voluntary = frame[(frame.SOURCE_TYPE == "Voluntary") & frame.ENTITY.isin(ENTITY_STATEMENTS)]
+    out = {}
+    for (entity, year), rows in voluntary.groupby(["ENTITY", "YEAR"]):
+        if (entity, int(year)) in controls:
+            difference = rows.AMOUNT.sum() - controls[(entity, int(year))]
+            if abs(difference) > FUND_TOLERANCE:
+                out[("entity_statement_expenses", int(year), entity)] = round(difference)
+    return out
+
+
+def uncontrolled_voluntary(frame: pd.DataFrame) -> dict[tuple, int]:
+    """Voluntary rows that no printed control above covers: amount per note."""
+    from secretariat_ledger import CONVERTED_EXPENDITURE
+    arrangements = json.loads((ROOT / "data/secretariat-funding-arrangements.json").read_text())
+    entity_controls = entity_statement_controls()
+    out: dict[tuple, float] = defaultdict(float)
+    for row in frame[frame.SOURCE_TYPE == "Voluntary"].itertuples():
+        note, year = _note(row.NOTE), int(row.YEAR)
+        if arrangements.get(normalize_fund_name(note), {}).get("fund_codes"):
+            continue
+        if note in MPTF_FUNDS or (row.ENTITY, year) in entity_controls:
+            continue
+        if (row.ENTITY, year, "Voluntary") in CONVERTED_EXPENDITURE:
+            continue
+        out[("voluntary_without_control", year, f"{row.ENTITY}:{note}")] += row.AMOUNT
+    return {key: round(value) for key, value in out.items()}
 
 
 def overview_differences(frame: pd.DataFrame | None = None) -> dict[tuple, int]:
     frame = load_secretariat_expenses() if frame is None else frame
     return {**regular_budget_section_differences(frame), **peacekeeping_differences(frame),
-            **trust_fund_differences(frame)}
+            **trust_fund_differences(frame), **mptf_differences(frame),
+            **entity_statement_differences(frame), **uncontrolled_voluntary(frame)}
 
 
 def unexplained(differences: dict[tuple, int], reviewed: list[dict]) -> list[str]:

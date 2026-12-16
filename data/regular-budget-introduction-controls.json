@@ -1,0 +1,1497 @@
+{
+  "description": "Regular-budget expenditure by budget section, printed in the Introduction to the proposed programme budget two years later (thousands of US dollars, stored in dollars). Extracted from the DOCX table named here; pdfPage is the physical page of the PDF on which the section row prints. Used as the build control for the Secretariat overview regular-budget rows (python/secretariat_controls.py). 2019 sections 29A-29G print as lettered rows under section 29.",
+  "years": {
+    "2019": {
+      "symbol": "A/75/6 (Introduction)",
+      "table": "Schedule 2",
+      "column": "2019 expenditure",
+      "docxTable": 22,
+      "sections": {
+        "1": {
+          "amount": 78060700,
+          "pdfPage": 63,
+          "label": "1. Overall policymaking, direction and coordination"
+        },
+        "2": {
+          "amount": 325284500,
+          "pdfPage": 63,
+          "label": "2. General Assembly and Economic and Social Council affairs and conference management"
+        },
+        "3": {
+          "amount": 766580200,
+          "pdfPage": 63,
+          "label": "3. Political affairs"
+        },
+        "4": {
+          "amount": 12482800,
+          "pdfPage": 63,
+          "label": "4. Disarmament"
+        },
+        "5": {
+          "amount": 50238900,
+          "pdfPage": 63,
+          "label": "5. Peacekeeping operations"
+        },
+        "6": {
+          "amount": 3867000,
+          "pdfPage": 63,
+          "label": "6. Peaceful uses of outer space"
+        },
+        "7": {
+          "amount": 26397800,
+          "pdfPage": 63,
+          "label": "7. International Court of Justice"
+        },
+        "8": {
+          "amount": 38801200,
+          "pdfPage": 63,
+          "label": "8. Legal affairs"
+        },
+        "9": {
+          "amount": 82353100,
+          "pdfPage": 63,
+          "label": "9. Economic and social affairs"
+        },
+        "10": {
+          "amount": 5639400,
+          "pdfPage": 63,
+          "label": "10. Least developed countries, landlocked developing countries and small island developing States"
+        },
+        "11": {
+          "amount": 7289200,
+          "pdfPage": 63,
+          "label": "11. United Nations support for the New Partnership for Africa’s Development"
+        },
+        "12": {
+          "amount": 70729700,
+          "pdfPage": 63,
+          "label": "12. Trade and development"
+        },
+        "13": {
+          "amount": 18567900,
+          "pdfPage": 63,
+          "label": "13. International Trade Centre"
+        },
+        "14": {
+          "amount": 23089800,
+          "pdfPage": 64,
+          "label": "14. Environment"
+        },
+        "15": {
+          "amount": 11300000,
+          "pdfPage": 64,
+          "label": "15. Human settlements"
+        },
+        "16": {
+          "amount": 22167700,
+          "pdfPage": 64,
+          "label": "16. International drug control, crime and terrorism prevention and criminal justice"
+        },
+        "17": {
+          "amount": 9525700,
+          "pdfPage": 64,
+          "label": "17. UN-Women"
+        },
+        "18": {
+          "amount": 80286200,
+          "pdfPage": 64,
+          "label": "18. Economic and social development in Africa"
+        },
+        "19": {
+          "amount": 53079700,
+          "pdfPage": 64,
+          "label": "19. Economic and social development in Asia and the Pacific"
+        },
+        "20": {
+          "amount": 33588400,
+          "pdfPage": 64,
+          "label": "20. Economic development in Europe"
+        },
+        "21": {
+          "amount": 59914900,
+          "pdfPage": 64,
+          "label": "21. Economic and social development in Latin America and the Caribbean"
+        },
+        "22": {
+          "amount": 36995900,
+          "pdfPage": 64,
+          "label": "22. Economic and social development in Western Asia"
+        },
+        "23": {
+          "amount": 33026100,
+          "pdfPage": 64,
+          "label": "23. Regular programme of technical cooperation"
+        },
+        "24": {
+          "amount": 114114600,
+          "pdfPage": 64,
+          "label": "24. Human rights"
+        },
+        "25": {
+          "amount": 43327900,
+          "pdfPage": 64,
+          "label": "25. International protection, durable solutions and assistance to refugees"
+        },
+        "26": {
+          "amount": 29331700,
+          "pdfPage": 64,
+          "label": "26. Palestine refugees"
+        },
+        "27": {
+          "amount": 22891900,
+          "pdfPage": 64,
+          "label": "27. Humanitarian assistance"
+        },
+        "28": {
+          "amount": 89452300,
+          "pdfPage": 64,
+          "label": "28. Global communications"
+        },
+        "29A": {
+          "amount": 54274600,
+          "pdfPage": 65,
+          "label": "A. Department of Management Strategy, Policy and Compliance"
+        },
+        "29B": {
+          "amount": 91024900,
+          "pdfPage": 65,
+          "label": "B. Department of Operational Support"
+        },
+        "29C": {
+          "amount": 54007800,
+          "pdfPage": 65,
+          "label": "C. Office of Information and Communications Technology"
+        },
+        "29E": {
+          "amount": 71518200,
+          "pdfPage": 65,
+          "label": "E. Administration, Geneva"
+        },
+        "29F": {
+          "amount": 18099000,
+          "pdfPage": 65,
+          "label": "F. Administration, Vienna"
+        },
+        "29G": {
+          "amount": 16247600,
+          "pdfPage": 65,
+          "label": "G. Administration, Nairobi"
+        },
+        "30": {
+          "amount": 20052200,
+          "pdfPage": 65,
+          "label": "30. Internal oversight"
+        },
+        "31": {
+          "amount": 6290000,
+          "pdfPage": 65,
+          "label": "31. Jointly financed administrative activities"
+        },
+        "32": {
+          "amount": 71960900,
+          "pdfPage": 65,
+          "label": "32. Special expenses"
+        },
+        "33": {
+          "amount": 102036600,
+          "pdfPage": 65,
+          "label": "33. Construction, alteration, improvement and major maintenance"
+        },
+        "34": {
+          "amount": 124901900,
+          "pdfPage": 65,
+          "label": "34. Safety and security"
+        },
+        "35": {
+          "amount": 14199400,
+          "pdfPage": 65,
+          "label": "35. Development Account"
+        },
+        "36": {
+          "amount": 265531500,
+          "pdfPage": 65,
+          "label": "36. Staff assessment"
+        }
+      }
+    },
+    "2020": {
+      "symbol": "A/76/6 (Introduction)",
+      "table": "Table 2",
+      "column": "2020 expenditure",
+      "docxTable": 3,
+      "sections": {
+        "1": {
+          "amount": 71850300,
+          "pdfPage": 20,
+          "label": "1. Overall policymaking, direction and coordination"
+        },
+        "2": {
+          "amount": 321577000,
+          "pdfPage": 20,
+          "label": "2. General Assembly and Economic and Social Council affairs and conference management"
+        },
+        "3": {
+          "amount": 760420100,
+          "pdfPage": 20,
+          "label": "3. Political affairs"
+        },
+        "4": {
+          "amount": 12428700,
+          "pdfPage": 20,
+          "label": "4. Disarmament"
+        },
+        "5": {
+          "amount": 49757000,
+          "pdfPage": 20,
+          "label": "5. Peacekeeping operations"
+        },
+        "6": {
+          "amount": 3876600,
+          "pdfPage": 20,
+          "label": "6. Peaceful uses of outer space"
+        },
+        "7": {
+          "amount": 25742300,
+          "pdfPage": 20,
+          "label": "7. International Court of Justice"
+        },
+        "8": {
+          "amount": 58277400,
+          "pdfPage": 20,
+          "label": "8. Legal affairs"
+        },
+        "9": {
+          "amount": 81412500,
+          "pdfPage": 20,
+          "label": "9. Economic and social affairs"
+        },
+        "10": {
+          "amount": 5619200,
+          "pdfPage": 20,
+          "label": "10. Least developed countries, landlocked developing countries and small island developing States"
+        },
+        "11": {
+          "amount": 7984800,
+          "pdfPage": 20,
+          "label": "11. United Nations support for the New Partnership for Africa’s Development"
+        },
+        "12": {
+          "amount": 67874400,
+          "pdfPage": 20,
+          "label": "12. Trade and development"
+        },
+        "13": {
+          "amount": 18861800,
+          "pdfPage": 20,
+          "label": "13. International Trade Centre"
+        },
+        "14": {
+          "amount": 21909900,
+          "pdfPage": 20,
+          "label": "14. Environment"
+        },
+        "15": {
+          "amount": 12167300,
+          "pdfPage": 20,
+          "label": "15. Human settlements"
+        },
+        "16": {
+          "amount": 21616500,
+          "pdfPage": 20,
+          "label": "16. International drug control, crime and terrorism prevention and criminal justice"
+        },
+        "17": {
+          "amount": 9692100,
+          "pdfPage": 20,
+          "label": "17. UN–Women"
+        },
+        "18": {
+          "amount": 78248400,
+          "pdfPage": 20,
+          "label": "18. Economic and social development in Africa"
+        },
+        "19": {
+          "amount": 54615500,
+          "pdfPage": 20,
+          "label": "19. Economic and social development in Asia and the Pacific"
+        },
+        "20": {
+          "amount": 33726200,
+          "pdfPage": 21,
+          "label": "20. Economic development in Europe"
+        },
+        "21": {
+          "amount": 57378300,
+          "pdfPage": 21,
+          "label": "21. Economic and social development in Latin America and the Caribbean"
+        },
+        "22": {
+          "amount": 35930400,
+          "pdfPage": 21,
+          "label": "22. Economic and social development in Western Asia"
+        },
+        "23": {
+          "amount": 34980500,
+          "pdfPage": 21,
+          "label": "23. Regular programme of technical cooperation"
+        },
+        "24": {
+          "amount": 106266000,
+          "pdfPage": 21,
+          "label": "24. Human rights"
+        },
+        "25": {
+          "amount": 40110600,
+          "pdfPage": 21,
+          "label": "25. International protection, durable solutions and assistance to refugees"
+        },
+        "26": {
+          "amount": 30434200,
+          "pdfPage": 21,
+          "label": "26. Palestine refugees"
+        },
+        "27": {
+          "amount": 24221400,
+          "pdfPage": 21,
+          "label": "27. Humanitarian assistance"
+        },
+        "28": {
+          "amount": 92797600,
+          "pdfPage": 21,
+          "label": "28. Global communications"
+        },
+        "29A": {
+          "amount": 54301800,
+          "pdfPage": 21,
+          "label": "29A. Department of Management Strategy, Policy and Compliance"
+        },
+        "29B": {
+          "amount": 85742100,
+          "pdfPage": 21,
+          "label": "29B. Department of Operational Support"
+        },
+        "29C": {
+          "amount": 53280000,
+          "pdfPage": 21,
+          "label": "29C. Office of Information and Communications Technology"
+        },
+        "29E": {
+          "amount": 70477200,
+          "pdfPage": 21,
+          "label": "29E. Administration, Geneva"
+        },
+        "29F": {
+          "amount": 18042100,
+          "pdfPage": 21,
+          "label": "29F. Administration, Vienna"
+        },
+        "29G": {
+          "amount": 19139900,
+          "pdfPage": 21,
+          "label": "29G. Administration, Nairobi"
+        },
+        "30": {
+          "amount": 18867000,
+          "pdfPage": 21,
+          "label": "30. Internal oversight"
+        },
+        "31": {
+          "amount": 6424100,
+          "pdfPage": 21,
+          "label": "31. Jointly financed administrative activities"
+        },
+        "32": {
+          "amount": 80657300,
+          "pdfPage": 21,
+          "label": "32. Special expenses"
+        },
+        "33": {
+          "amount": 72693600,
+          "pdfPage": 21,
+          "label": "33. Construction, alteration, improvement and major maintenance"
+        },
+        "34": {
+          "amount": 121247700,
+          "pdfPage": 21,
+          "label": "34. Safety and security"
+        },
+        "35": {
+          "amount": 14199400,
+          "pdfPage": 21,
+          "label": "35. Development Account"
+        },
+        "36": {
+          "amount": 261827200,
+          "pdfPage": 21,
+          "label": "36. Staff assessment"
+        }
+      }
+    },
+    "2021": {
+      "symbol": "A/77/6 (Introduction)",
+      "table": "Table 2",
+      "column": "2021 expenditure",
+      "docxTable": 3,
+      "sections": {
+        "1": {
+          "amount": 73366000,
+          "pdfPage": 11,
+          "label": "1. Overall policymaking, direction and coordination"
+        },
+        "2": {
+          "amount": 307202100,
+          "pdfPage": 11,
+          "label": "2. General Assembly and Economic and Social Council affairs and conference management"
+        },
+        "3": {
+          "amount": 725737300,
+          "pdfPage": 11,
+          "label": "3. Political affairs"
+        },
+        "4": {
+          "amount": 11276300,
+          "pdfPage": 11,
+          "label": "4. Disarmament"
+        },
+        "5": {
+          "amount": 50203100,
+          "pdfPage": 11,
+          "label": "5. Peacekeeping operations"
+        },
+        "6": {
+          "amount": 4025300,
+          "pdfPage": 11,
+          "label": "6. Peaceful uses of outer space"
+        },
+        "7": {
+          "amount": 27626500,
+          "pdfPage": 11,
+          "label": "7. International Court of Justice"
+        },
+        "8": {
+          "amount": 74552400,
+          "pdfPage": 11,
+          "label": "8. Legal affairs"
+        },
+        "9": {
+          "amount": 79913700,
+          "pdfPage": 11,
+          "label": "9. Economic and social affairs"
+        },
+        "10": {
+          "amount": 6488300,
+          "pdfPage": 11,
+          "label": "10. Least developed countries, landlocked developing countries and small island developing States"
+        },
+        "11": {
+          "amount": 8043000,
+          "pdfPage": 12,
+          "label": "11. United Nations system support for the African Union’s Agenda 2063: The Africa We Want"
+        },
+        "12": {
+          "amount": 70302400,
+          "pdfPage": 12,
+          "label": "12. Trade and development"
+        },
+        "13": {
+          "amount": 20100200,
+          "pdfPage": 12,
+          "label": "13. International Trade Centre"
+        },
+        "14": {
+          "amount": 21105100,
+          "pdfPage": 12,
+          "label": "14. Environment"
+        },
+        "15": {
+          "amount": 12529400,
+          "pdfPage": 12,
+          "label": "15. Human settlements"
+        },
+        "16": {
+          "amount": 22484800,
+          "pdfPage": 12,
+          "label": "16. International drug control, crime and terrorism prevention and criminal justice"
+        },
+        "17": {
+          "amount": 9458800,
+          "pdfPage": 12,
+          "label": "17. UN-Women"
+        },
+        "18": {
+          "amount": 73739100,
+          "pdfPage": 12,
+          "label": "18. Economic and social development in Africa"
+        },
+        "19": {
+          "amount": 53236000,
+          "pdfPage": 12,
+          "label": "19. Economic and social development in Asia and the Pacific"
+        },
+        "20": {
+          "amount": 35345600,
+          "pdfPage": 12,
+          "label": "20. Economic development in Europe"
+        },
+        "21": {
+          "amount": 58397400,
+          "pdfPage": 12,
+          "label": "21. Economic and social development in Latin America and the Caribbean"
+        },
+        "22": {
+          "amount": 42176100,
+          "pdfPage": 12,
+          "label": "22. Economic and social development in Western Asia"
+        },
+        "23": {
+          "amount": 35678300,
+          "pdfPage": 12,
+          "label": "23. Regular programme of technical cooperation"
+        },
+        "24": {
+          "amount": 107548700,
+          "pdfPage": 12,
+          "label": "24. Human rights"
+        },
+        "25": {
+          "amount": 43132100,
+          "pdfPage": 12,
+          "label": "25. International protection, durable solutions and assistance to refugees"
+        },
+        "26": {
+          "amount": 30761700,
+          "pdfPage": 12,
+          "label": "26. Palestine refugees"
+        },
+        "27": {
+          "amount": 18078200,
+          "pdfPage": 12,
+          "label": "27. Humanitarian assistance"
+        },
+        "28": {
+          "amount": 90943900,
+          "pdfPage": 12,
+          "label": "28. Global communications"
+        },
+        "29A": {
+          "amount": 55043700,
+          "pdfPage": 13,
+          "label": "29A. Department of Management Strategy, Policy and Compliance"
+        },
+        "29B": {
+          "amount": 86048000,
+          "pdfPage": 13,
+          "label": "29B. Department of Operational Support"
+        },
+        "29C": {
+          "amount": 52952100,
+          "pdfPage": 13,
+          "label": "29C. Office of Information and Communications Technology"
+        },
+        "29E": {
+          "amount": 75607800,
+          "pdfPage": 13,
+          "label": "29E. Administration, Geneva"
+        },
+        "29F": {
+          "amount": 19300300,
+          "pdfPage": 13,
+          "label": "29F. Administration, Vienna"
+        },
+        "29G": {
+          "amount": 16703600,
+          "pdfPage": 13,
+          "label": "29G. Administration, Nairobi"
+        },
+        "30": {
+          "amount": 18716000,
+          "pdfPage": 13,
+          "label": "30. Internal oversight"
+        },
+        "31": {
+          "amount": 7741800,
+          "pdfPage": 13,
+          "label": "31. Jointly financed administrative activities"
+        },
+        "32": {
+          "amount": 82106700,
+          "pdfPage": 13,
+          "label": "32. Special expenses"
+        },
+        "33": {
+          "amount": 84213400,
+          "pdfPage": 13,
+          "label": "33. Construction, alteration, improvement and major maintenance"
+        },
+        "34": {
+          "amount": 121398200,
+          "pdfPage": 13,
+          "label": "34. Safety and security"
+        },
+        "35": {
+          "amount": 15199400,
+          "pdfPage": 13,
+          "label": "35. Development Account"
+        },
+        "36": {
+          "amount": 269359100,
+          "pdfPage": 14,
+          "label": "36. Staff assessment"
+        }
+      }
+    },
+    "2022": {
+      "symbol": "A/78/6 (Introduction)",
+      "table": "Table 2",
+      "column": "2022 expenditure",
+      "docxTable": 4,
+      "sections": {
+        "1": {
+          "amount": 78488400,
+          "pdfPage": 13,
+          "label": "1. Overall policymaking, direction and coordination"
+        },
+        "2": {
+          "amount": 318112400,
+          "pdfPage": 13,
+          "label": "2. General Assembly and Economic and Social Council affairs and conference management"
+        },
+        "3": {
+          "amount": 791810000,
+          "pdfPage": 13,
+          "label": "3. Political affairs"
+        },
+        "4": {
+          "amount": 13883600,
+          "pdfPage": 13,
+          "label": "4. Disarmament"
+        },
+        "5": {
+          "amount": 54000200,
+          "pdfPage": 13,
+          "label": "5. Peacekeeping operations"
+        },
+        "6": {
+          "amount": 4328500,
+          "pdfPage": 13,
+          "label": "6. Peaceful uses of outer space"
+        },
+        "7": {
+          "amount": 27070600,
+          "pdfPage": 13,
+          "label": "7. International Court of Justice"
+        },
+        "8": {
+          "amount": 67766700,
+          "pdfPage": 13,
+          "label": "8. Legal affairs"
+        },
+        "9": {
+          "amount": 84606900,
+          "pdfPage": 13,
+          "label": "9. Economic and social affairs"
+        },
+        "10": {
+          "amount": 6882700,
+          "pdfPage": 13,
+          "label": "10. Least developed countries, landlocked developing countries and small island developing States"
+        },
+        "11": {
+          "amount": 7883500,
+          "pdfPage": 14,
+          "label": "11. United Nations system support for the African Union’s Agenda 2063: The Africa We Want"
+        },
+        "12": {
+          "amount": 73517500,
+          "pdfPage": 14,
+          "label": "12. Trade and development"
+        },
+        "13": {
+          "amount": 19073400,
+          "pdfPage": 14,
+          "label": "13. International Trade Centre"
+        },
+        "14": {
+          "amount": 21478600,
+          "pdfPage": 14,
+          "label": "14. Environment"
+        },
+        "15": {
+          "amount": 13313700,
+          "pdfPage": 14,
+          "label": "15. Human settlements"
+        },
+        "16": {
+          "amount": 22916100,
+          "pdfPage": 14,
+          "label": "16. International drug control, crime and terrorism prevention and criminal justice"
+        },
+        "17": {
+          "amount": 10011200,
+          "pdfPage": 14,
+          "label": "17. UN-Women"
+        },
+        "18": {
+          "amount": 80619300,
+          "pdfPage": 14,
+          "label": "18. Economic and social development in Africa"
+        },
+        "19": {
+          "amount": 52231900,
+          "pdfPage": 14,
+          "label": "19. Economic and social development in Asia and the Pacific"
+        },
+        "20": {
+          "amount": 36273900,
+          "pdfPage": 14,
+          "label": "20. Economic development in Europe"
+        },
+        "21": {
+          "amount": 58024400,
+          "pdfPage": 14,
+          "label": "21. Economic and social development in Latin America and the Caribbean"
+        },
+        "22": {
+          "amount": 46277300,
+          "pdfPage": 14,
+          "label": "22. Economic and social development in Western Asia"
+        },
+        "23": {
+          "amount": 38826200,
+          "pdfPage": 14,
+          "label": "23. Regular programme of technical cooperation"
+        },
+        "24": {
+          "amount": 142086800,
+          "pdfPage": 14,
+          "label": "24. Human rights"
+        },
+        "25": {
+          "amount": 42211000,
+          "pdfPage": 14,
+          "label": "25. International protection, durable solutions and assistance to refugees"
+        },
+        "26": {
+          "amount": 34545800,
+          "pdfPage": 14,
+          "label": "26. Palestine refugees"
+        },
+        "27": {
+          "amount": 19913100,
+          "pdfPage": 14,
+          "label": "27. Humanitarian assistance"
+        },
+        "28": {
+          "amount": 98176200,
+          "pdfPage": 14,
+          "label": "28. Global communications"
+        },
+        "29A": {
+          "amount": 58557800,
+          "pdfPage": 15,
+          "label": "29A. Department of Management Strategy, Policy and Compliance"
+        },
+        "29B": {
+          "amount": 90739800,
+          "pdfPage": 15,
+          "label": "29B. Department of Operational Support"
+        },
+        "29C": {
+          "amount": 51724000,
+          "pdfPage": 15,
+          "label": "29C. Office of Information and Communications Technology"
+        },
+        "29D": {
+          "amount": 18354700,
+          "pdfPage": 15,
+          "label": "29D. Administration, Nairobia"
+        },
+        "29E": {
+          "amount": 77897500,
+          "pdfPage": 15,
+          "label": "29E. Administration, Geneva"
+        },
+        "29F": {
+          "amount": 21353800,
+          "pdfPage": 15,
+          "label": "29F. Administration, Vienna"
+        },
+        "30": {
+          "amount": 20876900,
+          "pdfPage": 15,
+          "label": "30. Internal oversight"
+        },
+        "31": {
+          "amount": 7957500,
+          "pdfPage": 15,
+          "label": "31. Jointly financed administrative activities"
+        },
+        "32": {
+          "amount": 82649800,
+          "pdfPage": 15,
+          "label": "32. Special expenses"
+        },
+        "33": {
+          "amount": 112760500,
+          "pdfPage": 15,
+          "label": "33. Construction, alteration, improvement and major maintenance"
+        },
+        "34": {
+          "amount": 127931100,
+          "pdfPage": 15,
+          "label": "34. Safety and security"
+        },
+        "35": {
+          "amount": 16199400,
+          "pdfPage": 15,
+          "label": "35. Development Account"
+        },
+        "36": {
+          "amount": 284937000,
+          "pdfPage": 16,
+          "label": "36. Staff assessment"
+        }
+      }
+    },
+    "2023": {
+      "symbol": "A/79/6 (Introduction)",
+      "table": "Table 2",
+      "column": "2023 expenditure",
+      "docxTable": 4,
+      "sections": {
+        "1": {
+          "amount": 84005600,
+          "pdfPage": 11,
+          "label": "1. Overall policymaking, direction and coordination"
+        },
+        "2": {
+          "amount": 328903200,
+          "pdfPage": 11,
+          "label": "2. General Assembly and Economic and Social Council affairs and conference management"
+        },
+        "3": {
+          "amount": 822577800,
+          "pdfPage": 11,
+          "label": "3. Political affairs"
+        },
+        "4": {
+          "amount": 13455400,
+          "pdfPage": 11,
+          "label": "4. Disarmament"
+        },
+        "5": {
+          "amount": 56231900,
+          "pdfPage": 11,
+          "label": "5. Peacekeeping operations"
+        },
+        "6": {
+          "amount": 4277000,
+          "pdfPage": 11,
+          "label": "6. Peaceful uses of outer space"
+        },
+        "7": {
+          "amount": 28393200,
+          "pdfPage": 11,
+          "label": "7. International Court of Justice"
+        },
+        "8": {
+          "amount": 67279000,
+          "pdfPage": 11,
+          "label": "8. Legal affairs"
+        },
+        "9": {
+          "amount": 88400900,
+          "pdfPage": 11,
+          "label": "9. Economic and social affairs"
+        },
+        "10": {
+          "amount": 7654200,
+          "pdfPage": 11,
+          "label": "10. Least developed countries, landlocked developing countries and small island developing States"
+        },
+        "11": {
+          "amount": 8694000,
+          "pdfPage": 11,
+          "label": "11. United Nations system support for the African Union’s Agenda 2063: The Africa We Want"
+        },
+        "12": {
+          "amount": 78378600,
+          "pdfPage": 11,
+          "label": "12. Trade and development"
+        },
+        "13": {
+          "amount": 20179000,
+          "pdfPage": 11,
+          "label": "13. International Trade Centre"
+        },
+        "14": {
+          "amount": 20859700,
+          "pdfPage": 12,
+          "label": "14. Environment"
+        },
+        "15": {
+          "amount": 12365500,
+          "pdfPage": 12,
+          "label": "15. Human settlements"
+        },
+        "16": {
+          "amount": 22619600,
+          "pdfPage": 12,
+          "label": "16. International drug control, crime and terrorism prevention and criminal justice"
+        },
+        "17": {
+          "amount": 10473700,
+          "pdfPage": 12,
+          "label": "17. UN-Women"
+        },
+        "18": {
+          "amount": 89670200,
+          "pdfPage": 12,
+          "label": "18. Economic and social development in Africa"
+        },
+        "19": {
+          "amount": 53542700,
+          "pdfPage": 12,
+          "label": "19. Economic and social development in Asia and the Pacific"
+        },
+        "20": {
+          "amount": 37804100,
+          "pdfPage": 12,
+          "label": "20. Economic development in Europe"
+        },
+        "21": {
+          "amount": 60664200,
+          "pdfPage": 12,
+          "label": "21. Economic and social development in Latin America and the Caribbean"
+        },
+        "22": {
+          "amount": 50535800,
+          "pdfPage": 12,
+          "label": "22. Economic and social development in Western Asia"
+        },
+        "23": {
+          "amount": 42884100,
+          "pdfPage": 12,
+          "label": "23. Regular programme of technical cooperation"
+        },
+        "24": {
+          "amount": 164716900,
+          "pdfPage": 12,
+          "label": "24. Human rights"
+        },
+        "25": {
+          "amount": 44664500,
+          "pdfPage": 12,
+          "label": "25. International protection, durable solutions and assistance to refugees"
+        },
+        "26": {
+          "amount": 37978500,
+          "pdfPage": 12,
+          "label": "26. Palestine refugees"
+        },
+        "27": {
+          "amount": 23314400,
+          "pdfPage": 12,
+          "label": "27. Humanitarian assistance"
+        },
+        "28": {
+          "amount": 105109100,
+          "pdfPage": 12,
+          "label": "28. Global communications"
+        },
+        "29A": {
+          "amount": 62288500,
+          "pdfPage": 12,
+          "label": "29A. Department of Management Strategy, Policy and Compliance"
+        },
+        "29B": {
+          "amount": 96696600,
+          "pdfPage": 12,
+          "label": "29B. Department of Operational Support"
+        },
+        "29C": {
+          "amount": 54305800,
+          "pdfPage": 13,
+          "label": "29C. Office of Information and Communications Technology"
+        },
+        "29D": {
+          "amount": 20324700,
+          "pdfPage": 13,
+          "label": "29D. Administration, Nairobia"
+        },
+        "29E": {
+          "amount": 79310000,
+          "pdfPage": 13,
+          "label": "29E. Administration, Geneva"
+        },
+        "29F": {
+          "amount": 20216000,
+          "pdfPage": 13,
+          "label": "29F. Administration, Vienna"
+        },
+        "30": {
+          "amount": 23397800,
+          "pdfPage": 13,
+          "label": "30. Internal oversight"
+        },
+        "31": {
+          "amount": 8500200,
+          "pdfPage": 13,
+          "label": "31. Jointly financed administrative activities"
+        },
+        "32": {
+          "amount": 84076300,
+          "pdfPage": 13,
+          "label": "32. Special expenses"
+        },
+        "33": {
+          "amount": 83406400,
+          "pdfPage": 13,
+          "label": "33. Construction, alteration, improvement and major maintenance"
+        },
+        "34": {
+          "amount": 130193400,
+          "pdfPage": 13,
+          "label": "34. Safety and security"
+        },
+        "35": {
+          "amount": 16491300,
+          "pdfPage": 13,
+          "label": "35. Development Account"
+        },
+        "36": {
+          "amount": 305372600,
+          "pdfPage": 13,
+          "label": "36. Staff assessment"
+        }
+      }
+    },
+    "2024": {
+      "symbol": "A/80/6 (Introduction)",
+      "table": "Table 2",
+      "column": "2024 expenditure",
+      "docxTable": 4,
+      "sections": {
+        "1": {
+          "amount": 87744900,
+          "pdfPage": 11,
+          "label": "1. Overall policymaking, direction and coordination"
+        },
+        "2": {
+          "amount": 325587700,
+          "pdfPage": 11,
+          "label": "2. General Assembly and Economic and Social Council affairs and conference management"
+        },
+        "3": {
+          "amount": 761369700,
+          "pdfPage": 11,
+          "label": "3. Political affairs"
+        },
+        "4": {
+          "amount": 14250500,
+          "pdfPage": 11,
+          "label": "4. Disarmament"
+        },
+        "5": {
+          "amount": 56208300,
+          "pdfPage": 11,
+          "label": "5. Peacekeeping operations"
+        },
+        "6": {
+          "amount": 4436200,
+          "pdfPage": 11,
+          "label": "6. Peaceful uses of outer space"
+        },
+        "7": {
+          "amount": 32032000,
+          "pdfPage": 11,
+          "label": "7. International Court of Justice"
+        },
+        "8": {
+          "amount": 63414600,
+          "pdfPage": 11,
+          "label": "8. Legal affairs"
+        },
+        "9": {
+          "amount": 88168500,
+          "pdfPage": 11,
+          "label": "9. Economic and social affairs"
+        },
+        "10": {
+          "amount": 7903400,
+          "pdfPage": 11,
+          "label": "10. Least developed countries, landlocked developing countries and small island developing States"
+        },
+        "11": {
+          "amount": 8572300,
+          "pdfPage": 11,
+          "label": "11. United Nations system support for the African Union’s Agenda 2063: The Africa We Want"
+        },
+        "12": {
+          "amount": 81847100,
+          "pdfPage": 11,
+          "label": "12. Trade and development"
+        },
+        "13": {
+          "amount": 21631700,
+          "pdfPage": 11,
+          "label": "13. International Trade Centre"
+        },
+        "14": {
+          "amount": 20465200,
+          "pdfPage": 12,
+          "label": "14. Environment"
+        },
+        "15": {
+          "amount": 11858100,
+          "pdfPage": 12,
+          "label": "15. Human settlements"
+        },
+        "16": {
+          "amount": 24201100,
+          "pdfPage": 12,
+          "label": "16. International drug control, crime and terrorism prevention and criminal justice"
+        },
+        "17": {
+          "amount": 10788000,
+          "pdfPage": 12,
+          "label": "17. UN-Women"
+        },
+        "18": {
+          "amount": 87120100,
+          "pdfPage": 12,
+          "label": "18. Economic and social development in Africa"
+        },
+        "19": {
+          "amount": 53097700,
+          "pdfPage": 12,
+          "label": "19. Economic and social development in Asia and the Pacific"
+        },
+        "20": {
+          "amount": 36843400,
+          "pdfPage": 12,
+          "label": "20. Economic development in Europe"
+        },
+        "21": {
+          "amount": 56916300,
+          "pdfPage": 12,
+          "label": "21. Economic and social development in Latin America and the Caribbean"
+        },
+        "22": {
+          "amount": 50756400,
+          "pdfPage": 12,
+          "label": "22. Economic and social development in Western Asia"
+        },
+        "23": {
+          "amount": 42303100,
+          "pdfPage": 12,
+          "label": "23. Regular programme of technical cooperation"
+        },
+        "24": {
+          "amount": 171575600,
+          "pdfPage": 12,
+          "label": "24. Human rights"
+        },
+        "25": {
+          "amount": 47140500,
+          "pdfPage": 12,
+          "label": "25. International protection, durable solutions and assistance to refugees"
+        },
+        "26": {
+          "amount": 71476500,
+          "pdfPage": 12,
+          "label": "26. Palestine refugees"
+        },
+        "27": {
+          "amount": 21721500,
+          "pdfPage": 12,
+          "label": "27. Humanitarian assistance"
+        },
+        "28": {
+          "amount": 102155700,
+          "pdfPage": 12,
+          "label": "28. Global communications"
+        },
+        "29A": {
+          "amount": 61480300,
+          "pdfPage": 12,
+          "label": "29A. Department of Management Strategy, Policy and Compliance"
+        },
+        "29B": {
+          "amount": 87652100,
+          "pdfPage": 12,
+          "label": "29B. Department of Operational Support"
+        },
+        "29C": {
+          "amount": 52868800,
+          "pdfPage": 13,
+          "label": "29C. Office of Information and Communications Technology"
+        },
+        "29D": {
+          "amount": 19100900,
+          "pdfPage": 13,
+          "label": "29D. Administration, Nairobi"
+        },
+        "29E": {
+          "amount": 80081800,
+          "pdfPage": 13,
+          "label": "29E. Administration, Geneva"
+        },
+        "29F": {
+          "amount": 19598300,
+          "pdfPage": 13,
+          "label": "29F. Administration, Vienna"
+        },
+        "30": {
+          "amount": 24303700,
+          "pdfPage": 13,
+          "label": "30. Internal oversight"
+        },
+        "31": {
+          "amount": 8611700,
+          "pdfPage": 13,
+          "label": "31. Jointly financed administrative activities"
+        },
+        "32": {
+          "amount": 92149400,
+          "pdfPage": 13,
+          "label": "32. Special expenses"
+        },
+        "33": {
+          "amount": 94932700,
+          "pdfPage": 13,
+          "label": "33. Construction, alteration, improvement and major maintenance"
+        },
+        "34": {
+          "amount": 137624200,
+          "pdfPage": 13,
+          "label": "34. Safety and security"
+        },
+        "35": {
+          "amount": 18502900,
+          "pdfPage": 13,
+          "label": "35. Development Account"
+        },
+        "36": {
+          "amount": 302705600,
+          "pdfPage": 13,
+          "label": "36. Staff assessment"
+        }
+      }
+    },
+    "2025": {
+      "symbol": "A/81/6 (Introduction)",
+      "table": "Table 2",
+      "column": "2025 expenditures",
+      "docxTable": 3,
+      "sections": {
+        "1": {
+          "amount": 141940000,
+          "pdfPage": 12,
+          "label": "1. Overall policymaking, direction and coordination"
+        },
+        "2": {
+          "amount": 321437400,
+          "pdfPage": 12,
+          "label": "2. General Assembly and Economic and Social Council affairs and conference management"
+        },
+        "3": {
+          "amount": 763466200,
+          "pdfPage": 12,
+          "label": "3. Political affairs (other)",
+          "note": "Printed in two rows: special political missions (632,445.3) and other (131,020.9)."
+        },
+        "4": {
+          "amount": 16112000,
+          "pdfPage": 12,
+          "label": "4. Disarmament"
+        },
+        "5": {
+          "amount": 66323500,
+          "pdfPage": 12,
+          "label": "5. Peacekeeping operations"
+        },
+        "6": {
+          "amount": 4804000,
+          "pdfPage": 12,
+          "label": "6. Peaceful uses of outer space"
+        },
+        "7": {
+          "amount": 33565600,
+          "pdfPage": 12,
+          "label": "7. International Court of Justice"
+        },
+        "8": {
+          "amount": 61711400,
+          "pdfPage": 12,
+          "label": "8. Legal affairs"
+        },
+        "9": {
+          "amount": 88610000,
+          "pdfPage": 12,
+          "label": "9. Economic and social affairs"
+        },
+        "10": {
+          "amount": 8007900,
+          "pdfPage": 12,
+          "label": "10. Least developed countries, landlocked developing countries and small island developing States"
+        },
+        "11": {
+          "amount": 8333500,
+          "pdfPage": 12,
+          "label": "11. United Nations system support for the African Union’s Agenda 2063: The Africa We Want"
+        },
+        "12": {
+          "amount": 83922900,
+          "pdfPage": 12,
+          "label": "12. Trade and development"
+        },
+        "13": {
+          "amount": 22500100,
+          "pdfPage": 12,
+          "label": "13. International Trade Centre"
+        },
+        "14": {
+          "amount": 22694900,
+          "pdfPage": 12,
+          "label": "14. Environment"
+        },
+        "15": {
+          "amount": 11776300,
+          "pdfPage": 12,
+          "label": "15. Human settlements"
+        },
+        "16": {
+          "amount": 23616000,
+          "pdfPage": 13,
+          "label": "16. International drug control, crime and terrorism prevention and criminal justice"
+        },
+        "17": {
+          "amount": 10751300,
+          "pdfPage": 13,
+          "label": "17. UN-Women"
+        },
+        "18": {
+          "amount": 84300700,
+          "pdfPage": 13,
+          "label": "18. Economic and social development in Africa"
+        },
+        "19": {
+          "amount": 54344800,
+          "pdfPage": 13,
+          "label": "19. Economic and social development in Asia and the Pacific"
+        },
+        "20": {
+          "amount": 37947700,
+          "pdfPage": 13,
+          "label": "20. Economic development in Europe"
+        },
+        "21": {
+          "amount": 54572100,
+          "pdfPage": 13,
+          "label": "21. Economic and social development in Latin America and the Caribbean"
+        },
+        "22": {
+          "amount": 43783700,
+          "pdfPage": 13,
+          "label": "22. Economic and social development in Western Asia"
+        },
+        "23": {
+          "amount": 44290500,
+          "pdfPage": 13,
+          "label": "23. Regular programme of technical cooperation"
+        },
+        "24": {
+          "amount": 201460300,
+          "pdfPage": 13,
+          "label": "24. Human rights"
+        },
+        "25": {
+          "amount": 50458000,
+          "pdfPage": 13,
+          "label": "25. International protection, durable solutions and assistance to refugees"
+        },
+        "26": {
+          "amount": 76447300,
+          "pdfPage": 13,
+          "label": "26. Palestine refugees"
+        },
+        "27": {
+          "amount": 18082100,
+          "pdfPage": 13,
+          "label": "27. Humanitarian assistance"
+        },
+        "28": {
+          "amount": 104930500,
+          "pdfPage": 13,
+          "label": "28. Global communications"
+        },
+        "29A": {
+          "amount": 61161200,
+          "pdfPage": 13,
+          "label": "29A. Department of Management Strategy, Policy and Compliance"
+        },
+        "29B": {
+          "amount": 89747000,
+          "pdfPage": 13,
+          "label": "29B. Department of Operational Support"
+        },
+        "29C": {
+          "amount": 45674800,
+          "pdfPage": 13,
+          "label": "29C. Office of Information and Communications Technology"
+        },
+        "29D": {
+          "amount": 21489100,
+          "pdfPage": 13,
+          "label": "29D. Administration, Nairobi"
+        },
+        "29E": {
+          "amount": 83034700,
+          "pdfPage": 13,
+          "label": "29E. Administration, Geneva"
+        },
+        "29F": {
+          "amount": 20205200,
+          "pdfPage": 14,
+          "label": "29F. Administration, Vienna"
+        },
+        "30": {
+          "amount": 24435200,
+          "pdfPage": 14,
+          "label": "30. Internal oversight"
+        },
+        "31": {
+          "amount": 8664400,
+          "pdfPage": 14,
+          "label": "31. Jointly financed administrative activities"
+        },
+        "32": {
+          "amount": 100125500,
+          "pdfPage": 14,
+          "label": "32. Special expenses"
+        },
+        "33": {
+          "amount": 65015500,
+          "pdfPage": 14,
+          "label": "33. Construction, alteration, improvement and major maintenance"
+        },
+        "34": {
+          "amount": 144817000,
+          "pdfPage": 14,
+          "label": "34. Safety and security"
+        },
+        "35": {
+          "amount": 19011900,
+          "pdfPage": 14,
+          "label": "35. Development Account"
+        },
+        "36": {
+          "amount": 341173200,
+          "pdfPage": 14,
+          "label": "36. Staff assessment"
+        }
+      }
+    }
+  }
+}

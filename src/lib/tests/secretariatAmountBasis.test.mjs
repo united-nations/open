@@ -35,6 +35,20 @@ test("amount basis: explicit field, legacy 2025 rule, unknown fails", () => {
     recordMeasure({ funding_source: "other_assessed", amountBasis: "guess" }),
   );
   assert.equal(
+    recordMeasure({
+      funding_source: "regular_budget",
+      amountBasis: "preliminary_expenditure",
+    }),
+    "preliminary expenditure",
+  );
+  const overview2025 = JSON.parse(
+    fs.readFileSync("public/data/secretariat-overview-2025.json"),
+  );
+  for (const record of overview2025.records.filter(
+    (r) => r.funding_source === "regular_budget",
+  ))
+    assert.equal(record.amountBasis, "preliminary_expenditure");
+  assert.equal(
     recordsMeasure([
       { year: 2025, funding_source: "other_assessed" },
       { year: 2025, funding_source: "extrabudgetary" },

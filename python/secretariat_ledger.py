@@ -42,6 +42,20 @@ CONVERTED_EXPENDITURE = {
 }
 # The 2021 ITC row is labelled an estimate by the input (its REFERENCE).
 ESTIMATE_REFERENCES = {"Financial Statement ITC (estimates)"}
+# 2025 regular-budget rows add up to less than the A/81/6 (Introduction)
+# section totals: a preliminary extract (DECISION S2 keeps the values).
+PRELIMINARY_REGULAR_BUDGET_YEARS = {2025}
+
+
+def unreconciled_sections() -> dict[tuple[int, str], dict]:
+    """Regular-budget sections whose rows do not add up to the printed
+    Introduction total (reviewed list; DECISION S2 keeps the values). Their rows
+    must not be labelled as the cited document's expenditure."""
+    reviewed = json.loads((Path(__file__).resolve().parents[1]
+                           / "data/secretariat-overview-reviewed-differences.json").read_text())
+    return {(r["year"], r["key"]): r for r in reviewed["differences"]
+            if r["check"] == "regular_budget_section" and r["status"] in {"decision_S2", "open"}
+            and r["year"] not in PRELIMINARY_REGULAR_BUDGET_YEARS}
 
 
 def read_json(path: str) -> dict:
@@ -80,6 +94,14 @@ def amount_basis(code: str, year: int, raw: dict) -> dict:
             raise ValueError(f"{code} {year}: voluntary row cites {reference}; add a reviewed basis")
         return {"amountBasis": "financial_statement_expenses", "basisSource": reference}
     if source == "Regular assessed":
+        if year in PRELIMINARY_REGULAR_BUDGET_YEARS:
+            return {"amountBasis": "preliminary_expenditure",
+                    "basisSource": f"{reference} (preliminary: the {year} rows add up to less than the printed section totals)"}
+        entry = UNRECONCILED.get((year, raw.get("SECTION_ID")))
+        if entry is not None and (not entry.get("entities") or raw["ENTITY"] in entry["entities"]):
+            return {"amountBasis": "unreconciled_expenditure",
+                    "basisSource": (f"{reference} (not equal: the section {raw['SECTION_ID']} rows add up to "
+                                    f"{entry['difference']:+,} US dollars against the printed section total)")}
         return {"amountBasis": "budget_document_expenditure", "basisSource": reference}
     if reference in MISSION | SUPPORT:
         return {"amountBasis": "performance_report_expenditure", "basisSource": reference}
@@ -88,6 +110,9 @@ def amount_basis(code: str, year: int, raw: dict) -> dict:
             return {"amountBasis": "approved_budget", "basisSource": reference}
         return {"amountBasis": "budget_document_expenditure", "basisSource": reference}
     raise ValueError(f"{code} {year}: no amount basis for {source} / {reference}")
+
+
+UNRECONCILED = unreconciled_sections()
 
 
 def financial_year(year: int, raw: dict) -> str:
@@ -122,6 +147,9 @@ def check_entity_spelling(code: str) -> None:
 
 def cell_basis(rows: list[dict]) -> dict:
     bases = {r["amountBasis"] for r in rows}
+    # A cell with some rows not equal to the cited document is not equal as a whole.
+    if bases == {"budget_document_expenditure", "unreconciled_expenditure"}:
+        bases = {"unreconciled_expenditure"}
     if len(bases) != 1:
         raise ValueError(f"Cell mixes amount bases: {sorted(bases)}")
     return {"amountBasis": bases.pop(),

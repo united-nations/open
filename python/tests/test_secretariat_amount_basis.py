@@ -69,5 +69,24 @@ class AmountBasisTest(unittest.TestCase):
                          {"amountBasis": "estimate", "basisSource": "a; b"})
 
 
+class OpenDecisionLabelTest(unittest.TestCase):
+    """Rows with an open decision do not claim to equal the cited document."""
+
+    def test_preliminary_and_unreconciled_labels(self):
+        import os
+        os.chdir(Path(__file__).resolve().parents[2])
+        records, _, _ = ledger.resolve_records()
+        regular = [r for r in records if r["source_type"] == "Regular assessed"]
+        self.assertTrue(all(r["amountBasis"] == "preliminary_expenditure" for r in regular if r["year"] == 2025))
+        poe = [r for r in regular if r["year"] == 2019 and r["code"] == "POE-SOMALIA"]
+        self.assertEqual({r["amountBasis"] for r in poe}, {"unreconciled_expenditure"})
+        other_2019_s3 = [r for r in regular if r["year"] == 2019 and r["code"] != "POE-SOMALIA"
+                         and r["amountBasis"] == "unreconciled_expenditure"]
+        self.assertFalse(other_2019_s3)
+        self.assertTrue(any(r["amountBasis"] == "unreconciled_expenditure" for r in regular if r["year"] == 2020))
+        self.assertFalse([r for r in regular if r["year"] in (2021, 2022, 2023, 2024)
+                          and r["amountBasis"] != "budget_document_expenditure"])
+
+
 if __name__ == "__main__":
     unittest.main()

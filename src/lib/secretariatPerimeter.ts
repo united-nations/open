@@ -55,7 +55,7 @@ function isEarlierEdition(reference: string, year: number | undefined) {
 
 /**
  * True for an amount that the overview takes from a budget document in Swiss
- * francs, converted at the budget exchange rate: ITC's extrabudgetary amount
+ * francs, divided by the UN budget rate of the following year: ITC's extrabudgetary amount
  * from 2022 (python/secretariat_ledger.py labels it amountBasis
  * "converted_expenditure" with its source). Without a label, an ITC
  * extrabudgetary record that cites an earlier budget edition counts too.

@@ -305,6 +305,8 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         self.assertFalse(is_adjustment("The Pacific Community (SPC)"))
         self.assertEqual(canonical_counterparty("Foundation for the Global Compact /a"),
                          "Foundation for the Global Compact")
+        self.assertEqual(canonical_counterparty("Internal From/(To) Trust Fund for Special Projects (LJA)"),
+                         "Trust Fund for Special Projects (LJA)")
 
     def test_wrapped_and_joined_transfer_labels_restore_the_fund_title(self) -> None:
         names = {"DGA": "Trust Fund for Global and Regional Disarmament Activities",
@@ -324,6 +326,8 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         names = pd.Series(["Viet Nam", "Viet nam", "Viet Nam", "Japan"])
         self.assertEqual(merge_spelling_variants(names, pd.Series([1, 2, 3, 4])).tolist(),
                          ["Viet Nam", "Viet Nam", "Viet Nam", "Japan"])
+        names = pd.Series(["Côte D'Ivoire", "Cote D'Ivoire", "Côte D'Ivoire"])
+        self.assertEqual(set(merge_spelling_variants(names, pd.Series([1, 2, 3]))), {"Côte D'Ivoire"})
 
     def test_damaged_font_titles_have_reviewed_titles(self) -> None:
         self.assertIn("827 (1993)", REVIEWED_FUND_TITLES["IOA"])
@@ -344,7 +348,9 @@ class TrustFundFrontendExportTests(unittest.TestCase):
                 if voluntary and re.search(r"\([A-Z0-9]{3}\)$", name):
                     self.assertIn(name, legitimate_coded_donors, (year, name))
                 self.assertFalse(re.search(r"(?:\s/[a-z]|\s-|\bof|\bNorthern)$", name), (year, name))
-                key = re.sub(r"[^a-z0-9]+", "", name.casefold())
+                import unicodedata
+                key = re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().casefold())
+                self.assertFalse(name.casefold().startswith("internal from/(to)"), (year, name))
                 self.assertNotIn(key, keys, (year, name, keys.get(key)))
                 keys[key] = name
             for adjustment in payload["adjustments"]:
