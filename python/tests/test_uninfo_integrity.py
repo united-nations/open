@@ -27,8 +27,26 @@ def walk(nodes, parent=None):
 
 
 def source_metrics(item):
+    """Expected export of one source row; an absent metric is flagged, not zero (C-12)."""
     values = {metric['metricName']: metric['total'] for metric in item.get('metrics', [])}
-    return {key: round(values.get(label, 0), 2) for key, label in METRICS.items()}
+    result = {key: round(values[label], 2) if values.get(label) is not None else 0
+              for key, label in METRICS.items()}
+    missing = [key for key, label in METRICS.items() if values.get(label) is None]
+    if missing:
+        result['notReported'] = missing
+    return result
+
+
+def expected_totals(rows):
+    metrics = [source_metrics(row) for row in rows]
+    totals = {key: round(sum(m[key] for m in metrics), 2) for key in METRICS}
+    counts = {key: sum(key in m.get('notReported', []) for m in metrics) for key in METRICS}
+    counts = {key: count for key, count in counts.items() if count}
+    if counts:
+        totals['notReportedRows'] = counts
+        if none := [key for key, count in counts.items() if count == len(metrics)]:
+            totals['notReported'] = none
+    return totals
 
 
 class UninfoIntegrityTests(unittest.TestCase):
@@ -86,6 +104,14 @@ class UninfoIntegrityTests(unittest.TestCase):
                 data['global_sdgs'] = [node(1, spent=200)]
                 self.assertNotIn('unclassified', exporter.export_sdgs(data, index))
 
+    def test_missing_metric_is_flagged_not_reported_as_zero(self):
+        row = {'metrics': [{'metricName': METRICS['required'], 'total': 5},
+                           {'metricName': METRICS['available'], 'total': None}]}
+        self.assertEqual(exporter.extract_metrics(row),
+                         {'required': 5, 'available': 0, 'spent': 0, 'notReported': ['available', 'spent']})
+        self.assertNotIn('notReported', exporter.extract_metrics(
+            {'metrics': [{'metricName': label, 'total': 0} for label in METRICS.values()]}))
+
     def test_invalid_or_repeated_sdg_groups_fail_instead_of_losing_observations(self):
         for rows in [[node(1), node(1)], [node(None), node(None)], [node(18)]]:
             with self.subTest(rows=rows), self.assertRaises(ValueError):
@@ -105,14 +131,15 @@ class UninfoIntegrityTests(unittest.TestCase):
                 self.assertEqual({item['id'] for item, _ in actual}, set(expected))
                 for item, parent in actual:
                     self.assertEqual(parent, expected[item['id']].get('parentId'))
-                    self.assertEqual({key: item[key] for key in METRICS}, source_metrics(expected[item['id']]))
+                    self.assertEqual({key: item[key] for key in [*METRICS, 'notReported'] if key in item},
+                                     source_metrics(expected[item['id']]))
 
     def test_all_current_country_totals_include_every_source_sdg_group(self):
         raw = json.loads((ROOT / 'data/uninfo/raw/countries_sdgs.json').read_text())
         index = json.loads((ROOT / 'public/data/uninfo-countries-index.json').read_text())
         for iso, entry in index.items():
             rows = raw[entry['name']]['sdgs']
-            expected = {key: round(sum(source_metrics(row)[key] for row in rows), 2) for key in METRICS}
+            expected = expected_totals(rows)
             country = json.loads((ROOT / f'public/data/uninfo-countries/{iso}.json').read_text())
             with self.subTest(country=iso):
                 self.assertEqual(entry['totals'], expected)

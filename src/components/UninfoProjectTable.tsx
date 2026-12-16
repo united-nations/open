@@ -96,6 +96,7 @@ function ProjectCard({
                   required={project.required}
                   available={project.available}
                   spent={project.spent}
+                  notReported={project.notReported}
                   showLabels={false}
                 />
               </div>
@@ -109,6 +110,7 @@ function ProjectCard({
               required={project.required}
               available={project.available}
               spent={project.spent}
+              notReported={project.notReported}
               compact
             />
           </TooltipContent>

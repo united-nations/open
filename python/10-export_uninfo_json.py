@@ -15,13 +15,29 @@ def get_iso3(country: str) -> str | None:
     result = cc.convert(country, to="ISO3", not_found=None)
     return result[0] if isinstance(result, list) else result
 
+METRIC_NAMES = {"required": "Total Required Resources", "available": "Total Available Resources",
+                "spent": "Total Expenditure"}
+
+
 def extract_metrics(item: dict) -> dict:
+    """Reported metrics; a metric the source omits is listed in notReported.
+
+    The numeric fields keep their shape (0 when not reported) so sums stay
+    defined, but a reader must not show 0 for a metric in notReported:
+    missing is unknown, not zero (review C-12).
+    """
     metrics = {m["metricName"]: m["total"] for m in item.get("metrics", [])}
-    return {
-        "required": round(metrics.get("Total Required Resources", 0), 2),
-        "available": round(metrics.get("Total Available Resources", 0), 2),
-        "spent": round(metrics.get("Total Expenditure", 0), 2),
-    }
+    result = {key: round(metrics.get(name) or 0, 2) for key, name in METRIC_NAMES.items()}
+    missing = [key for key, name in METRIC_NAMES.items() if metrics.get(name) is None]
+    if missing:
+        result["notReported"] = missing
+    return result
+
+
+def not_reported_counts(rows) -> dict[str, int]:
+    """How many summed rows did not report each metric (for partial totals)."""
+    counts = {key: sum(key in row.get("notReported", []) for row in rows) for key in METRIC_NAMES}
+    return {key: count for key, count in counts.items() if count}
 
 def build_sdg_metrics(rows: list[dict]) -> dict[str, dict]:
     """Retain every reported SDG group, including the source's null-ID group."""
@@ -187,6 +203,12 @@ def export_per_country(data: dict) -> dict:
         sdgs = build_sdg_metrics(info.get("sdgs", []))
         totals = {key: round(sum(metrics[key] for metrics in sdgs.values()), 2)
                   for key in ("required", "available", "spent")}
+        if partial := not_reported_counts(sdgs.values()):
+            # Partial totals: the count of SDG rows without the metric. When
+            # no row reports it, the total itself is not reported.
+            totals["notReportedRows"] = partial
+            if none := [key for key, count in partial.items() if count == len(sdgs)]:
+                totals["notReported"] = none
         
         projects = projects_by_country.get(iso3, [])
         framework = frameworks_by_country.get(iso3)
@@ -207,7 +229,7 @@ def export_per_country(data: dict) -> dict:
             **scope,
             "workspace_id": ws_id,
             "name": country,
-            "totals": {k: round(v, 2) for k, v in totals.items()},
+            "totals": {k: v if isinstance(v, (dict, list)) else round(v, 2) for k, v in totals.items()},
             "sdgs": sdgs,
             "projects": projects,
         }

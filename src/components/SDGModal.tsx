@@ -283,6 +283,7 @@ export default function SDGModal({
                         required={uninfoData.totals.required}
                         available={uninfoData.totals.available}
                         spent={uninfoData.totals.spent}
+                        notReported={uninfoData.totals.notReported}
                       />
                     </div>
                   </div>
@@ -367,6 +368,7 @@ export default function SDGModal({
                                           required={metrics.required}
                                           available={metrics.available}
                                           spent={metrics.spent}
+                                          notReported={metrics.notReported}
                                           showLabels={false}
                                         />
                                       </div>
@@ -384,6 +386,7 @@ export default function SDGModal({
                                     required={metrics.required}
                                     available={metrics.available}
                                     spent={metrics.spent}
+                                    notReported={metrics.notReported}
                                     compact
                                   />
                                 </TooltipContent>

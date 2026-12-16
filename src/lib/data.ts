@@ -28,10 +28,14 @@ export function loadStaticData<T>(filename: string): Promise<T> {
 }
 
 // UNINFO Cooperation Framework types
+export type UninfoMetricKey = "required" | "available" | "spent";
+
 export interface UninfoMetrics {
   required: number;
   available: number;
   spent: number;
+  /** Metrics the source did not report; their 0 means unknown, not zero. */
+  notReported?: UninfoMetricKey[];
 }
 
 export interface UninfoProject {
@@ -48,6 +52,7 @@ export interface UninfoProject {
   required: number;
   available: number;
   spent: number;
+  notReported?: UninfoMetricKey[];
 }
 
 export interface UninfoScope {

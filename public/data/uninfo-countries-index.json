@@ -148,7 +148,10 @@
     "totals": {
       "required": 2189320162.99,
       "available": 1265974181.0,
-      "spent": 102830245.99
+      "spent": 102830245.99,
+      "notReportedRows": {
+        "spent": 2
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -275,7 +278,13 @@
     "totals": {
       "required": 620000,
       "available": 420000,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 2
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 3,
     "has_framework": true
@@ -313,7 +322,10 @@
     "totals": {
       "required": 147286478.99,
       "available": 125531617.99,
-      "spent": 104331400.01
+      "spent": 104331400.01,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 209,
     "has_framework": true
@@ -503,7 +515,14 @@
     "totals": {
       "required": 8670374.01,
       "available": 1387529.01,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "available": 3,
+        "spent": 14
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 0,
     "has_framework": true
@@ -541,7 +560,10 @@
     "totals": {
       "required": 30959454.99,
       "available": 23122378.99,
-      "spent": 20848764.99
+      "spent": 20848764.99,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 109,
     "has_framework": true
@@ -598,7 +620,10 @@
     "totals": {
       "required": 30044060.97,
       "available": 29476916.97,
-      "spent": 25892011.99
+      "spent": 25892011.99,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 93,
     "has_framework": true
@@ -617,7 +642,10 @@
     "totals": {
       "required": 13279693.01,
       "available": 11169511.0,
-      "spent": 9407710.0
+      "spent": 9407710.0,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 116,
     "has_framework": true
@@ -693,7 +721,10 @@
     "totals": {
       "required": 405528045.98,
       "available": 261986701.0,
-      "spent": 7315452.0
+      "spent": 7315452.0,
+      "notReportedRows": {
+        "spent": 11
+      }
     },
     "project_count": 255,
     "has_framework": true
@@ -712,7 +743,13 @@
     "totals": {
       "required": 117825028.99,
       "available": 69801655.01,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 16
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 85,
     "has_framework": true
@@ -731,7 +768,10 @@
     "totals": {
       "required": 351213274.02,
       "available": 208057685.0,
-      "spent": 89432170.0
+      "spent": 89432170.0,
+      "notReportedRows": {
+        "spent": 2
+      }
     },
     "project_count": 140,
     "has_framework": true
@@ -750,7 +790,10 @@
     "totals": {
       "required": 30566071.98,
       "available": 27536671.98,
-      "spent": 2927149.01
+      "spent": 2927149.01,
+      "notReportedRows": {
+        "spent": 5
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -807,7 +850,10 @@
     "totals": {
       "required": 466334939.99,
       "available": 160076643.0,
-      "spent": 343913
+      "spent": 343913,
+      "notReportedRows": {
+        "spent": 11
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -921,7 +967,13 @@
     "totals": {
       "required": 520941617.99,
       "available": 400668049.99,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 16
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 0,
     "has_framework": true
@@ -1016,7 +1068,10 @@
     "totals": {
       "required": 67843827.01,
       "available": 60856237.01,
-      "spent": 45605616.02
+      "spent": 45605616.02,
+      "notReportedRows": {
+        "spent": 2
+      }
     },
     "project_count": 69,
     "has_framework": true
@@ -1035,7 +1090,10 @@
     "totals": {
       "required": 46206359.0,
       "available": 28196292,
-      "spent": 15496905.01
+      "spent": 15496905.01,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 129,
     "has_framework": true
@@ -1168,7 +1226,10 @@
     "totals": {
       "required": 1412675745.13,
       "available": 927975797.4,
-      "spent": 268659984.49
+      "spent": 268659984.49,
+      "notReportedRows": {
+        "spent": 2
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -1244,7 +1305,10 @@
     "totals": {
       "required": 137549354.0,
       "available": 118218323.0,
-      "spent": 67131995.0
+      "spent": 67131995.0,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 150,
     "has_framework": true
@@ -1263,7 +1327,11 @@
     "totals": {
       "required": 1812711123.99,
       "available": 863295256.0,
-      "spent": 467966475.99
+      "spent": 467966475.99,
+      "notReportedRows": {
+        "available": 1,
+        "spent": 2
+      }
     },
     "project_count": 319,
     "has_framework": true
@@ -1301,7 +1369,10 @@
     "totals": {
       "required": 243220053.0,
       "available": 153164855.0,
-      "spent": 109369091.02
+      "spent": 109369091.02,
+      "notReportedRows": {
+        "spent": 2
+      }
     },
     "project_count": 264,
     "has_framework": true
@@ -1339,7 +1410,10 @@
     "totals": {
       "required": 28117822.0,
       "available": 17744597.0,
-      "spent": 13565983.01
+      "spent": 13565983.01,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 172,
     "has_framework": true
@@ -1434,7 +1508,10 @@
     "totals": {
       "required": 724178555.99,
       "available": 563447827.0,
-      "spent": 106551580.0
+      "spent": 106551580.0,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 274,
     "has_framework": true
@@ -1453,7 +1530,10 @@
     "totals": {
       "required": 613142229.99,
       "available": 359988805.99,
-      "spent": 12988018.0
+      "spent": 12988018.0,
+      "notReportedRows": {
+        "spent": 2
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -1548,7 +1628,11 @@
     "totals": {
       "required": 8390408.02,
       "available": 5445016.02,
-      "spent": 4499429.0
+      "spent": 4499429.0,
+      "notReportedRows": {
+        "available": 2,
+        "spent": 2
+      }
     },
     "project_count": 78,
     "has_framework": true
@@ -1567,7 +1651,13 @@
     "totals": {
       "required": 42321707.01,
       "available": 28525276.01,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 17
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 0,
     "has_framework": true
@@ -1662,7 +1752,10 @@
     "totals": {
       "required": 220057291.99,
       "available": 183224459.99,
-      "spent": 20281444.0
+      "spent": 20281444.0,
+      "notReportedRows": {
+        "spent": 3
+      }
     },
     "project_count": 258,
     "has_framework": true
@@ -1719,7 +1812,10 @@
     "totals": {
       "required": 71929853.98,
       "available": 69266481.0,
-      "spent": 35594430.99
+      "spent": 35594430.99,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -1738,7 +1834,10 @@
     "totals": {
       "required": 103174995.0,
       "available": 73246400.0,
-      "spent": 60443268.01
+      "spent": 60443268.01,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -1776,7 +1875,10 @@
     "totals": {
       "required": 34528500.01,
       "available": 8784500.01,
-      "spent": 84000
+      "spent": 84000,
+      "notReportedRows": {
+        "spent": 16
+      }
     },
     "project_count": 210,
     "has_framework": true
@@ -1814,7 +1916,13 @@
     "totals": {
       "required": 197553321.01,
       "available": 120978873.98,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 17
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 0,
     "has_framework": true
@@ -1852,7 +1960,11 @@
     "totals": {
       "required": 1010950685.01,
       "available": 506439660.02,
-      "spent": 289389867.01
+      "spent": 289389867.01,
+      "notReportedRows": {
+        "available": 1,
+        "spent": 2
+      }
     },
     "project_count": 202,
     "has_framework": true
@@ -1890,7 +2002,10 @@
     "totals": {
       "required": 62956801,
       "available": 3802885,
-      "spent": 1378947.01
+      "spent": 1378947.01,
+      "notReportedRows": {
+        "spent": 4
+      }
     },
     "project_count": 20,
     "has_framework": true
@@ -1909,7 +2024,13 @@
     "totals": {
       "required": 1499758505.99,
       "available": 357729973.02,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 15
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 0,
     "has_framework": true
@@ -1947,7 +2068,10 @@
     "totals": {
       "required": 74583111.0,
       "available": 53707733.99,
-      "spent": 32963590.99
+      "spent": 32963590.99,
+      "notReportedRows": {
+        "spent": 2
+      }
     },
     "project_count": 81,
     "has_framework": true
@@ -2080,7 +2204,10 @@
     "totals": {
       "required": 319975108.98,
       "available": 168201471.0,
-      "spent": 138003350.99
+      "spent": 138003350.99,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 190,
     "has_framework": true
@@ -2137,7 +2264,10 @@
     "totals": {
       "required": 1817839110.01,
       "available": 996522902.99,
-      "spent": 41820000
+      "spent": 41820000,
+      "notReportedRows": {
+        "spent": 16
+      }
     },
     "project_count": 0,
     "has_framework": true
@@ -2175,7 +2305,10 @@
     "totals": {
       "required": 5315884.01,
       "available": 5215884.01,
-      "spent": 1080487.99
+      "spent": 1080487.99,
+      "notReportedRows": {
+        "spent": 1
+      }
     },
     "project_count": 17,
     "has_framework": true
@@ -2352,7 +2485,13 @@
     "totals": {
       "required": 142687226.0,
       "available": 126565932.02,
-      "spent": 0
+      "spent": 0,
+      "notReportedRows": {
+        "spent": 17
+      },
+      "notReported": [
+        "spent"
+      ]
     },
     "project_count": 162,
     "has_framework": true
