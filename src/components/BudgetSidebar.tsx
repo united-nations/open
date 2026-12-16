@@ -16,13 +16,13 @@ import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FundingSourceLabel } from "@un-eosg/ui/components/funding-source-label";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Info } from "lucide-react";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import {
   FinancialPanelHeading,
   FinancialPanelBreakdownRow,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import type {
   BudgetFundingSource,
   BudgetData,
@@ -148,7 +148,11 @@ function BudgetHierarchy({
   scaleMaximum?: number;
   parentAmount?: number;
 }) {
+  // Two separate kinds of opening: the arrow opens the rows below a row in
+  // the hierarchy; the info icon opens a row's own funding and sources.
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [detailIds, setDetailIds] = useState<Set<string>>(() => new Set());
+  const idPrefix = useId();
   // One quantitative scale for the entire expanded subtree, so bar lengths
   // remain directly comparable across hierarchy levels.
   const commonMaximum =
@@ -164,14 +168,16 @@ function BudgetHierarchy({
         const descendants = childrenByParent[child.id] ?? [];
         const hasDescendants = descendants.length > 0;
         const isExpanded = expandedIds.has(child.id);
-        const toggleExpanded = () => {
-          setExpandedIds((current) => {
+        const detailsOpen = detailIds.has(child.id);
+        const toggle = (setter: typeof setExpandedIds) => () =>
+          setter((current) => {
             const next = new Set(current);
             if (next.has(child.id)) next.delete(child.id);
             else next.add(child.id);
             return next;
           });
-        };
+        const detailsId = `${idPrefix}-${child.id}-details`;
+        const childListId = `${idPrefix}-${child.id}-parts`;
         const fullName = child.entity?.name ?? child.label;
         const kindLabel = KIND_NAMES[child.kind] ?? child.kind;
         const badge =
@@ -215,8 +221,10 @@ function BudgetHierarchy({
             </span>
           </span>
         );
-        const details = (
-          <RowDetails depth={depth}>
+        // A parent's details sit below its "Funding and sources" line, one
+        // level in; a leaf's details sit right below the leaf.
+        const details = (detailsDepth: number) => (
+          <RowDetails depth={detailsDepth} id={detailsId}>
             <p className="text-gray-500">{kindLabel}</p>
             <p className="font-medium text-gray-900">{fullName}</p>
             <RowDetailsAmount label="Total" value={formatBudgetNode(child)} />
@@ -275,19 +283,54 @@ function BudgetHierarchy({
             bar={bar}
             tooltip={fullName}
             depth={depth}
-            expanded={isExpanded}
-            onToggle={toggleExpanded}
+            {...(hasDescendants
+              ? {
+                  toggleKind: "parts" as const,
+                  expanded: isExpanded,
+                  onToggle: toggle(setExpandedIds),
+                  controls: childListId,
+                }
+              : {
+                  toggleKind: "details" as const,
+                  expanded: detailsOpen,
+                  onToggle: toggle(setDetailIds),
+                  controls: detailsId,
+                })}
           >
-            {isExpanded && details}
-            {hasDescendants && isExpanded && (
-              <BudgetHierarchy
-                metric={metric}
-                nodes={descendants}
-                childrenByParent={childrenByParent}
-                depth={depth + 1}
-                scaleMaximum={commonMaximum}
-                parentAmount={child.amount}
-              />
+            {hasDescendants ? (
+              <div id={childListId} className="relative">
+                {/* A guide line from the open row down along its parts. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 bottom-1 w-px bg-gray-200"
+                  style={{ insetInlineStart: `${depth * 0.75 + 0.625}rem` }}
+                />
+                <div style={{ paddingInlineStart: `${(depth + 1) * 0.75}rem` }}>
+                  <button
+                    type="button"
+                    aria-expanded={detailsOpen}
+                    aria-controls={detailsOpen ? detailsId : undefined}
+                    onClick={toggle(setDetailIds)}
+                    className="group flex min-h-8 items-center gap-2 rounded-sm px-1 py-0.5 text-start text-xs text-gray-600 hover:bg-muted hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue sm:gap-3"
+                  >
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-un-blue/10 text-un-blue group-hover:bg-un-blue group-hover:text-un-white">
+                      <Info aria-hidden="true" className="size-3.5" />
+                    </span>
+                    Funding and sources
+                  </button>
+                </div>
+                {detailsOpen && details(depth + 1)}
+                <BudgetHierarchy
+                  metric={metric}
+                  nodes={descendants}
+                  childrenByParent={childrenByParent}
+                  depth={depth + 1}
+                  scaleMaximum={commonMaximum}
+                  parentAmount={child.amount}
+                />
+              </div>
+            ) : (
+              detailsOpen && details(depth)
             )}
           </FinancialBreakdownRow>
         );
@@ -758,7 +801,10 @@ function BudgetDetailSidebar({
               <FinancialPanelHeading subheading className="mb-3">
                 {breakdownHeading}
               </FinancialPanelHeading>
-              <ExpandHint detail="its funding, sources and parts" />
+              <ExpandHint
+                detail="its parts"
+                infoDetail="its funding and sources"
+              />
               {childNodes.length > 0 && (
                 <>
                   <div className="mt-4">

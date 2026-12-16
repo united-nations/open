@@ -678,6 +678,11 @@ export interface BudgetNode {
   kind: BudgetNodeKind;
   code: string | null;
   label: string;
+  /**
+   * Position among its siblings in the source fascicle (programme budget
+   * rows below a budget unit only), e.g. A, B, C Programme of work, D.
+   */
+  order?: number;
   /** USD amount, including budget-rate equivalents of any CHF source amounts. */
   amount: number;
   chf?: BudgetChfConversion;
