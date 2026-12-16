@@ -36,3 +36,17 @@ test("every account of every peacekeeping file: items add up to their class", ()
       peacekeepingAccountItems(data, account, COST_CLASS_LABELS);
   }
 });
+
+test("stage source: 2026/27 approved cites A/C.5/80/20", async () => {
+  const { peacekeepingSourceSymbols } = await moduleAt(
+    "src/lib/peacekeepingBudgetRows.ts",
+  );
+  const data = JSON.parse(
+    fs.readFileSync("public/data/budget-pko-approved-2026.json", "utf8"),
+  );
+  assert.ok(peacekeepingSourceSymbols(data).includes("A/C.5/80/20"));
+  const older = JSON.parse(
+    fs.readFileSync("public/data/budget-pko-approved-2024.json", "utf8"),
+  );
+  assert.ok(!peacekeepingSourceSymbols(older).includes("A/C.5/80/20"));
+});

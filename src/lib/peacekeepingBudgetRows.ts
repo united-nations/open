@@ -103,3 +103,13 @@ export function peacekeepingAccountItems(
   }
   return out;
 }
+
+/** Document symbols that the figures of one peacekeeping file cite. */
+export function peacekeepingSourceSymbols(data: BudgetData): string[] {
+  const { missions, accounts } = peacekeepingBudgetRowNodes(data);
+  const symbols = [
+    ...missions.map((node) => node.source?.symbol),
+    ...accounts.map((account) => account.source.symbol),
+  ].filter((symbol): symbol is string => Boolean(symbol));
+  return [...new Set(symbols)].sort();
+}

@@ -5,6 +5,7 @@ import {
   peacekeepingBudgetRowNodes,
   peacekeepingMetricLabel,
   peacekeepingMissionCode,
+  peacekeepingSourceSymbols,
   resolvePeacekeepingLocation as resolveLocation,
 } from "@/lib/peacekeepingBudgetRows";
 import { useMapSearch } from "@/components/MapSearch";
@@ -119,6 +120,14 @@ function proportionalAreaRadiusInput(amount: number) {
     DOLLARS_PER_RADIUS_PIXEL_SQUARED * MAX_MISSION_RADIUS_PX ** 2,
     MAX_MISSION_RADIUS_PX,
   );
+}
+
+/** "A/C.5/80/20", or "A/80/590 and 13 other documents". */
+function sourceList(symbols: string[]): string {
+  if (!symbols.length) throw new Error("Peacekeeping figures without a source");
+  return symbols.length <= 3
+    ? symbols.join(", ")
+    : `${symbols[0]} and ${symbols.length - 1} other documents`;
 }
 
 interface CostItem {
@@ -643,7 +652,7 @@ export function PeacekeepingBudgetView() {
                       value: "approved",
                       label: "Approved",
                       description:
-                        "Approved appropriations printed in the mission budget reports.",
+                        "Approved resources for the selected July–June financial year.",
                     },
                     {
                       value: "expenditure",
@@ -662,7 +671,9 @@ export function PeacekeepingBudgetView() {
                     label: missing ? `${option.label} · no data` : option.label,
                     description: missing
                       ? `No ${option.label} figures for ${cycleLabel(calendarYear)}.`
-                      : option.description,
+                      : current && displayedMetric === option.value
+                        ? `${option.description} Figures for ${current.meta.fiscalYear} from ${sourceList(peacekeepingSourceSymbols(current))}.`
+                        : option.description,
                   };
                 })}
               />
