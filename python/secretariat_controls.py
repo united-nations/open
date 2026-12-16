@@ -82,6 +82,15 @@ def regular_budget_section_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     return out
 
 
+# Review F11: the printed RSCE peacekeeping expenditure is inclusive of the
+# share charged to the programme budget, section 3 (A/77/779, p. 71, note a;
+# A/78/726, p. 3, note b; A/79/788, p. 53, note a). The overview keeps that
+# share as the RSCE regular-budget row and removes it from the peacekeeping row
+# (data/secretariat-expenses-reviewed-corrections.csv), so it is counted once.
+RSCE_PROGRAMME_BUDGET_SHARE = {2019: 595_500, 2020: 1_424_400, 2021: 1_412_400, 2022: 1_820_200,
+                               2023: 2_141_100, 2024: 2_128_800, 2025: 2_298_800}
+
+
 def peacekeeping_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     from utils import normalize_entity
     controls = {c["year"]: c for c in json.loads(PKO_CONTROLS.read_text())["years"]}
@@ -100,6 +109,12 @@ def peacekeeping_differences(frame: pd.DataFrame) -> dict[tuple, int]:
         reported = missions.groupby(missions.ENTITY.map(normalize_entity)).AMOUNT.sum().to_dict()
         reported = {("UNLB" if code == "UNGSC Brindisi" else code): amount for code, amount in reported.items()}
         reported["SUPPORT_ACCOUNT"] = support.AMOUNT.sum()
+        share = RSCE_PROGRAMME_BUDGET_SHARE[int(year)]
+        budget_share = frame[(frame.YEAR == year) & (frame.SOURCE_TYPE == "Regular assessed")
+                             & (frame.ENTITY.map(normalize_entity) == "RSCE")].AMOUNT.sum()
+        if abs(budget_share - share) > 1:
+            raise ValueError(f"{year}: RSCE regular-budget rows {budget_share:,}, printed share {share:,}")
+        reported["RSCE"] = reported.get("RSCE", 0) + share
         for code in sorted(set(printed) | set(reported)):
             difference = reported.get(code, 0) - printed.get(code, 0)
             if abs(difference) > 1:
