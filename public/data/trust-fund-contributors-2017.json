@@ -38942,7 +38942,7 @@
       ]
     },
     {
-      "name": "Turkey",
+      "name": "Türkiye",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -43056,7 +43056,7 @@
       ]
     },
     {
-      "name": "International Road Transport Union",
+      "name": "International Road Transport Union - IRU",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -48265,7 +48265,7 @@
       ]
     },
     {
-      "name": "Democratic Republic of Congo",
+      "name": "Democratic Republic of the Congo",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -50003,7 +50003,7 @@
       ]
     },
     {
-      "name": "Czech Republic",
+      "name": "Czechia",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -57373,7 +57373,7 @@
       ]
     },
     {
-      "name": "Organization For Economic Cooperation and Development -OECD",
+      "name": "Organization for Economic Cooperation and Development",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -64421,7 +64421,7 @@
       ]
     },
     {
-      "name": "UPS Foundation",
+      "name": "The UPS Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -65169,7 +65169,7 @@
       ]
     },
     {
-      "name": "Asian Development Bank",
+      "name": "Asian Development Bank - ADB",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -68976,7 +68976,7 @@
       ]
     },
     {
-      "name": "Organisation Internationale De La Francophonie",
+      "name": "Organisation Internationale de la Francophonie - OIF",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -69922,7 +69922,7 @@
       ]
     },
     {
-      "name": "Common Market for Eastern and Southern Africa- COMESA",
+      "name": "Common Market for Eastern and Southern Africa - COMESA",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -70010,7 +70010,7 @@
       ]
     },
     {
-      "name": "Save The Children",
+      "name": "Save the Children",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -77292,7 +77292,7 @@
       ]
     },
     {
-      "name": "Organization of Islamic Conference",
+      "name": "Organization Of Islamic Conference",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -78986,6 +78986,94 @@
       ]
     },
     {
+      "name": "Autonomous Port of Conakry - Guinea",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 25000,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "The Autonomous Port of Conakry Guinea",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 25000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 25000,
+      "positive_amount_usd": 25000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "The Autonomous Port of Conakry Guinea"
+      ],
+      "destinations": [
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 25000,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "The Autonomous Port of Conakry Guinea",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 260,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 25000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 25000,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "The Autonomous Port of Conakry Guinea",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 25000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Facebook",
       "flows": [
         {
@@ -79414,94 +79502,6 @@
               "columnHeader": "Total",
               "tableTitle": "Schedule 1.32.1 — Voluntary contributions",
               "pdfPage": 99,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "The Autonomous Port of Conakry Guinea",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 25000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "The Autonomous Port of Conakry Guinea",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 260,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 25000,
-      "positive_amount_usd": 25000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "The Autonomous Port of Conakry Guinea"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 25000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "The Autonomous Port of Conakry Guinea",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 260,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 25000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 25000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "The Autonomous Port of Conakry Guinea",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 260,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
@@ -80460,7 +80460,7 @@
       ]
     },
     {
-      "name": "Cote d'Ivoire",
+      "name": "Côte d'Ivoire",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -83232,7 +83232,7 @@
       ]
     },
     {
-      "name": "Organization for Security and Cooperation In Europe - OSCE",
+      "name": "Organization for Security and Co-operation in Europe - OSCE",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -84156,7 +84156,7 @@
       ]
     },
     {
-      "name": "UN Non-Government Liaison Service NGLS",
+      "name": "UN Non Government Liaison Service NGLS",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -86114,7 +86114,7 @@
       ]
     },
     {
-      "name": "The Children's Investment Fund Foundation",
+      "name": "Children's Investment Fund Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -87500,7 +87500,7 @@
       ]
     },
     {
-      "name": "The former Yugoslav Republic of Macedonia",
+      "name": "North Macedonia",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -87676,7 +87676,7 @@
       ]
     },
     {
-      "name": "Prince Sultan Bin Abdulaziz International Prize For Water - PSIPW",
+      "name": "Prince Sultan Bin Abdulaziz International Prize For Water",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -87764,7 +87764,7 @@
       ]
     },
     {
-      "name": "Timor - Leste",
+      "name": "Timor-Leste",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -89327,7 +89327,7 @@
       ]
     },
     {
-      "name": "International Trade Center",
+      "name": "International Trade Center - ITC",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -90928,7 +90928,7 @@
       ]
     },
     {
-      "name": "Lao People’s Democratic Republic",
+      "name": "Lao People's Democratic Republic",
       "flows": [
         {
           "type": "voluntary_contribution",

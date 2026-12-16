@@ -50824,7 +50824,7 @@
       ]
     },
     {
-      "name": "Turkey",
+      "name": "Türkiye",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -54828,7 +54828,7 @@
       ]
     },
     {
-      "name": "Czech Republic",
+      "name": "Czechia",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -60570,7 +60570,7 @@
       ]
     },
     {
-      "name": "The Body Shop International Ltd.",
+      "name": "The Body Shop International Ltd",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -67211,7 +67211,7 @@
       ]
     },
     {
-      "name": "International Islamic Trade Finance Corporation - ITFC",
+      "name": "International Islamic Trade Finance Corporation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -80081,6 +80081,293 @@
       ]
     },
     {
+      "name": "Organisation Internationale de la Francophonie - OIF",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 73948,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "AHA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
+              "pdfPage": 287,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 7132,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "DAA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.8.1 — Voluntary contributions",
+              "pdfPage": 32,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 3557,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "HCA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
+              "pdfPage": 312,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 9553,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "VPU — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.16.1 — Voluntary contributions",
+              "pdfPage": 331,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 53706,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 73948,
+      "positive_amount_usd": 73948,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Organisation Internationale De La Francophonie",
+        "Organisation Internationale De La Francophonie - OIF"
+      ],
+      "destinations": [
+        {
+          "fund_code": "VPU",
+          "fund_name": "Voluntary Fund for Participation in the Universal Periodic Review",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 53706,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                  "label": "VPU — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale De La Francophonie - OIF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.16.1 — Voluntary contributions",
+                  "pdfPage": 331,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 53706,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 53706,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "VPU — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.16.1 — Voluntary contributions",
+              "pdfPage": 331,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 53706,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 9553,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                  "label": "HCA — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale De La Francophonie - OIF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
+                  "pdfPage": 312,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 9553,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 9553,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "HCA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
+              "pdfPage": 312,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 9553,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "AHA",
+          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 7132,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                  "label": "AHA — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale De La Francophonie",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
+                  "pdfPage": 287,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 7132,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 7132,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "AHA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
+              "pdfPage": 287,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 7132,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DAA",
+          "fund_name": "United Nations Regional Centre for Peace and Disarmament in Africa",
+          "entity_code": "ODA",
+          "entity_name": "Office for Disarmament Affairs",
+          "entity_id": "trust-fund-entity:ODA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 3557,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                  "label": "DAA — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale De La Francophonie",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.8.1 — Voluntary contributions",
+                  "pdfPage": 32,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 3557,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 3557,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+              "label": "DAA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale De La Francophonie",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.8.1 — Voluntary contributions",
+              "pdfPage": 32,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 3557,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "United States Fund for UNICEF",
       "flows": [
         {
@@ -80411,161 +80698,7 @@
       ]
     },
     {
-      "name": "Organisation Internationale De La Francophonie - OIF",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 63259,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-              "pdfPage": 312,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 9553,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "VPU — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.16.1 — Voluntary contributions",
-              "pdfPage": 331,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 53706,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 63259,
-      "positive_amount_usd": 63259,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Organisation Internationale De La Francophonie - OIF"
-      ],
-      "destinations": [
-        {
-          "fund_code": "VPU",
-          "fund_name": "Voluntary Fund for Participation in the Universal Periodic Review",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 53706,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                  "label": "VPU — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale De La Francophonie - OIF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.16.1 — Voluntary contributions",
-                  "pdfPage": 331,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 53706,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 53706,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "VPU — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.16.1 — Voluntary contributions",
-              "pdfPage": 331,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 53706,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 9553,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                  "label": "HCA — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale De La Francophonie - OIF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-                  "pdfPage": 312,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 9553,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 9553,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-              "pdfPage": 312,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 9553,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Cote d'Ivoire",
+      "name": "Côte d'Ivoire",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -83337,7 +83470,7 @@
       ]
     },
     {
-      "name": "Grameenphone Ltd.",
+      "name": "Grameenphone Ltd",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -88155,7 +88288,7 @@
       ]
     },
     {
-      "name": "The Citi Foundation",
+      "name": "Citi Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -92943,160 +93076,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 11313,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Organisation Internationale De La Francophonie",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 10689,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "AHA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-              "pdfPage": 287,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 7132,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "DAA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.8.1 — Voluntary contributions",
-              "pdfPage": 32,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 3557,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 10689,
-      "positive_amount_usd": 10689,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Organisation Internationale De La Francophonie"
-      ],
-      "destinations": [
-        {
-          "fund_code": "AHA",
-          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 7132,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                  "label": "AHA — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale De La Francophonie",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-                  "pdfPage": 287,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 7132,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 7132,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "AHA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-              "pdfPage": 287,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 7132,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DAA",
-          "fund_name": "United Nations Regional Centre for Peace and Disarmament in Africa",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 3557,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                  "label": "DAA — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale De La Francophonie",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.8.1 — Voluntary contributions",
-                  "pdfPage": 32,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 3557,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 3557,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "DAA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale De La Francophonie",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.8.1 — Voluntary contributions",
-              "pdfPage": 32,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 3557,
                 "currency": "USD"
               }
             }
@@ -99397,7 +99376,7 @@
       ]
     },
     {
-      "name": "The Health Insurance Review and Assessment Service - HIRA",
+      "name": "Health Insurance Review and Assessment Service - HIRA",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -99485,7 +99464,7 @@
       ]
     },
     {
-      "name": "World Tourism Cities Federation - WTCF",
+      "name": "World Tourism Cities Federation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -100255,7 +100234,7 @@
       ]
     },
     {
-      "name": "Susan Thompson Buffett Foundation",
+      "name": "The Susan Thompson Buffett Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -103313,7 +103292,7 @@
       ]
     },
     {
-      "name": "Fondation Prince Albert Ii De Monaco",
+      "name": "Fondation Prince Albert II de Monaco",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -107731,7 +107710,7 @@
       ]
     },
     {
-      "name": "University of Lausanne - EPFL",
+      "name": "University of Lausanne",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -107907,7 +107886,7 @@
       ]
     },
     {
-      "name": "Arab Bank for Economic Development in Africa",
+      "name": "Arab Bank for Economic Development in Africa - BADEA",
       "flows": [
         {
           "type": "voluntary_contribution",

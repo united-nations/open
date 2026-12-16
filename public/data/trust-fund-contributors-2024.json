@@ -42531,7 +42531,7 @@
       ]
     },
     {
-      "name": "United Nations Development Programme - UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -45595,7 +45595,7 @@
       ]
     },
     {
-      "name": "World Bank - WB",
+      "name": "World Bank",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -67991,7 +67991,7 @@
       ]
     },
     {
-      "name": "African Development Bank - AFDB",
+      "name": "African Development Bank",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -69179,7 +69179,7 @@
       ]
     },
     {
-      "name": "International Road Transport Union",
+      "name": "International Road Transport Union - IRU",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -77279,94 +77279,6 @@
       ]
     },
     {
-      "name": "Central Emergency Response Fund (CERF)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 800000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "MNA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Internal transfers",
-              "pdfPage": 330,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 800000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 800000,
-      "positive_amount_usd": 800000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Central Emergency Response Fund (CERF)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "MNA",
-          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
-          "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
-          "entity_id": "trust-fund-entity:UNMAS",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 800000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "MNA — Internal transfers",
-                  "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.12.1 — Internal transfers",
-                  "pdfPage": 330,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 800000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 800000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "MNA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Internal transfers",
-              "pdfPage": 330,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 800000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Hungary",
       "flows": [
         {
@@ -77785,6 +77697,953 @@
       ]
     },
     {
+      "name": "Czechia",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 769691,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 300,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 62735,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DGT — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.12.1 — Voluntary contributions",
+              "pdfPage": 45,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 32666,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DRA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 13187,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Czechia",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 404,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15565,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DXA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.8.1 — Voluntary contributions",
+              "pdfPage": 316,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 209118,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ECE — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
+              "pdfPage": 202,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 43145,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "GCU — Voluntary contributions",
+              "rowLabel": "Czechia",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.3.1 — Voluntary contributions",
+              "pdfPage": 350,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 118747,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "HCA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9 — Voluntary contributions",
+              "pdfPage": 320,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 195993,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "KRT — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.21.1 — Voluntary contributions",
+              "pdfPage": 232,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6383,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LRA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
+              "pdfPage": 243,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 48220,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "PIL — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 2.7.1 — Voluntary contributions",
+              "pdfPage": 162,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2146,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SIM — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 2.12.1 — Voluntary contributions",
+              "pdfPage": 176,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 4255,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SZA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
+              "pdfPage": 107,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15385,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TLA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 2.10.1 — Voluntary contributions",
+              "pdfPage": 170,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2146,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 769691,
+      "positive_amount_usd": 769691,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Czech Republic",
+        "Czechia"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DXA",
+          "fund_name": "Trust Fund for Disaster Reduction",
+          "entity_code": "UNDRR",
+          "entity_name": "United Nations Office for Disaster Risk Reduction",
+          "entity_id": "trust-fund-entity:UNDRR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 209118,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DXA — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.8.1 — Voluntary contributions",
+                  "pdfPage": 316,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 209118,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 209118,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DXA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.8.1 — Voluntary contributions",
+              "pdfPage": 316,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 209118,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 195993,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "HCA — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9 — Voluntary contributions",
+                  "pdfPage": 320,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 195993,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 195993,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "HCA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9 — Voluntary contributions",
+              "pdfPage": 320,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 195993,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "GCU",
+          "fund_name": "United Nations Trust Fund for Government Contributions to UNICS",
+          "entity_code": "DGC",
+          "entity_name": "Department of Global Communications",
+          "entity_id": "trust-fund-entity:DGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 118747,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "GCU — Voluntary contributions",
+                  "rowLabel": "Czechia",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 5.3.1 — Voluntary contributions",
+                  "pdfPage": 350,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 118747,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 118747,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "GCU — Voluntary contributions",
+              "rowLabel": "Czechia",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.3.1 — Voluntary contributions",
+              "pdfPage": 350,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 118747,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "CER",
+          "fund_name": "Central Emergency Response Fund",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 62735,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "CER — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+                  "pdfPage": 300,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 62735,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 62735,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 300,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 62735,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LRA",
+          "fund_name": "Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution",
+          "entity_code": "ECE",
+          "entity_name": "Economic Commission for Europe",
+          "entity_id": "trust-fund-entity:ECE",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 48220,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "LRA — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
+                  "pdfPage": 243,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 48220,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 48220,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LRA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
+              "pdfPage": 243,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 48220,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ECE",
+          "fund_name": "ECE Local Technical Co-operation Trust Funds",
+          "entity_code": "ECE",
+          "entity_name": "Economic Commission for Europe",
+          "entity_id": "trust-fund-entity:ECE",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 43145,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "ECE — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
+                  "pdfPage": 202,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 43145,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 43145,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ECE — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
+              "pdfPage": 202,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 43145,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DGT",
+          "fund_name": "Sub-account for Supporting the Implementation of the Arms Trade Treaty and Programme of Action",
+          "entity_code": "ODA",
+          "entity_name": "Office for Disarmament Affairs",
+          "entity_id": "trust-fund-entity:ODA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 32666,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DGT — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.12.1 — Voluntary contributions",
+                  "pdfPage": 45,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 32666,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 32666,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DGT — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.12.1 — Voluntary contributions",
+              "pdfPage": 45,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 32666,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Resident coordinator system",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 15565,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DSA — Voluntary contributions",
+                  "rowLabel": "Czechia",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+                  "pdfPage": 404,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 15565,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 15565,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Czechia",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 404,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15565,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SZA",
+          "fund_name": "Trust Fund in Support of Political Affairs",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 15385,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "SZA — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
+                  "pdfPage": 107,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 15385,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 15385,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SZA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
+              "pdfPage": 107,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15385,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DRA",
+          "fund_name": "United Nations Institute for Disarmament Research",
+          "entity_code": "UNIDIR",
+          "entity_name": "United Nations Institute for Disarmament Research",
+          "entity_id": "trust-fund-entity:UNIDIR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 13187,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DRA — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
+                  "pdfPage": 50,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 13187,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 13187,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DRA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 13187,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "KRT",
+          "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
+          "entity_code": "UNAKRT",
+          "entity_name": "UNAKRT",
+          "entity_id": "trust-fund-entity:UNAKRT",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 6383,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "KRT — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.21.1 — Voluntary contributions",
+                  "pdfPage": 232,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 6383,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 6383,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "KRT — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.21.1 — Voluntary contributions",
+              "pdfPage": 232,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6383,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SIM",
+          "fund_name": "Trust Fund in Support of the International Impartial and Independent Mechanism",
+          "entity_code": "IIIM",
+          "entity_name": "International, Impartial and Independent Mechanism to Assist in the Investigation and Prosecution of Persons Responsible for the Most Serious Crimes under International Law Committed in the Syrian Arab Republic since March 2011",
+          "entity_id": "trust-fund-entity:IIIM",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 4255,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "SIM — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 2.12.1 — Voluntary contributions",
+                  "pdfPage": 176,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 4255,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 4255,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SIM — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 2.12.1 — Voluntary contributions",
+              "pdfPage": 176,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 4255,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "PIL",
+          "fund_name": "Trust Fund for the Office of Legal Affairs to Support the Promotion of International Law",
+          "entity_code": "OLA",
+          "entity_name": "Office of Legal Affairs",
+          "entity_id": "trust-fund-entity:OLA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 2146,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "PIL — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 2.7.1 — Voluntary contributions",
+                  "pdfPage": 162,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 2146,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 2146,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "PIL — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 2.7.1 — Voluntary contributions",
+              "pdfPage": 162,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2146,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TLA",
+          "fund_name": "Trust Fund for the United Nations Programme of Assistance in the Teaching, Study, Dissemination and Wider Appreciation of International Law",
+          "entity_code": "OLA",
+          "entity_name": "Office of Legal Affairs",
+          "entity_id": "trust-fund-entity:OLA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 2146,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "TLA — Voluntary contributions",
+                  "rowLabel": "Czech Republic",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 2.10.1 — Voluntary contributions",
+                  "pdfPage": 170,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 2146,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 2146,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TLA — Voluntary contributions",
+              "rowLabel": "Czech Republic",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 2.10.1 — Voluntary contributions",
+              "pdfPage": 170,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2146,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "World Food Programme - WFP",
       "flows": [
         {
@@ -78195,6 +79054,161 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 18190,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 761733,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "Democratic Republic of the Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 289,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 32000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Democratic Republic of Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 729733,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 761733,
+      "positive_amount_usd": 761733,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Democratic Republic of Congo",
+        "Democratic Republic of the Congo"
+      ],
+      "destinations": [
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 729733,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Democratic Republic of Congo",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 268,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 729733,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 729733,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Democratic Republic of Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 729733,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "IDP",
+          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 32000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "IDP — Voluntary contributions",
+                  "rowLabel": "Democratic Republic of the Congo",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+                  "pdfPage": 289,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 32000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 32000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "Democratic Republic of the Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 289,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 32000,
                 "currency": "USD"
               }
             }
@@ -79524,94 +80538,6 @@
       ]
     },
     {
-      "name": "Democratic Republic of Congo",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 729733,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Democratic Republic of Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 729733,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 729733,
-      "positive_amount_usd": 729733,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Democratic Republic of Congo"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 729733,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Democratic Republic of Congo",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 268,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 729733,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 729733,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Democratic Republic of Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 729733,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Cyprus",
       "flows": [
         {
@@ -80558,6 +81484,161 @@
       ]
     },
     {
+      "name": "Central Emergency Response Fund (CER)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 720978,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "HCA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9 — Internal transfers",
+              "pdfPage": 321,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -79022,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "MNA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Internal transfers",
+              "pdfPage": 330,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 800000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 720978,
+      "positive_amount_usd": 800000,
+      "negative_amount_usd": -79022,
+      "reported_names": [
+        "From/(To) Central Emergency Response Fund (CER)",
+        "From/(To) Central Emergency Response Fund (CERF)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "MNA",
+          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
+          "entity_code": "UNMAS",
+          "entity_name": "UNMAS",
+          "entity_id": "trust-fund-entity:UNMAS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 800000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "MNA — Internal transfers",
+                  "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.12.1 — Internal transfers",
+                  "pdfPage": 330,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 800000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 800000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "MNA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Internal transfers",
+              "pdfPage": 330,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 800000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": -79022,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "HCA — Internal transfers",
+                  "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9 — Internal transfers",
+                  "pdfPage": 321,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -79022,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -79022,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "HCA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9 — Internal transfers",
+              "pdfPage": 321,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -79022,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "The Children's Investment Fund",
       "flows": [
         {
@@ -80800,820 +81881,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 8499,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Czech Republic",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 635379,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 300,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 62735,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DGT — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.12.1 — Voluntary contributions",
-              "pdfPage": 45,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 32666,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DRA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 13187,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DXA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.8.1 — Voluntary contributions",
-              "pdfPage": 316,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 209118,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ECE — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
-              "pdfPage": 202,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 43145,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9 — Voluntary contributions",
-              "pdfPage": 320,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 195993,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "KRT — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.21.1 — Voluntary contributions",
-              "pdfPage": 232,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6383,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LRA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
-              "pdfPage": 243,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 48220,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "PIL — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 2.7.1 — Voluntary contributions",
-              "pdfPage": 162,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2146,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SIM — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 2.12.1 — Voluntary contributions",
-              "pdfPage": 176,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4255,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 107,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15385,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TLA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 2.10.1 — Voluntary contributions",
-              "pdfPage": 170,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2146,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 635379,
-      "positive_amount_usd": 635379,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Czech Republic"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DXA",
-          "fund_name": "Trust Fund for Disaster Reduction",
-          "entity_code": "UNDRR",
-          "entity_name": "United Nations Office for Disaster Risk Reduction",
-          "entity_id": "trust-fund-entity:UNDRR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 209118,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DXA — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.8.1 — Voluntary contributions",
-                  "pdfPage": 316,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 209118,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 209118,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DXA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.8.1 — Voluntary contributions",
-              "pdfPage": 316,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 209118,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 195993,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "HCA — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9 — Voluntary contributions",
-                  "pdfPage": 320,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 195993,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 195993,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9 — Voluntary contributions",
-              "pdfPage": 320,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 195993,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CER",
-          "fund_name": "Central Emergency Response Fund",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 62735,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "CER — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-                  "pdfPage": 300,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 62735,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 62735,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 300,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 62735,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LRA",
-          "fund_name": "Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution",
-          "entity_code": "ECE",
-          "entity_name": "Economic Commission for Europe",
-          "entity_id": "trust-fund-entity:ECE",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 48220,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "LRA — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
-                  "pdfPage": 243,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 48220,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 48220,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LRA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
-              "pdfPage": 243,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 48220,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "ECE",
-          "fund_name": "ECE Local Technical Co-operation Trust Funds",
-          "entity_code": "ECE",
-          "entity_name": "Economic Commission for Europe",
-          "entity_id": "trust-fund-entity:ECE",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 43145,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "ECE — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
-                  "pdfPage": 202,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 43145,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 43145,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ECE — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
-              "pdfPage": 202,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 43145,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DGT",
-          "fund_name": "Sub-account for Supporting the Implementation of the Arms Trade Treaty and Programme of Action",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 32666,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DGT — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.12.1 — Voluntary contributions",
-                  "pdfPage": 45,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 32666,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 32666,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DGT — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.12.1 — Voluntary contributions",
-              "pdfPage": 45,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 32666,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SZA",
-          "fund_name": "Trust Fund in Support of Political Affairs",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 15385,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "SZA — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-                  "pdfPage": 107,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 15385,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 15385,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 107,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15385,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DRA",
-          "fund_name": "United Nations Institute for Disarmament Research",
-          "entity_code": "UNIDIR",
-          "entity_name": "United Nations Institute for Disarmament Research",
-          "entity_id": "trust-fund-entity:UNIDIR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 13187,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DRA — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
-                  "pdfPage": 50,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 13187,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 13187,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DRA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 13187,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "KRT",
-          "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
-          "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
-          "entity_id": "trust-fund-entity:UNAKRT",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 6383,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "KRT — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.21.1 — Voluntary contributions",
-                  "pdfPage": 232,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 6383,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 6383,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "KRT — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.21.1 — Voluntary contributions",
-              "pdfPage": 232,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6383,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SIM",
-          "fund_name": "Trust Fund in Support of the International Impartial and Independent Mechanism",
-          "entity_code": "IIIM",
-          "entity_name": "International, Impartial and Independent Mechanism to Assist in the Investigation and Prosecution of Persons Responsible for the Most Serious Crimes under International Law Committed in the Syrian Arab Republic since March 2011",
-          "entity_id": "trust-fund-entity:IIIM",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 4255,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "SIM — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 2.12.1 — Voluntary contributions",
-                  "pdfPage": 176,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 4255,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 4255,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SIM — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 2.12.1 — Voluntary contributions",
-              "pdfPage": 176,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4255,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "PIL",
-          "fund_name": "Trust Fund for the Office of Legal Affairs to Support the Promotion of International Law",
-          "entity_code": "OLA",
-          "entity_name": "Office of Legal Affairs",
-          "entity_id": "trust-fund-entity:OLA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 2146,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "PIL — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 2.7.1 — Voluntary contributions",
-                  "pdfPage": 162,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2146,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2146,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "PIL — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 2.7.1 — Voluntary contributions",
-              "pdfPage": 162,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2146,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "TLA",
-          "fund_name": "Trust Fund for the United Nations Programme of Assistance in the Teaching, Study, Dissemination and Wider Appreciation of International Law",
-          "entity_code": "OLA",
-          "entity_name": "Office of Legal Affairs",
-          "entity_id": "trust-fund-entity:OLA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 2146,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "TLA — Voluntary contributions",
-                  "rowLabel": "Czech Republic",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 2.10.1 — Voluntary contributions",
-                  "pdfPage": 170,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2146,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2146,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TLA — Voluntary contributions",
-              "rowLabel": "Czech Republic",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 2.10.1 — Voluntary contributions",
-              "pdfPage": 170,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2146,
                 "currency": "USD"
               }
             }
@@ -92031,7 +92298,7 @@
       ]
     },
     {
-      "name": "Iran",
+      "name": "Iran (Islamic Republic of)",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -93808,7 +94075,7 @@
       ]
     },
     {
-      "name": "Robert Bosch Stiftung GmbH",
+      "name": "Robert Bosch Stiftung Gmbh",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -96419,160 +96686,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 7135,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Czechia",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 134312,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Czechia",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 404,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15565,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "GCU — Voluntary contributions",
-              "rowLabel": "Czechia",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.3.1 — Voluntary contributions",
-              "pdfPage": 350,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 118747,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 134312,
-      "positive_amount_usd": 134312,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Czechia"
-      ],
-      "destinations": [
-        {
-          "fund_code": "GCU",
-          "fund_name": "United Nations Trust Fund for Government Contributions to UNICS",
-          "entity_code": "DGC",
-          "entity_name": "Department of Global Communications",
-          "entity_id": "trust-fund-entity:DGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 118747,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "GCU — Voluntary contributions",
-                  "rowLabel": "Czechia",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 5.3.1 — Voluntary contributions",
-                  "pdfPage": 350,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 118747,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 118747,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "GCU — Voluntary contributions",
-              "rowLabel": "Czechia",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.3.1 — Voluntary contributions",
-              "pdfPage": 350,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 118747,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 15565,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DSA — Voluntary contributions",
-                  "rowLabel": "Czechia",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-                  "pdfPage": 404,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 15565,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 15565,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Czechia",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 404,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15565,
                 "currency": "USD"
               }
             }
@@ -100101,7 +100214,7 @@
       ]
     },
     {
-      "name": "Islamic Development Bank",
+      "name": "Islamic Development Bank - IDB",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -104293,7 +104406,7 @@
       ]
     },
     {
-      "name": "S&P Global Inc",
+      "name": "S&P Global Inc.",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -104887,7 +105000,7 @@
       ]
     },
     {
-      "name": "Eurid Vzw",
+      "name": "EURid vzw",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -106185,7 +106298,7 @@
       ]
     },
     {
-      "name": "International Development Research Centre",
+      "name": "International Development Research Centre - IDRC",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -108473,94 +108586,6 @@
       ]
     },
     {
-      "name": "Democratic Republic of the Congo",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 32000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "Democratic Republic of the Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 289,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 32000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 32000,
-      "positive_amount_usd": 32000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Democratic Republic of the Congo"
-      ],
-      "destinations": [
-        {
-          "fund_code": "IDP",
-          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 32000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "IDP — Voluntary contributions",
-                  "rowLabel": "Democratic Republic of the Congo",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-                  "pdfPage": 289,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 32000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 32000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "Democratic Republic of the Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 289,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 32000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Ethiopia",
       "flows": [
         {
@@ -108825,7 +108850,7 @@
       ]
     },
     {
-      "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic-MINUSCA",
+      "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic - MINUSCA",
       "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
@@ -113423,7 +113448,7 @@
       ]
     },
     {
-      "name": "Bolivia",
+      "name": "Bolivia (Plurinational State of)",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -115997,7 +116022,7 @@
       ]
     },
     {
-      "name": "International Union against Tuberculosis and Lung disease",
+      "name": "International Union against Tuberculosis and Lung Disease",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -118167,94 +118192,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -76201,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Central Emergency Response Fund (CER)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": -79022,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "HCA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9 — Internal transfers",
-              "pdfPage": 321,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -79022,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": -79022,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -79022,
-      "reported_names": [
-        "From/(To) Central Emergency Response Fund (CER)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": -79022,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "HCA — Internal transfers",
-                  "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9 — Internal transfers",
-                  "pdfPage": 321,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -79022,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -79022,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "HCA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9 — Internal transfers",
-              "pdfPage": 321,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -79022,
                 "currency": "USD"
               }
             }
