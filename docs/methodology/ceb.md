@@ -443,33 +443,39 @@ financing types with the same total; UNRISD inside the UN Secretariat in
 and one suspect printing (UNOPS 2011, below).
 
 Only clear errors in the data files are corrected, in step 02, from
-`data/ceb/reviewed-source-corrections.json`. Each correction cites the printed
-source and must match the raw rows exactly, or the step fails. Corrected rows
-become unknown, not deleted, and are listed in `data/ceb/clean/withheld_rows.csv`:
+`data/ceb/reviewed-source-corrections.json`, and only where an officially
+issued CEB report gives the value with certainty. Each correction cites the
+printed source and must match the raw rows exactly, or the step fails. Rows
+that are withheld become unknown, not deleted, and are listed in
+`data/ceb/clean/withheld_rows.csv`:
 
-- FAO 2016, Ecuador: a second earmarked row of USD 130.9 million has no printed
-  counterpart (A/73/460, Table 2A, page 21, prints USD 0.56 million, equal to the
-  other row).
 - 2015 government contributions to IAEA, UNIDO, UN Tourism, ICAO, IMO, ITU,
   WIPO, WMO and WTO, other than assessed contributions (391 rows): the rows are
   in the organization's own currency (EUR, CAD, GBP or CHF) although they are
-  labelled USD (A/71/583, Table 2A). No citable year-end exchange rate per
-  organization is available to the pipeline, so the rows are withheld and not
-  converted.
+  labelled USD. A/71/583, Table 2A (pages 15–42), prints the USD value of each
+  earmarked contribution by country, in thousands. Each raw row equals its
+  printed value times one rate per organization (EUR about 0.914; CAD 1.385;
+  GBP 0.675; CHF about 0.991). The 358 rows that match one printed cell
+  one-to-one (raw amount divided by the rate within USD 1,000 or 1 per cent of
+  the printed value) get the printed USD value (action `set_amount_rows`; each
+  row has its page). The 2014 rows of the same organizations equal the 2014
+  cells of the same pages, which checks the table reading. 33 rows stay
+  unknown, each with its reason: 23 WMO un-earmarked rows (Table 2A prints
+  earmarked contributions only), 8 rows where the print has a dash (under
+  USD 500), and WTO from Sweden and Switzerland, where the printed value is
+  not the raw row at the WTO rate.
+- FAO 2016, Ecuador: a second earmarked row of USD 130.9 million has no printed
+  counterpart (A/73/460, Table 2A, page 21, prints USD 0.56 million, equal to the
+  other row). It stays unknown.
 
-The organization controls do not change; the withheld amounts are in the
-Unattributed balance. The exports flag them (`withheld` on the contributor,
-`withheldDetail` on the organization, `withheldSourceCells` on the balance),
-the contributor and organization panels show the note, and the contributors
-download lists them in the table `withheld_contributions`.
-
-Every reviewed difference of USD 2,000 or more is shown where the figure is
-shown. `ceb_printed_controls.export_notes` (run by step 07) writes
-`ceb-printed-differences.json` with the printed value, the value shown and the
-reason. The organization panel shows the organization's notes; the contributor
-panel shows the notes on its own detail and, for a calculated balance, the
-notes of each organization in it. The organization and contributor downloads
-have the table `printed_report_differences`. Examples: the UNEP 2021
+The organization controls do not change; the unknown amounts are in the
+Unattributed balance. Owner decision (December 2026): the site and the data
+downloads show no notes on CEB data quality. There is no note on withheld rows,
+on differences from the printed reports, on negative category totals or on
+missing contributor records, and the panels do not repeat blank-cell counts.
+The reviewed lists below are internal records for the build check.
+`ceb-printed-differences.json` and its panel notes were removed. The record
+of reviewed differences: the UNEP 2021
 financing-type split (printed un-earmarked USD -5.4 million and earmarked
 USD 489.5 million against 88.2 and 400.0 million in the data files; the
 total agrees, and which split is right is not known), ITC 2025 (the printed
@@ -477,7 +483,7 @@ tables have a dash; CEB added ITC's 2025 data to the data files on
 20 November 2026, and the note says that the report prints no figure), the UNICEF 2016
 restatement (A/73/460, Table 2, note h), UNFPA 2022 (A/79/494), United States
 to UNFPA 2024 (CEB's Table 2A data USD 118.3 million against 195.9 million)
-and UNOPS 2011 (below).
+and UNOPS 2011 (below). None of these has a note on the site.
 
 A reported category total can be a large negative amount, for example
 **Other contributors** at WHO in 2024 (USD -514.7 million) and at the UN
@@ -485,14 +491,12 @@ Secretariat in 2025 (USD -347.1 million of assessed contributions). The other
 contributor rows of that financing type, mostly assessed amounts reported by
 Member State, add up to more than the organization's revenue of that type
 (UN Secretariat 2025: USD 3,754.2 million against assessed revenue of USD
-3,407.1 million), and the negative category carries the difference. Step 05
-writes a note for each such category of USD 1 million or more (`notes` on the
-organization row, `categoryNotes` on the contributor); both panels show it.
+3,407.1 million), and the negative category carries the difference. The
+signed category total is shown as reported, without a note.
 
 The CEB contributor data have no row for **Côte d'Ivoire** in 2013–2017 under
-any spelling (45–55 rows a year from 2018). `revenue-coverage.json` lists such
-Member States (`memberStatesWithoutRecords`) and the contributor panel says
-that the amounts are not known.
+any spelling (45–55 rows a year from 2018). The contributor panel shows the
+general text that no contribution data is available for that year.
 
 UNOPS 2011 expenses are not corrected. The data files give USD 76.0 million,
 as in the first printing (A/67/215). A/69/305 and A/71/583 print UNOPS 2010
@@ -515,19 +519,40 @@ CEB's `DPO` alias resolves to the peacekeeping aggregate only in the relevant
 CEB paths. The Secretariat department code `DPO` has a different scope and is
 not globally renamed. Contributor detail is joined to the explicitly reported
 recipient and same-year revenue controls. For the UN Secretariat, the donor
-source recipient is `UN`. Independently reported units retain their own identity.
+source recipient is `UN` and its Secretariat units (below). Independently reported units retain their own identity.
 Source category totals explicitly reported under `UN` supply the category
 controls, and missing contributor detail is reconciled through signed balances.
 Full reporting-unit detail remains available in the tracked raw files.
 
-The source includes department-level contributor records. In 2025 these total
-**$10,430,932.67**, compared with **$6,520,304,634.20** explicitly labelled `UN`
-(0.16% of their combined reported amount), excluding calculated balances. The
-small latest-year amount and unverified overlap between recipient presentations
-favour the simpler explicit-recipient scope. Historical coverage varies: the
-separately labelled records total $831,915,130 in 2022, or 13.0% of the combined
-reported contributor amount. These source-label shares describe available
-records rather than the units' full income. The same scope is used across years.
+The non-government contributor file also has records for Secretariat units
+(`UN-OCHA`, `UN-OHCHR`, `UN-UNDRR`, `UN-UNIDIR`, `UN-UNRISD`, `UN-DCO` and
+others in `CEB_SECRETARIAT_REPORTING_UNITS`), and in 2017–2018 the government
+and non-government files have `UNRISD` rows while UNRISD has no revenue
+control of its own (it reports through `UN` in those years). These units have
+no control of their own, so their rows count under the UN Secretariat
+(`select_contributor_reporting_entities`, owner decision of December 2026).
+The download keeps the unit code in the source-code field. The UN
+Secretariat totals do not change; the rows reduce its **(not itemized)** and
+**Unattributed** balances by the same amounts.
+
+Where CEB reports a contributor-category control for the UN and the rows
+labelled `UN` alone already equal it (within USD 1), the unit rows of that
+category and financing type repeat amounts inside the `UN` rows and are not
+counted again (`drop_secretariat_unit_duplicates` in step 03). This applies
+only in 2025: 9 rows, USD 5,202,846.17 (European Union to UNDRR 1.53 million
+and UNIDIR 1.38 million; private sector to UNDRR 0.99 million, UNIDIR 0.20
+million and UNRISD 0.96 million, earmarked; private sector other revenue to
+UNRISD 0.13 million, and three amounts under USD 0.01 million). The other 2025
+unit rows fill categories that the `UN` rows do not (World Bank Group 4.11
+million, MPTF Office 1.06 million, Asian Development Bank 0.05 million).
+
+Amounts moved to the UN Secretariat: 2017 USD 1.90 million (UNRISD), 2018
+56.22 million, 2020 390.53 million, 2021 282.35 million, 2022 831.92
+million, 2024 13.67 million and 2025 5.23 million. European Union
+contributions to the UN Secretariat are now USD 78.23 million in 2020, 67.27
+million in 2021 and 96.67 million in 2022 (before: 10.58, 14.64 and 10.29
+million). The printed T2A cell for Germany to the UN Secretariat in 2018
+(A/75/373) shows UNRISD separately; it is a reviewed scope difference.
 
 ### Contributor identities and categories
 

@@ -68,21 +68,20 @@ class PrintedControlTests(unittest.TestCase):
         rows = json.loads((ROOT / "public/data/entity-spending-2011.json").read_text())
         self.assertEqual(next(row["amount"] for row in rows if row["entity"] == "UNOPS"), 76042471.0)
 
-    def test_withheld_rows_are_flagged_not_blank(self):
-        withheld = 0
-        for year in (2015, 2016):
-            donors = json.loads((ROOT / f"public/data/donors-{year}.json").read_text())
-            withheld += sum(item["rows"] for donor in donors.values() for item in donor.get("withheld", []))
-            revenue = json.loads((ROOT / f"public/data/entity-revenue-{year}.json").read_text())
-            flagged = {name for name, entity in revenue.items() if "withheldDetail" in entity}
-            expected = ({"IAEA", "ICAO", "IMO", "ITU", "UN Tourism", "UNIDO", "WIPO", "WMO", "WTO"}
-                        if year == 2015 else {"FAO"})
-            self.assertEqual(flagged, expected)
-            for entity in flagged:
-                balance = [row for row in revenue[entity]["by_donor"] if row["donor"] == "Unattributed"]
-                self.assertEqual(sum(row.get("withheldSourceCells", 0) for row in balance),
-                                 revenue[entity]["withheldDetail"]["rows"])
-        self.assertEqual(withheld, 392)
+    def test_2015_local_currency_rows_get_the_printed_values(self):
+        import pandas as pd
+        corrections = json.loads((ROOT / "data/ceb/reviewed-source-corrections.json").read_text())["corrections"]
+        item = next(c for c in corrections if c["id"] == "local-currency-government-detail-2015")
+        corrected = [row for row in item["rows"] if row["corrected_amount"] is not None]
+        self.assertEqual((len(corrected), len(item["rows"])), (358, 391))
+        self.assertTrue(all(row["source"].startswith("A/71/583, Table 2A, page ") for row in corrected))
+        self.assertTrue(all(row["reason"] for row in item["rows"] if row["corrected_amount"] is None))
+        donors = json.loads((ROOT / "public/data/donors-2015.json").read_text())
+        self.assertEqual(donors["United States of America"]["contributions"]["IAEA"]["Voluntary earmarked"], 89279000)
+        # Rows that cannot be matched one-to-one stay unknown (internal list only).
+        withheld = pd.read_csv(ROOT / "data/ceb/fused/withheld_contributions.csv")
+        self.assertEqual(withheld.groupby("correction_id").size().to_dict(),
+                         {"fao-2016-ecuador-extra-row": 1, "local-currency-government-detail-2015": 33})
 
     def test_reviewed_corrections_are_cited_and_applied(self):
         corrections = json.loads((ROOT / "data/ceb/reviewed-source-corrections.json").read_text())["corrections"]

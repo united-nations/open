@@ -13,7 +13,7 @@ from utils import normalize_entity
 
 
 class OrganizationIdentityTests(unittest.TestCase):
-    def test_contributor_scope_excludes_uncontrolled_departments_without_rolling_up(self):
+    def test_contributor_scope_counts_secretariat_units_under_the_un(self):
         controls = pd.DataFrame({
             "calendar_year": [2024, 2024, 2024, 2025],
             "agency": ["UN", "UNRISD", "UN-DPO", "UN"],
@@ -23,12 +23,15 @@ class OrganizationIdentityTests(unittest.TestCase):
             "entity": ["UN", "UN-OCHA", "UNRISD", "UNRISD", "DPO"],
             "amount": [100.0, 25.0, 5.0, 6.0, 10.0],
         })
+        # UN-OCHA and UNRISD 2025 have no own control: they report through
+        # the UN Secretariat. UNRISD 2024 keeps its own control.
         result = select_contributor_reporting_entities(detail, "entity", controls)
-        self.assertEqual(result.entity.tolist(), ["UN Secretariat", "UNRISD", "Peacekeeping Operations"])
-        self.assertEqual(result.amount.tolist(), [100.0, 5.0, 10.0])
+        self.assertEqual(result.entity.tolist(),
+                         ["UN Secretariat", "UN Secretariat", "UNRISD", "UN Secretariat", "Peacekeeping Operations"])
+        self.assertEqual(result.amount.tolist(), [100.0, 25.0, 5.0, 6.0, 10.0])
         detail.loc[1, "entity"] = "Unrecognized source unit"
         self.assertEqual(select_contributor_reporting_entities(detail, "entity", controls).entity.tolist(),
-                         ["UN Secretariat", "UNRISD", "Peacekeeping Operations"])
+                         ["UN Secretariat", "UNRISD", "UN Secretariat", "Peacekeeping Operations"])
 
     def test_adjusted_labels_are_shared_and_idempotent(self):
         aliases = {

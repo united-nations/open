@@ -65,6 +65,9 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
     """Apply the reviewed corrections of clear raw errors; fail on any mismatch.
 
     set_amount: one row, with the recorded raw amount, gets the printed amount.
+    set_amount_rows: every row in the scope is listed, with its raw amount and
+    either its printed amount or null (unknown); the scope's row count and sum
+    per entity must still match.
     withhold_row: one row, with the recorded raw amount, becomes unknown
     (blank). Rows are not deleted, so source_row numbers stay those of the raw file.
     withhold_detail: the matched rows become unknown (blank), with the
@@ -90,6 +93,29 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
                 frame.loc[selected, "amount"] = item["corrected_amount"]
             else:
                 frame.loc[selected, "amount"] = float("nan")
+        elif item["action"] == "set_amount_rows":
+            # Every row in the scope is listed once: printed value or unknown.
+            entity_column = "entity" if "entity" in frame else "agency"
+            found = {entity: {"rows": int(len(rows)), "sum": round(float(rows.amount.sum()), 2)}
+                     for entity, rows in frame[selected].groupby(entity_column)}
+            if found != item["expected"]:
+                raise ValueError(f"Reviewed correction {item['id']}: raw rows changed: {found} != {item['expected']}")
+            listed, withheld = pd.Series(False, index=frame.index), pd.Series(False, index=frame.index)
+            for row in item["rows"]:
+                hit = (selected & (frame[entity_column] == row["entity"])
+                       & (frame.government_donor == row["government_donor"]) & (frame.rev_type == row["rev_type"])
+                       & ((frame.amount - row["raw_amount"]).abs() < 0.01))
+                if hit.sum() != 1 or int(frame.index[hit][0]) + 2 != row["source_row"]:
+                    raise ValueError(f"Reviewed correction {item['id']}: row {row['source_row']} matches {int(hit.sum())} rows")
+                listed |= hit
+                if row["corrected_amount"] is None:
+                    withheld |= hit
+                else:
+                    frame.loc[hit, "amount"] = row["corrected_amount"]
+            if (listed != selected).any():
+                raise ValueError(f"Reviewed correction {item['id']}: {int((selected & ~listed).sum())} rows not listed")
+            frame.loc[withheld, "amount"] = float("nan")
+            selected = withheld
         elif item["action"] == "withhold_detail":
             entity_column = "entity" if "entity" in frame else "agency"
             found = {entity: {"rows": int(len(rows)), "sum": round(float(rows.amount.sum()), 2)}
@@ -101,10 +127,11 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
             raise ValueError(f"Unknown correction action: {item['action']}")
         record = {"id": item["id"], "file": fn, "action": item["action"], "rows": int(selected.sum()),
                   "source": item["source"]}
+        if item["action"] == "set_amount_rows":
+            record["correctedRows"] = sum(row["corrected_amount"] is not None for row in item["rows"])
         if item["action"] != "set_amount":
             # Withheld rows stay unknown, not deleted: later steps list them
-            # (by raw CSV row) with the public note, apart from source blanks.
-            record["publicNote"] = item["publicNote"]
+            # (by raw CSV row) apart from source blanks.
             record["csvRows"] = [int(i) + 2 for i in frame.index[selected]]
         applied.append(record)
     return frame, applied

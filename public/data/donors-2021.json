@@ -8645,6 +8645,10 @@
       "PAHO": {
         "Voluntary earmarked": 220411.0
       },
+      "UN Secretariat": {
+        "Voluntary un-earmarked": 525772.45,
+        "Voluntary earmarked": 5219250.9
+      },
       "UN Women": {
         "Voluntary earmarked": 1742837.14
       },
@@ -8704,6 +8708,10 @@
         "PAHO": {
           "Voluntary earmarked": 220411.0
         },
+        "UN Secretariat": {
+          "Voluntary un-earmarked": 525772.45,
+          "Voluntary earmarked": 5219250.9
+        },
         "UN Women": {
           "Voluntary earmarked": 1742837.14
         },
@@ -8749,7 +8757,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 452197570.33,
+    "total": 457942593.68,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -8767,6 +8775,12 @@
       ],
       "PAHO": [
         "PAHO"
+      ],
+      "UN Secretariat": [
+        "UN-DCO",
+        "UN-DESA",
+        "UN-ECA",
+        "UN-ESCAP"
       ],
       "UN Women": [
         "UNWOMEN"
@@ -8822,6 +8836,9 @@
         "Bill & Melinda Gates Foundation"
       ],
       "PAHO": [
+        "Bill & Melinda Gates Foundation"
+      ],
+      "UN Secretariat": [
         "Bill & Melinda Gates Foundation"
       ],
       "UN Women": [
@@ -22554,11 +22571,6 @@
       "OPCW": {
         "Voluntary earmarked": 0.0049999989569187
       },
-      "UN Secretariat": {
-        "Voluntary un-earmarked": 33745.99,
-        "Voluntary earmarked": 52541739.86000001,
-        "Other": 48526.630000000005
-      },
       "UN Women": {
         "Voluntary earmarked": -0.0049999998882412
       },
@@ -22592,11 +22604,6 @@
         "OPCW": {
           "Voluntary earmarked": 0.0049999989569187
         },
-        "UN Secretariat": {
-          "Voluntary un-earmarked": 33745.99,
-          "Voluntary earmarked": 52541739.86000001,
-          "Other": 48526.630000000005
-        },
         "UN Women": {
           "Voluntary earmarked": -0.0049999998882412
         },
@@ -22613,7 +22620,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 52624012.475099996,
+    "total": -0.0049000081198754,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -22635,9 +22642,6 @@
       "OPCW": [
         "OPCW"
       ],
-      "UN Secretariat": [
-        "UN"
-      ],
       "UN Women": [
         "UNWOMEN"
       ],
@@ -22658,7 +22662,6 @@
       "ITLOS": [],
       "ITU": [],
       "OPCW": [],
-      "UN Secretariat": [],
       "UN Women": [],
       "UNIDO": [],
       "WMO": [],
@@ -25826,8 +25829,9 @@
         "Other": 3797989.4
       },
       "UN Secretariat": {
-        "Voluntary earmarked": 14605232.290000001,
-        "Other": 36947.0
+        "Voluntary un-earmarked": 33745.99,
+        "Voluntary earmarked": 67146972.15000002,
+        "Other": 85473.63
       },
       "UN Women": {
         "Voluntary earmarked": 6881013.55
@@ -25961,8 +25965,9 @@
           "Other": 3797989.4
         },
         "UN Secretariat": {
-          "Voluntary earmarked": 14605232.290000001,
-          "Other": 36947.0
+          "Voluntary un-earmarked": 33745.99,
+          "Voluntary earmarked": 67146972.15000002,
+          "Other": 85473.63
         },
         "UN Women": {
           "Voluntary earmarked": 6881013.55
@@ -26045,7 +26050,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 3448109064.23,
+    "total": 3500733076.71,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -26101,7 +26106,20 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-DCO",
+        "UN-DESA",
+        "UN-DMSPC",
+        "UN-DPPA",
+        "UN-ECA",
+        "UN-ECE",
+        "UN-ECLAC",
+        "UN-OCHA",
+        "UN-OCT",
+        "UN-OHCHR",
+        "UN-UNCTAD",
+        "UN-UNDRR",
+        "UN-UNIDIR"
       ],
       "UN Women": [
         "UNWOMEN"
@@ -27360,11 +27378,6 @@
       "ITU": {
         "Voluntary earmarked": 60356.284151
       },
-      "UN Secretariat": {
-        "Voluntary un-earmarked": 554021.0399999999,
-        "Voluntary earmarked": 22984908.2,
-        "Other": 1708576.0
-      },
       "UN Tourism": {
         "Assessed": 48240.63564,
         "Voluntary earmarked": 372.1566402,
@@ -27415,11 +27428,6 @@
         "ITU": {
           "Voluntary earmarked": 60356.284151
         },
-        "UN Secretariat": {
-          "Voluntary un-earmarked": 554021.0399999999,
-          "Voluntary earmarked": 22984908.2,
-          "Other": 1708576.0
-        },
         "UN Tourism": {
           "Assessed": 48240.63564,
           "Voluntary earmarked": 372.1566402,
@@ -27459,7 +27467,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 39347147.3892962,
+    "total": 14099642.1492962,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -27474,9 +27482,6 @@
       ],
       "ITU": [
         "ITU"
-      ],
-      "UN Secretariat": [
-        "UN"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -27514,7 +27519,6 @@
       "ITC": [],
       "ITLOS": [],
       "ITU": [],
-      "UN Secretariat": [],
       "UN Tourism": [],
       "UNCCD": [],
       "UNFCCC": [],
@@ -27550,6 +27554,11 @@
       },
       "PAHO": {
         "Voluntary earmarked": 2483591.0
+      },
+      "UN Secretariat": {
+        "Voluntary un-earmarked": 28248.589999999967,
+        "Voluntary earmarked": 17765657.299999997,
+        "Other": 1708576.0
       },
       "UN Women": {
         "Voluntary earmarked": 7642022.409999999
@@ -27614,6 +27623,11 @@
         "PAHO": {
           "Voluntary earmarked": 2483591.0
         },
+        "UN Secretariat": {
+          "Voluntary un-earmarked": 28248.589999999967,
+          "Voluntary earmarked": 17765657.299999997,
+          "Other": 1708576.0
+        },
         "UN Women": {
           "Voluntary earmarked": 7642022.409999999
         },
@@ -27663,7 +27677,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 814021398.745223,
+    "total": 833523880.635223,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -27681,6 +27695,13 @@
       ],
       "PAHO": [
         "PAHO"
+      ],
+      "UN Secretariat": [
+        "UN",
+        "UN-DCO",
+        "UN-DESA",
+        "UN-ECA",
+        "UN-ESCAP"
       ],
       "UN Women": [
         "UNWOMEN"
@@ -27728,6 +27749,7 @@
       "IFAD": [],
       "ILO": [],
       "PAHO": [],
+      "UN Secretariat": [],
       "UN Women": [],
       "UN-Habitat": [],
       "UNAIDS": [],
@@ -52488,7 +52510,7 @@
         "Other": 24418.619999999995
       },
       "UN Secretariat": {
-        "Voluntary earmarked": 4477795.36,
+        "Voluntary earmarked": 1806275.7,
         "Other": 73184.89000000001
       },
       "UN-Habitat": {
@@ -52546,7 +52568,7 @@
           "Other": 24418.619999999995
         },
         "UN Secretariat": {
-          "Voluntary earmarked": 4477795.36,
+          "Voluntary earmarked": 1806275.7,
           "Other": 73184.89000000001
         },
         "UN-Habitat": {
@@ -52591,7 +52613,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 123389407.53207998,
+    "total": 120717887.87207998,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -52608,7 +52630,15 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-DESA",
+        "UN-DOS",
+        "UN-ECA",
+        "UN-ECE",
+        "UN-ECLAC",
+        "UN-ESCWA",
+        "UN-UNCTAD",
+        "UN-UNDRR"
       ],
       "UN-Habitat": [
         "UNHABITAT"
@@ -53101,11 +53131,6 @@
       "PAHO": {
         "Voluntary earmarked": 10057912.0
       },
-      "UN Secretariat": {
-        "Voluntary un-earmarked": 63910831.0,
-        "Voluntary earmarked": 362077642.52,
-        "Other": 170436697.11
-      },
       "UN Tourism": {
         "Voluntary earmarked": 658177.593608,
         "Other": 896.0839953999999
@@ -53208,11 +53233,6 @@
         "PAHO": {
           "Voluntary earmarked": 10057912.0
         },
-        "UN Secretariat": {
-          "Voluntary un-earmarked": 63910831.0,
-          "Voluntary earmarked": 362077642.52,
-          "Other": 170436697.11
-        },
         "UN Tourism": {
           "Voluntary earmarked": 658177.593608,
           "Other": 896.0839953999999
@@ -53291,7 +53311,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1198182004.1272209,
+    "total": 601756833.4972209,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -53318,9 +53338,6 @@
       ],
       "PAHO": [
         "PAHO"
-      ],
-      "UN Secretariat": [
-        "UN"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -53389,7 +53406,6 @@
       "ITC": [],
       "ITU": [],
       "PAHO": [],
-      "UN Secretariat": [],
       "UN Tourism": [],
       "UN Women": [],
       "UNAIDS": [],
@@ -53433,6 +53449,11 @@
       },
       "Peacekeeping Operations": {
         "Other": 15465014.55
+      },
+      "UN Secretariat": {
+        "Voluntary un-earmarked": 63910831.0,
+        "Voluntary earmarked": 362257394.94,
+        "Other": 170436697.11
       },
       "UN-Habitat": {
         "Assessed": 15903859.28,
@@ -53480,6 +53501,11 @@
         "Peacekeeping Operations": {
           "Other": 15465014.55
         },
+        "UN Secretariat": {
+          "Voluntary un-earmarked": 63910831.0,
+          "Voluntary earmarked": 362257394.94,
+          "Other": 170436697.11
+        },
         "UN-Habitat": {
           "Assessed": 15903859.28,
           "Voluntary earmarked": 8955737.61,
@@ -53513,7 +53539,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 522193526.153147,
+    "total": 1118798449.203147,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -53528,6 +53554,10 @@
       ],
       "Peacekeeping Operations": [
         "UN-DPO"
+      ],
+      "UN Secretariat": [
+        "UN",
+        "UN-OHCHR"
       ],
       "UN-Habitat": [
         "UNHABITAT"
@@ -53556,6 +53586,7 @@
       "ILO": [],
       "IOM": [],
       "Peacekeeping Operations": [],
+      "UN Secretariat": [],
       "UN-Habitat": [],
       "UNDP": [],
       "UNESCO": [],
@@ -54285,11 +54316,6 @@
       "WFP": [],
       "WHO": [],
       "WMO": []
-    },
-    "categoryNotes": {
-      "UNICEF": [
-        "Voluntary earmarked 2021: the CEB source reports \u201cNGOs\u201d at UNICEF as USD -1.1 million. The other contributor rows of this financing type add up to USD 6,715.2 million, more than UNICEF's voluntary earmarked revenue of USD 6,714.1 million, and the negative category carries the difference."
-      ]
     }
   },
   "NGOs (not itemized)": {
@@ -59774,24 +59800,6 @@
       "WFP": [],
       "WHO": [],
       "WMO": []
-    },
-    "categoryNotes": {
-      "IOM": [
-        "Voluntary earmarked 2021: the CEB source reports \u201cOther contributors\u201d at IOM as USD -70.3 million. The other contributor rows of this financing type add up to USD 2,426.8 million, more than IOM's voluntary earmarked revenue of USD 2,356.5 million, and the negative category carries the difference."
-      ],
-      "ITC": [
-        "Voluntary earmarked 2021: the CEB source reports \u201cOther contributors\u201d at ITC as USD -3.6 million. The other contributor rows of this financing type add up to USD 100.3 million, more than ITC's voluntary earmarked revenue of USD 96.7 million, and the negative category carries the difference."
-      ],
-      "UN Secretariat": [
-        "Assessed 2021: the CEB source reports \u201cOther contributors\u201d at UN Secretariat as USD -242.0 million. The other contributor rows of this financing type add up to USD 3,176.2 million, more than UN Secretariat's assessed revenue of USD 2,934.2 million, and the negative category carries the difference."
-      ],
-      "UNICEF": [
-        "Voluntary earmarked 2021: the CEB source reports \u201cOther contributors\u201d at UNICEF as USD -6.5 million. The other contributor rows of this financing type add up to USD 6,720.6 million, more than UNICEF's voluntary earmarked revenue of USD 6,714.1 million, and the negative category carries the difference."
-      ],
-      "WHO": [
-        "Other 2021: the CEB source reports \u201cOther contributors\u201d at WHO as USD -2.8 million. The other contributor rows of this financing type add up to USD 61.5 million, more than WHO's other revenue of USD 58.7 million, and the negative category carries the difference.",
-        "Voluntary earmarked 2021: the CEB source reports \u201cOther contributors\u201d at WHO as USD -44.3 million. The other contributor rows of this financing type add up to USD 3,270.6 million, more than WHO's voluntary earmarked revenue of USD 3,226.3 million, and the negative category carries the difference."
-      ]
     }
   },
   "Other contributors (not itemized)": {
@@ -63668,8 +63676,9 @@
         "Other": 8043219.52
       },
       "UN Secretariat": {
-        "Voluntary earmarked": 393672.18,
-        "Other": 342050.77999999997
+        "Voluntary un-earmarked": 1236738.72,
+        "Voluntary earmarked": 219491446.14000002,
+        "Other": 1495792.54
       },
       "UN Tourism": {
         "Assessed": 122729.84,
@@ -63759,8 +63768,9 @@
           "Other": 8043219.52
         },
         "UN Secretariat": {
-          "Voluntary earmarked": 393672.18,
-          "Other": 342050.77999999997
+          "Voluntary un-earmarked": 1236738.72,
+          "Voluntary earmarked": 219491446.14000002,
+          "Other": 1495792.54
         },
         "UN Tourism": {
           "Assessed": 122729.84,
@@ -63827,7 +63837,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 397175295.75000006,
+    "total": 618663550.19,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -63859,7 +63869,25 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-DCO",
+        "UN-DESA",
+        "UN-DGACM",
+        "UN-DMSPC",
+        "UN-DOS",
+        "UN-DPPA",
+        "UN-ECA",
+        "UN-ECE",
+        "UN-ECLAC",
+        "UN-ESCAP",
+        "UN-ESCWA",
+        "UN-OCHA",
+        "UN-OCT",
+        "UN-OHCHR",
+        "UN-UNCTAD",
+        "UN-UNDRR",
+        "UN-UNIDIR",
+        "UN-UNRISD"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -63976,11 +64004,6 @@
       ],
       "WFP": [
         "Private Donors"
-      ]
-    },
-    "categoryNotes": {
-      "UNEP": [
-        "Voluntary earmarked 2021: the CEB source reports \u201cPrivate Donors / Private Sector\u201d at UNEP as USD -10.7 million. The other contributor rows of this financing type add up to USD 410.7 million, more than UNEP's voluntary earmarked revenue of USD 400.0 million, and the negative category carries the difference."
       ]
     }
   },
@@ -64165,9 +64188,8 @@
         "Voluntary earmarked": 30437.0
       },
       "UN Secretariat": {
-        "Voluntary un-earmarked": 1236738.72,
-        "Voluntary earmarked": 226522362.32,
-        "Other": 1198404.3299999996
+        "Voluntary earmarked": 7424588.360000014,
+        "Other": 44662.5699999996
       },
       "UN Tourism": {
         "Assessed": 2837.6855490000016,
@@ -64248,9 +64270,8 @@
           "Voluntary earmarked": 30437.0
         },
         "UN Secretariat": {
-          "Voluntary un-earmarked": 1236738.72,
-          "Voluntary earmarked": 226522362.32,
-          "Other": 1198404.3299999996
+          "Voluntary earmarked": 7424588.360000014,
+          "Other": 44662.5699999996
         },
         "UN Tourism": {
           "Assessed": 2837.6855490000016,
@@ -64310,7 +64331,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 2115740020.619481,
+    "total": 1894251766.179481,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -64336,7 +64357,24 @@
         "PAHO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-DESA",
+        "UN-DGACM",
+        "UN-DMSPC",
+        "UN-DOS",
+        "UN-DPPA",
+        "UN-ECA",
+        "UN-ECE",
+        "UN-ECLAC",
+        "UN-ESCAP",
+        "UN-ESCWA",
+        "UN-OCHA",
+        "UN-OCT",
+        "UN-OHCHR",
+        "UN-UNCTAD",
+        "UN-UNDRR",
+        "UN-UNIDIR",
+        "UN-UNRISD"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -66558,11 +66596,6 @@
       "WIPO": [],
       "WMO": [],
       "WTO": []
-    },
-    "categoryNotes": {
-      "ICAO": [
-        "Assessed 2021: the CEB source reports \u201cRevenue from activities\u201d at ICAO as USD -2.2 million. The other contributor rows of this financing type add up to USD 82.2 million, more than ICAO's assessed revenue of USD 80.0 million, and the negative category carries the difference."
-      ]
     }
   },
   "Romania": {
@@ -82289,6 +82322,9 @@
       "Peacekeeping Operations": {
         "Other": 85933.67
       },
+      "UN Secretariat": {
+        "Voluntary earmarked": -179752.42
+      },
       "UN Women": {
         "Voluntary earmarked": 7578286.07
       },
@@ -82341,6 +82377,9 @@
         },
         "Peacekeeping Operations": {
           "Other": 85933.67
+        },
+        "UN Secretariat": {
+          "Voluntary earmarked": -179752.42
         },
         "UN-Habitat": {
           "Voluntary earmarked": 552755.1799999999,
@@ -82398,7 +82437,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 677398184.61,
+    "total": 677218432.19,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -82410,6 +82449,9 @@
       ],
       "Peacekeeping Operations": [
         "UN-DPO"
+      ],
+      "UN Secretariat": [
+        "UN-OHCHR"
       ],
       "UN Women": [
         "UNWOMEN"
@@ -82459,6 +82501,9 @@
         "UN OCHA"
       ],
       "Peacekeeping Operations": [
+        "UN OCHA"
+      ],
+      "UN Secretariat": [
         "UN OCHA"
       ],
       "UN Women": [
@@ -87718,6 +87763,7 @@
         "Other": 118090.87
       },
       "UN Secretariat": {
+        "Voluntary earmarked": 2671519.6599999997,
         "Other": 331210.75
       },
       "UN Women": {
@@ -87790,6 +87836,7 @@
           "Other": 118090.87
         },
         "UN Secretariat": {
+          "Voluntary earmarked": 2671519.6599999997,
           "Other": 331210.75
         },
         "UN Women": {
@@ -87846,7 +87893,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 943027790.73,
+    "total": 945699310.39,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -87866,7 +87913,15 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-DESA",
+        "UN-DOS",
+        "UN-ECA",
+        "UN-ECE",
+        "UN-ECLAC",
+        "UN-ESCWA",
+        "UN-UNCTAD",
+        "UN-UNDRR"
       ],
       "UN Women": [
         "UNWOMEN"

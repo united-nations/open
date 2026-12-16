@@ -1,5 +1,5 @@
 {
-  "description": "Reviewed corrections of clear errors in the CEB raw CSV files (DECISIONS C7, option c). python/02-fetch_ceb_data.py applies them when it writes data/ceb/clean/ and records them in public/data/ceb-source.json. Withheld rows become unknown (not deleted) and are listed in data/ceb/clean/withheld_rows.csv; the exports flag them with publicNote. Each entry must match the raw rows exactly, or the step fails. All other differences from the printed reports stay as the raw files give them and are listed in data/ceb/printed-control-differences.csv.",
+  "description": "Reviewed corrections of clear errors in the CEB raw CSV files, from officially issued CEB reports (DECISIONS C7). python/02-fetch_ceb_data.py applies them when it writes data/ceb/clean/ and records them in public/data/ceb-source.json. set_amount and set_amount_rows give a row the printed value; withheld rows (withhold_row, or corrected_amount null) become unknown (not deleted) and are listed in data/ceb/clean/withheld_rows.csv. Each entry must match the raw rows exactly, or the step fails. All other differences from the printed reports stay as the raw files give them and are listed in data/ceb/printed-control-differences.csv and printed-detail-differences.csv (internal review lists, not shown on the site).",
   "reviewed": "2026-12-16",
   "corrections": [
     {
@@ -14,12 +14,11 @@
       },
       "raw_amount": 130946690.6,
       "source": "A/73/460, Table 2A, page 21: FAO 2016 earmarked contributions from Ecuador 564 thousand, which equals the other raw row (563,792). The second raw row of 130.9 million has no printed counterpart.",
-      "note": "The organization-level earmarked control is not changed; the amount stays in the Unattributed balance.",
-      "publicNote": "One further CEB source row of USD 130.9 million for this contributor is not in the printed CEB report (A/73/460, Table 2A) and is not shown. The amount is in the organization's Unattributed balance."
+      "note": "The organization-level earmarked control is not changed; the amount stays in the Unattributed balance."
     },
     {
       "id": "local-currency-government-detail-2015",
-      "action": "withhold_detail",
+      "action": "set_amount_rows",
       "file": "revenue_government_donors.csv",
       "match": {
         "calendar_year": 2015,
@@ -74,9 +73,3529 @@
           "sum": 17292516.0
         }
       },
-      "source": "A/71/583, Table 2A (pages 15-42): for these organizations the 2015 raw rows equal the printed USD values times one constant per organization (EUR about 0.914 for IAEA, UNIDO and UN Tourism; CAD 1.385 for ICAO; GBP 0.675 for IMO; CHF about 0.991 for ITU, WIPO, WMO and WTO). The rows are in local currency although labelled USD.",
-      "note": "No citable year-end exchange rate per organization is available in this repository, so the rows are withheld (unknown), not converted. The organization controls stay; the amounts stay in the Unattributed balance, which is flagged partial. Assessed rows equal the controls and are kept.",
-      "publicNote": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      "source": "A/71/583 (Budgetary and financial situation of the organizations of the United Nations system, 2016), Table 2A (pages 15-42, thousands of US dollars). For these organizations the 2015 raw rows other than assessed contributions are the printed USD values times one rate per organization (EUR about 0.914 for IAEA, UNIDO and UN Tourism; CAD 1.385 for ICAO; GBP 0.675 for IMO; CHF about 0.991 for ITU, WIPO, WMO and WTO): they are in the organization's own currency although labelled USD. Each row that matches one printed cell one-to-one (the raw amount divided by the rate is the printed value within USD 1,000 or 1 per cent) gets the printed value in US dollars, with the page in its row. The other rows stay unknown (corrected_amount null), with the reason in their row.",
+      "note": "The 2014 rows of the same organizations equal the printed 2014 cells of the same pages (parse check). The organization controls do not change; the corrected rows leave the Unattributed balance, and the rows that stay unknown remain in it.",
+      "rows": [
+        {
+          "source_row": 14915,
+          "entity": "WMO",
+          "government_donor": "Canada",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 210528.55,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 14928,
+          "entity": "WMO",
+          "government_donor": "China",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 126736.63,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 14943,
+          "entity": "WMO",
+          "government_donor": "Switzerland",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 741941.42,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 14962,
+          "entity": "WMO",
+          "government_donor": "Bangladesh",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 1947.53,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15003,
+          "entity": "WMO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 822828.39,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15015,
+          "entity": "WMO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 1601715.44,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15055,
+          "entity": "WMO",
+          "government_donor": "France",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 9910.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15076,
+          "entity": "WMO",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 333198.79,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15111,
+          "entity": "WMO",
+          "government_donor": "United Kingdom of Great Britain and Northern Ireland",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 183093.11,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15125,
+          "entity": "WMO",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 60812.6,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15136,
+          "entity": "WMO",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 175118.27,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15188,
+          "entity": "WMO",
+          "government_donor": "Finland",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 4381.54,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15244,
+          "entity": "WMO",
+          "government_donor": "China, Hong Kong Special Administrative Region",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 3531.79,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15314,
+          "entity": "WMO",
+          "government_donor": "Kenya",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 3561.86,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15395,
+          "entity": "WMO",
+          "government_donor": "Maldives",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 962.66,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15425,
+          "entity": "WMO",
+          "government_donor": "Mauritius",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 1513.62,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15461,
+          "entity": "WMO",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 1964394.9,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15471,
+          "entity": "WMO",
+          "government_donor": "New Zealand",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 2522.7,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15481,
+          "entity": "WMO",
+          "government_donor": "Pakistan",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 956.61,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15517,
+          "entity": "WMO",
+          "government_donor": "Qatar",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 136326.94,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15539,
+          "entity": "WMO",
+          "government_donor": "South Africa",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 4174.62,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15589,
+          "entity": "WMO",
+          "government_donor": "Eswatini",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 60521.49,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15627,
+          "entity": "WMO",
+          "government_donor": "United Republic of Tanzania",
+          "rev_type": "Voluntary core (un-earmarked) contributions",
+          "raw_amount": 1009.08,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints earmarked contributions only; this row is un-earmarked."
+        },
+        {
+          "source_row": 15655,
+          "entity": "IAEA",
+          "government_donor": "Cyprus",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 31409.0,
+          "corrected_amount": 34000.0,
+          "source": "A/71/583, Table 2A, page 21: 34 thousand US dollars"
+        },
+        {
+          "source_row": 15663,
+          "entity": "IAEA",
+          "government_donor": "Angola",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 8200.0,
+          "corrected_amount": 9000.0,
+          "source": "A/71/583, Table 2A, page 15: 9 thousand US dollars"
+        },
+        {
+          "source_row": 15669,
+          "entity": "IAEA",
+          "government_donor": "Albania",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6980.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 15: 8 thousand US dollars"
+        },
+        {
+          "source_row": 15674,
+          "entity": "IAEA",
+          "government_donor": "Algeria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 92132.0,
+          "corrected_amount": 101000.0,
+          "source": "A/71/583, Table 2A, page 15: 101 thousand US dollars"
+        },
+        {
+          "source_row": 15681,
+          "entity": "IAEA",
+          "government_donor": "Morocco",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 74825.0,
+          "corrected_amount": 82000.0,
+          "source": "A/71/583, Table 2A, page 31: 82 thousand US dollars"
+        },
+        {
+          "source_row": 15682,
+          "entity": "ICAO",
+          "government_donor": "Morocco",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 56863.0,
+          "corrected_amount": 41000.0,
+          "source": "A/71/583, Table 2A, page 31: 41 thousand US dollars"
+        },
+        {
+          "source_row": 15687,
+          "entity": "UNIDO",
+          "government_donor": "Morocco",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 48157.16,
+          "corrected_amount": 53000.0,
+          "source": "A/71/583, Table 2A, page 32: 53 thousand US dollars"
+        },
+        {
+          "source_row": 15692,
+          "entity": "ICAO",
+          "government_donor": "Antigua and Barbuda",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3500.0,
+          "corrected_amount": 3000.0,
+          "source": "A/71/583, Table 2A, page 15: 3 thousand US dollars"
+        },
+        {
+          "source_row": 15700,
+          "entity": "IAEA",
+          "government_donor": "United Arab Emirates",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 505869.0,
+          "corrected_amount": 553000.0,
+          "source": "A/71/583, Table 2A, page 39: 553 thousand US dollars"
+        },
+        {
+          "source_row": 15701,
+          "entity": "ICAO",
+          "government_donor": "United Arab Emirates",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 64714.0,
+          "corrected_amount": 47000.0,
+          "source": "A/71/583, Table 2A, page 39: 47 thousand US dollars"
+        },
+        {
+          "source_row": 15708,
+          "entity": "UNIDO",
+          "government_donor": "United Arab Emirates",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 104299.0,
+          "corrected_amount": 114000.0,
+          "source": "A/71/583, Table 2A, page 40: 114 thousand US dollars"
+        },
+        {
+          "source_row": 15716,
+          "entity": "IAEA",
+          "government_donor": "Argentina",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 290356.0,
+          "corrected_amount": 318000.0,
+          "source": "A/71/583, Table 2A, page 15: 318 thousand US dollars"
+        },
+        {
+          "source_row": 15717,
+          "entity": "ICAO",
+          "government_donor": "Argentina",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 58266298.0,
+          "corrected_amount": 42070000.0,
+          "source": "A/71/583, Table 2A, page 15: 42,070 thousand US dollars"
+        },
+        {
+          "source_row": 15726,
+          "entity": "IAEA",
+          "government_donor": "Armenia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4886.0,
+          "corrected_amount": 5000.0,
+          "source": "A/71/583, Table 2A, page 15: 5 thousand US dollars"
+        },
+        {
+          "source_row": 15734,
+          "entity": "IAEA",
+          "government_donor": "Greece",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 10000.0,
+          "corrected_amount": 11000.0,
+          "source": "A/71/583, Table 2A, page 23: 11 thousand US dollars"
+        },
+        {
+          "source_row": 15735,
+          "entity": "ICAO",
+          "government_donor": "Greece",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 291931.0,
+          "corrected_amount": 211000.0,
+          "source": "A/71/583, Table 2A, page 23: 211 thousand US dollars"
+        },
+        {
+          "source_row": 15744,
+          "entity": "IAEA",
+          "government_donor": "Australia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2144616.0,
+          "corrected_amount": 2346000.0,
+          "source": "A/71/583, Table 2A, page 15: 2,346 thousand US dollars"
+        },
+        {
+          "source_row": 15745,
+          "entity": "ICAO",
+          "government_donor": "Australia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 117339.0,
+          "corrected_amount": 85000.0,
+          "source": "A/71/583, Table 2A, page 15: 85 thousand US dollars"
+        },
+        {
+          "source_row": 15747,
+          "entity": "IMO",
+          "government_donor": "Australia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 35428.0,
+          "corrected_amount": 52000.0,
+          "source": "A/71/583, Table 2A, page 15: 52 thousand US dollars"
+        },
+        {
+          "source_row": 15762,
+          "entity": "WIPO",
+          "government_donor": "Australia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 71771.0,
+          "corrected_amount": 72000.0,
+          "source": "A/71/583, Table 2A, page 16: 72 thousand US dollars"
+        },
+        {
+          "source_row": 15763,
+          "entity": "WTO",
+          "government_donor": "Australia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3050622.0,
+          "corrected_amount": 3078000.0,
+          "source": "A/71/583, Table 2A, page 16: 3,078 thousand US dollars"
+        },
+        {
+          "source_row": 15767,
+          "entity": "IAEA",
+          "government_donor": "Austria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 9653181.0,
+          "corrected_amount": 10561000.0,
+          "source": "A/71/583, Table 2A, page 15: 10,561 thousand US dollars"
+        },
+        {
+          "source_row": 15773,
+          "entity": "UNIDO",
+          "government_donor": "Austria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 959575.45,
+          "corrected_amount": 1050000.0,
+          "source": "A/71/583, Table 2A, page 16: 1,050 thousand US dollars"
+        },
+        {
+          "source_row": 15779,
+          "entity": "WTO",
+          "government_donor": "Austria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 209800.0,
+          "corrected_amount": 212000.0,
+          "source": "A/71/583, Table 2A, page 16: 212 thousand US dollars"
+        },
+        {
+          "source_row": 15780,
+          "entity": "IAEA",
+          "government_donor": "Azerbaijan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 26523.0,
+          "corrected_amount": 29000.0,
+          "source": "A/71/583, Table 2A, page 15: 29 thousand US dollars"
+        },
+        {
+          "source_row": 15781,
+          "entity": "ITU",
+          "government_donor": "Azerbaijan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 184128.0,
+          "corrected_amount": 186000.0,
+          "source": "A/71/583, Table 2A, page 15: 186 thousand US dollars"
+        },
+        {
+          "source_row": 15790,
+          "entity": "IAEA",
+          "government_donor": "Oman",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 68401.0,
+          "corrected_amount": 75000.0,
+          "source": "A/71/583, Table 2A, page 31: 75 thousand US dollars"
+        },
+        {
+          "source_row": 15791,
+          "entity": "ICAO",
+          "government_donor": "Oman",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 33.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 15793,
+          "entity": "IMO",
+          "government_donor": "Oman",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 14586.0,
+          "corrected_amount": 22000.0,
+          "source": "A/71/583, Table 2A, page 31: 22 thousand US dollars"
+        },
+        {
+          "source_row": 15798,
+          "entity": "UN Tourism",
+          "government_donor": "Oman",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 25981.68,
+          "corrected_amount": 28000.0,
+          "source": "A/71/583, Table 2A, page 32: 28 thousand US dollars"
+        },
+        {
+          "source_row": 15804,
+          "entity": "IAEA",
+          "government_donor": "New Zealand",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 233589.0,
+          "corrected_amount": 256000.0,
+          "source": "A/71/583, Table 2A, page 31: 256 thousand US dollars"
+        },
+        {
+          "source_row": 15805,
+          "entity": "ICAO",
+          "government_donor": "New Zealand",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 52377.0,
+          "corrected_amount": 38000.0,
+          "source": "A/71/583, Table 2A, page 31: 38 thousand US dollars"
+        },
+        {
+          "source_row": 15820,
+          "entity": "ICAO",
+          "government_donor": "Nepal",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -435696.0,
+          "corrected_amount": -315000.0,
+          "source": "A/71/583, Table 2A, page 31: -315 thousand US dollars"
+        },
+        {
+          "source_row": 15827,
+          "entity": "IAEA",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2393073.0,
+          "corrected_amount": 2618000.0,
+          "source": "A/71/583, Table 2A, page 31: 2,618 thousand US dollars"
+        },
+        {
+          "source_row": 15828,
+          "entity": "ICAO",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 132665.0,
+          "corrected_amount": 96000.0,
+          "source": "A/71/583, Table 2A, page 31: 96 thousand US dollars"
+        },
+        {
+          "source_row": 15830,
+          "entity": "IMO",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 870491.0,
+          "corrected_amount": 1290000.0,
+          "source": "A/71/583, Table 2A, page 31: 1,290 thousand US dollars"
+        },
+        {
+          "source_row": 15832,
+          "entity": "ITU",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 142492.0,
+          "corrected_amount": 144000.0,
+          "source": "A/71/583, Table 2A, page 31: 144 thousand US dollars"
+        },
+        {
+          "source_row": 15842,
+          "entity": "UNIDO",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3606065.8,
+          "corrected_amount": 3945000.0,
+          "source": "A/71/583, Table 2A, page 32: 3,945 thousand US dollars"
+        },
+        {
+          "source_row": 15850,
+          "entity": "WMO",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 123881.39,
+          "corrected_amount": 125000.0,
+          "source": "A/71/583, Table 2A, page 32: 125 thousand US dollars"
+        },
+        {
+          "source_row": 15851,
+          "entity": "WTO",
+          "government_donor": "Norway",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3426050.0,
+          "corrected_amount": 3457000.0,
+          "source": "A/71/583, Table 2A, page 32: 3,457 thousand US dollars"
+        },
+        {
+          "source_row": 15853,
+          "entity": "IAEA",
+          "government_donor": "Netherlands",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2261979.0,
+          "corrected_amount": 2475000.0,
+          "source": "A/71/583, Table 2A, page 31: 2,475 thousand US dollars"
+        },
+        {
+          "source_row": 15854,
+          "entity": "ICAO",
+          "government_donor": "Netherlands",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 53337.0,
+          "corrected_amount": 39000.0,
+          "source": "A/71/583, Table 2A, page 31: 39 thousand US dollars"
+        },
+        {
+          "source_row": 15859,
+          "entity": "IMO",
+          "government_donor": "Netherlands",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 29630.0,
+          "corrected_amount": 44000.0,
+          "source": "A/71/583, Table 2A, page 31: 44 thousand US dollars"
+        },
+        {
+          "source_row": 15876,
+          "entity": "WTO",
+          "government_donor": "Netherlands",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2245000.0,
+          "corrected_amount": 2265000.0,
+          "source": "A/71/583, Table 2A, page 32: 2,265 thousand US dollars"
+        },
+        {
+          "source_row": 15879,
+          "entity": "IAEA",
+          "government_donor": "Nigeria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 60723.0,
+          "corrected_amount": 66000.0,
+          "source": "A/71/583, Table 2A, page 31: 66 thousand US dollars"
+        },
+        {
+          "source_row": 15880,
+          "entity": "ICAO",
+          "government_donor": "Nigeria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 371622.0,
+          "corrected_amount": 268000.0,
+          "source": "A/71/583, Table 2A, page 31: 268 thousand US dollars"
+        },
+        {
+          "source_row": 15886,
+          "entity": "UNIDO",
+          "government_donor": "Nigeria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2454606.88,
+          "corrected_amount": 2686000.0,
+          "source": "A/71/583, Table 2A, page 32: 2,686 thousand US dollars"
+        },
+        {
+          "source_row": 15890,
+          "entity": "IAEA",
+          "government_donor": "Namibia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 15788.0,
+          "corrected_amount": 17000.0,
+          "source": "A/71/583, Table 2A, page 31: 17 thousand US dollars"
+        },
+        {
+          "source_row": 15891,
+          "entity": "ICAO",
+          "government_donor": "Namibia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3183560.0,
+          "corrected_amount": 2299000.0,
+          "source": "A/71/583, Table 2A, page 31: 2,299 thousand US dollars"
+        },
+        {
+          "source_row": 15900,
+          "entity": "IAEA",
+          "government_donor": "Mozambique",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2094.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 31: 2 thousand US dollars"
+        },
+        {
+          "source_row": 15901,
+          "entity": "ICAO",
+          "government_donor": "Mozambique",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 264158.0,
+          "corrected_amount": 191000.0,
+          "source": "A/71/583, Table 2A, page 31: 191 thousand US dollars"
+        },
+        {
+          "source_row": 15902,
+          "entity": "UN Tourism",
+          "government_donor": "Mozambique",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -1270.9,
+          "corrected_amount": -1000.0,
+          "source": "A/71/583, Table 2A, page 32: -1 thousand US dollars"
+        },
+        {
+          "source_row": 15906,
+          "entity": "IAEA",
+          "government_donor": "Mexico",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1237500.0,
+          "corrected_amount": 1354000.0,
+          "source": "A/71/583, Table 2A, page 29: 1,354 thousand US dollars"
+        },
+        {
+          "source_row": 15907,
+          "entity": "ICAO",
+          "government_donor": "Mexico",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2044512.0,
+          "corrected_amount": 1476000.0,
+          "source": "A/71/583, Table 2A, page 29: 1,476 thousand US dollars"
+        },
+        {
+          "source_row": 15910,
+          "entity": "ITU",
+          "government_donor": "Mexico",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 41282.0,
+          "corrected_amount": 42000.0,
+          "source": "A/71/583, Table 2A, page 29: 42 thousand US dollars"
+        },
+        {
+          "source_row": 15922,
+          "entity": "WMO",
+          "government_donor": "Mexico",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 680595.25,
+          "corrected_amount": 687000.0,
+          "source": "A/71/583, Table 2A, page 30: 687 thousand US dollars"
+        },
+        {
+          "source_row": 15929,
+          "entity": "ICAO",
+          "government_donor": "Aruba",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4807.0,
+          "corrected_amount": 3000.0,
+          "source": "A/71/583, Table 2A, page 15: 3 thousand US dollars"
+        },
+        {
+          "source_row": 15931,
+          "entity": "IAEA",
+          "government_donor": "Mongolia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 8000.0,
+          "corrected_amount": 9000.0,
+          "source": "A/71/583, Table 2A, page 29: 9 thousand US dollars"
+        },
+        {
+          "source_row": 15935,
+          "entity": "UNIDO",
+          "government_donor": "Mongolia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 106920.0,
+          "corrected_amount": 117000.0,
+          "source": "A/71/583, Table 2A, page 30: 117 thousand US dollars"
+        },
+        {
+          "source_row": 15938,
+          "entity": "ICAO",
+          "government_donor": "Afghanistan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 121758.0,
+          "corrected_amount": 88000.0,
+          "source": "A/71/583, Table 2A, page 15: 88 thousand US dollars"
+        },
+        {
+          "source_row": 15943,
+          "entity": "IAEA",
+          "government_donor": "Bahrain",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 52129.0,
+          "corrected_amount": 57000.0,
+          "source": "A/71/583, Table 2A, page 15: 57 thousand US dollars"
+        },
+        {
+          "source_row": 15945,
+          "entity": "UNIDO",
+          "government_donor": "Bahrain",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1130794.6,
+          "corrected_amount": 1237000.0,
+          "source": "A/71/583, Table 2A, page 16: 1,237 thousand US dollars"
+        },
+        {
+          "source_row": 15948,
+          "entity": "IMO",
+          "government_donor": "Barbados",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 564.0,
+          "corrected_amount": 1000.0,
+          "source": "A/71/583, Table 2A, page 17: 1 thousand US dollars"
+        },
+        {
+          "source_row": 15954,
+          "entity": "IAEA",
+          "government_donor": "Myanmar",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6980.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 31: 8 thousand US dollars"
+        },
+        {
+          "source_row": 15960,
+          "entity": "UN Tourism",
+          "government_donor": "Burundi",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -705.6,
+          "corrected_amount": -1000.0,
+          "source": "A/71/583, Table 2A, page 18: -1 thousand US dollars"
+        },
+        {
+          "source_row": 15965,
+          "entity": "IAEA",
+          "government_donor": "Belgium",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1410749.0,
+          "corrected_amount": 1543000.0,
+          "source": "A/71/583, Table 2A, page 17: 1,543 thousand US dollars"
+        },
+        {
+          "source_row": 15966,
+          "entity": "ICAO",
+          "government_donor": "Belgium",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 511492.0,
+          "corrected_amount": 369000.0,
+          "source": "A/71/583, Table 2A, page 17: 369 thousand US dollars"
+        },
+        {
+          "source_row": 15968,
+          "entity": "IMO",
+          "government_donor": "Belgium",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6787.0,
+          "corrected_amount": 10000.0,
+          "source": "A/71/583, Table 2A, page 17: 10 thousand US dollars"
+        },
+        {
+          "source_row": 15976,
+          "entity": "UNIDO",
+          "government_donor": "Belgium",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -39859.24,
+          "corrected_amount": -44000.0,
+          "source": "A/71/583, Table 2A, page 18: -44 thousand US dollars"
+        },
+        {
+          "source_row": 15983,
+          "entity": "ICAO",
+          "government_donor": "Benin",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5096.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 17: 4 thousand US dollars"
+        },
+        {
+          "source_row": 15987,
+          "entity": "IAEA",
+          "government_donor": "Mali",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 7435.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 29: 8 thousand US dollars"
+        },
+        {
+          "source_row": 15988,
+          "entity": "ICAO",
+          "government_donor": "Mali",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5316.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 29: 4 thousand US dollars"
+        },
+        {
+          "source_row": 15994,
+          "entity": "IAEA",
+          "government_donor": "Burkina Faso",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4655.0,
+          "corrected_amount": 5000.0,
+          "source": "A/71/583, Table 2A, page 17: 5 thousand US dollars"
+        },
+        {
+          "source_row": 16001,
+          "entity": "IAEA",
+          "government_donor": "Bangladesh",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6980.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 15: 8 thousand US dollars"
+        },
+        {
+          "source_row": 16002,
+          "entity": "ICAO",
+          "government_donor": "Bangladesh",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 57409.0,
+          "corrected_amount": 41000.0,
+          "source": "A/71/583, Table 2A, page 15: 41 thousand US dollars"
+        },
+        {
+          "source_row": 16010,
+          "entity": "IAEA",
+          "government_donor": "Bulgaria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 31409.0,
+          "corrected_amount": 34000.0,
+          "source": "A/71/583, Table 2A, page 17: 34 thousand US dollars"
+        },
+        {
+          "source_row": 16011,
+          "entity": "ICAO",
+          "government_donor": "Bulgaria",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 53680.0,
+          "corrected_amount": 39000.0,
+          "source": "A/71/583, Table 2A, page 17: 39 thousand US dollars"
+        },
+        {
+          "source_row": 16020,
+          "entity": "ICAO",
+          "government_donor": "Bahamas",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6068902.0,
+          "corrected_amount": 4382000.0,
+          "source": "A/71/583, Table 2A, page 15: 4,382 thousand US dollars"
+        },
+        {
+          "source_row": 16026,
+          "entity": "IAEA",
+          "government_donor": "Bosnia and Herzegovina",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 13168.0,
+          "corrected_amount": 14000.0,
+          "source": "A/71/583, Table 2A, page 17: 14 thousand US dollars"
+        },
+        {
+          "source_row": 16033,
+          "entity": "IAEA",
+          "government_donor": "Madagascar",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2094.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 29: 2 thousand US dollars"
+        },
+        {
+          "source_row": 16034,
+          "entity": "ICAO",
+          "government_donor": "Madagascar",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 246775.0,
+          "corrected_amount": 178000.0,
+          "source": "A/71/583, Table 2A, page 29: 178 thousand US dollars"
+        },
+        {
+          "source_row": 16041,
+          "entity": "IAEA",
+          "government_donor": "Belarus",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 37690.0,
+          "corrected_amount": 41000.0,
+          "source": "A/71/583, Table 2A, page 17: 41 thousand US dollars"
+        },
+        {
+          "source_row": 16042,
+          "entity": "ICAO",
+          "government_donor": "Belarus",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 12409.0,
+          "corrected_amount": 9000.0,
+          "source": "A/71/583, Table 2A, page 17: 9 thousand US dollars"
+        },
+        {
+          "source_row": 16044,
+          "entity": "ICAO",
+          "government_donor": "Belize",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1285.0,
+          "corrected_amount": 1000.0,
+          "source": "A/71/583, Table 2A, page 17: 1 thousand US dollars"
+        },
+        {
+          "source_row": 16048,
+          "entity": "ICAO",
+          "government_donor": "Bolivia (Plurinational State of)",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 575024.0,
+          "corrected_amount": 415000.0,
+          "source": "A/71/583, Table 2A, page 17: 415 thousand US dollars"
+        },
+        {
+          "source_row": 16054,
+          "entity": "IAEA",
+          "government_donor": "Botswana",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 21861.0,
+          "corrected_amount": 24000.0,
+          "source": "A/71/583, Table 2A, page 17: 24 thousand US dollars"
+        },
+        {
+          "source_row": 16055,
+          "entity": "ICAO",
+          "government_donor": "Botswana",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5914.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 17: 4 thousand US dollars"
+        },
+        {
+          "source_row": 16062,
+          "entity": "ICAO",
+          "government_donor": "Brazil",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 939954.0,
+          "corrected_amount": 679000.0,
+          "source": "A/71/583, Table 2A, page 17: 679 thousand US dollars"
+        },
+        {
+          "source_row": 16077,
+          "entity": "WIPO",
+          "government_donor": "Brazil",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 39489.0,
+          "corrected_amount": 40000.0,
+          "source": "A/71/583, Table 2A, page 18: 40 thousand US dollars"
+        },
+        {
+          "source_row": 16079,
+          "entity": "IAEA",
+          "government_donor": "Monaco",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1649696.0,
+          "corrected_amount": 1805000.0,
+          "source": "A/71/583, Table 2A, page 29: 1,805 thousand US dollars"
+        },
+        {
+          "source_row": 16092,
+          "entity": "IAEA",
+          "government_donor": "Canada",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 14251089.0,
+          "corrected_amount": 15592000.0,
+          "source": "A/71/583, Table 2A, page 19: 15,592 thousand US dollars"
+        },
+        {
+          "source_row": 16093,
+          "entity": "ICAO",
+          "government_donor": "Canada",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1649553.0,
+          "corrected_amount": 1191000.0,
+          "source": "A/71/583, Table 2A, page 19: 1,191 thousand US dollars"
+        },
+        {
+          "source_row": 16095,
+          "entity": "IMO",
+          "government_donor": "Canada",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 547605.0,
+          "corrected_amount": 811000.0,
+          "source": "A/71/583, Table 2A, page 19: 811 thousand US dollars"
+        },
+        {
+          "source_row": 16105,
+          "entity": "UNIDO",
+          "government_donor": "Canada",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2264430.2,
+          "corrected_amount": 2477000.0,
+          "source": "A/71/583, Table 2A, page 20: 2,477 thousand US dollars"
+        },
+        {
+          "source_row": 16112,
+          "entity": "WMO",
+          "government_donor": "Canada",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 75124.3,
+          "corrected_amount": 76000.0,
+          "source": "A/71/583, Table 2A, page 20: 76 thousand US dollars"
+        },
+        {
+          "source_row": 16113,
+          "entity": "WTO",
+          "government_donor": "Canada",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 37211.0,
+          "corrected_amount": 38000.0,
+          "source": "A/71/583, Table 2A, page 20: 38 thousand US dollars"
+        },
+        {
+          "source_row": 16115,
+          "entity": "IAEA",
+          "government_donor": "Denmark",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1090410.0,
+          "corrected_amount": 1193000.0,
+          "source": "A/71/583, Table 2A, page 21: 1,193 thousand US dollars"
+        },
+        {
+          "source_row": 16116,
+          "entity": "ICAO",
+          "government_donor": "Denmark",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 56.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 16120,
+          "entity": "IMO",
+          "government_donor": "Denmark",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 94155.0,
+          "corrected_amount": 139000.0,
+          "source": "A/71/583, Table 2A, page 21: 139 thousand US dollars"
+        },
+        {
+          "source_row": 16127,
+          "entity": "UNIDO",
+          "government_donor": "Denmark",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -41461.24,
+          "corrected_amount": -45000.0,
+          "source": "A/71/583, Table 2A, page 22: -45 thousand US dollars"
+        },
+        {
+          "source_row": 16134,
+          "entity": "WTO",
+          "government_donor": "Denmark",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 800056.0,
+          "corrected_amount": 807000.0,
+          "source": "A/71/583, Table 2A, page 22: 807 thousand US dollars"
+        },
+        {
+          "source_row": 16138,
+          "entity": "WMO",
+          "government_donor": "Denmark",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 32167.74,
+          "corrected_amount": 32000.0,
+          "source": "A/71/583, Table 2A, page 22: 32 thousand US dollars"
+        },
+        {
+          "source_row": 16140,
+          "entity": "IAEA",
+          "government_donor": "France",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5840369.0,
+          "corrected_amount": 6390000.0,
+          "source": "A/71/583, Table 2A, page 23: 6,390 thousand US dollars"
+        },
+        {
+          "source_row": 16141,
+          "entity": "ICAO",
+          "government_donor": "France",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 73222.0,
+          "corrected_amount": 53000.0,
+          "source": "A/71/583, Table 2A, page 23: 53 thousand US dollars"
+        },
+        {
+          "source_row": 16144,
+          "entity": "IMO",
+          "government_donor": "France",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 23287.0,
+          "corrected_amount": 34000.0,
+          "source": "A/71/583, Table 2A, page 23: 34 thousand US dollars"
+        },
+        {
+          "source_row": 16154,
+          "entity": "UNIDO",
+          "government_donor": "France",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 622449.14,
+          "corrected_amount": 681000.0,
+          "source": "A/71/583, Table 2A, page 24: 681 thousand US dollars"
+        },
+        {
+          "source_row": 16161,
+          "entity": "WIPO",
+          "government_donor": "France",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 292805.0,
+          "corrected_amount": 295000.0,
+          "source": "A/71/583, Table 2A, page 24: 295 thousand US dollars"
+        },
+        {
+          "source_row": 16162,
+          "entity": "WMO",
+          "government_donor": "France",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 24954.62,
+          "corrected_amount": 25000.0,
+          "source": "A/71/583, Table 2A, page 24: 25 thousand US dollars"
+        },
+        {
+          "source_row": 16163,
+          "entity": "WTO",
+          "government_donor": "France",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1137700.0,
+          "corrected_amount": 1148000.0,
+          "source": "A/71/583, Table 2A, page 24: 1,148 thousand US dollars"
+        },
+        {
+          "source_row": 16165,
+          "entity": "IAEA",
+          "government_donor": "Italy",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2796692.0,
+          "corrected_amount": 3060000.0,
+          "source": "A/71/583, Table 2A, page 25: 3,060 thousand US dollars"
+        },
+        {
+          "source_row": 16166,
+          "entity": "ICAO",
+          "government_donor": "Italy",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 30458.0,
+          "corrected_amount": 22000.0,
+          "source": "A/71/583, Table 2A, page 25: 22 thousand US dollars"
+        },
+        {
+          "source_row": 16179,
+          "entity": "UNIDO",
+          "government_donor": "Italy",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3792567.88,
+          "corrected_amount": 4149000.0,
+          "source": "A/71/583, Table 2A, page 26: 4,149 thousand US dollars"
+        },
+        {
+          "source_row": 16187,
+          "entity": "IAEA",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 19112314.0,
+          "corrected_amount": 20911000.0,
+          "source": "A/71/583, Table 2A, page 27: 20,911 thousand US dollars"
+        },
+        {
+          "source_row": 16188,
+          "entity": "ICAO",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 392636.0,
+          "corrected_amount": 283000.0,
+          "source": "A/71/583, Table 2A, page 27: 283 thousand US dollars"
+        },
+        {
+          "source_row": 16190,
+          "entity": "IMO",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 96415.0,
+          "corrected_amount": 143000.0,
+          "source": "A/71/583, Table 2A, page 27: 143 thousand US dollars"
+        },
+        {
+          "source_row": 16193,
+          "entity": "ITU",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 470584.0,
+          "corrected_amount": 475000.0,
+          "source": "A/71/583, Table 2A, page 27: 475 thousand US dollars"
+        },
+        {
+          "source_row": 16202,
+          "entity": "UNIDO",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 7018720.02,
+          "corrected_amount": 7679000.0,
+          "source": "A/71/583, Table 2A, page 28: 7,679 thousand US dollars"
+        },
+        {
+          "source_row": 16208,
+          "entity": "UN Tourism",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 465006.13,
+          "corrected_amount": 509000.0,
+          "source": "A/71/583, Table 2A, page 28: 509 thousand US dollars"
+        },
+        {
+          "source_row": 16212,
+          "entity": "WIPO",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6331615.0,
+          "corrected_amount": 6389000.0,
+          "source": "A/71/583, Table 2A, page 28: 6,389 thousand US dollars"
+        },
+        {
+          "source_row": 16213,
+          "entity": "WTO",
+          "government_donor": "Japan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 267413.0,
+          "corrected_amount": 270000.0,
+          "source": "A/71/583, Table 2A, page 28: 270 thousand US dollars"
+        },
+        {
+          "source_row": 16215,
+          "entity": "IAEA",
+          "government_donor": "Spain",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 454791.0,
+          "corrected_amount": 498000.0,
+          "source": "A/71/583, Table 2A, page 35: 498 thousand US dollars"
+        },
+        {
+          "source_row": 16216,
+          "entity": "ICAO",
+          "government_donor": "Spain",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 118369.0,
+          "corrected_amount": 85000.0,
+          "source": "A/71/583, Table 2A, page 35: 85 thousand US dollars"
+        },
+        {
+          "source_row": 16226,
+          "entity": "UNIDO",
+          "government_donor": "Spain",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 156417.46,
+          "corrected_amount": 171000.0,
+          "source": "A/71/583, Table 2A, page 36: 171 thousand US dollars"
+        },
+        {
+          "source_row": 16230,
+          "entity": "UN Tourism",
+          "government_donor": "Spain",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 92000.0,
+          "corrected_amount": 101000.0,
+          "source": "A/71/583, Table 2A, page 36: 101 thousand US dollars"
+        },
+        {
+          "source_row": 16234,
+          "entity": "WIPO",
+          "government_donor": "Spain",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 169143.0,
+          "corrected_amount": 171000.0,
+          "source": "A/71/583, Table 2A, page 36: 171 thousand US dollars"
+        },
+        {
+          "source_row": 16239,
+          "entity": "IAEA",
+          "government_donor": "Sweden",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 941034.0,
+          "corrected_amount": 1030000.0,
+          "source": "A/71/583, Table 2A, page 37: 1,030 thousand US dollars"
+        },
+        {
+          "source_row": 16240,
+          "entity": "ICAO",
+          "government_donor": "Sweden",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 47697.0,
+          "corrected_amount": 34000.0,
+          "source": "A/71/583, Table 2A, page 37: 34 thousand US dollars"
+        },
+        {
+          "source_row": 16253,
+          "entity": "UNIDO",
+          "government_donor": "Sweden",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3357505.01,
+          "corrected_amount": 3673000.0,
+          "source": "A/71/583, Table 2A, page 38: 3,673 thousand US dollars"
+        },
+        {
+          "source_row": 16262,
+          "entity": "WTO",
+          "government_donor": "Sweden",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1186314.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: the printed value is not this row converted at the organization's rate, so the row cannot be matched with certainty (A/71/583, Table 2A, page 38, prints 30,464 thousand US dollars)."
+        },
+        {
+          "source_row": 16268,
+          "entity": "IAEA",
+          "government_donor": "United Kingdom of Great Britain and Northern Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 14084303.0,
+          "corrected_amount": 15410000.0,
+          "source": "A/71/583, Table 2A, page 39: 15,410 thousand US dollars"
+        },
+        {
+          "source_row": 16269,
+          "entity": "ICAO",
+          "government_donor": "United Kingdom of Great Britain and Northern Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 143513.0,
+          "corrected_amount": 104000.0,
+          "source": "A/71/583, Table 2A, page 39: 104 thousand US dollars"
+        },
+        {
+          "source_row": 16271,
+          "entity": "IMO",
+          "government_donor": "United Kingdom of Great Britain and Northern Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1107000.0,
+          "corrected_amount": 1640000.0,
+          "source": "A/71/583, Table 2A, page 39: 1,640 thousand US dollars"
+        },
+        {
+          "source_row": 16289,
+          "entity": "WMO",
+          "government_donor": "United Kingdom of Great Britain and Northern Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4950.0,
+          "corrected_amount": 5000.0,
+          "source": "A/71/583, Table 2A, page 40: 5 thousand US dollars"
+        },
+        {
+          "source_row": 16290,
+          "entity": "WMO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1309996.49,
+          "corrected_amount": 1322000.0,
+          "source": "A/71/583, Table 2A, page 40: 1,322 thousand US dollars"
+        },
+        {
+          "source_row": 16292,
+          "entity": "IAEA",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 7084845.0,
+          "corrected_amount": 7751000.0,
+          "source": "A/71/583, Table 2A, page 23: 7,751 thousand US dollars"
+        },
+        {
+          "source_row": 16293,
+          "entity": "ICAO",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 349767.0,
+          "corrected_amount": 253000.0,
+          "source": "A/71/583, Table 2A, page 23: 253 thousand US dollars"
+        },
+        {
+          "source_row": 16298,
+          "entity": "IMO",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 168022.0,
+          "corrected_amount": 249000.0,
+          "source": "A/71/583, Table 2A, page 23: 249 thousand US dollars"
+        },
+        {
+          "source_row": 16307,
+          "entity": "UNIDO",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 648854.45,
+          "corrected_amount": 710000.0,
+          "source": "A/71/583, Table 2A, page 24: 710 thousand US dollars"
+        },
+        {
+          "source_row": 16312,
+          "entity": "UN Tourism",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 58800.0,
+          "corrected_amount": 64000.0,
+          "source": "A/71/583, Table 2A, page 24: 64 thousand US dollars"
+        },
+        {
+          "source_row": 16316,
+          "entity": "WIPO",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 286930.0,
+          "corrected_amount": 290000.0,
+          "source": "A/71/583, Table 2A, page 24: 290 thousand US dollars"
+        },
+        {
+          "source_row": 16317,
+          "entity": "WTO",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1222900.0,
+          "corrected_amount": 1234000.0,
+          "source": "A/71/583, Table 2A, page 24: 1,234 thousand US dollars"
+        },
+        {
+          "source_row": 16321,
+          "entity": "WMO",
+          "government_donor": "Germany",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 351379.77,
+          "corrected_amount": 355000.0,
+          "source": "A/71/583, Table 2A, page 24: 355 thousand US dollars"
+        },
+        {
+          "source_row": 16323,
+          "entity": "IAEA",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5092999.0,
+          "corrected_amount": 5572000.0,
+          "source": "A/71/583, Table 2A, page 33: 5,572 thousand US dollars"
+        },
+        {
+          "source_row": 16324,
+          "entity": "ICAO",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 606188.0,
+          "corrected_amount": 438000.0,
+          "source": "A/71/583, Table 2A, page 33: 438 thousand US dollars"
+        },
+        {
+          "source_row": 16328,
+          "entity": "IMO",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 524525.0,
+          "corrected_amount": 777000.0,
+          "source": "A/71/583, Table 2A, page 33: 777 thousand US dollars"
+        },
+        {
+          "source_row": 16330,
+          "entity": "ITU",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 128115.0,
+          "corrected_amount": 129000.0,
+          "source": "A/71/583, Table 2A, page 33: 129 thousand US dollars"
+        },
+        {
+          "source_row": 16338,
+          "entity": "UNIDO",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3300619.43,
+          "corrected_amount": 3611000.0,
+          "source": "A/71/583, Table 2A, page 34: 3,611 thousand US dollars"
+        },
+        {
+          "source_row": 16343,
+          "entity": "UN Tourism",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 132204.4,
+          "corrected_amount": 145000.0,
+          "source": "A/71/583, Table 2A, page 34: 145 thousand US dollars"
+        },
+        {
+          "source_row": 16347,
+          "entity": "WIPO",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2336307.0,
+          "corrected_amount": 2358000.0,
+          "source": "A/71/583, Table 2A, page 34: 2,358 thousand US dollars"
+        },
+        {
+          "source_row": 16348,
+          "entity": "WMO",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 167306.8,
+          "corrected_amount": 169000.0,
+          "source": "A/71/583, Table 2A, page 34: 169 thousand US dollars"
+        },
+        {
+          "source_row": 16349,
+          "entity": "WTO",
+          "government_donor": "Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 346500.0,
+          "corrected_amount": 350000.0,
+          "source": "A/71/583, Table 2A, page 34: 350 thousand US dollars"
+        },
+        {
+          "source_row": 16352,
+          "entity": "IAEA",
+          "government_donor": "Switzerland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1061852.0,
+          "corrected_amount": 1162000.0,
+          "source": "A/71/583, Table 2A, page 37: 1,162 thousand US dollars"
+        },
+        {
+          "source_row": 16353,
+          "entity": "ICAO",
+          "government_donor": "Switzerland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 63356.0,
+          "corrected_amount": 46000.0,
+          "source": "A/71/583, Table 2A, page 37: 46 thousand US dollars"
+        },
+        {
+          "source_row": 16364,
+          "entity": "UNIDO",
+          "government_donor": "Switzerland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 14443103.07,
+          "corrected_amount": 15802000.0,
+          "source": "A/71/583, Table 2A, page 38: 15,802 thousand US dollars"
+        },
+        {
+          "source_row": 16371,
+          "entity": "WIPO",
+          "government_donor": "Switzerland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 50334.0,
+          "corrected_amount": 51000.0,
+          "source": "A/71/583, Table 2A, page 38: 51 thousand US dollars"
+        },
+        {
+          "source_row": 16372,
+          "entity": "WMO",
+          "government_donor": "Switzerland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 374630.0,
+          "corrected_amount": 378000.0,
+          "source": "A/71/583, Table 2A, page 38: 378 thousand US dollars"
+        },
+        {
+          "source_row": 16373,
+          "entity": "WTO",
+          "government_donor": "Switzerland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 50000.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: the printed value is not this row converted at the organization's rate, so the row cannot be matched with certainty (A/71/583, Table 2A, page 38, prints 5,278 thousand US dollars)."
+        },
+        {
+          "source_row": 16382,
+          "entity": "IAEA",
+          "government_donor": "Luxembourg",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 54442.0,
+          "corrected_amount": 60000.0,
+          "source": "A/71/583, Table 2A, page 29: 60 thousand US dollars"
+        },
+        {
+          "source_row": 16383,
+          "entity": "ICAO",
+          "government_donor": "Luxembourg",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 48885.0,
+          "corrected_amount": 35000.0,
+          "source": "A/71/583, Table 2A, page 29: 35 thousand US dollars"
+        },
+        {
+          "source_row": 16393,
+          "entity": "UNIDO",
+          "government_donor": "Luxembourg",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 450000.0,
+          "corrected_amount": 492000.0,
+          "source": "A/71/583, Table 2A, page 30: 492 thousand US dollars"
+        },
+        {
+          "source_row": 16401,
+          "entity": "ICAO",
+          "government_donor": "Cambodia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4125.0,
+          "corrected_amount": 3000.0,
+          "source": "A/71/583, Table 2A, page 19: 3 thousand US dollars"
+        },
+        {
+          "source_row": 16410,
+          "entity": "IAEA",
+          "government_donor": "Chad",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2000.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 19: 2 thousand US dollars"
+        },
+        {
+          "source_row": 16417,
+          "entity": "IAEA",
+          "government_donor": "Chile",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 249230.0,
+          "corrected_amount": 273000.0,
+          "source": "A/71/583, Table 2A, page 19: 273 thousand US dollars"
+        },
+        {
+          "source_row": 16418,
+          "entity": "ICAO",
+          "government_donor": "Chile",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 36470.0,
+          "corrected_amount": 26000.0,
+          "source": "A/71/583, Table 2A, page 19: 26 thousand US dollars"
+        },
+        {
+          "source_row": 16429,
+          "entity": "IAEA",
+          "government_donor": "China",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4238786.0,
+          "corrected_amount": 4638000.0,
+          "source": "A/71/583, Table 2A, page 19: 4,638 thousand US dollars"
+        },
+        {
+          "source_row": 16430,
+          "entity": "ICAO",
+          "government_donor": "China",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 982031.0,
+          "corrected_amount": 709000.0,
+          "source": "A/71/583, Table 2A, page 19: 709 thousand US dollars"
+        },
+        {
+          "source_row": 16431,
+          "entity": "IMO",
+          "government_donor": "China",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 202550.0,
+          "corrected_amount": 300000.0,
+          "source": "A/71/583, Table 2A, page 19: 300 thousand US dollars"
+        },
+        {
+          "source_row": 16439,
+          "entity": "UNIDO",
+          "government_donor": "China",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5833389.05,
+          "corrected_amount": 6382000.0,
+          "source": "A/71/583, Table 2A, page 20: 6,382 thousand US dollars"
+        },
+        {
+          "source_row": 16442,
+          "entity": "UN Tourism",
+          "government_donor": "China",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 37383.0,
+          "corrected_amount": 41000.0,
+          "source": "A/71/583, Table 2A, page 20: 41 thousand US dollars"
+        },
+        {
+          "source_row": 16446,
+          "entity": "WTO",
+          "government_donor": "China",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 485000.0,
+          "corrected_amount": 489000.0,
+          "source": "A/71/583, Table 2A, page 20: 489 thousand US dollars"
+        },
+        {
+          "source_row": 16454,
+          "entity": "IAEA",
+          "government_donor": "Cameroon",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 21582.0,
+          "corrected_amount": 24000.0,
+          "source": "A/71/583, Table 2A, page 19: 24 thousand US dollars"
+        },
+        {
+          "source_row": 16455,
+          "entity": "ICAO",
+          "government_donor": "Cameroon",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 13771.0,
+          "corrected_amount": 10000.0,
+          "source": "A/71/583, Table 2A, page 19: 10 thousand US dollars"
+        },
+        {
+          "source_row": 16460,
+          "entity": "UNIDO",
+          "government_donor": "Cameroon",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 538074.64,
+          "corrected_amount": 589000.0,
+          "source": "A/71/583, Table 2A, page 20: 589 thousand US dollars"
+        },
+        {
+          "source_row": 16467,
+          "entity": "IAEA",
+          "government_donor": "Democratic Republic of the Congo",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2094.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 21: 2 thousand US dollars"
+        },
+        {
+          "source_row": 16468,
+          "entity": "ICAO",
+          "government_donor": "Democratic Republic of the Congo",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -10525.0,
+          "corrected_amount": -8000.0,
+          "source": "A/71/583, Table 2A, page 21: -8 thousand US dollars"
+        },
+        {
+          "source_row": 16471,
+          "entity": "UNIDO",
+          "government_donor": "Democratic Republic of the Congo",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1196080.8,
+          "corrected_amount": 1309000.0,
+          "source": "A/71/583, Table 2A, page 22: 1,309 thousand US dollars"
+        },
+        {
+          "source_row": 16475,
+          "entity": "IAEA",
+          "government_donor": "Congo",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6951.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 19: 8 thousand US dollars"
+        },
+        {
+          "source_row": 16476,
+          "entity": "ICAO",
+          "government_donor": "Congo",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5712.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 19: 4 thousand US dollars"
+        },
+        {
+          "source_row": 16482,
+          "entity": "IAEA",
+          "government_donor": "Lao People's Democratic Republic",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1396.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 27: 2 thousand US dollars"
+        },
+        {
+          "source_row": 16487,
+          "entity": "ICAO",
+          "government_donor": "Comoros",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 45.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 16490,
+          "entity": "IAEA",
+          "government_donor": "Colombia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 103146.0,
+          "corrected_amount": 113000.0,
+          "source": "A/71/583, Table 2A, page 19: 113 thousand US dollars"
+        },
+        {
+          "source_row": 16491,
+          "entity": "ICAO",
+          "government_donor": "Colombia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 142035.0,
+          "corrected_amount": 103000.0,
+          "source": "A/71/583, Table 2A, page 19: 103 thousand US dollars"
+        },
+        {
+          "source_row": 16498,
+          "entity": "UNIDO",
+          "government_donor": "Colombia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 242674.7,
+          "corrected_amount": 266000.0,
+          "source": "A/71/583, Table 2A, page 20: 266 thousand US dollars"
+        },
+        {
+          "source_row": 16503,
+          "entity": "IAEA",
+          "government_donor": "Costa Rica",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 125825.0,
+          "corrected_amount": 138000.0,
+          "source": "A/71/583, Table 2A, page 19: 138 thousand US dollars"
+        },
+        {
+          "source_row": 16504,
+          "entity": "ICAO",
+          "government_donor": "Costa Rica",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3407475.0,
+          "corrected_amount": 2460000.0,
+          "source": "A/71/583, Table 2A, page 19: 2,460 thousand US dollars"
+        },
+        {
+          "source_row": 16512,
+          "entity": "WIPO",
+          "government_donor": "Costa Rica",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5284.0,
+          "corrected_amount": 5000.0,
+          "source": "A/71/583, Table 2A, page 20: 5 thousand US dollars"
+        },
+        {
+          "source_row": 16514,
+          "entity": "ICAO",
+          "government_donor": "Cabo Verde",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 212571.0,
+          "corrected_amount": 153000.0,
+          "source": "A/71/583, Table 2A, page 19: 153 thousand US dollars"
+        },
+        {
+          "source_row": 16517,
+          "entity": "IAEA",
+          "government_donor": "Croatia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 220454.0,
+          "corrected_amount": 241000.0,
+          "source": "A/71/583, Table 2A, page 21: 241 thousand US dollars"
+        },
+        {
+          "source_row": 16523,
+          "entity": "IAEA",
+          "government_donor": "Cuba",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 49249.0,
+          "corrected_amount": 54000.0,
+          "source": "A/71/583, Table 2A, page 21: 54 thousand US dollars"
+        },
+        {
+          "source_row": 16524,
+          "entity": "ICAO",
+          "government_donor": "Cuba",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4259.0,
+          "corrected_amount": 3000.0,
+          "source": "A/71/583, Table 2A, page 21: 3 thousand US dollars"
+        },
+        {
+          "source_row": 16528,
+          "entity": "IAEA",
+          "government_donor": "Czechia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 350496.0,
+          "corrected_amount": 383000.0,
+          "source": "A/71/583, Table 2A, page 21: 383 thousand US dollars"
+        },
+        {
+          "source_row": 16529,
+          "entity": "ICAO",
+          "government_donor": "Czechia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 49352.0,
+          "corrected_amount": 36000.0,
+          "source": "A/71/583, Table 2A, page 21: 36 thousand US dollars"
+        },
+        {
+          "source_row": 16536,
+          "entity": "UNIDO",
+          "government_donor": "Czechia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3473.35,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 22: 4 thousand US dollars"
+        },
+        {
+          "source_row": 16548,
+          "entity": "IAEA",
+          "government_donor": "Dominican Republic",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 30013.0,
+          "corrected_amount": 33000.0,
+          "source": "A/71/583, Table 2A, page 21: 33 thousand US dollars"
+        },
+        {
+          "source_row": 16549,
+          "entity": "ICAO",
+          "government_donor": "Dominican Republic",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1867.0,
+          "corrected_amount": 1000.0,
+          "source": "A/71/583, Table 2A, page 21: 1 thousand US dollars"
+        },
+        {
+          "source_row": 16555,
+          "entity": "UNIDO",
+          "government_donor": "Democratic People's Republic of Korea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -33389.63,
+          "corrected_amount": -37000.0,
+          "source": "A/71/583, Table 2A, page 22: -37 thousand US dollars"
+        },
+        {
+          "source_row": 16559,
+          "entity": "IAEA",
+          "government_donor": "Ecuador",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 29315.0,
+          "corrected_amount": 32000.0,
+          "source": "A/71/583, Table 2A, page 21: 32 thousand US dollars"
+        },
+        {
+          "source_row": 16560,
+          "entity": "ICAO",
+          "government_donor": "Ecuador",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 567742.0,
+          "corrected_amount": 410000.0,
+          "source": "A/71/583, Table 2A, page 21: 410 thousand US dollars"
+        },
+        {
+          "source_row": 16567,
+          "entity": "IAEA",
+          "government_donor": "Egypt",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 90038.0,
+          "corrected_amount": 99000.0,
+          "source": "A/71/583, Table 2A, page 21: 99 thousand US dollars"
+        },
+        {
+          "source_row": 16568,
+          "entity": "ICAO",
+          "government_donor": "Egypt",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 29243.0,
+          "corrected_amount": 21000.0,
+          "source": "A/71/583, Table 2A, page 21: 21 thousand US dollars"
+        },
+        {
+          "source_row": 16569,
+          "entity": "IMO",
+          "government_donor": "Egypt",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 33100.0,
+          "corrected_amount": 49000.0,
+          "source": "A/71/583, Table 2A, page 21: 49 thousand US dollars"
+        },
+        {
+          "source_row": 16576,
+          "entity": "UNIDO",
+          "government_donor": "Egypt",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1739117.61,
+          "corrected_amount": 1903000.0,
+          "source": "A/71/583, Table 2A, page 22: 1,903 thousand US dollars"
+        },
+        {
+          "source_row": 16580,
+          "entity": "IAEA",
+          "government_donor": "El Salvador",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 20947.0,
+          "corrected_amount": 23000.0,
+          "source": "A/71/583, Table 2A, page 21: 23 thousand US dollars"
+        },
+        {
+          "source_row": 16581,
+          "entity": "ICAO",
+          "government_donor": "El Salvador",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -1106.0,
+          "corrected_amount": -1000.0,
+          "source": "A/71/583, Table 2A, page 21: -1 thousand US dollars"
+        },
+        {
+          "source_row": 16589,
+          "entity": "IAEA",
+          "government_donor": "Estonia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 55823.0,
+          "corrected_amount": 61000.0,
+          "source": "A/71/583, Table 2A, page 23: 61 thousand US dollars"
+        },
+        {
+          "source_row": 16599,
+          "entity": "WTO",
+          "government_donor": "Estonia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 24120.0,
+          "corrected_amount": 24000.0,
+          "source": "A/71/583, Table 2A, page 24: 24 thousand US dollars"
+        },
+        {
+          "source_row": 16602,
+          "entity": "ICAO",
+          "government_donor": "Equatorial Guinea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 628413.0,
+          "corrected_amount": 454000.0,
+          "source": "A/71/583, Table 2A, page 23: 454 thousand US dollars"
+        },
+        {
+          "source_row": 16608,
+          "entity": "IAEA",
+          "government_donor": "Eritrea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 698.0,
+          "corrected_amount": 1000.0,
+          "source": "A/71/583, Table 2A, page 23: 1 thousand US dollars"
+        },
+        {
+          "source_row": 16612,
+          "entity": "IAEA",
+          "government_donor": "Ethiopia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6980.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 23: 8 thousand US dollars"
+        },
+        {
+          "source_row": 16613,
+          "entity": "ICAO",
+          "government_donor": "Ethiopia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 142845.0,
+          "corrected_amount": 103000.0,
+          "source": "A/71/583, Table 2A, page 23: 103 thousand US dollars"
+        },
+        {
+          "source_row": 16616,
+          "entity": "UN Tourism",
+          "government_donor": "Ethiopia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -7630.94,
+          "corrected_amount": -8000.0,
+          "source": "A/71/583, Table 2A, page 24: -8 thousand US dollars"
+        },
+        {
+          "source_row": 16620,
+          "entity": "IAEA",
+          "government_donor": "Malaysia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 206272.0,
+          "corrected_amount": 226000.0,
+          "source": "A/71/583, Table 2A, page 29: 226 thousand US dollars"
+        },
+        {
+          "source_row": 16621,
+          "entity": "ICAO",
+          "government_donor": "Malaysia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 52680.0,
+          "corrected_amount": 38000.0,
+          "source": "A/71/583, Table 2A, page 29: 38 thousand US dollars"
+        },
+        {
+          "source_row": 16634,
+          "entity": "IAEA",
+          "government_donor": "Thailand",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 160533.0,
+          "corrected_amount": 176000.0,
+          "source": "A/71/583, Table 2A, page 37: 176 thousand US dollars"
+        },
+        {
+          "source_row": 16635,
+          "entity": "ICAO",
+          "government_donor": "Thailand",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 52949.0,
+          "corrected_amount": 38000.0,
+          "source": "A/71/583, Table 2A, page 37: 38 thousand US dollars"
+        },
+        {
+          "source_row": 16637,
+          "entity": "ITU",
+          "government_donor": "Thailand",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1081123.0,
+          "corrected_amount": 1091000.0,
+          "source": "A/71/583, Table 2A, page 37: 1,091 thousand US dollars"
+        },
+        {
+          "source_row": 16646,
+          "entity": "IAEA",
+          "government_donor": "Fiji",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4171.0,
+          "corrected_amount": 5000.0,
+          "source": "A/71/583, Table 2A, page 23: 5 thousand US dollars"
+        },
+        {
+          "source_row": 16647,
+          "entity": "ICAO",
+          "government_donor": "Fiji",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 26293.0,
+          "corrected_amount": 19000.0,
+          "source": "A/71/583, Table 2A, page 23: 19 thousand US dollars"
+        },
+        {
+          "source_row": 16651,
+          "entity": "IAEA",
+          "government_donor": "Finland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 732530.0,
+          "corrected_amount": 801000.0,
+          "source": "A/71/583, Table 2A, page 23: 801 thousand US dollars"
+        },
+        {
+          "source_row": 16652,
+          "entity": "ICAO",
+          "government_donor": "Finland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 13535.0,
+          "corrected_amount": 10000.0,
+          "source": "A/71/583, Table 2A, page 23: 10 thousand US dollars"
+        },
+        {
+          "source_row": 16655,
+          "entity": "IMO",
+          "government_donor": "Finland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 14342.0,
+          "corrected_amount": 21000.0,
+          "source": "A/71/583, Table 2A, page 23: 21 thousand US dollars"
+        },
+        {
+          "source_row": 16665,
+          "entity": "UNIDO",
+          "government_donor": "Finland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1900.45,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 24: 2 thousand US dollars"
+        },
+        {
+          "source_row": 16674,
+          "entity": "WMO",
+          "government_donor": "Finland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 21399.45,
+          "corrected_amount": 22000.0,
+          "source": "A/71/583, Table 2A, page 24: 22 thousand US dollars"
+        },
+        {
+          "source_row": 16675,
+          "entity": "WTO",
+          "government_donor": "Finland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 714506.0,
+          "corrected_amount": 721000.0,
+          "source": "A/71/583, Table 2A, page 24: 721 thousand US dollars"
+        },
+        {
+          "source_row": 16677,
+          "entity": "IAEA",
+          "government_donor": "North Macedonia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5584.0,
+          "corrected_amount": 6000.0,
+          "source": "A/71/583, Table 2A, page 37: 6 thousand US dollars"
+        },
+        {
+          "source_row": 16699,
+          "entity": "IAEA",
+          "government_donor": "Georgia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4886.0,
+          "corrected_amount": 5000.0,
+          "source": "A/71/583, Table 2A, page 23: 5 thousand US dollars"
+        },
+        {
+          "source_row": 16705,
+          "entity": "IAEA",
+          "government_donor": "Ghana",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 9074.0,
+          "corrected_amount": 10000.0,
+          "source": "A/71/583, Table 2A, page 23: 10 thousand US dollars"
+        },
+        {
+          "source_row": 16718,
+          "entity": "IAEA",
+          "government_donor": "Guatemala",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 44932.0,
+          "corrected_amount": 49000.0,
+          "source": "A/71/583, Table 2A, page 25: 49 thousand US dollars"
+        },
+        {
+          "source_row": 16719,
+          "entity": "ICAO",
+          "government_donor": "Guatemala",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 84863.0,
+          "corrected_amount": 61000.0,
+          "source": "A/71/583, Table 2A, page 25: 61 thousand US dollars"
+        },
+        {
+          "source_row": 16736,
+          "entity": "IAEA",
+          "government_donor": "Honduras",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 26336.0,
+          "corrected_amount": 29000.0,
+          "source": "A/71/583, Table 2A, page 25: 29 thousand US dollars"
+        },
+        {
+          "source_row": 16737,
+          "entity": "ICAO",
+          "government_donor": "Honduras",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 13367.0,
+          "corrected_amount": 10000.0,
+          "source": "A/71/583, Table 2A, page 25: 10 thousand US dollars"
+        },
+        {
+          "source_row": 16747,
+          "entity": "IAEA",
+          "government_donor": "Iraq",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 45368.0,
+          "corrected_amount": 50000.0,
+          "source": "A/71/583, Table 2A, page 25: 50 thousand US dollars"
+        },
+        {
+          "source_row": 16748,
+          "entity": "IMO",
+          "government_donor": "Iraq",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 80.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 16754,
+          "entity": "IAEA",
+          "government_donor": "Hungary",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 228680.0,
+          "corrected_amount": 250000.0,
+          "source": "A/71/583, Table 2A, page 25: 250 thousand US dollars"
+        },
+        {
+          "source_row": 16755,
+          "entity": "ICAO",
+          "government_donor": "Hungary",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 47952.0,
+          "corrected_amount": 35000.0,
+          "source": "A/71/583, Table 2A, page 25: 35 thousand US dollars"
+        },
+        {
+          "source_row": 16761,
+          "entity": "UNIDO",
+          "government_donor": "Hungary",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 206256.97,
+          "corrected_amount": 226000.0,
+          "source": "A/71/583, Table 2A, page 26: 226 thousand US dollars"
+        },
+        {
+          "source_row": 16766,
+          "entity": "IAEA",
+          "government_donor": "India",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 696425.0,
+          "corrected_amount": 762000.0,
+          "source": "A/71/583, Table 2A, page 25: 762 thousand US dollars"
+        },
+        {
+          "source_row": 16767,
+          "entity": "ICAO",
+          "government_donor": "India",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 98716.0,
+          "corrected_amount": 71000.0,
+          "source": "A/71/583, Table 2A, page 25: 71 thousand US dollars"
+        },
+        {
+          "source_row": 16773,
+          "entity": "UNIDO",
+          "government_donor": "India",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5258261.15,
+          "corrected_amount": 5753000.0,
+          "source": "A/71/583, Table 2A, page 26: 5,753 thousand US dollars"
+        },
+        {
+          "source_row": 16779,
+          "entity": "IAEA",
+          "government_donor": "Iceland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 18147.0,
+          "corrected_amount": 20000.0,
+          "source": "A/71/583, Table 2A, page 25: 20 thousand US dollars"
+        },
+        {
+          "source_row": 16788,
+          "entity": "IAEA",
+          "government_donor": "Indonesia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 351719.0,
+          "corrected_amount": 385000.0,
+          "source": "A/71/583, Table 2A, page 25: 385 thousand US dollars"
+        },
+        {
+          "source_row": 16789,
+          "entity": "ICAO",
+          "government_donor": "Indonesia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1767892.0,
+          "corrected_amount": 1276000.0,
+          "source": "A/71/583, Table 2A, page 25: 1,276 thousand US dollars"
+        },
+        {
+          "source_row": 16797,
+          "entity": "WMO",
+          "government_donor": "Indonesia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 93577.52,
+          "corrected_amount": 94000.0,
+          "source": "A/71/583, Table 2A, page 26: 94 thousand US dollars"
+        },
+        {
+          "source_row": 16799,
+          "entity": "IAEA",
+          "government_donor": "Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 297903.0,
+          "corrected_amount": 326000.0,
+          "source": "A/71/583, Table 2A, page 25: 326 thousand US dollars"
+        },
+        {
+          "source_row": 16800,
+          "entity": "ICAO",
+          "government_donor": "Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 61057.0,
+          "corrected_amount": 44000.0,
+          "source": "A/71/583, Table 2A, page 25: 44 thousand US dollars"
+        },
+        {
+          "source_row": 16814,
+          "entity": "WTO",
+          "government_donor": "Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 365400.0,
+          "corrected_amount": 369000.0,
+          "source": "A/71/583, Table 2A, page 26: 369 thousand US dollars"
+        },
+        {
+          "source_row": 16816,
+          "entity": "IAEA",
+          "government_donor": "Iran (Islamic Republic of)",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 140000.0,
+          "corrected_amount": 153000.0,
+          "source": "A/71/583, Table 2A, page 25: 153 thousand US dollars"
+        },
+        {
+          "source_row": 16817,
+          "entity": "ICAO",
+          "government_donor": "Iran (Islamic Republic of)",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 26639.0,
+          "corrected_amount": 19000.0,
+          "source": "A/71/583, Table 2A, page 25: 19 thousand US dollars"
+        },
+        {
+          "source_row": 16821,
+          "entity": "UNIDO",
+          "government_donor": "Iran (Islamic Republic of)",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 889079.55,
+          "corrected_amount": 973000.0,
+          "source": "A/71/583, Table 2A, page 26: 973 thousand US dollars"
+        },
+        {
+          "source_row": 16824,
+          "entity": "IAEA",
+          "government_donor": "Israel",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 145623.0,
+          "corrected_amount": 159000.0,
+          "source": "A/71/583, Table 2A, page 25: 159 thousand US dollars"
+        },
+        {
+          "source_row": 16832,
+          "entity": "IAEA",
+          "government_donor": "Jamaica",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 7678.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 27: 8 thousand US dollars"
+        },
+        {
+          "source_row": 16833,
+          "entity": "ICAO",
+          "government_donor": "Jamaica",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 203243.0,
+          "corrected_amount": 147000.0,
+          "source": "A/71/583, Table 2A, page 27: 147 thousand US dollars"
+        },
+        {
+          "source_row": 16836,
+          "entity": "IAEA",
+          "government_donor": "Jordan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 52818.0,
+          "corrected_amount": 58000.0,
+          "source": "A/71/583, Table 2A, page 27: 58 thousand US dollars"
+        },
+        {
+          "source_row": 16840,
+          "entity": "IAEA",
+          "government_donor": "Kazakhstan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 325990.0,
+          "corrected_amount": 357000.0,
+          "source": "A/71/583, Table 2A, page 27: 357 thousand US dollars"
+        },
+        {
+          "source_row": 16841,
+          "entity": "ICAO",
+          "government_donor": "Kazakhstan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1456367.0,
+          "corrected_amount": 1052000.0,
+          "source": "A/71/583, Table 2A, page 27: 1,052 thousand US dollars"
+        },
+        {
+          "source_row": 16848,
+          "entity": "IAEA",
+          "government_donor": "Kenya",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 22138.0,
+          "corrected_amount": 24000.0,
+          "source": "A/71/583, Table 2A, page 27: 24 thousand US dollars"
+        },
+        {
+          "source_row": 16849,
+          "entity": "ICAO",
+          "government_donor": "Kenya",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 71467.0,
+          "corrected_amount": 52000.0,
+          "source": "A/71/583, Table 2A, page 27: 52 thousand US dollars"
+        },
+        {
+          "source_row": 16850,
+          "entity": "ITU",
+          "government_donor": "Kenya",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 310000.0,
+          "corrected_amount": 313000.0,
+          "source": "A/71/583, Table 2A, page 27: 313 thousand US dollars"
+        },
+        {
+          "source_row": 16863,
+          "entity": "IAEA",
+          "government_donor": "Kuwait",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1551566.0,
+          "corrected_amount": 1698000.0,
+          "source": "A/71/583, Table 2A, page 27: 1,698 thousand US dollars"
+        },
+        {
+          "source_row": 16864,
+          "entity": "ICAO",
+          "government_donor": "Kuwait",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1241091.0,
+          "corrected_amount": 896000.0,
+          "source": "A/71/583, Table 2A, page 27: 896 thousand US dollars"
+        },
+        {
+          "source_row": 16875,
+          "entity": "IAEA",
+          "government_donor": "Lebanon",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 27919.0,
+          "corrected_amount": 31000.0,
+          "source": "A/71/583, Table 2A, page 27: 31 thousand US dollars"
+        },
+        {
+          "source_row": 16876,
+          "entity": "ICAO",
+          "government_donor": "Lebanon",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 396973.0,
+          "corrected_amount": 287000.0,
+          "source": "A/71/583, Table 2A, page 27: 287 thousand US dollars"
+        },
+        {
+          "source_row": 16884,
+          "entity": "IAEA",
+          "government_donor": "Lesotho",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 700.0,
+          "corrected_amount": 1000.0,
+          "source": "A/71/583, Table 2A, page 27: 1 thousand US dollars"
+        },
+        {
+          "source_row": 16890,
+          "entity": "IAEA",
+          "government_donor": "Liechtenstein",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6282.0,
+          "corrected_amount": 7000.0,
+          "source": "A/71/583, Table 2A, page 27: 7 thousand US dollars"
+        },
+        {
+          "source_row": 16897,
+          "entity": "WTO",
+          "government_donor": "Liechtenstein",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 40000.0,
+          "corrected_amount": 40000.0,
+          "source": "A/71/583, Table 2A, page 28: 40 thousand US dollars"
+        },
+        {
+          "source_row": 16898,
+          "entity": "IAEA",
+          "government_donor": "Sri Lanka",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 118251.0,
+          "corrected_amount": 129000.0,
+          "source": "A/71/583, Table 2A, page 37: 129 thousand US dollars"
+        },
+        {
+          "source_row": 16899,
+          "entity": "ICAO",
+          "government_donor": "Sri Lanka",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1085.0,
+          "corrected_amount": 1000.0,
+          "source": "A/71/583, Table 2A, page 37: 1 thousand US dollars"
+        },
+        {
+          "source_row": 16904,
+          "entity": "IAEA",
+          "government_donor": "Lithuania",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 48858.0,
+          "corrected_amount": 53000.0,
+          "source": "A/71/583, Table 2A, page 29: 53 thousand US dollars"
+        },
+        {
+          "source_row": 16914,
+          "entity": "IAEA",
+          "government_donor": "Latvia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 45089.0,
+          "corrected_amount": 49000.0,
+          "source": "A/71/583, Table 2A, page 27: 49 thousand US dollars"
+        },
+        {
+          "source_row": 16915,
+          "entity": "ICAO",
+          "government_donor": "Latvia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 53341.0,
+          "corrected_amount": 39000.0,
+          "source": "A/71/583, Table 2A, page 27: 39 thousand US dollars"
+        },
+        {
+          "source_row": 16923,
+          "entity": "ICAO",
+          "government_donor": "China, Macao Special Administrative Region",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 176418.0,
+          "corrected_amount": 127000.0,
+          "source": "A/71/583, Table 2A, page 19: 127 thousand US dollars"
+        },
+        {
+          "source_row": 16925,
+          "entity": "UN Tourism",
+          "government_donor": "China, Macao Special Administrative Region",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 27600.0,
+          "corrected_amount": 30000.0,
+          "source": "A/71/583, Table 2A, page 20: 30 thousand US dollars"
+        },
+        {
+          "source_row": 16928,
+          "entity": "IAEA",
+          "government_donor": "Malta",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 10470.0,
+          "corrected_amount": 11000.0,
+          "source": "A/71/583, Table 2A, page 29: 11 thousand US dollars"
+        },
+        {
+          "source_row": 16936,
+          "entity": "IAEA",
+          "government_donor": "Republic of Moldova",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2094.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 33: 2 thousand US dollars"
+        },
+        {
+          "source_row": 16937,
+          "entity": "ICAO",
+          "government_donor": "Republic of Moldova",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 53935.0,
+          "corrected_amount": 39000.0,
+          "source": "A/71/583, Table 2A, page 33: 39 thousand US dollars"
+        },
+        {
+          "source_row": 16946,
+          "entity": "IAEA",
+          "government_donor": "Montenegro",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3490.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 31: 4 thousand US dollars"
+        },
+        {
+          "source_row": 16951,
+          "entity": "IAEA",
+          "government_donor": "Mauritius",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 18671.0,
+          "corrected_amount": 20000.0,
+          "source": "A/71/583, Table 2A, page 29: 20 thousand US dollars"
+        },
+        {
+          "source_row": 16955,
+          "entity": "UNIDO",
+          "government_donor": "Mauritius",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -400000.0,
+          "corrected_amount": -438000.0,
+          "source": "A/71/583, Table 2A, page 30: -438 thousand US dollars"
+        },
+        {
+          "source_row": 16960,
+          "entity": "IAEA",
+          "government_donor": "Niger",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2809.0,
+          "corrected_amount": 3000.0,
+          "source": "A/71/583, Table 2A, page 31: 3 thousand US dollars"
+        },
+        {
+          "source_row": 16962,
+          "entity": "IAEA",
+          "government_donor": "Nicaragua",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2094.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 31: 2 thousand US dollars"
+        },
+        {
+          "source_row": 16968,
+          "entity": "IAEA",
+          "government_donor": "Pakistan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 350544.0,
+          "corrected_amount": 384000.0,
+          "source": "A/71/583, Table 2A, page 31: 384 thousand US dollars"
+        },
+        {
+          "source_row": 16969,
+          "entity": "ICAO",
+          "government_donor": "Pakistan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 12181.0,
+          "corrected_amount": 9000.0,
+          "source": "A/71/583, Table 2A, page 31: 9 thousand US dollars"
+        },
+        {
+          "source_row": 16975,
+          "entity": "UNIDO",
+          "government_donor": "Pakistan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 8602.47,
+          "corrected_amount": 9000.0,
+          "source": "A/71/583, Table 2A, page 32: 9 thousand US dollars"
+        },
+        {
+          "source_row": 16979,
+          "entity": "WIPO",
+          "government_donor": "Pakistan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -99868.0,
+          "corrected_amount": -101000.0,
+          "source": "A/71/583, Table 2A, page 32: -101 thousand US dollars"
+        },
+        {
+          "source_row": 16980,
+          "entity": "IAEA",
+          "government_donor": "Panama",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 17904.0,
+          "corrected_amount": 20000.0,
+          "source": "A/71/583, Table 2A, page 33: 20 thousand US dollars"
+        },
+        {
+          "source_row": 16981,
+          "entity": "ICAO",
+          "government_donor": "Panama",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 5550921.0,
+          "corrected_amount": 4008000.0,
+          "source": "A/71/583, Table 2A, page 33: 4,008 thousand US dollars"
+        },
+        {
+          "source_row": 16992,
+          "entity": "ICAO",
+          "government_donor": "Paraguay",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1224755.0,
+          "corrected_amount": 884000.0,
+          "source": "A/71/583, Table 2A, page 33: 884 thousand US dollars"
+        },
+        {
+          "source_row": 16998,
+          "entity": "UN Tourism",
+          "government_donor": "Paraguay",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1840.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 34: 2 thousand US dollars"
+        },
+        {
+          "source_row": 17001,
+          "entity": "IAEA",
+          "government_donor": "Peru",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 23327.0,
+          "corrected_amount": 26000.0,
+          "source": "A/71/583, Table 2A, page 33: 26 thousand US dollars"
+        },
+        {
+          "source_row": 17002,
+          "entity": "ICAO",
+          "government_donor": "Peru",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 11953758.0,
+          "corrected_amount": 8631000.0,
+          "source": "A/71/583, Table 2A, page 33: 8,631 thousand US dollars"
+        },
+        {
+          "source_row": 17008,
+          "entity": "UNIDO",
+          "government_donor": "Peru",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -659561.0,
+          "corrected_amount": -722000.0,
+          "source": "A/71/583, Table 2A, page 34: -722 thousand US dollars"
+        },
+        {
+          "source_row": 17013,
+          "entity": "IAEA",
+          "government_donor": "Philippines",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 112420.0,
+          "corrected_amount": 123000.0,
+          "source": "A/71/583, Table 2A, page 33: 123 thousand US dollars"
+        },
+        {
+          "source_row": 17014,
+          "entity": "ICAO",
+          "government_donor": "Philippines",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 38468.0,
+          "corrected_amount": 28000.0,
+          "source": "A/71/583, Table 2A, page 33: 28 thousand US dollars"
+        },
+        {
+          "source_row": 17015,
+          "entity": "IMO",
+          "government_donor": "Philippines",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 13262.0,
+          "corrected_amount": 20000.0,
+          "source": "A/71/583, Table 2A, page 33: 20 thousand US dollars"
+        },
+        {
+          "source_row": 17020,
+          "entity": "UNIDO",
+          "government_donor": "Philippines",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 19833.79,
+          "corrected_amount": 22000.0,
+          "source": "A/71/583, Table 2A, page 34: 22 thousand US dollars"
+        },
+        {
+          "source_row": 17023,
+          "entity": "IAEA",
+          "government_donor": "Palau",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1390.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 33: 2 thousand US dollars"
+        },
+        {
+          "source_row": 17026,
+          "entity": "IMO",
+          "government_donor": "Papua New Guinea",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 264.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 17029,
+          "entity": "IAEA",
+          "government_donor": "Poland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 678401.0,
+          "corrected_amount": 742000.0,
+          "source": "A/71/583, Table 2A, page 33: 742 thousand US dollars"
+        },
+        {
+          "source_row": 17030,
+          "entity": "IMO",
+          "government_donor": "Poland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1019.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 33: 2 thousand US dollars"
+        },
+        {
+          "source_row": 17035,
+          "entity": "UNIDO",
+          "government_donor": "Poland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 95635.81,
+          "corrected_amount": 105000.0,
+          "source": "A/71/583, Table 2A, page 34: 105 thousand US dollars"
+        },
+        {
+          "source_row": 17042,
+          "entity": "IAEA",
+          "government_donor": "Portugal",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 318274.0,
+          "corrected_amount": 348000.0,
+          "source": "A/71/583, Table 2A, page 33: 348 thousand US dollars"
+        },
+        {
+          "source_row": 17050,
+          "entity": "WIPO",
+          "government_donor": "Portugal",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 7990.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 34: 8 thousand US dollars"
+        },
+        {
+          "source_row": 17054,
+          "entity": "ICAO",
+          "government_donor": "Qatar",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 33614.0,
+          "corrected_amount": 24000.0,
+          "source": "A/71/583, Table 2A, page 33: 24 thousand US dollars"
+        },
+        {
+          "source_row": 17062,
+          "entity": "UN Tourism",
+          "government_donor": "Qatar",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 305267.99,
+          "corrected_amount": 334000.0,
+          "source": "A/71/583, Table 2A, page 34: 334 thousand US dollars"
+        },
+        {
+          "source_row": 17066,
+          "entity": "IAEA",
+          "government_donor": "Romania",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 151459.0,
+          "corrected_amount": 166000.0,
+          "source": "A/71/583, Table 2A, page 33: 166 thousand US dollars"
+        },
+        {
+          "source_row": 17076,
+          "entity": "IAEA",
+          "government_donor": "Russian Federation",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3016645.0,
+          "corrected_amount": 3300000.0,
+          "source": "A/71/583, Table 2A, page 33: 3,300 thousand US dollars"
+        },
+        {
+          "source_row": 17077,
+          "entity": "ICAO",
+          "government_donor": "Russian Federation",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 202751.0,
+          "corrected_amount": 146000.0,
+          "source": "A/71/583, Table 2A, page 33: 146 thousand US dollars"
+        },
+        {
+          "source_row": 17082,
+          "entity": "UNIDO",
+          "government_donor": "Russian Federation",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2729005.39,
+          "corrected_amount": 2986000.0,
+          "source": "A/71/583, Table 2A, page 34: 2,986 thousand US dollars"
+        },
+        {
+          "source_row": 17088,
+          "entity": "IAEA",
+          "government_donor": "Rwanda",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1396.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 33: 2 thousand US dollars"
+        },
+        {
+          "source_row": 17089,
+          "entity": "ICAO",
+          "government_donor": "Rwanda",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 83851.0,
+          "corrected_amount": 61000.0,
+          "source": "A/71/583, Table 2A, page 33: 61 thousand US dollars"
+        },
+        {
+          "source_row": 17097,
+          "entity": "IAEA",
+          "government_donor": "Saudi Arabia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 580711.0,
+          "corrected_amount": 635000.0,
+          "source": "A/71/583, Table 2A, page 35: 635 thousand US dollars"
+        },
+        {
+          "source_row": 17098,
+          "entity": "ICAO",
+          "government_donor": "Saudi Arabia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 9763912.0,
+          "corrected_amount": 7050000.0,
+          "source": "A/71/583, Table 2A, page 35: 7,050 thousand US dollars"
+        },
+        {
+          "source_row": 17107,
+          "entity": "UN Tourism",
+          "government_donor": "Saudi Arabia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 163578.67,
+          "corrected_amount": 179000.0,
+          "source": "A/71/583, Table 2A, page 36: 179 thousand US dollars"
+        },
+        {
+          "source_row": 17111,
+          "entity": "IAEA",
+          "government_donor": "Sudan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 368572.0,
+          "corrected_amount": 403000.0,
+          "source": "A/71/583, Table 2A, page 37: 403 thousand US dollars"
+        },
+        {
+          "source_row": 17112,
+          "entity": "ICAO",
+          "government_donor": "Sudan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 382350.0,
+          "corrected_amount": 276000.0,
+          "source": "A/71/583, Table 2A, page 37: 276 thousand US dollars"
+        },
+        {
+          "source_row": 17113,
+          "entity": "UNIDO",
+          "government_donor": "Sudan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 48081.5,
+          "corrected_amount": 53000.0,
+          "source": "A/71/583, Table 2A, page 38: 53 thousand US dollars"
+        },
+        {
+          "source_row": 17116,
+          "entity": "IAEA",
+          "government_donor": "Senegal",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3988.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 35: 4 thousand US dollars"
+        },
+        {
+          "source_row": 17120,
+          "entity": "IAEA",
+          "government_donor": "Seychelles",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3225.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 35: 4 thousand US dollars"
+        },
+        {
+          "source_row": 17121,
+          "entity": "ICAO",
+          "government_donor": "Seychelles",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 43145.0,
+          "corrected_amount": 31000.0,
+          "source": "A/71/583, Table 2A, page 35: 31 thousand US dollars"
+        },
+        {
+          "source_row": 17124,
+          "entity": "IAEA",
+          "government_donor": "Singapore",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 258249.0,
+          "corrected_amount": 283000.0,
+          "source": "A/71/583, Table 2A, page 35: 283 thousand US dollars"
+        },
+        {
+          "source_row": 17125,
+          "entity": "ICAO",
+          "government_donor": "Singapore",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 488803.0,
+          "corrected_amount": 353000.0,
+          "source": "A/71/583, Table 2A, page 35: 353 thousand US dollars"
+        },
+        {
+          "source_row": 17126,
+          "entity": "ITU",
+          "government_donor": "Singapore",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 36000.0,
+          "corrected_amount": 36000.0,
+          "source": "A/71/583, Table 2A, page 35: 36 thousand US dollars"
+        },
+        {
+          "source_row": 17133,
+          "entity": "IAEA",
+          "government_donor": "Sierra Leone",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3425.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 35: 4 thousand US dollars"
+        },
+        {
+          "source_row": 17145,
+          "entity": "IAEA",
+          "government_donor": "Slovakia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 115165.0,
+          "corrected_amount": 126000.0,
+          "source": "A/71/583, Table 2A, page 35: 126 thousand US dollars"
+        },
+        {
+          "source_row": 17146,
+          "entity": "ICAO",
+          "government_donor": "Slovakia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 53341.0,
+          "corrected_amount": 39000.0,
+          "source": "A/71/583, Table 2A, page 35: 39 thousand US dollars"
+        },
+        {
+          "source_row": 17153,
+          "entity": "UN Tourism",
+          "government_donor": "San Marino",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 3381.0,
+          "corrected_amount": 4000.0,
+          "source": "A/71/583, Table 2A, page 36: 4 thousand US dollars"
+        },
+        {
+          "source_row": 17157,
+          "entity": "ICAO",
+          "government_donor": "Somalia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 6830784.0,
+          "corrected_amount": 4932000.0,
+          "source": "A/71/583, Table 2A, page 35: 4,932 thousand US dollars"
+        },
+        {
+          "source_row": 17160,
+          "entity": "IAEA",
+          "government_donor": "Serbia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 26523.0,
+          "corrected_amount": 29000.0,
+          "source": "A/71/583, Table 2A, page 35: 29 thousand US dollars"
+        },
+        {
+          "source_row": 17173,
+          "entity": "IAEA",
+          "government_donor": "Slovenia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 33505.0,
+          "corrected_amount": 37000.0,
+          "source": "A/71/583, Table 2A, page 35: 37 thousand US dollars"
+        },
+        {
+          "source_row": 17179,
+          "entity": "UNIDO",
+          "government_donor": "Slovenia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 94341.05,
+          "corrected_amount": 103000.0,
+          "source": "A/71/583, Table 2A, page 36: 103 thousand US dollars"
+        },
+        {
+          "source_row": 17182,
+          "entity": "ICAO",
+          "government_donor": "Eswatini",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 23370.0,
+          "corrected_amount": 17000.0,
+          "source": "A/71/583, Table 2A, page 37: 17 thousand US dollars"
+        },
+        {
+          "source_row": 17188,
+          "entity": "IAEA",
+          "government_donor": "Syrian Arab Republic",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 11069.0,
+          "corrected_amount": 12000.0,
+          "source": "A/71/583, Table 2A, page 37: 12 thousand US dollars"
+        },
+        {
+          "source_row": 17195,
+          "entity": "ICAO",
+          "government_donor": "Togo",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1728.0,
+          "corrected_amount": 1000.0,
+          "source": "A/71/583, Table 2A, page 37: 1 thousand US dollars"
+        },
+        {
+          "source_row": 17209,
+          "entity": "ICAO",
+          "government_donor": "Trinidad and Tobago",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2604.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 37: 2 thousand US dollars"
+        },
+        {
+          "source_row": 17212,
+          "entity": "UN Tourism",
+          "government_donor": "Trinidad and Tobago",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 64268.0,
+          "corrected_amount": 70000.0,
+          "source": "A/71/583, Table 2A, page 38: 70 thousand US dollars"
+        },
+        {
+          "source_row": 17215,
+          "entity": "IAEA",
+          "government_donor": "Tunisia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 24429.0,
+          "corrected_amount": 27000.0,
+          "source": "A/71/583, Table 2A, page 37: 27 thousand US dollars"
+        },
+        {
+          "source_row": 17223,
+          "entity": "IAEA",
+          "government_donor": "Türkiye",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1104006.0,
+          "corrected_amount": 1208000.0,
+          "source": "A/71/583, Table 2A, page 39: 1,208 thousand US dollars"
+        },
+        {
+          "source_row": 17224,
+          "entity": "ICAO",
+          "government_donor": "Türkiye",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 56592.0,
+          "corrected_amount": 41000.0,
+          "source": "A/71/583, Table 2A, page 39: 41 thousand US dollars"
+        },
+        {
+          "source_row": 17229,
+          "entity": "UNIDO",
+          "government_donor": "Türkiye",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 190004.2,
+          "corrected_amount": 208000.0,
+          "source": "A/71/583, Table 2A, page 40: 208 thousand US dollars"
+        },
+        {
+          "source_row": 17235,
+          "entity": "WTO",
+          "government_donor": "Taiwan (Province of China)***",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 78945.0,
+          "corrected_amount": 80000.0,
+          "source": "A/71/583, Table 2A, page 38: 80 thousand US dollars"
+        },
+        {
+          "source_row": 17236,
+          "entity": "IAEA",
+          "government_donor": "United Republic of Tanzania",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 125200.0,
+          "corrected_amount": 137000.0,
+          "source": "A/71/583, Table 2A, page 39: 137 thousand US dollars"
+        },
+        {
+          "source_row": 17237,
+          "entity": "ICAO",
+          "government_donor": "United Republic of Tanzania",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 11399.0,
+          "corrected_amount": 8000.0,
+          "source": "A/71/583, Table 2A, page 39: 8 thousand US dollars"
+        },
+        {
+          "source_row": 17241,
+          "entity": "ITU",
+          "government_donor": "United Arab Emirates",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 522740.0,
+          "corrected_amount": 527000.0,
+          "source": "A/71/583, Table 2A, page 39: 527 thousand US dollars"
+        },
+        {
+          "source_row": 17243,
+          "entity": "IAEA",
+          "government_donor": "Uganda",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 4500.0,
+          "corrected_amount": 5000.0,
+          "source": "A/71/583, Table 2A, page 39: 5 thousand US dollars"
+        },
+        {
+          "source_row": 17244,
+          "entity": "ICAO",
+          "government_donor": "Uganda",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 953017.0,
+          "corrected_amount": 688000.0,
+          "source": "A/71/583, Table 2A, page 39: 688 thousand US dollars"
+        },
+        {
+          "source_row": 17247,
+          "entity": "WTO",
+          "government_donor": "United Kingdom of Great Britain and Northern Ireland",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 369004.0,
+          "corrected_amount": 372000.0,
+          "source": "A/71/583, Table 2A, page 40: 372 thousand US dollars"
+        },
+        {
+          "source_row": 17248,
+          "entity": "IAEA",
+          "government_donor": "Ukraine",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 132068.0,
+          "corrected_amount": 144000.0,
+          "source": "A/71/583, Table 2A, page 39: 144 thousand US dollars"
+        },
+        {
+          "source_row": 17249,
+          "entity": "ICAO",
+          "government_donor": "Ukraine",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 53680.0,
+          "corrected_amount": 39000.0,
+          "source": "A/71/583, Table 2A, page 39: 39 thousand US dollars"
+        },
+        {
+          "source_row": 17256,
+          "entity": "IAEA",
+          "government_donor": "Uruguay",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 34899.0,
+          "corrected_amount": 38000.0,
+          "source": "A/71/583, Table 2A, page 39: 38 thousand US dollars"
+        },
+        {
+          "source_row": 17257,
+          "entity": "ICAO",
+          "government_donor": "Uruguay",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2404912.0,
+          "corrected_amount": 1736000.0,
+          "source": "A/71/583, Table 2A, page 39: 1,736 thousand US dollars"
+        },
+        {
+          "source_row": 17265,
+          "entity": "IAEA",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 81601232.0,
+          "corrected_amount": 89279000.0,
+          "source": "A/71/583, Table 2A, page 39: 89,279 thousand US dollars"
+        },
+        {
+          "source_row": 17266,
+          "entity": "ICAO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 2004779.0,
+          "corrected_amount": 1447000.0,
+          "source": "A/71/583, Table 2A, page 39: 1,447 thousand US dollars"
+        },
+        {
+          "source_row": 17268,
+          "entity": "IMO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 267000.0,
+          "corrected_amount": 396000.0,
+          "source": "A/71/583, Table 2A, page 39: 396 thousand US dollars"
+        },
+        {
+          "source_row": 17279,
+          "entity": "UNIDO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -248.6,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 17286,
+          "entity": "WIPO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -64854.0,
+          "corrected_amount": -65000.0,
+          "source": "A/71/583, Table 2A, page 40: -65 thousand US dollars"
+        },
+        {
+          "source_row": 17287,
+          "entity": "WTO",
+          "government_donor": "United States of America",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1235975.0,
+          "corrected_amount": 1247000.0,
+          "source": "A/71/583, Table 2A, page 40: 1,247 thousand US dollars"
+        },
+        {
+          "source_row": 17288,
+          "entity": "IAEA",
+          "government_donor": "Uzbekistan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 9772.0,
+          "corrected_amount": 11000.0,
+          "source": "A/71/583, Table 2A, page 39: 11 thousand US dollars"
+        },
+        {
+          "source_row": 17289,
+          "entity": "ICAO",
+          "government_donor": "Uzbekistan",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 35135.0,
+          "corrected_amount": 25000.0,
+          "source": "A/71/583, Table 2A, page 39: 25 thousand US dollars"
+        },
+        {
+          "source_row": 17293,
+          "entity": "IAEA",
+          "government_donor": "Holy See",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 1820.0,
+          "corrected_amount": 2000.0,
+          "source": "A/71/583, Table 2A, page 25: 2 thousand US dollars"
+        },
+        {
+          "source_row": 17299,
+          "entity": "ICAO",
+          "government_donor": "Venezuela (Bolivarian Republic of)",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 81110.0,
+          "corrected_amount": 59000.0,
+          "source": "A/71/583, Table 2A, page 39: 59 thousand US dollars"
+        },
+        {
+          "source_row": 17306,
+          "entity": "IAEA",
+          "government_donor": "Viet Nam",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 27919.0,
+          "corrected_amount": 31000.0,
+          "source": "A/71/583, Table 2A, page 41: 31 thousand US dollars"
+        },
+        {
+          "source_row": 17307,
+          "entity": "ICAO",
+          "government_donor": "Viet Nam",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 18.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 17319,
+          "entity": "IAEA",
+          "government_donor": "South Africa",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 651113.0,
+          "corrected_amount": 712000.0,
+          "source": "A/71/583, Table 2A, page 35: 712 thousand US dollars"
+        },
+        {
+          "source_row": 17320,
+          "entity": "ICAO",
+          "government_donor": "South Africa",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": -490.0,
+          "corrected_amount": null,
+          "reason": "Not corrected: Table 2A prints a dash (less than USD 500) for this contributor and organization."
+        },
+        {
+          "source_row": 17330,
+          "entity": "IAEA",
+          "government_donor": "Zambia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 72139.0,
+          "corrected_amount": 79000.0,
+          "source": "A/71/583, Table 2A, page 41: 79 thousand US dollars"
+        },
+        {
+          "source_row": 17331,
+          "entity": "ICAO",
+          "government_donor": "Zambia",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 9563.0,
+          "corrected_amount": 7000.0,
+          "source": "A/71/583, Table 2A, page 41: 7 thousand US dollars"
+        },
+        {
+          "source_row": 17336,
+          "entity": "IAEA",
+          "government_donor": "Zimbabwe",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 38316.0,
+          "corrected_amount": 42000.0,
+          "source": "A/71/583, Table 2A, page 41: 42 thousand US dollars"
+        },
+        {
+          "source_row": 17337,
+          "entity": "ITU",
+          "government_donor": "Zimbabwe",
+          "rev_type": "Voluntary non-core (earmarked) contributions",
+          "raw_amount": 262138.0,
+          "corrected_amount": 265000.0,
+          "source": "A/71/583, Table 2A, page 41: 265 thousand US dollars"
+        }
+      ]
     }
   ],
   "notCorrected": [

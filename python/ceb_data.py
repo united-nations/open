@@ -110,8 +110,21 @@ def revenue_controls(revenue: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([values.rename('amount'), missing], axis=1).reset_index()
 
 
+def is_secretariat_unit(entity: str) -> bool:
+    """A CEB recipient code for a UN Secretariat unit ("UN-OCHA", "UNRISD")."""
+    from utils import normalize_entity, CEB_SECRETARIAT_REPORTING_UNITS
+    name = normalize_entity(entity)
+    return (name.startswith('UN-') and name[3:] in CEB_SECRETARIAT_REPORTING_UNITS) or name in CEB_SECRETARIAT_REPORTING_UNITS
+
+
 def select_contributor_reporting_entities(frame, entity_column, controls):
-    """Match contributor recipients to the same reported entity/year controls."""
+    """Match contributor recipients to the same reported entity/year controls.
+
+    A Secretariat unit without its own control that year ("UN-OCHA",
+    "UN-UNDRR", UNRISD in 2017-2018) reports through the UN Secretariat
+    (Standard I, March 2024 edition, printed p.7, footnote 6), so its rows
+    count under the UN Secretariat. The source code stays in source_entity.
+    """
     from utils import normalize_entity
     frame = frame.copy()
     # This alias belongs to CEB detail, not the shared Secretariat entity map.
@@ -119,6 +132,11 @@ def select_contributor_reporting_entities(frame, entity_column, controls):
     keys = controls[['calendar_year', 'agency']].copy()
     keys['agency'] = keys.agency.map(normalize_entity)
     keys = keys.rename(columns={'agency': entity_column}).drop_duplicates()
+    reporting = set(map(tuple, keys.to_numpy()))
+    secretariat = normalize_entity('UN')
+    units = [(year, entity) not in reporting and (year, secretariat) in reporting and is_secretariat_unit(entity)
+             for year, entity in zip(frame.calendar_year, frame[entity_column])]
+    frame.loc[units, entity_column] = secretariat
     return frame.merge(keys, on=['calendar_year', entity_column], how='inner', validate='many_to_one')
 
 

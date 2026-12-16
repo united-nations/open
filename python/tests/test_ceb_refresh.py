@@ -157,8 +157,8 @@ class CebRefreshTests(unittest.TestCase):
         # Raw source unknowns remain unknown, rather than ad hoc zero replacements;
         # the reviewed withheld local-currency rows are unknown too.
         withheld = sum(item['rows'] for item in read('ceb-source.json')['reviewedCorrections']
-                       if item['action'] in {'withhold_detail', 'withhold_row'})
-        self.assertEqual(withheld, 392)
+                       if item['action'] in {'withhold_detail', 'withhold_row', 'set_amount_rows'})
+        self.assertEqual(withheld, 34)
         self.assertEqual(pd.read_csv(ROOT/'data/ceb/clean/revenue_government_donors.csv').amount.isna().sum(),1 + withheld)
 
 

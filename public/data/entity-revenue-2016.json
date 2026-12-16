@@ -33,8 +33,7 @@
         "source_codes": [
           "FAO"
         ],
-        "source_names": [],
-        "withheldSourceCells": 1
+        "source_names": []
       },
       {
         "donor": "European Union",
@@ -2942,17 +2941,7 @@
     ],
     "source_codes": [
       "FAO"
-    ],
-    "withheldDetail": {
-      "rows": 1,
-      "contributors": 1,
-      "byType": {
-        "Voluntary earmarked": 1
-      },
-      "notes": [
-        "One further CEB source row of USD 130.9 million for this contributor is not in the printed CEB report (A/73/460, Table 2A) and is not shown. The amount is in the organization's Unattributed balance."
-      ]
-    }
+    ]
   },
   "IAEA": {
     "total": 632065161.03,

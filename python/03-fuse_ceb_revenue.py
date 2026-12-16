@@ -163,6 +163,45 @@ def align_government_category_financing(contrib_type: pd.DataFrame, instruments:
     return pd.concat([contrib_type, pd.DataFrame(replacements)], ignore_index=True) if replacements else contrib_type
 
 
+def drop_secretariat_unit_duplicates(gov: pd.DataFrame, nongov: pd.DataFrame, contrib_type: pd.DataFrame,
+                                     desc_to_code: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Drop Secretariat-unit rows that the UN's own rows already contain.
+
+    Unit rows ("UN-UNDRR", ...) count under the UN Secretariat. Where CEB
+    reports a contributor-category control for the UN and the rows labelled
+    `UN` alone already equal it (within USD 1), the unit rows of that category
+    and financing type repeat amounts inside the UN rows (2025: European
+    Union and private-sector rows of UNDRR, UNIDIR, UNRISD and the Technology
+    Bank, USD 5.20 million). Unit rows of other categories fill the category
+    (2025: World Bank Group, Asian Development Bank, MPTF Office).
+    """
+    secretariat = normalize_entity("UN")
+    if gov.empty and nongov.empty:
+        return gov, nongov
+    gov_codes = gov.get("contrib_type", pd.Series("Government", index=gov.index)).map(
+        lambda value: normalize_contrib_type(value, desc_to_code))
+    parts = [(gov, gov_codes), (nongov, nongov["contrib_code"])]
+    unit = [(frame.entity == secretariat) & (frame.source_entity.map(normalize_entity) != secretariat)
+            for frame, _ in parts]
+    controls = contrib_type[contrib_type.entity == secretariat].groupby(
+        ["calendar_year", "contrib_type", "rev_code"]).amount.sum()
+    own = pd.concat([frame.loc[(frame.entity == secretariat) & ~is_unit, ["calendar_year", "rev_code", "amount"]]
+                     .assign(code=codes) for (frame, codes), is_unit in zip(parts, unit)])
+    own = own.groupby(["calendar_year", "code", "rev_code"]).amount.sum()
+    result, dropped = [], []
+    for (frame, codes), is_unit in zip(parts, unit):
+        keys = list(zip(frame.calendar_year, codes, frame.rev_code))
+        duplicate = pd.Series([bool(flag) and key in controls.index and abs(controls[key] - own.get(key, 0.0)) < 1
+                               for flag, key in zip(is_unit, keys)], index=frame.index, dtype=bool)
+        dropped.append(frame[duplicate])
+        result.append(frame[~duplicate].copy())
+    dropped = pd.concat(dropped)
+    if len(dropped):
+        print(f"Secretariat-unit rows already inside the UN rows, not counted again: {len(dropped)} rows, "
+              f"{ {int(y): round(float(a), 2) for y, a in dropped.groupby('calendar_year').amount.sum().items()} }")
+    return result[0], result[1]
+
+
 def canonical_code(code: str) -> str:
     canonical = {"Assessed": "R01", "Voluntary un-earmarked": "R02", "Voluntary earmarked": "R03", "Other": "R04"}
     return "" if code in UNRESOLVED_FINANCING_CODES else canonical[rev_category(code)]
@@ -219,6 +258,7 @@ def fuse_revenue():
     gov, nongov, contrib_type = [select_contributor_reporting_entities(
         frame[frame.calendar_year.isin(control_years)], "entity", reporting_controls)
         for frame in (gov, nongov, contrib_type)]
+    gov, nongov = drop_secretariat_unit_duplicates(gov, nongov, contrib_type, desc_to_code)
     nongov = pd.concat([nongov, early_nongov], ignore_index=True)
     results = []
     keys = set(map(tuple, revenue[["calendar_year", "entity"]].to_numpy()))

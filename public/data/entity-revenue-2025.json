@@ -12510,9 +12510,6 @@
         ],
         "source_names": [
           "MISC"
-        ],
-        "notes": [
-          "Voluntary earmarked 2025: the CEB source reports \u201cMISC\u201d at ICAO as USD -5.7 million. The other contributor rows of this financing type add up to USD 123.2 million, more than ICAO's voluntary earmarked revenue of USD 117.5 million, and the negative category carries the difference."
         ]
       }
     ],
@@ -18379,9 +18376,6 @@
         ],
         "source_names": [
           "MISC"
-        ],
-        "notes": [
-          "Assessed 2025: the CEB source reports \u201cMISC\u201d at ILO as USD -7.1 million. The other contributor rows of this financing type add up to USD 444.3 million, more than ILO's assessed revenue of USD 437.2 million, and the negative category carries the difference."
         ]
       }
     ],
@@ -38073,10 +38067,7 @@
         "source_codes": [
           "OPCW"
         ],
-        "source_names": [],
-        "notes": [
-          "Assessed 2025: the CEB source reports \u201cOther contributors\u201d at OPCW as USD -16.1 million. The other contributor rows of this financing type add up to USD 94.1 million, more than OPCW's assessed revenue of USD 78.1 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -42353,15 +42344,16 @@
       },
       {
         "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
-        "total": 88835417.30000001,
+        "total": 87773097.0,
         "record_kind": "calculated_balance",
         "Other": 48947064.120000005,
-        "Voluntary earmarked": 4405189.1800000025,
+        "Voluntary earmarked": 3342868.880000002,
         "Voluntary un-earmarked": 35483164.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
-          "UN"
+          "UN",
+          "UN-UNDRR"
         ],
         "source_names": []
       },
@@ -42562,6 +42554,21 @@
         "source_names": []
       },
       {
+        "donor": "Multi Partner Trust Fund Office",
+        "total": 32130056.47,
+        "record_kind": "reported_aggregate",
+        "Voluntary earmarked": 32130056.470000003,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-UNDRR"
+        ],
+        "source_names": [
+          "Multi Partner Trust Fund Office"
+        ]
+      },
+      {
         "donor": "Luxembourg",
         "total": 31121657.849999998,
         "record_kind": "reported_named",
@@ -42576,20 +42583,6 @@
         ],
         "source_names": [
           "Luxembourg"
-        ]
-      },
-      {
-        "donor": "Multi Partner Trust Fund Office",
-        "total": 31067736.17,
-        "record_kind": "reported_aggregate",
-        "Voluntary earmarked": 31067736.17,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": [
-          "Multi Partner Trust Fund Office"
         ]
       },
       {
@@ -43118,19 +43111,6 @@
         ]
       },
       {
-        "donor": "Multilateral - International Financial Institutions",
-        "total": 7758641.859999999,
-        "record_kind": "reported_aggregate",
-        "Other": 117989.59,
-        "Voluntary earmarked": 7640652.27,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": []
-      },
-      {
         "donor": "Somalia",
         "total": 7698539.14,
         "record_kind": "reported_named",
@@ -43319,6 +43299,35 @@
         "source_names": [
           "Cuba"
         ]
+      },
+      {
+        "donor": "World Bank Group",
+        "total": 4111196.2,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 4111196.2,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN-UNDRR"
+        ],
+        "source_names": [
+          "The World Bank Group"
+        ]
+      },
+      {
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
+        "total": 3592875.6599999997,
+        "record_kind": "calculated_balance",
+        "Other": 117989.59,
+        "Voluntary earmarked": 3474886.07,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-UNDRR",
+          "UN-UNRISD"
+        ],
+        "source_names": []
       },
       {
         "donor": "Croatia",
@@ -45181,6 +45190,20 @@
         ]
       },
       {
+        "donor": "Asian Development Bank",
+        "total": 54570.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 54570.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN-UNRISD"
+        ],
+        "source_names": [
+          "Asian Development Bank"
+        ]
+      },
+      {
         "donor": "Lesotho",
         "total": 52364.37,
         "record_kind": "reported_named",
@@ -45507,7 +45530,9 @@
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
-          "UN"
+          "UN",
+          "UN-UNDRR",
+          "UN-UNRISD"
         ],
         "source_names": []
       },
@@ -45550,14 +45575,13 @@
         "source_codes": [
           "UN"
         ],
-        "source_names": [],
-        "notes": [
-          "Assessed 2025: the CEB source reports \u201cOther contributors\u201d at UN Secretariat as USD -347.1 million. The other contributor rows of this financing type add up to USD 3,754.2 million, more than UN Secretariat's assessed revenue of USD 3,407.1 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
-      "UN"
+      "UN",
+      "UN-UNDRR",
+      "UN-UNRISD"
     ]
   },
   "UN Tourism": {
@@ -51538,9 +51562,6 @@
         ],
         "source_names": [
           "MISC"
-        ],
-        "notes": [
-          "Voluntary earmarked 2025: the CEB source reports \u201cMISC\u201d at UNAIDS as USD -2.7 million. The other contributor rows of this financing type add up to USD 31.0 million, more than UNAIDS's voluntary earmarked revenue of USD 28.3 million, and the negative category carries the difference."
         ]
       }
     ],
@@ -57987,11 +58008,7 @@
         "source_codes": [
           "UNDP"
         ],
-        "source_names": [],
-        "notes": [
-          "Other 2025: the CEB source reports \u201cOther contributors\u201d at UNDP as USD -181.9 million. The other contributor rows of this financing type add up to USD 762.4 million, more than UNDP's other revenue of USD 580.5 million, and the negative category carries the difference.",
-          "Voluntary un-earmarked 2025: the CEB source reports \u201cOther contributors\u201d at UNDP as USD -17.6 million. The other contributor rows of this financing type add up to USD 424.9 million, more than UNDP's voluntary un-earmarked revenue of USD 407.2 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -61294,10 +61311,7 @@
         "source_codes": [
           "UNEP"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2025: the CEB source reports \u201cOther contributors\u201d at UNEP as USD -2.8 million. The other contributor rows of this financing type add up to USD 690.3 million, more than UNEP's voluntary earmarked revenue of USD 687.5 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -70916,10 +70930,7 @@
         "source_codes": [
           "UNICEF"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2025: the CEB source reports \u201cOther contributors\u201d at UNICEF as USD -35.3 million. The other contributor rows of this financing type add up to USD 6,020.2 million, more than UNICEF's voluntary earmarked revenue of USD 5,984.9 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       },
       {
         "donor": "Burundi",
@@ -89623,11 +89634,7 @@
         "source_codes": [
           "WHO"
         ],
-        "source_names": [],
-        "notes": [
-          "Assessed 2025: the CEB source reports \u201cOther contributors\u201d at WHO as USD -164.5 million. The other contributor rows of this financing type add up to USD 576.2 million, more than WHO's assessed revenue of USD 411.8 million, and the negative category carries the difference.",
-          "Other 2025: the CEB source reports \u201cOther contributors\u201d at WHO as USD -146.2 million. The other contributor rows of this financing type add up to USD 192.1 million, more than WHO's other revenue of USD 45.9 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [

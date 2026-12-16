@@ -21119,6 +21119,7 @@
       },
       "UN Secretariat": {
         "Assessed": 11501641.0,
+        "Voluntary un-earmarked": 200000.0,
         "Voluntary earmarked": 17678413.0
       },
       "UN Women": {
@@ -21242,6 +21243,7 @@
         },
         "UN Secretariat": {
           "Assessed": 11501641.0,
+          "Voluntary un-earmarked": 200000.0,
           "Voluntary earmarked": 17678413.0
         },
         "UN Women": {
@@ -21321,7 +21323,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 237960937.52,
+    "total": 238160937.52,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -21362,7 +21364,8 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UNRISD"
       ],
       "UN Women": [
         "UNWOMEN"
@@ -58155,6 +58158,7 @@
       },
       "UN Secretariat": {
         "Assessed": 24113090.0,
+        "Voluntary un-earmarked": 1134670.0,
         "Voluntary earmarked": 206613906.0
       },
       "UN Women": {
@@ -58287,6 +58291,7 @@
         },
         "UN Secretariat": {
           "Assessed": 24113090.0,
+          "Voluntary un-earmarked": 1134670.0,
           "Voluntary earmarked": 206613906.0
         },
         "UN Women": {
@@ -58376,7 +58381,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1377989847.22,
+    "total": 1379124517.22,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -58417,7 +58422,8 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UNRISD"
       ],
       "UN Women": [
         "UNWOMEN"
@@ -58648,6 +58654,7 @@
       },
       "UN Secretariat": {
         "Assessed": 28754104.0,
+        "Voluntary un-earmarked": 569239.0,
         "Voluntary earmarked": 57182116.0
       },
       "UN Tourism": {
@@ -58788,6 +58795,7 @@
         },
         "UN Secretariat": {
           "Assessed": 28754104.0,
+          "Voluntary un-earmarked": 569239.0,
           "Voluntary earmarked": 57182116.0
         },
         "UN Tourism": {
@@ -58884,7 +58892,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 686735551.23,
+    "total": 687304790.23,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -58925,7 +58933,8 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UNRISD"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -63944,7 +63953,7 @@
         "Other": 79091000.0
       },
       "UN Secretariat": {
-        "Unresolved": 716107595.6099997
+        "Unresolved": 714203686.6099997
       },
       "UN Tourism": {
         "Assessed": 1520003.4799999986,
@@ -64076,7 +64085,7 @@
           "Other": 79091000.0
         },
         "UN Secretariat": {
-          "Unresolved": 716107595.6099997
+          "Unresolved": 714203686.6099997
         },
         "UN Tourism": {
           "Assessed": 1520003.4799999986,
@@ -64174,7 +64183,7 @@
       "IOM": 14717515.0,
       "ITC": 44226502.0,
       "PAHO": 718532758.0,
-      "UN Secretariat": 716107595.6099997,
+      "UN Secretariat": 714203686.6099997,
       "UN Women": 50822606.19999999,
       "UN-Habitat": 56147602.19,
       "UNAIDS": 17724677.0,
@@ -64198,8 +64207,8 @@
       "WTO": -997580.2099999784
     },
     "unresolvedFinancingRecords": [],
-    "total": 8345717410.929999,
-    "unresolvedTotal": 6905031489.69,
+    "total": 8343813501.929999,
+    "unresolvedTotal": 6903127580.69,
     "financingIncomplete": true,
     "sourceCodes": {
       "CTBTO": [
@@ -64242,7 +64251,8 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UNRISD"
       ],
       "UN Tourism": [
         "UN Tourism"

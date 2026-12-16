@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 from revenue_categories import UNRESOLVED_FINANCING_CODES, rev_category
 from utils import normalize_entity
+from ceb_data import is_secretariat_unit  # noqa: E402
 
 
 def module(name, filename):
@@ -32,8 +33,8 @@ export = module("source_export", "05-export_contributor_json.py")
 
 
 class SourceAttributionTests(unittest.TestCase):
-    def test_un_contributors_use_only_explicit_un_donor_records(self):
-        controls = pd.DataFrame([dict(calendar_year=2025, agency="UN", rev_type="R03E", amount=100)])
+    def test_secretariat_unit_rows_count_under_un_unless_the_un_rows_contain_them(self):
+        controls = pd.DataFrame([dict(calendar_year=2025, agency="UN", rev_type="R03E", amount=120)])
         gov = pd.DataFrame([
             dict(calendar_year=2025, entity=entity, rev_type="R03E", contrib_type="Government",
                  government_donor="Germany", amount=amount)
@@ -46,11 +47,12 @@ class SourceAttributionTests(unittest.TestCase):
                 ("UN", "European Union", "C08A", 30),
                 ("UN-UNDRR", "European Union", "C08A", 10),
                 ("UN-OCHA", "Department-only Foundation", "C05", 5),
+                ("UN-UNDRR", "World Bank Group", "C04A", 4),
             ]
         ])
         categories = pd.DataFrame([
             dict(calendar_year=2025, entity="UN", rev_type="R03E", contrib_type=code, amount=amount)
-            for code, amount in [("C01", 40), ("C08A", 60)]
+            for code, amount in [("C01", 40), ("C08A", 60), ("C04A", 6)]
         ])
         sources = {"revenue.csv": controls,
                    "revenue_government_donors.csv": gov, "revenue_non_gov_donors.csv": nongov,
@@ -60,11 +62,16 @@ class SourceAttributionTests(unittest.TestCase):
                 patch.object(pd.DataFrame, "to_csv"):
             frame = fusion.fuse_revenue()
         self.assertEqual(set(frame.entity), {"UN Secretariat"})
-        self.assertEqual(frame.amount.sum(), 100)
+        self.assertEqual(frame.amount.sum(), 120)
+        # The UN rows already equal the C01 control: the UN-OCHA row is inside them.
         self.assertEqual(frame.loc[frame.donor_name == "Germany", "amount"].sum(), 40)
-        self.assertEqual(frame.loc[frame.donor_name == "European Union", "amount"].sum(), 30)
-        self.assertNotIn("Department-only Foundation", set(frame.donor_name))
-        self.assertEqual(frame.loc[frame.donor_name == "EU and European Commission (not itemized)", "amount"].sum(), 30)
+        # The UN rows do not fill C08A or C04A: the unit rows count under the UN.
+        self.assertEqual(frame.loc[frame.donor_name == "European Union", "amount"].sum(), 40)
+        self.assertEqual(frame.loc[frame.donor_name == "EU and European Commission (not itemized)", "amount"].sum(), 20)
+        self.assertEqual(frame.loc[frame.donor_name == "World Bank Group", "amount"].sum(), 4)
+        self.assertEqual(frame.loc[frame.donor_name == "Department-only Foundation", "amount"].sum(), 5)
+        codes = frame.loc[frame.donor_name == "World Bank Group", "source_entity_codes"]
+        self.assertEqual(codes.tolist(), ["UN-UNDRR"])
 
     def test_whole_categories_use_source_names_but_real_breakdowns_keep_balances(self):
         controls = pd.DataFrame([
@@ -115,9 +122,7 @@ class SourceAttributionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             with patch.object(export, "OUT", out), patch.object(export, "YEARS", [2024]), \
-                    patch.object(pd, "read_csv", return_value=controls), \
-                    patch.object(export, "load_withheld", return_value=pd.DataFrame(
-                        columns=["year", "entity", "donor_name", "rev_cat", "note"])):
+                    patch.object(pd, "read_csv", return_value=controls):
                 export.export_donors_json(frame, {})
                 export.export_entity_revenue_json(frame)
                 export.export_contributor_trends_json(frame)
@@ -161,9 +166,7 @@ class SourceAttributionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             with patch.object(export, "OUT", out), patch.object(export, "YEARS", [2016]), \
-                    patch.object(pd, "read_csv", return_value=controls), \
-                    patch.object(export, "load_withheld", return_value=pd.DataFrame(
-                        columns=["year", "entity", "donor_name", "rev_cat", "note"])):
+                    patch.object(pd, "read_csv", return_value=controls):
                 export.export_donors_json(frame, {})
                 export.export_entity_revenue_json(frame)
                 export.export_contributor_trends_json(frame)
@@ -221,13 +224,25 @@ class SourceAttributionTests(unittest.TestCase):
             # Reviewed clear-error corrections (step 02) remove or withhold rows.
             raw, _ = cleaning.apply_reviewed_corrections(filename, raw, REVIEWED_CORRECTIONS)
             source_entities = raw.entity.map(normalize_entity).replace({"DPO": normalize_entity("UN-DPO")})
+            secretariat = normalize_entity("UN")
             eligible = pd.Series([
                 (year, entity) in reporting or
+                ((year, entity) not in reporting and (year, secretariat) in reporting and is_secretariat_unit(entity)) or
                 (filename == "revenue_non_gov_donors.csv" and year not in control_years)
                 for year, entity in zip(raw.calendar_year, source_entities)
             ], index=raw.index)
-            expected = raw[eligible].dropna(subset=["amount"]).reset_index(drop=True)
+            expected = raw[eligible].dropna(subset=["amount"])
             actual = fused[fused.source_file == filename].sort_values("source_row").reset_index(drop=True)
+            # Unit rows that the UN rows already contain (2025: 9 rows) are not counted again.
+            dropped = expected[~expected.source_row.isin(actual.source_row.astype(int))]
+            if filename == "revenue_non_gov_donors.csv":
+                self.assertEqual(len(dropped), 9)
+                self.assertEqual(set(dropped.calendar_year), {2025})
+                self.assertAlmostEqual(dropped.amount.sum(), 5202846.17, places=2)
+                self.assertTrue(dropped.entity.map(is_secretariat_unit).all())
+            else:
+                self.assertTrue(dropped.empty)
+            expected = expected[expected.source_row.isin(actual.source_row.astype(int))].reset_index(drop=True)
             self.assertEqual(len(actual), len(expected), filename)
             pd.testing.assert_series_equal(actual.source_row.astype(int), expected.source_row, check_names=False)
             pd.testing.assert_series_equal(actual.amount, expected.amount, check_names=False, check_exact=False, rtol=1e-12, atol=1e-6)
@@ -237,7 +252,8 @@ class SourceAttributionTests(unittest.TestCase):
                 self.assertEqual(actual[actual_column].fillna("").astype(str).tolist(),
                                  expected[source_column].fillna("").astype(str).tolist())
             un_records = actual[actual.entity == "UN Secretariat"]
-            self.assertTrue(raw.loc[un_records.source_row.astype(int) - 2, "entity"].eq("UN").all())
+            un_sources = raw.loc[un_records.source_row.astype(int) - 2, "entity"]
+            self.assertTrue((un_sources.eq("UN") | un_sources.map(is_secretariat_unit)).all())
 
 
 if __name__ == "__main__":

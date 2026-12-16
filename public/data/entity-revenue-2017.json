@@ -28040,13 +28040,14 @@
       },
       {
         "donor": "Unattributed",
-        "total": 716107595.6099997,
+        "total": 714203686.6099997,
         "record_kind": "calculated_balance",
-        "Unresolved": 716107595.6099997,
-        "unresolvedTotal": 716107595.6099997,
+        "Unresolved": 714203686.6099997,
+        "unresolvedTotal": 714203686.6099997,
         "financingIncomplete": true,
         "source_codes": [
-          "UN"
+          "UN",
+          "UNRISD"
         ],
         "source_names": []
       },
@@ -28097,14 +28098,16 @@
       },
       {
         "donor": "Sweden",
-        "total": 230726996.0,
+        "total": 231861666.0,
         "record_kind": "reported_named",
         "Assessed": 24113090.0,
         "Voluntary earmarked": 206613906.0,
+        "Voluntary un-earmarked": 1134670.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
-          "UN"
+          "UN",
+          "UNRISD"
         ],
         "source_names": [
           "Sweden"
@@ -28276,14 +28279,16 @@
       },
       {
         "donor": "Switzerland",
-        "total": 85936220.0,
+        "total": 86505459.0,
         "record_kind": "reported_named",
         "Assessed": 28754104.0,
         "Voluntary earmarked": 57182116.0,
+        "Voluntary un-earmarked": 569239.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
-          "UN"
+          "UN",
+          "UNRISD"
         ],
         "source_names": [
           "Switzerland"
@@ -28425,14 +28430,16 @@
       },
       {
         "donor": "Finland",
-        "total": 29180054.0,
+        "total": 29380054.0,
         "record_kind": "reported_named",
         "Assessed": 11501641.0,
         "Voluntary earmarked": 17678413.0,
+        "Voluntary un-earmarked": 200000.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
-          "UN"
+          "UN",
+          "UNRISD"
         ],
         "source_names": [
           "Finland"
@@ -31043,7 +31050,8 @@
       }
     ],
     "source_codes": [
-      "UN"
+      "UN",
+      "UNRISD"
     ]
   },
   "UN Tourism": {

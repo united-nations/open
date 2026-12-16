@@ -9280,10 +9280,7 @@
         "source_codes": [
           "ICAO"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cOther contributors\u201d at ICAO as USD -6.3 million. The other contributor rows of this financing type add up to USD 101.8 million, more than ICAO's voluntary earmarked revenue of USD 95.5 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       },
       {
         "donor": "China",
@@ -20849,10 +20846,7 @@
         "source_codes": [
           "IOM"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cOther contributors\u201d at IOM as USD -94.4 million. The other contributor rows of this financing type add up to USD 2,829.9 million, more than IOM's voluntary earmarked revenue of USD 2,735.5 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       },
       {
         "donor": "Norway",
@@ -28681,10 +28675,7 @@
         "source_codes": [
           "ITC"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cMultilateral - UN organizations excluding pooled funds\u201d at ITC as USD -2.5 million. The other contributor rows of this financing type add up to USD 98.0 million, more than ITC's voluntary earmarked revenue of USD 95.5 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       },
       {
         "donor": "Sweden",
@@ -37198,10 +37189,7 @@
         "source_codes": [
           "OPCW"
         ],
-        "source_names": [],
-        "notes": [
-          "Assessed 2022: the CEB source reports \u201cOther contributors\u201d at OPCW as USD -2.9 million. The other contributor rows of this financing type add up to USD 72.9 million, more than OPCW's assessed revenue of USD 70.0 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -38233,10 +38221,7 @@
         "source_codes": [
           "PAHO"
         ],
-        "source_names": [],
-        "notes": [
-          "Other 2022: the CEB source reports \u201cRevenue from activities\u201d at PAHO as USD -22.6 million. The other contributor rows of this financing type add up to USD 1,113.0 million, more than PAHO's other revenue of USD 1,090.5 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -41231,20 +41216,6 @@
         ]
       },
       {
-        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
-        "total": 696246843.0,
-        "record_kind": "calculated_balance",
-        "Other": 107987344.0,
-        "Voluntary earmarked": 524219289.0,
-        "Voluntary un-earmarked": 64040210.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": []
-      },
-      {
         "donor": "Germany",
         "total": 621985187.0,
         "record_kind": "reported_named",
@@ -41276,6 +41247,32 @@
         ]
       },
       {
+        "donor": "Multi Donor Trust Funds",
+        "total": 495387864.0,
+        "record_kind": "reported_aggregate",
+        "Voluntary earmarked": 495387864.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-DCO",
+          "UN-DESA",
+          "UN-DGC",
+          "UN-DOS",
+          "UN-DPPA",
+          "UN-ECA",
+          "UN-ECE",
+          "UN-ESCAP",
+          "UN-OCHA",
+          "UN-OCT",
+          "UN-OHCHR",
+          "UN-UNCTAD"
+        ],
+        "source_names": [
+          "Multi Donor Trust Funds"
+        ]
+      },
+      {
         "donor": "Revenue from activities",
         "total": 490739668.0,
         "record_kind": "reported_aggregate",
@@ -41301,6 +41298,41 @@
         ],
         "source_names": [
           "Netherlands"
+        ]
+      },
+      {
+        "donor": "Private Donors / Private Sector",
+        "total": 353185766.0,
+        "record_kind": "reported_aggregate",
+        "Other": 100960608.0,
+        "Voluntary earmarked": 241482402.0,
+        "Voluntary un-earmarked": 10742756.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-DCO",
+          "UN-DESA",
+          "UN-DGC",
+          "UN-DMSPC",
+          "UN-DOS",
+          "UN-DPPA",
+          "UN-ECA",
+          "UN-ECE",
+          "UN-ECLAC",
+          "UN-ESCAP",
+          "UN-ESCWA",
+          "UN-OCHA",
+          "UN-OCT",
+          "UN-OHCHR",
+          "UN-Tech Bank",
+          "UN-UNCTAD",
+          "UN-UNDRR",
+          "UN-UNIDIR",
+          "UN-UNRISD"
+        ],
+        "source_names": [
+          "Private donor"
         ]
       },
       {
@@ -41336,16 +41368,28 @@
         ]
       },
       {
-        "donor": "Private Sector (not itemized)",
-        "total": 259379765.0,
+        "donor": "Multilateral - UN organizations excluding pooled funds (not itemized)",
+        "total": 205238316.0,
         "record_kind": "calculated_balance",
-        "Other": 4212995.0,
-        "Voluntary earmarked": 244048490.0,
-        "Voluntary un-earmarked": 11118280.0,
+        "Other": 107987344.0,
+        "Voluntary earmarked": 33210762.0,
+        "Voluntary un-earmarked": 64040210.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
-          "UN"
+          "UN",
+          "UN-DCO",
+          "UN-DESA",
+          "UN-DGC",
+          "UN-DOS",
+          "UN-DPPA",
+          "UN-ECA",
+          "UN-ECE",
+          "UN-ESCAP",
+          "UN-OCHA",
+          "UN-OCT",
+          "UN-OHCHR",
+          "UN-UNCTAD"
         ],
         "source_names": []
       },
@@ -41478,21 +41522,6 @@
         ]
       },
       {
-        "donor": "Private Donors / Private Sector",
-        "total": 105748645.0,
-        "record_kind": "reported_aggregate",
-        "Other": 96747613.0,
-        "Voluntary earmarked": 9001032.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": [
-          "Private donor"
-        ]
-      },
-      {
         "donor": "Ireland",
         "total": 99523396.0,
         "record_kind": "reported_named",
@@ -41506,6 +41535,34 @@
         ],
         "source_names": [
           "Ireland"
+        ]
+      },
+      {
+        "donor": "European Union",
+        "total": 96665906.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 96665906.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-DESA",
+          "UN-DGACM",
+          "UN-DMSPC",
+          "UN-DOS",
+          "UN-DPPA",
+          "UN-ECA",
+          "UN-ECE",
+          "UN-ECLAC",
+          "UN-OCHA",
+          "UN-OCT",
+          "UN-OHCHR",
+          "UN-UNCTAD",
+          "UN-UNDRR",
+          "UN-UNIDIR"
+        ],
+        "source_names": [
+          "European Union"
         ]
       },
       {
@@ -41523,18 +41580,6 @@
         "source_names": [
           "Spain"
         ]
-      },
-      {
-        "donor": "EU and European Commission (not itemized)",
-        "total": 86371970.0,
-        "record_kind": "calculated_balance",
-        "Voluntary earmarked": 86371970.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": []
       },
       {
         "donor": "Denmark",
@@ -41585,15 +41630,19 @@
         ]
       },
       {
-        "donor": "Foundations",
-        "total": 55629722.0,
-        "record_kind": "reported_aggregate",
-        "Voluntary earmarked": 54087922.0,
-        "Voluntary un-earmarked": 1541800.0,
+        "donor": "Foundations (not itemized)",
+        "total": 54157539.0,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": 54084373.0,
+        "Voluntary un-earmarked": 73166.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
-          "UN"
+          "UN",
+          "UN-DCO",
+          "UN-DESA",
+          "UN-ECA",
+          "UN-ESCAP"
         ],
         "source_names": []
       },
@@ -41907,6 +41956,38 @@
         ]
       },
       {
+        "donor": "Private Sector (not itemized)",
+        "total": 11942644.0,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": 11567120.0,
+        "Voluntary un-earmarked": 375524.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-DCO",
+          "UN-DESA",
+          "UN-DGC",
+          "UN-DMSPC",
+          "UN-DOS",
+          "UN-DPPA",
+          "UN-ECA",
+          "UN-ECE",
+          "UN-ECLAC",
+          "UN-ESCAP",
+          "UN-ESCWA",
+          "UN-OCHA",
+          "UN-OCT",
+          "UN-OHCHR",
+          "UN-Tech Bank",
+          "UN-UNCTAD",
+          "UN-UNDRR",
+          "UN-UNIDIR",
+          "UN-UNRISD"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Iran (Islamic Republic of)",
         "total": 11752948.0,
         "record_kind": "reported_named",
@@ -41984,18 +42065,6 @@
         ]
       },
       {
-        "donor": "Multilateral - International Financial Institutions (not itemized)",
-        "total": 10534724.0,
-        "record_kind": "calculated_balance",
-        "Voluntary earmarked": 10534724.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": []
-      },
-      {
         "donor": "Greece",
         "total": 10299567.0,
         "record_kind": "reported_named",
@@ -42009,20 +42078,6 @@
         ],
         "source_names": [
           "Greece"
-        ]
-      },
-      {
-        "donor": "European Union",
-        "total": 10293936.0,
-        "record_kind": "reported_named",
-        "Voluntary earmarked": 10293936.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": [
-          "European Union"
         ]
       },
       {
@@ -42163,6 +42218,29 @@
         ]
       },
       {
+        "donor": "World Bank Group",
+        "total": 5637236.0,
+        "record_kind": "reported_named",
+        "Other": 11907.0,
+        "Voluntary earmarked": 5625329.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-DESA",
+          "UN-ECA",
+          "UN-ECE",
+          "UN-ECLAC",
+          "UN-ESCWA",
+          "UN-OHCHR",
+          "UN-UNCTAD",
+          "UN-UNDRR"
+        ],
+        "source_names": [
+          "World Bank Group"
+        ]
+      },
+      {
         "donor": "Peru",
         "total": 5633580.0,
         "record_kind": "reported_named",
@@ -42224,6 +42302,26 @@
         ]
       },
       {
+        "donor": "Multilateral - International Financial Institutions (not itemized)",
+        "total": 4909395.0,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": 4909395.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN",
+          "UN-DESA",
+          "UN-ECA",
+          "UN-ECE",
+          "UN-ECLAC",
+          "UN-ESCWA",
+          "UN-OHCHR",
+          "UN-UNCTAD",
+          "UN-UNDRR"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Somalia",
         "total": 4621996.0,
         "record_kind": "reported_named",
@@ -42267,20 +42365,6 @@
         ],
         "source_names": [
           "Egypt"
-        ]
-      },
-      {
-        "donor": "Multi Donor Trust Funds",
-        "total": 4342118.0,
-        "record_kind": "reported_aggregate",
-        "Voluntary earmarked": 4342118.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": [
-          "Multi Donor Trust Funds"
         ]
       },
       {
@@ -42670,6 +42754,24 @@
         ],
         "source_names": [
           "Cyprus"
+        ]
+      },
+      {
+        "donor": "Bill & Melinda Gates Foundation",
+        "total": 1472183.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 3549.0,
+        "Voluntary un-earmarked": 1468634.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN-DCO",
+          "UN-DESA",
+          "UN-ECA",
+          "UN-ESCAP"
+        ],
+        "source_names": [
+          "Bill & Melinda Gates Foundation"
         ]
       },
       {
@@ -44331,20 +44433,6 @@
         ]
       },
       {
-        "donor": "World Bank Group",
-        "total": 11907.0,
-        "record_kind": "reported_named",
-        "Other": 11907.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": [
-          "World Bank Group"
-        ]
-      },
-      {
         "donor": "Liberia",
         "total": 9258.0,
         "record_kind": "reported_named",
@@ -44415,6 +44503,20 @@
         "source_names": []
       },
       {
+        "donor": "UN OCHA",
+        "total": -37219.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -37219.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN-OHCHR"
+        ],
+        "source_names": [
+          "UN OCHA"
+        ]
+      },
+      {
         "donor": "Sierra Leone",
         "total": -146344.0,
         "record_kind": "reported_named",
@@ -44470,14 +44572,31 @@
         "source_codes": [
           "UN"
         ],
-        "source_names": [],
-        "notes": [
-          "Assessed 2022: the CEB source reports \u201cOther contributors\u201d at UN Secretariat as USD -20.8 million. The other contributor rows of this financing type add up to USD 3,152.1 million, more than UN Secretariat's assessed revenue of USD 3,131.2 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
-      "UN"
+      "UN",
+      "UN-DCO",
+      "UN-DESA",
+      "UN-DGACM",
+      "UN-DGC",
+      "UN-DMSPC",
+      "UN-DOS",
+      "UN-DPPA",
+      "UN-ECA",
+      "UN-ECE",
+      "UN-ECLAC",
+      "UN-ESCAP",
+      "UN-ESCWA",
+      "UN-OCHA",
+      "UN-OCT",
+      "UN-OHCHR",
+      "UN-Tech Bank",
+      "UN-UNCTAD",
+      "UN-UNDRR",
+      "UN-UNIDIR",
+      "UN-UNRISD"
     ]
   },
   "UN Tourism": {
@@ -56608,10 +56727,7 @@
         "source_codes": [
           "UNDP"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cMultilateral - Other institutions\u201d at UNDP as USD -1.5 million. The other contributor rows of this financing type add up to USD 4,360.7 million, more than UNDP's voluntary earmarked revenue of USD 4,359.1 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       },
       {
         "donor": "United Republic of Tanzania",
@@ -56940,10 +57056,7 @@
         "source_codes": [
           "UNEP"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary un-earmarked 2022: the CEB source reports \u201cMultilateral - UN organizations excluding pooled funds\u201d at UNEP as USD -2.7 million. The other contributor rows of this financing type add up to USD 107.8 million, more than UNEP's voluntary un-earmarked revenue of USD 105.1 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       },
       {
         "donor": "Russian Federation",
@@ -67552,10 +67665,7 @@
         "source_codes": [
           "UNFPA"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cAcademic, Training and Research\u201d at UNFPA as USD -2.2 million. The other contributor rows of this financing type add up to USD 1,113.1 million, more than UNFPA's voluntary earmarked revenue of USD 1,110.8 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -69175,10 +69285,7 @@
         "source_codes": [
           "UNICEF"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cOther contributors\u201d at UNICEF as USD -32.6 million. The other contributor rows of this financing type add up to USD 8,732.4 million, more than UNICEF's voluntary earmarked revenue of USD 8,699.9 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       },
       {
         "donor": "Australia",
@@ -77800,10 +77907,7 @@
         "source_codes": [
           "UNOPS"
         ],
-        "source_names": [],
-        "notes": [
-          "Other 2022: the CEB source reports \u201cRevenue from activities\u201d at UNOPS as USD -30.3 million. The other contributor rows of this financing type add up to USD 1,224.4 million, more than UNOPS's other revenue of USD 1,194.1 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -79946,10 +80050,7 @@
         "source_codes": [
           "UNV"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cNGOs\u201d at UNV as USD -1.7 million. The other contributor rows of this financing type add up to USD 31.6 million, more than UNV's voluntary earmarked revenue of USD 29.9 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -87606,10 +87707,7 @@
         "source_codes": [
           "WHO"
         ],
-        "source_names": [],
-        "notes": [
-          "Voluntary earmarked 2022: the CEB source reports \u201cOther contributors\u201d at WHO as USD -27.8 million. The other contributor rows of this financing type add up to USD 3,648.5 million, more than WHO's voluntary earmarked revenue of USD 3,620.7 million, and the negative category carries the difference."
-        ]
+        "source_names": []
       }
     ],
     "source_codes": [

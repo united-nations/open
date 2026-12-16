@@ -23657,40 +23657,6 @@
       "UN Women": []
     }
   },
-  "EU and European Commission (not itemized)": {
-    "status": "balance",
-    "category": "EU and European Commission",
-    "categories": [
-      "EU and European Commission"
-    ],
-    "record_kind": "calculated_balance",
-    "is_other": true,
-    "contributions": {
-      "UN Secretariat": {
-        "Voluntary earmarked": 2477408.0
-      }
-    },
-    "categoryContributions": {
-      "EU and European Commission": {
-        "UN Secretariat": {
-          "Voluntary earmarked": 2477408.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 2477408.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false,
-    "sourceCodes": {
-      "UN Secretariat": [
-        "UN"
-      ]
-    },
-    "sourceNames": {
-      "UN Secretariat": []
-    }
-  },
   "Ecuador": {
     "status": "member",
     "category": "Government",
@@ -26932,7 +26898,7 @@
         "Other": 2934.0
       },
       "UN Secretariat": {
-        "Voluntary earmarked": 79441036.0,
+        "Voluntary earmarked": 81918444.0,
         "Other": 47398.0
       },
       "UN Tourism": {
@@ -27070,7 +27036,7 @@
           "Other": 2934.0
         },
         "UN Secretariat": {
-          "Voluntary earmarked": 79441036.0,
+          "Voluntary earmarked": 81918444.0,
           "Other": 47398.0
         },
         "UN Tourism": {
@@ -27157,7 +27123,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 3612321494.21,
+    "total": 3614798902.21,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -27210,7 +27176,9 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-UNDRR",
+        "UN-UNIDIR"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -54867,7 +54835,7 @@
         "Other": 14100.0
       },
       "UN Secretariat": {
-        "Voluntary earmarked": 13098076.0
+        "Voluntary earmarked": 3562879.0
       },
       "UN-Habitat": {
         "Voluntary earmarked": 760000.0
@@ -54912,7 +54880,7 @@
           "Other": 14100.0
         },
         "UN Secretariat": {
-          "Voluntary earmarked": 13098076.0
+          "Voluntary earmarked": 3562879.0
         },
         "UN-Habitat": {
           "Voluntary earmarked": 760000.0
@@ -54944,7 +54912,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 478018368.21,
+    "total": 468483171.21,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -54961,7 +54929,8 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-UNDRR"
       ],
       "UN-Habitat": [
         "UNHABITAT"
@@ -62284,27 +62253,6 @@
       "WHO": [],
       "WMO": [],
       "WTO": []
-    },
-    "categoryNotes": {
-      "IOM": [
-        "Voluntary earmarked 2024: the CEB source reports \u201cOther contributors\u201d at IOM as USD -21.6 million. The other contributor rows of this financing type add up to USD 3,389.3 million, more than IOM's voluntary earmarked revenue of USD 3,367.8 million, and the negative category carries the difference."
-      ],
-      "UN Secretariat": [
-        "Assessed 2024: the CEB source reports \u201cOther contributors\u201d at UN Secretariat as USD -160.8 million. The other contributor rows of this financing type add up to USD 3,465.8 million, more than UN Secretariat's assessed revenue of USD 3,305.0 million, and the negative category carries the difference."
-      ],
-      "UNDP": [
-        "Other 2024: the CEB source reports \u201cOther contributors\u201d at UNDP as USD -124.4 million. The other contributor rows of this financing type add up to USD 769.1 million, more than UNDP's other revenue of USD 644.6 million, and the negative category carries the difference."
-      ],
-      "UNEP": [
-        "Voluntary earmarked 2024: the CEB source reports \u201cOther contributors\u201d at UNEP as USD -6.1 million. The other contributor rows of this financing type add up to USD 660.0 million, more than UNEP's voluntary earmarked revenue of USD 653.9 million, and the negative category carries the difference."
-      ],
-      "UNICEF": [
-        "Voluntary earmarked 2024: the CEB source reports \u201cOther contributors\u201d at UNICEF as USD -4.8 million. The other contributor rows of this financing type add up to USD 6,918.5 million, more than UNICEF's voluntary earmarked revenue of USD 6,913.7 million, and the negative category carries the difference."
-      ],
-      "WHO": [
-        "Assessed 2024: the CEB source reports \u201cOther contributors\u201d at WHO as USD -128.8 million. The other contributor rows of this financing type add up to USD 598.7 million, more than WHO's assessed revenue of USD 470.0 million, and the negative category carries the difference.",
-        "Voluntary earmarked 2024: the CEB source reports \u201cOther contributors\u201d at WHO as USD -388.5 million. The other contributor rows of this financing type add up to USD 2,764.7 million, more than WHO's voluntary earmarked revenue of USD 2,376.2 million, and the negative category carries the difference."
-      ]
     }
   },
   "Pakistan": {
@@ -66416,8 +66364,8 @@
       },
       "UN Secretariat": {
         "Voluntary un-earmarked": 9338056.0,
-        "Voluntary earmarked": 16385524.0,
-        "Other": 105525309.0
+        "Voluntary earmarked": 18030053.0,
+        "Other": 105537050.0
       },
       "UN Tourism": {
         "Voluntary earmarked": 3845.83,
@@ -66527,8 +66475,8 @@
         },
         "UN Secretariat": {
           "Voluntary un-earmarked": 9338056.0,
-          "Voluntary earmarked": 16385524.0,
-          "Other": 105525309.0
+          "Voluntary earmarked": 18030053.0,
+          "Other": 105537050.0
         },
         "UN Tourism": {
           "Voluntary earmarked": 3845.83,
@@ -66608,7 +66556,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 573073126.47,
+    "total": 574729396.47,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -66637,7 +66585,10 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-UNDRR",
+        "UN-UNIDIR",
+        "UN-UNRISD"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -66912,8 +66863,7 @@
       },
       "UN Secretariat": {
         "Voluntary un-earmarked": 53485.0,
-        "Voluntary earmarked": 10576774.0,
-        "Other": 11741.0
+        "Voluntary earmarked": 8932245.0
       },
       "UN Tourism": {
         "Assessed": 461237.49,
@@ -66989,8 +66939,7 @@
         },
         "UN Secretariat": {
           "Voluntary un-earmarked": 53485.0,
-          "Voluntary earmarked": 10576774.0,
-          "Other": 11741.0
+          "Voluntary earmarked": 8932245.0
         },
         "UN Tourism": {
           "Assessed": 461237.49,
@@ -67048,7 +66997,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 410046046.08,
+    "total": 408389776.08,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -67068,7 +67017,10 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-UNDRR",
+        "UN-UNIDIR",
+        "UN-UNRISD"
       ],
       "UN Tourism": [
         "UN Tourism"
@@ -67935,15 +67887,6 @@
       ],
       "UNAIDS": [
         "Refunds to donors/Miscellaneous"
-      ]
-    },
-    "categoryNotes": {
-      "ICAO": [
-        "Assessed 2024: the CEB source reports \u201cRefunds to donors/Miscellaneous\u201d at ICAO as USD -1.0 million. The other contributor rows of this financing type add up to USD 80.6 million, more than ICAO's assessed revenue of USD 79.6 million, and the negative category carries the difference.",
-        "Voluntary earmarked 2024: the CEB source reports \u201cRefunds to donors/Miscellaneous\u201d at ICAO as USD -3.6 million. The other contributor rows of this financing type add up to USD 103.4 million, more than ICAO's voluntary earmarked revenue of USD 99.9 million, and the negative category carries the difference."
-      ],
-      "UNAIDS": [
-        "Voluntary earmarked 2024: the CEB source reports \u201cRefunds to donors/Miscellaneous\u201d at UNAIDS as USD -1.5 million. The other contributor rows of this financing type add up to USD 83.4 million, more than UNAIDS's voluntary earmarked revenue of USD 81.9 million, and the negative category carries the difference."
       ]
     }
   },
@@ -91927,7 +91870,7 @@
         "Other": 40702.0
       },
       "UN Secretariat": {
-        "Voluntary earmarked": 178166.0
+        "Voluntary earmarked": 9713363.0
       },
       "UN-Habitat": {
         "Voluntary earmarked": 250000.0
@@ -91980,7 +91923,7 @@
           "Other": 40702.0
         },
         "UN Secretariat": {
-          "Voluntary earmarked": 178166.0
+          "Voluntary earmarked": 9713363.0
         },
         "UN-Habitat": {
           "Voluntary earmarked": 250000.0
@@ -92020,7 +91963,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1618030423.52,
+    "total": 1627565620.52,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -92037,7 +91980,8 @@
         "UN-DPO"
       ],
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UN-UNDRR"
       ],
       "UN-Habitat": [
         "UNHABITAT"
