@@ -78,3 +78,25 @@ test("trust-fund contributors: drawn flows plus listed negatives equal the total
     assert.ok(Math.abs(drawn + negatives.total - signed) < 1, name);
   }
 });
+
+test("trust-fund statement: contributor rows + adjustments = statement total, every year", async () => {
+  const { trustFundStatementReconciliation } = await moduleAt(
+    "src/lib/trustFundStatement.ts",
+  );
+  for (const name of fs.readdirSync("public/data")) {
+    if (!/^trust-fund-contributors-\d{4}\.json$/.test(name)) continue;
+    const data = JSON.parse(fs.readFileSync(`public/data/${name}`, "utf8"));
+    const result = trustFundStatementReconciliation(data);
+    assert.ok(result.balanced, name);
+  }
+  const broken = trustFundStatementReconciliation({
+    meta: {
+      contributor_total_usd: 10,
+      adjustment_total_usd: -2,
+      unallocated_residual_usd: 0,
+      statement_total_usd: 9,
+    },
+    adjustments: [{ label: "x", amount_usd: -2 }],
+  });
+  assert.equal(broken.balanced, false);
+});

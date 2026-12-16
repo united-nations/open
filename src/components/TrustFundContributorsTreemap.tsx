@@ -1,5 +1,7 @@
 "use client";
 import { negativeAmounts } from "@/lib/negativeAmounts";
+import { trustFundStatementReconciliation } from "@/lib/trustFundStatement";
+import { TrustFundStatementLine } from "@/components/TrustFundStatementLine";
 import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
@@ -324,6 +326,11 @@ export function TrustFundContributorsTreemap() {
               ({ contributor, flow }) => `${contributor.name} · ${flow.label}`,
             )}
           />
+          {!hiddenGroups.length && (
+            <TrustFundStatementLine
+              reconciliation={trustFundStatementReconciliation(data)}
+            />
+          )}
         </>
       )}
 
