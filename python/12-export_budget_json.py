@@ -865,12 +865,16 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             omitted.append({
                 "kind": n["kind"],
                 "code": code or None,
+                "parentId": ids.get(parent_tree_id) if parent_tree_id else None,
                 "label": clean_label(n["label"], code),
                 "values": published,
                 "reason": (
-                    f"The budget prints no combined total for this {n['kind']}."
+                    # The release, not necessarily the printed budget: edition
+                    # 2020 prints Sect. 6 2018 expenditure that the release
+                    # does not carry.
+                    f"The source release has no combined total for this {n['kind']}."
                     if published else
-                    f"The budget prints no expenditure for this {n['kind']}."
+                    f"The source release has no expenditure amount for this {n['kind']}."
                 ),
             })
             continue
@@ -1055,6 +1059,8 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
         if spm_identity:
             entry["entity"] = spm_identity
         nodes.append(entry)
+
+    reconcile_omissions(omitted, nodes, edition)
 
     # A generated wrapper or roll-up may not own a physical source row.  Fill
     # only those missing metric/funding cells by summing its already mapped
@@ -1403,6 +1409,36 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
         }
     result["meta"].pop("recostingBasis", None)
     return result
+
+
+def reconcile_omissions(omitted: list[dict], nodes: list[dict], edition: int) -> None:
+    """Make meta.omitted true next to the published nodes.
+
+    The release can carry one row per entity without an amount and a
+    combined row with the amount (e.g. ECCC and RSCSL, combined
+    expenditure). Such an entity is not missing: its record names the
+    published node that includes it. A published sibling with the same label
+    as an omitted node is a contradiction and stops the export.
+    """
+    for item in omitted:
+        siblings = [n for n in nodes if n["parentId"] == item["parentId"]]
+        label = item["label"].casefold()
+        same = [n["id"] for n in siblings if n["label"].casefold() == label]
+        if same:
+            raise AssertionError(f"PPB {edition}: omitted {item['label']} is also published as {same}")
+        parent = [n for n in nodes if n["id"] == item["parentId"] and label in n["label"].casefold()]
+        containers = parent or [n for n in siblings if label in n["label"].casefold()]
+        if not containers:
+            continue
+        if item["values"] or len(containers) > 1:
+            raise AssertionError(
+                f"PPB {edition}: omitted {item['label']} overlaps {[n['id'] for n in containers]}"
+            )
+        item["includedIn"] = containers[0]["id"]
+        item["reason"] = (
+            f"The source release has no separate expenditure amount for this {item['kind']}. "
+            f"It is included in \"{containers[0]['label']}\"."
+        )
 
 
 def prune_unpriced_nodes(payload: dict) -> None:

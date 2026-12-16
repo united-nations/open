@@ -45,58 +45,66 @@
       {
         "kind": "section",
         "code": "6",
+        "parentId": "part-II",
         "label": "Peaceful uses of outer space",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "allocation",
         "code": null,
+        "parentId": "section-29F",
         "label": "Section-wide allocations",
         "values": {},
-        "reason": "The budget prints no expenditure for this allocation."
+        "reason": "The source release has no expenditure amount for this allocation."
       },
       {
         "kind": "section",
         "code": "29A",
+        "parentId": "part-VIII",
         "label": "Department of Management Strategy, Policy and Compliance",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "section",
         "code": "29B",
+        "parentId": "part-VIII",
         "label": "Department of Operational Support",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "section",
         "code": "29C",
+        "parentId": "part-VIII",
         "label": "Office of Information and Communications Technology",
         "values": {},
-        "reason": "The budget prints no expenditure for this section."
+        "reason": "The source release has no expenditure amount for this section."
       },
       {
         "kind": "entity",
         "code": "I",
+        "parentId": "section-31",
         "label": "International Civil Service Commission",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no expenditure amount for this entity."
       },
       {
         "kind": "entity",
         "code": "III",
+        "parentId": "section-31",
         "label": "United Nations System Chief Executives Board for Coordination",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no expenditure amount for this entity."
       },
       {
         "kind": "allocation",
         "code": null,
+        "parentId": "section-31",
         "label": "Section-wide/shared allocations",
         "values": {},
-        "reason": "The budget prints no expenditure for this allocation."
+        "reason": "The source release has no expenditure amount for this allocation."
       }
     ],
     "source": {

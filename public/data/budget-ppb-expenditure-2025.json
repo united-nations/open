@@ -80,16 +80,20 @@
       {
         "kind": "entity",
         "code": null,
+        "parentId": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77",
         "label": "Extraordinary Chambers in the Courts of Cambodia",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no separate expenditure amount for this entity. It is included in \"Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)\".",
+        "includedIn": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77"
       },
       {
         "kind": "entity",
         "code": null,
+        "parentId": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77",
         "label": "Residual Special Court for Sierra Leone",
         "values": {},
-        "reason": "The budget prints no expenditure for this entity."
+        "reason": "The source release has no separate expenditure amount for this entity. It is included in \"Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)\".",
+        "includedIn": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77"
       }
     ],
     "source": {

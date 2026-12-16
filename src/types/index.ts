@@ -874,6 +874,10 @@ export interface BudgetOmission {
   label: string;
   values: Record<string, number>;
   reason: string;
+  /** Id of the parent node, when the parent is published. */
+  parentId?: string | null;
+  /** The published node that includes this one (e.g. a combined row). */
+  includedIn?: string;
 }
 
 export interface BudgetMeta {
