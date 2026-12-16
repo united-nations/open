@@ -47,6 +47,21 @@ class OverviewControlTests(unittest.TestCase):
                          "('regular_budget_section', 2022, '29G')"]:        # S-15
             self.assertIn(expected, message)
 
+    def test_rsce_programme_budget_share_is_counted_once(self):
+        # Review F11: printed RSCE expenditure (e.g. A/78/726: 41,733,700 for
+        # 2022/23) is inclusive of the section 3 share (2,141,100), which is
+        # also the RSCE regular-budget row.
+        from secretariat_controls import RSCE_PROGRAMME_BUDGET_SHARE
+        frame = load_secretariat_expenses()
+        rsce = frame[frame.ENTITY == "RSCE"]
+        printed = {2019: 31_436_100, 2020: 35_375_900, 2021: 36_284_500, 2022: 39_751_400,
+                   2023: 41_733_700, 2024: 43_533_200, 2025: 48_000_700}
+        for year, expenditure in printed.items():
+            rows = rsce[rsce.YEAR.astype(int) == year]
+            self.assertAlmostEqual(rows.AMOUNT.sum(), expenditure, places=0)
+            budget = rows[rows.SOURCE_TYPE == "Regular assessed"].AMOUNT.sum()
+            self.assertAlmostEqual(budget, RSCE_PROGRAMME_BUDGET_SHARE[year], places=0)
+
     def test_regular_budget_control_is_the_printed_introduction(self):
         controls = json.loads((ROOT / "data/regular-budget-introduction-controls.json").read_text())["years"]
         self.assertEqual(sorted(controls), [str(y) for y in range(2019, 2026)])
@@ -105,7 +120,7 @@ class CorrectionRecordTests(unittest.TestCase):
         for row in rows:
             self.assertTrue(row["source_symbol"], row)
             self.assertTrue(row["page"], row)
-            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073"}, row)
+            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3"}, row)
             if row["action"] == "update" and latest[(row["entity"], row["year"], row["source_type"], row["field"])] is row:
                 field = row["field"]
                 entity = row["new"] if field == "ENTITY" else row["entity"]

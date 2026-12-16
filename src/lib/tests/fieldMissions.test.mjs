@@ -54,7 +54,7 @@ test("the full annual composition conserves expenditure and anchors each mission
       (sum, connector) => sum + connector.end - connector.start,
       0,
     ),
-    42.56915909977851,
+    42.559464011205606,
   );
 });
 

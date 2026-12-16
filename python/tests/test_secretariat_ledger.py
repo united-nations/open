@@ -30,8 +30,10 @@ class LedgerTests(unittest.TestCase):
         # Round 3 (base a05e073): MPTF rows (Common Humanitarian Fund 2019-2022,
         # Peacebuilding, COVID-19, Haiti) set to schedule 8.1; IRMCT 2025 to
         # A/81/5/Add.15 statement V (60,964 thousand).
-        totals = ["14414411434", "14212833112", "14000028172", "15258971241",
-                  "14828151019", "14527956692", "13619710963.80"]
+        # Review F11 (base bc615f3): RSCE peacekeeping rows less the
+        # programme-budget share that the regular-budget row also counts.
+        totals = ["14413815934", "14211408712", "13998615772", "15257151041",
+                  "14826009919", "14525827892", "13617412163.80"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))
