@@ -203,6 +203,11 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
                 'code': None, 'label': 'Conferencing infrastructure and equipment', 'basis': 'printed',
                 'completeness': 'complete', 'note': 'New proposed allocation; no historical expenditure is inferred.'}
         set_amount(node, 3500000, [source])
+        # Table 33.1 prints it after the existing ICT allocations.
+        node['order'] = 1 + max(
+            (sibling.get('order', -1) for sibling in payload['nodes'] if sibling['parentId'] == parent['id']),
+            default=-1,
+        )
         if identity not in nodes:
             payload['nodes'].append(node)
             set_amount(parent, parent['amount'] + 3500000)

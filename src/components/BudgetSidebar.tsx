@@ -176,8 +176,10 @@ function BudgetHierarchy({
             else next.add(child.id);
             return next;
           });
-        const detailsId = `${idPrefix}-${child.id}-details`;
-        const childListId = `${idPrefix}-${child.id}-parts`;
+        // aria-controls splits at spaces, and some node ids contain them.
+        const elementId = `${idPrefix}-${child.id.replace(/\s+/g, "_")}`;
+        const detailsId = `${elementId}-details`;
+        const childListId = `${elementId}-parts`;
         const fullName = child.entity?.name ?? child.label;
         const kindLabel = KIND_NAMES[child.kind] ?? child.kind;
         const badge =
@@ -317,6 +319,7 @@ function BudgetHierarchy({
                       <Info aria-hidden="true" className="size-3.5" />
                     </span>
                     Funding and sources
+                    <span className="sr-only"> of {fullName}</span>
                   </button>
                 </div>
                 {detailsOpen && details(depth + 1)}
@@ -802,7 +805,13 @@ function BudgetDetailSidebar({
                 {breakdownHeading}
               </FinancialPanelHeading>
               <ExpandHint
-                detail="its parts"
+                detail={
+                  breakdownNodes.some(
+                    (row) => (childrenByParent[row.id] ?? []).length > 0,
+                  )
+                    ? "its parts"
+                    : null
+                }
                 infoDetail="its funding and sources"
               />
               {childNodes.length > 0 && (
