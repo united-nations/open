@@ -431,6 +431,10 @@ class ReaderLabelsTest(unittest.TestCase):
                 self.assertEqual((node["basisNote"]["symbol"], node["basisNote"]["pdfPage"]), (symbol, page))
                 self.assertNotIn("$", node["basisNote"]["text"])
                 self.assertFalse(any("not-itemized" in n["id"] for n in data["nodes"] if n["parentId"] == "section-8"))
+                # The label names the courts of the footnote of the same
+                # document: A/76/6 (2020 expenditure) names three.
+                three = (metric == "expenditure" and 2020 <= year <= 2023)
+                self.assertEqual(label == exceptions.SECTION8_THREE_COURTS, three)
                 if label == exceptions.SECTION8_TWO_COURTS:
                     self.assertEqual((node["id"], node["label"]), (courts, label_2025))
 

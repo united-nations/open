@@ -209,10 +209,10 @@ INTRODUCTION_ROWS = json.loads(
 # Sect. 8 fascicle names them as not included (from A/77/6 it also gives the
 # amount). The child takes the id and label of the unit that A/81/6 prints for
 # 2025 ("... (combined expenditure)"), so that it can be followed across
-# years. The Special Tribunal for Lebanon has regular-budget resources from
-# 2021: the 2019 and 2020 amounts are the two other courts (A/75/6 (Sect. 8)
-# names only them). In the approved stage the amount is the Tribunal's
-# appropriation that the footnote gives. (metric, year) -> (id suffix, label,
+# years. Each label names the courts that the footnote of the same document
+# prints: two in A/75/6 (2019) and A/80/6 (2024), three with the Special
+# Tribunal for Lebanon in A/76/6 to A/79/6 (2020-2023). In the approved stage
+# the amount is the Tribunal's appropriation that the footnote gives. (metric, year) -> (id suffix, label,
 # unit type, Sect. 8 symbol, pdf page of the footnote).
 SECTION8_COURTS_ID = 'extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77'
 SECTION8_TWO_COURTS = (
@@ -231,7 +231,7 @@ SECTION8_COURT_NAMES = {
 }
 SECTION8_NOT_ITEMIZED = {
     ('expenditure', 2019): (SECTION8_COURTS_ID, SECTION8_TWO_COURTS, 'combined_entity', 'A/75/6 (Sect. 8)', 98),
-    ('expenditure', 2020): (SECTION8_COURTS_ID, SECTION8_TWO_COURTS, 'combined_entity', 'A/76/6 (Sect. 8)', 110),
+    ('expenditure', 2020): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/76/6 (Sect. 8)', 110),
     ('expenditure', 2021): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/77/6 (Sect. 8)', 96),
     ('expenditure', 2022): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/78/6 (Sect. 8)', 96),
     ('expenditure', 2023): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/79/6 (Sect. 8)', 80),
