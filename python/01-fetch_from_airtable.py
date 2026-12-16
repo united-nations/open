@@ -138,6 +138,27 @@ category_normalizations = {
 df["category"] = df["category"].replace(category_normalizations)
 df["system_grouping"] = df["system_grouping"].replace(category_normalizations)
 
+# Reviewed corrections of Airtable names: entity -> {column: (Airtable value,
+# official name)}. Fails when Airtable changes, so a fix there removes the entry.
+NAME_CORRECTIONS = {
+    # Official name: International Labour Organization (ilo.org).
+    "ILO": {
+        "entity_long": ("International Labor Organization", "International Labour Organization"),
+        "entity_combined": ("International Labor Organization (ILO)", "International Labour Organization (ILO)"),
+    },
+}
+for entity, columns in NAME_CORRECTIONS.items():
+    rows = df.index[df["entity"] == entity]
+    if len(rows) != 1:
+        raise ValueError(f"Name correction: {entity} is not one Airtable record")
+    for column, (airtable, official) in columns.items():
+        if df.at[rows[0], column] != airtable:
+            raise ValueError(
+                f"Name correction: Airtable {entity} {column} is {df.at[rows[0], column]!r}, "
+                f"not {airtable!r}; review NAME_CORRECTIONS"
+            )
+        df.at[rows[0], column] = official
+
 output_path = Path("public/data/entities.json")
 df = pd.DataFrame(include_ceb_aggregate_entities(df.to_dict(orient="records")))
 df = df[output_columns]
