@@ -93,3 +93,28 @@ export function convertedAmount(
       .join(", "),
   };
 }
+
+type FundingSourceKey = "regular_budget" | "other_assessed" | "extrabudgetary";
+
+/**
+ * Amount per funding source from the entity's cells. A source without a
+ * cell is null (not reported), not zero.
+ */
+export function reportedFundingAmounts(
+  cells: readonly { funding_source: FundingSourceKey; amount: number }[],
+): Record<FundingSourceKey, number | null> {
+  const amounts: Record<FundingSourceKey, number | null> = {
+    regular_budget: null,
+    other_assessed: null,
+    extrabudgetary: null,
+  };
+  for (const cell of cells) {
+    if (!(cell.funding_source in amounts))
+      throw new Error(`Unknown funding source: ${cell.funding_source}`);
+    if (!Number.isFinite(cell.amount))
+      throw new Error(`${cell.funding_source}: amount is not a number`);
+    amounts[cell.funding_source] =
+      (amounts[cell.funding_source] ?? 0) + cell.amount;
+  }
+  return amounts;
+}

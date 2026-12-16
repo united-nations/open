@@ -34,6 +34,7 @@ import {
 import {
   convertedAmount,
   cebPerimeterLine,
+  reportedFundingAmounts,
   type AmountRecord,
 } from "@/lib/secretariatPerimeter";
 import {
@@ -89,16 +90,6 @@ function amountRows(
     values.set(label, (values.get(label) ?? 0) + cell.amount);
   }
   return [...values.entries()].sort((a, b) => b[1] - a[1]);
-}
-
-function fundingAmounts(entity: SecretariatOverviewEntity) {
-  const amounts: Record<SecretariatFundingSource, number> = {
-    regular_budget: 0,
-    other_assessed: 0,
-    extrabudgetary: 0,
-  };
-  for (const cell of entity.cells) amounts[cell.funding_source] += cell.amount;
-  return amounts;
 }
 
 export function SecretariatEntitySidebar({
@@ -231,7 +222,7 @@ function SecretariatEntityDetails({
       return {
         year: String(key),
         ...(match
-          ? fundingAmounts(match)
+          ? reportedFundingAmounts(match.cells)
           : {
               regular_budget: null,
               other_assessed: null,
@@ -262,11 +253,11 @@ function SecretariatEntityDetails({
     ...priorities.map(([, amount]) => amount),
   );
   const amounts = useMemo(
-    () => fundingAmounts(displayed.entity),
+    () => reportedFundingAmounts(displayed.entity.cells),
     [displayed.entity],
   );
   const breakdownTotal = FUNDING_SOURCES.reduce(
-    (sum, fundingSource) => sum + amounts[fundingSource],
+    (sum, fundingSource) => sum + (amounts[fundingSource] ?? 0),
     0,
   );
   const breakdownDifference = displayed.entity.total - breakdownTotal;
@@ -314,14 +305,18 @@ function SecretariatEntityDetails({
           showMarker={false}
         />
       ),
-      value: formatBudget(amounts[fundingSource]),
+      // No cell for this source: not reported, not zero.
+      value:
+        amounts[fundingSource] === null
+          ? "Not reported"
+          : formatBudget(amounts[fundingSource]),
       marker: null,
       color: fundingSources[fundingSource].color,
       percent:
-        (Math.max(0, amounts[fundingSource]) /
+        (Math.max(0, amounts[fundingSource] ?? 0) /
           Math.max(
             1,
-            ...Object.values(amounts).map((amount) => Math.max(0, amount)),
+            ...Object.values(amounts).map((amount) => Math.max(0, amount ?? 0)),
           )) *
         100,
     })),
