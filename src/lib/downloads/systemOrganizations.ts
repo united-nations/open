@@ -1,4 +1,9 @@
 /** Download for /system/organizations: revenue and expenditure. */
+import {
+  PRINTED_DIFFERENCE_TABLE_DESCRIPTION,
+  printedDifferenceRows,
+  type PrintedDifferences,
+} from "@/lib/cebPrintedDifferences";
 import manifest from "../../../public/data/manifest.json";
 import {
   FINANCING_INSTRUMENT_ORDER,
@@ -88,6 +93,37 @@ const COLUMNS: readonly Column[] = [
   ROW_TYPE_COLUMN,
 ];
 
+const PRINTED_DIFFERENCE_COLUMNS: readonly Column[] = [
+  YEAR_COLUMN,
+  ORGANIZATION_COLUMN,
+  {
+    key: "measure",
+    type: "text",
+    description:
+      "Figure concerned: total_revenue, assessed, voluntary_unearmarked, voluntary_earmarked, other_revenue, total_expenses, or contributor_detail (one contributor’s earmarked contributions; the note names it).",
+  },
+  {
+    key: "printed_usd",
+    type: "usd",
+    description: "Value printed in the CEB report.",
+  },
+  {
+    key: "shown_usd",
+    type: "usd",
+    description: "Value in the CEB data, as the page shows it.",
+  },
+  {
+    key: "printed_source",
+    type: "text",
+    description: "CEB report symbol, or CEB’s Table 2A data.",
+  },
+  {
+    key: "note",
+    type: "text",
+    description: "The note the page shows: both values and the reason.",
+  },
+];
+
 const organizations: DownloadBuilder = {
   route: ROUTE,
   notes: [
@@ -171,6 +207,15 @@ const organizations: DownloadBuilder = {
             "One organization’s expenditure in one year, or its revenue from one financing type in one year.",
           columns: COLUMNS,
           rows,
+        },
+        {
+          name: "printed_report_differences",
+          description: PRINTED_DIFFERENCE_TABLE_DESCRIPTION,
+          columns: PRINTED_DIFFERENCE_COLUMNS,
+          rows: printedDifferenceRows(
+            reader.json<PrintedDifferences>("ceb-printed-differences.json"),
+            systemPageYears(ROUTE),
+          ),
         },
       ],
       sourceDates: cebSourceDates(reader, [

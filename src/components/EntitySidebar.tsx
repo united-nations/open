@@ -27,6 +27,11 @@ import {
   BudgetEntry,
 } from "@/types";
 import { formatBudget } from "@/lib/entities";
+import { organizationPrintedNotes } from "@/lib/cebPrintedDifferences";
+import {
+  PrintedDifferenceNotes,
+  usePrintedDifferences,
+} from "@/components/PrintedDifferenceNotes";
 import {
   blankSourceCellsNote,
   getContributionTypeOrder,
@@ -212,6 +217,10 @@ export function EntitySidebar({
     emptyYearData,
   );
   const yearSpending = yearData.spending;
+  const printedDifferences = usePrintedDifferences();
+  const printedNotes = entity
+    ? organizationPrintedNotes(printedDifferences, selectedYear, entity.entity)
+    : [];
   const yearRevenue = yearData.revenue;
 
   // Trend data for charts
@@ -539,6 +548,11 @@ export function EntitySidebar({
                     Expenditure data unavailable for this entity and year.
                   </p>
                 )}
+              <PrintedDifferenceNotes
+                notes={printedNotes
+                  .filter((item) => item.measure === "total_expenses")
+                  .map((item) => item.note)}
+              />
               <div className="mt-3">
                 <FinancialPanelTotalRow
                   label="Total revenue"
@@ -613,6 +627,16 @@ export function EntitySidebar({
                     {yearRevenue.withheldDetail.notes.join(" ")}
                   </p>
                 )}
+                <PrintedDifferenceNotes
+                  notes={[
+                    ...printedNotes
+                      .filter((item) => item.measure !== "total_expenses")
+                      .map((item) => item.note),
+                    ...(yearRevenue?.by_donor ?? []).flatMap(
+                      (row) => row.notes ?? [],
+                    ),
+                  ]}
+                />
               </div>
               {/* Revenue by financing instrument */}
               {(yearRevenue && revenueByType.length > 0) ||

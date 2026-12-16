@@ -20,6 +20,11 @@ import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { YearNotice } from "@/components/YearNotice";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
+import { contributorPrintedNotes } from "@/lib/cebPrintedDifferences";
+import {
+  PrintedDifferenceNotes,
+  usePrintedDifferences,
+} from "@/components/PrintedDifferenceNotes";
 import { cebFrom, contributorAggregate } from "@/lib/sources/cebSrc";
 import {
   blankSourceCellsNote,
@@ -118,6 +123,7 @@ export function ContributorSidebar({
   onClose,
 }: ContributorSidebarProps) {
   const [showAllEntities, setShowAllEntities] = useState(false);
+  const printedDifferences = usePrintedDifferences();
 
   // Year selection
   const yearRanges = useYearRanges();
@@ -323,7 +329,11 @@ export function ContributorSidebar({
                 ? "Loading…"
                 : yearError
                   ? `Data could not be loaded for ${selectedYear}.`
-                  : `No contribution data available for ${title} in ${selectedYear}.`}
+                  : revenueCoverage(
+                        selectedYear,
+                      )?.memberStatesWithoutRecords?.includes(title)
+                    ? `The CEB data have no contributor rows for ${title} in ${selectedYear}, under any spelling, although they include government contributors for that year. CEB gives no reason. The amounts are not known; they are not zero.`
+                    : `No contribution data available for ${title} in ${selectedYear}.`}
             </p>
           )}
           {displayContributor && (
@@ -381,6 +391,21 @@ export function ContributorSidebar({
                     )}
                   </p>
                 )}
+                <PrintedDifferenceNotes
+                  notes={contributorPrintedNotes(
+                    printedDifferences,
+                    selectedYear,
+                    displayContributor.name,
+                    displayContributor.record_kind === "calculated_balance"
+                      ? Object.keys(displayContributor.contributions)
+                      : [],
+                  )}
+                />
+                <PrintedDifferenceNotes
+                  notes={Object.values(
+                    displayContributor.categoryNotes ?? {},
+                  ).flat()}
+                />
                 {withheldContributionNotes(displayContributor.withheld).map(
                   (note) => (
                     <p key={note} className="mt-1 text-xs text-gray-500">

@@ -453,6 +453,35 @@ Unattributed balance. The exports flag them (`withheld` on the contributor,
 the contributor and organization panels show the note, and the contributors
 download lists them in the table `withheld_contributions`.
 
+Every reviewed difference of USD 2,000 or more is shown where the figure is
+shown. `ceb_printed_controls.export_notes` (run by step 07) writes
+`ceb-printed-differences.json` with the printed value, the value shown and the
+reason. The organization panel shows the organization's notes; the contributor
+panel shows the notes on its own detail and, for a calculated balance, the
+notes of each organization in it. The organization and contributor downloads
+have the table `printed_report_differences`. Examples: the UN Secretariat 2025
+financing-type split (printed un-earmarked USD 227.0 million and earmarked
+USD 2,438.8 million against 1,176.2 and 1,489.6 million in the data files; the
+total agrees, and which split is right is not known), the UNICEF 2016
+restatement (A/73/460, Table 2, note h), UNFPA 2022 (A/79/494), United States
+to UNFPA 2024 (CEB's Table 2A data USD 118.3 million against 195.9 million)
+and UNOPS 2011 (below).
+
+A reported category total can be a large negative amount, for example
+**Other contributors** at WHO in 2024 (USD -514.7 million) and at the UN
+Secretariat in 2025 (USD -347.1 million of assessed contributions). The other
+contributor rows of that financing type, mostly assessed amounts reported by
+Member State, add up to more than the organization's revenue of that type
+(UN Secretariat 2025: USD 3,754.2 million against assessed revenue of USD
+3,407.1 million), and the negative category carries the difference. Step 05
+writes a note for each such category of USD 1 million or more (`notes` on the
+organization row, `categoryNotes` on the contributor); both panels show it.
+
+The CEB contributor data have no row for **Côte d'Ivoire** in 2013–2017 under
+any spelling (45–55 rows a year from 2018). `revenue-coverage.json` lists such
+Member States (`memberStatesWithoutRecords`) and the contributor panel says
+that the amounts are not known.
+
 UNOPS 2011 expenses are not corrected. The data files give USD 76.0 million,
 as in the first printing (A/67/215). A/69/305 and A/71/583 print UNOPS 2010
 and 2011 at exactly ten times the first printing (654,280 and 760,420
@@ -508,9 +537,10 @@ In the current CEB contributor file, the generic private donor label is
 **Private Sector** in 2025. These labels share the display name above while
 reported amounts and observation-level contributor categories are preserved.
 
-**USA National Committee** remains one contributor across recipients. Qualifiers
-such as **Global Environment Facility (thru UNDP or UNEP)** are retained; that
-label is not silently merged with **Global Environment Facility**. Other source
+**USA National Committee** remains one contributor across recipients. The
+source label **Global Environment Facility (thru UNDP or UNEP)** (2015–2018) is
+mapped to **Global Environment Facility** by the shared contributor map; the
+source label stays in the contributor's source names. Other source
 names are retained when no consolidation is needed. Parentheses are preserved.
 Known Taiwan aliases use **Taiwan Province of China**. The known `Kosovo**`
 marker is removed from the contributor name, with CEB's Kosovo note reproduced

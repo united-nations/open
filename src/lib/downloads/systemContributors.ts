@@ -33,6 +33,7 @@ import {
 } from "@/lib/downloads/systemCommon";
 import type { RevenueFile } from "@/lib/downloads/systemOrganizations";
 import type { DonorContribution } from "@/types";
+import type { PrintedDifferences } from "@/lib/cebPrintedDifferences";
 
 const ROUTE = "/system/contributors";
 
@@ -139,6 +140,36 @@ const WITHHELD_COLUMNS: readonly Column[] = [
   },
 ];
 
+const PRINTED_DIFFERENCE_COLUMNS: readonly Column[] = [
+  YEAR_COLUMN,
+  {
+    key: "contributor",
+    type: "text",
+    description: "Contributor or calculated balance on the page.",
+  },
+  ORGANIZATION_COLUMN,
+  {
+    key: "printed_usd",
+    type: "usd",
+    description: "Value printed in the CEB report or CEB’s Table 2A data.",
+  },
+  {
+    key: "shown_usd",
+    type: "usd",
+    description: "Value in the CEB data, as the page shows it.",
+  },
+  {
+    key: "printed_source",
+    type: "text",
+    description: "CEB report symbol, or CEB’s Table 2A data.",
+  },
+  {
+    key: "note",
+    type: "text",
+    description: "The note the page shows: both values and the reason.",
+  },
+];
+
 const governmentGapYears = manifest.donors.years.filter(
   (year) => revenueCoverage(year)?.government === false,
 );
@@ -160,6 +191,10 @@ const contributors: DownloadBuilder = {
   build(reader) {
     const rows: Row[] = [];
     const withheldRows: Row[] = [];
+    const printed = reader.json<PrintedDifferences>(
+      "ceb-printed-differences.json",
+    );
+    const printedRows: Row[] = [];
     for (const year of datasetYears(ROUTE, manifest.donors.years)) {
       const donors = reader.json<Record<string, DonorRecord>>(
         `donors-${year}.json`,
@@ -176,6 +211,31 @@ const contributors: DownloadBuilder = {
       let yearSum = 0;
       for (const [name, info] of Object.entries(donors)) {
         const where = `donors-${year} ${name}`;
+        for (const item of printed.contributors[String(year)]?.[name] ?? [])
+          printedRows.push({
+            year,
+            contributor: name,
+            organization: item.organization,
+            printed_usd: item.printed,
+            shown_usd: item.shown,
+            printed_source: item.report,
+            note: item.note,
+          });
+        if (info.record_kind === "calculated_balance")
+          for (const organization of Object.keys(info.contributions))
+            for (const item of printed.organizations[String(year)]?.[
+              organization
+            ] ?? [])
+              if (item.measure !== "total_expenses")
+                printedRows.push({
+                  year,
+                  contributor: name,
+                  organization,
+                  printed_usd: item.printed,
+                  shown_usd: item.shown,
+                  printed_source: item.report,
+                  note: item.note,
+                });
         for (const item of info.withheld ?? []) {
           if (!item.note || !(item.rows > 0))
             throw new Error(`${where}: withheld entry without note or rows`);
@@ -303,6 +363,13 @@ const contributors: DownloadBuilder = {
             "One organization’s revenue from one contributor in one year, within one contributor category and financing instrument.",
           columns: COLUMNS,
           rows,
+        },
+        {
+          name: "printed_report_differences",
+          description:
+            "Contributor amounts, and organization figures behind calculated balances, where the CEB data shown differ from a printed CEB report, with both values and the reason. Differences under USD 2,000 are not listed.",
+          columns: PRINTED_DIFFERENCE_COLUMNS,
+          rows: printedRows,
         },
         {
           name: "withheld_contributions",

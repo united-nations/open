@@ -140,6 +140,8 @@ export interface DonorContribution {
   missingSourceCells?: number;
   /** Source rows withheld by a reviewed correction behind this balance. */
   withheldSourceCells?: number;
+  /** Why a reported category total is a large negative amount. */
+  notes?: string[];
 }
 
 export type RegularBudgetPaymentStatus =
