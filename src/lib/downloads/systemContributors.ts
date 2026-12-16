@@ -33,7 +33,6 @@ import {
 } from "@/lib/downloads/systemCommon";
 import type { RevenueFile } from "@/lib/downloads/systemOrganizations";
 import type { DonorContribution } from "@/types";
-import type { PrintedDifferences } from "@/lib/cebPrintedDifferences";
 
 const ROUTE = "/system/contributors";
 
@@ -114,62 +113,6 @@ const COLUMNS: readonly Column[] = [
   },
 ];
 
-const WITHHELD_COLUMNS: readonly Column[] = [
-  YEAR_COLUMN,
-  {
-    key: "contributor",
-    type: "text",
-    description: "Name of the contributor in the CEB source row.",
-  },
-  ORGANIZATION_COLUMN,
-  {
-    key: "financing_instrument",
-    type: "text",
-    description: "Financing instrument of the source rows.",
-  },
-  {
-    key: "source_rows",
-    type: "integer",
-    description: "Number of CEB source rows not shown.",
-  },
-  {
-    key: "note",
-    type: "text",
-    description:
-      "Why the amount is not shown. The amount is unknown and is part of the organization’s Unattributed balance.",
-  },
-];
-
-const PRINTED_DIFFERENCE_COLUMNS: readonly Column[] = [
-  YEAR_COLUMN,
-  {
-    key: "contributor",
-    type: "text",
-    description: "Contributor or calculated balance on the page.",
-  },
-  ORGANIZATION_COLUMN,
-  {
-    key: "printed_usd",
-    type: "usd",
-    description: "Value printed in the CEB report or CEB’s Table 2A data.",
-  },
-  {
-    key: "shown_usd",
-    type: "usd",
-    description: "Value in the CEB data, as the page shows it.",
-  },
-  {
-    key: "printed_source",
-    type: "text",
-    description: "CEB report symbol, or CEB’s Table 2A data.",
-  },
-  {
-    key: "note",
-    type: "text",
-    description: "The note the page shows: both values and the reason.",
-  },
-];
-
 const governmentGapYears = manifest.donors.years.filter(
   (year) => revenueCoverage(year)?.government === false,
 );
@@ -185,16 +128,10 @@ const contributors: DownloadBuilder = {
           `For ${governmentGapYears.join(" and ")}, the source has no detail on government contributors, so government revenue for these years is in Unattributed. Don’t read it as non-government revenue.`,
         ]
       : []),
-    "A few CEB source rows are clear source errors and are not shown: the 2015 government contributor detail of IAEA, ICAO, IMO, ITU, UN Tourism, UNIDO, WIPO, WMO and WTO, which the source gives in local currency, and one FAO 2016 row from Ecuador that is not in the printed CEB report. Their amounts are unknown and are part of the organization’s Unattributed balance. The table withheld_contributions lists them.",
     "Some historical revenue carries the CEB financing codes R05 and R07–R12, which fall outside the four financing types. The rows show them as “Other financing instruments” (financing_instrument Unresolved). In the years concerned, part of the Unattributed balance has no known financing type either. The organizations’ revenue totals still use only the four CEB financing types.",
   ],
   build(reader) {
     const rows: Row[] = [];
-    const withheldRows: Row[] = [];
-    const printed = reader.json<PrintedDifferences>(
-      "ceb-printed-differences.json",
-    );
-    const printedRows: Row[] = [];
     for (const year of datasetYears(ROUTE, manifest.donors.years)) {
       const donors = reader.json<Record<string, DonorRecord>>(
         `donors-${year}.json`,
@@ -211,43 +148,6 @@ const contributors: DownloadBuilder = {
       let yearSum = 0;
       for (const [name, info] of Object.entries(donors)) {
         const where = `donors-${year} ${name}`;
-        for (const item of printed.contributors[String(year)]?.[name] ?? [])
-          printedRows.push({
-            year,
-            contributor: name,
-            organization: item.organization,
-            printed_usd: item.printed,
-            shown_usd: item.shown,
-            printed_source: item.report,
-            note: item.note,
-          });
-        if (info.record_kind === "calculated_balance")
-          for (const organization of Object.keys(info.contributions))
-            for (const item of printed.organizations[String(year)]?.[
-              organization
-            ] ?? [])
-              if (item.measure !== "total_expenses")
-                printedRows.push({
-                  year,
-                  contributor: name,
-                  organization,
-                  printed_usd: item.printed,
-                  shown_usd: item.shown,
-                  printed_source: item.report,
-                  note: item.note,
-                });
-        for (const item of info.withheld ?? []) {
-          if (!item.note || !(item.rows > 0))
-            throw new Error(`${where}: withheld entry without note or rows`);
-          withheldRows.push({
-            year,
-            contributor: name,
-            organization: item.entity,
-            financing_instrument: item.type,
-            source_rows: item.rows,
-            note: item.note,
-          });
-        }
         const kind = info.record_kind;
         if (!kind || !RECORD_KINDS.includes(kind))
           throw new Error(`${where}: record_kind ${kind}`);
@@ -363,20 +263,6 @@ const contributors: DownloadBuilder = {
             "One organization’s revenue from one contributor in one year, within one contributor category and financing instrument.",
           columns: COLUMNS,
           rows,
-        },
-        {
-          name: "printed_report_differences",
-          description:
-            "Contributor amounts, and organization figures behind calculated balances, where the CEB data shown differ from a printed CEB report, with both values and the reason. Differences under USD 2,000 are not listed.",
-          columns: PRINTED_DIFFERENCE_COLUMNS,
-          rows: printedRows,
-        },
-        {
-          name: "withheld_contributions",
-          description:
-            "Contributions that the CEB source reports but that are not shown, because the source rows are clear errors. Amounts unknown.",
-          columns: WITHHELD_COLUMNS,
-          rows: withheldRows,
         },
       ],
       sourceDates: cebSourceDates(reader, [

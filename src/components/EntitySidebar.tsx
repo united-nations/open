@@ -27,15 +27,7 @@ import {
   BudgetEntry,
 } from "@/types";
 import { formatBudget } from "@/lib/entities";
-import { organizationPrintedNotes } from "@/lib/cebPrintedDifferences";
-import {
-  PrintedDifferenceNotes,
-  usePrintedDifferences,
-} from "@/components/PrintedDifferenceNotes";
-import {
-  blankSourceCellsNote,
-  getContributionTypeOrder,
-} from "@/lib/contributors";
+import { getContributionTypeOrder } from "@/lib/contributors";
 import { FinancingInstrumentLabel } from "@/components/FinancingInstrumentLabel";
 import {
   getFinancingInstrumentColor,
@@ -217,10 +209,6 @@ export function EntitySidebar({
     emptyYearData,
   );
   const yearSpending = yearData.spending;
-  const printedDifferences = usePrintedDifferences();
-  const printedNotes = entity
-    ? organizationPrintedNotes(printedDifferences, selectedYear, entity.entity)
-    : [];
   const yearRevenue = yearData.revenue;
 
   // Trend data for charts
@@ -548,11 +536,6 @@ export function EntitySidebar({
                     Expenditure data unavailable for this entity and year.
                   </p>
                 )}
-              <PrintedDifferenceNotes
-                notes={printedNotes
-                  .filter((item) => item.measure === "total_expenses")
-                  .map((item) => item.note)}
-              />
               <div className="mt-3">
                 <FinancialPanelTotalRow
                   label="Total revenue"
@@ -592,51 +575,6 @@ export function EntitySidebar({
                       : "Revenue data unavailable for this organization and year."}
                   </p>
                 )}
-                {yearRevenue?.partialControls && (
-                  <p className="mt-1 text-xs text-gray-500">
-                    {blankSourceCellsNote(
-                      true,
-                      yearRevenue.partialControls,
-                      "the financing-type totals",
-                    )}
-                  </p>
-                )}
-                {yearRevenue?.by_donor.some((row) => row.partial) && (
-                  <p className="mt-1 text-xs text-gray-500">
-                    {blankSourceCellsNote(
-                      true,
-                      Object.fromEntries(
-                        yearRevenue.by_donor
-                          .filter((row) => row.partial)
-                          .map((row) => [
-                            row.donor,
-                            row.missingSourceCells ?? 0,
-                          ]),
-                      ),
-                      "the contributor detail",
-                    )}
-                  </p>
-                )}
-                {yearRevenue?.withheldDetail && (
-                  <p className="mt-1 text-xs text-gray-500">
-                    {`The contributor detail is incomplete: ${yearRevenue.withheldDetail.rows} source ${yearRevenue.withheldDetail.rows === 1 ? "row is" : "rows are"} not shown (${Object.entries(
-                      yearRevenue.withheldDetail.byType,
-                    )
-                      .map(([type, rows]) => `${type.toLowerCase()}: ${rows}`)
-                      .join(", ")}). `}
-                    {yearRevenue.withheldDetail.notes.join(" ")}
-                  </p>
-                )}
-                <PrintedDifferenceNotes
-                  notes={[
-                    ...printedNotes
-                      .filter((item) => item.measure !== "total_expenses")
-                      .map((item) => item.note),
-                    ...(yearRevenue?.by_donor ?? []).flatMap(
-                      (row) => row.notes ?? [],
-                    ),
-                  ]}
-                />
               </div>
               {/* Revenue by financing instrument */}
               {(yearRevenue && revenueByType.length > 0) ||

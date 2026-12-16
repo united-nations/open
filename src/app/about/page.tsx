@@ -170,14 +170,6 @@ export default function AboutPage() {
               document:
               <ul className="mt-1.5 list-[circle] space-y-1 pl-5">
                 <li>
-                  CEB statistics: contributor rows without a matching printed
-                  figure (FAO 2016 from Ecuador; 2015 government contributions
-                  in local currency to nine organizations) are not shown as
-                  contributions, and their amounts stay in the Unattributed
-                  balance. The contributor and organization panels and the
-                  download name these rows.
-                </li>
-                <li>
                   Programme budget: a wrong year header (A/76/6, table 8.32) is
                   read as the year that the related tables give, the 2019
                   approved and 2020 proposed section 8 totals are the sums of

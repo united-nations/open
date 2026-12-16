@@ -142,10 +142,6 @@ export interface DonorContribution {
   /** The CEB source leaves cells blank behind this amount: it is partial. */
   partial?: boolean;
   missingSourceCells?: number;
-  /** Source rows withheld by a reviewed correction behind this balance. */
-  withheldSourceCells?: number;
-  /** Why a reported category total is a large negative amount. */
-  notes?: string[];
 }
 
 export type RegularBudgetPaymentStatus =
@@ -553,13 +549,6 @@ export interface EntityRevenue {
   source_codes?: string[];
   /** Blank CEB control cells per financing type; those controls are partial. */
   partialControls?: Record<string, number>;
-  /** Contributor rows withheld by a reviewed source correction (amounts unknown). */
-  withheldDetail?: {
-    rows: number;
-    contributors: number;
-    byType: Record<string, number>;
-    notes: string[];
-  };
 }
 
 export interface CountryExpense {

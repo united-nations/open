@@ -1,9 +1,4 @@
 /** Download for /system/organizations: revenue and expenditure. */
-import {
-  PRINTED_DIFFERENCE_TABLE_DESCRIPTION,
-  printedDifferenceRows,
-  type PrintedDifferences,
-} from "@/lib/cebPrintedDifferences";
 import manifest from "../../../public/data/manifest.json";
 import {
   FINANCING_INSTRUMENT_ORDER,
@@ -93,37 +88,6 @@ const COLUMNS: readonly Column[] = [
   ROW_TYPE_COLUMN,
 ];
 
-const PRINTED_DIFFERENCE_COLUMNS: readonly Column[] = [
-  YEAR_COLUMN,
-  ORGANIZATION_COLUMN,
-  {
-    key: "measure",
-    type: "text",
-    description:
-      "Figure concerned: total_revenue, assessed, voluntary_unearmarked, voluntary_earmarked, other_revenue, total_expenses, or contributor_detail (one contributor’s earmarked contributions; the note names it).",
-  },
-  {
-    key: "printed_usd",
-    type: "usd",
-    description: "Value printed in the CEB report.",
-  },
-  {
-    key: "shown_usd",
-    type: "usd",
-    description: "Value in the CEB data, as the page shows it.",
-  },
-  {
-    key: "printed_source",
-    type: "text",
-    description: "CEB report symbol, or CEB’s Table 2A data.",
-  },
-  {
-    key: "note",
-    type: "text",
-    description: "The note the page shows: both values and the reason.",
-  },
-];
-
 const organizations: DownloadBuilder = {
   route: ROUTE,
   notes: [
@@ -131,7 +95,6 @@ const organizations: DownloadBuilder = {
     "Revenue rows use the four CEB financing types of the organization revenue data, and an organization’s revenue rows for a year add up to its total revenue.",
     "Don’t add expenditure and revenue, or rows from different years.",
     "An organization that did not report for a year has no row for that year, which is not the same as a zero.",
-    "Organization totals use the CEB controls. In 2015 the government contributor detail of IAEA, ICAO, IMO, ITU, UN Tourism, UNIDO, WIPO, WMO and WTO, and in 2016 one FAO row, are clear source errors and are not shown by contributor (see the contributors download); the totals do not change.",
   ],
   build(reader) {
     const metadata = organizationMetadata(reader);
@@ -207,15 +170,6 @@ const organizations: DownloadBuilder = {
             "One organization’s expenditure in one year, or its revenue from one financing type in one year.",
           columns: COLUMNS,
           rows,
-        },
-        {
-          name: "printed_report_differences",
-          description: PRINTED_DIFFERENCE_TABLE_DESCRIPTION,
-          columns: PRINTED_DIFFERENCE_COLUMNS,
-          rows: printedDifferenceRows(
-            reader.json<PrintedDifferences>("ceb-printed-differences.json"),
-            systemPageYears(ROUTE),
-          ),
         },
       ],
       sourceDates: cebSourceDates(reader, [
