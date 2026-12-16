@@ -80,7 +80,8 @@ const FUNDING_SERIES = [
   { key: "other", label: "Other" },
 ] as const;
 type Trend = {
-  years: { year: number; values: number[] }[];
+  /** A null value is not reported: the year is a gap in the thumbnail. */
+  years: { year: number; values: (number | null)[] }[];
   series: { label: string; color: string }[];
 };
 type Preview = {
@@ -141,7 +142,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       ? readData<BudgetData>(`budget-ppb-${year("budgetPpb")}.json`)
       : null,
     FEATURES.peacekeepingBudget
-      ? readData<BudgetData>(`budget-pko-${year("budgetPko")}.json`)
+      ? readData<BudgetData>(`budget-pko-expenditure-${year("budgetPko")}.json`)
       : null,
     FEATURES.trustFunds
       ? readData<BudgetData>(
@@ -284,7 +285,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
           .sort((a, b) => a.year - b.year)
           .map((row) => ({
             year: row.year,
-            values: UN_FUNCTIONS.map((item) => row.functions[item.key] ?? 0),
+            values: UN_FUNCTIONS.map((item) => row.functions[item.key] ?? null),
           })),
         series: UN_FUNCTIONS.map((item) => ({
           label: item.label,
@@ -299,9 +300,9 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       trend: {
         years: (pooledFunds?.annual ?? []).map((annual) => ({
           year: annual.year,
-          values: [annual.totals.deposits ?? 0],
+          values: [annual.totals.deposits ?? null],
         })),
-        series: [{ label: "Contributions received", color: "#009edb" }],
+        series: [{ label: "MPTF Office deposits", color: "#009edb" }],
       },
     },
     "/secretariat": {
@@ -757,11 +758,30 @@ function MiniMap({ countries }: { countries: Country[] }) {
   );
 }
 
+/** Consecutive years in which every series has a value; a null is a gap. */
+function reportedRuns(years: Trend["years"]) {
+  const runs: { year: number; values: number[] }[][] = [];
+  let run: { year: number; values: number[] }[] = [];
+  for (const row of years) {
+    const values = row.values;
+    if (values.every((value): value is number => value !== null)) {
+      run.push({ year: row.year, values });
+    } else {
+      if (run.length) runs.push(run);
+      run = [];
+    }
+  }
+  if (run.length) runs.push(run);
+  return runs;
+}
+
 function MiniTrend({ years, series }: Trend) {
   if (years.length < 2) return null;
-  const totals = years.map((row) =>
-    row.values.reduce((sum, value) => sum + value, 0),
-  );
+  const runs = reportedRuns(years).filter((run) => run.length > 1);
+  if (!runs.length) return null;
+  const totals = runs
+    .flat()
+    .map((row) => row.values.reduce((sum, value) => sum + value, 0));
   const max = Math.max(...totals);
   if (max <= 0) return null;
   const firstYear = years[0].year;
@@ -770,25 +790,28 @@ function MiniTrend({ years, series }: Trend) {
   // this baseline stay aligned even when SVGs letterbox at different widths.
   const x = (year: number) => 1 + ((year - firstYear) / span) * 318;
   const y = (amount: number) => 167 - (amount / max) * 166;
-  const baseline = years.map(() => 0);
-  const paths = series.map((item, seriesIndex) => {
-    const lower = baseline.map((amount, index) => [
-      x(years[index].year),
-      y(amount),
-    ]);
-    years.forEach((row, index) => {
-      baseline[index] += row.values[seriesIndex];
+  const paths = runs.flatMap((run, runIndex) => {
+    const baseline = run.map(() => 0);
+    return series.map((item, seriesIndex) => {
+      const lower = baseline.map((amount, index) => [
+        x(run[index].year),
+        y(amount),
+      ]);
+      run.forEach((row, index) => {
+        baseline[index] += row.values[seriesIndex];
+      });
+      const upper = baseline.map((amount, index) => [
+        x(run[index].year),
+        y(amount),
+      ]);
+      const points = [...upper, ...lower.reverse()];
+      return {
+        key: `${runIndex}-${item.label}`,
+        label: item.label,
+        color: item.color,
+        d: `M${points.map((point) => point.map((value) => value.toFixed(2)).join(",")).join("L")}Z`,
+      };
     });
-    const upper = baseline.map((amount, index) => [
-      x(years[index].year),
-      y(amount),
-    ]);
-    const points = [...upper, ...lower.reverse()];
-    return {
-      label: item.label,
-      color: item.color,
-      d: `M${points.map((point) => point.map((value) => value.toFixed(2)).join(",")).join("L")}Z`,
-    };
   });
   return (
     <svg
@@ -807,7 +830,7 @@ function MiniTrend({ years, series }: Trend) {
       ))}
       {paths.map((series) => (
         <path
-          key={series.label}
+          key={series.key}
           d={series.d}
           fill={series.color}
           stroke="white"
