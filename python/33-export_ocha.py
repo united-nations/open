@@ -166,7 +166,7 @@ def build_year(year, sectors, details, contributions, registry, donor_names, ent
         # CERF country names identify destination countries, never separate CERF funds.
         if row["FundType"] == "CERF":
             f["countries"].append({"name": canonical_country_name(row["PooledFundName"]), "amount": value})
-        item = projects.setdefault(key, {"fund": f, "amount": Decimal(0), "country": row["PooledFundName"]})
+        item = projects.setdefault(key, {"fund": f, "amount": Decimal(0), "country": canonical_country_name(row["PooledFundName"])})
         if item["fund"] is not f:
             raise ValueError(f"Project reported against conflicting funds: {key}")
         # Identical-looking sector rows can be distinct source observations.

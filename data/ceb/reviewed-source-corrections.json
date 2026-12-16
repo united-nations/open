@@ -1,22 +1,7 @@
 {
-  "description": "Reviewed corrections of clear errors in the CEB raw CSV files (DECISIONS C7, option c). python/02-fetch_ceb_data.py applies them when it writes data/ceb/clean/ and records them in public/data/ceb-source.json. Each entry must match the raw rows exactly, or the step fails. All other differences from the printed reports stay as the raw files give them and are listed in data/ceb/printed-control-differences.csv.",
+  "description": "Reviewed corrections of clear errors in the CEB raw CSV files (DECISIONS C7, option c). python/02-fetch_ceb_data.py applies them when it writes data/ceb/clean/ and records them in public/data/ceb-source.json. Withheld rows become unknown (not deleted) and are listed in data/ceb/clean/withheld_rows.csv; the exports flag them with publicNote. Each entry must match the raw rows exactly, or the step fails. All other differences from the printed reports stay as the raw files give them and are listed in data/ceb/printed-control-differences.csv.",
   "reviewed": "2026-12-16",
   "corrections": [
-    {
-      "id": "unops-2011-expenses",
-      "action": "set_amount",
-      "file": "expenses_sub_agency.csv",
-      "match": {
-        "calendar_year": 2011,
-        "agency": "UNOPS",
-        "sub_agency": "UNOPS",
-        "transaction_type": "Development Assistance"
-      },
-      "raw_amount": 76042471.0,
-      "corrected_amount": 760420000.0,
-      "source": "A/69/305 and A/71/583, Table 3A (latest printing A/71/583, page 50): UNOPS 2011 expenses 760,420 thousand. The raw file copies the A/67/215 value 76,042 thousand, which the later reports correct.",
-      "note": "The function of the raw row (Development Assistance) is kept; the amount is the printed total in thousands."
-    },
     {
       "id": "fao-2016-ecuador-extra-row",
       "action": "withhold_row",
@@ -29,7 +14,8 @@
       },
       "raw_amount": 130946690.6,
       "source": "A/73/460, Table 2A, page 21: FAO 2016 earmarked contributions from Ecuador 564 thousand, which equals the other raw row (563,792). The second raw row of 130.9 million has no printed counterpart.",
-      "note": "The organization-level earmarked control is not changed; the amount stays in the Unattributed balance."
+      "note": "The organization-level earmarked control is not changed; the amount stays in the Unattributed balance.",
+      "publicNote": "One further CEB source row of USD 130.9 million for this contributor is not in the printed CEB report (A/73/460, Table 2A) and is not shown. The amount is in the organization's Unattributed balance."
     },
     {
       "id": "local-currency-government-detail-2015",
@@ -89,7 +75,17 @@
         }
       },
       "source": "A/71/583, Table 2A (pages 15-42): for these organizations the 2015 raw rows equal the printed USD values times one constant per organization (EUR about 0.914 for IAEA, UNIDO and UN Tourism; CAD 1.385 for ICAO; GBP 0.675 for IMO; CHF about 0.991 for ITU, WIPO, WMO and WTO). The rows are in local currency although labelled USD.",
-      "note": "No citable year-end exchange rate per organization is available in this repository, so the rows are withheld (unknown), not converted. The organization controls stay; the amounts stay in the Unattributed balance, which is flagged partial. Assessed rows equal the controls and are kept."
+      "note": "No citable year-end exchange rate per organization is available in this repository, so the rows are withheld (unknown), not converted. The organization controls stay; the amounts stay in the Unattributed balance, which is flagged partial. Assessed rows equal the controls and are kept.",
+      "publicNote": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+    }
+  ],
+  "notCorrected": [
+    {
+      "id": "unops-2011-expenses",
+      "file": "expenses_sub_agency.csv",
+      "raw_amount": 76042471.0,
+      "printed_amount": 760420000.0,
+      "reason": "Reverted on review. A/69/305 and A/71/583 (Table 3A) print UNOPS 2010 and 2011 expenses at exactly ten times the first printing (A/67/215: 65,428 and 76,042 thousand; later 654,280 and 760,420 thousand), with an added final zero. UNOPS 2011 revenue (77,510 thousand, A/67/215 Table 2) and its 2011 location detail (72.3 million) agree with the raw value; before IPSAS (2012) UNOPS reported its management activities only. The later printing is more probably the error. Kept as a reviewed difference; owner decision (DECISIONS C7)."
     }
   ]
 }

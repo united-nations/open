@@ -38,6 +38,7 @@ interface GeographicRow {
     entities: Record<string, number>;
   }[];
   notes: string[];
+  entityLabels?: Record<string, string>;
   sourceLabels: string[];
   sourceLocationTypes: string[];
   sourceCodes: Record<string, string[]>;
@@ -96,6 +97,12 @@ const LOCATION_COLUMNS: readonly Column[] = [
       "Location types as given in the CEB source (COU country, REG region, SUB subregion), separated by “; ”.",
   },
   ORGANIZATION_COLUMN,
+  {
+    key: "organization_scope",
+    type: "text",
+    description:
+      "What the CEB source includes under the organization in that year, where it differs from the organization’s name (for example “UN Secretariat incl. UN-Habitat”). Empty otherwise.",
+  },
   AMOUNT_COLUMN,
   {
     key: "notes",
@@ -210,6 +217,7 @@ const locations: DownloadBuilder = {
               source_location_names: joined(location.sourceLabels),
               source_location_types: joined(location.sourceLocationTypes),
               organization,
+              organization_scope: location.entityLabels?.[organization] ?? null,
               amount_usd: cents(amount),
               // Map display notes (marker positions) have no use in a file.
               notes:

@@ -25,10 +25,26 @@ REVIEWED = ROOT / "data/ceb/printed-control-differences.csv"
 DATA = ROOT / "public/data"
 REVENUE_TYPES = {"assessed": "Assessed", "voluntary_unearmarked": "Voluntary un-earmarked",
                  "voluntary_earmarked": "Voluntary earmarked", "other_revenue": "Other"}
-# Printed cells are rounded to USD thousands; totals add rounded parts.
+# Printed cells are in USD thousands. CEB rounds some cells and truncates
+# others (cuts the last three digits), so a cell matches if the difference is
+# within USD 500 either way or the printed value is the published value cut
+# to thousands (|published| - |printed| from 0 to 999.99). Totals add rounded
+# or cut parts: up to USD 3,000.
 TOLERANCE = {"total_revenue": 3000, "total_expenses": 3000}
 CELL_TOLERANCE = 500
+TRUNCATION = 1000
+
+
+def matches(measure: str, printed: float, value: float) -> bool:
+    difference = value - printed
+    if abs(difference) <= TOLERANCE.get(measure, CELL_TOLERANCE):
+        return True
+    cut = abs(value) - abs(printed)
+    return (printed == 0 or (printed > 0) == (value > 0)) and 0 <= cut < TRUNCATION
 KEY = ["organization", "year", "measure"]
+DETAIL_PRINTED = ROOT / "data/ceb/printed-detail-controls.csv"
+DETAIL_REVIEWED = ROOT / "data/ceb/printed-detail-differences.csv"
+DETAIL_KEY = ["year", "contributor", "organization"]
 
 
 def published_values(data: Path = DATA) -> dict[tuple[str, int, str], float]:
@@ -56,8 +72,7 @@ def find_differences(data: Path = DATA) -> pd.DataFrame:
         value = published.get((item.organization, int(item.year), item.measure))
         if value is None and item.printed_usd == 0:
             continue  # Not reported in either source.
-        tolerance = TOLERANCE.get(item.measure, CELL_TOLERANCE)
-        if value is None or abs(value - item.printed_usd) > tolerance:
+        if value is None or not matches(item.measure, item.printed_usd, value):
             rows.append({"organization": item.organization, "year": int(item.year), "measure": item.measure,
                          "printed_usd": int(item.printed_usd), "published_usd": None if value is None else round(value, 2),
                          "report": item.report, "table": item.table, "page": int(item.page)})
@@ -91,8 +106,67 @@ def check(data: Path = DATA) -> pd.DataFrame:
     return differences
 
 
+def published_detail(data: Path = DATA) -> tuple[dict, dict]:
+    """Government earmarked revenue by contributor x organization, and withheld pairs."""
+    values, withheld = {}, {}
+    for path in sorted(data.glob("donors-*.json")):
+        year = int(path.stem.rsplit("-", 1)[1])
+        for name, donor in json.loads(path.read_text()).items():
+            for organization, amounts in donor.get("categoryContributions", {}).get("Government", {}).items():
+                if "Voluntary earmarked" in amounts:
+                    values[(year, name, organization)] = float(amounts["Voluntary earmarked"])
+            for item in donor.get("withheld", []):
+                if item["type"] == "Voluntary earmarked":
+                    withheld[(year, name, item["entity"])] = item["rows"]
+    return values, withheld
+
+
+def find_detail_differences(data: Path = DATA) -> pd.DataFrame:
+    """Printed T2A cells (USD 50 million or more, 2013 onwards) against the published detail."""
+    printed = pd.read_csv(DETAIL_PRINTED)
+    values, withheld = published_detail(data)
+    rows = []
+    for item in printed.itertuples(index=False):
+        key = (int(item.year), item.contributor, item.organization)
+        value = values.get(key)
+        if value is None or not matches("detail", item.printed_usd, value):
+            rows.append({"year": key[0], "contributor": item.contributor, "organization": item.organization,
+                         "printed_usd": int(item.printed_usd),
+                         "published_usd": None if value is None else round(value, 2),
+                         "withheld_rows": withheld.get(key, 0), "report": item.report})
+    return pd.DataFrame(rows, columns=[*DETAIL_KEY, "printed_usd", "published_usd", "withheld_rows", "report"])
+
+
+def compare(differences: pd.DataFrame, reviewed: pd.DataFrame, key: list[str], name: str) -> list[str]:
+    if reviewed.duplicated(key).any():
+        raise ValueError(f"Duplicate rows in {name}")
+    merged = differences.merge(reviewed, on=key, how="outer", suffixes=("", "_reviewed"), indicator=True)
+    same = lambda a, b: (pd.isna(a) and pd.isna(b)) or (not pd.isna(a) and not pd.isna(b) and abs(float(a) - float(b)) < 1)
+    both = merged[merged._merge == "both"]
+    changed = both[[not (same(r.printed_usd, r.printed_usd_reviewed) and same(r.published_usd, r.published_usd_reviewed))
+                    for r in both.itertuples()]]
+    problems = []
+    for label, frame in (("unlisted differences", merged[merged._merge == "left_only"]),
+                         ("listed differences with other values now", changed),
+                         ("listed differences that no longer differ", merged[merged._merge == "right_only"])):
+        if len(frame):
+            problems.append(f"{name}: {len(frame)} {label}:\n" + frame[[*key, "printed_usd", "published_usd"]].to_string(index=False))
+    return problems
+
+
+def check_detail(data: Path = DATA) -> pd.DataFrame:
+    differences = find_detail_differences(data)
+    problems = compare(differences, pd.read_csv(DETAIL_REVIEWED), DETAIL_KEY, DETAIL_REVIEWED.name)
+    if problems:
+        raise ValueError("CEB printed detail check failed.\n" + "\n".join(problems))
+    return differences
+
+
 if __name__ == "__main__":
     result = check()
+    detail = check_detail()
+    print(f"CEB printed detail check: {len(pd.read_csv(DETAIL_PRINTED))} printed T2A cells; "
+          f"{len(detail)} reviewed differences, none unlisted")
     print(f"CEB printed-control check: {len(pd.read_csv(PRINTED))} printed cells; "
           f"{len(result)} reviewed differences, none unlisted")
     sys.exit(0)

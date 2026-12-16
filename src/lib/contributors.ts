@@ -74,6 +74,34 @@ export interface ContributorData {
   partial?: boolean;
   /** Blank source cells per organization. */
   missingSourceCells?: Record<string, number>;
+  /** Contributions withheld by a reviewed source correction: amount unknown. */
+  withheld?: WithheldContribution[];
+}
+
+/** A contribution the CEB source reports, withheld as a clear source error. */
+export interface WithheldContribution {
+  entity: string;
+  type: string;
+  rows: number;
+  note: string;
+}
+
+/**
+ * One line per reviewed reason: which organizations and financing types are
+ * not shown, and why (the export's public note).
+ */
+export function withheldContributionNotes(
+  withheld: WithheldContribution[] | undefined,
+): string[] {
+  const byNote = new Map<string, string[]>();
+  for (const item of withheld ?? [])
+    byNote.set(item.note, [
+      ...(byNote.get(item.note) ?? []),
+      `${item.type.toLowerCase()} contributions to ${item.entity}`,
+    ]);
+  return [...byNote].map(
+    ([note, items]) => `Not shown (amount unknown): ${items.join("; ")}. ${note}`,
+  );
 }
 
 /**

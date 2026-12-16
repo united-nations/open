@@ -295,7 +295,15 @@
       "WTO": [
         "Afghanistan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Albania": {
     "status": "member",
@@ -553,7 +561,15 @@
       "WTO": [
         "Albania"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Algeria": {
     "status": "member",
@@ -859,7 +875,15 @@
       "WTO": [
         "Algeria"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Andorra": {
     "status": "member",
@@ -1405,7 +1429,15 @@
       "WTO": [
         "Angola"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Anguilla": {
     "status": "nonmember",
@@ -1695,7 +1727,15 @@
       "WTO": [
         "Antigua and Barbuda"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Argentina": {
     "status": "member",
@@ -2043,7 +2083,21 @@
       "WTO": [
         "Argentina"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Armenia": {
     "status": "member",
@@ -2361,7 +2415,15 @@
       "WTO": [
         "Armenia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Aruba": {
     "status": "nonmember",
@@ -2445,7 +2507,15 @@
       "UPU": [
         "Aruba"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Australia": {
     "status": "member",
@@ -2847,7 +2917,39 @@
       "WTO": [
         "Australia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Austria": {
     "status": "member",
@@ -3193,7 +3295,27 @@
       "WTO": [
         "Austria"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Azerbaijan": {
     "status": "member",
@@ -3493,7 +3615,21 @@
       "WTO": [
         "Azerbaijan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Bahamas": {
     "status": "member",
@@ -3775,7 +3911,15 @@
       "WTO": [
         "Bahamas"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Bahrain": {
     "status": "member",
@@ -4045,7 +4189,21 @@
       "WTO": [
         "Bahrain"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Bangladesh": {
     "status": "member",
@@ -4381,7 +4539,27 @@
       "WTO": [
         "Bangladesh"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Barbados": {
     "status": "member",
@@ -4673,7 +4851,15 @@
       "WTO": [
         "Barbados"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Belarus": {
     "status": "member",
@@ -4915,7 +5101,21 @@
       "WTO": [
         "Belarus"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Belgium": {
     "status": "member",
@@ -5307,7 +5507,33 @@
       "WTO": [
         "Belgium"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Belize": {
     "status": "member",
@@ -5599,7 +5825,15 @@
       "WTO": [
         "Belize"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Benin": {
     "status": "member",
@@ -5879,7 +6113,15 @@
       "WTO": [
         "Benin"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Bhutan": {
     "status": "member",
@@ -6732,7 +6974,15 @@
       "WTO": [
         "Bolivia (Plurinational State of)"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Bosnia and Herzegovina": {
     "status": "member",
@@ -7016,7 +7266,15 @@
       "WTO": [
         "Bosnia and Herzegovina"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Botswana": {
     "status": "member",
@@ -7312,7 +7570,21 @@
       "WTO": [
         "Botswana"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Brazil": {
     "status": "member",
@@ -7680,7 +7952,21 @@
       "WTO": [
         "Brazil"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "British Virgin Islands": {
     "status": "nonmember",
@@ -8308,7 +8594,21 @@
       "WTO": [
         "Bulgaria"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Burkina Faso": {
     "status": "member",
@@ -8592,7 +8892,15 @@
       "WTO": [
         "Burkina Faso"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Burundi": {
     "status": "member",
@@ -8900,7 +9208,15 @@
       "WTO": [
         "Burundi"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Cabo Verde": {
     "status": "member",
@@ -9142,7 +9458,15 @@
       "WTO": [
         "Cabo Verde"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Cambodia": {
     "status": "member",
@@ -9440,7 +9764,15 @@
       "WTO": [
         "Cambodia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Cameroon": {
     "status": "member",
@@ -9776,7 +10108,27 @@
       "WTO": [
         "Cameroon"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Canada": {
     "status": "member",
@@ -10166,7 +10518,51 @@
       "WTO": [
         "Canada"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Cayman Islands": {
     "status": "nonmember",
@@ -10790,7 +11186,15 @@
       "WTO": [
         "Chad"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Chile": {
     "status": "member",
@@ -11178,7 +11582,21 @@
       "WTO": [
         "Chile"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "China": {
     "status": "member",
@@ -11586,7 +12004,51 @@
       "WTO": [
         "China"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "China, Hong Kong Special Administrative Region": {
     "status": "nonmember",
@@ -11670,7 +12132,15 @@
       "WTO": [
         "China, Hong Kong Special Administrative Region"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "China, Macao Special Administrative Region": {
     "status": "nonmember",
@@ -11790,7 +12260,21 @@
       "WTO": [
         "China, Macao Special Administrative Region"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Colombia": {
     "status": "member",
@@ -12128,7 +12612,27 @@
       "WTO": [
         "Colombia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Comoros": {
     "status": "member",
@@ -12396,7 +12900,15 @@
       "WTO": [
         "Comoros"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Congo": {
     "status": "member",
@@ -12692,7 +13204,21 @@
       "WTO": [
         "Congo"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Cook Islands": {
     "status": "nonmember",
@@ -13152,7 +13678,27 @@
       "WTO": [
         "Costa Rica"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Croatia": {
     "status": "member",
@@ -13448,7 +13994,15 @@
       "WTO": [
         "Croatia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Cuba": {
     "status": "member",
@@ -13750,7 +14304,21 @@
       "WTO": [
         "Cuba"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Cyprus": {
     "status": "member",
@@ -14062,7 +14630,15 @@
       "WTO": [
         "Cyprus"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Czechia": {
     "status": "member",
@@ -14410,7 +14986,27 @@
       "WTO": [
         "Czechia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Democratic People's Republic of Korea": {
     "status": "member",
@@ -14654,7 +15250,15 @@
       "WMO": [
         "Democratic People's Republic of Korea"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Democratic Republic of the Congo": {
     "status": "member",
@@ -14914,7 +15518,27 @@
       "WTO": [
         "Democratic Republic of the Congo"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Denmark": {
     "status": "member",
@@ -15328,7 +15952,45 @@
       "WTO": [
         "Denmark"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Djibouti": {
     "status": "member",
@@ -16172,7 +16834,21 @@
       "WTO": [
         "Dominican Republic"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Ecuador": {
     "status": "member",
@@ -16484,7 +17160,21 @@
       "WTO": [
         "Ecuador"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Egypt": {
     "status": "member",
@@ -16796,7 +17486,33 @@
       "WTO": [
         "Egypt"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "El Salvador": {
     "status": "member",
@@ -17128,7 +17844,21 @@
       "WTO": [
         "El Salvador"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Equatorial Guinea": {
     "status": "member",
@@ -17390,7 +18120,15 @@
       "WTO": [
         "Equatorial Guinea"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Eritrea": {
     "status": "member",
@@ -17646,7 +18384,15 @@
       "WMO": [
         "Eritrea"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Estonia": {
     "status": "member",
@@ -17986,7 +18732,21 @@
       "WTO": [
         "Estonia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Eswatini": {
     "status": "member",
@@ -18268,7 +19028,21 @@
       "WTO": [
         "Eswatini"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Ethiopia": {
     "status": "member",
@@ -18578,7 +19352,27 @@
       "WTO": [
         "Ethiopia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "European Union": {
     "status": "organization",
@@ -19741,7 +20535,21 @@
       "WTO": [
         "Fiji"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Finland": {
     "status": "member",
@@ -20171,7 +20979,51 @@
       "WTO": [
         "Finland"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "France": {
     "status": "member",
@@ -20589,7 +21441,57 @@
       "WTO": [
         "France"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "French Polynesia": {
     "status": "nonmember",
@@ -21622,7 +22524,15 @@
       "WTO": [
         "Georgia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Germany": {
     "status": "member",
@@ -22066,7 +22976,63 @@
       "WTO": [
         "Germany"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Ghana": {
     "status": "member",
@@ -22396,7 +23362,15 @@
       "WTO": [
         "Ghana"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Global Environment Facility": {
     "status": "organization",
@@ -22879,7 +23853,21 @@
       "WTO": [
         "Greece"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Grenada": {
     "status": "member",
@@ -23437,7 +24425,21 @@
       "WTO": [
         "Guatemala"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Guinea": {
     "status": "member",
@@ -24729,7 +25731,15 @@
       "WTO": [
         "Holy See"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Honduras": {
     "status": "member",
@@ -25047,7 +26057,21 @@
       "WTO": [
         "Honduras"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Hungary": {
     "status": "member",
@@ -25387,7 +26411,27 @@
       "WTO": [
         "Hungary"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Iceland": {
     "status": "member",
@@ -25691,7 +26735,15 @@
       "WTO": [
         "Iceland"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "India": {
     "status": "member",
@@ -26069,7 +27121,27 @@
       "WTO": [
         "India"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Indonesia": {
     "status": "member",
@@ -26381,7 +27453,27 @@
       "WTO": [
         "Indonesia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Iran (Islamic Republic of)": {
     "status": "member",
@@ -26709,7 +27801,27 @@
       "WTO": [
         "Iran (Islamic Republic of)"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Iraq": {
     "status": "member",
@@ -26979,7 +28091,21 @@
       "WTO": [
         "Iraq"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Ireland": {
     "status": "member",
@@ -27359,7 +28485,27 @@
       "WTO": [
         "Ireland"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Israel": {
     "status": "member",
@@ -27705,7 +28851,15 @@
       "WTO": [
         "Israel"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Italy": {
     "status": "member",
@@ -28109,7 +29263,27 @@
       "WTO": [
         "Italy"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "JUNIOR PROFESSIONAL OFFICERS PROGRAMME": {
     "status": "other",
@@ -28425,7 +29599,21 @@
       "WTO": [
         "Jamaica"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Japan": {
     "status": "member",
@@ -28867,7 +30055,63 @@
       "WTO": [
         "Japan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Jordan": {
     "status": "member",
@@ -29161,7 +30405,15 @@
       "WTO": [
         "Jordan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Kazakhstan": {
     "status": "member",
@@ -29507,7 +30759,21 @@
       "WTO": [
         "Kazakhstan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Kenya": {
     "status": "member",
@@ -29827,7 +31093,33 @@
       "WTO": [
         "Kenya"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Kiribati": {
     "status": "member",
@@ -30435,7 +31727,21 @@
       "WTO": [
         "Kuwait"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Kyrgyzstan": {
     "status": "member",
@@ -30975,7 +32281,15 @@
       "WTO": [
         "Lao People's Democratic Republic"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Latvia": {
     "status": "member",
@@ -31247,7 +32561,21 @@
       "WTO": [
         "Latvia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Lebanon": {
     "status": "member",
@@ -31517,7 +32845,21 @@
       "WTO": [
         "Lebanon"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Lesotho": {
     "status": "member",
@@ -31813,7 +33155,15 @@
       "WTO": [
         "Lesotho"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Liberia": {
     "status": "member",
@@ -32649,7 +33999,21 @@
       "WTO": [
         "Liechtenstein"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Lithuania": {
     "status": "member",
@@ -32947,7 +34311,15 @@
       "WTO": [
         "Lithuania"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Luxembourg": {
     "status": "member",
@@ -33339,7 +34711,27 @@
       "WTO": [
         "Luxembourg"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Madagascar": {
     "status": "member",
@@ -33637,7 +35029,21 @@
       "WTO": [
         "Madagascar"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Malawi": {
     "status": "member",
@@ -34257,7 +35663,21 @@
       "WTO": [
         "Malaysia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Maldives": {
     "status": "member",
@@ -34525,7 +35945,15 @@
       "WTO": [
         "Maldives"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Mali": {
     "status": "member",
@@ -34821,7 +36249,21 @@
       "WTO": [
         "Mali"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Malta": {
     "status": "member",
@@ -35139,7 +36581,15 @@
       "WTO": [
         "Malta"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Marshall Islands": {
     "status": "member",
@@ -35931,7 +37381,27 @@
       "WTO": [
         "Mauritius"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Mexico": {
     "status": "member",
@@ -36313,7 +37783,33 @@
       "WTO": [
         "Mexico"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Micronesia (Federated States of)": {
     "status": "member",
@@ -36871,7 +38367,15 @@
       "WMO": [
         "Monaco"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Mongolia": {
     "status": "member",
@@ -37169,7 +38673,21 @@
       "WTO": [
         "Mongolia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Montenegro": {
     "status": "member",
@@ -37463,7 +38981,15 @@
       "WTO": [
         "Montenegro"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Montserrat": {
     "status": "nonmember",
@@ -37849,7 +39375,27 @@
       "WTO": [
         "Morocco"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Mozambique": {
     "status": "member",
@@ -38143,7 +39689,27 @@
       "WTO": [
         "Mozambique"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Multi Donor Trust Funds": {
     "status": "organization",
@@ -38715,7 +40281,15 @@
       "WTO": [
         "Myanmar"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Namibia": {
     "status": "member",
@@ -39037,7 +40611,21 @@
       "WTO": [
         "Namibia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Nauru": {
     "status": "member",
@@ -39505,7 +41093,15 @@
       "WTO": [
         "Nepal"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Netherlands": {
     "status": "member",
@@ -39955,7 +41551,33 @@
       "WTO": [
         "Netherlands"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "New Caledonia": {
     "status": "nonmember",
@@ -40375,7 +41997,27 @@
       "WTO": [
         "New Zealand"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Nicaragua": {
     "status": "member",
@@ -40707,7 +42349,15 @@
       "WTO": [
         "Nicaragua"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Niger": {
     "status": "member",
@@ -40973,7 +42623,15 @@
       "WTO": [
         "Niger"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Nigeria": {
     "status": "member",
@@ -41309,7 +42967,27 @@
       "WTO": [
         "Nigeria"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Niue": {
     "status": "nonmember",
@@ -41653,7 +43331,15 @@
       "WTO": [
         "North Macedonia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Norway": {
     "status": "member",
@@ -42093,7 +43779,57 @@
       "WTO": [
         "Norway"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Oman": {
     "status": "member",
@@ -42417,7 +44153,33 @@
       "WTO": [
         "Oman"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Pakistan": {
     "status": "member",
@@ -42757,7 +44519,39 @@
       "WTO": [
         "Pakistan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Palau": {
     "status": "member",
@@ -42939,7 +44733,15 @@
       "WHO": [
         "Palau"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Panama": {
     "status": "member",
@@ -43295,7 +45097,21 @@
       "WTO": [
         "Panama"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Papua New Guinea": {
     "status": "member",
@@ -43563,7 +45379,15 @@
       "WTO": [
         "Papua New Guinea"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Paraguay": {
     "status": "member",
@@ -43859,7 +45683,21 @@
       "WTO": [
         "Paraguay"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Peru": {
     "status": "member",
@@ -44197,7 +46035,27 @@
       "WTO": [
         "Peru"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Philippines": {
     "status": "member",
@@ -44533,7 +46391,33 @@
       "WTO": [
         "Philippines"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Poland": {
     "status": "member",
@@ -44879,7 +46763,27 @@
       "WTO": [
         "Poland"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Portugal": {
     "status": "member",
@@ -45207,7 +47111,21 @@
       "WTO": [
         "Portugal"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Private Donors / Private Sector": {
     "status": "organization",
@@ -46775,7 +48693,27 @@
       "WTO": [
         "Qatar"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Republic of Korea": {
     "status": "member",
@@ -47193,7 +49131,69 @@
       "WTO": [
         "Republic of Korea"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Republic of Moldova": {
     "status": "member",
@@ -47475,7 +49475,21 @@
       "WTO": [
         "Republic of Moldova"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Romania": {
     "status": "member",
@@ -47791,7 +49805,15 @@
       "WTO": [
         "Romania"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Russian Federation": {
     "status": "member",
@@ -48153,7 +50175,27 @@
       "WTO": [
         "Russian Federation"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Rwanda": {
     "status": "member",
@@ -48447,7 +50489,21 @@
       "WTO": [
         "Rwanda"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Saint Kitts and Nevis": {
     "status": "member",
@@ -49613,7 +51669,15 @@
       "WIPO": [
         "San Marino"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Sao Tome and Principe": {
     "status": "member",
@@ -50189,7 +52253,27 @@
       "WTO": [
         "Saudi Arabia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Senegal": {
     "status": "member",
@@ -50481,7 +52565,15 @@
       "WTO": [
         "Senegal"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Serbia": {
     "status": "member",
@@ -50779,7 +52871,15 @@
       "WTO": [
         "Serbia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Seychelles": {
     "status": "member",
@@ -51035,7 +53135,21 @@
       "WTO": [
         "Seychelles"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Sierra Leone": {
     "status": "member",
@@ -51335,7 +53449,15 @@
       "WTO": [
         "Sierra Leone"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Singapore": {
     "status": "member",
@@ -51621,7 +53743,27 @@
       "WTO": [
         "Singapore"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Sint Maarten (Dutch part)": {
     "status": "nonmember",
@@ -51987,7 +54129,21 @@
       "WTO": [
         "Slovakia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Slovenia": {
     "status": "member",
@@ -52271,7 +54427,21 @@
       "WTO": [
         "Slovenia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Solomon Islands": {
     "status": "member",
@@ -52711,7 +54881,15 @@
       "WMO": [
         "Somalia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "South Africa": {
     "status": "member",
@@ -53055,7 +55233,27 @@
       "WTO": [
         "South Africa"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "South Sudan": {
     "status": "member",
@@ -53669,7 +55867,39 @@
       "WTO": [
         "Spain"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Sri Lanka": {
     "status": "member",
@@ -54011,7 +56241,21 @@
       "WTO": [
         "Sri Lanka"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "State of Palestine": {
     "status": "observer",
@@ -54363,7 +56607,27 @@
       "WTO": [
         "Sudan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Suriname": {
     "status": "member",
@@ -55061,7 +57325,33 @@
       "WTO": [
         "Sweden"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Switzerland": {
     "status": "member",
@@ -55495,7 +57785,51 @@
       "WTO": [
         "Switzerland"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Syrian Arab Republic": {
     "status": "member",
@@ -55739,7 +58073,15 @@
       "WTO": [
         "Syrian Arab Republic"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Taiwan Province of China": {
     "status": "nonmember",
@@ -55775,7 +58117,15 @@
       "WTO": [
         "Taiwan (Province of China)***"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Tajikistan": {
     "status": "member",
@@ -56425,7 +58775,27 @@
       "WTO": [
         "Thailand"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "The Global Fund": {
     "status": "organization",
@@ -57098,7 +59468,15 @@
       "WTO": [
         "Togo"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Tokelau": {
     "status": "nonmember",
@@ -57666,7 +60044,21 @@
       "WTO": [
         "Trinidad and Tobago"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UN Tourism",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Tunisia": {
     "status": "member",
@@ -57986,7 +60378,15 @@
       "WTO": [
         "Tunisia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Turkmenistan": {
     "status": "member",
@@ -58836,7 +61236,27 @@
       "WTO": [
         "T\u00fcrkiye"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "UN OCHA": {
     "status": "organization",
@@ -59495,7 +61915,21 @@
       "WTO": [
         "Uganda"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Ukraine": {
     "status": "member",
@@ -59767,7 +62201,21 @@
       "WTO": [
         "Ukraine"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Unattributed": {
     "status": "balance",
@@ -60180,18 +62628,6 @@
       "WIPO": [],
       "WMO": [],
       "WTO": []
-    },
-    "partial": true,
-    "missingSourceCells": {
-      "IAEA": 131,
-      "ICAO": 107,
-      "IMO": 21,
-      "ITU": 10,
-      "UN Tourism": 15,
-      "UNIDO": 40,
-      "WIPO": 12,
-      "WMO": 35,
-      "WTO": 20
     }
   },
   "United Arab Emirates": {
@@ -60550,7 +62986,33 @@
       "WTO": [
         "United Arab Emirates"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "United Kingdom of Great Britain and Northern Ireland": {
     "status": "member",
@@ -60954,7 +63416,45 @@
       "WTO": [
         "United Kingdom of Great Britain and Northern Ireland"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "United Nations Development Programme": {
     "status": "organization",
@@ -62014,7 +64514,27 @@
       "WTO": [
         "United Republic of Tanzania"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "United States of America": {
     "status": "member",
@@ -62420,7 +64940,57 @@
       "WTO": [
         "United States of America"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "IMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "UNIDO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WIPO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WMO",
+        "type": "Voluntary un-earmarked",
+        "rows": 2,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "WTO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Uruguay": {
     "status": "member",
@@ -62758,7 +65328,21 @@
       "WTO": [
         "Uruguay"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Uzbekistan": {
     "status": "member",
@@ -63026,7 +65610,21 @@
       "WTO": [
         "Uzbekistan"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Vanuatu": {
     "status": "member",
@@ -63576,7 +66174,15 @@
       "WTO": [
         "Venezuela (Bolivarian Republic of)"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Viet Nam": {
     "status": "member",
@@ -63886,7 +66492,21 @@
       "WTO": [
         "Viet Nam"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "World Bank Group": {
     "status": "organization",
@@ -64869,7 +67489,21 @@
       "WTO": [
         "Zambia"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ICAO",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   },
   "Zimbabwe": {
     "status": "member",
@@ -65149,6 +67783,20 @@
       "WTO": [
         "Zimbabwe"
       ]
-    }
+    },
+    "withheld": [
+      {
+        "entity": "IAEA",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      },
+      {
+        "entity": "ITU",
+        "type": "Voluntary earmarked",
+        "rows": 1,
+        "note": "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      }
+    ]
   }
 }

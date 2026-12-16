@@ -9,6 +9,9 @@ from unittest.mock import patch
 
 import pandas as pd
 
+# Fixtures have no rows withheld by a reviewed correction (step 02).
+NO_WITHHELD = pd.DataFrame(columns=["file", "source_row", "correction_id"])
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 from utils import PRIVATE_DONOR_LABEL
@@ -51,7 +54,7 @@ class PrivateDonorTests(unittest.TestCase):
             "revenue_by_financing_instruments_and_government_contributors.csv": pd.DataFrame(columns=["calendar_year", "entity", "sub_entity"]),
             "expenses_sub_agency.csv": pd.DataFrame(columns=["calendar_year", "agency", "sub_agency"]),
         }
-        with patch.object(revenue, "load", side_effect=lambda name: sources[name].copy()), patch.object(pd.DataFrame, "to_csv"):
+        with patch.object(revenue, "load", side_effect=lambda name: sources.get(name, NO_WITHHELD).copy()), patch.object(pd.DataFrame, "to_csv"):
             fused = revenue.fuse_revenue()
         self.assertAlmostEqual(fused.amount.sum(), 100)
         self.assertEqual(fused.loc[fused.donor_name == "Private Sector (not itemized)", "amount"].sum(), 35)

@@ -55,7 +55,12 @@ class ContributorTrendsTests(unittest.TestCase):
                 group = "unattributed" if name == "Unattributed" else "gov" if donor["category"] == "Government" else "non-gov"
                 expected[group] += sum(sum(amounts.values()) for amounts in donor["contributions"].values())
             for group, amount in expected.items():
-                self.assertAlmostEqual(data["aggregates"][group][index]["total"], amount, delta=0.01, msg=f"{year} {group}")
+                point = data["aggregates"][group][index]
+                if point.get("available") is False:
+                    # No source detail for this group and year: unknown (C-14).
+                    self.assertEqual(amount, 0, f"{year} {group}")
+                    continue
+                self.assertAlmostEqual(point["total"], amount, delta=0.01, msg=f"{year} {group}")
             self.assertAlmostEqual(sum(expected.values()), data["aggregates"]["all"][index]["total"], delta=0.01)
 
 

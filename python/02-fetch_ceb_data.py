@@ -99,8 +99,14 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
             frame.loc[selected, "amount"] = float("nan")
         else:
             raise ValueError(f"Unknown correction action: {item['action']}")
-        applied.append({"id": item["id"], "file": fn, "action": item["action"], "rows": int(selected.sum()),
-                        "source": item["source"]})
+        record = {"id": item["id"], "file": fn, "action": item["action"], "rows": int(selected.sum()),
+                  "source": item["source"]}
+        if item["action"] != "set_amount":
+            # Withheld rows stay unknown, not deleted: later steps list them
+            # (by raw CSV row) with the public note, apart from source blanks.
+            record["publicNote"] = item["publicNote"]
+            record["csvRows"] = [int(i) + 2 for i in frame.index[selected]]
+        applied.append(record)
     return frame, applied
 
 
@@ -159,6 +165,11 @@ def clean_and_validate(source=raw):
     unapplied = {item["id"] for item in corrections} - {item["id"] for item in provenance["reviewedCorrections"]}
     if unapplied:
         raise ValueError(f"Reviewed corrections not applied: {sorted(unapplied)}")
+    withheld = [{"file": item["file"], "source_row": row, "correction_id": item["id"]}
+                for item in provenance["reviewedCorrections"] for row in item.get("csvRows", [])]
+    pd.DataFrame(withheld, columns=["file", "source_row", "correction_id"]).to_csv(clean / "withheld_rows.csv", index=False)
+    for item in provenance["reviewedCorrections"]:
+        item.pop("csvRows", None)
     for fn, frame in dfs.items():
         frame.to_csv(clean / fn, index=False)
         if source != raw:

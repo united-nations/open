@@ -503,25 +503,27 @@
     "gov": [
       {
         "year": 2011,
-        "assessed": 0,
-        "voluntary_unearmarked": 0,
-        "voluntary_earmarked": 0,
-        "other": 0,
-        "unresolved": 0,
-        "total": 0.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false
+        "assessed": null,
+        "voluntary_unearmarked": null,
+        "voluntary_earmarked": null,
+        "other": null,
+        "unresolved": null,
+        "total": null,
+        "unresolvedTotal": null,
+        "financingIncomplete": null,
+        "available": false
       },
       {
         "year": 2012,
-        "assessed": 0,
-        "voluntary_unearmarked": 0,
-        "voluntary_earmarked": 0,
-        "other": 0,
-        "unresolved": 0,
-        "total": 0.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false
+        "assessed": null,
+        "voluntary_unearmarked": null,
+        "voluntary_earmarked": null,
+        "other": null,
+        "unresolved": null,
+        "total": null,
+        "unresolvedTotal": null,
+        "financingIncomplete": null,
+        "available": false
       },
       {
         "year": 2013,

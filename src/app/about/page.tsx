@@ -170,12 +170,12 @@ export default function AboutPage() {
               document:
               <ul className="mt-1.5 list-[circle] space-y-1 pl-5">
                 <li>
-                  CEB statistics: UNOPS 2011 expenses use the later printed
-                  figure (USD 760.4 million). Contributor rows without a
-                  matching printed figure (FAO 2016 from Ecuador; 2015
-                  government contributions in local currency to nine
-                  organizations) are left out, and their amounts stay in the
-                  Unattributed balance.
+                  CEB statistics: contributor rows without a matching printed
+                  figure (FAO 2016 from Ecuador; 2015 government contributions
+                  in local currency to nine organizations) are not shown as
+                  contributions, and their amounts stay in the Unattributed
+                  balance. The contributor and organization panels and the
+                  download name these rows.
                 </li>
                 <li>
                   Programme budget: printed subtotals that differ from the sum

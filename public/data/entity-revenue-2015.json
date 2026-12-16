@@ -2930,8 +2930,7 @@
           "IAEA"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 131
+        "withheldSourceCells": 131
       },
       {
         "donor": "United States of America",
@@ -5274,7 +5273,17 @@
     ],
     "source_codes": [
       "IAEA"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 131,
+      "contributors": 131,
+      "byType": {
+        "Voluntary earmarked": 131
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "ICAO": {
     "total": 196571600.76000002,
@@ -5296,8 +5305,7 @@
           "ICAO"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 107
+        "withheldSourceCells": 107
       },
       {
         "donor": "United States of America",
@@ -7990,7 +7998,17 @@
     ],
     "source_codes": [
       "ICAO"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 107,
+      "contributors": 107,
+      "byType": {
+        "Voluntary earmarked": 107
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "IFAD": {
     "total": 315098000.0,
@@ -11655,8 +11673,7 @@
           "IMO"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 21
+        "withheldSourceCells": 21
       },
       {
         "donor": "Panama",
@@ -14111,7 +14128,17 @@
     ],
     "source_codes": [
       "IMO"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 21,
+      "contributors": 21,
+      "byType": {
+        "Voluntary earmarked": 21
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "IOM": {
     "total": 1603411749.0,
@@ -16794,8 +16821,7 @@
           "ITU"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 10
+        "withheldSourceCells": 10
       },
       {
         "donor": "Multi Donor Trust Funds",
@@ -19516,7 +19542,17 @@
     ],
     "source_codes": [
       "ITU"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 10,
+      "contributors": 10,
+      "byType": {
+        "Voluntary earmarked": 10
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "PAHO": {
     "total": 1370476350.0,
@@ -25996,8 +26032,7 @@
           "UN Tourism"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 15
+        "withheldSourceCells": 15
       },
       {
         "donor": "China",
@@ -28242,7 +28277,17 @@
     ],
     "source_codes": [
       "UN Tourism"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 15,
+      "contributors": 15,
+      "byType": {
+        "Voluntary earmarked": 15
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "UN Women": {
     "total": 318987801.0,
@@ -45423,8 +45468,7 @@
           "UNIDO"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 40
+        "withheldSourceCells": 40
       },
       {
         "donor": "Global Environment Facility",
@@ -47837,7 +47881,17 @@
     ],
     "source_codes": [
       "UNIDO"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 40,
+      "contributors": 40,
+      "byType": {
+        "Voluntary earmarked": 40
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "UNITAR": {
     "total": 25421255.72,
@@ -57302,8 +57356,7 @@
           "WIPO"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 12
+        "withheldSourceCells": 12
       },
       {
         "donor": "France",
@@ -59926,7 +59979,17 @@
     ],
     "source_codes": [
       "WIPO"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 12,
+      "contributors": 12,
+      "byType": {
+        "Voluntary earmarked": 12
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "WMO": {
     "total": 79504090.82,
@@ -59966,8 +60029,7 @@
           "WMO"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 35
+        "withheldSourceCells": 35
       },
       {
         "donor": "Japan",
@@ -62618,7 +62680,18 @@
     ],
     "source_codes": [
       "WMO"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 35,
+      "contributors": 25,
+      "byType": {
+        "Voluntary earmarked": 12,
+        "Voluntary un-earmarked": 23
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   },
   "WTO": {
     "total": 241546861.70999998,
@@ -62640,8 +62713,7 @@
           "WTO"
         ],
         "source_names": [],
-        "partial": true,
-        "missingSourceCells": 20
+        "withheldSourceCells": 20
       },
       {
         "donor": "United States of America",
@@ -65194,6 +65266,16 @@
     ],
     "source_codes": [
       "WTO"
-    ]
+    ],
+    "withheldDetail": {
+      "rows": 20,
+      "contributors": 20,
+      "byType": {
+        "Voluntary earmarked": 20
+      },
+      "notes": [
+        "The CEB source gives the 2015 government contributor detail of this organization in its own currency (EUR, CAD, GBP or CHF), not in US dollars (A/71/583, Table 2A). These amounts are not shown; they are in the organization's Unattributed balance."
+      ]
+    }
   }
 }

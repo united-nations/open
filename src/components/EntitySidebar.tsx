@@ -603,6 +603,16 @@ export function EntitySidebar({
                     )}
                   </p>
                 )}
+                {yearRevenue?.withheldDetail && (
+                  <p className="mt-1 text-xs text-gray-500">
+                    {`The contributor detail is incomplete: ${yearRevenue.withheldDetail.rows} source ${yearRevenue.withheldDetail.rows === 1 ? "row is" : "rows are"} not shown (${Object.entries(
+                      yearRevenue.withheldDetail.byType,
+                    )
+                      .map(([type, rows]) => `${type.toLowerCase()}: ${rows}`)
+                      .join(", ")}). `}
+                    {yearRevenue.withheldDetail.notes.join(" ")}
+                  </p>
+                )}
               </div>
               {/* Revenue by financing instrument */}
               {(yearRevenue && revenueByType.length > 0) ||

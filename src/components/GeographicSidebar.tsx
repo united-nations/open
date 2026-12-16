@@ -84,7 +84,7 @@ export function GeographicSidebar({
               {entries.map(([entity, amount]) => (
                 <FinancialPanelRankedRow
                   key={entity}
-                  label={entity}
+                  label={row.entityLabels?.[entity] ?? entity}
                   value={formatBudget(amount)}
                 >
                   <FinancialPanelBar

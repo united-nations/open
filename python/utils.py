@@ -324,7 +324,17 @@ GEOGRAPHIC_UN_SCOPE_LABELS = {
 
 
 def geographic_entity_label(entity: str, year: int) -> str:
-    """Year-scoped display name of a CEB geographic reporting entity."""
+    """Year-scoped display label of a CEB geographic reporting entity.
+
+    Display only: the organization key stays the canonical entity name, so
+    links (#entity=) and the organization sidebar still resolve.
+    """
     if entity == normalize_entity("UN"):
         return GEOGRAPHIC_UN_SCOPE_LABELS.get(int(year), entity)
     return entity
+
+
+def geographic_entity_labels(entities, year: int) -> dict[str, str]:
+    """Display labels that differ from the key, for a record's entities."""
+    return {entity: label for entity in entities
+            if (label := geographic_entity_label(entity, year)) != entity}

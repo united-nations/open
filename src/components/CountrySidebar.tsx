@@ -71,6 +71,8 @@ interface CountryData {
   name: string;
   total: number;
   entities: Record<string, number>;
+  /** Year-scoped source scope of an organization key (display only). */
+  entityLabels?: Record<string, string>;
 }
 
 interface CountrySidebarProps {
@@ -267,7 +269,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                   return (
                     <FinancialPanelRankedRow
                       key={entity}
-                      label={entity}
+                      label={yearCountry?.entityLabels?.[entity] ?? entity}
                       value={
                         yearCountry ? (
                           <Src
