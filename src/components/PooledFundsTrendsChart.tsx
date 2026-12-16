@@ -46,7 +46,11 @@ export function PooledFundsTrendsChart({
                     Object.values(annual.funds)
                       .filter(
                         (fund) =>
-                          (fund.category ?? "Not specified") === category,
+                          (fund.category ?? "Not specified") === category &&
+                          // Refund-only funds have no row in the fund
+                          // totals; leaving them out keeps the sum equal to
+                          // the Gateway control.
+                          fund.inFundTotals !== false,
                       )
                       .map((fund) => fund[metric]),
                   )

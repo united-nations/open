@@ -43,7 +43,6 @@ export function compareUninfo(
 ): number {
   const va = uninfoSortValue(a, key);
   const vb = uninfoSortValue(b, key);
-  if (va === null || vb === null)
-    return va === vb ? 0 : va === null ? 1 : -1;
+  if (va === null || vb === null) return va === vb ? 0 : va === null ? 1 : -1;
   return vb - va;
 }

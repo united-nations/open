@@ -60,7 +60,7 @@ export default async function PooledFundsPage() {
             >
               MPTF Office Gateway
             </a>{" "}
-            (updated{" "}
+            (data retrieved{" "}
             <time dateTime={mptfUpdated.date}>{mptfUpdated.label}</time>) and
             the{" "}
             <a
@@ -69,7 +69,7 @@ export default async function PooledFundsPage() {
             >
               OCHA Pooled Funds Data Hub
             </a>{" "}
-            (updated{" "}
+            (data retrieved{" "}
             <time dateTime={ochaUpdated.date}>{ochaUpdated.label}</time>).
           </>
         }

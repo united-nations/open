@@ -78,7 +78,18 @@ aliases in `identity-aliases.json`. Contributor links require exact membership
 in that year's donor export; organization links require actual same-year CEB
 financial reporting identities. A department in a CEB aggregate does not
 automatically become a separately linkable System organization. Unmatched
-source names remain visible without invented internal links.
+source names remain visible without invented internal links. Reviewed aliases:
+`PAHO/WHO` → PAHO, the Gates Foundation group → **Bill & Melinda Gates
+Foundation**. `unlinkedContributors` lists source groups that must not link:
+MPTF's generic "Private Sector" group is not CEB's reported aggregate of a
+similar name.
+
+Some funds have only a donor refund in a year and no row in the fund totals
+(for example CCJ00, JSD00 and JNP00 in 2017). Their fund metrics stay unknown
+and `inFundTotals` is false; the category trends leave them out, so every
+year's category sum equals the Gateway control. A fund without a same-year
+recipient row takes its category from other years only when the source gives
+it the same category in every year (`categoryFromOtherYears`).
 
 ## Outputs
 

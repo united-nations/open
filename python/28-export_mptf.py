@@ -128,7 +128,7 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
                 # A Member State links to its contributor panel even in a year
                 # without CEB detail for it (C-25: Côte d'Ivoire 2017).
                 canonical = donor_keys.get(name_key(canonical), canonical)
-                fund["contributors"].append({"id": row.get("donor_group_code"), "name": source_name, "portalName": canonical if (canonical in donor_names or canonical in MEMBER_STATE_NAMES) and row.get("contributor_type") != FEEDER_TYPE else None, "sourceType": row.get("contributor_type") or None, "deposit": amount(row.get("DEPOSIT")), "refund": amount(row.get("donor_refund")), "commitment": amount(row.get("COMMITMENT"))})
+                fund["contributors"].append({"id": row.get("donor_group_code"), "name": source_name, "portalName": canonical if (canonical in donor_names or canonical in MEMBER_STATE_NAMES) and row.get("contributor_type") != FEEDER_TYPE and row.get("donor_group_code") not in aliases.get("unlinkedContributors", {}) else None, "sourceType": row.get("contributor_type") or None, "deposit": amount(row.get("DEPOSIT")), "refund": amount(row.get("donor_refund")), "commitment": amount(row.get("COMMITMENT"))})
             else:
                 code_org = row.get("ORGANIZATION") or ""
                 # Only independently matching reporting units link to CEB profiles.
@@ -149,6 +149,7 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
         if controls["funds"][field] != controls["organizations"][field]:
             raise ValueError(f"Cross-source control mismatch {year}/{field}")
 
+    fund_rows = {row.get("PARENT_fund_code") for row in responses["funds"]["data"]}
     for code, fund in funds.items():
         for key, field in [("grossDeposits", "deposit"), ("commitments", "commitment")]:
             detail = total(row[field] for row in fund["contributors"])
@@ -171,6 +172,14 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
         for row in fund["countries"]:
             countries[(row["id"], row["name"])].append(row)
         fund["countries"] = [{"id": key[0], "name": key[1], **{metric: total(row[metric] for row in values) for metric in ["netTransfers", "expenditure"]}} for key, values in countries.items()]
+        # Funds without a row in the funds endpoint (refund-only funds) are
+        # not in the fund-level controls; their fund metrics stay unknown (P01).
+        fund["inFundTotals"] = code in fund_rows
+    for key, field in [("netTransfers", "NET_FUNDED"), ("expenditure", "EXPENDITURE"), ("budget", "BUDGET"),
+                       ("grossDeposits", "DEPOSIT"), ("commitments", "COMMITMENT")]:
+        detail = sum((fund[key] for fund in funds.values() if fund["inFundTotals"] and fund[key] is not None), Decimal(0))
+        if abs(detail - controls["funds"][field]) > Decimal("0.01"):
+            raise ValueError(f"Fund sum does not equal the control {year}/{field}: {detail} != {controls['funds'][field]}")
     routed = sum((fund["routedDeposits"] for fund in funds.values()), Decimal(0))
     totals = {"grossDeposits": controls["funds"]["DEPOSIT"], "deposits": controls["funds"]["DEPOSIT"] - routed, "routedDeposits": routed, "refunds": controls["contributors"]["donor_refund"], "commitments": controls["funds"]["COMMITMENT"], "netTransfers": controls["funds"]["NET_FUNDED"], "expenditure": controls["funds"]["EXPENDITURE"], "budget": controls["funds"]["BUDGET"]}
     return {"year": year, "totals": totals, "funds": funds, "controls": controls}
@@ -249,8 +258,23 @@ def main():
         if suffix.isdigit() and int(suffix) not in years:
             path.unlink()
             print(f"Removed stale {path.name}")
-    metrics = list(SOURCE_METRICS) + ["deposits", "routedDeposits"]
-    write_json(OUT / "pooled-funds.json", {"meta": {"years": years, "snapshotAt": snapshot_at, "source": GATEWAY}, "funds": registry, "annual": [{"year": row["year"], "snapshotAt": row["snapshotAt"], "totals": row["totals"], "funds": {code: {key: fund.get(key) for key in [*metrics, "category", "typology", "scope"]} for code, fund in row["funds"].items()}} for row in annual]})
+    metrics = list(SOURCE_METRICS) + ["deposits", "routedDeposits", "inFundTotals"]
+    # A fund's source category is fund metadata. When a year has no recipient
+    # row with it, use the category the source gives the same fund in other
+    # years, but only when that category is the same in every year (P04).
+    categories = defaultdict(set)
+    for row in annual:
+        for code, fund in row["funds"].items():
+            if fund.get("category"):
+                categories[code].add(fund["category"])
+
+    def summary(code, fund):
+        result = {key: fund.get(key) for key in [*metrics, "category", "typology", "scope"]}
+        if not result["category"] and len(categories[code]) == 1:
+            result["category"] = next(iter(categories[code]))
+            result["categoryFromOtherYears"] = True
+        return result
+    write_json(OUT / "pooled-funds.json", {"meta": {"years": years, "snapshotAt": snapshot_at, "source": GATEWAY}, "funds": registry, "annual": [{"year": row["year"], "snapshotAt": row["snapshotAt"], "totals": row["totals"], "funds": {code: summary(code, fund) for code, fund in row["funds"].items()}} for row in annual]})
     print(f"Exported {len(registry)} fund identities across {len(years)} validated annual snapshots")
 
 

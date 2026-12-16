@@ -102,7 +102,8 @@ export function withheldContributionNotes(
       `${item.type.toLowerCase()} contributions to ${item.entity}`,
     ]);
   return [...byNote].map(
-    ([note, items]) => `Not shown (amount unknown): ${items.join("; ")}. ${note}`,
+    ([note, items]) =>
+      `Not shown (amount unknown): ${items.join("; ")}. ${note}`,
   );
 }
 

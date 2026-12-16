@@ -1,4 +1,4 @@
-import type { OchaMetric, OchaFundType } from "@/types/ocha";
+import type { OchaAllocation, OchaMetric, OchaFundType } from "@/types/ocha";
 
 export const OCHA_SOURCE = "https://pfdata.unocha.org/";
 export const OCHA_TYPES: Record<
@@ -32,4 +32,28 @@ export function sumOchaAmounts(values: (number | null | undefined)[]) {
   return observed.length
     ? observed.reduce((sum, value) => sum + value, 0)
     : null;
+}
+
+/**
+ * A recipient the Data Hub gives only by organization type: its name is the
+ * type ("UN Agency", "International NGO", "National NGO") and the agency
+ * short name is blank. It is not assigned to any organization (review P03).
+ */
+export function isUnnamedOchaRecipient(row: {
+  name: string;
+  sourceType?: string | null;
+}): boolean {
+  return !!row.sourceType && row.name === row.sourceType;
+}
+
+/** Grants approved in one year to UN agencies that the source does not name. */
+export function unnamedUnAgencyGrants(
+  funds: Record<string, { organizations: OchaAllocation[] }>,
+): number {
+  return Object.values(funds)
+    .flatMap((fund) => fund.organizations)
+    .filter(
+      (row) => isUnnamedOchaRecipient(row) && row.sourceType === "UN Agency",
+    )
+    .reduce((sum, row) => sum + row.amount, 0);
 }
