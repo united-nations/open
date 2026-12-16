@@ -37944,7 +37944,7 @@
       ]
     },
     {
-      "name": "UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -88671,6 +88671,223 @@
       ]
     },
     {
+      "name": "Office of United Nations High Commissioner for Right - OHCHR",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 3543,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BKT — Inter-agency contributions and transfers",
+              "rowLabel": "Office of United Nations High Commissioner for Right - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 179,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -3032,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "Office of United Nations High Commissioner For Right - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6575,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 56389,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 56389,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 59932,
+      "positive_amount_usd": 62964,
+      "negative_amount_usd": -3032,
+      "reported_names": [
+        "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
+        "Office of United Nations High Commissioner For Right - OHCHR",
+        "Office of United Nations High Commissioner for Right - OHCHR"
+      ],
+      "destinations": [
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Resident coordinator system",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 6575,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "Office of United Nations High Commissioner For Right - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 398,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 6575,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 56389,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "LMR — Internal transfers",
+                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
+                  "pdfPage": 398,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 56389,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 62964,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "Office of United Nations High Commissioner For Right - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6575,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 56389,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -3032,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "BKT — Inter-agency contributions and transfers",
+                  "rowLabel": "Office of United Nations High Commissioner for Right - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 179,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -3032,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -3032,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BKT — Inter-agency contributions and transfers",
+              "rowLabel": "Office of United Nations High Commissioner for Right - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 179,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -3032,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Burkina Faso",
       "flows": [
         {
@@ -89389,169 +89606,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 10288,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Office of United Nations High Commissioner for Right - OHCHR",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": -3032,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BKT — Inter-agency contributions and transfers",
-              "rowLabel": "Office of United Nations High Commissioner for Right - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 179,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -3032,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 56389,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 56389,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 53357,
-      "positive_amount_usd": 56389,
-      "negative_amount_usd": -3032,
-      "reported_names": [
-        "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
-        "Office of United Nations High Commissioner for Right - OHCHR"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 56389,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "LMR — Internal transfers",
-                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
-                  "pdfPage": 398,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 56389,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 56389,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Right - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 56389,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -3032,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "BKT — Inter-agency contributions and transfers",
-                  "rowLabel": "Office of United Nations High Commissioner for Right - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 179,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -3032,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -3032,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BKT — Inter-agency contributions and transfers",
-              "rowLabel": "Office of United Nations High Commissioner for Right - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 179,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -3032,
                 "currency": "USD"
               }
             }
@@ -100384,94 +100438,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -16094,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Office of United Nations High Commissioner For Right - OHCHR",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 6575,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "Office of United Nations High Commissioner For Right - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6575,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 6575,
-      "positive_amount_usd": 6575,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Office of United Nations High Commissioner For Right - OHCHR"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 6575,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "Office of United Nations High Commissioner For Right - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 398,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 6575,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 6575,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "Office of United Nations High Commissioner For Right - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6575,
                 "currency": "USD"
               }
             }

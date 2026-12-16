@@ -5,8 +5,8 @@
     "measure": "Contributions and transfers",
     "statement_total_usd": 2629151291,
     "named_rows_total_usd": 2185776333,
-    "contributor_total_usd": 2631664845,
-    "adjustment_total_usd": -2513554,
+    "contributor_total_usd": 2630790594,
+    "adjustment_total_usd": -1639303,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
     "unresolved_entity_amount_usd": 68223,
@@ -269,7 +269,7 @@
           "type": "voluntary_contribution",
           "group": "governments",
           "label": "Government contributions",
-          "amount_usd": 415895573,
+          "amount_usd": 415852769,
           "supportingSources": [
             {
               "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
@@ -283,6 +283,21 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 25000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "AMR — Voluntary contributions",
+              "rowLabel": "United Kingdom of Great Britain and Northern Ireland",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
+              "pdfPage": 160,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -7683,
                 "currency": "USD"
               }
             },
@@ -709,6 +724,21 @@
             {
               "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
               "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "WKA — Voluntary contributions",
+              "rowLabel": "United Kingdom of Great Britain and Northern Ireland",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
+              "pdfPage": 267,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -35121,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
               "label": "XES — Voluntary contributions",
               "rowLabel": "United Kingdom of Great Britain and Northern Ireland",
               "columnHeader": "Total",
@@ -725,9 +755,9 @@
         }
       ],
       "counterparty_group": "Government",
-      "amount_usd": 415895573,
+      "amount_usd": 415852769,
       "positive_amount_usd": 416215340,
-      "negative_amount_usd": -319767,
+      "negative_amount_usd": -362571,
       "reported_names": [
         "United Kingdom of Great Britain and Northern Ireland"
       ],
@@ -2104,6 +2134,108 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -7096,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "AMR",
+          "fund_name": "Trust Fund for the Annual Ministerial Review and the Development Cooperation Forum",
+          "entity_code": "DESA",
+          "entity_name": "Department of Economic and Social Affairs",
+          "entity_id": "trust-fund-entity:DESA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": -7683,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "AMR — Voluntary contributions",
+                  "rowLabel": "United Kingdom of Great Britain and Northern Ireland",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
+                  "pdfPage": 160,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -7683,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -7683,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "AMR — Voluntary contributions",
+              "rowLabel": "United Kingdom of Great Britain and Northern Ireland",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
+              "pdfPage": 160,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -7683,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "WKA",
+          "fund_name": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
+          "entity_code": "DESA",
+          "entity_name": "Department of Economic and Social Affairs",
+          "entity_id": "trust-fund-entity:DESA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": -35121,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "WKA — Voluntary contributions",
+                  "rowLabel": "United Kingdom of Great Britain and Northern Ireland",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
+                  "pdfPage": 267,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -35121,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -35121,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "WKA — Voluntary contributions",
+              "rowLabel": "United Kingdom of Great Britain and Northern Ireland",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
+              "pdfPage": 267,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -35121,
                 "currency": "USD"
               }
             }
@@ -4695,7 +4827,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -13708,7 +13840,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -17377,7 +17509,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -21432,7 +21564,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -30936,7 +31068,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -44486,292 +44618,6 @@
       ]
     },
     {
-      "name": "Trust Fund for Peacekeeping Support Activities (CPK)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 2021891,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "COC — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Voluntary contributions",
-              "pdfPage": 355,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 197362,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 374,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LLA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-              "pdfPage": 66,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 905000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 117,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 869529,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 2021891,
-      "positive_amount_usd": 2021891,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LLA",
-          "fund_name": "Trust Fund in Support of the Department of Peacekeeping Operations",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 905000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "LLA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-                  "pdfPage": 66,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 905000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 905000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LLA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-              "pdfPage": 66,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 905000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SZA",
-          "fund_name": "Trust Fund in Support of Political Affairs",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 869529,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "SZA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-                  "pdfPage": 117,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 869529,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 869529,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 117,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 869529,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "COC",
-          "fund_name": "Trust Fund to Support Management and Reform Activities",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 197362,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "COC — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.4.1 — Voluntary contributions",
-                  "pdfPage": 355,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 197362,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 197362,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "COC — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Voluntary contributions",
-              "pdfPage": 355,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 197362,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 50000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "LJA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-                  "pdfPage": 374,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 50000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 50000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 374,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "India",
       "flows": [
         {
@@ -50157,94 +50003,6 @@
       ]
     },
     {
-      "name": "Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 1015000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AHA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-              "pdfPage": 283,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1015000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 1015000,
-      "positive_amount_usd": 1015000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "AHA",
-          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 1015000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "AHA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-                  "pdfPage": 283,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1015000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1015000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AHA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-              "pdfPage": 283,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1015000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Czech Republic",
       "flows": [
         {
@@ -52753,94 +52511,6 @@
       ]
     },
     {
-      "name": "Trust Fund for Global and Regional Disarmament Activities (DGA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 721056,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Global and Regional Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.13.1 — Voluntary contributions",
-              "pdfPage": 45,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 721056,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 721056,
-      "positive_amount_usd": 721056,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Trust Fund for Global and Regional Disarmament Activities (DGA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DJA",
-          "fund_name": "Trust Fund for the Establishment of a Joint Investigative Mechanism (JIM) Pursuant to UNSCR 2235 (2015)",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 721056,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "DJA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Global and Regional Disarmament Activities (DGA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.13.1 — Voluntary contributions",
-                  "pdfPage": 45,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 721056,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 721056,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Global and Regional Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.13.1 — Voluntary contributions",
-              "pdfPage": 45,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 721056,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "UNODC",
       "flows": [
         {
@@ -54439,6 +54109,94 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 553436,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trust Fund in Support of Political Affairs (SZA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 547372,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "ROD — Internal transfers",
+              "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.30.1 — Internal transfers",
+              "pdfPage": 93,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 547372,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 547372,
+      "positive_amount_usd": 547372,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "(To)/From Trust Fund in Support of Political Affairs (SZA)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "ROD",
+          "fund_name": "Trust Fund in Support of the United Nations Register of Damage",
+          "entity_code": "UNRoD",
+          "entity_name": "United Nations Register of Damage Caused by the Construction of the Wall in the Occupied Palestinian Territory",
+          "entity_id": "trust-fund-entity:UNRoD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 547372,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "ROD — Internal transfers",
+                  "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.30.1 — Internal transfers",
+                  "pdfPage": 93,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 547372,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 547372,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "ROD — Internal transfers",
+              "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.30.1 — Internal transfers",
+              "pdfPage": 93,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 547372,
                 "currency": "USD"
               }
             }
@@ -63533,7 +63291,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -64817,94 +64575,6 @@
       ]
     },
     {
-      "name": "Trust Funds converted from IMIS to be closed (CLO)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 209251,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Funds converted from IMIS to be closed (CLO)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 117,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 209251,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 209251,
-      "positive_amount_usd": 209251,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Trust Funds converted from IMIS to be closed (CLO)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "SZA",
-          "fund_name": "Trust Fund in Support of Political Affairs",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 209251,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "SZA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Funds converted from IMIS to be closed (CLO)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-                  "pdfPage": 117,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 209251,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 209251,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Funds converted from IMIS to be closed (CLO)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 117,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 209251,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Special Account for PSC of UNFIP (QAA)",
       "flows": [
         {
@@ -65763,6 +65433,227 @@
       ]
     },
     {
+      "name": "International Fund for Agriculture Development - IFAD",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 173561,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BKT — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 164,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -45486,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 171,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 211047,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "YRA — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund For Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.19.1 — Inter-agency contributions and transfers",
+              "pdfPage": 396,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 173561,
+      "positive_amount_usd": 219047,
+      "negative_amount_usd": -45486,
+      "reported_names": [
+        "International Fund For Agriculture Development - IFAD",
+        "International Fund for Agriculture Development - IFAD"
+      ],
+      "destinations": [
+        {
+          "fund_code": "BTS",
+          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
+          "entity_code": "ECLAC",
+          "entity_name": "Economic Commission for Latin America and the Caribbean",
+          "entity_id": "trust-fund-entity:ECLAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 211047,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "BTS — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund for Agriculture Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 171,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 211047,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 211047,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 171,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 211047,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "YRA",
+          "fund_name": "Trust Fund for Will and Gift to the UN",
+          "entity_code": "OTHER",
+          "entity_name": "OTHER",
+          "entity_id": "trust-fund-entity:OTHER",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 8000,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "YRA — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund For Agriculture Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.19.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 396,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 8000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 8000,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "YRA — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund For Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.19.1 — Inter-agency contributions and transfers",
+              "pdfPage": 396,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -45486,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "BKT — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund for Agriculture Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 164,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -45486,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -45486,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BKT — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 164,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -45486,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Monaco",
       "flows": [
         {
@@ -66173,160 +66064,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 1180,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "International Fund for Agriculture Development - IFAD",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 165561,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BKT — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 164,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -45486,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 171,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 211047,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 165561,
-      "positive_amount_usd": 211047,
-      "negative_amount_usd": -45486,
-      "reported_names": [
-        "International Fund for Agriculture Development - IFAD"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 211047,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "BTS — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund for Agriculture Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 171,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 211047,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 211047,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 171,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 211047,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -45486,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "BKT — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund for Agriculture Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 164,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -45486,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -45486,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BKT — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 164,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -45486,
                 "currency": "USD"
               }
             }
@@ -72385,94 +72122,6 @@
       ]
     },
     {
-      "name": "Trust Fund for the Annual Ministerial Review (AMR)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 70000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 374,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 70000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 70000,
-      "positive_amount_usd": 70000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Trust Fund for the Annual Ministerial Review (AMR)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 70000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "LJA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-                  "pdfPage": 374,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 70000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 70000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 374,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 70000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "World Food Program - WFP",
       "flows": [
         {
@@ -73609,94 +73258,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 4842,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Disarmament Activities (DGA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 60063,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DFA — Voluntary contributions",
-              "rowLabel": "Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.10.1 — Voluntary contributions",
-              "pdfPage": 36,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 60063,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 60063,
-      "positive_amount_usd": 60063,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Disarmament Activities (DGA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DFA",
-          "fund_name": "Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 60063,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "DFA — Voluntary contributions",
-                  "rowLabel": "Disarmament Activities (DGA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.10.1 — Voluntary contributions",
-                  "pdfPage": 36,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 60063,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 60063,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DFA — Voluntary contributions",
-              "rowLabel": "Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.10.1 — Voluntary contributions",
-              "pdfPage": 36,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 60063,
                 "currency": "USD"
               }
             }
@@ -77973,94 +77534,6 @@
       ]
     },
     {
-      "name": "Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 30000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 30000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 30000,
-      "positive_amount_usd": 30000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "WKA",
-          "fund_name": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 30000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "WKA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-                  "pdfPage": 267,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 30000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 30000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 30000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Bloomberg Philanthropies",
       "flows": [
         {
@@ -79109,94 +78582,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 25598,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF) (AMR)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 25350,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "GBA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF) (AMR)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.13.1 — Voluntary contributions",
-              "pdfPage": 197,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25350,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 25350,
-      "positive_amount_usd": 25350,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF) (AMR)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "GBA",
-          "fund_name": "Trust Fund for Statistical Development and Capacity Building",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 25350,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "GBA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF) (AMR)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.13.1 — Voluntary contributions",
-                  "pdfPage": 197,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 25350,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 25350,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "GBA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF) (AMR)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.13.1 — Voluntary contributions",
-              "pdfPage": 197,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25350,
                 "currency": "USD"
               }
             }
@@ -84947,94 +84332,6 @@
       ]
     },
     {
-      "name": "International Fund For Agriculture Development - IFAD",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 8000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "YRA — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund For Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.19.1 — Inter-agency contributions and transfers",
-              "pdfPage": 396,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 8000,
-      "positive_amount_usd": 8000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "International Fund For Agriculture Development - IFAD"
-      ],
-      "destinations": [
-        {
-          "fund_code": "YRA",
-          "fund_name": "Trust Fund for Will and Gift to the UN",
-          "entity_code": "OTHER",
-          "entity_name": "OTHER",
-          "entity_id": "trust-fund-entity:OTHER",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 8000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "YRA — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund For Agriculture Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.19.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 396,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 8000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 8000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "YRA — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund For Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.19.1 — Inter-agency contributions and transfers",
-              "pdfPage": 396,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Universal Television LLC",
       "flows": [
         {
@@ -86025,182 +85322,6 @@
       ]
     },
     {
-      "name": "Timor-Leste",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 6000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Timor-Leste",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 164,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 6000,
-      "positive_amount_usd": 6000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Timor-Leste"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 6000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "BKT — Voluntary contributions",
-                  "rowLabel": "Timor-Leste",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-                  "pdfPage": 164,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 6000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 6000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Timor-Leste",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 164,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 5600,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LAC — Voluntary contributions",
-              "rowLabel": "(To)/From ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.23.1 — Voluntary contributions",
-              "pdfPage": 224,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5600,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 5600,
-      "positive_amount_usd": 5600,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LAC",
-          "fund_name": "ECLAC - Miscellaneous Project Accounts",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 5600,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "LAC — Voluntary contributions",
-                  "rowLabel": "(To)/From ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.23.1 — Voluntary contributions",
-                  "pdfPage": 224,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 5600,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 5600,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LAC — Voluntary contributions",
-              "rowLabel": "(To)/From ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.23.1 — Voluntary contributions",
-              "pdfPage": 224,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5600,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Inter-Parliamentary Union - IPU",
       "flows": [
         {
@@ -86809,226 +85930,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 4761,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 4650,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -30000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "GBA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.13.1 — Voluntary contributions",
-              "pdfPage": 197,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4650,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 374,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 30000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 4650,
-      "positive_amount_usd": 34650,
-      "negative_amount_usd": -30000,
-      "reported_names": [
-        "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 30000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "LJA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-                  "pdfPage": 374,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 30000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 30000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 374,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 30000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "GBA",
-          "fund_name": "Trust Fund for Statistical Development and Capacity Building",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 4650,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "GBA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.13.1 — Voluntary contributions",
-                  "pdfPage": 197,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 4650,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 4650,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "GBA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.13.1 — Voluntary contributions",
-              "pdfPage": 197,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4650,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "AMR",
-          "fund_name": "Trust Fund for the Annual Ministerial Review and the Development Cooperation Forum",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -30000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "AMR — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-                  "pdfPage": 160,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -30000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -30000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -30000,
                 "currency": "USD"
               }
             }
@@ -88687,94 +87588,6 @@
       ]
     },
     {
-      "name": "Local Technical Co-operation Trust Funds (ECE)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 344,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LRA — Voluntary contributions",
-              "rowLabel": "(To)/From Local Technical Co-operation Trust Funds (ECE)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
-              "pdfPage": 231,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 344,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 344,
-      "positive_amount_usd": 344,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(To)/From Local Technical Co-operation Trust Funds (ECE)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LRA",
-          "fund_name": "Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution",
-          "entity_code": "ECE",
-          "entity_name": "Economic Commission for Europe",
-          "entity_id": "trust-fund-entity:ECE",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 344,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "LRA — Voluntary contributions",
-                  "rowLabel": "(To)/From Local Technical Co-operation Trust Funds (ECE)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
-                  "pdfPage": 231,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 344,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 344,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LRA — Voluntary contributions",
-              "rowLabel": "(To)/From Local Technical Co-operation Trust Funds (ECE)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.25.1 — Voluntary contributions",
-              "pdfPage": 231,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 344,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Holy See",
       "flows": [
         {
@@ -88951,6 +87764,161 @@
       ]
     },
     {
+      "name": "Timor - Leste",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": -1,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Timor-Leste",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 164,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Timor - Leste",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -6001,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": -1,
+      "positive_amount_usd": 6000,
+      "negative_amount_usd": -6001,
+      "reported_names": [
+        "Timor - Leste",
+        "Timor-Leste"
+      ],
+      "destinations": [
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 6000,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "BKT — Voluntary contributions",
+                  "rowLabel": "Timor-Leste",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+                  "pdfPage": 164,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 6000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 6000,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Timor-Leste",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 164,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": -6001,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Timor - Leste",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 260,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -6001,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -6001,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Timor - Leste",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -6001,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Solomon Islands",
       "flows": [
         {
@@ -89031,94 +87999,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -209,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution (LRA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -344,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "ECE — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution (LRA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
-              "pdfPage": 182,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -344,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -344,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -344,
-      "reported_names": [
-        "(To)/From Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution (LRA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "ECE",
-          "fund_name": "ECE Local Technical Co-operation Trust Funds",
-          "entity_code": "ECE",
-          "entity_name": "Economic Commission for Europe",
-          "entity_id": "trust-fund-entity:ECE",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -344,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "ECE — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution (LRA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
-                  "pdfPage": 182,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -344,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -344,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "ECE — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution (LRA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.8.1 — Voluntary contributions",
-              "pdfPage": 182,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -344,
                 "currency": "USD"
               }
             }
@@ -89735,182 +88615,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -4250,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "ECLAC - Miscellaneous project accounts (LAC)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -5600,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "(To)/From ECLAC - Miscellaneous project accounts (LAC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 170,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -5600,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -5600,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -5600,
-      "reported_names": [
-        "(To)/From ECLAC - Miscellaneous project accounts (LAC)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -5600,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "BTS — Voluntary contributions",
-                  "rowLabel": "(To)/From ECLAC - Miscellaneous project accounts (LAC)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-                  "pdfPage": 170,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -5600,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -5600,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "(To)/From ECLAC - Miscellaneous project accounts (LAC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 170,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -5600,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Timor - Leste",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": -6001,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Timor - Leste",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 260,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -6001,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": -6001,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -6001,
-      "reported_names": [
-        "Timor - Leste"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": -6001,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Timor - Leste",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 260,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -6001,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -6001,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Timor - Leste",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 260,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -6001,
                 "currency": "USD"
               }
             }
@@ -91613,160 +90317,6 @@
       ]
     },
     {
-      "name": "Trust Fund for Statistical Development and Capacity Building (GBA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -30000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -25350,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -4650,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -30000,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -30000,
-      "reported_names": [
-        "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "WKA",
-          "fund_name": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -4650,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "WKA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-                  "pdfPage": 267,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -4650,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -4650,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -4650,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "AMR",
-          "fund_name": "Trust Fund for the Annual Ministerial Review and the Development Cooperation Forum",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -25350,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "AMR — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-                  "pdfPage": 160,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -25350,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -25350,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -25350,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "UNEP",
       "flows": [
         {
@@ -91979,160 +90529,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -63716,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Kingdom of Great Britain and Northern",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": -42804,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "United Kingdom of Great Britain and Northern",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -7683,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "United Kingdom of Great Britain and Northern",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -35121,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": -42804,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -42804,
-      "reported_names": [
-        "United Kingdom of Great Britain and Northern"
-      ],
-      "destinations": [
-        {
-          "fund_code": "AMR",
-          "fund_name": "Trust Fund for the Annual Ministerial Review and the Development Cooperation Forum",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": -7683,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "AMR — Voluntary contributions",
-                  "rowLabel": "United Kingdom of Great Britain and Northern",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-                  "pdfPage": 160,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -7683,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -7683,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "United Kingdom of Great Britain and Northern",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -7683,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "WKA",
-          "fund_name": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": -35121,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "WKA — Voluntary contributions",
-                  "rowLabel": "United Kingdom of Great Britain and Northern",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-                  "pdfPage": 267,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -35121,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -35121,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "United Kingdom of Great Britain and Northern",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -35121,
                 "currency": "USD"
               }
             }
@@ -92524,94 +90920,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -54517,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -60063,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -60063,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -60063,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -60063,
-      "reported_names": [
-        "(To)/From Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DGA",
-          "fund_name": "Trust Fund for Global and Regional Disarmament Activities",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -60063,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 39,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -60063,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -60063,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -60063,
                 "currency": "USD"
               }
             }
@@ -93354,314 +91662,6 @@
       ]
     },
     {
-      "name": "Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -100000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -100000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -100000,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -100000,
-      "reported_names": [
-        "(To)/From Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "CPK",
-          "fund_name": "Trust Fund in Support Peacekeeping Activities",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -100000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "CPK — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-                  "pdfPage": 21,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -100000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -100000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -100000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund for Special Projects of the Secretary-General (LJA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -150000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -70000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -50000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -30000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -150000,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -150000,
-      "reported_names": [
-        "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "WKA",
-          "fund_name": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -30000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "WKA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-                  "pdfPage": 267,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -30000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -30000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -30000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CPK",
-          "fund_name": "Trust Fund in Support Peacekeeping Activities",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -50000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "CPK — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-                  "pdfPage": 21,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -50000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -50000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -50000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "AMR",
-          "fund_name": "Trust Fund for the Annual Ministerial Review and the Development Cooperation Forum",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -70000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "AMR — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-                  "pdfPage": 160,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -70000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -70000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "AMR — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.1.1 — Voluntary contributions",
-              "pdfPage": 160,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -70000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Trust Fund for Human Security (HYA)",
       "flows": [
         {
@@ -93838,411 +91838,7 @@
       ]
     },
     {
-      "name": "Trust Fund to Support Management and Reform Activities (COC)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -246588,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support Management and Reform Activities (COC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -197362,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LLA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support Management and Reform Activities (COC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-              "pdfPage": 66,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -49226,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -246588,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -246588,
-      "reported_names": [
-        "(To)/From Trust Fund to Support Management and Reform Activities (COC)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LLA",
-          "fund_name": "Trust Fund in Support of the Department of Peacekeeping Operations",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -49226,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "LLA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund to Support Management and Reform Activities (COC)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-                  "pdfPage": 66,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -49226,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -49226,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "LLA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support Management and Reform Activities (COC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-              "pdfPage": 66,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -49226,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CPK",
-          "fund_name": "Trust Fund in Support Peacekeeping Activities",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -197362,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "CPK — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund to Support Management and Reform Activities (COC)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-                  "pdfPage": 21,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -197362,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -197362,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund to Support Management and Reform Activities (COC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -197362,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -250000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -250000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -250000,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -250000,
-      "reported_names": [
-        "(To)/From Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "CPK",
-          "fund_name": "Trust Fund in Support Peacekeeping Activities",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -250000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "CPK — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-                  "pdfPage": 21,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -250000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -250000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -250000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund in Support of Political Affairs (SZA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -869529,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -869529,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 547372,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "ROD — Internal transfers",
-              "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.30.1 — Internal transfers",
-              "pdfPage": 93,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 547372,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -322157,
-      "positive_amount_usd": 547372,
-      "negative_amount_usd": -869529,
-      "reported_names": [
-        "(To)/From Trust Fund in Support of Political Affairs (SZA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "ROD",
-          "fund_name": "Trust Fund in Support of the United Nations Register of Damage",
-          "entity_code": "UNRoD",
-          "entity_name": "United Nations Register of Damage Caused by the Construction of the Wall in the Occupied Palestinian Territory",
-          "entity_id": "trust-fund-entity:UNRoD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 547372,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "ROD — Internal transfers",
-                  "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.30.1 — Internal transfers",
-                  "pdfPage": 93,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 547372,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 547372,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "ROD — Internal transfers",
-              "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.30.1 — Internal transfers",
-              "pdfPage": 93,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 547372,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CPK",
-          "fund_name": "Trust Fund in Support Peacekeeping Activities",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -869529,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "CPK — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-                  "pdfPage": 21,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -869529,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -869529,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -869529,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -95302,248 +92898,6 @@
       ]
     },
     {
-      "name": "Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -721056,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -721056,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -721056,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -721056,
-      "reported_names": [
-        "(To)/From Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DGA",
-          "fund_name": "Trust Fund for Global and Regional Disarmament Activities",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -721056,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 39,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -721056,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -721056,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -721056,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -855774,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "COC — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Voluntary contributions",
-              "pdfPage": 355,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 49226,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -905000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -855774,
-      "positive_amount_usd": 49226,
-      "negative_amount_usd": -905000,
-      "reported_names": [
-        "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "COC",
-          "fund_name": "Trust Fund to Support Management and Reform Activities",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 49226,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "COC — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.4.1 — Voluntary contributions",
-                  "pdfPage": 355,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 49226,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 49226,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "COC — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Voluntary contributions",
-              "pdfPage": 355,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 49226,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CPK",
-          "fund_name": "Trust Fund in Support Peacekeeping Activities",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -905000,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "CPK — Voluntary contributions",
-                  "rowLabel": "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-                  "pdfPage": 21,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -905000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -905000,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 21,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -905000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Kenya",
       "flows": [
         {
@@ -95726,6 +93080,18 @@
       "amount_usd": 259267
     },
     {
+      "label": "(To)/From ECLAC - Miscellaneous project accounts (LAC)",
+      "amount_usd": -5600
+    },
+    {
+      "label": "(To)/From ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
+      "amount_usd": 5600
+    },
+    {
+      "label": "(To)/From Local Technical Co-operation Trust Funds (ECE)",
+      "amount_usd": 344
+    },
+    {
       "label": "(To)/From Trust Fund for Department of Economic Social Affairs Capacity Development Programme",
       "amount_usd": 9065000
     },
@@ -95734,16 +93100,16 @@
       "amount_usd": 0
     },
     {
+      "label": "(To)/From Trust Fund for Global and Regional Disarmament Activities (DGA)",
+      "amount_usd": 781119
+    },
+    {
       "label": "(To)/From Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs (JPO)",
       "amount_usd": -9065000
     },
     {
       "label": "(To)/From Trust Fund for Partnerships (QGB)",
-      "amount_usd": 124834
-    },
-    {
-      "label": "(To)/From Trust Fund for Partnerships (QGB) (To)/From Trust Fund for Statistical Development",
-      "amount_usd": -340000
+      "amount_usd": -215166
     },
     {
       "label": "(To)/From Trust Fund for Peacekeeping Support",
@@ -95751,19 +93117,55 @@
     },
     {
       "label": "(To)/From Trust Fund for Peacekeeping Support Activities (CPK)",
-      "amount_usd": 350000
+      "amount_usd": 2371891
     },
     {
       "label": "(To)/From Trust Fund for Preventive Action (PYA)",
       "amount_usd": -226972
     },
     {
+      "label": "(To)/From Trust Fund for Special Projects of the Secretary-General (LJA)",
+      "amount_usd": -150000
+    },
+    {
+      "label": "(To)/From Trust Fund for Statistical Development and Capacity Building (GBA)",
+      "amount_usd": -30000
+    },
+    {
+      "label": "(To)/From Trust Fund for the Annual Ministerial Review (AMR)",
+      "amount_usd": 70000
+    },
+    {
+      "label": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF)",
+      "amount_usd": 30000
+    },
+    {
+      "label": "(To)/From Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF) (AMR)",
+      "amount_usd": 25350
+    },
+    {
+      "label": "(To)/From Trust Fund for the Financing of the Implementation of the Convention on Long-Range Transboundary Air Pollution (LRA)",
+      "amount_usd": -344
+    },
+    {
       "label": "(To)/From Trust Fund for the International Tribunal the Prosecution of Persons Responsible for Genocide and Other Serious Violations of International Humanitarian Law Committed in the Territory of Rwanda (GNA)",
       "amount_usd": 130704
     },
     {
+      "label": "(To)/From Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
+      "amount_usd": 1015000
+    },
+    {
       "label": "(To)/From Trust Fund for the Support to the Activities the Centre for Human Rights (HCA)",
       "amount_usd": 3129933
+    },
+    {
+      "label": "(To)/From Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
+      "amount_usd": -60063
+    },
+    {
+      "label": "(To)/From Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
+      "amount_usd": -721056
     },
     {
       "label": "(To)/From Trust Fund in Support of Activities Undertaken by the Office of the High Representative the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS) (LLS)",
@@ -95775,23 +93177,43 @@
     },
     {
       "label": "(To)/From Trust Fund in Support of Political Affairs (SZA)",
-      "amount_usd": -209251
+      "amount_usd": -1078780
+    },
+    {
+      "label": "(To)/From Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
+      "amount_usd": -250000
     },
     {
       "label": "(To)/From Trust Fund in Support of the African-led International Support Mission in the Central African Republic (MISCA) (MIS)",
       "amount_usd": 49847
     },
     {
+      "label": "(To)/From Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
+      "amount_usd": -855774
+    },
+    {
       "label": "(To)/From Trust Fund in Support of the International Impartial and Independent Mechanism (SIM)",
       "amount_usd": -2902961
+    },
+    {
+      "label": "(To)/From Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
+      "amount_usd": -100000
+    },
+    {
+      "label": "(To)/From Trust Fund to Support Management and Reform Activities (COC)",
+      "amount_usd": -246588
     },
     {
       "label": "(To)/From Trust Fund to Support the Activities of the International Residual Mechanism for Criminal Tribunals (RMB)",
       "amount_usd": -130704
     },
     {
-      "label": "(To)/From Trust Fund to Support the work of the level Political Forum on Sustainable Development (WKA)",
-      "amount_usd": 30099
+      "label": "(To)/From Trust Fund to Support the work of the High-level Political Forum on Sustainable Development (WKA)",
+      "amount_usd": 34749
+    },
+    {
+      "label": "(To)/From Trust Funds converted from IMIS to be closed (CLO)",
+      "amount_usd": 209251
     },
     {
       "label": "(To)/From Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights (AHA)",

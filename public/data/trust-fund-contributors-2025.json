@@ -42032,7 +42032,7 @@
           "type": "other_transfer_allocation_contributions",
           "group": "inter_organizational",
           "label": "Inter-organizational arrangements",
-          "amount_usd": 19093187,
+          "amount_usd": 19237306,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
@@ -42091,6 +42091,36 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 343949,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "DBA — Inter-agency contributions and transfers",
+              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 36,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 79587,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "DFA — Inter-agency contributions and transfers",
+              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.10.1 — Inter-agency contributions and transfers",
+              "pdfPage": 39,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 64532,
                 "currency": "USD"
               }
             },
@@ -42346,44 +42376,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 120213,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 144119,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DBA — Internal transfers",
-              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.9.1 — Internal transfers",
-              "pdfPage": 36,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 79587,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DFA — Internal transfers",
-              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.10.1 — Internal transfers",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 64532,
                 "currency": "USD"
               }
             }
@@ -43198,18 +43190,18 @@
           "mapping_status": "mapped",
           "flows": [
             {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
               "amount_usd": 79587,
               "supportingSources": [
                 {
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
                   "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "DBA — Internal transfers",
+                  "label": "DBA — Inter-agency contributions and transfers",
                   "rowLabel": "From/(To) United Nations Development Programme - UNDP",
                   "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.9.1 — Internal transfers",
+                  "tableTitle": "Schedule 1.9.1 — Inter-agency contributions and transfers",
                   "pdfPage": 36,
                   "pdfPageScope": "row",
                   "pageStatus": "extracted_pdf_row",
@@ -43226,10 +43218,10 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DBA — Internal transfers",
+              "label": "DBA — Inter-agency contributions and transfers",
               "rowLabel": "From/(To) United Nations Development Programme - UNDP",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 1.9.1 — Internal transfers",
+              "tableTitle": "Schedule 1.9.1 — Inter-agency contributions and transfers",
               "pdfPage": 36,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
@@ -43249,18 +43241,18 @@
           "mapping_status": "mapped",
           "flows": [
             {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
               "amount_usd": 64532,
               "supportingSources": [
                 {
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
                   "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "DFA — Internal transfers",
+                  "label": "DFA — Inter-agency contributions and transfers",
                   "rowLabel": "From/(To) United Nations Development Programme - UNDP",
                   "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.10.1 — Internal transfers",
+                  "tableTitle": "Schedule 1.10.1 — Inter-agency contributions and transfers",
                   "pdfPage": 39,
                   "pdfPageScope": "row",
                   "pageStatus": "extracted_pdf_row",
@@ -43277,10 +43269,10 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DFA — Internal transfers",
+              "label": "DFA — Inter-agency contributions and transfers",
               "rowLabel": "From/(To) United Nations Development Programme - UNDP",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 1.10.1 — Internal transfers",
+              "tableTitle": "Schedule 1.10.1 — Inter-agency contributions and transfers",
               "pdfPage": 39,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
@@ -70663,6 +70655,368 @@
       ]
     },
     {
+      "name": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 2500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 352,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2500,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 1484390,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ANC — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.1.1 — Internal transfers",
+              "pdfPage": 14,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 170600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "CAF — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.2.1 — Internal transfers",
+              "pdfPage": 17,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 884704,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "RSS — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.48.1 — Internal transfers",
+              "pdfPage": 133,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 107000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "SOP — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.33.1 — Internal transfers",
+              "pdfPage": 95,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 322086,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 1486890,
+      "positive_amount_usd": 1486890,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR",
+        "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+        "Office of United Nations High Commissioner for Human Rights - OHCHR"
+      ],
+      "destinations": [
+        {
+          "fund_code": "CAF",
+          "fund_name": "Trust Fund in Support of Peacebuilding Efforts in the Central African Republic",
+          "entity_code": "MINUSCA",
+          "entity_name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
+          "entity_id": "trust-fund-entity:MINUSCA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 884704,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "CAF — Internal transfers",
+                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.2.1 — Internal transfers",
+                  "pdfPage": 17,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 884704,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 884704,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "CAF — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.2.1 — Internal transfers",
+              "pdfPage": 17,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 884704,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SOP",
+          "fund_name": "Trust Fund for Peacebuilding in Somalia",
+          "entity_code": "UNSOM",
+          "entity_name": "United Nations Assistance Mission in Somalia",
+          "entity_id": "trust-fund-entity:UNSOM",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 322086,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "SOP — Internal transfers",
+                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.33.1 — Internal transfers",
+                  "pdfPage": 95,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 322086,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 322086,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "SOP — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.33.1 — Internal transfers",
+              "pdfPage": 95,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 322086,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ANC",
+          "fund_name": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
+          "entity_code": "UNMAPPED",
+          "entity_name": "Unmapped Trust Funds",
+          "entity_id": "trust-fund-entity:UNMAPPED",
+          "mapping_status": "unresolved",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 170600,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "ANC — Internal transfers",
+                  "rowLabel": "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.1.1 — Internal transfers",
+                  "pdfPage": 14,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 170600,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 170600,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ANC — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.1.1 — Internal transfers",
+              "pdfPage": 14,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 170600,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "RSS",
+          "fund_name": "Trust Fund for the United Nations Mission in South Sudan",
+          "entity_code": "UNMISS",
+          "entity_name": "United Nations Mission in South Sudan",
+          "entity_id": "trust-fund-entity:UNMISS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 107000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "RSS — Internal transfers",
+                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.48.1 — Internal transfers",
+                  "pdfPage": 133,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 107000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 107000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "RSS — Internal transfers",
+              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.48.1 — Internal transfers",
+              "pdfPage": 133,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 107000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESA",
+          "fund_name": "Trust Fund for Economic and Social Information",
+          "entity_code": "DGC",
+          "entity_name": "Department of Global Communications",
+          "entity_id": "trust-fund-entity:DGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 2500,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "ESA — Inter-agency contributions and transfers",
+                  "rowLabel": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 352,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 2500,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 2500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 352,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2500,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Liechtenstein",
       "flows": [
         {
@@ -73567,301 +73921,6 @@
       ]
     },
     {
-      "name": "Office of United Nations High Commissioner for Human Rights - OHCHR",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 2500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 352,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2500,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 1313790,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "CAF — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.2.1 — Internal transfers",
-              "pdfPage": 17,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 884704,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "RSS — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.48.1 — Internal transfers",
-              "pdfPage": 133,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 107000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "SOP — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.33.1 — Internal transfers",
-              "pdfPage": 95,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 322086,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 1316290,
-      "positive_amount_usd": 1316290,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-        "Office of United Nations High Commissioner for Human Rights - OHCHR"
-      ],
-      "destinations": [
-        {
-          "fund_code": "CAF",
-          "fund_name": "Trust Fund in Support of Peacebuilding Efforts in the Central African Republic",
-          "entity_code": "MINUSCA",
-          "entity_name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
-          "entity_id": "trust-fund-entity:MINUSCA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 884704,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "CAF — Internal transfers",
-                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.2.1 — Internal transfers",
-                  "pdfPage": 17,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 884704,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 884704,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "CAF — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.2.1 — Internal transfers",
-              "pdfPage": 17,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 884704,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SOP",
-          "fund_name": "Trust Fund for Peacebuilding in Somalia",
-          "entity_code": "UNSOM",
-          "entity_name": "United Nations Assistance Mission in Somalia",
-          "entity_id": "trust-fund-entity:UNSOM",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 322086,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "SOP — Internal transfers",
-                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.33.1 — Internal transfers",
-                  "pdfPage": 95,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 322086,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 322086,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "SOP — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.33.1 — Internal transfers",
-              "pdfPage": 95,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 322086,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "RSS",
-          "fund_name": "Trust Fund for the United Nations Mission in South Sudan",
-          "entity_code": "UNMISS",
-          "entity_name": "United Nations Mission in South Sudan",
-          "entity_id": "trust-fund-entity:UNMISS",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 107000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "RSS — Internal transfers",
-                  "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.48.1 — Internal transfers",
-                  "pdfPage": 133,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 107000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 107000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "RSS — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.48.1 — Internal transfers",
-              "pdfPage": 133,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 107000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "ESA",
-          "fund_name": "Trust Fund for Economic and Social Information",
-          "entity_code": "DGC",
-          "entity_name": "Department of Global Communications",
-          "entity_id": "trust-fund-entity:DGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 2500,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "ESA — Inter-agency contributions and transfers",
-                  "rowLabel": "Office of United Nations High Commissioner for Human Rights - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 352,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2500,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "Office of United Nations High Commissioner for Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 352,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "United Arab Emirates",
       "flows": [
         {
@@ -75152,6 +75211,425 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 1000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trust Fund for Special Projects of the Secretary-General (LJA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 1104894,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "COC — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.4.1 — Internal transfers",
+              "pdfPage": 366,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 71232,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ESA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Internal transfers",
+              "pdfPage": 352,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -6560,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ESW — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.26.1 — Internal transfers",
+              "pdfPage": 419,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 266637,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "GKA — Internal transfers",
+              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.14.1 — Internal transfers",
+              "pdfPage": 217,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 559572,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LSS — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.12.1 — Internal transfers",
+              "pdfPage": 387,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 47345,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "WVZ — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.38.1 — Internal transfers",
+              "pdfPage": 281,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 166668,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 1104894,
+      "positive_amount_usd": 1111454,
+      "negative_amount_usd": -6560,
+      "reported_names": [
+        "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+        "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "GKA",
+          "fund_name": "Global Compact Trust Fund",
+          "entity_code": "UNGC",
+          "entity_name": "United Nations Global Compact",
+          "entity_id": "trust-fund-entity:UNGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 559572,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "GKA — Internal transfers",
+                  "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.14.1 — Internal transfers",
+                  "pdfPage": 217,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 559572,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 559572,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "GKA — Internal transfers",
+              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.14.1 — Internal transfers",
+              "pdfPage": 217,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 559572,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESW",
+          "fund_name": "Trust Fund in Support of the System-Wide Evaluation",
+          "entity_code": "DMSPC",
+          "entity_name": "Department of Management Strategy, Policy and Compliance",
+          "entity_id": "trust-fund-entity:DMSPC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 266637,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "ESW — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.26.1 — Internal transfers",
+                  "pdfPage": 419,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 266637,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 266637,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ESW — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.26.1 — Internal transfers",
+              "pdfPage": 419,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 266637,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "WVZ",
+          "fund_name": "ESCWA - Technical Cooperation Trust Fund",
+          "entity_code": "ESCWA",
+          "entity_name": "Economic and Social Commission for Western Asia",
+          "entity_id": "trust-fund-entity:ESCWA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 166668,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "WVZ — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.38.1 — Internal transfers",
+                  "pdfPage": 281,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 166668,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 166668,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "WVZ — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.38.1 — Internal transfers",
+              "pdfPage": 281,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 166668,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "COC",
+          "fund_name": "Trust Fund to Support Management and Reform Activities",
+          "entity_code": "EOSG",
+          "entity_name": "Executive Office of the Secretary-General",
+          "entity_id": "trust-fund-entity:EOSG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 71232,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "COC — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.4.1 — Internal transfers",
+                  "pdfPage": 366,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 71232,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 71232,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "COC — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.4.1 — Internal transfers",
+              "pdfPage": 366,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 71232,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LSS",
+          "fund_name": "Trust Fund for UNOG Local Support Services",
+          "entity_code": "UNOG",
+          "entity_name": "United Nations Office at Geneva",
+          "entity_id": "trust-fund-entity:UNOG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 47345,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "LSS — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.12.1 — Internal transfers",
+                  "pdfPage": 387,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 47345,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 47345,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LSS — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.12.1 — Internal transfers",
+              "pdfPage": 387,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 47345,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESA",
+          "fund_name": "Trust Fund for Economic and Social Information",
+          "entity_code": "DGC",
+          "entity_name": "Department of Global Communications",
+          "entity_id": "trust-fund-entity:DGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": -6560,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "ESA — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 5.2.1 — Internal transfers",
+                  "pdfPage": 352,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -6560,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -6560,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "ESA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Internal transfers",
+              "pdfPage": 352,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -6560,
                 "currency": "USD"
               }
             }
@@ -84048,446 +84526,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 20000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 559572,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "GKA — Internal transfers",
-              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.14.1 — Internal transfers",
-              "pdfPage": 217,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 559572,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 559572,
-      "positive_amount_usd": 559572,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "GKA",
-          "fund_name": "Global Compact Trust Fund",
-          "entity_code": "UNGC",
-          "entity_name": "United Nations Global Compact",
-          "entity_id": "trust-fund-entity:UNGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 559572,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "GKA — Internal transfers",
-                  "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.14.1 — Internal transfers",
-                  "pdfPage": 217,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 559572,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 559572,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "GKA — Internal transfers",
-              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.14.1 — Internal transfers",
-              "pdfPage": 217,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 559572,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund for Special Projects of the Secretary-General (LJA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 545322,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "COC — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Internal transfers",
-              "pdfPage": 366,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 71232,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ESA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Internal transfers",
-              "pdfPage": 352,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -6560,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ESW — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.26.1 — Internal transfers",
-              "pdfPage": 419,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 266637,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LSS — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.12.1 — Internal transfers",
-              "pdfPage": 387,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 47345,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "WVZ — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.38.1 — Internal transfers",
-              "pdfPage": 281,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 166668,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 545322,
-      "positive_amount_usd": 551882,
-      "negative_amount_usd": -6560,
-      "reported_names": [
-        "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "ESW",
-          "fund_name": "Trust Fund in Support of the System-Wide Evaluation",
-          "entity_code": "DMSPC",
-          "entity_name": "Department of Management Strategy, Policy and Compliance",
-          "entity_id": "trust-fund-entity:DMSPC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 266637,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "ESW — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.26.1 — Internal transfers",
-                  "pdfPage": 419,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 266637,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 266637,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ESW — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.26.1 — Internal transfers",
-              "pdfPage": 419,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 266637,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "WVZ",
-          "fund_name": "ESCWA - Technical Cooperation Trust Fund",
-          "entity_code": "ESCWA",
-          "entity_name": "Economic and Social Commission for Western Asia",
-          "entity_id": "trust-fund-entity:ESCWA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 166668,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "WVZ — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.38.1 — Internal transfers",
-                  "pdfPage": 281,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 166668,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 166668,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "WVZ — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.38.1 — Internal transfers",
-              "pdfPage": 281,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 166668,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "COC",
-          "fund_name": "Trust Fund to Support Management and Reform Activities",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 71232,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "COC — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.4.1 — Internal transfers",
-                  "pdfPage": 366,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 71232,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 71232,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "COC — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Internal transfers",
-              "pdfPage": 366,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 71232,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LSS",
-          "fund_name": "Trust Fund for UNOG Local Support Services",
-          "entity_code": "UNOG",
-          "entity_name": "United Nations Office at Geneva",
-          "entity_id": "trust-fund-entity:UNOG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 47345,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "LSS — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.12.1 — Internal transfers",
-                  "pdfPage": 387,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 47345,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 47345,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LSS — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.12.1 — Internal transfers",
-              "pdfPage": 387,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 47345,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "ESA",
-          "fund_name": "Trust Fund for Economic and Social Information",
-          "entity_code": "DGC",
-          "entity_name": "Department of Global Communications",
-          "entity_id": "trust-fund-entity:DGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": -6560,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "ESA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 5.2.1 — Internal transfers",
-                  "pdfPage": 352,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -6560,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -6560,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ESA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Internal transfers",
-              "pdfPage": 352,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -6560,
                 "currency": "USD"
               }
             }
@@ -93876,94 +93914,6 @@
       ]
     },
     {
-      "name": "Office of United Nations High Commissioner For Human Rights - OHCHR",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 170600,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ANC — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.1.1 — Internal transfers",
-              "pdfPage": 14,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 170600,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 170600,
-      "positive_amount_usd": 170600,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR"
-      ],
-      "destinations": [
-        {
-          "fund_code": "ANC",
-          "fund_name": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 170600,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "ANC — Internal transfers",
-                  "rowLabel": "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.1.1 — Internal transfers",
-                  "pdfPage": 14,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 170600,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 170600,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "ANC — Internal transfers",
-              "rowLabel": "From/(To) Office of United Nations High Commissioner For Human Rights - OHCHR",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.1.1 — Internal transfers",
-              "pdfPage": 14,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 170600,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Equatorial Guinea",
       "flows": [
         {
@@ -103314,7 +103264,7 @@
       ]
     },
     {
-      "name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of",
+      "name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar) (MYM)",
       "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
@@ -103326,7 +103276,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
               "label": "SZA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of",
+              "rowLabel": "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar) (MYM)",
               "columnHeader": "Total",
               "tableTitle": "Schedule 1.38.1 — Internal transfers",
               "pdfPage": 107,
@@ -103345,7 +103295,7 @@
       "positive_amount_usd": 59886,
       "negative_amount_usd": 0,
       "reported_names": [
-        "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of"
+        "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar) (MYM)"
       ],
       "destinations": [
         {
@@ -103366,7 +103316,7 @@
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
                   "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
                   "label": "SZA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of",
+                  "rowLabel": "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar) (MYM)",
                   "columnHeader": "Total",
                   "tableTitle": "Schedule 1.38.1 — Internal transfers",
                   "pdfPage": 107,
@@ -103386,7 +103336,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
               "label": "SZA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of",
+              "rowLabel": "From/(To) Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar) (MYM)",
               "columnHeader": "Total",
               "tableTitle": "Schedule 1.38.1 — Internal transfers",
               "pdfPage": 107,
