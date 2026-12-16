@@ -139,7 +139,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       `secretariat-overview-${year("secretariatOverview")}.json`,
     ),
     FEATURES.programmeBudget
-      ? readData<BudgetData>(`budget-ppb-${year("budgetPpb")}.json`)
+      ? readData<BudgetData>(`budget-ppb-expenditure-${year("budgetPpb")}.json`)
       : null,
     FEATURES.peacekeepingBudget
       ? readData<BudgetData>(`budget-pko-expenditure-${year("budgetPko")}.json`)

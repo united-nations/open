@@ -115,7 +115,7 @@ class MetricCitationTests(unittest.TestCase):
             })
 
     def test_target_column_citation_not_expenditure(self):
-        value, references = exporter.metric_value_resolver(self.financial, self.view)
+        value, references, _ = exporter.metric_value_resolver(self.financial, self.view)
         for measure, expected, page in [("approved", 200, 4), ("proposed", 300, 5)]:
             self.assertEqual(value(self.node, "regular_budget", measure), expected)
             refs = references(self.node, "regular_budget", measure)
@@ -127,13 +127,13 @@ class MetricCitationTests(unittest.TestCase):
         duplicate = copy.deepcopy(self.financial["observations"][1])
         duplicate["observationId"] = "duplicate"
         self.financial["observations"].append(duplicate)
-        value, references = exporter.metric_value_resolver(self.financial, self.view)
+        value, references, _ = exporter.metric_value_resolver(self.financial, self.view)
         self.assertIsNone(value(self.node, "regular_budget", "approved"))
         self.assertEqual(references(self.node, "regular_budget", "approved"), [])
 
     def test_same_source_row_is_counted_once(self):
         self.node["values"]["regular_budget"]["sourceCitationIds"] *= 2
-        value, references = exporter.metric_value_resolver(self.financial, self.view)
+        value, references, _ = exporter.metric_value_resolver(self.financial, self.view)
         self.assertEqual(value(self.node, "regular_budget", "approved"), 200)
         self.assertEqual(len(references(self.node, "regular_budget", "approved")), 1)
 
@@ -147,7 +147,7 @@ class MetricCitationTests(unittest.TestCase):
         self.financial["citations"].extend([source, target])
         self.financial["observations"].append(observation)
         self.node["values"]["regular_budget"]["sourceCitationIds"].append("expense-second")
-        value, references = exporter.metric_value_resolver(self.financial, self.view)
+        value, references, _ = exporter.metric_value_resolver(self.financial, self.view)
         self.assertEqual(value(self.node, "regular_budget", "approved"), 275)
         refs = references(self.node, "regular_budget", "approved")
         self.assertEqual(len(refs), 2)

@@ -8,14 +8,14 @@
     "year": 2021,
     "fiscalYear": "2021",
     "currency": "USD",
-    "total": 3036435000,
+    "total": 3036585600,
     "metrics": {
       "proposed": {
         "label": "Proposed",
         "yearOffset": 0,
         "description": "Proposed regular-budget resources.",
         "dataYear": 2021,
-        "total": 3036435000,
+        "total": 3036585600,
         "sourceEdition": 2021,
         "sourceDocument": "A/75/6"
       }
@@ -33,8 +33,8 @@
       "regular_budget": "available"
     },
     "partial": false,
-    "scopeLabel": "Proposed regular budget",
-    "scopeWarning": "2021 proposed regular budget from PPB 2021 (A/75/6), published in 2020.",
+    "scopeLabel": "Proposed regular budget, after recosting",
+    "scopeWarning": "2021 proposed regular budget from PPB 2021 (A/75/6), published in 2020, after recosting.",
     "hierarchyProjection": "USD whole/Part/section hierarchy with RB, OA and XB side by side, followed by a stable budget-unit tier. Printed entities remain entities; section-wide, programme, special-purpose and unitemized scopes use explicit neutral wrappers. Deeper rows preserve each selected source schedule instead of claiming one universal entity/component/subprogramme order. Independently printed parents remain authoritative; a source-control difference is retained only as normalized reconciliation metadata, never as treemap expenditure. Selected lower outline: 180 source tables, 928 printed observations and 463 materialized lower nodes; 139 parallel tables and 2 other-currency tables remain outside additive arithmetic.",
     "entityDimension": {
       "entities": 67,
@@ -76,12 +76,53 @@
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
+      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "dataVerification": "partial",
+      "releaseIntegrity": "pass",
+      "verification": {
+        "verdict": "fail",
+        "artifactKind": "unverified_snapshot",
+        "verificationRunId": "financial-unverified-snapshot:2021:50ea8e805ab06b5f",
+        "producerGitHead": "ef2d9ab18eca7e2115b662d767c9fd15a3fb7eba",
+        "reviewedException": "Every edition of financial-data-v1.8 is an unverified snapshot (verdict fail). It stays the published input until its successor release replaces it."
+      }
     },
-    "sourceNote": "2021 proposed regular budget from PPB 2021 (A/75/6), published in 2020.",
+    "sourceNote": "2021 proposed regular budget from PPB 2021 (A/75/6), published in 2020, after recosting.",
     "sourceEdition": 2021,
     "sourcePublicationYear": 2020,
-    "sourceDocument": "A/75/6"
+    "sourceDocument": "A/75/6",
+    "basis": {
+      "recosting": "estimate_after_recosting",
+      "label": "Proposed, after recosting",
+      "rowsOnOtherBasisOnly": [
+        "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0012|r5|regular_budget",
+        "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0020|r5|regular_budget",
+        "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0032|r5|regular_budget"
+      ]
+    },
+    "prunedNodes": [
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~extrabudgetary-lower-level-breakdown-not-published",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
+        "label": "Extrabudgetary lower-level breakdown not published"
+      },
+      {
+        "id": "section-8~office-of-legal-affairs~programme-of-work~lower-level-funding-breakdown-not-published",
+        "parentId": "section-8~office-of-legal-affairs~programme-of-work",
+        "label": "Lower-level funding breakdown not published"
+      },
+      {
+        "id": "section-10~section-wide-allocations~programme-support",
+        "parentId": "section-10~section-wide-allocations",
+        "label": "Programme support"
+      },
+      {
+        "id": "section-25~section-wide-allocations~programme-support",
+        "parentId": "section-25~section-wide-allocations",
+        "label": "Programme support"
+      }
+    ]
   },
   "nodes": [
     {
@@ -91,948 +132,47 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 3036435000,
-      "basis": "derived_available_funding_sum",
+      "amount": 3036585600,
+      "basis": "printed",
       "values": {
-        "regular_budget": 3036435000
+        "regular_budget": 3036585600
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 3036435000
+          "regular_budget": 3036585600
         }
+      },
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "metricAmounts": {
+        "proposed": 3036585600
       },
       "metricSources": {
         "proposed": {
           "regular_budget": [
             {
-              "symbol": "A/75/6 (Sect. 1)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=4",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0002|r0017|c0010",
-              "pdfPage": 4,
+              "symbol": "A/75/6 (INTRODUCTION)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28INTRODUCTION%29&l=en&t=pdf#page=66",
+              "sourceCellId": "ppb2021:A_75_6 (INTRODUCTION)|word/document.xml|t0024|r0018|c0010",
+              "pdfPage": 66,
               "pageStatus": "located",
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
+              "pageLocatedBy": "reviewed_final_pdf_row",
               "rowLabel": "Total",
               "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
+              "tableTitle": "Schedule 3 \u2013 Summary of regular budget estimates for 2021, by object of expenditure",
+              "label": "Regular budget",
               "operand": {
-                "amount": 80123200,
+                "amount": 3036585600,
                 "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=28",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0018|r0016|c0010",
-              "pdfPage": 28,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 6571200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 11)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2011%29&l=en&t=pdf#page=28",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 11)|word/document.xml|t0017|r0015|c0010",
-              "pdfPage": 28,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 11.9 Financial resources",
-              "operand": {
-                "amount": 8220000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 12)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2012%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 12)|word/document.xml|t0027|r0015|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 12.16 Financial resources",
-              "operand": {
-                "amount": 69634400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 13)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=14",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 13)|word/document.xml|t0007|r0004|c0010",
-              "pdfPage": 14,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 18993800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 14)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2014%29&l=en&t=pdf#page=53",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 14)|word/document.xml|t0036|r0015|c0010",
-              "pdfPage": 53,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 14.13 Financial resources",
-              "operand": {
-                "amount": 24719000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 15)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2015%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 15)|word/document.xml|t0031|r0015|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 13248300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 16)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2016%29&l=en&t=pdf#page=87",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 16)|word/document.xml|t0080|r0015|c0010",
-              "pdfPage": 87,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources by object of expenditure",
-              "operand": {
-                "amount": 21410700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 17)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2017%29&l=en&t=pdf#page=19",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 17)|word/document.xml|t0012|r0013|c0010",
-              "pdfPage": 19,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 17.5 Financial resources",
-              "operand": {
-                "amount": 10031700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=101",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 18)|word/document.xml|t0077|r0015|c0010",
-              "pdfPage": 101,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 82303400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=131",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 18)|word/document.xml|t0103|r0011|c0010",
-              "pdfPage": 131,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 1055500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 19)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2019%29&l=en&t=pdf#page=93",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 19)|word/document.xml|t0080|r0015|c0010",
-              "pdfPage": 93,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 54992700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 2)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%202%29&l=en&t=pdf#page=77",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 2)|word/document.xml|t0061|r0015|c0010",
-              "pdfPage": 77,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 329801000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 20)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2020%29&l=en&t=pdf#page=67",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 20)|word/document.xml|t0045|r0014|c0010",
-              "pdfPage": 67,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 34033300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 21)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2021%29&l=en&t=pdf#page=92",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 21)|word/document.xml|t0073|r0015|c0010",
-              "pdfPage": 92,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 58035400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=57",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 22)|word/document.xml|t0052|r0016|c0010",
-              "pdfPage": 57,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 37637400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 23)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2023%29&l=en&t=pdf#page=7",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 23)|word/document.xml|t0002|r0006|c0010",
-              "pdfPage": 7,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 36296500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 24)|word/document.xml|t0032|r0016|c0010",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources by object of expenditure",
-              "operand": {
-                "amount": 102395600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=77",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 24)|word/document.xml|t0051|r0009|c0010",
-              "pdfPage": 77,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Committee on Missing Persons in Cyprus: evolution of financial resources",
-              "operand": {
-                "amount": 557100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=16",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0006|r0005|c0010",
-              "pdfPage": 16,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources by object of expenditure",
-              "operand": {
-                "amount": 40394200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=28",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 26)|word/document.xml|t0009|r0005|c0010",
-              "pdfPage": 28,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 32723800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 27)|word/document.xml|t0023|r0015|c0010",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 27.12 Financial resources",
-              "operand": {
-                "amount": 16227800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 28)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2028%29&l=en&t=pdf#page=23",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 28)|word/document.xml|t0009|r0015|c0010",
-              "pdfPage": 23,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 99363900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 29A)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029A%29&l=en&t=pdf#page=54",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 29A)|word/document.xml|t0042|r0013|c0010",
-              "pdfPage": 54,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 29A.30 Financial resources",
-              "operand": {
-                "amount": 55888800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 29B)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029B%29&l=en&t=pdf#page=43",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 29B)|word/document.xml|t0025|r0015|c0010",
-              "pdfPage": 43,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources by main object of expenditure",
-              "operand": {
-                "amount": 88147800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 29C)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029C%29&l=en&t=pdf#page=24",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 29C)|word/document.xml|t0016|r0009|c0010",
-              "pdfPage": 24,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, 1",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 53107900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 29E)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029E%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 29E)|word/document.xml|t0018|r0016|c0010",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 72142700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 29F)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029F%29&l=en&t=pdf#page=20",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 29F)|word/document.xml|t0015|r0015|c0010",
-              "pdfPage": 20,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 29F.9 Financial resources",
-              "operand": {
-                "amount": 18415400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=21",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 29G)|word/document.xml|t0014|r0013|c0010",
-              "pdfPage": 21,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 29G.8 Financial resources by object of expenditure",
-              "operand": {
-                "amount": 17459200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)/Add.1",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0031|c0004",
-              "pdfPage": 32,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grand total",
-              "columnHeader": "2021 \u203a Total requirements \u203a (3)",
-              "tableTitle": "Table 7 \u2013 Summary of requirements by major component",
-              "operand": {
-                "amount": 706772600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0039|r0016|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 47607300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=80",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0064|r0012|c0010",
-              "pdfPage": 80,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 9669900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=92",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0072|r0012|c0010",
-              "pdfPage": 92,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 2972600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=106",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0085|r0009|c0010",
-              "pdfPage": 106,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 1106400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=122",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0099|r0011|c0010",
-              "pdfPage": 122,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 3.67 Financial resources",
-              "operand": {
-                "amount": 1648900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 30)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2030%29&l=en&t=pdf#page=23",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 30)|word/document.xml|t0012|r0014|c0010",
-              "pdfPage": 23,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 30.6 Financial resources",
-              "operand": {
-                "amount": 21311400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=13",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0012|r0005|c0008",
-              "pdfPage": 13,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.9 Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 3288600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=24",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0020|r0005|c0008",
-              "pdfPage": 24,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 2009000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0032|r0005|c0008",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.26 Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 938700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 32)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2032%29&l=en&t=pdf#page=2",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 32)|word/document.xml|t0002|r0009|c0010",
-              "pdfPage": 2,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 79610300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 33)|word/document.xml|t0002|r0037|c0010",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 33.1 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 19849200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2034%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 34)|word/document.xml|t0019|r0010|c0010",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, 1",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 127162600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 35)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2035%29&l=en&t=pdf#page=10",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 35)|word/document.xml|t0002|r0003|c0010",
-              "pdfPage": 10,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Development Account",
-              "columnHeader": "2021 estimate after recosting",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 14199400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 36)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2036%29&l=en&t=pdf#page=2",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 36)|word/document.xml|t0001|r0003|c0010",
-              "pdfPage": 2,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources",
-              "operand": {
-                "amount": 271783800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 4)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%204%29&l=en&t=pdf#page=42",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 4)|word/document.xml|t0027|r0015|c0010",
-              "pdfPage": 42,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 4.18 Financial resources",
-              "operand": {
-                "amount": 12756000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%205%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 5)|word/document.xml|t0023|r0013|c0010",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 5.17 Financial resources by object of expenditure",
-              "operand": {
-                "amount": 6030400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%205%29&l=en&t=pdf#page=50",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 5)|word/document.xml|t0045|r0012|c0010",
-              "pdfPage": 50,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 5.34 Financial resources by object of expenditures",
-              "operand": {
-                "amount": 36501000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%205%29&l=en&t=pdf#page=59",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 5)|word/document.xml|t0053|r0012|c0010",
-              "pdfPage": 59,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 5.41 Financial resources by object of expenditures",
-              "operand": {
-                "amount": 11095400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 6)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%206%29&l=en&t=pdf#page=12",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 6)|word/document.xml|t0005|r0014|c0010",
-              "pdfPage": 12,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 6.2 Financial resources",
-              "operand": {
-                "amount": 4252000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 7)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%207%29&l=en&t=pdf#page=11",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 7)|word/document.xml|t0004|r0015|c0010",
-              "pdfPage": 11,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 7.3 Financial resources",
-              "operand": {
-                "amount": 29375600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0037|r0017|c0010",
-              "pdfPage": 47,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 26709300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=74",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0064|r0012|c0010",
-              "pdfPage": 74,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Table 8.43 \u2013 Financial resources",
-              "operand": {
-                "amount": 12527300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=88",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0071|r0015|c0010",
-              "pdfPage": 88,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 17315100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 9)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%209%29&l=en&t=pdf#page=77",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 9)|word/document.xml|t0052|r0015|c0010",
-              "pdfPage": 77,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "Financial resources",
-              "operand": {
-                "amount": 86010500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              }
             }
           ]
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
-      "metricAmounts": {
-        "proposed": 3036435000
-      },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 3036435000,
+          "childAmount": 3036585600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -2988,7 +2128,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service",
+      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3051,8 +2191,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service~programme-of-work",
-      "parentId": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service",
+      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1~programme-of-work",
+      "parentId": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3303,7 +2443,7 @@
       }
     },
     {
-      "id": "section-1~general-assembly~travel-of-representatives-of-member-states-that-are-least-de",
+      "id": "section-1~general-assembly~travel-of-representatives-of-member-states-that-are-d3d0e1e",
       "parentId": "section-1~general-assembly",
       "tier": "detail",
       "kind": "allocation",
@@ -3395,7 +2535,7 @@
       }
     },
     {
-      "id": "section-1~general-assembly~department-for-general-assembly-and-conference-management-ba",
+      "id": "section-1~general-assembly~department-for-general-assembly-and-conference-manag-f695bcc",
       "parentId": "section-1~general-assembly",
       "tier": "detail",
       "kind": "allocation",
@@ -3441,7 +2581,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-gene",
+      "id": "section-1~office-of-the-director-general-united-nations-office-116f9b3",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3504,8 +2644,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-gene~executive-direction-and-management",
-      "parentId": "section-1~office-of-the-director-general-united-nations-office-at-gene",
+      "id": "section-1~office-of-the-director-general-united-nations-office-116f9b3~executive-direction-and-management",
+      "parentId": "section-1~office-of-the-director-general-united-nations-office-116f9b3",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3550,7 +2690,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-nair",
+      "id": "section-1~office-of-the-director-general-united-nations-office-6298116",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3613,8 +2753,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-nair~executive-direction-and-management",
-      "parentId": "section-1~office-of-the-director-general-united-nations-office-at-nair",
+      "id": "section-1~office-of-the-director-general-united-nations-office-6298116~executive-direction-and-management",
+      "parentId": "section-1~office-of-the-director-general-united-nations-office-6298116",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3659,7 +2799,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3722,8 +2862,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3768,7 +2908,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-2",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-cae220e",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3831,8 +2971,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-2~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera-2",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-cae220e~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-cae220e",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3877,7 +3017,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-3",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3940,8 +3080,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-3~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera-3",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4095,7 +3235,7 @@
       }
     },
     {
-      "id": "section-1~united-nations-joint-staff-pension-board-including-united-na",
+      "id": "section-1~united-nations-joint-staff-pension-board-including-u-35bdc0c",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4158,8 +3298,8 @@
       }
     },
     {
-      "id": "section-1~united-nations-joint-staff-pension-board-including-united-na~policymaking-organs",
-      "parentId": "section-1~united-nations-joint-staff-pension-board-including-united-na",
+      "id": "section-1~united-nations-joint-staff-pension-board-including-u-35bdc0c~policymaking-organs",
+      "parentId": "section-1~united-nations-joint-staff-pension-board-including-u-35bdc0c",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4204,7 +3344,7 @@
       }
     },
     {
-      "id": "section-1~advisory-committee-on-administrative-and-budgetary-questions",
+      "id": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4267,8 +3407,8 @@
       }
     },
     {
-      "id": "section-1~advisory-committee-on-administrative-and-budgetary-questions~policymaking-organs",
-      "parentId": "section-1~advisory-committee-on-administrative-and-budgetary-questions",
+      "id": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf~policymaking-organs",
+      "parentId": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4478,7 +3618,7 @@
       }
     },
     {
-      "id": "section-1~investigation-into-the-conditions-and-circumstances-resultin",
+      "id": "section-1~investigation-into-the-conditions-and-circumstances-ecdd56d",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4533,7 +3673,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-vien",
+      "id": "section-1~office-of-the-director-general-united-nations-office-34e2b77",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -6603,7 +5743,7 @@
       "values": {
         "regular_budget": 43247300
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 43247300
@@ -6640,8 +5780,8 @@
         "regular_budget": {
           "childAmount": 43247300,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -6922,7 +6062,7 @@
       }
     },
     {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~cooperation-between-the-united-nations-and-the-league-of-ara",
+      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~cooperation-between-the-united-nations-and-the-leagu-8c0a32f",
       "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -6965,171 +6105,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 298800
-      }
-    },
-    {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~extrabudgetary-lower-level-breakdown-not-published",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Extrabudgetary lower-level breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0013|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 43247300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0006|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Prevention, management and resolution of conflicts",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -24651800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0007|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Electoral assistance",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3918900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0008|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Security Council affairs",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -7123600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0009|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Decolonization",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -845100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0010|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Question of Palestine",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2760000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0011|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Peacebuilding Support Office",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3649100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0012|c0010",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "7. Cooperation between the United Nations and the League of Arab States",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -298800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -7288,7 +6263,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-register-of-damage-caused-by-the-construction",
+      "id": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "entity",
@@ -7351,8 +6326,8 @@
       }
     },
     {
-      "id": "section-3~united-nations-register-of-damage-caused-by-the-construction~programme-of-work",
-      "parentId": "section-3~united-nations-register-of-damage-caused-by-the-construction",
+      "id": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e~programme-of-work",
+      "parentId": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -7397,7 +6372,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-united-nations-special-coordinator-for-the-mid",
+      "id": "section-3~office-of-the-united-nations-special-coordinator-for-784a619",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "entity",
@@ -7460,8 +6435,8 @@
       }
     },
     {
-      "id": "section-3~office-of-the-united-nations-special-coordinator-for-the-mid~programme-of-work",
-      "parentId": "section-3~office-of-the-united-nations-special-coordinator-for-the-mid",
+      "id": "section-3~office-of-the-united-nations-special-coordinator-for-784a619~programme-of-work",
+      "parentId": "section-3~office-of-the-united-nations-special-coordinator-for-784a619",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -7506,7 +6481,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-adviser-to-the-secretary-general-on-cy",
+      "id": "section-3~office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -7561,7 +6536,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-adviser-to-the-secretary-general-on-th",
+      "id": "section-3~office-of-the-special-adviser-to-the-secretary-gener-e7ded5a",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -7671,7 +6646,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-for-the",
+      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-7e119f0",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -7726,7 +6701,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-representative-to-the-geneva-international-di",
+      "id": "section-3~united-nations-representative-to-the-geneva-internat-b0afa9e",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -7781,7 +6756,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-for-syr",
+      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-1157dcc",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -7836,7 +6811,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-for-the-2",
+      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-475081a",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -7891,7 +6866,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-for-the-3",
+      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-be887c8",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -7946,7 +6921,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-for-yem",
+      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-04b1cc7",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8001,7 +6976,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-for-bur",
+      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8056,7 +7031,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-on-myan",
+      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-a9c3d31",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8221,7 +7196,7 @@
       }
     },
     {
-      "id": "section-3~panel-of-experts-on-the-democratic-people-s-republic-of-kore",
+      "id": "section-3~panel-of-experts-on-the-democratic-people-s-republic-5f2e61c",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8496,7 +7471,7 @@
       }
     },
     {
-      "id": "section-3~analytical-support-and-sanctions-monitoring-team-pursuant-to",
+      "id": "section-3~analytical-support-and-sanctions-monitoring-team-pur-30e89a9",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8551,7 +7526,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-ombudsperson-established-pursuant-to-security-",
+      "id": "section-3~office-of-the-ombudsperson-established-pursuant-to-s-7a22730",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8771,7 +7746,7 @@
       }
     },
     {
-      "id": "section-3~support-to-the-security-council-committee-established-pursua",
+      "id": "section-3~support-to-the-security-council-committee-establishe-9dea129",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8881,7 +7856,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-investigative-team-to-promote-accountability-",
+      "id": "section-3~united-nations-investigative-team-to-promote-account-2bd5355",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -8991,7 +7966,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-integrated-peacebuilding-office-in-guinea-bis",
+      "id": "section-3~united-nations-integrated-peacebuilding-office-in-gu-be21bbb",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -9101,7 +8076,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-regional-centre-for-preventive-diplomacy-for-",
+      "id": "section-3~united-nations-regional-centre-for-preventive-diplom-f5aab34",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -9156,7 +8131,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-support-for-the-cameroon-nigeria-mixed-commis",
+      "id": "section-3~united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
@@ -10567,7 +9542,7 @@
       }
     },
     {
-      "id": "section-4~section-wide-allocations~programme-of-work~multilateral-negotiations-and-deliberations-on-disarmament-a",
+      "id": "section-4~section-wide-allocations~programme-of-work~multilateral-negotiations-and-deliberations-on-disar-f4349e3",
       "parentId": "section-4~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -11284,7 +10259,7 @@
       "values": {
         "regular_budget": 22799800
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 22799800
@@ -11321,13 +10296,13 @@
         "regular_budget": {
           "childAmount": 22799800,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-system-as-",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-sy-3fa8d45",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -11373,7 +10348,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-organs-and",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-or-16c446c",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -11419,7 +10394,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-international-la",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-internat-2c14736",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -11511,7 +10486,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-harmonization-modernization-and-unification-of-t",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-harmonization-modernization-and-unificat-6eda4c9",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -11600,154 +10575,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 3478400
-      }
-    },
-    {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~lower-level-funding-breakdown-not-published",
-      "parentId": "section-8~office-of-legal-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Lower-level funding breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0012|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 22799800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0006|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "1. Provision of legal services to the United Nations system as a whole",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1991200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0007|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "2. General legal services provided to United Nations organs and programmes",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3798800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0008|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "3. Progressive development and codification of international law",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4577200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0009|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Law of the sea and ocean affairs",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -5730300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0010|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Progressive harmonization, modernization and unification of the law of international trade",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3223900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0011|c0010",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Custody, registration and publication of treaties",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3478400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -11889,7 +10716,7 @@
       }
     },
     {
-      "id": "section-8~international-impartial-and-independent-mechanism-to-assist-",
+      "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",
       "parentId": "section-8",
       "tier": "budget_unit",
       "kind": "entity",
@@ -11952,8 +10779,8 @@
       }
     },
     {
-      "id": "section-8~international-impartial-and-independent-mechanism-to-assist-~programme-of-work",
-      "parentId": "section-8~international-impartial-and-independent-mechanism-to-assist-",
+      "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815~programme-of-work",
+      "parentId": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -12864,7 +11691,7 @@
       }
     },
     {
-      "id": "section-9~section-wide-allocations~programme-of-work~intergovernmental-support-and-coordination-for-sustainable-d",
+      "id": "section-9~section-wide-allocations~programme-of-work~intergovernmental-support-and-coordination-for-susta-66ac156",
       "parentId": "section-9~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -13398,7 +12225,7 @@
       "values": {
         "regular_budget": 6571200
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 6571200
@@ -13461,8 +12288,8 @@
         "regular_budget": {
           "childAmount": 6571200,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -13702,103 +12529,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 748400
-      }
-    },
-    {
-      "id": "section-10~section-wide-allocations~programme-support",
-      "parentId": "section-10~section-wide-allocations",
-      "tier": "detail",
-      "kind": "component",
-      "code": "C",
-      "label": "Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0003|c0010",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 1479100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0008|c0010",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 5092100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0003|c0010",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1479100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0008|c0010",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -5092100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -14050,7 +12780,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~coordination-of-global-advocacy-of-and-support-for-the-new-p",
+      "id": "section-11~section-wide-allocations~programme-of-work~coordination-of-global-advocacy-of-and-support-for-t-3d36ab1",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -14096,7 +12826,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~regional-coordination-of-and-support-for-the-new-partnership",
+      "id": "section-11~section-wide-allocations~programme-of-work~regional-coordination-of-and-support-for-the-new-par-78a270e",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -14142,7 +12872,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-support-of-th",
+      "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-suppo-4dc882d",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -16618,7 +15348,7 @@
       }
     },
     {
-      "id": "section-15~section-wide-allocations~2021-programmatic-structure~reduced-spatial-inequality-and-poverty-in-communities-across",
+      "id": "section-15~section-wide-allocations~2021-programmatic-structure~reduced-spatial-inequality-and-poverty-in-communitie-ce8b915",
       "parentId": "section-15~section-wide-allocations~2021-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -17217,7 +15947,7 @@
       }
     },
     {
-      "id": "section-16~section-wide-allocations~programme-of-work~a-comprehensive-and-balanced-approach-to-counter-the-world-d",
+      "id": "section-16~section-wide-allocations~programme-of-work~a-comprehensive-and-balanced-approach-to-counter-the-f6cf4a9",
       "parentId": "section-16~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -17539,7 +16269,7 @@
       }
     },
     {
-      "id": "section-16~section-wide-allocations~programme-of-work~provision-of-secretariat-services-and-substantive-support-to",
+      "id": "section-16~section-wide-allocations~programme-of-work~provision-of-secretariat-services-and-substantive-su-dc88cfd",
       "parentId": "section-16~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -17954,7 +16684,7 @@
       }
     },
     {
-      "id": "section-17~section-wide-allocations~programme-of-work~intergovernmental-support-coordination-and-strategic-partner",
+      "id": "section-17~section-wide-allocations~programme-of-work~intergovernmental-support-coordination-and-strategic-ff56a35",
       "parentId": "section-17~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -19368,7 +18098,7 @@
       }
     },
     {
-      "id": "section-19~section-wide-allocations~programme-of-work~macroeconomic-policy-poverty-reduction-and-financing-for-dev",
+      "id": "section-19~section-wide-allocations~programme-of-work~macroeconomic-policy-poverty-reduction-and-financing-7af8911",
       "parentId": "section-19~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -19552,7 +18282,7 @@
       }
     },
     {
-      "id": "section-19~section-wide-allocations~programme-of-work~information-and-communications-technology-and-disaster-risk-",
+      "id": "section-19~section-wide-allocations~programme-of-work~information-and-communications-technology-and-disast-6fef528",
       "parentId": "section-19~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21285,7 +20015,7 @@
       }
     },
     {
-      "id": "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-central-america-cuba-the-dominican",
+      "id": "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-central-america-cuba-the-d-49ba8ef",
       "parentId": "section-21~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21377,7 +20107,7 @@
       }
     },
     {
-      "id": "section-21~section-wide-allocations~programme-of-work~support-for-regional-and-subregional-integration-and-coopera",
+      "id": "section-21~section-wide-allocations~programme-of-work~support-for-regional-and-subregional-integration-and-1e40080",
       "parentId": "section-21~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -22319,7 +21049,7 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~2021-programmatic-structure~climate-change-and-natural-resource-sustainability-formerly-",
+      "id": "section-22~section-wide-allocations~2021-programmatic-structure~climate-change-and-natural-resource-sustainability-f-e632aef",
       "parentId": "section-22~section-wide-allocations~2021-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -22411,7 +21141,7 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~2021-programmatic-structure~shared-economic-prosperity-formerly-subprogramme-3-economic-",
+      "id": "section-22~section-wide-allocations~2021-programmatic-structure~shared-economic-prosperity-formerly-subprogramme-3-e-14c9342",
       "parentId": "section-22~section-wide-allocations~2021-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -22549,7 +21279,7 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~2021-programmatic-structure~governance-and-conflict-prevention-formerly-subprogramme-7-c",
+      "id": "section-22~section-wide-allocations~2021-programmatic-structure~governance-and-conflict-prevention-formerly-subprogr-f78d4c8",
       "parentId": "section-22~section-wide-allocations~2021-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23220,7 +21950,7 @@
       }
     },
     {
-      "id": "section-24~office-of-the-high-commissioner-for-human-rights~programme-of-work~human-rights-mainstreaming-right-to-development-and-research",
+      "id": "section-24~office-of-the-high-commissioner-for-human-rights~programme-of-work~human-rights-mainstreaming-right-to-development-and-f282204",
       "parentId": "section-24~office-of-the-high-commissioner-for-human-rights~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23312,7 +22042,7 @@
       }
     },
     {
-      "id": "section-24~office-of-the-high-commissioner-for-human-rights~programme-of-work~supporting-the-human-rights-council-its-subsidiary-bodies-an",
+      "id": "section-24~office-of-the-high-commissioner-for-human-rights~programme-of-work~supporting-the-human-rights-council-its-subsidiary-b-9148cc0",
       "parentId": "section-24~office-of-the-high-commissioner-for-human-rights~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23625,7 +22355,7 @@
       "values": {
         "regular_budget": 40394200
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 40394200
@@ -23705,8 +22435,8 @@
         "regular_budget": {
           "childAmount": 40394200,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -23793,137 +22523,6 @@
                 "currency": "USD"
               },
               "label": "regular budget"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-25~section-wide-allocations~programme-support",
-      "parentId": "section-25~section-wide-allocations",
-      "tier": "detail",
-      "kind": "component",
-      "code": "C",
-      "label": "Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0003|c0010",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 689800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0004|c0010",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Programme of work",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0005|c0010",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "C Programme support",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 39704400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0003|c0010",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -689800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0004|c0010",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Programme of work",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0005|c0010",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "C Programme support",
-              "columnHeader": "2021 estimate (after recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -39704400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
             }
           ]
         }
@@ -24628,7 +23227,7 @@
       }
     },
     {
-      "id": "section-27~section-wide-allocations~programme-of-work~office-of-the-united-nations-emergency-ebola-response-coordi",
+      "id": "section-27~section-wide-allocations~programme-of-work~office-of-the-united-nations-emergency-ebola-respons-9834373",
       "parentId": "section-27~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -25362,7 +23961,7 @@
       }
     },
     {
-      "id": "section-29B~section-wide-allocations~subprogramme-1-support-operations~component-3-health-care-management-and-occupational-safety-a",
+      "id": "section-29B~section-wide-allocations~subprogramme-1-support-operations~component-3-health-care-management-and-occupational-b2fdf1f",
       "parentId": "section-29B~section-wide-allocations~subprogramme-1-support-operations",
       "tier": "detail",
       "kind": "component",
@@ -26512,7 +25111,7 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8",
       "parentId": "section-29A~section-wide-allocations",
       "tier": "detail",
       "kind": "subprogramme",
@@ -26617,8 +25216,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-1-enterprise-resource-planning-solution",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8~component-1-enterprise-resource-planning-solution",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8",
       "tier": "detail",
       "kind": "component",
       "code": "1",
@@ -26663,8 +25262,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-4-management-evaluation-component-for-the-administ",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8~component-4-management-evaluation-component-for-the-d4aa5c0",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8",
       "tier": "detail",
       "kind": "component",
       "code": "4",
@@ -26709,8 +25308,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-secretariat-of-the-headquarters-committee-on-con",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8~component-3-secretariat-of-the-headquarters-committe-6c87ea3",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8",
       "tier": "detail",
       "kind": "component",
       "code": "3",
@@ -26755,8 +25354,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-2-services-to-the-fifth-committee-of-the-general-a",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8~component-2-services-to-the-fifth-committee-of-the-g-957cefb",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-996acc8",
       "tier": "detail",
       "kind": "component",
       "code": "2",
@@ -28435,71 +27034,32 @@
       "kind": "part",
       "code": "X",
       "label": "Jointly financed administrative activities and special expenses",
-      "amount": 85846600,
+      "amount": 85997200,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 85846600
+        "regular_budget": 85997200
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 85846600
+          "regular_budget": 85997200
+        }
+      },
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "metricAmounts": {
+        "proposed": 85997200
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 85997200,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
         "proposed": {
           "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=13",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0012|r0005|c0008",
-              "pdfPage": 13,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.9 Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 3288600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=24",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0020|r0005|c0008",
-              "pdfPage": 24,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 2009000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0032|r0005|c0008",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.26 Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 938700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
             {
               "symbol": "A/75/6 (Sect. 32)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2032%29&l=en&t=pdf#page=2",
@@ -28516,20 +27076,25 @@
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 31)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=43",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0034|r0016|c0010",
+              "pdfPage": 43,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Total",
+              "columnHeader": "2021 estimate (after recosting)",
+              "tableTitle": "Table A.1 Evolution of financial resources by component and main category of expenditure",
+              "label": "regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 6386900,
+                "currency": "USD"
+              }
             }
           ]
-        }
-      },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
-      "metricAmounts": {
-        "proposed": 85846600
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 85846600,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
         }
       }
     },
@@ -28950,83 +27515,49 @@
       "kind": "section",
       "code": "31",
       "label": "Jointly financed administrative activities",
-      "amount": 6236300,
-      "basis": "derived_available_funding_sum",
+      "amount": 6386900,
+      "basis": "printed",
       "values": {
-        "regular_budget": 6236300
+        "regular_budget": 6386900
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 6236300
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=13",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0012|r0005|c0008",
-              "pdfPage": 13,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.9 Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 3288600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=24",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0020|r0005|c0008",
-              "pdfPage": 24,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 2009000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0032|r0005|c0008",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.26 Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 938700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            }
-          ]
+          "regular_budget": 6386900
         }
       },
       "entityStatus": "multiple_entities",
       "entityNote": "ICSC, JIU and CEB are separately evidenced.",
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "proposed": 6236300
+        "proposed": 6386900
+      },
+      "metricSources": {
+        "proposed": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 31)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=43",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0034|r0016|c0010",
+              "pdfPage": 43,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Total",
+              "columnHeader": "2021 estimate (after recosting)",
+              "tableTitle": "Table A.1 Evolution of financial resources by component and main category of expenditure",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 6386900,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 6236300,
+          "childAmount": 6386900,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -29040,38 +27571,15 @@
       "kind": "entity",
       "code": "I",
       "label": "International Civil Service Commission",
-      "amount": 3288600,
-      "basis": "derived_available_funding_sum",
+      "amount": 3368000,
+      "basis": "printed",
       "values": {
-        "regular_budget": 3288600
+        "regular_budget": 3368000
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 3288600
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=13",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0012|r0005|c0008",
-              "pdfPage": 13,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.9 Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 3288600,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
+          "regular_budget": 3368000
         }
       },
       "unitType": "entity",
@@ -29085,7 +27593,30 @@
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "proposed": 3288600
+        "proposed": 3368000
+      },
+      "metricSources": {
+        "proposed": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 31)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=42",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0034|r0013|c0010",
+              "pdfPage": 42,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "International Civil Service Commission",
+              "columnHeader": "2021 estimate (after recosting)",
+              "tableTitle": "Table A.1 Evolution of financial resources by component and main category of expenditure",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 3368000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -29095,38 +27626,15 @@
       "kind": "entity",
       "code": "II",
       "label": "Joint Inspection Unit",
-      "amount": 2009000,
-      "basis": "derived_available_funding_sum",
+      "amount": 2057300,
+      "basis": "printed",
       "values": {
-        "regular_budget": 2009000
+        "regular_budget": 2057300
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 2009000
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=24",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0020|r0005|c0008",
-              "pdfPage": 24,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Evolution of financial and post resources by category (United Nations share)",
-              "operand": {
-                "amount": 2009000,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
+          "regular_budget": 2057300
         }
       },
       "unitType": "entity",
@@ -29140,48 +27648,48 @@
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "proposed": 2009000
-      }
-    },
-    {
-      "id": "section-31~united-nations-system-chief-executives-board-for-coordinatio",
-      "parentId": "section-31",
-      "tier": "budget_unit",
-      "kind": "entity",
-      "code": "III",
-      "label": "United Nations System Chief Executives Board for Coordination",
-      "amount": 938700,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 938700
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 938700
-        }
+        "proposed": 2057300
       },
       "metricSources": {
         "proposed": {
           "regular_budget": [
             {
               "symbol": "A/75/6 (Sect. 31)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0032|r0005|c0008",
-              "pdfPage": 36,
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=42",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0034|r0014|c0010",
+              "pdfPage": 42,
               "pageStatus": "located",
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Grants and contributions",
-              "columnHeader": "2021 estimate (before recosting)",
-              "tableTitle": "Table 31.26 Evolution of financial and post resources by category (United Nations share)",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Joint Inspection Unit",
+              "columnHeader": "2021 estimate (after recosting)",
+              "tableTitle": "Table A.1 Evolution of financial resources by component and main category of expenditure",
+              "label": "Regular budget",
               "operand": {
-                "amount": 938700,
+                "amount": 2057300,
                 "currency": "USD"
-              },
-              "label": "regular budget"
+              }
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "section-31~united-nations-system-chief-executives-board-for-coo-82b52a9",
+      "parentId": "section-31",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "III",
+      "label": "United Nations System Chief Executives Board for Coordination",
+      "amount": 961600,
+      "basis": "printed",
+      "values": {
+        "regular_budget": 961600
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "proposed": {
+          "regular_budget": 961600
         }
       },
       "unitType": "entity",
@@ -29195,7 +27703,30 @@
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "proposed": 938700
+        "proposed": 961600
+      },
+      "metricSources": {
+        "proposed": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 31)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2031%29&l=en&t=pdf#page=43",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0034|r0015|c0010",
+              "pdfPage": 43,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "United Nations System Chief Executives Board for Coordination",
+              "columnHeader": "2021 estimate (after recosting)",
+              "tableTitle": "Table A.1 Evolution of financial resources by component and main category of expenditure",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 961600,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
       }
     },
     {

@@ -534,7 +534,8 @@ export interface EntitySpendingBreakdown {
 }
 
 // /secretariat page — budget-document treemaps distilled by python/12 from the
-// `financial-data-v1.6` release of united-nations/programme-budget-data.
+// `financial-data` release of united-nations/programme-budget-data that
+// python/12 names (RELEASE); meta.source records it in each file.
 // One flat node list per view; `parentId` gives the hierarchy.
 
 /**
@@ -551,7 +552,10 @@ export type BudgetNodeTier =
   | "detail"
   | "mission"
   | "class"
-  | "item";
+  | "item"
+  // Peacekeeping: a separately published account below the root (support
+  // account, support office, a mission without release detail).
+  | "account";
 
 export type BudgetNodeKind =
   // Programme budget: the whole, its parts and sections, then what the fascicle
@@ -564,10 +568,11 @@ export type BudgetNodeKind =
   | "component"
   | "subprogramme"
   | "allocation"
-  // Peacekeeping: mission, cost class, cost item.
+  // Peacekeeping: mission, cost class, cost item, separately published account.
   | "mission"
   | "class"
-  | "item";
+  | "item"
+  | "account";
 
 /** What a budget unit is: a heading the fascicle prints, or a generated wrapper. */
 export type BudgetUnitType =
@@ -728,6 +733,12 @@ export interface BudgetNode {
   isRemainder?: boolean;
   /** What the release says about how this figure was arrived at. */
   note?: string;
+  /** Reviewed note on what this printed figure includes (e.g. commitment authority), with its source. */
+  basisNote?: { text: string; symbol: string; pdfPage: number };
+  /** A printed control (e.g. the Introduction section total) that differs from the amount shown; difference = printed minus shown. */
+  controlDifference?: { control: string; printedAmount: number; difference: number };
+  /** A printed subtotal that differs from its printed rows; the node shows the sum of the rows. */
+  sourceDiscrepancy?: { printedAmount: number; childAmount: number; source: BudgetNodeSource };
   /** Fund purpose and authority, as printed in the selected year's schedule annex. */
   description?: string;
   descriptionBlocks?: (
@@ -752,6 +763,8 @@ export interface BudgetNode {
   /** PKO only. */
   mission?: string;
   costClass?: string;
+  /** PKO account nodes only: the kind of account, as in peacekeepingSupplement.accounts. */
+  category?: PeacekeepingBudgetAccount["category"];
   /** Producer-designated source for each numeric PPB funding lens. */
   sources?: Partial<Record<BudgetSourceLens, BudgetNodeSource>>;
   source?: BudgetNodeSource;
@@ -886,8 +899,29 @@ export interface BudgetMeta {
   /** Source-evidenced organization lookup for every displayed PPB edition. */
   entityDimension?: BudgetEntityDimension | null;
   omitted?: BudgetOmission[];
+  /** PKO only: views of the same fiscal lens from earlier release cycles that this view replaces. */
+  supersedes?: Array<{ cycle: number; total: number }>;
+  /** PPB proposed only: the one recosting basis of the edition's proposed estimates. */
+  basis?: { recosting: string; label: string; rowsOnOtherBasisOnly: string[] };
+  /** PPB approved/proposed only: expenditure-tree nodes with no value for this stage, left out of the file. */
+  prunedNodes?: Array<{ id: string; parentId: string | null; label: string }>;
   verification?: Record<string, string>;
-  source: { repo: string; release: string; url: string };
+  source: {
+    repo: string;
+    release: string;
+    url: string;
+    /** Release manifest checksum and verification state (budget documents). */
+    manifestSha256?: string;
+    dataVerification?: string;
+    releaseIntegrity?: string;
+    verification?: {
+      verdict: string;
+      artifactKind: string;
+      verificationRunId: string;
+      producerGitHead: string;
+      reviewedException?: string;
+    };
+  };
 }
 
 export interface BudgetData {

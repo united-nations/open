@@ -28,9 +28,9 @@
         "RSCE",
         "UNDOF",
         "UNFICYP",
-        "UNGSC",
         "UNIFIL",
         "UNISFA",
+        "UNLB",
         "UNMIK",
         "UNMISS",
         "UNSOH",
@@ -47,8 +47,8 @@
       "tier": "whole",
       "kind": "whole",
       "code": null,
-      "label": "Peacekeeping missions and support entities",
-      "amount": 4727298400,
+      "label": "Peacekeeping missions and accounts",
+      "amount": 5107584500,
       "basis": "sum_of_published_accounts"
     },
     {
@@ -1009,15 +1009,15 @@
       }
     },
     {
-      "id": "UNGSC",
+      "id": "UNLB",
       "parentId": "all-missions",
       "tier": "mission",
       "kind": "mission",
-      "code": "UNGSC",
-      "label": "United Nations Global Service Centre",
+      "code": "UNLB",
+      "label": "United Nations Logistics Base at Brindisi, Italy",
       "amount": 55446700,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "total",
       "source": {
         "symbol": "A/C.5/80/20",
@@ -1030,15 +1030,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel",
-      "parentId": "UNGSC",
+      "id": "UNLB~civilian_personnel",
+      "parentId": "UNLB",
       "tier": "class",
       "kind": "class",
       "code": "civilian_personnel",
       "label": "Civilian personnel",
       "amount": 36718600,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/C.5/80/20",
@@ -1052,15 +1052,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs",
-      "parentId": "UNGSC",
+      "id": "UNLB~operational_costs",
+      "parentId": "UNLB",
       "tier": "class",
       "kind": "class",
       "code": "operational_costs",
       "label": "Operational costs",
       "amount": 18728100,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/C.5/80/20",
@@ -1137,6 +1137,27 @@
         "pdfPageScope": "table",
         "budgetItem": "Operational costs"
       }
+    },
+    {
+      "id": "PK-SUPPORT",
+      "parentId": "all-missions",
+      "tier": "account",
+      "kind": "account",
+      "code": "PK-SUPPORT",
+      "label": "Peacekeeping support account",
+      "amount": 380286100,
+      "basis": "directly_printed",
+      "category": "support_account",
+      "source": {
+        "symbol": "A/C.5/80/20",
+        "pdfPage": 3,
+        "tableTitle": "Annex \u00b7 Approved resources for 2026/27",
+        "columnHeader": "Support account",
+        "rowLabel": "Gross requirements",
+        "url": "https://digitallibrary.un.org/nanna/record/4120548/files/A_C.5_80_20-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+        "pdfPageScope": "table"
+      },
+      "note": "Shared support for United Nations peacekeeping operations."
     }
   ],
   "peacekeepingSupplement": {

@@ -33,8 +33,8 @@
       "regular_budget": "available"
     },
     "partial": false,
-    "scopeLabel": "Proposed regular budget",
-    "scopeWarning": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024.",
+    "scopeLabel": "Proposed regular budget, before recosting",
+    "scopeWarning": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024, before recosting.",
     "hierarchyProjection": "USD whole/Part/section hierarchy with RB, OA and XB side by side, followed by a stable budget-unit tier. Printed entities remain entities; section-wide, programme, special-purpose and unitemized scopes use explicit neutral wrappers. Deeper rows preserve each selected source schedule instead of claiming one universal entity/component/subprogramme order. Independently printed parents remain authoritative; a source-control difference is retained only as normalized reconciliation metadata, never as treemap expenditure. Selected lower outline: 154 source tables, 1028 printed observations and 518 materialized lower nodes; 123 parallel tables and 2 other-currency tables remain outside additive arithmetic.",
     "entityDimension": {
       "entities": 73,
@@ -76,12 +76,99 @@
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
+      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "dataVerification": "partial",
+      "releaseIntegrity": "pass",
+      "verification": {
+        "verdict": "fail",
+        "artifactKind": "unverified_snapshot",
+        "verificationRunId": "financial-unverified-snapshot:2025:50ea8e805ab06b5f",
+        "producerGitHead": "ef2d9ab18eca7e2115b662d767c9fd15a3fb7eba",
+        "reviewedException": "Every edition of financial-data-v1.8 is an unverified snapshot (verdict fail). It stays the published input until its successor release replaces it."
+      }
     },
-    "sourceNote": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024.",
+    "sourceNote": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024, before recosting.",
     "sourceEdition": 2025,
     "sourcePublicationYear": 2024,
-    "sourceDocument": "A/79/6"
+    "sourceDocument": "A/79/6",
+    "basis": {
+      "recosting": "estimate_before_recosting",
+      "label": "Proposed, before recosting",
+      "rowsOnOtherBasisOnly": []
+    },
+    "prunedNodes": [
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Planning and coordination of conference services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Documentation services"
+      },
+      {
+        "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
+        "parentId": "section-2~section-wide-allocations~conference-management-vienna",
+        "label": "Meetings and publishing services"
+      },
+      {
+        "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-support-officeb",
+        "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
+        "label": "Peacebuilding Support Officeb"
+      },
+      {
+        "id": "section-14~section-wide-allocations~office-of-the-executive-director",
+        "parentId": "section-14~section-wide-allocations",
+        "label": "Office of the Executive Director"
+      },
+      {
+        "id": "section-14~section-wide-allocations~united-nations-scientific-committee-on-the-effects-o-22ba08a",
+        "parentId": "section-14~section-wide-allocations",
+        "label": "United Nations Scientific Committee on the Effects of Atomic Radiation"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~a-subregional-activities-in-north-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(a) Subregional activities in North Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~b-subregional-activities-in-west-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(b) Subregional activities in West Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~c-subregional-activities-in-central-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(c) Subregional activities in Central Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~d-subregional-activities-in-east-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(d) Subregional activities in East Africa"
+      },
+      {
+        "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~e-subregional-activities-in-southern-africa",
+        "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
+        "label": "(e) Subregional activities in Southern Africa"
+      },
+      {
+        "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-315a2a2",
+        "parentId": "section-26~section-wide-allocations",
+        "label": "Executive direction and management/Programme of work/Programme support"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
+        "label": "Extrabudgetary lower-level breakdown not published"
+      },
+      {
+        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
+        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
+        "label": "Coordination of humanitarian action and emergency responsea"
+      }
+    ]
   },
   "nodes": [
     {
@@ -3054,7 +3141,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service",
+      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3117,8 +3204,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service~programme-of-work",
-      "parentId": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service",
+      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1~programme-of-work",
+      "parentId": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3272,7 +3359,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-special-coordinator-on-improvin",
+      "id": "section-1~office-of-the-united-nations-special-coordinator-on-638ca7c",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3335,8 +3422,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-special-coordinator-on-improvin~programme-of-work",
-      "parentId": "section-1~office-of-the-united-nations-special-coordinator-on-improvin",
+      "id": "section-1~office-of-the-united-nations-special-coordinator-on-638ca7c~programme-of-work",
+      "parentId": "section-1~office-of-the-united-nations-special-coordinator-on-638ca7c",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3587,7 +3674,7 @@
       }
     },
     {
-      "id": "section-1~general-assembly~travel-of-representatives-of-member-states-that-are-least-de",
+      "id": "section-1~general-assembly~travel-of-representatives-of-member-states-that-are-d3d0e1e",
       "parentId": "section-1~general-assembly",
       "tier": "detail",
       "kind": "allocation",
@@ -3679,7 +3766,7 @@
       }
     },
     {
-      "id": "section-1~general-assembly~department-for-general-assembly-and-conference-management-ba",
+      "id": "section-1~general-assembly~department-for-general-assembly-and-conference-manag-f695bcc",
       "parentId": "section-1~general-assembly",
       "tier": "detail",
       "kind": "allocation",
@@ -3725,7 +3812,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-gene",
+      "id": "section-1~office-of-the-director-general-united-nations-office-116f9b3",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3788,8 +3875,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-gene~executive-direction-and-management",
-      "parentId": "section-1~office-of-the-director-general-united-nations-office-at-gene",
+      "id": "section-1~office-of-the-director-general-united-nations-office-116f9b3~executive-direction-and-management",
+      "parentId": "section-1~office-of-the-director-general-united-nations-office-116f9b3",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3834,7 +3921,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-nair",
+      "id": "section-1~office-of-the-director-general-united-nations-office-6298116",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -3897,8 +3984,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-nair~executive-direction-and-management",
-      "parentId": "section-1~office-of-the-director-general-united-nations-office-at-nair",
+      "id": "section-1~office-of-the-director-general-united-nations-office-6298116~executive-direction-and-management",
+      "parentId": "section-1~office-of-the-director-general-united-nations-office-6298116",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -3943,7 +4030,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4006,8 +4093,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4052,7 +4139,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-2",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-cae220e",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4115,8 +4202,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-2~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera-2",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-cae220e~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-cae220e",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4161,7 +4248,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-3",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4224,8 +4311,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-3~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera-3",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4270,7 +4357,7 @@
       }
     },
     {
-      "id": "section-1~secretariat-of-the-united-nations-staff-pension-committee-in",
+      "id": "section-1~secretariat-of-the-united-nations-staff-pension-comm-bf4a273",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4333,8 +4420,8 @@
       }
     },
     {
-      "id": "section-1~secretariat-of-the-united-nations-staff-pension-committee-in~secretariat-of-the-united-nations-staff-pension-committee-in",
-      "parentId": "section-1~secretariat-of-the-united-nations-staff-pension-committee-in",
+      "id": "section-1~secretariat-of-the-united-nations-staff-pension-comm-bf4a273~secretariat-of-the-united-nations-staff-pension-comm-b0c2b94",
+      "parentId": "section-1~secretariat-of-the-united-nations-staff-pension-comm-bf4a273",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4379,7 +4466,7 @@
       }
     },
     {
-      "id": "section-1~united-nations-sustainable-development-group-system-wide-eva",
+      "id": "section-1~united-nations-sustainable-development-group-system-c9b8a3f",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4442,8 +4529,8 @@
       }
     },
     {
-      "id": "section-1~united-nations-sustainable-development-group-system-wide-eva~programme-of-work",
-      "parentId": "section-1~united-nations-sustainable-development-group-system-wide-eva",
+      "id": "section-1~united-nations-sustainable-development-group-system-c9b8a3f~programme-of-work",
+      "parentId": "section-1~united-nations-sustainable-development-group-system-c9b8a3f",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4597,7 +4684,7 @@
       }
     },
     {
-      "id": "section-1~advisory-committee-on-administrative-and-budgetary-questions",
+      "id": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -4660,8 +4747,8 @@
       }
     },
     {
-      "id": "section-1~advisory-committee-on-administrative-and-budgetary-questions~advisory-committee-on-administrative-and-budgetary-questions",
-      "parentId": "section-1~advisory-committee-on-administrative-and-budgetary-questions",
+      "id": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
+      "parentId": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -4871,7 +4958,7 @@
       }
     },
     {
-      "id": "section-1~investigation-into-the-conditions-and-circumstances-resultin",
+      "id": "section-1~investigation-into-the-conditions-and-circumstances-ecdd56d",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -5035,7 +5122,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-vien",
+      "id": "section-1~office-of-the-director-general-united-nations-office-34e2b77",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -6201,63 +6288,6 @@
       }
     },
     {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Planning and coordination of conference services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~documentation-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "3",
-      "label": "Documentation services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-2~section-wide-allocations~conference-management-vienna~meetings-and-publishing-services",
-      "parentId": "section-2~section-wide-allocations~conference-management-vienna",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "4",
-      "label": "Meetings and publishing services",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-2~section-wide-allocations~conference-management-vienna~regular-budget-lower-level-breakdown-not-published",
       "parentId": "section-2~section-wide-allocations~conference-management-vienna",
       "tier": "detail",
@@ -7216,7 +7246,7 @@
       "values": {
         "regular_budget": 99544700
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 99544700
@@ -7355,8 +7385,8 @@
         "regular_budget": {
           "childAmount": 99544700,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -7591,273 +7621,6 @@
       }
     },
     {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-support-officeb",
-      "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "6",
-      "label": "Peacebuilding Support Officeb",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=44",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0006|c0008",
-              "pdfPage": 44,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Prevention, management and resolution of conflicts",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 28324000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0007|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Electoral assistance",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4469700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0008|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Security Council affairs",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 8240000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0009|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Decolonization",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 964200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0010|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Question of Palestine",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 3130800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0011|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Peacebuilding Support Office",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 54086800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0012|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "7. Cooperation between the United Nations and the League of Arab States",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 329200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=44",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0006|c0008",
-              "pdfPage": 44,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Prevention, management and resolution of conflicts",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -28324000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0007|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Electoral assistance",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4469700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0008|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Security Council affairs",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -8240000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0009|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Decolonization",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -964200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0010|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Question of Palestine",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3130800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0011|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Peacebuilding Support Office",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -54086800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0012|c0008",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "7. Cooperation between the United Nations and the League of Arab States",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -329200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~peacebuilding-support-office",
       "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
       "tier": "detail",
@@ -7904,7 +7667,7 @@
       }
     },
     {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~cooperation-between-the-united-nations-and-the-league-of-ara",
+      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~cooperation-between-the-united-nations-and-the-leagu-8c0a32f",
       "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8105,7 +7868,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-register-of-damage-caused-by-the-construction",
+      "id": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "entity",
@@ -8168,8 +7931,8 @@
       }
     },
     {
-      "id": "section-3~united-nations-register-of-damage-caused-by-the-construction~programme-of-work",
-      "parentId": "section-3~united-nations-register-of-damage-caused-by-the-construction",
+      "id": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e~programme-of-work",
+      "parentId": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -8214,7 +7977,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-united-nations-special-coordinator-for-the-mid",
+      "id": "section-3~office-of-the-united-nations-special-coordinator-for-784a619",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "entity",
@@ -8532,7 +8295,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-general-on-cy",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8585,7 +8348,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-general-on-th",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-e7ded5a",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8691,7 +8454,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-7e119f0",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8744,7 +8507,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~united-nations-representative-to-the-geneva-international-di",
+      "id": "section-3~special-political-missions~cluster-i~united-nations-representative-to-the-geneva-internat-b0afa9e",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8797,7 +8560,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-syr",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-1157dcc",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8850,7 +8613,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the-2",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-475081a",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8903,7 +8666,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the-3",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-be887c8",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -8956,7 +8719,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-yem",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-04b1cc7",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -9009,7 +8772,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-on-myan",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-a9c3d31",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -9443,7 +9206,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-established-pursua",
+      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-d92796f",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -9708,7 +9471,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~analytical-support-and-sanctions-monitoring-team-pursuant-to",
+      "id": "section-3~special-political-missions~cluster-ii~analytical-support-and-sanctions-monitoring-team-pur-bd42886",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -9761,7 +9524,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~office-of-the-ombudsperson-established-pursuant-to-security-",
+      "id": "section-3~special-political-missions~cluster-ii~office-of-the-ombudsperson-established-pursuant-to-s-7a22730",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -9973,7 +9736,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-established-pursua-2",
+      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-9dea129",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -10392,7 +10155,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-centre-for-preventive-diplomacy-for-",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-centre-for-preventive-diplom-f5aab34",
       "parentId": "section-3~special-political-missions~cluster-iii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -10445,7 +10208,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-for-the-cameroon-nigeria-mixed-commis",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06",
       "parentId": "section-3~special-political-missions~cluster-iii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -11291,7 +11054,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~office-of-the-special-envoy-of-the-secretary-general-for-bur",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
       "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
       "tier": "detail",
       "kind": "allocation",
@@ -11397,7 +11160,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~provision-for-the-share-of-special-political-missions-for-th",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~provision-for-the-share-of-special-political-mission-1d9a3e8",
       "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
       "tier": "detail",
       "kind": "allocation",
@@ -12359,7 +12122,7 @@
       }
     },
     {
-      "id": "section-4~section-wide-allocations~programme-of-work~multilateral-negotiations-and-deliberations-on-disarmament-a",
+      "id": "section-4~section-wide-allocations~programme-of-work~multilateral-negotiations-and-deliberations-on-disar-f4349e3",
       "parentId": "section-4~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -13165,7 +12928,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-organs-and",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-or-16c446c",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -13211,7 +12974,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-system-as-",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-sy-3fa8d45",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -13257,7 +13020,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-harmonization-modernization-and-unification-of-t",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-harmonization-modernization-and-unificat-6eda4c9",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -13303,7 +13066,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-international-la",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-internat-2c14736",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -13642,7 +13405,7 @@
       }
     },
     {
-      "id": "section-8~international-impartial-and-independent-mechanism-to-assist-",
+      "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",
       "parentId": "section-8",
       "tier": "budget_unit",
       "kind": "entity",
@@ -13705,8 +13468,8 @@
       }
     },
     {
-      "id": "section-8~international-impartial-and-independent-mechanism-to-assist-~programme-of-work",
-      "parentId": "section-8~international-impartial-and-independent-mechanism-to-assist-",
+      "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815~programme-of-work",
+      "parentId": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -14562,7 +14325,7 @@
       }
     },
     {
-      "id": "section-9~section-wide-allocations~programme-of-work~intergovernmental-support-and-coordination-for-sustainable-d",
+      "id": "section-9~section-wide-allocations~programme-of-work~intergovernmental-support-and-coordination-for-susta-66ac156",
       "parentId": "section-9~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -15646,7 +15409,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~data-and-knowledge-management-for-evidence-based-policies-an",
+      "id": "section-11~section-wide-allocations~programme-of-work~data-and-knowledge-management-for-evidence-based-pol-8f2c009",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -15692,7 +15455,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~regional-coordination-of-united-nations-support-for-the-inte",
+      "id": "section-11~section-wide-allocations~programme-of-work~regional-coordination-of-united-nations-support-for-1574bf4",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -15738,7 +15501,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-support-of-ag",
+      "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-suppo-7870ff2",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -16824,25 +16587,6 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~office-of-the-executive-director",
-      "parentId": "section-14~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "1",
-      "label": "Office of the Executive Director",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-14~section-wide-allocations~executive-direction-and-management",
       "parentId": "section-14~section-wide-allocations",
       "tier": "detail",
@@ -16943,7 +16687,7 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~executive-direction-and-management~united-nations-scientific-committee-on-the-effects-of-atomic",
+      "id": "section-14~section-wide-allocations~executive-direction-and-management~united-nations-scientific-committee-on-the-effects-o-22ba08a",
       "parentId": "section-14~section-wide-allocations~executive-direction-and-management",
       "tier": "detail",
       "kind": "subprogramme",
@@ -16986,25 +16730,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 1126500
-      }
-    },
-    {
-      "id": "section-14~section-wide-allocations~united-nations-scientific-committee-on-the-effects-of-atomic",
-      "parentId": "section-14~section-wide-allocations",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "United Nations Scientific Committee on the Effects of Atomic Radiation",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -17753,7 +17478,7 @@
       }
     },
     {
-      "id": "section-15~section-wide-allocations~programme-of-work~reduced-spatial-inequality-and-poverty-in-communities-across",
+      "id": "section-15~section-wide-allocations~programme-of-work~reduced-spatial-inequality-and-poverty-in-communitie-ce8b915",
       "parentId": "section-15~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -18352,7 +18077,7 @@
       }
     },
     {
-      "id": "section-16~section-wide-allocations~programme-of-work~a-comprehensive-and-balanced-approach-to-counter-the-world-d",
+      "id": "section-16~section-wide-allocations~programme-of-work~a-comprehensive-and-balanced-approach-to-counter-the-f6cf4a9",
       "parentId": "section-16~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -18674,7 +18399,7 @@
       }
     },
     {
-      "id": "section-16~section-wide-allocations~programme-of-work~provision-of-secretariat-services-and-substantive-support-to",
+      "id": "section-16~section-wide-allocations~programme-of-work~provision-of-secretariat-services-and-substantive-su-dc88cfd",
       "parentId": "section-16~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -19089,7 +18814,7 @@
       }
     },
     {
-      "id": "section-17~section-wide-allocations~programme-of-work~intergovernmental-support-coordination-and-strategic-partner",
+      "id": "section-17~section-wide-allocations~programme-of-work~intergovernmental-support-coordination-and-strategic-ff56a35",
       "parentId": "section-17~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -19611,7 +19336,7 @@
       }
     },
     {
-      "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-with-othe",
+      "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-w-d79be0c",
       "parentId": "section-18~economic-commission-for-africa",
       "tier": "detail",
       "kind": "programme",
@@ -19682,8 +19407,8 @@
       }
     },
     {
-      "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-with-othe~private-sector-development-and-finance",
-      "parentId": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-with-othe",
+      "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-w-d79be0c~private-sector-development-and-finance",
+      "parentId": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-w-d79be0c",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "3",
@@ -19728,8 +19453,8 @@
       }
     },
     {
-      "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-with-othe~technology-climate-and-natural-resources-management",
-      "parentId": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-with-othe",
+      "id": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-w-d79be0c~technology-climate-and-natural-resources-management",
+      "parentId": "section-18~economic-commission-for-africa~2024-programmatic-structure-discontinued-realigned-w-d79be0c",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "5",
@@ -20056,7 +19781,7 @@
       }
     },
     {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~technology-innovation-connectivity-and-infrastructure-develo",
+      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~technology-innovation-connectivity-and-infrastructur-37b53dd",
       "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -20148,7 +19873,7 @@
       }
     },
     {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~climate-food-security-and-natural-resources-green-and-blue-e",
+      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~climate-food-security-and-natural-resources-green-an-22ec84b",
       "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -20521,101 +20246,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 3357600
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~a-subregional-activities-in-north-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "a",
-      "label": "(a) Subregional activities in North Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~b-subregional-activities-in-west-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "b",
-      "label": "(b) Subregional activities in West Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~c-subregional-activities-in-central-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "c",
-      "label": "(c) Subregional activities in Central Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~d-subregional-activities-in-east-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "d",
-      "label": "(d) Subregional activities in East Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~2025-programmatic-structure~e-subregional-activities-in-southern-africa",
-      "parentId": "section-18~economic-commission-for-africa~2025-programmatic-structure",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "e",
-      "label": "(e) Subregional activities in Southern Africa",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {},
-      "completeness": "not_published",
-      "metricValues": {
-        "proposed": {}
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -21135,7 +20765,7 @@
       }
     },
     {
-      "id": "section-19~section-wide-allocations~programme-of-work~macroeconomic-policy-poverty-reduction-and-financing-for-dev",
+      "id": "section-19~section-wide-allocations~programme-of-work~macroeconomic-policy-poverty-reduction-and-financing-7af8911",
       "parentId": "section-19~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21319,7 +20949,7 @@
       }
     },
     {
-      "id": "section-19~section-wide-allocations~programme-of-work~information-and-communications-technology-and-disaster-risk-",
+      "id": "section-19~section-wide-allocations~programme-of-work~information-and-communications-technology-and-disast-6fef528",
       "parentId": "section-19~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23052,7 +22682,7 @@
       }
     },
     {
-      "id": "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-central-america-cuba-the-dominican",
+      "id": "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-central-america-cuba-the-d-49ba8ef",
       "parentId": "section-21~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23144,7 +22774,7 @@
       }
     },
     {
-      "id": "section-21~section-wide-allocations~programme-of-work~support-for-regional-and-subregional-integration-and-coopera",
+      "id": "section-21~section-wide-allocations~programme-of-work~support-for-regional-and-subregional-integration-and-1e40080",
       "parentId": "section-21~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -24202,7 +23832,7 @@
       }
     },
     {
-      "id": "section-23~section-programme-allocations~sectoral-advisory-services~international-drug-control-crime-and-terrorism-prevention-an",
+      "id": "section-23~section-programme-allocations~sectoral-advisory-services~international-drug-control-crime-and-terrorism-preve-a44ea4d",
       "parentId": "section-23~section-programme-allocations~sectoral-advisory-services",
       "tier": "detail",
       "kind": "subprogramme",
@@ -24532,7 +24162,7 @@
       }
     },
     {
-      "id": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-latin-america-and-the-car",
+      "id": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-latin-america-and-0a8dde8",
       "parentId": "section-23~section-programme-allocations~regional-and-subregional-advisory-services",
       "tier": "detail",
       "kind": "subprogramme",
@@ -24798,7 +24428,7 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "parentId": "section-24",
       "tier": "budget_unit",
       "kind": "entity",
@@ -24847,22 +24477,22 @@
         "relationship": "direct_financial_entity",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2024%29&l=en&t=docx"
       },
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
+      "note": "The printed programme-of-work subtotal (Corr.1) exceeds its corrected rows by $861,200; the office total agrees with the corrected rows.",
       "metricAmounts": {
         "proposed": 228242800
       },
       "breakdowns": {
         "regular_budget": {
           "childAmount": 229104000,
-          "difference": 861200,
-          "outcome": "unreconciled_difference",
+          "difference": -861200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
         }
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "C",
@@ -24908,15 +24538,15 @@
       "breakdowns": {
         "regular_budget": {
           "childAmount": 197915100,
-          "difference": -861200,
+          "difference": 861200,
           "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
         }
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~advisory-services-technical-cooperation-and-field-activities",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~advisory-services-technical-cooperation-and-field-activities",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "3",
@@ -24961,8 +24591,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~human-rights-mainstreaming-right-to-development-and-research",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~human-rights-mainstreaming-right-to-development-and-f282204",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "1",
@@ -25007,8 +24637,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~supporting-the-human-rights-council-its-subsidiary-bodies-an",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~supporting-the-human-rights-council-its-subsidiary-b-9148cc0",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
@@ -25053,8 +24683,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~supporting-human-rights-treaty-bodies",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~supporting-human-rights-treaty-bodies",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -25099,8 +24729,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~executive-direction-and-management",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~executive-direction-and-management",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "B",
@@ -25145,8 +24775,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-support",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-support",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "D",
@@ -25191,8 +24821,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~policymaking-organs",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~policymaking-organs",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "A",
@@ -25292,7 +24922,7 @@
       }
     },
     {
-      "id": "section-24~independent-institution-on-missing-persons-in-the-syrian-ara",
+      "id": "section-24~independent-institution-on-missing-persons-in-the-sy-8be4210",
       "parentId": "section-24",
       "tier": "budget_unit",
       "kind": "entity",
@@ -25719,7 +25349,7 @@
       "values": {
         "regular_budget": 73928800
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 73928800
@@ -25765,72 +25395,9 @@
         "regular_budget": {
           "childAmount": 73928800,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
-      }
-    },
-    {
-      "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-program",
-      "parentId": "section-26~section-wide-allocations",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Executive direction and management/Programme of work/Programme support",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=28",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 26)|word/document.xml|t0015|r0003|c0008",
-              "pdfPage": 28,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 73928800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=28",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 26)|word/document.xml|t0015|r0003|c0008",
-              "pdfPage": 28,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -73928800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -26027,7 +25594,7 @@
       "values": {
         "regular_budget": 2026100
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 2026100
@@ -26064,8 +25631,8 @@
         "regular_budget": {
           "childAmount": 2026100,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26116,7 +25683,7 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~united-nations-monitoring-mechanism-for-the-syrian-arab-repu",
+      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~united-nations-monitoring-mechanism-for-the-syrian-a-eea4b8c",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
       "tier": "detail",
       "kind": "subprogramme",
@@ -26208,103 +25775,6 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management~extrabudgetary-lower-level-breakdown-not-published",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": null,
-      "label": "Extrabudgetary lower-level breakdown not published",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0007|c0008",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, A",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 2026100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0004|c0008",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Executive direction and management",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2026100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0005|c0008",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. United Nations Monitoring Mechanism for the Syrian Arab Republic",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0006|c0008",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Black Sea Initiative support office",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
-      }
-    },
-    {
       "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
       "tier": "detail",
@@ -26316,7 +25786,7 @@
       "values": {
         "regular_budget": 13960400
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 13960400
@@ -26353,8 +25823,8 @@
         "regular_budget": {
           "childAmount": 13960400,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26402,120 +25872,6 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 696300
-      }
-    },
-    {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-      "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
-      "amount": 0,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0013|c0008",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 13960400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0009|c0008",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Policy and analysis",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -696300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0011|c0008",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Emergency support services",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3484000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0012|c0008",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Humanitarian emergency information and advocacy",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1899100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0010|c0008",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Coordination of humanitarian action and emergency response",
-              "columnHeader": "2025 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -7881000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 0
       }
     },
     {
@@ -27602,7 +26958,7 @@
       }
     },
     {
-      "id": "section-29B~section-wide-allocations~subprogramme-1-support-operations~component-3-health-care-management-and-occupational-safety-a",
+      "id": "section-29B~section-wide-allocations~subprogramme-1-support-operations~component-3-health-care-management-and-occupational-b2fdf1f",
       "parentId": "section-29B~section-wide-allocations~subprogramme-1-support-operations",
       "tier": "detail",
       "kind": "component",
@@ -28869,7 +28225,7 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "parentId": "section-29A~section-wide-allocations",
       "tier": "detail",
       "kind": "subprogramme",
@@ -28957,8 +28313,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-1-enterprise-resource-planning-solution",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-1-enterprise-resource-planning-solution",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": "1",
@@ -29003,8 +28359,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-management-advisory-services",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-3-management-advisory-services",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": "3",
@@ -29049,8 +28405,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-2-services-to-the-fifth-committee-of-the-general-a",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-2-services-to-the-fifth-committee-of-the-g-957cefb",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": "2",
@@ -29290,7 +28646,7 @@
       "values": {
         "regular_budget": 15492600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 15492600
@@ -29334,10 +28690,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 15382300,
-          "difference": -110300,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "childAmount": 15492600,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -29348,15 +28704,36 @@
       "kind": "allocation",
       "code": null,
       "label": "Section-wide allocations",
-      "amount": 15382300,
+      "amount": 15492600,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 15382300
+        "regular_budget": 15492600
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 15382300
+          "regular_budget": 15492600
+        }
+      },
+      "unitType": "unassigned",
+      "role": "section_scope",
+      "entity": {
+        "id": "entity:united-nations-office-at-nairobi:5c616c1c1e",
+        "name": "United Nations Office at Nairobi",
+        "acronym": "UNON",
+        "relationship": "section_owner",
+        "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=docx"
+      },
+      "note": "The generated wrapper cannot publish an all-source value because at least one of RB, OA or XB is unavailable.",
+      "metricAmounts": {
+        "proposed": 15492600
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 15492600,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
@@ -29398,43 +28775,73 @@
             },
             {
               "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0006|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "1. Programme planning, finance and budget",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2889200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0007|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "2. Human resources management",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2631000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0008|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "3. Support services",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 7401200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=25",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0010|c0008",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0009|c0008",
               "pdfPage": 25,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
+              "rowLabel": "4. Information and communications technology operations",
               "columnHeader": "2025 estimate (before recosting)",
               "tableTitle": "(1) Regular budget",
               "operand": {
-                "amount": 14469400,
+                "amount": 1658300,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
             }
           ]
-        }
-      },
-      "unitType": "unassigned",
-      "role": "section_scope",
-      "entity": {
-        "id": "entity:united-nations-office-at-nairobi:5c616c1c1e",
-        "name": "United Nations Office at Nairobi",
-        "acronym": "UNON",
-        "relationship": "section_owner",
-        "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=docx"
-      },
-      "note": "The generated wrapper cannot publish an all-source value because at least one of RB, OA or XB is unavailable.",
-      "metricAmounts": {
-        "proposed": 15382300
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 15382300,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
         }
       }
     },
@@ -29537,15 +28944,48 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
-      "amount": 14469400,
-      "basis": "derived_available_funding_sum",
+      "amount": 14579700,
+      "basis": "derived",
       "values": {
-        "regular_budget": 14469400
+        "regular_budget": 14579700
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 14469400
+          "regular_budget": 14579700
+        }
+      },
+      "note": "Sum of the itemized rows. A/79/6 (Sect. 29D) prints a subtotal of $14,469,400 (\"Subtotal, C\", p. 25); its itemized rows add to $14,579,700. The printed parent total agrees with the rows.",
+      "metricAmounts": {
+        "proposed": 14579700
+      },
+      "sourceDiscrepancy": {
+        "printedAmount": 14469400,
+        "childAmount": 14579700,
+        "source": {
+          "symbol": "A/79/6 (Sect. 29D)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=25",
+          "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0010|c0008",
+          "pdfPage": 25,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "Subtotal, C",
+          "columnHeader": "2025 estimate (before recosting)",
+          "tableTitle": "(1) Regular budget",
+          "operand": {
+            "amount": 14469400,
+            "currency": "USD"
+          },
+          "label": "regular budget"
+        }
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 14579700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
@@ -29553,34 +28993,73 @@
           "regular_budget": [
             {
               "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0006|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "1. Programme planning, finance and budget",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2889200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0007|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "2. Human resources management",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2631000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0008|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "3. Support services",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 7401200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=25",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0010|c0008",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0009|c0008",
               "pdfPage": 25,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
+              "rowLabel": "4. Information and communications technology operations",
               "columnHeader": "2025 estimate (before recosting)",
               "tableTitle": "(1) Regular budget",
               "operand": {
-                "amount": 14469400,
+                "amount": 1658300,
                 "currency": "USD"
               },
-              "label": "regular budget"
+              "label": "regular budget \u2014 supporting row for calculated total"
             }
           ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 14469400
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 14579700,
-          "difference": 110300,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
         }
       }
     },
@@ -31384,7 +30863,7 @@
       }
     },
     {
-      "id": "section-31~united-nations-system-chief-executives-board-for-coordinatio",
+      "id": "section-31~united-nations-system-chief-executives-board-for-coo-82b52a9",
       "parentId": "section-31",
       "tier": "budget_unit",
       "kind": "entity",
@@ -33277,7 +32756,7 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~global-standardization-upgrade-of-conferencing-systems-equip",
+      "id": "section-33~section-special-purpose-allocations~global-standardization-upgrade-of-conferencing-syste-db442a5",
       "parentId": "section-33~section-special-purpose-allocations",
       "tier": "detail",
       "kind": "component",
@@ -33331,8 +32810,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~global-standardization-upgrade-of-conferencing-systems-equip~headquarters",
-      "parentId": "section-33~section-special-purpose-allocations~global-standardization-upgrade-of-conferencing-systems-equip",
+      "id": "section-33~section-special-purpose-allocations~global-standardization-upgrade-of-conferencing-syste-db442a5~headquarters",
+      "parentId": "section-33~section-special-purpose-allocations~global-standardization-upgrade-of-conferencing-syste-db442a5",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34195,7 +33674,7 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replacements-proj",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
       "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
       "tier": "detail",
       "kind": "allocation",

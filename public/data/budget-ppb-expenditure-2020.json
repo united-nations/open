@@ -80,7 +80,17 @@
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
+      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "dataVerification": "partial",
+      "releaseIntegrity": "pass",
+      "verification": {
+        "verdict": "fail",
+        "artifactKind": "unverified_snapshot",
+        "verificationRunId": "financial-unverified-snapshot:2022:50ea8e805ab06b5f",
+        "producerGitHead": "ef2d9ab18eca7e2115b662d767c9fd15a3fb7eba",
+        "reviewedException": "Every edition of financial-data-v1.8 is an unverified snapshot (verdict fail). It stays the published input until its successor release replaces it."
+      }
     },
     "sourceNote": "2020 expenditure, reported in PPB 2022 (A/76/6), published in 2021. Regular budget is shown by default; other assessed and extrabudgetary expenditure can be added. OA/XB estimates are not used for the proposed or approved categories.",
     "sourceEdition": 2022,
@@ -2779,7 +2789,7 @@
         "selected_funding_sources": {
           "childAmount": 133707400,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -4459,7 +4469,7 @@
         "selected_funding_sources": {
           "childAmount": 104193900,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -8555,7 +8565,7 @@
         "selected_funding_sources": {
           "childAmount": 118450200,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -9748,7 +9758,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service",
+      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -9942,8 +9952,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service~programme-of-work",
-      "parentId": "section-1~office-of-the-united-nations-ombudsman-and-mediation-service",
+      "id": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1~programme-of-work",
+      "parentId": "section-1~office-of-the-united-nations-ombudsman-and-mediation-467bae1",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -10663,7 +10673,7 @@
       }
     },
     {
-      "id": "section-1~general-assembly~travel-of-representatives-of-member-states-that-are-least-de",
+      "id": "section-1~general-assembly~travel-of-representatives-of-member-states-that-are-d3d0e1e",
       "parentId": "section-1~general-assembly",
       "tier": "detail",
       "kind": "allocation",
@@ -10870,7 +10880,7 @@
       }
     },
     {
-      "id": "section-1~general-assembly~department-for-general-assembly-and-conference-management-ba",
+      "id": "section-1~general-assembly~department-for-general-assembly-and-conference-manag-f695bcc",
       "parentId": "section-1~general-assembly",
       "tier": "detail",
       "kind": "allocation",
@@ -10957,7 +10967,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-gene",
+      "id": "section-1~office-of-the-director-general-united-nations-office-116f9b3",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -11092,8 +11102,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-gene~executive-direction-and-management",
-      "parentId": "section-1~office-of-the-director-general-united-nations-office-at-gene",
+      "id": "section-1~office-of-the-director-general-united-nations-office-116f9b3~executive-direction-and-management",
+      "parentId": "section-1~office-of-the-director-general-united-nations-office-116f9b3",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11212,7 +11222,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-nair",
+      "id": "section-1~office-of-the-director-general-united-nations-office-6298116",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -11347,8 +11357,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-nair~executive-direction-and-management",
-      "parentId": "section-1~office-of-the-director-general-united-nations-office-at-nair",
+      "id": "section-1~office-of-the-director-general-united-nations-office-6298116~executive-direction-and-management",
+      "parentId": "section-1~office-of-the-director-general-united-nations-office-6298116",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11467,7 +11477,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -11602,8 +11612,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-b8ecf20",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11722,7 +11732,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-2",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-cae220e",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -11857,8 +11867,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-2~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera-2",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-cae220e~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-cae220e",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11977,7 +11987,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-3",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -12112,8 +12122,8 @@
       }
     },
     {
-      "id": "section-1~office-of-the-special-representative-of-the-secretary-genera-3~programme-of-work",
-      "parentId": "section-1~office-of-the-special-representative-of-the-secretary-genera-3",
+      "id": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1~programme-of-work",
+      "parentId": "section-1~office-of-the-special-representative-of-the-secretar-64ac3a1",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -12487,7 +12497,7 @@
       }
     },
     {
-      "id": "section-1~united-nations-joint-staff-pension-board-including-united-na",
+      "id": "section-1~united-nations-joint-staff-pension-board-including-u-35bdc0c",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -12622,8 +12632,8 @@
       }
     },
     {
-      "id": "section-1~united-nations-joint-staff-pension-board-including-united-na~united-nations-joint-staff-pension-board-including-united-na",
-      "parentId": "section-1~united-nations-joint-staff-pension-board-including-united-na",
+      "id": "section-1~united-nations-joint-staff-pension-board-including-u-35bdc0c~united-nations-joint-staff-pension-board-including-u-35bdc0c",
+      "parentId": "section-1~united-nations-joint-staff-pension-board-including-u-35bdc0c",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -12742,7 +12752,7 @@
       }
     },
     {
-      "id": "section-1~advisory-committee-on-administrative-and-budgetary-questions",
+      "id": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -12877,8 +12887,8 @@
       }
     },
     {
-      "id": "section-1~advisory-committee-on-administrative-and-budgetary-questions~advisory-committee-on-administrative-and-budgetary-questions",
-      "parentId": "section-1~advisory-committee-on-administrative-and-budgetary-questions",
+      "id": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
+      "parentId": "section-1~advisory-committee-on-administrative-and-budgetary-q-4707ebf",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -13285,7 +13295,7 @@
       }
     },
     {
-      "id": "section-1~investigation-into-the-conditions-and-circumstances-resultin",
+      "id": "section-1~investigation-into-the-conditions-and-circumstances-ecdd56d",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -13381,7 +13391,7 @@
       }
     },
     {
-      "id": "section-1~office-of-the-director-general-united-nations-office-at-vien",
+      "id": "section-1~office-of-the-director-general-united-nations-office-34e2b77",
       "parentId": "section-1",
       "tier": "budget_unit",
       "kind": "entity",
@@ -17904,7 +17914,7 @@
         "selected_funding_sources": {
           "childAmount": 79967400,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -18891,7 +18901,7 @@
       }
     },
     {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~cooperation-between-the-united-nations-and-the-league-of-ara",
+      "id": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work~cooperation-between-the-united-nations-and-the-leagu-8c0a32f",
       "parentId": "section-3~department-of-political-and-peacebuilding-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -19413,7 +19423,7 @@
       }
     },
     {
-      "id": "section-3~department-of-political-and-peacebuilding-affairs~cooperation-between-the-united-nations-and-the-league-of-ara",
+      "id": "section-3~department-of-political-and-peacebuilding-affairs~cooperation-between-the-united-nations-and-the-leagu-8c0a32f",
       "parentId": "section-3~department-of-political-and-peacebuilding-affairs",
       "tier": "detail",
       "kind": "subprogramme",
@@ -19875,7 +19885,7 @@
       }
     },
     {
-      "id": "section-3~united-nations-register-of-damage-caused-by-the-construction",
+      "id": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "entity",
@@ -20010,8 +20020,8 @@
       }
     },
     {
-      "id": "section-3~united-nations-register-of-damage-caused-by-the-construction~programme-of-work",
-      "parentId": "section-3~united-nations-register-of-damage-caused-by-the-construction",
+      "id": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e~programme-of-work",
+      "parentId": "section-3~united-nations-register-of-damage-caused-by-the-cons-72ffd2e",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -20130,7 +20140,7 @@
       }
     },
     {
-      "id": "section-3~office-of-the-united-nations-special-coordinator-for-the-mid",
+      "id": "section-3~office-of-the-united-nations-special-coordinator-for-784a619",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "entity",
@@ -20567,7 +20577,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-general-on-cy",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -20661,7 +20671,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-general-on-th",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-e7ded5a",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -20849,7 +20859,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-7e119f0",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -20943,7 +20953,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~united-nations-representative-to-the-geneva-international-di",
+      "id": "section-3~special-political-missions~cluster-i~united-nations-representative-to-the-geneva-internat-b0afa9e",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21037,7 +21047,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-syr",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-1157dcc",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21131,7 +21141,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the-2",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-475081a",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21225,7 +21235,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-the-3",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-be887c8",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21319,7 +21329,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-for-yem",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-04b1cc7",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -21413,7 +21423,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-on-myan",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-a9c3d31",
       "parentId": "section-3~special-political-missions~cluster-i",
       "tier": "detail",
       "kind": "subprogramme",
@@ -22026,7 +22036,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-democratic-people-s-republic-of-kore",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-democratic-people-s-republic-5f2e61c",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -22496,7 +22506,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~analytical-support-and-sanctions-monitoring-team-pursuant-to",
+      "id": "section-3~special-political-missions~cluster-ii~analytical-support-and-sanctions-monitoring-team-pur-bd42886",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -22590,7 +22600,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~office-of-the-ombudsperson-established-pursuant-to-security-",
+      "id": "section-3~special-political-missions~cluster-ii~office-of-the-ombudsperson-established-pursuant-to-s-7a22730",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -22966,7 +22976,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-established-pursua",
+      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-9dea129",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23154,7 +23164,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~united-nations-investigative-team-to-promote-accountability-",
+      "id": "section-3~special-political-missions~cluster-ii~united-nations-investigative-team-to-promote-account-2bd5355",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23699,7 +23709,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-centre-for-preventive-diplomacy-for-",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-centre-for-preventive-diplom-f5aab34",
       "parentId": "section-3~special-political-missions~cluster-iii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -23793,7 +23803,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-for-the-cameroon-nigeria-mixed-commis",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06",
       "parentId": "section-3~special-political-missions~cluster-iii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -24451,7 +24461,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-iii~united-nations-integrated-transition-assistance-mission-in-t",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-integrated-transition-assistance-miss-6c8b458",
       "parentId": "section-3~special-political-missions~cluster-iii",
       "tier": "detail",
       "kind": "subprogramme",
@@ -24970,7 +24980,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinued-missions~office-of-the-special-envoy-of-the-secretary-general-for-bur",
+      "id": "section-3~special-political-missions~discontinued-missions~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
       "parentId": "section-3~special-political-missions~discontinued-missions",
       "tier": "detail",
       "kind": "subprogramme",
@@ -25064,7 +25074,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinued-missions~united-nations-integrated-peacebuilding-office-in-guinea-bis",
+      "id": "section-3~special-political-missions~discontinued-missions~united-nations-integrated-peacebuilding-office-in-gu-be21bbb",
       "parentId": "section-3~special-political-missions~discontinued-missions",
       "tier": "detail",
       "kind": "subprogramme",
@@ -25158,7 +25168,7 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinued-missions~provision-for-the-share-of-special-political-missions-for-th",
+      "id": "section-3~special-political-missions~discontinued-missions~provision-for-the-share-of-special-political-mission-1d9a3e8",
       "parentId": "section-3~special-political-missions~discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
@@ -25579,7 +25589,7 @@
         "selected_funding_sources": {
           "childAmount": 170335700,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -27201,7 +27211,7 @@
         "selected_funding_sources": {
           "childAmount": 22968200,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -27849,7 +27859,7 @@
       }
     },
     {
-      "id": "section-4~section-wide-allocations~programme-of-work~multilateral-negotiations-and-deliberations-on-disarmament-a",
+      "id": "section-4~section-wide-allocations~programme-of-work~multilateral-negotiations-and-deliberations-on-disar-f4349e3",
       "parentId": "section-4~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -29418,9 +29428,14 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/76/6 (Introduction)) prints $58,277,400 for this section, $9,397,300 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 58364700
+      },
+      "controlDifference": {
+        "control": "A/76/6 (Introduction)",
+        "printedAmount": 58277400,
+        "difference": 9397300
       }
     },
     {
@@ -29537,7 +29552,7 @@
         "selected_funding_sources": {
           "childAmount": 32249700,
           "difference": -200,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -29803,7 +29818,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-organs-and",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~general-legal-services-provided-to-united-nations-or-16c446c",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -30161,7 +30176,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-system-as-",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~provision-of-legal-services-to-the-united-nations-sy-3fa8d45",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -30340,7 +30355,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-harmonization-modernization-and-unification-of-t",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-harmonization-modernization-and-unificat-6eda4c9",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -30698,7 +30713,7 @@
       }
     },
     {
-      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-international-la",
+      "id": "section-8~office-of-legal-affairs~programme-of-work~progressive-development-and-codification-of-internat-2c14736",
       "parentId": "section-8~office-of-legal-affairs~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -31414,7 +31429,7 @@
       }
     },
     {
-      "id": "section-8~international-impartial-and-independent-mechanism-to-assist-",
+      "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",
       "parentId": "section-8",
       "tier": "budget_unit",
       "kind": "entity",
@@ -31549,8 +31564,8 @@
       }
     },
     {
-      "id": "section-8~international-impartial-and-independent-mechanism-to-assist-~programme-of-work",
-      "parentId": "section-8~international-impartial-and-independent-mechanism-to-assist-",
+      "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815~programme-of-work",
+      "parentId": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -33401,7 +33416,7 @@
         "selected_funding_sources": {
           "childAmount": 86155000,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -33437,7 +33452,7 @@
       }
     },
     {
-      "id": "section-9~section-wide-allocations~programme-of-work~intergovernmental-support-and-coordination-for-sustainable-d",
+      "id": "section-9~section-wide-allocations~programme-of-work~intergovernmental-support-and-coordination-for-susta-66ac156",
       "parentId": "section-9~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -34727,7 +34742,7 @@
         "selected_funding_sources": {
           "childAmount": 5828200,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -36233,7 +36248,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~coordination-of-global-advocacy-of-and-support-for-the-new-p",
+      "id": "section-11~section-wide-allocations~programme-of-work~coordination-of-global-advocacy-of-and-support-for-t-3d36ab1",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -36353,7 +36368,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~regional-coordination-of-and-support-for-the-new-partnership",
+      "id": "section-11~section-wide-allocations~programme-of-work~regional-coordination-of-and-support-for-the-new-par-78a270e",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -36473,7 +36488,7 @@
       }
     },
     {
-      "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-support-of-th",
+      "id": "section-11~section-wide-allocations~programme-of-work~public-information-and-awareness-activities-in-suppo-4dc882d",
       "parentId": "section-11~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -36683,7 +36698,7 @@
         "selected_funding_sources": {
           "childAmount": 103743700,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -38489,7 +38504,7 @@
         "selected_funding_sources": {
           "childAmount": 450658200,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -39249,7 +39264,7 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~2021-programmatic-structure-mainstreamed-into-other-subprogr",
+      "id": "section-14~section-wide-allocations~2021-programmatic-structure-mainstreamed-into-other-d5d7847",
       "parentId": "section-14~section-wide-allocations",
       "tier": "detail",
       "kind": "programme",
@@ -39375,8 +39390,8 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~2021-programmatic-structure-mainstreamed-into-other-subprogr~resilience-to-disasters-and-conflicts",
-      "parentId": "section-14~section-wide-allocations~2021-programmatic-structure-mainstreamed-into-other-subprogr",
+      "id": "section-14~section-wide-allocations~2021-programmatic-structure-mainstreamed-into-other-d5d7847~resilience-to-disasters-and-conflicts",
+      "parentId": "section-14~section-wide-allocations~2021-programmatic-structure-mainstreamed-into-other-d5d7847",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -40065,7 +40080,7 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~2022-programmatic-structure~nature-action-formerly-subprogramme-3-healthy-and-productive",
+      "id": "section-14~section-wide-allocations~2022-programmatic-structure~nature-action-formerly-subprogramme-3-healthy-and-pr-e7e7848",
       "parentId": "section-14~section-wide-allocations~2022-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -40305,7 +40320,7 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~2022-programmatic-structure~chemicals-and-pollution-action-formerly-subprogramme-5-chemi",
+      "id": "section-14~section-wide-allocations~2022-programmatic-structure~chemicals-and-pollution-action-formerly-subprogramme-e358e57",
       "parentId": "section-14~section-wide-allocations~2022-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -40425,7 +40440,7 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~2022-programmatic-structure~finance-and-economic-transformations-formerly-subprogramme-6",
+      "id": "section-14~section-wide-allocations~2022-programmatic-structure~finance-and-economic-transformations-formerly-subpro-600b46a",
       "parentId": "section-14~section-wide-allocations~2022-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -40545,7 +40560,7 @@
       }
     },
     {
-      "id": "section-14~section-wide-allocations~2022-programmatic-structure~science-policy-formerly-subprogramme-7-environment-under-rev",
+      "id": "section-14~section-wide-allocations~2022-programmatic-structure~science-policy-formerly-subprogramme-7-environment-u-1d7d7d9",
       "parentId": "section-14~section-wide-allocations~2022-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
@@ -41523,7 +41538,7 @@
       }
     },
     {
-      "id": "section-15~section-wide-allocations~programme-of-work~reduced-spatial-inequality-and-poverty-in-communities-across",
+      "id": "section-15~section-wide-allocations~programme-of-work~reduced-spatial-inequality-and-poverty-in-communitie-ce8b915",
       "parentId": "section-15~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -42213,7 +42228,7 @@
         "selected_funding_sources": {
           "childAmount": 294090600,
           "difference": 200,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -42825,7 +42840,7 @@
         "selected_funding_sources": {
           "childAmount": 285753300,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -42981,7 +42996,7 @@
       }
     },
     {
-      "id": "section-16~section-wide-allocations~programme-of-work~a-comprehensive-and-balanced-approach-to-counter-the-world-d",
+      "id": "section-16~section-wide-allocations~programme-of-work~a-comprehensive-and-balanced-approach-to-counter-the-f6cf4a9",
       "parentId": "section-16~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -43821,7 +43836,7 @@
       }
     },
     {
-      "id": "section-16~section-wide-allocations~programme-of-work~provision-of-secretariat-services-and-substantive-support-to",
+      "id": "section-16~section-wide-allocations~programme-of-work~provision-of-secretariat-services-and-substantive-su-dc88cfd",
       "parentId": "section-16~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -44799,7 +44814,7 @@
       }
     },
     {
-      "id": "section-17~section-wide-allocations~programme-of-work~intergovernmental-support-coordination-and-strategic-partner",
+      "id": "section-17~section-wide-allocations~programme-of-work~intergovernmental-support-coordination-and-strategic-ff56a35",
       "parentId": "section-17~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -45860,7 +45875,7 @@
         "selected_funding_sources": {
           "childAmount": 92861300,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -47196,7 +47211,7 @@
         "selected_funding_sources": {
           "childAmount": 736100,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -49377,7 +49392,7 @@
       }
     },
     {
-      "id": "section-19~section-wide-allocations~programme-of-work~macroeconomic-policy-poverty-reduction-and-financing-for-dev",
+      "id": "section-19~section-wide-allocations~programme-of-work~macroeconomic-policy-poverty-reduction-and-financing-7af8911",
       "parentId": "section-19~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -49857,7 +49872,7 @@
       }
     },
     {
-      "id": "section-19~section-wide-allocations~programme-of-work~information-and-communications-technology-and-disaster-risk-",
+      "id": "section-19~section-wide-allocations~programme-of-work~information-and-communications-technology-and-disast-6fef528",
       "parentId": "section-19~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -51125,7 +51140,7 @@
         "selected_funding_sources": {
           "childAmount": 42766500,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -54179,7 +54194,7 @@
       }
     },
     {
-      "id": "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-central-america-cuba-the-dominican",
+      "id": "section-21~section-wide-allocations~programme-of-work~subregional-activities-in-central-america-cuba-the-d-49ba8ef",
       "parentId": "section-21~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -54419,7 +54434,7 @@
       }
     },
     {
-      "id": "section-21~section-wide-allocations~programme-of-work~support-for-regional-and-subregional-integration-and-coopera",
+      "id": "section-21~section-wide-allocations~programme-of-work~support-for-regional-and-subregional-integration-and-1e40080",
       "parentId": "section-21~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -55577,7 +55592,7 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
       "parentId": "section-22~section-wide-allocations",
       "tier": "detail",
       "kind": "programme",
@@ -55721,8 +55736,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~social-development",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~social-development",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -55808,8 +55823,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~technology-for-development-and-regional-integration",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~technology-for-development-and-regional-integration",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
@@ -55895,8 +55910,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~statistics-for-evidence-based-policymaking",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~statistics-for-evidence-based-policymaking",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "5",
@@ -55982,8 +55997,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme~advancement-of-women",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogamme",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~advancement-of-women",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "6",
@@ -56069,7 +56084,7 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
       "parentId": "section-22~section-wide-allocations",
       "tier": "detail",
       "kind": "programme",
@@ -56213,8 +56228,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm~social-development",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~social-development",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -56300,8 +56315,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm~technology-for-development-and-regional-integration",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~technology-for-development-and-regional-integration",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
@@ -56387,8 +56402,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm~statistics-for-evidence-based-policymaking",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~statistics-for-evidence-based-policymaking",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "5",
@@ -56474,8 +56489,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm~advancement-of-women",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-subprogramm",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~advancement-of-women",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "6",
@@ -58666,7 +58681,7 @@
       }
     },
     {
-      "id": "section-23~section-programme-allocations~sectoral-advisory-services~international-drug-control-crime-and-terrorism-prevention-an",
+      "id": "section-23~section-programme-allocations~sectoral-advisory-services~international-drug-control-crime-and-terrorism-preve-a44ea4d",
       "parentId": "section-23~section-programme-allocations~sectoral-advisory-services",
       "tier": "detail",
       "kind": "subprogramme",
@@ -59349,7 +59364,7 @@
       }
     },
     {
-      "id": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-latin-america-and-the-car",
+      "id": "section-23~section-programme-allocations~regional-and-subregional-advisory-services~economic-and-social-development-in-latin-america-and-0a8dde8",
       "parentId": "section-23~section-programme-allocations~regional-and-subregional-advisory-services",
       "tier": "detail",
       "kind": "subprogramme",
@@ -60005,7 +60020,7 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "parentId": "section-24",
       "tier": "budget_unit",
       "kind": "entity",
@@ -60199,8 +60214,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "C",
@@ -60384,8 +60399,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~advisory-services-technical-cooperation-and-field-activities",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~advisory-services-technical-cooperation-and-field-activities",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "3",
@@ -60563,8 +60578,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~supporting-the-human-rights-council-its-subsidiary-bodies-an",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~supporting-the-human-rights-council-its-subsidiary-b-9148cc0",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
@@ -60742,8 +60757,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~human-rights-mainstreaming-right-to-development-and-research",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~human-rights-mainstreaming-right-to-development-and-f282204",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "1",
@@ -60921,8 +60936,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work~supporting-human-rights-treaty-bodies",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-of-work",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work~supporting-human-rights-treaty-bodies",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -61100,8 +61115,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~programme-support",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-support",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "D",
@@ -61279,8 +61294,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~policymaking-organs",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~policymaking-organs",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "A",
@@ -61458,8 +61473,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~executive-direction-and-management",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~executive-direction-and-management",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "B",
@@ -61578,8 +61593,8 @@
       }
     },
     {
-      "id": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig~executive-management-and-direction",
-      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-human-rig",
+      "id": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~executive-management-and-direction",
+      "parentId": "section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62",
       "tier": "detail",
       "kind": "component",
       "code": "B",
@@ -63419,7 +63434,7 @@
       }
     },
     {
-      "id": "section-27~section-wide-allocations~executive-direction-and-management~united-nations-monitoring-mechanism-for-the-syrian-arab-repu",
+      "id": "section-27~section-wide-allocations~executive-direction-and-management~united-nations-monitoring-mechanism-for-the-syrian-a-eea4b8c",
       "parentId": "section-27~section-wide-allocations~executive-direction-and-management",
       "tier": "detail",
       "kind": "subprogramme",
@@ -64286,7 +64301,7 @@
       }
     },
     {
-      "id": "section-27~section-wide-allocations~programme-of-work~office-of-the-united-nations-emergency-ebola-response-coordi",
+      "id": "section-27~section-wide-allocations~programme-of-work~office-of-the-united-nations-emergency-ebola-respons-2db0961",
       "parentId": "section-27~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
@@ -66764,7 +66779,7 @@
       }
     },
     {
-      "id": "section-29B~section-wide-allocations~subprogramme-1-support-operations~component-3-health-care-management-and-occupational-safety-a",
+      "id": "section-29B~section-wide-allocations~subprogramme-1-support-operations~component-3-health-care-management-and-occupational-b2fdf1f",
       "parentId": "section-29B~section-wide-allocations~subprogramme-1-support-operations",
       "tier": "detail",
       "kind": "component",
@@ -70644,7 +70659,7 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "parentId": "section-29A~section-wide-allocations",
       "tier": "detail",
       "kind": "subprogramme",
@@ -71033,8 +71048,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-1-enterprise-resource-planning-solution",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-1-enterprise-resource-planning-solution",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": "1",
@@ -71212,8 +71227,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-old-secretariat-of-the-headquarters-committee-on",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-3-old-secretariat-of-the-headquarters-comm-9ae9e73",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": null,
@@ -71391,8 +71406,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-2-services-to-the-fifth-committee-of-the-general-a",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-2-services-to-the-fifth-committee-of-the-g-957cefb",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": "2",
@@ -71570,8 +71585,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-4-old-management-evaluation-component-for-the-admi",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-4-old-management-evaluation-component-for-b9ddb08",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": null,
@@ -71749,8 +71764,8 @@
       }
     },
     {
-      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service~component-3-new-management-advisory-services",
-      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-service",
+      "id": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7~component-3-new-management-advisory-services",
+      "parentId": "section-29A~section-wide-allocations~subprogramme-1-enterprise-resource-planning-solution-99341e7",
       "tier": "detail",
       "kind": "component",
       "code": null,
@@ -73573,7 +73588,7 @@
         "selected_funding_sources": {
           "childAmount": 103554400,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -75431,7 +75446,7 @@
         "selected_funding_sources": {
           "childAmount": 37043300,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -76694,7 +76709,7 @@
         "selected_funding_sources": {
           "childAmount": 99275800,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -77871,7 +77886,7 @@
       }
     },
     {
-      "id": "section-31~united-nations-system-chief-executives-board-for-coordinatio",
+      "id": "section-31~united-nations-system-chief-executives-board-for-coo-82b52a9",
       "parentId": "section-31",
       "tier": "budget_unit",
       "kind": "entity",
@@ -80030,7 +80045,7 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replacements-proj",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
       "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
       "tier": "detail",
       "kind": "allocation",

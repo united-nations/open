@@ -228,8 +228,8 @@ test("kinds match Results and Mandates", () => {
   );
 });
 
-test("root parts of budget-ppb-2025.json sum to its value", () => {
-  const root = json("budget-ppb-2025.json").nodes.find(
+test("root parts of budget-ppb-expenditure-2025.json sum to its value", () => {
+  const root = json("budget-ppb-expenditure-2025.json").nodes.find(
     (node) => !node.parentId,
   );
   const aggregate = budgetNodeAggregate(root, "expenditure");

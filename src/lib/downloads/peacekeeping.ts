@@ -198,9 +198,20 @@ function budgetRows(
   const { missions, accounts } = peacekeepingBudgetRowNodes(data);
   const classNodes = data.nodes.filter((node) => node.tier === "class");
   const itemNodes = data.nodes.filter((node) => node.tier === "item");
-  for (const node of data.nodes)
-    if (!["whole", "mission", "class", "item"].includes(node.tier))
+  for (const node of data.nodes) {
+    if (!["whole", "mission", "class", "item", "account"].includes(node.tier))
       throw new Error(`${file}: unexpected tier ${node.tier}`);
+    // Account nodes repeat the supplement accounts in the tree, so that the
+    // root equals meta.total; the rows below come from the supplement.
+    if (
+      node.tier === "account" &&
+      !accounts.some(
+        (account) =>
+          account.code === node.code && account.amount === node.amount,
+      )
+    )
+      throw new Error(`${file}: account node ${node.id} has no account`);
+  }
 
   // The page's rows: one for each mission and account, largest first.
   const top = [

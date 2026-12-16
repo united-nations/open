@@ -102,7 +102,105 @@ def reviewed_reference(financial, citation_source, identity, year, measure, row_
     }
 
 
+# Printed programme-of-work subtotals that differ from the sum of their printed
+# rows, while the printed parent agrees with that sum (source arithmetic
+# errors, confirmed by the independent harness, SOURCE_ARITH). The node shows
+# the sum of its rows and a note that cites the printed subtotal.
+# (metric, year, node id) -> printed subtotal.
+REVIEWED_SUBTOTAL_ERRORS = {
+    ('proposed', 2022, 'section-29G~section-wide-allocations~programme-of-work'): 15531300,
+    ('proposed', 2025, 'section-29D~section-wide-allocations~programme-of-work'): 14469400,
+    ('proposed', 2027, 'section-5~department-of-peace-operations~programme-of-work'): 6090100,
+}
+
+# Reviewed parent/child differences kept as printed (signed: parent minus
+# children), each with the note that the sidebar shows.
+# (metric, year, node id) -> (difference, note).
+REVIEWED_SOURCE_DIFFERENCES = {
+    ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): (
+        861200,
+        'Corr.1 retains a printed subtotal of $198,776,300; its corrected children sum to $197,915,100. This is a source inconsistency.',
+    ),
+    ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62'): (
+        -861200,
+        'The printed programme-of-work subtotal (Corr.1) exceeds its corrected rows by $861,200; the office total agrees with the corrected rows.',
+    ),
+    ('approved', 2024, 'section-1'): (
+        10000,
+        'A/79/6 (Sect. 1) Table 1.5 prints $1,544,100 as the General Assembly total for travel of representatives of the least developed countries; its object rows and the annex print $1,554,100. The units of this section therefore add to $10,000 less than the printed section total.',
+    ),
+}
+
+
+def _fmt(amount):
+    return f'${amount:,}'
+
+
+# Section 8 regular budget: the Introduction prints a section total that
+# includes subventions to the special courts; the fascicle schedules, from
+# which the tree is built, do not itemize them. Values read from the DOCX by
+# the independent review harness (CONTROL vs_introduction).
+# (metric, year) -> (section value in the tree, Introduction value, document).
+SECTION8_INTRODUCTION_CONTROLS = {
+    ('expenditure', 2019): (30091200, 38801200, 'A/75/6 (Introduction)'),
+    ('expenditure', 2020): (48880100, 58277400, 'A/76/6 (Introduction)'),
+    ('expenditure', 2021): (49883200, 74552400, 'A/77/6 (Introduction)'),
+    ('approved', 2022): (58331100, 64331100, 'A/77/6 (Introduction)'),
+    ('expenditure', 2023): (58904800, 67279000, 'A/79/6 (Introduction)'),
+    ('expenditure', 2024): (59191700, 63414600, 'A/80/6 (Introduction)'),
+}
+
+
+def disclose_section8_introduction_difference(payload, metric):
+    """Note on Section 8 where the Introduction total includes un-itemized subventions.
+
+    The amount in the tree is not changed (DECISIONS P2 is open): the node
+    gets a note and a controlDifference record. A changed tree value stops
+    the export, so that the reviewed list is checked again.
+    """
+    control = SECTION8_INTRODUCTION_CONTROLS.get((metric, payload['meta']['year']))
+    if not control:
+        return
+    tree_value, printed, symbol = control
+    section = next(n for n in payload['nodes'] if n['id'] == 'section-8')
+    if section['values'].get('regular_budget') != tree_value:
+        raise ValueError(
+            f"Section 8 {metric} {payload['meta']['year']}: regular budget "
+            f"{section['values'].get('regular_budget')} is not the reviewed {tree_value}"
+        )
+    difference = printed - tree_value
+    section['controlDifference'] = {'control': symbol, 'printedAmount': printed, 'difference': difference}
+    note = (
+        f'Regular budget: the Introduction ({symbol}) prints {_fmt(printed)} for this section, '
+        f'{_fmt(difference)} more than the units shown. The fascicle schedules do not itemize the '
+        'difference: the Introduction includes the subventions to the special courts in this section.'
+    )
+    section['note'] = f"{section['note']} {note}" if section.get('note') else note
+
+
+# Reviewed basis notes on single figures: what the printed amount includes.
+# (metric, year, node id) -> (note, symbol, pdf page).
+REVIEWED_BASIS_NOTES = {
+    ('expenditure', 2025, 'section-1~resident-coordinator-system'): (
+        'Includes expenditure of $53 million under the commitment authority of General Assembly '
+        'resolution 79/258 A (commitments not exceeding $53 million for the resident coordinator '
+        'system in 2025), not under an appropriation.',
+        'A/81/6 (Sect. 1)', 137,
+    ),
+}
+
+
+def add_basis_notes(payload, metric):
+    for (target_metric, year, node_id), (text, symbol, page) in REVIEWED_BASIS_NOTES.items():
+        if (target_metric, year) != (metric, payload['meta']['year']):
+            continue
+        node = next(n for n in payload['nodes'] if n['id'] == node_id)
+        node['basisNote'] = {'text': text, 'symbol': symbol, 'pdfPage': page}
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
+    add_basis_notes(payload, metric)
+    disclose_section8_introduction_difference(payload, metric)
     if metric == 'expenditure':
         return
     year = payload['meta']['year']
@@ -141,6 +239,131 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         coverage = payload['meta']['metricCoverage']
         coverage['budgetUnits'] += 1
         coverage['byMetric'][metric] += 1
+
+    if metric == 'proposed' and year == 2021:
+        # A/75/6 prints its proposed controls after recosting. The Sect. 31
+        # grant tables (31.9, 31.17, 31.26) print the United Nations share
+        # only before recosting; annex Table A.1 (pp. 42-43) prints it after
+        # recosting. Bind the annex rows; the whole must then equal the
+        # Introduction total after recosting (p. 66).
+        cell = 'ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0034|r{:04d}|c0010'
+        shares = (
+            ('section-31~international-civil-service-commission', 13, 'International Civil Service Commission', 42),
+            ('section-31~joint-inspection-unit', 14, 'Joint Inspection Unit', 42),
+            ('section-31~united-nations-system-chief-executives-board-for-coo-82b52a9', 15,
+             'United Nations System Chief Executives Board for Coordination', 43),
+        )
+        section = nodes['section-31']
+        if section['values'] or any(nodes[node_id]['values'] for node_id, *_ in shares):
+            raise ValueError('Section 31 proposed 2021 already has a value; review the annex binding')
+        for node_id, row, label, page in shares:
+            amount, source = reviewed_reference(
+                financial, citation_source, cell.format(row), year, 'estimate_after_recosting', label, page,
+            )
+            set_amount(nodes[node_id], amount, [source])
+            nodes[node_id]['basis'] = 'printed'
+        amount, source = reviewed_reference(
+            financial, citation_source, cell.format(16), year, 'estimate_after_recosting', 'Total', 43,
+        )
+        if sum(nodes[node_id]['amount'] for node_id, *_ in shares) != amount:
+            raise ValueError('Section 31 annex shares do not add to the annex total')
+        set_amount(section, amount, [source])
+        section['basis'] = 'printed'
+        parent = section['parentId']
+        while parent:
+            ancestor = nodes[parent]
+            set_amount(ancestor, sum(n['amount'] for n in nodes.values() if n['parentId'] == ancestor['id']))
+            parent = ancestor['parentId']
+        whole_amount, whole_source = reviewed_reference(
+            financial, citation_source,
+            'ppb2021:A_75_6 (INTRODUCTION)|word/document.xml|t0024|r0018|c0010',
+            year, 'estimate_after_recosting', 'Total', 66,
+        )
+        if nodes['whole']['amount'] != whole_amount:
+            raise ValueError(f"Proposed 2021 whole {nodes['whole']['amount']:,} differs from the Introduction total {whole_amount:,}")
+        set_amount(nodes['whole'], whole_amount, [whole_source])
+        nodes['whole']['basis'] = 'printed'
+
+    if (metric, year) in (('approved', 2019), ('proposed', 2020)):
+        # A/74/6 (Sect. 8): the section total in the exported tree is the
+        # Office of Legal Affairs table total; it leaves out the two
+        # investigative mechanisms that are units of the same section.
+        # Table III (overview by entity) prints the section by entity. The
+        # subventions to the Extraordinary Chambers in the Courts of Cambodia
+        # and the Residual Special Court for Sierra Leone (2019: $10,037,000)
+        # are not itemized in the fascicle schedules and stay out, as in the
+        # other editions (DECISIONS P2 is open).
+        section = nodes['section-8']
+        units = [n for n in nodes.values() if n['parentId'] == 'section-8']
+        if len(units) != 3 or any('regular_budget' not in n['values'] for n in units):
+            raise ValueError(f'Unexpected Section 8 units in {year}')
+        office = next(n for n in units if n['label'] == 'Office of Legal Affairs')
+        if section['amount'] != office['amount']:
+            raise ValueError(f'Section 8 {year} no longer uses the Office of Legal Affairs total')
+        total = sum(n['amount'] for n in units)
+        delta = total - section['amount']
+        set_amount(section, total)
+        section['basis'] = 'derived'
+        if metric == 'approved':
+            printed, subventions = 47395000, 10037000
+            section['note'] = (
+                f'Sum of the three units of the section. A/74/6 (Sect. 8), Table III, prints a 2019 '
+                f'appropriation of {_fmt(printed)} for the section. That total also includes {_fmt(subventions)} '
+                'for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for '
+                'Sierra Leone, which the fascicle schedules do not itemize and which are not included here.'
+            )
+            section['controlDifference'] = {
+                'control': 'A/74/6 (Sect. 8), Table III', 'printedAmount': printed,
+                'difference': printed - total,
+            }
+        else:
+            section['note'] = (
+                'Sum of the three units of the section, after recosting. A/74/6 (Sect. 8), Table III, '
+                f'prints the section only before recosting ({_fmt(58894100)}).'
+            )
+        parent = section['parentId']
+        while parent:
+            ancestor = nodes[parent]
+            set_amount(ancestor, ancestor['amount'] + delta)
+            parent = ancestor['parentId']
+
+    for (target_metric, target_year, node_id), printed in REVIEWED_SUBTOTAL_ERRORS.items():
+        if (target_metric, target_year) != (metric, year):
+            continue
+        node = nodes[node_id]
+        rows = [n for n in nodes.values() if n['parentId'] == node_id]
+        if node['amount'] != printed or not rows or any('regular_budget' not in n['values'] for n in rows):
+            raise ValueError(f'Reviewed subtotal error changed for {node_id} in {year}')
+        cited = node['metricSources'][metric]['regular_budget']
+        if len(cited) != 1:
+            raise ValueError(f'Expected one printed subtotal citation for {node_id}')
+        source = cited[0]
+        rows_total = sum(n['amount'] for n in rows)
+        set_amount(node, rows_total)
+        node['basis'] = 'derived'
+        # Generated roll-ups above the subtotal added the printed subtotal;
+        # move them with it. Stop at the first parent that is not such a
+        # roll-up: that is the printed total which agrees with the rows.
+        delta = rows_total - printed
+        parent = node['parentId']
+        while parent:
+            ancestor = nodes[parent]
+            children_total = sum(n['amount'] for n in nodes.values() if n['parentId'] == parent)
+            if ancestor['amount'] != children_total - delta:
+                break
+            set_amount(ancestor, children_total)
+            parent = ancestor['parentId']
+        node['sourceDiscrepancy'] = {'printedAmount': printed, 'childAmount': rows_total, 'source': source}
+        node['note'] = (
+            f"Sum of the itemized rows. {source['symbol']} prints a subtotal of {_fmt(printed)} "
+            f"(\"{source['rowLabel']}\", p. {source['pdfPage']}); its itemized rows add to {_fmt(rows_total)}. "
+            'The printed parent total agrees with the rows.'
+        )
+
+    for (target_metric, target_year, node_id), (difference, note) in REVIEWED_SOURCE_DIFFERENCES.items():
+        if (target_metric, target_year) == (metric, year):
+            source_discrepancies[node_id] = difference
+            nodes[node_id]['note'] = note
 
     if metric == 'proposed' and year == 2027:
         controls = (
@@ -181,6 +404,10 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
 
     if metric == 'proposed' and year == 2025:
         node = nodes['section-24']
+        # The original A/79/6 (Sect. 24) total; Corr.1 Annex III lowers it by
+        # $861,200. Stop if the release value is no longer the one replaced.
+        if node['amount'] != 241071400:
+            raise ValueError(f"Section 24 proposed 2025 is {node['amount']:,}, not the reviewed 241,071,400")
         delta = 240210200 - node['amount']
         source = reference('A/79/6 (Sect. 24)/Corr.1', 9, 'Total', 2025, 'Annex III')
         source['operand'] = {'amount': 240210200, 'currency': 'USD'}
@@ -211,9 +438,9 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
 
     if (metric, year) in (('approved', 2026), ('proposed', 2027)) and 'section-8' in nodes:
         # Section 8 Annex III p. 91 excludes the two courts from the
-        # non-expenditure columns. The projection matched their expenditure
-        # residual to the same three offices already included in the section.
-        courts_id = 'section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-residua'
+        # non-expenditure columns. Their expenditure residual has no approved
+        # or proposed value: the three offices already add to the section.
+        courts_id = 'section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77'
         courts = nodes.pop(courts_id)
         section = nodes['section-8']
         section_total = 62281400 if metric == 'approved' else 64471200
@@ -221,7 +448,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         if (
             len(siblings) != 3
             or any(n['parentId'] == courts_id for n in nodes.values())
-            or courts['amount'] != section_total
+            or courts['values']
             or sum(n['amount'] for n in siblings) != section_total
         ):
             raise ValueError(f'Unexpected Section 8 projection in {year}')
@@ -312,10 +539,10 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
             continue
         published = [n for n in items if 'regular_budget' in n['values']]
         total = sum(n['values'].get('regular_budget', 0) for n in items)
-        difference = total - node['values'].get('regular_budget', 0)
+        # Signed as the producer signs it: parent minus children.
+        difference = node['values'].get('regular_budget', 0) - total
         complete = len(published) == len(items) and difference == 0
-        source_inconsistent = year == 2025 and metric == 'proposed' and node['id'].startswith('section-24~office-') and node['id'].endswith('~programme-of-work')
-        outcome = 'exact' if complete else 'printed_source_discrepancy' if source_inconsistent else 'unreconciled_difference'
+        outcome = 'exact' if complete else 'unreconciled_difference'
         if node['id'] in source_discrepancies:
             difference = node['amount'] - total
             if len(published) != len(items) or difference != source_discrepancies[node['id']]:
@@ -324,8 +551,6 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         node['breakdowns'] = {'regular_budget': {'childAmount': total, 'difference': difference,
                               'outcome': outcome, 'completeness': 'complete' if complete else 'incomplete'}}
         node['completeness'] = 'complete' if complete else 'incomplete'
-        if source_inconsistent:
-            node['note'] = 'Corr.1 retains a printed subtotal of $198,776,300; its corrected children sum to $197,915,100. This is a source inconsistency.'
     root = next(n for n in payload['nodes'] if n['parentId'] is None)
     payload['meta']['total'] = root['amount']
     payload['meta']['metrics'][metric]['total'] = root['amount']

@@ -1,0 +1,262 @@
+"""Regression tests for the programme-budget and peacekeeping budget exporter."""
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "python"))
+
+
+def load_exporter():
+    spec = importlib.util.spec_from_file_location(
+        "export_budget_json", ROOT / "python" / "12-export_budget_json.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+EXPORTER = load_exporter()
+
+
+class CalculatedRemainderTest(unittest.TestCase):
+    def test_positive_remainder_is_assigned(self):
+        self.assertEqual(EXPORTER.calculated_remainder(1000, 400), 600)
+
+    def test_zero_remainder_is_unavailable(self):
+        self.assertIsNone(EXPORTER.calculated_remainder(1000, 1000))
+
+    def test_negative_remainder_raises(self):
+        with self.assertRaises(EXPORTER.NegativeRemainder) as raised:
+            EXPORTER.calculated_remainder(1000, 1200)
+        self.assertEqual(raised.exception.amount, -200)
+
+
+def financial_fixture(operation: str) -> tuple[dict, dict]:
+    """One parent row, one sibling row and a remainder derived from both."""
+    def citation(row: int) -> dict:
+        return {"citationId": f"c{row}", "tableId": "t1", "row": row}
+
+    def observation(row: int, measure: str, year: int, amount: int) -> dict:
+        return {
+            "observationId": f"o{row}-{measure}",
+            "citationId": f"c{row}",
+            "lens": {"edition": 2020, "currency": "USD", "fundingSource": "regular_budget",
+                     "measure": measure, "dataYear": year},
+            "money": {"amountExact": str(amount)},
+            "sourceContext": {"section": "4"},
+        }
+
+    financial = {
+        "citations": [citation(1), citation(2)],
+        "observations": [
+            observation(1, "approved", 2019, 1000),
+            observation(2, "approved", 2019, 1000),
+        ],
+        "derivations": [{
+            "derivationId": "d-remainder", "operation": operation,
+            "inputFactIds": ["o1-expenditure", "o2-expenditure"],
+        }],
+    }
+    node = {
+        "kind": "allocation",
+        "values": {"regular_budget": {
+            "sourceCitationIds": ["c1", "c2"],
+            "total": {"basis": "derived", "derivationId": "d-remainder"},
+        }},
+    }
+    return financial, node
+
+
+class SubtractionRemainderTest(unittest.TestCase):
+    """B-06: a remainder derived by subtraction must not add its cited rows."""
+
+    def test_difference_remainder_does_not_sum_cited_rows(self):
+        financial, node = financial_fixture("difference")
+        resolve, references, _ = EXPORTER.metric_value_resolver(
+            financial, {"lens": {"edition": 2020}}
+        )
+        self.assertIsNone(resolve(node, "regular_budget", "approved"))
+        self.assertEqual(references(node, "regular_budget", "approved"), [])
+
+    def test_sum_derivation_still_adds_cited_rows(self):
+        financial, node = financial_fixture("sum")
+        resolve, _, _ = EXPORTER.metric_value_resolver(
+            financial, {"lens": {"edition": 2020}}
+        )
+        self.assertEqual(resolve(node, "regular_budget", "approved"), 2000)
+
+
+class RecostingBasisTest(unittest.TestCase):
+    """B-08: one recosting basis per edition; the other basis gives no value."""
+
+    def fixture(self, measures):
+        financial = {"citations": [{"citationId": "c1", "tableId": "t1", "row": 1}], "observations": [], "derivations": []}
+        for index, (measure, amount) in enumerate(measures):
+            financial["observations"].append({
+                "observationId": f"o{index}", "citationId": "c1",
+                "lens": {"edition": 2021, "currency": "USD", "fundingSource": "regular_budget",
+                         "measure": measure, "dataYear": 2021},
+                "money": {"amountExact": str(amount)},
+            })
+        node = {"kind": "entity", "values": {"regular_budget": {"sourceCitationIds": ["c1"]}}}
+        return financial, node
+
+    def test_edition_basis_is_chosen(self):
+        financial, node = self.fixture([("estimate_before_recosting", 100), ("estimate_after_recosting", 103)])
+        resolve, _, other = EXPORTER.metric_value_resolver(financial, {"lens": {"edition": 2021}})
+        self.assertEqual(resolve(node, "regular_budget", "proposed"), 103)
+        self.assertEqual(other, set())
+
+    def test_row_with_only_other_basis_has_no_value(self):
+        financial, node = self.fixture([("estimate_before_recosting", 100)])
+        resolve, _, other = EXPORTER.metric_value_resolver(financial, {"lens": {"edition": 2021}})
+        self.assertIsNone(resolve(node, "regular_budget", "proposed"))
+        self.assertEqual(other, {(("t1", 1), "regular_budget")})
+
+    def test_every_edition_has_one_basis(self):
+        for edition in EXPORTER.PPB_EDITIONS:
+            self.assertIn(EXPORTER.PROPOSED_RECOSTING_BASIS[edition], EXPORTER.RECOSTING_MEASURES)
+
+
+class NodeIdTest(unittest.TestCase):
+    """B-01: ids do not depend on truncation or on row order."""
+
+    def test_labels_sharing_sixty_characters_get_different_ids(self):
+        prefix = "Office of the Special Envoy of the Secretary-General for the "
+        first = EXPORTER.slug(prefix + "implementation of Security Council resolution 1559 (2004)")
+        second = EXPORTER.slug(prefix + "Horn of Africa")
+        self.assertNotEqual(first, second)
+        self.assertLessEqual(len(first), EXPORTER.SLUG_LIMIT)
+        self.assertLessEqual(len(second), EXPORTER.SLUG_LIMIT)
+
+    def test_short_slug_is_unchanged(self):
+        self.assertEqual(EXPORTER.slug("Programme of work"), "programme-of-work")
+
+    def test_repeated_id_under_one_parent_raises(self):
+        used = set()
+        EXPORTER.stable_id("section-3", "Programme of work", used)
+        with self.assertRaises(ValueError):
+            EXPORTER.stable_id("section-3", "Programme of work", used)
+        self.assertEqual(
+            EXPORTER.stable_id("section-4", "Programme of work", used),
+            "section-4~programme-of-work",
+        )
+
+
+class PruneUnpricedNodesTest(unittest.TestCase):
+    """B-04: an RB-only stage keeps no node without a value."""
+
+    def payload(self):
+        def node(node_id, parent, values, tier="detail"):
+            return {"id": node_id, "parentId": parent, "tier": tier,
+                    "label": node_id, "values": values}
+        return {
+            "meta": {"measure": "approved", "label": "fixture"},
+            "nodes": [
+                node("whole", None, {"regular_budget": 10}, "whole"),
+                node("unit", "whole", {"regular_budget": 10}, "budget_unit"),
+                node("unit~priced", "unit", {"regular_budget": 10}),
+                node("unit~printed-zero", "unit", {"regular_budget": 0}),
+                node("unit~xb-only", "unit", {}),
+                node("unit~xb-only~child", "unit~xb-only", {}),
+                node("unit~empty-wrapper", "unit", {}),
+                node("unit~empty-wrapper~priced", "unit~empty-wrapper", {"regular_budget": 1}),
+            ],
+        }
+
+    def test_prunes_empty_branches_and_lists_them(self):
+        payload = self.payload()
+        EXPORTER.prune_unpriced_nodes(payload)
+        kept = [node["id"] for node in payload["nodes"]]
+        self.assertNotIn("unit~xb-only", kept)
+        self.assertNotIn("unit~xb-only~child", kept)
+        self.assertIn("unit~printed-zero", kept)
+        self.assertIn("unit~empty-wrapper", kept)
+        self.assertEqual(
+            [item["id"] for item in payload["meta"]["prunedNodes"]],
+            ["unit~xb-only", "unit~xb-only~child"],
+        )
+        self.assertEqual(payload["meta"]["metricCoverage"]["budgetUnits"], 1)
+
+    def test_refuses_expenditure(self):
+        payload = self.payload()
+        payload["meta"]["measure"] = "expenditure"
+        with self.assertRaises(AssertionError):
+            EXPORTER.prune_unpriced_nodes(payload)
+
+
+class CheckTreeTest(unittest.TestCase):
+    """B-05: approved and proposed files fail on an unflagged parent/child gap."""
+
+    def payload(self, outcome):
+        def node(node_id, parent, amount, breakdown=None):
+            entry = {"id": node_id, "parentId": parent, "label": node_id, "tier": "detail",
+                     "amount": amount, "values": {"regular_budget": amount}}
+            if breakdown:
+                entry["breakdowns"] = {"regular_budget": breakdown}
+            return entry
+        return {
+            "meta": {"stream": "ppb", "measure": "approved", "total": 100_000,
+                     "fundingSources": ["regular_budget"]},
+            "nodes": [
+                node("whole", None, 100_000, {"childAmount": 90_000, "difference": 10_000, "outcome": outcome}),
+                node("whole~a", "whole", 90_000),
+            ],
+        }
+
+    def test_unflagged_gap_fails(self):
+        with self.assertRaises(AssertionError):
+            EXPORTER.check_tree(self.payload("unreconciled_difference"), "fixture")
+
+    def test_flagged_gap_passes(self):
+        EXPORTER.check_tree(self.payload("printed_source_discrepancy"), "fixture")
+
+
+class SupersedePkoPayloadTest(unittest.TestCase):
+    """B-15: a later cycle supersedes; the same cycle twice raises."""
+
+    def payload(self, cycle, total):
+        return {"meta": {"cycle": cycle, "total": total}}
+
+    def test_later_cycle_supersedes_and_is_logged(self):
+        payloads = {}
+        EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2024, 10))
+        EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2025, 12))
+        self.assertEqual(payloads["approved-2024"]["meta"]["supersedes"], [{"cycle": 2024, "total": 10}])
+
+    def test_same_cycle_raises(self):
+        payloads = {}
+        EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2025, 10))
+        with self.assertRaises(ValueError):
+            EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2025, 12))
+
+
+class ReleaseVerdictTest(unittest.TestCase):
+    """The release verdict is carried into meta.source; fail needs a reviewed exception."""
+
+    def financial(self, verdict):
+        return {"edition": 2025, "verificationRuns": [{
+            "verdict": verdict, "artifactKind": "unverified_snapshot",
+            "verificationRunId": "run", "gitHead": "abc",
+        }]}
+
+    def test_verdict_is_recorded(self):
+        source = EXPORTER.release_source(self.financial("pass"))
+        self.assertEqual(source["verification"]["verdict"], "pass")
+        self.assertEqual(source["verification"]["producerGitHead"], "abc")
+        self.assertIn("manifestSha256", source)
+
+    def test_fail_without_reviewed_exception_raises(self):
+        saved = dict(EXPORTER.REVIEWED_RELEASE_VERDICTS)
+        EXPORTER.REVIEWED_RELEASE_VERDICTS.clear()
+        try:
+            with self.assertRaises(AssertionError):
+                EXPORTER.release_source(self.financial("fail"))
+        finally:
+            EXPORTER.REVIEWED_RELEASE_VERDICTS.update(saved)
+
+
+if __name__ == "__main__":
+    unittest.main()

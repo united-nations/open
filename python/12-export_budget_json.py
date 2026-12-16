@@ -18,6 +18,7 @@ programme-budget-data checkout
 `python -m pipeline.extract.financial_pages`). A missing index is an error that
 names the command. `--no-pdf-page-index` switches the step off on purpose (for
 example on a machine without the PDFs); the citations then have no page.
+`--producer-dir <path>` reads the page indexes from another checkout.
 
 The import verifies every PPB and PKO file against the release's SHA256SUMS.
 For development only, `--local-financial` can refresh the PPB cache from a
@@ -120,9 +121,71 @@ RELEASE = {
     "release": "financial-data-v1.8",
     "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
 }
-PKO_RELEASE = RELEASE
+
+# Release verdicts that may be published, with the reason. Any other
+# verdict "fail" stops the export.
+REVIEWED_RELEASE_VERDICTS = {
+    ("financial-data-v1.8", "fail"): (
+        "Every edition of financial-data-v1.8 is an unverified snapshot "
+        "(verdict fail). It stays the published input until its successor "
+        "release replaces it."
+    ),
+}
+
+
+def release_source(financial: dict | None = None) -> dict:
+    """The release reference for meta.source, with its verification state.
+
+    `financial` is one edition's financial file; its verification run gives
+    the edition verdict and the producer's git head.
+    """
+    manifest_path = SRC / "release-manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["releaseId"] == RELEASE["release"], "unexpected release manifest"
+    source = {
+        **RELEASE,
+        "manifestSha256": sha256(manifest_path),
+        "dataVerification": manifest["dataVerification"],
+        "releaseIntegrity": manifest["releaseIntegrity"],
+    }
+    if financial is not None:
+        runs = financial["verificationRuns"]
+        assert len(runs) == 1, f"PPB {financial['edition']}: expected one verification run"
+        run = runs[0]
+        verdict = run["verdict"]
+        if verdict == "fail":
+            reason = REVIEWED_RELEASE_VERDICTS.get((RELEASE["release"], verdict))
+            if reason is None:
+                raise AssertionError(
+                    f"PPB {financial['edition']}: release verdict fail, and no reviewed exception"
+                )
+        else:
+            reason = None
+        source["verification"] = {
+            "verdict": verdict,
+            "artifactKind": run["artifactKind"],
+            "verificationRunId": run["verificationRunId"],
+            "producerGitHead": run["gitHead"],
+            **({"reviewedException": reason} if reason else {}),
+        }
+    return source
 
 PPB_EDITIONS = range(2020, 2028)
+
+# The recosting basis of the proposed estimates in each edition: the basis of
+# the edition's printed section controls (Introduction and section totals).
+# A/74/6 and A/75/6 print their controls after recosting; A/76/6 to A/81/6
+# print them before recosting.
+RECOSTING_MEASURES = ("estimate_after_recosting", "estimate_before_recosting")
+PROPOSED_RECOSTING_BASIS = {
+    2020: "estimate_after_recosting",
+    2021: "estimate_after_recosting",
+    **{edition: "estimate_before_recosting" for edition in range(2022, 2028)},
+}
+RECOSTING_LABELS = {
+    "estimate_after_recosting": "after recosting",
+    "estimate_before_recosting": "before recosting",
+}
 PKO_CYCLES = (2024, 2025, 2026)
 
 # PPB 2020 is retained as a partial regular-budget-only view; its source
@@ -171,6 +234,16 @@ COST_CLASS_LABELS = {
     for cost_class in SECRETARIAT_TAXONOMIES["cost_classes"]
 }
 MISSION_NAMES = SECRETARIAT_TAXONOMIES["peacekeeping_mission_names"]
+# One code per Secretariat entity across the portal: the release's PKO codes
+# go through the shared alias map (the release calls the Brindisi base
+# UNGSC; the overview, the audited files and A/80/605 use UNLB).
+SECRETARIAT_CODE_ALIASES = json.loads(Path("data/secretariat-entities.json").read_text())["aliases"]
+
+
+def pko_code(release_code: str) -> str:
+    code = SECRETARIAT_CODE_ALIASES.get(release_code, release_code)
+    assert code in MISSION_NAMES, f"PKO code {release_code} ({code}) has no mission name"
+    return code
 
 
 def sha256(path: Path) -> str:
@@ -197,11 +270,25 @@ def release_checksums(release_dir: Path) -> dict[str, str]:
     return checksums
 
 
+SLUG_LIMIT = 60
+
+
 def slug(text: str) -> str:
+    """A readable id part for a label; unique for each distinct label.
+
+    A slug longer than 60 characters keeps its first 52 characters and adds
+    a 7-character hash of the full slug. Two labels that share the first 60
+    characters (the special envoys of Sect. 3, the 1540 and 1718 Committees)
+    therefore keep different ids, whatever the row order.
+    """
     out = "".join(c.lower() if c.isalnum() else "-" for c in text)
     while "--" in out:
         out = out.replace("--", "-")
-    return out.strip("-")[:60] or "item"
+    out = out.strip("-") or "item"
+    if len(out) <= SLUG_LIMIT:
+        return out
+    digest = hashlib.sha1(out.encode("utf-8")).hexdigest()[:7]
+    return f"{out[:SLUG_LIMIT - 8].rstrip('-')}-{digest}"
 
 
 def money(block: dict | None) -> int | None:
@@ -293,6 +380,10 @@ def inherit_metric_sources(nodes: list[dict]) -> None:
 
 
 PDF_PAGE_INDEX_OFF_FLAG = "--no-pdf-page-index"
+# The producer has no PDF page index for the 2020 edition (A/74/6); its
+# citations keep no page. This is declared here, not inferred from a missing
+# file: every other edition must have its index.
+PPB_EDITIONS_WITHOUT_PAGE_INDEX = frozenset({2020})
 
 
 def pdf_page_index_path(edition: int) -> Path:
@@ -349,11 +440,12 @@ def stable_id(parent_id: str, label: str, used: set[str]) -> str:
     the one part that does move: the Office of Counter-Terrorism is heading VI
     of section 3 in the 2025 edition and heading V in the 2027 one.
     """
-    tail = slug(label)
-    candidate = f"{parent_id}~{tail}"
-    i = 2
-    while candidate in used:
-        candidate, i = f"{parent_id}~{tail}-{i}", i + 1
+    candidate = f"{parent_id}~{slug(label)}"
+    if candidate in used:
+        # A suffix by row order (-2, -3) would give the same id to different
+        # rows in different editions. Two rows with one label under one
+        # parent must be resolved in the source data instead.
+        raise ValueError(f"Repeated node id {candidate!r}: two rows {label!r} under one parent")
     used.add(candidate)
     return candidate
 
@@ -425,7 +517,7 @@ def metric_value_resolver(financial: dict | None, view: dict):
     of those same rows.  This retains one stable hierarchy across every lens.
     """
     if not financial:
-        return (lambda _node, _funding, _metric: None), (lambda _node, _funding, _metric: [])
+        return (lambda _node, _funding, _metric: None), (lambda _node, _funding, _metric: []), set()
 
     correct_ola_year(financial)
     edition = int(view["lens"]["edition"])
@@ -445,31 +537,46 @@ def metric_value_resolver(financial: dict | None, view: dict):
         if section is not None:
             observations_by_section.setdefault(str(section), []).append(observation)
 
+    derivations = {row["derivationId"]: row for row in financial.get("derivations", [])}
+    # Source rows that print a proposed value only on the other recosting basis.
+    other_basis_rows: set[tuple[tuple[str, int], str]] = set()
+
+    def uses_subtraction(fact_id: str | None) -> bool:
+        """True when a derived expenditure value subtracts a printed row.
+
+        Such a value (a "not itemized" remainder) cites its parent and its
+        siblings as rows. Their approved or proposed cells must not be added:
+        that sum counts the parent and every sibling again. The remainder step
+        in `build_ppb` calculates the value for these nodes instead.
+        """
+        derivation = derivations.get(fact_id or "")
+        if not derivation:
+            return False
+        return derivation["operation"] == "difference" or any(
+            uses_subtraction(child) for child in derivation["inputFactIds"]
+        )
+
     def candidates(metric: str, funding: str) -> list[tuple[str, int]]:
         if metric == "approved":
             if funding == "regular_budget":
                 measures = ("approved", "appropriation", "estimate", "requirements")
             else:
                 measures = ("estimate", "approved", "appropriation", "requirements")
-            return [
-                (measure, data_year)
-                for data_year in (edition - 1, edition - 2)
-                for measure in measures
-            ]
+            # Approved year = edition - 1. No fallback to another year.
+            return [(measure, edition - 1) for measure in measures]
+        # One recosting basis per edition: the basis of its printed section
+        # controls. A row that prints only the other basis has no value.
+        basis_measure = PROPOSED_RECOSTING_BASIS[edition]
         if funding == "regular_budget":
-            measures = (
-                "proposed", "estimate_after_recosting",
-                "estimate_before_recosting", "estimate", "requirements",
-            )
+            measures = ("proposed", basis_measure, "estimate", "requirements")
         else:
-            measures = (
-                "proposed", "estimate", "estimate_after_recosting",
-                "estimate_before_recosting", "requirements",
-            )
+            measures = ("proposed", "estimate", basis_measure, "requirements")
         return [(measure, edition) for measure in measures]
 
     def select(node: dict, funding: str, metric: str) -> list[dict]:
         value = (node.get("values") or {}).get(funding) or {}
+        if uses_subtraction((value.get("total") or {}).get("derivationId")):
+            return []
         source_ids = value.get("sourceCitationIds") or []
         row_keys = []
         for citation_id in source_ids:
@@ -492,6 +599,13 @@ def metric_value_resolver(financial: dict | None, view: dict):
                     break
             if chosen:
                 selected[chosen["observationId"]] = chosen
+            elif metric == "proposed" and any(
+                row["lens"].get("fundingSource") == funding
+                and row["lens"].get("dataYear") == edition
+                and row["lens"].get("measure") in RECOSTING_MEASURES
+                for row in rows
+            ):
+                other_basis_rows.add((key, funding))
         if not selected:
             # Section controls may be printed in the introduction while the
             # expenditure hierarchy cites the section fascicle (or vice versa).
@@ -533,12 +647,38 @@ def metric_value_resolver(financial: dict | None, view: dict):
                 result.append(source)
         return result
 
-    return resolve, references
+    return resolve, references, other_basis_rows
 
 
 # --------------------------------------------------------------------------
 # Programme budget (PPB)
 # --------------------------------------------------------------------------
+
+class NegativeRemainder(ValueError):
+    def __init__(self, amount: int):
+        super().__init__(f"calculated remainder {amount:,} is below zero")
+        self.amount = amount
+
+
+def calculated_remainder(parent_amount: int, known: int) -> int | None:
+    """The value of the one unpriced child: printed parent minus priced siblings.
+
+    Above zero: the value. Zero: None, because a zero remainder is no evidence
+    that the source prints a zero on that row. Below zero: NegativeRemainder,
+    because the priced siblings then exceed their printed parent.
+    """
+    remainder = parent_amount - known
+    if remainder < 0:
+        raise NegativeRemainder(remainder)
+    return remainder or None
+
+
+# A remainder below zero means that the priced children of a printed parent
+# add to more than the parent. The value stays unavailable; each case must be
+# reviewed against the source and listed here: edition -> (node id, metric,
+# funding, remainder).
+REVIEWED_NEGATIVE_REMAINDERS: dict[int, tuple[tuple[str, str, str, int], ...]] = {}
+
 
 def stream_states(view: dict) -> dict[str, str]:
     """The state of each funding source at the top of the tree.
@@ -645,7 +785,7 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
         return refs
 
     relationships, section_verdicts, entity_summary = entity_index(view)
-    resolve_metric_value, resolve_metric_sources = metric_value_resolver(financial, view)
+    resolve_metric_value, resolve_metric_sources, other_basis_rows = metric_value_resolver(financial, view)
 
     # Walk the tree from the root, so that a node is always built after its
     # parent and can be given an id below its parent's.
@@ -848,6 +988,9 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                     if abs(component_difference) > 5000 and source_flagged
                     else "unreconciled_difference"
                     if abs(component_difference) > 5000
+                    # Up to $5,000: the printed thousands do not add exactly.
+                    else "rounding_difference"
+                    if component_difference
                     else "exact"
                 ),
                 "completeness": (
@@ -954,6 +1097,7 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             for source in metric_evidence(child, metric, funding)
         ]
 
+    negative_remainders: list[tuple[str, str, str, int]] = []
     # If an authoritative parent has exactly one unpriced child for a metric,
     # the missing child's value is the exact remainder after its priced
     # siblings. This principally carries section controls into their single
@@ -976,8 +1120,14 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                     child["metricValues"].get(metric, {}).get(funding, 0)
                     for child in children if child not in missing
                 )
-                remainder = parent_amount - known
-                if remainder >= 0:
+                try:
+                    remainder = calculated_remainder(parent_amount, known)
+                except NegativeRemainder as error:
+                    negative_remainders.append(
+                        (missing[0]["id"], metric, funding, error.amount)
+                    )
+                    continue
+                if remainder is not None:
                     missing[0]["metricValues"].setdefault(metric, {})[funding] = remainder
                     # This is subtraction, not a printed value on the
                     # missing child's row. Preserve its parent and sibling
@@ -995,6 +1145,17 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                             {**ref, "label": f"{FUNDING_NAMES[funding]} — supporting reference for calculated remainder"}
                             for ref in supporting
                         ]
+
+    unreviewed = [
+        item for item in negative_remainders
+        if item not in REVIEWED_NEGATIVE_REMAINDERS.get(edition, ())
+    ]
+    if unreviewed:
+        raise AssertionError(
+            f"PPB {edition}: negative calculated remainders (the priced siblings "
+            f"exceed their printed parent): {unreviewed}. Review each against "
+            f"the source and list it in REVIEWED_NEGATIVE_REMAINDERS."
+        )
 
     roll_up_metrics()
     inherit_metric_sources(nodes)
@@ -1118,7 +1279,16 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             "documentSymbol": symbol,
             "documentUrl": doc_url,
             "omitted": omitted,
-            "source": RELEASE,
+            "recostingBasis": {
+                "measure": PROPOSED_RECOSTING_BASIS[edition],
+                "label": RECOSTING_LABELS[PROPOSED_RECOSTING_BASIS[edition]],
+                # Source rows (table, row, funding) that print a proposed value
+                # only on the other basis; they carry no proposed value.
+                "rowsOnOtherBasisOnly": sorted(
+                    f"{table}|r{row}|{funding}" for (table, row), funding in other_basis_rows
+                ),
+            },
+            "source": release_source(financial),
         },
         "nodes": nodes,
     }
@@ -1170,11 +1340,13 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
 
     root = next(node for node in result["nodes"] if node["parentId"] is None)
     if metric == "proposed":
+        recosting = payload["meta"]["recostingBasis"]
         source_note = (
             f"{target_year} proposed regular budget from PPB {source_edition} "
-            f"({document_symbol}), published in {source_edition - 1}."
+            f"({document_symbol}), published in {source_edition - 1}, "
+            f"{recosting['label']}."
         )
-        scope_label = "Proposed regular budget"
+        scope_label = f"Proposed regular budget, {recosting['label']}"
     elif metric == "approved":
         source_note = (
             f"{target_year} approved regular budget, reported in PPB "
@@ -1223,7 +1395,56 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
     })
     if metric != "expenditure":
         result["meta"]["omitted"] = []
+    if metric == "proposed":
+        result["meta"]["basis"] = {
+            "recosting": recosting["measure"],
+            "label": f"Proposed, {recosting['label']}",
+            "rowsOnOtherBasisOnly": recosting["rowsOnOtherBasisOnly"],
+        }
+    result["meta"].pop("recostingBasis", None)
     return result
+
+
+def prune_unpriced_nodes(payload: dict) -> None:
+    """Remove nodes with no value for an approved or proposed stage.
+
+    These stages carry the regular budget only. The expenditure tree also holds
+    rows that print only other assessed or extrabudgetary amounts (for example
+    the extrabudgetary subprogramme rows of Sect. 4 and Sect. 27). With no
+    regular-budget value they would show as $0. A node goes when it has no
+    value and no descendant with a value; `meta.prunedNodes` lists each one.
+    A printed zero is a value and stays.
+    """
+    metric = payload["meta"]["measure"]
+    assert metric in ("approved", "proposed"), f"no pruning for the {metric} stage"
+    nodes = payload["nodes"]
+    children: dict[str, list[dict]] = {}
+    for node in nodes:
+        children.setdefault(node["parentId"], []).append(node)
+    keep: dict[str, bool] = {}
+
+    def has_value(node: dict) -> bool:
+        if node["id"] not in keep:
+            own = bool(node.get("values"))
+            below = [has_value(child) for child in children.get(node["id"], [])]
+            keep[node["id"]] = own or any(below)
+        return keep[node["id"]]
+
+    for node in nodes:
+        has_value(node)
+    pruned = [node for node in nodes if not keep[node["id"]]]
+    root = next(node for node in nodes if node["parentId"] is None)
+    assert keep[root["id"]], f"{payload['meta']['label']}: no value at all"
+    payload["nodes"] = [node for node in nodes if keep[node["id"]]]
+    payload["meta"]["prunedNodes"] = [
+        {"id": node["id"], "parentId": node["parentId"], "label": node["label"]}
+        for node in pruned
+    ]
+    units = [node for node in payload["nodes"] if node["tier"] == "budget_unit"]
+    payload["meta"]["metricCoverage"] = {
+        "budgetUnits": len(units),
+        "byMetric": {metric: sum(bool(node["values"]) for node in units)},
+    }
 
 
 # --------------------------------------------------------------------------
@@ -1237,6 +1458,10 @@ def build_pko(cycle: dict, view: dict) -> dict:
     # Readable ids that stay the same from one cycle to the next, so that a deep
     # link and an open sidebar survive a move of the year slider:
     # MINURSO, MINURSO~civilian_personnel, MINURSO~civilian_personnel~national-staff.
+    obs = {
+        key: {**o, "mission": pko_code(o["mission"])} if o.get("mission") else o
+        for key, o in obs.items()
+    }
     ids: dict[str, str] = {}
     used: set[str] = set()
     for n in view_nodes:
@@ -1325,7 +1550,7 @@ def build_pko(cycle: dict, view: dict) -> dict:
             "scopeWarning": warning,
             "coverage": coverage,
             "verification": view["verification"],
-            "source": PKO_RELEASE,
+            "source": release_source(),
         },
         "nodes": nodes,
     }
@@ -1354,14 +1579,19 @@ def check_tree(payload: dict, name: str) -> None:
         values = node.get("values") or {}
         return sum(values.get(funding, 0) for funding in selected)
 
-    selections = (
-        list(itertools.chain.from_iterable(
-            itertools.combinations(FUNDING_SOURCES, size)
-            for size in range(1, len(FUNDING_SOURCES) + 1)
+    # Every non-empty combination of the funding sources the file carries
+    # (approved and proposed files carry the regular budget only).
+    if payload["meta"]["stream"] == "ppb":
+        file_funding = [
+            funding for funding in FUNDING_SOURCES
+            if funding in payload["meta"]["fundingSources"]
+        ]
+        selections = list(itertools.chain.from_iterable(
+            itertools.combinations(file_funding, size)
+            for size in range(1, len(file_funding) + 1)
         ))
-        if payload["meta"].get("stream") == "ppb"
-        else [tuple()]
-    )
+    else:
+        selections = [tuple()]
     for selected in selections:
         lens = "+".join(selected) if selected else "all"
         for parent_id, kids in children.items():
@@ -1418,6 +1648,29 @@ def check_tree(payload: dict, name: str) -> None:
             f"{name}: {len(unaccounted)} unflagged parent/child discrepancies remain; "
             f"largest absolute difference {largest:,}"
         )
+
+
+def supersede_pko_payload(payloads: dict[str, dict], key: str, payload: dict) -> None:
+    """Store a PKO stage view; a later release cycle supersedes an earlier one.
+
+    The same fiscal lens can be printed in two cycles (an approved budget in
+    its own cycle and again in the next). The later cycle wins, and
+    meta.supersedes records each replaced view. Two views of one lens in the
+    same cycle are an error.
+    """
+    previous = payloads.get(key)
+    if previous is not None:
+        old_cycle, new_cycle = previous["meta"]["cycle"], payload["meta"]["cycle"]
+        if old_cycle >= new_cycle:
+            raise ValueError(
+                f"budget-pko-{key}: cycle {new_cycle} would replace the view of cycle {old_cycle}"
+            )
+        payload["meta"]["supersedes"] = [
+            *previous["meta"].get("supersedes", []),
+            {"cycle": old_cycle, "total": previous["meta"]["total"]},
+        ]
+        print(f"  budget-pko-{key}: cycle {new_cycle} supersedes cycle {old_cycle}")
+    payloads[key] = payload
 
 
 def prepare(release_dir: Path) -> None:
@@ -1515,18 +1768,19 @@ def export(*, pdf_page_index: bool = True) -> None:
         for edition in PPB_EDITIONS_DRAWN
         for metric, definition in PPB_METRICS.items()
         if metric != "expenditure" or edition + definition["yearOffset"] >= 2018
-    } | {
-        f"budget-ppb-{edition - 2}.json"
-        for edition in PPB_EDITIONS_DRAWN
-        if edition - 2 >= 2018
     }
+    # Only the stage files are written: no unprefixed compatibility copies
+    # (budget-ppb-YYYY.json, budget-pko-YYYY.json).
     stale = sorted(
         path for path in OUT.glob("budget-ppb-*.json")
         if path.name not in expected_ppb_files
+    ) + sorted(
+        path for path in OUT.glob("budget-pko-*.json")
+        if not re.fullmatch(r"budget-pko-(expenditure|approved|proposed)-\d{4}\.json", path.name)
     )
     for path in stale:
         path.unlink()
-        print(f"removed {path.name} (its edition is not drawn)")
+        print(f"removed {path.name} (not a stage file of a drawn edition or cycle)")
 
     for edition in PPB_EDITIONS_DRAWN:
         source_path = SRC / "ppb" / f"{edition}.json"
@@ -1534,12 +1788,15 @@ def export(*, pdf_page_index: bool = True) -> None:
         financial_path = SRC / "financial" / f"{edition}.json"
         assert financial_path.is_file(), f"PPB {edition}: missing released financial source"
         financial = json.loads(financial_path.read_text())
-        pages, citations = apply_pdf_page_index(view, edition, required=pdf_page_index)
-        apply_pdf_page_index(financial, edition, required=pdf_page_index)
+        page_index_required = pdf_page_index and edition not in PPB_EDITIONS_WITHOUT_PAGE_INDEX
+        pages, citations = apply_pdf_page_index(view, edition, required=page_index_required)
+        apply_pdf_page_index(financial, edition, required=page_index_required)
         payload = build_ppb(view, financial)
         for metric in ("proposed", "approved", "expenditure"):
             annual = annual_metric_payload(payload, metric)
             apply_annual_exceptions(annual, metric, financial, citation_source)
+            if metric != "expenditure":
+                prune_unpriced_nodes(annual)
             inherit_metric_sources(annual["nodes"])
             if edition >= 2021:
                 add_chf_layout(annual, financial, citation_source)
@@ -1547,13 +1804,7 @@ def export(*, pdf_page_index: bool = True) -> None:
             if metric == "expenditure" and year < 2018:
                 continue
             name = f"budget-ppb-{metric}-{year}"
-            if metric == "expenditure":
-                check_tree(annual, name)
-                # Keep the historical expenditure filename as a compatibility
-                # alias for existing links and downstream consumers.
-                (OUT / f"budget-ppb-{year}.json").write_text(
-                    json.dumps(annual, indent=2)
-                )
+            check_tree(annual, name)
             (OUT / f"{name}.json").write_text(json.dumps(annual, indent=2))
             print(
                 f"{name}.json: {len(annual['nodes'])} nodes, "
@@ -1580,9 +1831,7 @@ def export(*, pdf_page_index: bool = True) -> None:
             metric = "approved" if measure == "appropriation" else measure
             name = f"budget-pko-{metric}-{payload['meta']['year']}"
             check_tree(payload, name)
-            pko_payloads[f"{metric}-{payload['meta']['year']}"] = payload
-            if metric == "expenditure":
-                (OUT / f"budget-pko-{payload['meta']['year']}.json").write_text(json.dumps(payload, indent=2))
+            supersede_pko_payload(pko_payloads, f"{metric}-{payload['meta']['year']}", payload)
 
     for key, view in supplement["views"].items():
         if view.get("standalone"):
@@ -1595,6 +1844,7 @@ def export(*, pdf_page_index: bool = True) -> None:
     assert set(pko_payloads) == set(supplement["views"]), "Missing peacekeeping reconciliation controls"
     for key, payload in pko_payloads.items():
         name = f"budget-pko-{key}"
+        check_tree(payload, name)
         (OUT / f"{name}.json").write_text(json.dumps(payload, indent=2))
         print(f"{name}: {len(payload['nodes'])} nodes, ${payload['meta']['total'] / 1e9:.2f}B")
 
@@ -1602,6 +1852,13 @@ def export(*, pdf_page_index: bool = True) -> None:
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if "--producer-dir" in args:
+        # The programme-budget-data checkout that holds the PDF page sidecars
+        # (default: the sibling checkout ../programme-budget-data).
+        index = args.index("--producer-dir")
+        PROGRAMME_BUDGET_DATA = Path(args[index + 1])
+        assert PROGRAMME_BUDGET_DATA.is_dir(), f"no such directory: {PROGRAMME_BUDGET_DATA}"
+        del args[index:index + 2]
     if "--local-financial" in args:
         prepare_local_financial()
     elif "--release" in args:
