@@ -22,12 +22,15 @@ class PrintedDifferenceNotes(unittest.TestCase):
         self.assertEqual(fresh, self.notes)
 
     def test_reviewed_cases_have_notes_with_both_values(self):
-        cases = [("2025", "UN Secretariat", "2,438.8", "1,489.6"), ("2016", "UNICEF", "5,191.3", "4,883.7"),
+        cases = [("2021", "UNEP", "489.5", "400.0"), ("2016", "UNICEF", "5,191.3", "4,883.7"),
                  ("2022", "UNFPA", "1,751.1", "1,613.5"), ("2011", "UNOPS", "760.4", "76.0")]
         for year, organization, printed, shown in cases:
             text = " ".join(item["note"] for item in self.notes["organizations"][year][organization])
             self.assertIn(printed, text, organization)
             self.assertIn(shown, text, organization)
+        itc = self.notes["organizations"]["2025"]["ITC"]
+        self.assertEqual(len(itc), 6)
+        self.assertTrue(all("prints no figure" in item["note"] for item in itc))
         us = self.notes["contributors"]["2024"]["United States of America"]
         self.assertTrue(any("118.3" in item["note"] and "195.9" in item["note"] for item in us))
 

@@ -1,9 +1,9 @@
 {
   "CTBTO": {
-    "total": 155833551.98000002,
+    "total": 155833552.0,
     "year": 2025,
     "by_type": {
-      "Assessed": 141330847.98,
+      "Assessed": 141330848.0,
       "Other": 10083749.0,
       "Voluntary earmarked": 4418955.0
     },
@@ -2682,6 +2682,18 @@
         "source_names": [
           "Holy See"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": 0.0199999809265136,
+        "record_kind": "calculated_balance",
+        "Assessed": 0.0199999809265136,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "CTBTO"
+        ],
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -5909,12 +5921,12 @@
     ]
   },
   "IAEA": {
-    "total": 833171365.882191,
+    "total": 833171370.588234,
     "year": 2025,
     "by_type": {
-      "Assessed": 513592305.882265,
+      "Assessed": 513592310.588235,
       "Other": 30728235.294117,
-      "Voluntary earmarked": 288850824.705809
+      "Voluntary earmarked": 288850824.705882
     },
     "by_donor": [
       {
@@ -8695,9 +8707,10 @@
       },
       {
         "donor": "Unattributed",
-        "total": -1.0728836059570312e-06,
+        "total": 4.706041991710663,
         "record_kind": "calculated_balance",
-        "Voluntary earmarked": -1.0728836059570312e-06,
+        "Assessed": 4.705970048904419,
+        "Voluntary earmarked": 7.194280624389648e-05,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -8724,13 +8737,13 @@
     ]
   },
   "IARC": {
-    "total": 64759834.11759301,
+    "total": 64759834.11764471,
     "year": 2025,
     "by_type": {
-      "Assessed": 29254887.05881,
-      "Other": 5999044.705879999,
-      "Voluntary earmarked": 29381192.94114,
-      "Voluntary un-earmarked": 124709.411763
+      "Assessed": 29254887.058823,
+      "Other": 5990712.941175,
+      "Voluntary earmarked": 29389524.705881998,
+      "Voluntary un-earmarked": 124709.411764
     },
     "by_donor": [
       {
@@ -9306,9 +9319,11 @@
       },
       {
         "donor": "Unattributed",
-        "total": -1.7058482626453042e-06,
+        "total": 4.999246448278427e-05,
         "record_kind": "calculated_balance",
-        "Voluntary un-earmarked": -1.7058482626453042e-06,
+        "Assessed": 1.2993812561035156e-05,
+        "Other": -8331.764704999514,
+        "Voluntary earmarked": 8331.764741998166,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -9375,12 +9390,12 @@
     ]
   },
   "ICAO": {
-    "total": 249244015.74918535,
+    "total": 249244041.923918,
     "year": 2025,
     "by_type": {
-      "Assessed": 94912811.514153,
-      "Other": 36807109.582987,
-      "Voluntary earmarked": 117524094.652044
+      "Assessed": 94912811.265545,
+      "Other": 36807109.729333,
+      "Voluntary earmarked": 117524120.92904
     },
     "by_donor": [
       {
@@ -12455,6 +12470,20 @@
         "source_names": []
       },
       {
+        "donor": "Unattributed",
+        "total": 26.17473264783621,
+        "record_kind": "calculated_balance",
+        "Assessed": -0.2486080080270767,
+        "Other": 0.1463455483317375,
+        "Voluntary earmarked": 26.276995107531548,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ICAO"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -0.0005364175885914976,
         "record_kind": "calculated_balance",
@@ -12492,12 +12521,12 @@
     ]
   },
   "ICC": {
-    "total": 233675054.1175769,
+    "total": 233675054.11764598,
     "year": 2025,
     "by_type": {
-      "Assessed": 223862978.823469,
+      "Assessed": 223862978.823529,
       "Other": 1632475.294117,
-      "Voluntary earmarked": 8179599.999989999
+      "Voluntary earmarked": 8179600.0
     },
     "by_donor": [
       {
@@ -14352,6 +14381,19 @@
         "source_names": []
       },
       {
+        "donor": "Unattributed",
+        "total": 6.908085197210312e-05,
+        "record_kind": "calculated_balance",
+        "Assessed": 6.002187728881836e-05,
+        "Voluntary earmarked": 9.05897468328476e-06,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ICC"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -6.585102528333664e-05,
         "record_kind": "calculated_balance",
@@ -15383,13 +15425,13 @@
     ]
   },
   "ILO": {
-    "total": 984188028.9834001,
+    "total": 984188028.92,
     "year": 2025,
     "by_type": {
-      "Assessed": 437184539.94,
+      "Assessed": 437184539.9,
       "Other": 107580242.83,
-      "Voluntary earmarked": 421555191.3416,
-      "Voluntary un-earmarked": 17868054.8718
+      "Voluntary earmarked": 421555191.32,
+      "Voluntary un-earmarked": 17868054.87
     },
     "by_donor": [
       {
@@ -18312,6 +18354,20 @@
         "source_names": []
       },
       {
+        "donor": "Unattributed",
+        "total": -0.06340008974075309,
+        "record_kind": "calculated_balance",
+        "Assessed": -0.0400000214576721,
+        "Voluntary earmarked": -0.021600067615509,
+        "Voluntary un-earmarked": -0.001800000667572,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ILO"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "MISC",
         "total": -7109577.66,
         "record_kind": "reported_aggregate",
@@ -18334,12 +18390,12 @@
     ]
   },
   "IMO": {
-    "total": 105213607.2873492,
+    "total": 105213607.287447,
     "year": 2025,
     "by_type": {
-      "Assessed": 50716599.190197,
+      "Assessed": 50716599.190283,
       "Other": 29763313.090417,
-      "Voluntary earmarked": 24733695.006735
+      "Voluntary earmarked": 24733695.006747
     },
     "by_donor": [
       {
@@ -20940,6 +20996,19 @@
         "source_names": []
       },
       {
+        "donor": "Unattributed",
+        "total": 9.780377149581909e-05,
+        "record_kind": "calculated_balance",
+        "Assessed": 8.600950241088867e-05,
+        "Voluntary earmarked": 1.179426908493042e-05,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "IMO"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -9.500980377197266e-05,
         "record_kind": "calculated_balance",
@@ -20958,12 +21027,12 @@
     ]
   },
   "IOM": {
-    "total": 2840208039.44,
+    "total": 2840208039.78,
     "year": 2025,
     "by_type": {
       "Assessed": 98639502.7,
       "Other": 197877706.81,
-      "Voluntary earmarked": 2494363267.62,
+      "Voluntary earmarked": 2494363267.96,
       "Voluntary un-earmarked": 49327562.31
     },
     "by_donor": [
@@ -23802,6 +23871,18 @@
         "source_names": [
           "Vanuatu"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": 0.3400001525878906,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": 0.3400001525878906,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "IOM"
+        ],
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -26554,8 +26635,8 @@
     "by_type": {
       "Assessed": 10727250.0,
       "Other": 3472747.0,
-      "Voluntary earmarked": 654289.91,
-      "Voluntary un-earmarked": 428324.09
+      "Voluntary earmarked": 654290.0,
+      "Voluntary un-earmarked": 428324.0
     },
     "by_donor": [
       {
@@ -28949,19 +29030,932 @@
         "source_names": [
           "Zimbabwe"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": 0.0,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": 0.0899999999674037,
+        "Voluntary un-earmarked": -0.0899999999674037,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ISA"
+        ],
+        "source_names": []
       }
     ],
     "source_codes": [
       "ISA"
     ]
   },
-  "ITLOS": {
-    "total": 23665652.941088997,
+  "ITC": {
+    "total": 205162560.0,
     "year": 2025,
     "by_type": {
-      "Assessed": 15580827.058745,
+      "Assessed": 44947338.0,
+      "Other": 8497497.0,
+      "Voluntary earmarked": 137915896.0,
+      "Voluntary un-earmarked": 13801829.0
+    },
+    "by_donor": [
+      {
+        "donor": "European Union",
+        "total": 72459202.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 72459202.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "European Union"
+        ]
+      },
+      {
+        "donor": "Switzerland",
+        "total": 23729245.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 13678994.0,
+        "Voluntary un-earmarked": 10050251.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Switzerland"
+        ]
+      },
+      {
+        "donor": "WORLD TRADE ORGANIZATION",
+        "total": 22746792.0,
+        "record_kind": "reported_named",
+        "Assessed": 22473669.0,
+        "Voluntary earmarked": 273123.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "WORLD TRADE ORGANIZATION"
+        ]
+      },
+      {
+        "donor": "United Nations Secretariat",
+        "total": 22473728.0,
+        "record_kind": "reported_named",
+        "Assessed": 22473669.0,
+        "Voluntary earmarked": 59.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United Nations Secretariat"
+        ]
+      },
+      {
+        "donor": "The Mastercard Foundation",
+        "total": 15732729.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 15732729.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "The Mastercard Foundation"
+        ]
+      },
+      {
+        "donor": "United Kingdom of Great Britain and Northern Ireland",
+        "total": 15513075.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 15513075.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United Kingdom of Great Britain and Northern Ireland"
+        ]
+      },
+      {
+        "donor": "International Trade Centre",
+        "total": 11341302.0,
+        "record_kind": "reported_named",
+        "Other": 8497497.0,
+        "Voluntary earmarked": 2843805.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "International Trade Centre"
+        ]
+      },
+      {
+        "donor": "Germany",
+        "total": 7947429.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 5482640.0,
+        "Voluntary un-earmarked": 2464789.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Germany"
+        ]
+      },
+      {
+        "donor": "Lesotho",
+        "total": 5600000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 5600000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Lesotho"
+        ]
+      },
+      {
+        "donor": "FIFA STIFTUNG/FIFA Foundation",
+        "total": 5000000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 5000000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "FIFA STIFTUNG/FIFA Foundation"
+        ]
+      },
+      {
+        "donor": "China",
+        "total": 2383943.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 2383943.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "China"
+        ]
+      },
+      {
+        "donor": "Sweden",
+        "total": 2123955.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 2123955.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Sweden"
+        ]
+      },
+      {
+        "donor": "Japan",
+        "total": 1777450.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 1777450.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Japan"
+        ]
+      },
+      {
+        "donor": "Spain",
+        "total": 1745180.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 1745180.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Spain"
+        ]
+      },
+      {
+        "donor": "Gambia",
+        "total": 1617545.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 1617545.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Gambia"
+        ]
+      },
+      {
+        "donor": "UPS Foundation",
+        "total": 1584158.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 1584158.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "UPS Foundation"
+        ]
+      },
+      {
+        "donor": "Ireland",
+        "total": 1146789.0,
+        "record_kind": "reported_named",
+        "Voluntary un-earmarked": 1146789.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Ireland"
+        ]
+      },
+      {
+        "donor": "International Islamic Trade Finance Corporation",
+        "total": 730411.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 730411.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "International Islamic Trade Finance Corporation"
+        ]
+      },
+      {
+        "donor": "Programme des Nations Unies pour le D\u00e9veloppement (PNUD)/The United Nations Development Programme",
+        "total": 559200.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 559200.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Programme des Nations Unies pour le D\u00e9veloppement (PNUD)/The United Nations Development Programme"
+        ]
+      },
+      {
+        "donor": "African Export-Import Bank",
+        "total": 537554.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 537554.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "AFRICAN EXPORT IMPORT BANK"
+        ]
+      },
+      {
+        "donor": "United Nations Covention to Combat Desertfication",
+        "total": 447443.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 447443.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United Nations Covention to Combat Desertfication"
+        ]
+      },
+      {
+        "donor": "Australia",
+        "total": 339907.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 339907.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Australia"
+        ]
+      },
+      {
+        "donor": "Republic of Korea",
+        "total": 337568.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 337568.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Republic of Korea"
+        ]
+      },
+      {
+        "donor": "VISA U.S.A. INC.",
+        "total": 299030.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 299030.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "VISA U.S.A. INC."
+        ]
+      },
+      {
+        "donor": "Italy",
+        "total": 212606.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 212606.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Italy"
+        ]
+      },
+      {
+        "donor": "Bahrain",
+        "total": 200000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 200000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Bahrain"
+        ]
+      },
+      {
+        "donor": "Peru",
+        "total": 121500.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 121500.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Peru"
+        ]
+      },
+      {
+        "donor": "Swisscontact",
+        "total": 116256.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 116256.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "SWISS CONTACT"
+        ]
+      },
+      {
+        "donor": "Mo Ibrahim Foundation",
+        "total": 114000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 114000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Mo Ibrahim Foundation"
+        ]
+      },
+      {
+        "donor": "South Africa",
+        "total": 90000.0,
+        "record_kind": "reported_named",
+        "Voluntary un-earmarked": 90000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "South Africa"
+        ]
+      },
+      {
+        "donor": "Cura\u00e7ao",
+        "total": 89286.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 89286.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Cura\u00e7ao"
+        ]
+      },
+      {
+        "donor": "United Nations Office for Project Services",
+        "total": 71293.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 71293.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United Nations Office for Project Services"
+        ]
+      },
+      {
+        "donor": "South African Customs Union",
+        "total": 64928.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 64928.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "South African Customs Union"
+        ]
+      },
+      {
+        "donor": "Oman",
+        "total": 60625.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 60625.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Oman"
+        ]
+      },
+      {
+        "donor": "Greece",
+        "total": 58963.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 58963.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Greece"
+        ]
+      },
+      {
+        "donor": "India",
+        "total": 50000.0,
+        "record_kind": "reported_named",
+        "Voluntary un-earmarked": 50000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "India"
+        ]
+      },
+      {
+        "donor": "International Fund For Agricultural Development",
+        "total": 50000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 50000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "International Fund For Agricultural Development"
+        ]
+      },
+      {
+        "donor": "France",
+        "total": 46870.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 46870.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "France"
+        ]
+      },
+      {
+        "donor": "Caspel LLC",
+        "total": 43000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 43000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Caspel LLC"
+        ]
+      },
+      {
+        "donor": "The Salvation Army International",
+        "total": 41443.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 41443.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "The Salvation Army International"
+        ]
+      },
+      {
+        "donor": "SWIN TECHNOLOGIES AB",
+        "total": 33750.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 33750.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "SWIN TECHNOLOGIES AB"
+        ]
+      },
+      {
+        "donor": "United Nations Capital Development Fund",
+        "total": 22470.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 22470.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United Nations Capital Development Fund"
+        ]
+      },
+      {
+        "donor": "Canada",
+        "total": 20475.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 20475.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Canada"
+        ]
+      },
+      {
+        "donor": "SHI International Corporation",
+        "total": 20397.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 20397.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "SHI International Corporation"
+        ]
+      },
+      {
+        "donor": "World Wide Fund for Nature",
+        "total": 20000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 20000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "World Wide Fund for Nature"
+        ]
+      },
+      {
+        "donor": "New Zealand",
+        "total": 12000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 12000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "New Zealand"
+        ]
+      },
+      {
+        "donor": "Alibaba Group",
+        "total": 11000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 11000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Alibaba Group"
+        ]
+      },
+      {
+        "donor": "ULUDAG EXPORTERS ASSOCIATION - GENERAL SECRETARIAT",
+        "total": 10000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 10000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "ULUDAG EXPORTERS ASSOCIATION - GENERAL SECRETARIAT"
+        ]
+      },
+      {
+        "donor": "Eurasian Development Bank",
+        "total": 9400.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 9400.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Eurasian Development Bank"
+        ]
+      },
+      {
+        "donor": "Denmark",
+        "total": 1778.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": 1778.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Denmark"
+        ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": 3.0,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": 3.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": []
+      },
+      {
+        "donor": "Saint Lucia",
+        "total": -4.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -4.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Saint Lucia"
+        ]
+      },
+      {
+        "donor": "United Nations Environment Programme",
+        "total": -2106.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -2106.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United Nations Environment Programme"
+        ]
+      },
+      {
+        "donor": "United Nations Population Fund",
+        "total": -4590.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -4590.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United Nations Population Fund"
+        ]
+      },
+      {
+        "donor": "SHENZHEN TECHNOLOGY UNIVERSITY",
+        "total": -8000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -8000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "SHENZHEN TECHNOLOGY UNIVERSITY"
+        ]
+      },
+      {
+        "donor": "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration",
+        "total": -12840.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -12840.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration"
+        ]
+      },
+      {
+        "donor": "AMC Ernst and Young",
+        "total": -32028.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -32028.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "AMC Ernst and Young"
+        ]
+      },
+      {
+        "donor": "Food and Agriculture Organization",
+        "total": -39178.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -39178.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Food and Agriculture Organization"
+        ]
+      },
+      {
+        "donor": "Trinidad and Tobago",
+        "total": -65000.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -65000.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Trinidad and Tobago"
+        ]
+      },
+      {
+        "donor": "Netherlands",
+        "total": -361077.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -361077.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "Netherlands"
+        ]
+      },
+      {
+        "donor": "International Labour Organization (ILO)",
+        "total": -1766453.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -1766453.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "International Labour Organization (ILO)"
+        ]
+      },
+      {
+        "donor": "TradeMark Africa (TMA), formerly TradeMark East Africa",
+        "total": -3634624.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -3634624.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "TradeMark Africa (TMA), formerly TradeMark East Africa"
+        ]
+      },
+      {
+        "donor": "United States of America",
+        "total": -8677218.0,
+        "record_kind": "reported_named",
+        "Voluntary earmarked": -8677218.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITC"
+        ],
+        "source_names": [
+          "United States of America"
+        ]
+      }
+    ],
+    "source_codes": [
+      "ITC"
+    ]
+  },
+  "ITLOS": {
+    "total": 23665619.999991,
+    "year": 2025,
+    "by_type": {
+      "Assessed": 15580794.117647,
       "Other": 3429482.3529370003,
-      "Voluntary earmarked": 876818.823526,
+      "Voluntary earmarked": 876818.8235269999,
       "Voluntary un-earmarked": 3778524.705881
     },
     "by_donor": [
@@ -31374,10 +32368,11 @@
         ]
       },
       {
-        "donor": "Unattributed",
-        "total": -1.3532117009162905e-06,
+        "donor": "Government (not itemized)",
+        "total": -8.117803372442722e-05,
         "record_kind": "calculated_balance",
-        "Voluntary un-earmarked": -1.3532117009162905e-06,
+        "Assessed": -7.853098213672638e-05,
+        "Voluntary earmarked": -2.647051587700844e-06,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -31386,11 +32381,11 @@
         "source_names": []
       },
       {
-        "donor": "Government (not itemized)",
-        "total": -8.117803372442722e-05,
+        "donor": "Unattributed",
+        "total": -32.94109935220331,
         "record_kind": "calculated_balance",
-        "Assessed": -7.853098213672638e-05,
-        "Voluntary earmarked": -2.647051587700844e-06,
+        "Assessed": -32.94109799899161,
+        "Voluntary un-earmarked": -1.3532117009162905e-06,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -31404,12 +32399,12 @@
     ]
   },
   "ITU": {
-    "total": 248771863.11774093,
+    "total": 248771863.11786997,
     "year": 2025,
     "by_type": {
-      "Assessed": 165267427.122838,
+      "Assessed": 165267427.12294,
       "Other": 50809885.931558,
-      "Voluntary earmarked": 32694550.063343
+      "Voluntary earmarked": 32694550.063371
     },
     "by_donor": [
       {
@@ -34244,6 +35239,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.00012903288006779504,
+        "record_kind": "calculated_balance",
+        "Assessed": 0.0001018941402435,
+        "Voluntary earmarked": 2.7138739824295044e-05,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "ITU"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -0.00012406334280963142,
         "record_kind": "calculated_balance",
@@ -34262,12 +35270,12 @@
     ]
   },
   "OPCW": {
-    "total": 93166586.64695033,
+    "total": 93166586.647056,
     "year": 2025,
     "by_type": {
-      "Assessed": 78065699.835199,
-      "Other": 485833.96470400004,
-      "Voluntary earmarked": 14615052.847047001
+      "Assessed": 78065699.835294,
+      "Other": 485833.964705,
+      "Voluntary earmarked": 14615052.847058
     },
     "by_donor": [
       {
@@ -37029,6 +38037,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.00010565854609012604,
+        "record_kind": "calculated_balance",
+        "Assessed": 9.500980377197266e-05,
+        "Voluntary earmarked": 1.064874231815338e-05,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "OPCW"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -0.00010837503941729665,
         "record_kind": "calculated_balance",
@@ -38083,12 +39104,12 @@
     ]
   },
   "Peacekeeping Operations": {
-    "total": 6018836631.049999,
+    "total": 6018836631.0199995,
     "year": 2025,
     "by_type": {
       "Assessed": 5544768033.0,
       "Other": 143671727.12,
-      "Voluntary earmarked": 330396870.93
+      "Voluntary earmarked": 330396870.9
     },
     "by_donor": [
       {
@@ -40952,6 +41973,18 @@
         "source_names": [
           "Tuvalu"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": -0.0300000309944152,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": -0.0300000309944152,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN-DPO"
+        ],
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -40959,13 +41992,13 @@
     ]
   },
   "UN Secretariat": {
-    "total": 7346274411.790001,
+    "total": 7346274412.040001,
     "year": 2025,
     "by_type": {
       "Assessed": 3407099875.0,
       "Other": 1273324497.78,
-      "Voluntary earmarked": 1489645922.2,
-      "Voluntary un-earmarked": 1176204116.81
+      "Voluntary earmarked": 2438833603.1600003,
+      "Voluntary un-earmarked": 227016436.1
     },
     "by_donor": [
       {
@@ -44467,10 +45500,10 @@
       },
       {
         "donor": "Unattributed",
-        "total": 0.03000020980834961,
+        "total": 0.28000044822692866,
         "record_kind": "calculated_balance",
-        "Voluntary earmarked": -949187680.6899998,
-        "Voluntary un-earmarked": 949187680.72,
+        "Voluntary earmarked": 0.2700004577636719,
+        "Voluntary un-earmarked": 0.0099999904632568,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -44528,12 +45561,12 @@
     ]
   },
   "UN Tourism": {
-    "total": 47207879.67005012,
+    "total": 47207879.67058476,
     "year": 2025,
     "by_type": {
-      "Assessed": 18862288.529006,
-      "Other": 2167372.247012,
-      "Voluntary earmarked": 26140355.36462,
+      "Assessed": 18862288.529411,
+      "Other": 2167372.247058,
+      "Voluntary earmarked": 26140355.364703998,
       "Voluntary un-earmarked": 37863.529411
     },
     "by_donor": [
@@ -47173,6 +48206,20 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.0005346387624739746,
+        "record_kind": "calculated_balance",
+        "Assessed": 0.0004049986600875,
+        "Other": 4.599988460540772e-05,
+        "Voluntary earmarked": 8.36402177810669e-05,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN Tourism"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -0.00012276327834115364,
         "record_kind": "calculated_balance",
@@ -47192,13 +48239,13 @@
     ]
   },
   "UN Women": {
-    "total": 597367196.78,
+    "total": 597367196.8,
     "year": 2025,
     "by_type": {
       "Assessed": 9726890.0,
       "Other": 32620664.8,
-      "Voluntary earmarked": 413057806.11,
-      "Voluntary un-earmarked": 141961835.87
+      "Voluntary earmarked": 413057806.14,
+      "Voluntary un-earmarked": 141961835.85999998
     },
     "by_donor": [
       {
@@ -48615,6 +49662,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.0199999511241913,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": 0.0299999713897705,
+        "Voluntary un-earmarked": -0.0100000202655792,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNWOMEN"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Malawi",
         "total": -175.71,
         "record_kind": "reported_named",
@@ -48634,13 +49694,13 @@
     ]
   },
   "UN-Habitat": {
-    "total": 219434097.14000005,
+    "total": 219434097.0,
     "year": 2025,
     "by_type": {
-      "Assessed": 16609097.55,
-      "Other": 38298802.09,
-      "Voluntary earmarked": 159779328.95,
-      "Voluntary un-earmarked": 4746868.55
+      "Assessed": 16609098.0,
+      "Other": 38298802.0,
+      "Voluntary earmarked": 159779329.0,
+      "Voluntary un-earmarked": 4746868.0
     },
     "by_donor": [
       {
@@ -49629,6 +50689,21 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": -0.14000002201646572,
+        "record_kind": "calculated_balance",
+        "Assessed": 0.4499999992549419,
+        "Other": -0.0900000035762786,
+        "Voluntary earmarked": 0.0499999821186065,
+        "Voluntary un-earmarked": -0.5499999998137355,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNHABITAT"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Comoros",
         "total": -13.78,
         "record_kind": "reported_named",
@@ -50474,11 +51549,11 @@
     ]
   },
   "UNCCD": {
-    "total": 46066251.57,
+    "total": 46066251.6,
     "year": 2025,
     "by_type": {
       "Assessed": 8709460.48,
-      "Other": 5260226.97,
+      "Other": 5260227.0,
       "Voluntary earmarked": 32096564.12
     },
     "by_donor": [
@@ -53264,6 +54339,18 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.0300000002607703,
+        "record_kind": "calculated_balance",
+        "Other": 0.0300000002607703,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNCCD"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Austria",
         "total": -28104.079999999994,
         "record_kind": "reported_named",
@@ -53710,12 +54797,12 @@
     ]
   },
   "UNDP": {
-    "total": 5385515340.04,
+    "total": 5385515340.87,
     "year": 2025,
     "by_type": {
-      "Other": 580503432.42,
-      "Voluntary earmarked": 4397778336.67,
-      "Voluntary un-earmarked": 407233570.95
+      "Other": 580503432.46,
+      "Voluntary earmarked": 4397778337.5,
+      "Voluntary un-earmarked": 407233570.90999997
     },
     "by_donor": [
       {
@@ -56712,6 +57799,20 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.8299999833106994,
+        "record_kind": "calculated_balance",
+        "Other": 0.0400000810623168,
+        "Voluntary earmarked": 0.8299999237060547,
+        "Voluntary un-earmarked": -0.0400000214576721,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNDP"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Syrian Arab Republic",
         "total": -2.2093438190040612e-14,
         "record_kind": "reported_named",
@@ -56898,12 +57999,12 @@
     ]
   },
   "UNEP": {
-    "total": 1127993916.33,
+    "total": 1127993916.4,
     "year": 2025,
     "by_type": {
-      "Assessed": 234954057.76,
+      "Assessed": 234954057.8,
       "Other": 120715721.1,
-      "Voluntary earmarked": 687482042.5699999,
+      "Voluntary earmarked": 687482042.6,
       "Voluntary un-earmarked": 84842094.9
     },
     "by_donor": [
@@ -60155,6 +61256,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.0699999630451202,
+        "record_kind": "calculated_balance",
+        "Assessed": 0.0399999916553497,
+        "Voluntary earmarked": 0.0299999713897705,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNEP"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Austria",
         "total": -259169.95999999996,
         "record_kind": "reported_named",
@@ -63345,12 +64459,12 @@
     ]
   },
   "UNFCCC": {
-    "total": 120221716.89999999,
+    "total": 120221716.0,
     "year": 2025,
     "by_type": {
-      "Assessed": 37810157.11,
-      "Other": 19227986.3,
-      "Voluntary earmarked": 62383012.49,
+      "Assessed": 37810157.0,
+      "Other": 19227986.0,
+      "Voluntary earmarked": 62383012.0,
       "Voluntary un-earmarked": 800561.0
     },
     "by_donor": [
@@ -66248,6 +67362,20 @@
         "source_names": [
           "Holy See"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": -0.900000002235174,
+        "record_kind": "calculated_balance",
+        "Assessed": -0.1099999994039535,
+        "Other": -0.300000000745058,
+        "Voluntary earmarked": -0.4900000020861625,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNFCCC"
+        ],
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -67926,13 +69054,13 @@
     ]
   },
   "UNHCR": {
-    "total": 4112475236.7943,
+    "total": 4112475236.578,
     "year": 2025,
     "by_type": {
       "Assessed": 51091454.49,
       "Other": 145658417.127,
-      "Voluntary earmarked": 3132470609.9273,
-      "Voluntary un-earmarked": 783254755.25
+      "Voluntary earmarked": 3132470609.7609997,
+      "Voluntary un-earmarked": 783254755.2
     },
     "by_donor": [
       {
@@ -69040,6 +70168,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": -0.2163002490997313,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": -0.1663002967834472,
+        "Voluntary un-earmarked": -0.0499999523162841,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNHCR"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Bulgaria",
         "total": -82352.94,
         "record_kind": "reported_named",
@@ -69059,12 +70200,12 @@
     ]
   },
   "UNICEF": {
-    "total": 7870623118.110001,
+    "total": 7870623119.01,
     "year": 2025,
     "by_type": {
-      "Other": 475115607.02,
-      "Voluntary earmarked": 5984914058.14,
-      "Voluntary un-earmarked": 1410593452.95
+      "Other": 475115607.38,
+      "Voluntary earmarked": 5984914058.3,
+      "Voluntary un-earmarked": 1410593453.33
     },
     "by_donor": [
       {
@@ -71291,6 +72432,20 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.8999997377395628,
+        "record_kind": "calculated_balance",
+        "Other": 0.3600000143051147,
+        "Voluntary earmarked": 0.1599998474121093,
+        "Voluntary un-earmarked": 0.3799998760223388,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNICEF"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Argentina",
         "total": -7367.84,
         "record_kind": "reported_named",
@@ -71654,12 +72809,12 @@
     ]
   },
   "UNIDO": {
-    "total": 517531709.258659,
+    "total": 517531709.2352911,
     "year": 2025,
     "by_type": {
-      "Assessed": 92465735.941091,
-      "Other": 52340111.141174,
-      "Voluntary earmarked": 372725862.176394
+      "Assessed": 92465735.870588,
+      "Other": 52340111.211763,
+      "Voluntary earmarked": 372725862.15294003
     },
     "by_donor": [
       {
@@ -74468,10 +75623,11 @@
         ]
       },
       {
-        "donor": "Unattributed",
-        "total": -1.1920928955078125e-06,
+        "donor": "Government (not itemized)",
+        "total": -0.00013533234596252441,
         "record_kind": "calculated_balance",
-        "Voluntary earmarked": -1.1920928955078125e-06,
+        "Assessed": -8.547306060791016e-05,
+        "Voluntary earmarked": -4.985928535461426e-05,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -74480,11 +75636,12 @@
         "source_names": []
       },
       {
-        "donor": "Government (not itemized)",
-        "total": -0.00013533234596252441,
+        "donor": "Unattributed",
+        "total": -0.02336914092302321,
         "record_kind": "calculated_balance",
-        "Assessed": -8.547306060791016e-05,
-        "Voluntary earmarked": -4.985928535461426e-05,
+        "Assessed": -0.0705029964447021,
+        "Other": 0.0705889984965324,
+        "Voluntary earmarked": -0.0234551429748535,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -77021,10 +78178,10 @@
     ]
   },
   "UNOPS": {
-    "total": 2953794494.71,
+    "total": 2953794494.799999,
     "year": 2025,
     "by_type": {
-      "Other": 2953794494.71
+      "Other": 2953794494.7999997
     },
     "by_donor": [
       {
@@ -77055,9 +78212,9 @@
       },
       {
         "donor": "Multilateral - Global vertical funds (not itemized)",
-        "total": 289023342.83000004,
+        "total": 242018364.55,
         "record_kind": "calculated_balance",
-        "Other": 289023342.83000004,
+        "Other": 242018364.55,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -77144,6 +78301,18 @@
         "source_names": [
           "Honduras"
         ]
+      },
+      {
+        "donor": "Public Private Partnership",
+        "total": 70637873.05999999,
+        "record_kind": "reported_aggregate",
+        "Other": 70637873.05999999,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNOPS"
+        ],
+        "source_names": []
       },
       {
         "donor": "United Kingdom of Great Britain and Northern Ireland",
@@ -77258,18 +78427,6 @@
         "total": 26369654.53999996,
         "record_kind": "calculated_balance",
         "Other": 26369654.53999996,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UNOPS"
-        ],
-        "source_names": []
-      },
-      {
-        "donor": "Public Private Partnership",
-        "total": 23632894.78,
-        "record_kind": "reported_aggregate",
-        "Other": 23632894.78,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -78432,6 +79589,18 @@
         "source_names": [
           "T\u00fcrkiye"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": 0.0899996757507324,
+        "record_kind": "calculated_balance",
+        "Other": 0.0899996757507324,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNOPS"
+        ],
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -78439,13 +79608,13 @@
     ]
   },
   "UNRWA": {
-    "total": 982010908.1,
+    "total": 982010899.55,
     "year": 2025,
     "by_type": {
       "Assessed": 76896331.82,
       "Other": 73278111.49,
-      "Voluntary earmarked": 344403635.91,
-      "Voluntary un-earmarked": 487432828.88
+      "Voluntary earmarked": 344403626.9,
+      "Voluntary un-earmarked": 487432829.34
     },
     "by_donor": [
       {
@@ -79415,6 +80584,19 @@
         "source_names": [
           "Pakistan"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": -8.550000071525574,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": -9.010000050067902,
+        "Voluntary un-earmarked": 0.4599999785423279,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNRWA"
+        ],
+        "source_names": []
       }
     ],
     "source_codes": [
@@ -79422,12 +80604,12 @@
     ]
   },
   "UNSSC": {
-    "total": 21106511.005999997,
+    "total": 21106510.999999996,
     "year": 2025,
     "by_type": {
       "Other": 2054129.0,
-      "Voluntary earmarked": 12617058.002,
-      "Voluntary un-earmarked": 6435324.004
+      "Voluntary earmarked": 12617058.0,
+      "Voluntary un-earmarked": 6435324.0
     },
     "by_donor": [
       {
@@ -79665,6 +80847,19 @@
         "total": -1.999997766688466e-05,
         "record_kind": "calculated_balance",
         "Voluntary earmarked": -1.999997766688466e-05,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UNSSC"
+        ],
+        "source_names": []
+      },
+      {
+        "donor": "Unattributed",
+        "total": -0.006000000052154,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": -0.0020000003278255,
+        "Voluntary un-earmarked": -0.0039999997243285,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -80240,7 +81435,7 @@
     "year": 2025,
     "by_type": {
       "Other": 5483549.17,
-      "Voluntary earmarked": 24581152.490000002
+      "Voluntary earmarked": 24581152.49
     },
     "by_donor": [
       {
@@ -80621,11 +81816,11 @@
     ]
   },
   "UPU": {
-    "total": 98217328.26352294,
+    "total": 98217328.26362294,
     "year": 2025,
     "by_type": {
-      "Assessed": 48744272.496731,
-      "Other": 37704215.462609,
+      "Assessed": 48744272.496831,
+      "Other": 37704215.46261,
       "Voluntary earmarked": 11768840.304182
     },
     "by_donor": [
@@ -83386,6 +84581,18 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 9.99942421913147e-05,
+        "record_kind": "calculated_balance",
+        "Assessed": 9.99942421913147e-05,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UPU"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -0.0001004263758659,
         "record_kind": "calculated_balance",
@@ -83403,12 +84610,12 @@
     ]
   },
   "WFP": {
-    "total": 6925379411.22,
+    "total": 6925379410.79,
     "year": 2025,
     "by_type": {
       "Other": 573662684.2,
-      "Voluntary earmarked": 5907383605.38,
-      "Voluntary un-earmarked": 444333121.64
+      "Voluntary earmarked": 5907383604.99,
+      "Voluntary un-earmarked": 444333121.6
     },
     "by_donor": [
       {
@@ -85151,6 +86358,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": -0.4300003051757812,
+        "record_kind": "calculated_balance",
+        "Voluntary earmarked": -0.3900003433227539,
+        "Voluntary un-earmarked": -0.0399999618530273,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "WFP"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Mauritania",
         "total": -0.8,
         "record_kind": "reported_named",
@@ -85213,12 +86433,12 @@
     ]
   },
   "WHO": {
-    "total": 3137757359.131,
+    "total": 3137757359.12,
     "year": 2025,
     "by_type": {
-      "Assessed": 411779005.8429,
+      "Assessed": 411779005.8,
       "Other": 45878162.0,
-      "Voluntary earmarked": 2572632689.2881,
+      "Voluntary earmarked": 2572632689.32,
       "Voluntary un-earmarked": 107467502.0
     },
     "by_donor": [
@@ -88379,6 +89599,19 @@
         "source_names": []
       },
       {
+        "donor": "Unattributed",
+        "total": -0.011000037193298402,
+        "record_kind": "calculated_balance",
+        "Assessed": -0.0428999662399292,
+        "Voluntary earmarked": 0.0318999290466308,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "WHO"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Other contributors",
         "total": -265428371.88,
         "record_kind": "reported_aggregate",
@@ -88402,12 +89635,12 @@
     ]
   },
   "WIPO": {
-    "total": 630920061.0138669,
+    "total": 630920061.0139389,
     "year": 2025,
     "by_type": {
-      "Assessed": 22309296.577877,
+      "Assessed": 22309296.577946,
       "Other": 595427619.771863,
-      "Voluntary earmarked": 13183144.664127
+      "Voluntary earmarked": 13183144.66413
     },
     "by_donor": [
       {
@@ -91158,6 +92391,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 7.200054824352264e-05,
+        "record_kind": "calculated_balance",
+        "Assessed": 6.899982690811157e-05,
+        "Voluntary earmarked": 3.000721335411072e-06,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "WIPO"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -7.43083655834198e-05,
         "record_kind": "calculated_balance",
@@ -91176,12 +92422,12 @@
     ]
   },
   "WMO": {
-    "total": 132390367.55368246,
+    "total": 132390367.553864,
     "year": 2025,
     "by_type": {
-      "Assessed": 88292268.694409,
+      "Assessed": 88292268.69455,
       "Other": 1782002.534854,
-      "Voluntary earmarked": 39946007.604521,
+      "Voluntary earmarked": 39946007.604562,
       "Voluntary un-earmarked": 2370088.719898
     },
     "by_donor": [
@@ -94084,6 +95330,19 @@
         ]
       },
       {
+        "donor": "Unattributed",
+        "total": 0.00018154829740515025,
+        "record_kind": "calculated_balance",
+        "Assessed": 0.0001409798860549,
+        "Voluntary earmarked": 4.056841135025024e-05,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "WMO"
+        ],
+        "source_names": []
+      },
+      {
         "donor": "Government (not itemized)",
         "total": -0.00017114356160157073,
         "record_kind": "calculated_balance",
@@ -94102,12 +95361,12 @@
     ]
   },
   "WTO": {
-    "total": 286893283.7133367,
+    "total": 286893283.71355903,
     "year": 2025,
     "by_type": {
-      "Assessed": 258186692.015127,
-      "Other": 4967003.20659,
-      "Voluntary earmarked": 23739588.491619002
+      "Assessed": 258186692.015209,
+      "Other": 4967003.206588999,
+      "Voluntary earmarked": 23739588.491761
     },
     "by_donor": [
       {
@@ -96776,6 +98035,20 @@
         "source_names": [
           "Vanuatu"
         ]
+      },
+      {
+        "donor": "Unattributed",
+        "total": 0.00022226758301250048,
+        "record_kind": "calculated_balance",
+        "Assessed": 8.20159912109375e-05,
+        "Other": -1.000240445137024e-06,
+        "Voluntary earmarked": 0.0001412518322467,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "WTO"
+        ],
+        "source_names": []
       },
       {
         "donor": "Lebanon",

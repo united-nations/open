@@ -464,10 +464,12 @@ shown. `ceb_printed_controls.export_notes` (run by step 07) writes
 reason. The organization panel shows the organization's notes; the contributor
 panel shows the notes on its own detail and, for a calculated balance, the
 notes of each organization in it. The organization and contributor downloads
-have the table `printed_report_differences`. Examples: the UN Secretariat 2025
-financing-type split (printed un-earmarked USD 227.0 million and earmarked
-USD 2,438.8 million against 1,176.2 and 1,489.6 million in the data files; the
-total agrees, and which split is right is not known), the UNICEF 2016
+have the table `printed_report_differences`. Examples: the UNEP 2021
+financing-type split (printed un-earmarked USD -5.4 million and earmarked
+USD 489.5 million against 88.2 and 400.0 million in the data files; the
+total agrees, and which split is right is not known), ITC 2025 (the printed
+tables have a dash; CEB added ITC's 2025 data to the data files on
+20 November 2026, and the note says that the report prints no figure), the UNICEF 2016
 restatement (A/73/460, Table 2, note h), UNFPA 2022 (A/79/494), United States
 to UNFPA 2024 (CEB's Table 2A data USD 118.3 million against 195.9 million)
 and UNOPS 2011 (below).
@@ -536,6 +538,8 @@ private label:
 | Private Donors; Private donor; Private Sector | Private Donors / Private Sector |
 | UNDP; United Nations Development Programme | United Nations Development Programme |
 | BLOOMBERG PHILANTHROPIES; Bloomberg Philanthropies | Bloomberg Philanthropies |
+| AFRICAN EXPORT IMPORT BANK (ITC 2025) | African Export-Import Bank |
+| SWISS CONTACT (ITC 2025) | Swisscontact |
 
 In the current CEB contributor file, the generic private donor label is
 **Private Donors** in 2015–2021 and 2023–2024, **Private donor** in 2022, and
@@ -680,13 +684,11 @@ Source: [CEB Financial Statistics](<https://unsceb.org/statistics/financial-stat
 
 4. 2023 revenue by contributor data does not include contributions to IRMCT.
 
-5. ITC did not submit data for 2025.
-
-6. Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China. Please also refer to the official announcement by WTO at [https://www.wto.org/english/news_e/pres01_e/pr253_e.htm](<https://www.wto.org/english/news_e/pres01_e/pr253_e.htm>)
+5. Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China. Please also refer to the official announcement by WTO at [https://www.wto.org/english/news_e/pres01_e/pr253_e.htm](<https://www.wto.org/english/news_e/pres01_e/pr253_e.htm>)
 
    Portal terminology note: [The United Nations name, Taiwan Province of China, is used on this site.]
 
-7. References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).
+6. References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).
 
 ## Processing and presentation
 

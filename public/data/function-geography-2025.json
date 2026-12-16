@@ -9,30 +9,30 @@
     "firstCompleteYear": 2020,
     "inputFile": "data/ceb/clean/expenses_by_country_region_sub_agency.csv",
     "expenseType": "E06",
-    "sourceRows": 11828,
+    "sourceRows": 11970,
     "functionAttributionComplete": true,
     "unreportedFunctionAmount": 0.0,
-    "sourceSha256": "d75b29e050fd742a93968e34f867278d08034a5196f3116ff87276dab5eef771"
+    "sourceSha256": "46b8a0ec4d28f9b4a9a5857d3d98b5459ba90cdbccfde56e0fbaa04604e8ece5"
   },
-  "total": 64396743594.12447,
+  "total": 64580424639.12447,
   "functions": [
     {
       "key": "development",
-      "total": 22526462038.97789,
+      "total": 22710143083.97789,
       "geography": [
         {
           "level": "global",
-          "amount": 5265530703.1696615,
+          "amount": 5282409354.1696615,
           "negativeAdjustments": -389853669.91
         },
         {
           "level": "regional",
-          "amount": 2268792848.7952156,
+          "amount": 2279439930.7952156,
           "negativeAdjustments": -279123.64
         },
         {
           "level": "country",
-          "amount": 14992138487.013014,
+          "amount": 15148293799.013014,
           "negativeAdjustments": -5196869.628125999
         }
       ]

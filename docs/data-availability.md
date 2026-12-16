@@ -9,8 +9,8 @@ Organization revenue and expenses: 2011–2025; contributor exports: 2011–2025
 Geography: 2010–2025 (early geographic coverage differs from organization totals).
 SDG actual expense records: 2018–2025; source budget observations are excluded.
 All available historical observations now use the current CEB release, captured
-29 October 2026. ITC did not report for 2025. Source hashes, missing amount cells
-and coverage are recorded in `public/data/ceb-source.json`. The shared processing
+16 December 2026 (CEB's updates of 20 and 26 November 2026 add ITC 2025). Source
+hashes, missing amount cells and coverage are recorded in `public/data/ceb-source.json`. The shared processing
 contract is in the [CEB methodology guide](methodology/ceb.md).
 
 ### Coverage policy

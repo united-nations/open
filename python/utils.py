@@ -56,6 +56,9 @@ DONOR_MAPPING = {
     "Private Sector": PRIVATE_DONOR_LABEL,
     "UNDP": "United Nations Development Programme",
     "BLOOMBERG PHILANTHROPIES": "Bloomberg Philanthropies",
+    # ITC 2025 spellings of names that the trust-fund schedules also use.
+    "AFRICAN EXPORT IMPORT BANK": "African Export-Import Bank",
+    "SWISS CONTACT": "Swisscontact",
     # Same contributor; CEB dropped the channel note from 2019.
     "Global Environment Facility (thru UNDP or UNEP)": "Global Environment Facility",
 }

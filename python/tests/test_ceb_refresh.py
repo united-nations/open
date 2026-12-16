@@ -144,10 +144,12 @@ class CebRefreshTests(unittest.TestCase):
         self.assertEqual(manifest['sdgExpenses']['max'],2025)
         self.assertTrue((ROOT/'public/data/sdg-expenses-2025.json').exists())
         entities = read('entity-revenue-2025.json')
-        self.assertNotIn('ITC',entities)
-        self.assertAlmostEqual(sum(e['total'] for e in entities.values()),62970982927.20749,places=2)
-        self.assertAlmostEqual(sum(e['amount'] for e in read('entity-spending-2025.json')),64396743592.987045,places=2)
-        self.assertAlmostEqual(sum(e['total'] for e in read('geographic-expenses-2025.json')),64396743594.12447,places=2)
+        # CEB added ITC 2025 on 20 November 2026; the non-reporting flag clears.
+        self.assertAlmostEqual(entities['ITC']['total'],205162560.0,places=2)
+        self.assertEqual(read('ceb-source.json')['nonReporting'],{})
+        self.assertAlmostEqual(sum(e['total'] for e in entities.values()),63176145477.32867,places=2)
+        self.assertAlmostEqual(sum(e['amount'] for e in read('entity-spending-2025.json')),64580424634.987045,places=2)
+        self.assertAlmostEqual(sum(e['total'] for e in read('geographic-expenses-2025.json')),64580424639.12447,places=2)
         self.assertEqual(read('donors-2025.json')['MISC']['record_kind'], 'reported_aggregate')
         self.assertFalse(read('donors-2025.json')['MISC']['is_other'])
         # Austria/UNDP is blank in both government-detail presentations.

@@ -1,4 +1,40 @@
 {
+  "AMC Ernst and Young": {
+    "status": "organization",
+    "category": "Private Sector",
+    "categories": [
+      "Private Sector"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -32028.0
+      }
+    },
+    "categoryContributions": {
+      "Private Sector": {
+        "ITC": {
+          "Voluntary earmarked": -32028.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -32028.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "AMC Ernst and Young"
+      ]
+    }
+  },
   "Academic, Training and Research": {
     "status": "organization",
     "category": "Academic, Training and Research",
@@ -618,6 +654,42 @@
       ],
       "WTO": [
         "Afghanistan"
+      ]
+    }
+  },
+  "African Export-Import Bank": {
+    "status": "organization",
+    "category": "Multilateral - International Financial Institutions",
+    "categories": [
+      "Multilateral - International Financial Institutions"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 537554.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - International Financial Institutions": {
+        "ITC": {
+          "Voluntary earmarked": 537554.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 537554.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "AFRICAN EXPORT IMPORT BANK"
       ]
     }
   },
@@ -1404,6 +1476,42 @@
       ],
       "WTO": [
         "Algeria"
+      ]
+    }
+  },
+  "Alibaba Group": {
+    "status": "organization",
+    "category": "Private Sector",
+    "categories": [
+      "Private Sector"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 11000.0
+      }
+    },
+    "categoryContributions": {
+      "Private Sector": {
+        "ITC": {
+          "Voluntary earmarked": 11000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 11000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Alibaba Group"
       ]
     }
   },
@@ -3754,6 +3862,9 @@
       "ISA": {
         "Assessed": 299067.51
       },
+      "ITC": {
+        "Voluntary earmarked": 339907.0
+      },
       "ITLOS": {
         "Assessed": 438423.5294117647
       },
@@ -3906,6 +4017,9 @@
         "ISA": {
           "Assessed": 299067.51
         },
+        "ITC": {
+          "Voluntary earmarked": 339907.0
+        },
         "ITLOS": {
           "Assessed": 438423.5294117647
         },
@@ -4019,7 +4133,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 676065345.2752173,
+    "total": 676405252.2752173,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -4055,6 +4169,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -4176,6 +4293,9 @@
         "Australia"
       ],
       "ISA": [
+        "Australia"
+      ],
+      "ITC": [
         "Australia"
       ],
       "ITLOS": [
@@ -5641,6 +5761,9 @@
       "ISA": {
         "Assessed": 7650.24
       },
+      "ITC": {
+        "Voluntary earmarked": 200000.0
+      },
       "ITLOS": {
         "Assessed": 11215.29411764706
       },
@@ -5734,6 +5857,9 @@
         "ISA": {
           "Assessed": 7650.24
         },
+        "ITC": {
+          "Voluntary earmarked": 200000.0
+        },
         "ITLOS": {
           "Assessed": 11215.29411764706
         },
@@ -5801,7 +5927,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 6900816.458249478,
+    "total": 7100816.458249478,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -5828,6 +5954,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -5910,6 +6039,9 @@
         "Bahrain"
       ],
       "ISA": [
+        "Bahrain"
+      ],
+      "ITC": [
         "Bahrain"
       ],
       "ITLOS": [
@@ -13950,6 +14082,9 @@
       "ISA": {
         "Assessed": 372306.07
       },
+      "ITC": {
+        "Voluntary earmarked": 20475.0
+      },
       "ITLOS": {
         "Assessed": 545796.4705882353
       },
@@ -14113,6 +14248,9 @@
         "ISA": {
           "Assessed": 372306.07
         },
+        "ITC": {
+          "Voluntary earmarked": 20475.0
+        },
         "ITLOS": {
           "Assessed": 545796.4705882353
         },
@@ -14233,7 +14371,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1510964035.658468,
+    "total": 1510984510.658468,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -14272,6 +14410,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -14404,6 +14545,9 @@
       "ISA": [
         "Canada"
       ],
+      "ITC": [
+        "Canada"
+      ],
       "ITLOS": [
         "Canada"
       ],
@@ -14496,6 +14640,42 @@
       ],
       "WTO": [
         "Canada"
+      ]
+    }
+  },
+  "Caspel LLC": {
+    "status": "organization",
+    "category": "Private Sector",
+    "categories": [
+      "Private Sector"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 43000.0
+      }
+    },
+    "categoryContributions": {
+      "Private Sector": {
+        "ITC": {
+          "Voluntary earmarked": 43000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 43000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Caspel LLC"
       ]
     }
   },
@@ -15801,6 +15981,9 @@
         "Assessed": 2161049.66,
         "Voluntary un-earmarked": 40000.0
       },
+      "ITC": {
+        "Voluntary earmarked": 2383943.0
+      },
       "ITLOS": {
         "Assessed": 3168031.764705882,
         "Voluntary earmarked": 170247.0588235294
@@ -15967,6 +16150,9 @@
           "Assessed": 2161049.66,
           "Voluntary un-earmarked": 40000.0
         },
+        "ITC": {
+          "Voluntary earmarked": 2383943.0
+        },
         "ITLOS": {
           "Assessed": 3168031.764705882,
           "Voluntary earmarked": 170247.0588235294
@@ -16091,7 +16277,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 2725642023.538021,
+    "total": 2728025966.538021,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -16127,6 +16313,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -16251,6 +16440,9 @@
         "China"
       ],
       "ISA": [
+        "China"
+      ],
+      "ITC": [
         "China"
       ],
       "ITLOS": [
@@ -19342,6 +19534,9 @@
     "record_kind": "reported_named",
     "is_other": false,
     "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 89286.0
+      },
       "PAHO": {
         "Assessed": 42768.0,
         "Other": 121505.0
@@ -19364,6 +19559,9 @@
     },
     "categoryContributions": {
       "Government": {
+        "ITC": {
+          "Voluntary earmarked": 89286.0
+        },
         "PAHO": {
           "Assessed": 42768.0,
           "Other": 121505.0
@@ -19387,10 +19585,13 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 312269.6666666667,
+    "total": 401555.6666666667,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ],
       "PAHO": [
         "PAHO"
       ],
@@ -19411,6 +19612,9 @@
       ]
     },
     "sourceNames": {
+      "ITC": [
+        "Cura\u00e7ao"
+      ],
       "PAHO": [
         "Cura\u00e7ao"
       ],
@@ -21555,6 +21759,9 @@
       "ISA": {
         "Assessed": 78344.07
       },
+      "ITC": {
+        "Voluntary earmarked": 1778.0
+      },
       "ITLOS": {
         "Assessed": 114849.4117647059
       },
@@ -21705,6 +21912,9 @@
         "ISA": {
           "Assessed": 78344.07
         },
+        "ITC": {
+          "Voluntary earmarked": 1778.0
+        },
         "ITLOS": {
           "Assessed": 114849.4117647059
         },
@@ -21811,7 +22021,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 753185864.4649751,
+    "total": 753187642.4649751,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -21850,6 +22060,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -21971,6 +22184,9 @@
         "Denmark"
       ],
       "ISA": [
+        "Denmark"
+      ],
+      "ITC": [
         "Denmark"
       ],
       "ITLOS": [
@@ -26491,6 +26707,42 @@
       ]
     }
   },
+  "Eurasian Development Bank": {
+    "status": "organization",
+    "category": "Multilateral - International Financial Institutions",
+    "categories": [
+      "Multilateral - International Financial Institutions"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 9400.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - International Financial Institutions": {
+        "ITC": {
+          "Voluntary earmarked": 9400.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 9400.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Eurasian Development Bank"
+      ]
+    }
+  },
   "European Union": {
     "status": "organization",
     "category": "EU and European Commission",
@@ -26535,6 +26787,9 @@
       "ISA": {
         "Assessed": 100000.0,
         "Voluntary earmarked": 134052.84
+      },
+      "ITC": {
+        "Voluntary earmarked": 72459202.0
       },
       "ITLOS": {
         "Voluntary un-earmarked": 143529.4117647059
@@ -26676,6 +26931,9 @@
           "Assessed": 100000.0,
           "Voluntary earmarked": 134052.84
         },
+        "ITC": {
+          "Voluntary earmarked": 72459202.0
+        },
         "ITLOS": {
           "Voluntary un-earmarked": 143529.4117647059
         },
@@ -26781,7 +27039,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 3913388273.642367,
+    "total": 3985847475.642367,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -26817,6 +27075,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -26943,6 +27204,9 @@
       "ISA": [
         "European Union"
       ],
+      "ITC": [
+        "European Union"
+      ],
       "ITLOS": [
         "European Union"
       ],
@@ -27032,6 +27296,42 @@
       ],
       "WTO": [
         "European Union"
+      ]
+    }
+  },
+  "FIFA STIFTUNG/FIFA Foundation": {
+    "status": "organization",
+    "category": "Foundations",
+    "categories": [
+      "Foundations"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 5000000.0
+      }
+    },
+    "categoryContributions": {
+      "Foundations": {
+        "ITC": {
+          "Voluntary earmarked": 5000000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 5000000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "FIFA STIFTUNG/FIFA Foundation"
       ]
     }
   },
@@ -28071,6 +28371,42 @@
       ]
     }
   },
+  "Food and Agriculture Organization": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -39178.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": -39178.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -39178.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Food and Agriculture Organization"
+      ]
+    }
+  },
   "Foundations": {
     "status": "organization",
     "category": "Foundations",
@@ -28529,6 +28865,9 @@
         "Assessed": 611735.4400000001,
         "Voluntary un-earmarked": 45704.0
       },
+      "ITC": {
+        "Voluntary earmarked": 46870.0
+      },
       "ITLOS": {
         "Assessed": 896784.705882353
       },
@@ -28708,6 +29047,9 @@
           "Assessed": 611735.4400000001,
           "Voluntary un-earmarked": 45704.0
         },
+        "ITC": {
+          "Voluntary earmarked": 46870.0
+        },
         "ITLOS": {
           "Assessed": 896784.705882353
         },
@@ -28837,7 +29179,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1138699731.863376,
+    "total": 1138746601.863376,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -28876,6 +29218,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -29012,6 +29357,9 @@
         "France"
       ],
       "ISA": [
+        "France"
+      ],
+      "ITC": [
         "France"
       ],
       "ITLOS": [
@@ -29683,6 +30031,9 @@
       "ISA": {
         "Assessed": 1062.73
       },
+      "ITC": {
+        "Voluntary earmarked": 1617545.0
+      },
       "ITLOS": {
         "Assessed": 1558.823529411765
       },
@@ -29789,6 +30140,9 @@
         "ISA": {
           "Assessed": 1062.73
         },
+        "ITC": {
+          "Voluntary earmarked": 1617545.0
+        },
         "ITLOS": {
           "Assessed": 1558.823529411765
         },
@@ -29863,7 +30217,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 3889277.344544264,
+    "total": 5506822.3445442645,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -29896,6 +30250,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -29990,6 +30347,9 @@
         "Gambia"
       ],
       "ISA": [
+        "Gambia"
+      ],
+      "ITC": [
         "Gambia"
       ],
       "ITLOS": [
@@ -30521,6 +30881,10 @@
       "ISA": {
         "Assessed": 865751.57
       },
+      "ITC": {
+        "Voluntary un-earmarked": 2464789.0,
+        "Voluntary earmarked": 5482640.0
+      },
       "ITLOS": {
         "Assessed": 1269164.705882353,
         "Voluntary un-earmarked": 3634995.294117647
@@ -30711,6 +31075,10 @@
         "ISA": {
           "Assessed": 865751.57
         },
+        "ITC": {
+          "Voluntary un-earmarked": 2464789.0,
+          "Voluntary earmarked": 5482640.0
+        },
         "ITLOS": {
           "Assessed": 1269164.705882353,
           "Voluntary un-earmarked": 3634995.294117647
@@ -30853,7 +31221,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 3461534415.4464016,
+    "total": 3469481844.4464016,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -30892,6 +31260,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -31031,6 +31402,9 @@
         "Germany"
       ],
       "ISA": [
+        "Germany"
+      ],
+      "ITC": [
         "Germany"
       ],
       "ITLOS": [
@@ -31903,6 +32277,9 @@
         "Voluntary un-earmarked": 222834.08,
         "Voluntary earmarked": 26035.07
       },
+      "ITC": {
+        "Voluntary earmarked": 58963.0
+      },
       "ITLOS": {
         "Assessed": 67497.64705882352
       },
@@ -32018,6 +32395,9 @@
           "Voluntary un-earmarked": 222834.08,
           "Voluntary earmarked": 26035.07
         },
+        "ITC": {
+          "Voluntary earmarked": 58963.0
+        },
         "ITLOS": {
           "Assessed": 67497.64705882352
         },
@@ -32097,7 +32477,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 112140499.26622602,
+    "total": 112199462.26622602,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -32130,6 +32510,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -32227,6 +32610,9 @@
         "Greece"
       ],
       "ISA": [
+        "Greece"
+      ],
+      "ITC": [
         "Greece"
       ],
       "ITLOS": [
@@ -36264,6 +36650,9 @@
       "ISA": {
         "Assessed": 147904.54
       },
+      "ITC": {
+        "Voluntary un-earmarked": 50000.0
+      },
       "ITLOS": {
         "Assessed": 216823.5294117647
       },
@@ -36402,6 +36791,9 @@
         "ISA": {
           "Assessed": 147904.54
         },
+        "ITC": {
+          "Voluntary un-earmarked": 50000.0
+        },
         "ITLOS": {
           "Assessed": 216823.5294117647
         },
@@ -36505,7 +36897,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 211452597.86414647,
+    "total": 211502597.86414647,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -36538,6 +36930,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -36647,6 +37042,9 @@
         "India"
       ],
       "ISA": [
+        "India"
+      ],
+      "ITC": [
         "India"
       ],
       "ITLOS": [
@@ -37192,6 +37590,152 @@
       ],
       "WTO": [
         "Indonesia"
+      ]
+    }
+  },
+  "International Fund For Agricultural Development": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 50000.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": 50000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 50000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "International Fund For Agricultural Development"
+      ]
+    }
+  },
+  "International Islamic Trade Finance Corporation": {
+    "status": "organization",
+    "category": "Multilateral - International Financial Institutions",
+    "categories": [
+      "Multilateral - International Financial Institutions"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 730411.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - International Financial Institutions": {
+        "ITC": {
+          "Voluntary earmarked": 730411.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 730411.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "International Islamic Trade Finance Corporation"
+      ]
+    }
+  },
+  "International Labour Organization (ILO)": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -1766453.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": -1766453.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -1766453.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "International Labour Organization (ILO)"
+      ]
+    }
+  },
+  "International Trade Centre": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 2843805.0,
+        "Other": 8497497.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": 2843805.0,
+          "Other": 8497497.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 11341302.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "International Trade Centre"
       ]
     }
   },
@@ -38025,6 +38569,9 @@
         "Assessed": 62193.58,
         "Voluntary un-earmarked": 22692.0
       },
+      "ITC": {
+        "Voluntary un-earmarked": 1146789.0
+      },
       "ITLOS": {
         "Assessed": 91174.11764705884
       },
@@ -38176,6 +38723,9 @@
           "Assessed": 62193.58,
           "Voluntary un-earmarked": 22692.0
         },
+        "ITC": {
+          "Voluntary un-earmarked": 1146789.0
+        },
         "ITLOS": {
           "Assessed": 91174.11764705884
         },
@@ -38283,7 +38833,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 387067548.1570472,
+    "total": 388214337.1570472,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -38322,6 +38872,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -38443,6 +38996,9 @@
         "Ireland"
       ],
       "ISA": [
+        "Ireland"
+      ],
+      "ITC": [
         "Ireland"
       ],
       "ITLOS": [
@@ -38912,6 +39468,9 @@
       "ISA": {
         "Assessed": 451788.87
       },
+      "ITC": {
+        "Voluntary earmarked": 212606.0
+      },
       "ITLOS": {
         "Assessed": 662308.2352941177
       },
@@ -39076,6 +39635,9 @@
         "ISA": {
           "Assessed": 451788.87
         },
+        "ITC": {
+          "Voluntary earmarked": 212606.0
+        },
         "ITLOS": {
           "Assessed": 662308.2352941177
         },
@@ -39195,7 +39757,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1085966222.0406046,
+    "total": 1086178828.0406046,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -39234,6 +39796,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -39364,6 +39929,9 @@
         "Italy"
       ],
       "ISA": [
+        "Italy"
+      ],
+      "ITC": [
         "Italy"
       ],
       "ITLOS": [
@@ -39924,6 +40492,9 @@
       "ISA": {
         "Assessed": 1138043.26
       },
+      "ITC": {
+        "Voluntary earmarked": 1777450.0
+      },
       "ITLOS": {
         "Assessed": 1668336.470588235
       },
@@ -40101,6 +40672,9 @@
         "ISA": {
           "Assessed": 1138043.26
         },
+        "ITC": {
+          "Voluntary earmarked": 1777450.0
+        },
         "ITLOS": {
           "Assessed": 1668336.470588235
         },
@@ -40233,7 +40807,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 2171114863.046694,
+    "total": 2172892313.046694,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -40272,6 +40846,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -40405,6 +40982,9 @@
         "Japan"
       ],
       "ISA": [
+        "Japan"
+      ],
+      "ITC": [
         "Japan"
       ],
       "ITLOS": [
@@ -44401,6 +44981,9 @@
       "ISA": {
         "Assessed": 1062.73
       },
+      "ITC": {
+        "Voluntary earmarked": 5600000.0
+      },
       "ITLOS": {
         "Assessed": 1558.823529411765
       },
@@ -44507,6 +45090,9 @@
         "ISA": {
           "Assessed": 1062.73
         },
+        "ITC": {
+          "Voluntary earmarked": 5600000.0
+        },
         "ITLOS": {
           "Assessed": 1558.823529411765
         },
@@ -44581,7 +45167,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 2396526.932390978,
+    "total": 7996526.932390979,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -44614,6 +45200,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -44708,6 +45297,9 @@
         "Lesotho"
       ],
       "ISA": [
+        "Lesotho"
+      ],
+      "ITC": [
         "Lesotho"
       ],
       "ITLOS": [
@@ -51288,6 +51880,42 @@
       ]
     }
   },
+  "Mo Ibrahim Foundation": {
+    "status": "organization",
+    "category": "Foundations",
+    "categories": [
+      "Foundations"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 114000.0
+      }
+    },
+    "categoryContributions": {
+      "Foundations": {
+        "ITC": {
+          "Voluntary earmarked": 114000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 114000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Mo Ibrahim Foundation"
+      ]
+    }
+  },
   "Monaco": {
     "status": "member",
     "category": "Government",
@@ -54001,7 +54629,7 @@
         "Voluntary earmarked": 64241757.82352604
       },
       "UNOPS": {
-        "Other": 289023342.83000004
+        "Other": 242018364.55
       },
       "WFP": {
         "Voluntary earmarked": 9995463.880000005,
@@ -54040,7 +54668,7 @@
           "Voluntary earmarked": 64241757.82352604
         },
         "UNOPS": {
-          "Other": 289023342.83000004
+          "Other": 242018364.55
         },
         "WFP": {
           "Voluntary earmarked": 9995463.880000005,
@@ -54053,7 +54681,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 719173901.4335259,
+    "total": 672168923.153526,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -57246,6 +57874,9 @@
         "Assessed": 195080.99,
         "Voluntary un-earmarked": 31580.01
       },
+      "ITC": {
+        "Voluntary earmarked": -361077.0
+      },
       "ITLOS": {
         "Assessed": 285982.3529411765
       },
@@ -57414,6 +58045,9 @@
           "Assessed": 195080.99,
           "Voluntary un-earmarked": 31580.01
         },
+        "ITC": {
+          "Voluntary earmarked": -361077.0
+        },
         "ITLOS": {
           "Assessed": 285982.3529411765
         },
@@ -57533,7 +58167,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1297133986.4060938,
+    "total": 1296772909.4060938,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -57572,6 +58206,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -57699,6 +58336,9 @@
         "Netherlands"
       ],
       "ISA": [
+        "Netherlands"
+      ],
+      "ITC": [
         "Netherlands"
       ],
       "ITLOS": [
@@ -57889,6 +58529,9 @@
       "ISA": {
         "Assessed": 43776.35
       },
+      "ITC": {
+        "Voluntary earmarked": 12000.0
+      },
       "ITLOS": {
         "Assessed": 64175.29411764706
       },
@@ -58023,6 +58666,9 @@
         "ISA": {
           "Assessed": 43776.35
         },
+        "ITC": {
+          "Voluntary earmarked": 12000.0
+        },
         "ITLOS": {
           "Assessed": 64175.29411764706
         },
@@ -58119,7 +58765,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 180854389.34768653,
+    "total": 180866389.34768653,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -58155,6 +58801,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -58264,6 +58913,9 @@
         "New Zealand"
       ],
       "ISA": [
+        "New Zealand"
+      ],
+      "ITC": [
         "New Zealand"
       ],
       "ITLOS": [
@@ -60842,6 +61494,9 @@
       "ISA": {
         "Assessed": 15725.48
       },
+      "ITC": {
+        "Voluntary earmarked": 60625.0
+      },
       "ITLOS": {
         "Assessed": 23052.94117647059
       },
@@ -60947,6 +61602,9 @@
         "ISA": {
           "Assessed": 15725.48
         },
+        "ITC": {
+          "Voluntary earmarked": 60625.0
+        },
         "ITLOS": {
           "Assessed": 23052.94117647059
         },
@@ -61023,7 +61681,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 20735971.311170094,
+    "total": 20796596.311170094,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -61050,6 +61708,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -61140,6 +61801,9 @@
       "ISA": [
         "Oman"
       ],
+      "ITC": [
+        "Oman"
+      ],
       "ITLOS": [
         "Oman"
       ],
@@ -61202,6 +61866,42 @@
       ],
       "WTO": [
         "Oman"
+      ]
+    }
+  },
+  "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -12840.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": -12840.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -12840.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration"
       ]
     }
   },
@@ -63670,6 +64370,9 @@
       "IRMCT": {
         "Assessed": 41759.0
       },
+      "ITC": {
+        "Voluntary earmarked": 121500.0
+      },
       "ITU": {
         "Assessed": 100760.4562737643
       },
@@ -63802,6 +64505,9 @@
         "IRMCT": {
           "Assessed": 41759.0
         },
+        "ITC": {
+          "Voluntary earmarked": 121500.0
+        },
         "ITU": {
           "Assessed": 100760.4562737643
         },
@@ -63897,7 +64603,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 170426083.22783366,
+    "total": 170547583.22783366,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -63930,6 +64636,9 @@
       ],
       "IRMCT": [
         "IRMCT"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITU": [
         "ITU"
@@ -64036,6 +64745,9 @@
         "Peru"
       ],
       "IRMCT": [
+        "Peru"
+      ],
+      "ITC": [
         "Peru"
       ],
       "ITU": [
@@ -66405,6 +67117,42 @@
       "UNU": []
     }
   },
+  "Programme des Nations Unies pour le D\u00e9veloppement (PNUD)/The United Nations Development Programme": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 559200.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": 559200.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 559200.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Programme des Nations Unies pour le D\u00e9veloppement (PNUD)/The United Nations Development Programme"
+      ]
+    }
+  },
   "Public Private Partnership": {
     "status": "organization",
     "category": "Public Private Partnership",
@@ -66455,7 +67203,7 @@
         "Voluntary earmarked": 59990.0
       },
       "UNOPS": {
-        "Other": 23632894.78
+        "Other": 70637873.05999999
       },
       "UNU": {
         "Other": 35706.0
@@ -66510,7 +67258,7 @@
           "Voluntary earmarked": 59990.0
         },
         "UNOPS": {
-          "Other": 23632894.78
+          "Other": 70637873.05999999
         },
         "UNU": {
           "Other": 35706.0
@@ -66525,7 +67273,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 30081126.889795,
+    "total": 77086105.16979499,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -67236,6 +67984,9 @@
         "Assessed": 364661.19,
         "Voluntary earmarked": 35790.0
       },
+      "ITC": {
+        "Voluntary earmarked": 337568.0
+      },
       "ITLOS": {
         "Assessed": 534582.3529411765,
         "Voluntary earmarked": 354101.1764705882
@@ -67406,6 +68157,9 @@
           "Assessed": 364661.19,
           "Voluntary earmarked": 35790.0
         },
+        "ITC": {
+          "Voluntary earmarked": 337568.0
+        },
         "ITLOS": {
           "Assessed": 534582.3529411765,
           "Voluntary earmarked": 354101.1764705882
@@ -67533,7 +68287,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1264533980.9224055,
+    "total": 1264871548.9224055,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -67569,6 +68323,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -67696,6 +68453,9 @@
         "Republic of Korea"
       ],
       "ISA": [
+        "Republic of Korea"
+      ],
+      "ITC": [
         "Republic of Korea"
       ],
       "ITLOS": [
@@ -69991,6 +70751,114 @@
       ]
     }
   },
+  "SHENZHEN TECHNOLOGY UNIVERSITY": {
+    "status": "organization",
+    "category": "Academic, Training and Research",
+    "categories": [
+      "Academic, Training and Research"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -8000.0
+      }
+    },
+    "categoryContributions": {
+      "Academic, Training and Research": {
+        "ITC": {
+          "Voluntary earmarked": -8000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -8000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "SHENZHEN TECHNOLOGY UNIVERSITY"
+      ]
+    }
+  },
+  "SHI International Corporation": {
+    "status": "organization",
+    "category": "Private Sector",
+    "categories": [
+      "Private Sector"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 20397.0
+      }
+    },
+    "categoryContributions": {
+      "Private Sector": {
+        "ITC": {
+          "Voluntary earmarked": 20397.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 20397.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "SHI International Corporation"
+      ]
+    }
+  },
+  "SWIN TECHNOLOGIES AB": {
+    "status": "organization",
+    "category": "Private Sector",
+    "categories": [
+      "Private Sector"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 33750.0
+      }
+    },
+    "categoryContributions": {
+      "Private Sector": {
+        "ITC": {
+          "Voluntary earmarked": 33750.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 33750.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "SWIN TECHNOLOGIES AB"
+      ]
+    }
+  },
   "Saint Kitts and Nevis": {
     "status": "member",
     "category": "Government",
@@ -70379,6 +71247,9 @@
       "ISA": {
         "Assessed": 1062.73
       },
+      "ITC": {
+        "Voluntary earmarked": -4.0
+      },
       "ITLOS": {
         "Assessed": 1558.823529411765
       },
@@ -70470,6 +71341,9 @@
         "ISA": {
           "Assessed": 1062.73
         },
+        "ITC": {
+          "Voluntary earmarked": -4.0
+        },
         "ITLOS": {
           "Assessed": 1558.823529411765
         },
@@ -70529,7 +71403,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 619285.497205411,
+    "total": 619281.497205411,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -70562,6 +71436,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -70644,6 +71521,9 @@
         "Saint Lucia"
       ],
       "ISA": [
+        "Saint Lucia"
+      ],
+      "ITC": [
         "Saint Lucia"
       ],
       "ITLOS": [
@@ -76515,6 +77395,9 @@
       "ISA": {
         "Assessed": 34567.73
       },
+      "ITC": {
+        "Voluntary un-earmarked": 90000.0
+      },
       "ITLOS": {
         "Assessed": 50675.29411764706
       },
@@ -76642,6 +77525,9 @@
         "ISA": {
           "Assessed": 34567.73
         },
+        "ITC": {
+          "Voluntary un-earmarked": 90000.0
+        },
         "ITLOS": {
           "Assessed": 50675.29411764706
         },
@@ -76735,7 +77621,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 41021911.38660613,
+    "total": 41111911.38660613,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -76768,6 +77654,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -76876,6 +77765,9 @@
       "ISA": [
         "South Africa"
       ],
+      "ITC": [
+        "South Africa"
+      ],
       "ITLOS": [
         "South Africa"
       ],
@@ -76950,6 +77842,42 @@
       ],
       "WTO": [
         "South Africa"
+      ]
+    }
+  },
+  "South African Customs Union": {
+    "status": "organization",
+    "category": "Multilateral - Other institutions",
+    "categories": [
+      "Multilateral - Other institutions"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 64928.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - Other institutions": {
+        "ITC": {
+          "Voluntary earmarked": 64928.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 64928.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "South African Customs Union"
       ]
     }
   },
@@ -77285,6 +78213,9 @@
       "ISA": {
         "Assessed": 302325.94
       },
+      "ITC": {
+        "Voluntary earmarked": 1745180.0
+      },
       "ITLOS": {
         "Assessed": 443200.0
       },
@@ -77455,6 +78386,9 @@
         "ISA": {
           "Assessed": 302325.94
         },
+        "ITC": {
+          "Voluntary earmarked": 1745180.0
+        },
         "ITLOS": {
           "Assessed": 443200.0
         },
@@ -77579,7 +78513,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 624355080.0673592,
+    "total": 626100260.0673592,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -77618,6 +78552,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -77745,6 +78682,9 @@
         "Spain"
       ],
       "ISA": [
+        "Spain"
+      ],
+      "ITC": [
         "Spain"
       ],
       "ITLOS": [
@@ -79268,6 +80208,9 @@
       "ISA": {
         "Assessed": 123395.45
       },
+      "ITC": {
+        "Voluntary earmarked": 2123955.0
+      },
       "ITLOS": {
         "Assessed": 180894.1176470588
       },
@@ -79432,6 +80375,9 @@
         "ISA": {
           "Assessed": 123395.45
         },
+        "ITC": {
+          "Voluntary earmarked": 2123955.0
+        },
         "ITLOS": {
           "Assessed": 180894.1176470588
         },
@@ -79553,7 +80499,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 1719542662.9948003,
+    "total": 1721666617.9948003,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -79592,6 +80538,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -79724,6 +80673,9 @@
       "ISA": [
         "Sweden"
       ],
+      "ITC": [
+        "Sweden"
+      ],
       "ITLOS": [
         "Sweden"
       ],
@@ -79819,6 +80771,42 @@
       ]
     }
   },
+  "Swisscontact": {
+    "status": "organization",
+    "category": "Foundations",
+    "categories": [
+      "Foundations"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 116256.0
+      }
+    },
+    "categoryContributions": {
+      "Foundations": {
+        "ITC": {
+          "Voluntary earmarked": 116256.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 116256.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "SWISS CONTACT"
+      ]
+    }
+  },
   "Switzerland": {
     "status": "member",
     "category": "Government",
@@ -79873,6 +80861,10 @@
       },
       "ISA": {
         "Assessed": 160654.93000000002
+      },
+      "ITC": {
+        "Voluntary un-earmarked": 10050251.0,
+        "Voluntary earmarked": 13678994.0
       },
       "ITLOS": {
         "Assessed": 235515.2941176471
@@ -80047,6 +81039,10 @@
         "ISA": {
           "Assessed": 160654.93000000002
         },
+        "ITC": {
+          "Voluntary un-earmarked": 10050251.0,
+          "Voluntary earmarked": 13678994.0
+        },
         "ITLOS": {
           "Assessed": 235515.2941176471
         },
@@ -80175,7 +81171,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 763604347.4351846,
+    "total": 787333592.4351846,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -80214,6 +81210,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -80347,6 +81346,9 @@
         "Switzerland"
       ],
       "ISA": [
+        "Switzerland"
+      ],
+      "ITC": [
         "Switzerland"
       ],
       "ITLOS": [
@@ -81849,6 +82851,78 @@
       ]
     }
   },
+  "The Mastercard Foundation": {
+    "status": "organization",
+    "category": "Foundations",
+    "categories": [
+      "Foundations"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 15732729.0
+      }
+    },
+    "categoryContributions": {
+      "Foundations": {
+        "ITC": {
+          "Voluntary earmarked": 15732729.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 15732729.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "The Mastercard Foundation"
+      ]
+    }
+  },
+  "The Salvation Army International": {
+    "status": "organization",
+    "category": "NGOs",
+    "categories": [
+      "NGOs"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 41443.0
+      }
+    },
+    "categoryContributions": {
+      "NGOs": {
+        "ITC": {
+          "Voluntary earmarked": 41443.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 41443.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "The Salvation Army International"
+      ]
+    }
+  },
   "Timor-Leste": {
     "status": "member",
     "category": "Government",
@@ -83035,6 +84109,42 @@
       ]
     }
   },
+  "TradeMark Africa (TMA), formerly TradeMark East Africa": {
+    "status": "organization",
+    "category": "NGOs",
+    "categories": [
+      "NGOs"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -3634624.0
+      }
+    },
+    "categoryContributions": {
+      "NGOs": {
+        "ITC": {
+          "Voluntary earmarked": -3634624.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -3634624.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "TradeMark Africa (TMA), formerly TradeMark East Africa"
+      ]
+    }
+  },
   "Trinidad and Tobago": {
     "status": "member",
     "category": "Government",
@@ -83078,6 +84188,9 @@
       },
       "ISA": {
         "Assessed": 5241.83
+      },
+      "ITC": {
+        "Voluntary earmarked": -65000.0
       },
       "ITLOS": {
         "Assessed": 7684.705882352941
@@ -83188,6 +84301,9 @@
         "ISA": {
           "Assessed": 5241.83
         },
+        "ITC": {
+          "Voluntary earmarked": -65000.0
+        },
         "ITLOS": {
           "Assessed": 7684.705882352941
         },
@@ -83263,7 +84379,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 16675739.39575445,
+    "total": 16610739.39575445,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -83296,6 +84412,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -83390,6 +84509,9 @@
         "Trinidad and Tobago"
       ],
       "ISA": [
+        "Trinidad and Tobago"
+      ],
+      "ITC": [
         "Trinidad and Tobago"
       ],
       "ITLOS": [
@@ -85131,6 +86253,42 @@
       ]
     }
   },
+  "ULUDAG EXPORTERS ASSOCIATION - GENERAL SECRETARIAT": {
+    "status": "organization",
+    "category": "NGOs",
+    "categories": [
+      "NGOs"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 10000.0
+      }
+    },
+    "categoryContributions": {
+      "NGOs": {
+        "ITC": {
+          "Voluntary earmarked": 10000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 10000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "ULUDAG EXPORTERS ASSOCIATION - GENERAL SECRETARIAT"
+      ]
+    }
+  },
   "UN Foundation": {
     "status": "organization",
     "category": "Foundations",
@@ -85501,6 +86659,42 @@
     "sourceNames": {
       "UN Secretariat": [
         "UNICEF"
+      ]
+    }
+  },
+  "UPS Foundation": {
+    "status": "organization",
+    "category": "Foundations",
+    "categories": [
+      "Foundations"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 1584158.0
+      }
+    },
+    "categoryContributions": {
+      "Foundations": {
+        "ITC": {
+          "Voluntary earmarked": 1584158.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 1584158.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "UPS Foundation"
       ]
     }
   },
@@ -86333,71 +87527,435 @@
     "record_kind": "calculated_balance",
     "is_other": true,
     "contributions": {
+      "CTBTO": {
+        "Assessed": 0.0199999809265136
+      },
       "IAEA": {
-        "Voluntary earmarked": -1.0728836059570312e-06
+        "Assessed": 4.705970048904419,
+        "Voluntary earmarked": 7.194280624389648e-05
       },
       "IARC": {
-        "Voluntary un-earmarked": -1.7058482626453042e-06
+        "Assessed": 1.2993812561035156e-05,
+        "Voluntary earmarked": 8331.764741998166,
+        "Other": -8331.764704999514
+      },
+      "ICAO": {
+        "Assessed": -0.2486080080270767,
+        "Voluntary earmarked": 26.276995107531548,
+        "Other": 0.1463455483317375
+      },
+      "ICC": {
+        "Assessed": 6.002187728881836e-05,
+        "Voluntary earmarked": 9.05897468328476e-06
+      },
+      "ILO": {
+        "Assessed": -0.0400000214576721,
+        "Voluntary un-earmarked": -0.001800000667572,
+        "Voluntary earmarked": -0.021600067615509
+      },
+      "IMO": {
+        "Assessed": 8.600950241088867e-05,
+        "Voluntary earmarked": 1.179426908493042e-05
+      },
+      "IOM": {
+        "Voluntary earmarked": 0.3400001525878906
+      },
+      "ISA": {
+        "Voluntary un-earmarked": -0.0899999999674037,
+        "Voluntary earmarked": 0.0899999999674037
+      },
+      "ITC": {
+        "Voluntary earmarked": 3.0
       },
       "ITLOS": {
+        "Assessed": -32.94109799899161,
         "Voluntary un-earmarked": -1.3532117009162905e-06
       },
+      "ITU": {
+        "Assessed": 0.0001018941402435,
+        "Voluntary earmarked": 2.7138739824295044e-05
+      },
+      "OPCW": {
+        "Assessed": 9.500980377197266e-05,
+        "Voluntary earmarked": 1.064874231815338e-05
+      },
+      "Peacekeeping Operations": {
+        "Voluntary earmarked": -0.0300000309944152
+      },
       "UN Secretariat": {
-        "Voluntary un-earmarked": 949187680.72,
-        "Voluntary earmarked": -949187680.6899998
+        "Voluntary un-earmarked": 0.0099999904632568,
+        "Voluntary earmarked": 0.2700004577636719
+      },
+      "UN Tourism": {
+        "Assessed": 0.0004049986600875,
+        "Voluntary earmarked": 8.36402177810669e-05,
+        "Other": 4.599988460540772e-05
+      },
+      "UN Women": {
+        "Voluntary un-earmarked": -0.0100000202655792,
+        "Voluntary earmarked": 0.0299999713897705
+      },
+      "UN-Habitat": {
+        "Assessed": 0.4499999992549419,
+        "Voluntary un-earmarked": -0.5499999998137355,
+        "Voluntary earmarked": 0.0499999821186065,
+        "Other": -0.0900000035762786
+      },
+      "UNCCD": {
+        "Other": 0.0300000002607703
+      },
+      "UNDP": {
+        "Voluntary un-earmarked": -0.0400000214576721,
+        "Voluntary earmarked": 0.8299999237060547,
+        "Other": 0.0400000810623168
+      },
+      "UNEP": {
+        "Assessed": 0.0399999916553497,
+        "Voluntary earmarked": 0.0299999713897705
+      },
+      "UNFCCC": {
+        "Assessed": -0.1099999994039535,
+        "Voluntary earmarked": -0.4900000020861625,
+        "Other": -0.300000000745058
+      },
+      "UNHCR": {
+        "Voluntary un-earmarked": -0.0499999523162841,
+        "Voluntary earmarked": -0.1663002967834472
+      },
+      "UNICEF": {
+        "Voluntary un-earmarked": 0.3799998760223388,
+        "Voluntary earmarked": 0.1599998474121093,
+        "Other": 0.3600000143051147
       },
       "UNIDO": {
-        "Voluntary earmarked": -1.1920928955078125e-06
+        "Assessed": -0.0705029964447021,
+        "Voluntary earmarked": -0.0234551429748535,
+        "Other": 0.0705889984965324
+      },
+      "UNOPS": {
+        "Other": 0.0899996757507324
+      },
+      "UNRWA": {
+        "Voluntary un-earmarked": 0.4599999785423279,
+        "Voluntary earmarked": -9.010000050067902
+      },
+      "UNSSC": {
+        "Voluntary un-earmarked": -0.0039999997243285,
+        "Voluntary earmarked": -0.0020000003278255
+      },
+      "UPU": {
+        "Assessed": 9.99942421913147e-05
+      },
+      "WFP": {
+        "Voluntary un-earmarked": -0.0399999618530273,
+        "Voluntary earmarked": -0.3900003433227539
+      },
+      "WHO": {
+        "Assessed": -0.0428999662399292,
+        "Voluntary earmarked": 0.0318999290466308
+      },
+      "WIPO": {
+        "Assessed": 6.899982690811157e-05,
+        "Voluntary earmarked": 3.000721335411072e-06
+      },
+      "WMO": {
+        "Assessed": 0.0001409798860549,
+        "Voluntary earmarked": 4.056841135025024e-05
+      },
+      "WTO": {
+        "Assessed": 8.20159912109375e-05,
+        "Voluntary earmarked": 0.0001412518322467,
+        "Other": -1.000240445137024e-06
       }
     },
     "categoryContributions": {
       "Unattributed": {
+        "CTBTO": {
+          "Assessed": 0.0199999809265136
+        },
         "IAEA": {
-          "Voluntary earmarked": -1.0728836059570312e-06
+          "Assessed": 4.705970048904419,
+          "Voluntary earmarked": 7.194280624389648e-05
         },
         "IARC": {
-          "Voluntary un-earmarked": -1.7058482626453042e-06
+          "Assessed": 1.2993812561035156e-05,
+          "Voluntary earmarked": 8331.764741998166,
+          "Other": -8331.764704999514
+        },
+        "ICAO": {
+          "Assessed": -0.2486080080270767,
+          "Voluntary earmarked": 26.276995107531548,
+          "Other": 0.1463455483317375
+        },
+        "ICC": {
+          "Assessed": 6.002187728881836e-05,
+          "Voluntary earmarked": 9.05897468328476e-06
+        },
+        "ILO": {
+          "Assessed": -0.0400000214576721,
+          "Voluntary un-earmarked": -0.001800000667572,
+          "Voluntary earmarked": -0.021600067615509
+        },
+        "IMO": {
+          "Assessed": 8.600950241088867e-05,
+          "Voluntary earmarked": 1.179426908493042e-05
+        },
+        "IOM": {
+          "Voluntary earmarked": 0.3400001525878906
+        },
+        "ISA": {
+          "Voluntary un-earmarked": -0.0899999999674037,
+          "Voluntary earmarked": 0.0899999999674037
+        },
+        "ITC": {
+          "Voluntary earmarked": 3.0
         },
         "ITLOS": {
+          "Assessed": -32.94109799899161,
           "Voluntary un-earmarked": -1.3532117009162905e-06
         },
+        "ITU": {
+          "Assessed": 0.0001018941402435,
+          "Voluntary earmarked": 2.7138739824295044e-05
+        },
+        "OPCW": {
+          "Assessed": 9.500980377197266e-05,
+          "Voluntary earmarked": 1.064874231815338e-05
+        },
+        "Peacekeeping Operations": {
+          "Voluntary earmarked": -0.0300000309944152
+        },
         "UN Secretariat": {
-          "Voluntary un-earmarked": 949187680.72,
-          "Voluntary earmarked": -949187680.6899998
+          "Voluntary un-earmarked": 0.0099999904632568,
+          "Voluntary earmarked": 0.2700004577636719
+        },
+        "UN Tourism": {
+          "Assessed": 0.0004049986600875,
+          "Voluntary earmarked": 8.36402177810669e-05,
+          "Other": 4.599988460540772e-05
+        },
+        "UN Women": {
+          "Voluntary un-earmarked": -0.0100000202655792,
+          "Voluntary earmarked": 0.0299999713897705
+        },
+        "UN-Habitat": {
+          "Assessed": 0.4499999992549419,
+          "Voluntary un-earmarked": -0.5499999998137355,
+          "Voluntary earmarked": 0.0499999821186065,
+          "Other": -0.0900000035762786
+        },
+        "UNCCD": {
+          "Other": 0.0300000002607703
+        },
+        "UNDP": {
+          "Voluntary un-earmarked": -0.0400000214576721,
+          "Voluntary earmarked": 0.8299999237060547,
+          "Other": 0.0400000810623168
+        },
+        "UNEP": {
+          "Assessed": 0.0399999916553497,
+          "Voluntary earmarked": 0.0299999713897705
+        },
+        "UNFCCC": {
+          "Assessed": -0.1099999994039535,
+          "Voluntary earmarked": -0.4900000020861625,
+          "Other": -0.300000000745058
+        },
+        "UNHCR": {
+          "Voluntary un-earmarked": -0.0499999523162841,
+          "Voluntary earmarked": -0.1663002967834472
+        },
+        "UNICEF": {
+          "Voluntary un-earmarked": 0.3799998760223388,
+          "Voluntary earmarked": 0.1599998474121093,
+          "Other": 0.3600000143051147
         },
         "UNIDO": {
-          "Voluntary earmarked": -1.1920928955078125e-06
+          "Assessed": -0.0705029964447021,
+          "Voluntary earmarked": -0.0234551429748535,
+          "Other": 0.0705889984965324
+        },
+        "UNOPS": {
+          "Other": 0.0899996757507324
+        },
+        "UNRWA": {
+          "Voluntary un-earmarked": 0.4599999785423279,
+          "Voluntary earmarked": -9.010000050067902
+        },
+        "UNSSC": {
+          "Voluntary un-earmarked": -0.0039999997243285,
+          "Voluntary earmarked": -0.0020000003278255
+        },
+        "UPU": {
+          "Assessed": 9.99942421913147e-05
+        },
+        "WFP": {
+          "Voluntary un-earmarked": -0.0399999618530273,
+          "Voluntary earmarked": -0.3900003433227539
+        },
+        "WHO": {
+          "Assessed": -0.0428999662399292,
+          "Voluntary earmarked": 0.0318999290466308
+        },
+        "WIPO": {
+          "Assessed": 6.899982690811157e-05,
+          "Voluntary earmarked": 3.000721335411072e-06
+        },
+        "WMO": {
+          "Assessed": 0.0001409798860549,
+          "Voluntary earmarked": 4.056841135025024e-05
+        },
+        "WTO": {
+          "Assessed": 8.20159912109375e-05,
+          "Voluntary earmarked": 0.0001412518322467,
+          "Other": -1.000240445137024e-06
         }
       }
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 0.029994885771884583,
+    "total": -6.848832750692964,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
+      "CTBTO": [
+        "CTBTO"
+      ],
       "IAEA": [
         "IAEA"
       ],
       "IARC": [
         "IARC"
       ],
+      "ICAO": [
+        "ICAO"
+      ],
+      "ICC": [
+        "ICC"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "IMO": [
+        "IMO"
+      ],
+      "IOM": [
+        "IOM"
+      ],
+      "ISA": [
+        "ISA"
+      ],
+      "ITC": [
+        "ITC"
+      ],
       "ITLOS": [
         "ITLOS"
+      ],
+      "ITU": [
+        "ITU"
+      ],
+      "OPCW": [
+        "OPCW"
+      ],
+      "Peacekeeping Operations": [
+        "UN-DPO"
       ],
       "UN Secretariat": [
         "UN"
       ],
+      "UN Tourism": [
+        "UN Tourism"
+      ],
+      "UN Women": [
+        "UNWOMEN"
+      ],
+      "UN-Habitat": [
+        "UNHABITAT"
+      ],
+      "UNCCD": [
+        "UNCCD"
+      ],
+      "UNDP": [
+        "UNDP"
+      ],
+      "UNEP": [
+        "UNEP"
+      ],
+      "UNFCCC": [
+        "UNFCCC"
+      ],
+      "UNHCR": [
+        "UNHCR"
+      ],
+      "UNICEF": [
+        "UNICEF"
+      ],
       "UNIDO": [
         "UNIDO"
+      ],
+      "UNOPS": [
+        "UNOPS"
+      ],
+      "UNRWA": [
+        "UNRWA"
+      ],
+      "UNSSC": [
+        "UNSSC"
+      ],
+      "UPU": [
+        "UPU"
+      ],
+      "WFP": [
+        "WFP"
+      ],
+      "WHO": [
+        "WHO"
+      ],
+      "WIPO": [
+        "WIPO"
+      ],
+      "WMO": [
+        "WMO"
+      ],
+      "WTO": [
+        "WTO"
       ]
     },
     "sourceNames": {
+      "CTBTO": [],
       "IAEA": [],
       "IARC": [],
+      "ICAO": [],
+      "ICC": [],
+      "ILO": [],
+      "IMO": [],
+      "IOM": [],
+      "ISA": [],
+      "ITC": [],
       "ITLOS": [],
+      "ITU": [],
+      "OPCW": [],
+      "Peacekeeping Operations": [],
       "UN Secretariat": [],
-      "UNIDO": []
+      "UN Tourism": [],
+      "UN Women": [],
+      "UN-Habitat": [],
+      "UNCCD": [],
+      "UNDP": [],
+      "UNEP": [],
+      "UNFCCC": [],
+      "UNHCR": [],
+      "UNICEF": [],
+      "UNIDO": [],
+      "UNOPS": [],
+      "UNRWA": [],
+      "UNSSC": [],
+      "UPU": [],
+      "WFP": [],
+      "WHO": [],
+      "WIPO": [],
+      "WMO": [],
+      "WTO": []
     }
   },
   "United Arab Emirates": {
@@ -86912,6 +88470,9 @@
       "ISA": {
         "Assessed": 619810.6900000001
       },
+      "ITC": {
+        "Voluntary earmarked": 15513075.0
+      },
       "ITLOS": {
         "Assessed": 908623.5294117648
       },
@@ -87081,6 +88642,9 @@
         "ISA": {
           "Assessed": 619810.6900000001
         },
+        "ITC": {
+          "Voluntary earmarked": 15513075.0
+        },
         "ITLOS": {
           "Assessed": 908623.5294117648
         },
@@ -87206,7 +88770,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 2518229629.0171356,
+    "total": 2533742704.0171356,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -87242,6 +88806,9 @@
       ],
       "ISA": [
         "ISA"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITLOS": [
         "ITLOS"
@@ -87372,6 +88939,9 @@
         "United Kingdom of Great Britain and Northern Ireland"
       ],
       "ISA": [
+        "United Kingdom of Great Britain and Northern Ireland"
+      ],
+      "ITC": [
         "United Kingdom of Great Britain and Northern Ireland"
       ],
       "ITLOS": [
@@ -87512,6 +89082,78 @@
       ]
     }
   },
+  "United Nations Capital Development Fund": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 22470.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": 22470.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 22470.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "United Nations Capital Development Fund"
+      ]
+    }
+  },
+  "United Nations Covention to Combat Desertfication": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 447443.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": 447443.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 447443.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "United Nations Covention to Combat Desertfication"
+      ]
+    }
+  },
   "United Nations Development Programme": {
     "status": "organization",
     "category": "Multilateral - UN organizations excluding pooled funds",
@@ -87549,6 +89191,152 @@
     "sourceNames": {
       "UN Secretariat": [
         "UNDP"
+      ]
+    }
+  },
+  "United Nations Environment Programme": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -2106.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": -2106.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -2106.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "United Nations Environment Programme"
+      ]
+    }
+  },
+  "United Nations Office for Project Services": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 71293.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": 71293.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 71293.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "United Nations Office for Project Services"
+      ]
+    }
+  },
+  "United Nations Population Fund": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -4590.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": -4590.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -4590.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "United Nations Population Fund"
+      ]
+    }
+  },
+  "United Nations Secretariat": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Assessed": 22473669.0,
+        "Voluntary earmarked": 59.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Assessed": 22473669.0,
+          "Voluntary earmarked": 59.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 22473728.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "United Nations Secretariat"
       ]
     }
   },
@@ -87996,6 +89784,9 @@
       "IRMCT": {
         "Assessed": 11557701.0
       },
+      "ITC": {
+        "Voluntary earmarked": -8677218.0
+      },
       "ITU": {
         "Assessed": 14106463.878327,
         "Voluntary earmarked": 172123.6248415716
@@ -88136,6 +89927,9 @@
         "IRMCT": {
           "Assessed": 11557701.0
         },
+        "ITC": {
+          "Voluntary earmarked": -8677218.0
+        },
         "ITU": {
           "Assessed": 14106463.878327,
           "Voluntary earmarked": 172123.6248415716
@@ -88242,7 +90036,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 7094078755.292186,
+    "total": 7085401537.292186,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -88272,6 +90066,9 @@
       ],
       "IRMCT": [
         "IRMCT"
+      ],
+      "ITC": [
+        "ITC"
       ],
       "ITU": [
         "ITU"
@@ -88384,6 +90181,9 @@
         "United States of America"
       ],
       "IRMCT": [
+        "United States of America"
+      ],
+      "ITC": [
         "United States of America"
       ],
       "ITU": [
@@ -89331,6 +91131,42 @@
       ],
       "WTO": [
         "Uzbekistan"
+      ]
+    }
+  },
+  "VISA U.S.A. INC.": {
+    "status": "organization",
+    "category": "Foundations",
+    "categories": [
+      "Foundations"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 299030.0
+      }
+    },
+    "categoryContributions": {
+      "Foundations": {
+        "ITC": {
+          "Voluntary earmarked": 299030.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 299030.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "VISA U.S.A. INC."
       ]
     }
   },
@@ -90526,6 +92362,44 @@
       ]
     }
   },
+  "WORLD TRADE ORGANIZATION": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Assessed": 22473669.0,
+        "Voluntary earmarked": 273123.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Assessed": 22473669.0,
+          "Voluntary earmarked": 273123.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 22746792.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "WORLD TRADE ORGANIZATION"
+      ]
+    }
+  },
   "World Bank Group": {
     "status": "organization",
     "category": "Multilateral - International Financial Institutions",
@@ -90745,6 +92619,42 @@
       ],
       "WMO": [
         "The World Bank Group"
+      ]
+    }
+  },
+  "World Wide Fund for Nature": {
+    "status": "organization",
+    "category": "NGOs",
+    "categories": [
+      "NGOs"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 20000.0
+      }
+    },
+    "categoryContributions": {
+      "NGOs": {
+        "ITC": {
+          "Voluntary earmarked": 20000.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 20000.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "World Wide Fund for Nature"
       ]
     }
   },

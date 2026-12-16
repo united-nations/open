@@ -16,7 +16,6 @@ const CEB_NOTES: readonly ReactNode[] = [
   "Data and charts are updated annually, on conclusion of individual management survey reporting cycles, figures are quality assured and validated with the organizations’ audited financial statements wherever possible.",
   "The data presented include additional six entities (CTBTO, ICC, UNCDF, UNFCCC, UNRISD, UNSSC) from 2017, three more entities (OPCW, UNITAID, IARC) from 2018, from 2019, (ITLOS) and two more from 2021 (UNCCD, ISA).",
   "2023 revenue by contributor data does not include contributions to IRMCT.",
-  "ITC did not submit data for 2025.",
   <>
     Chinese Taipei is WTO terminology for the territory referred to by the
     United Nations as Taiwan Province of China. Please also refer to the

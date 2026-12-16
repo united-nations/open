@@ -37,7 +37,7 @@
   },
   "ceb-coverage-by-year": {
     "kind": "limitation",
-    "short": "Not every organization reports every year. For example, the International Trade Centre did not report for 2025, so 2024 is the latest complete year.",
+    "short": "Not every organization reports every year. For example, CEB includes UNCCD and ISA from 2021. A year without a report has no figure, which is not a zero.",
     "charts": []
   },
   "ceb-definition": {
@@ -362,7 +362,7 @@
   },
   "total-un-cost": {
     "kind": "faq",
-    "short": "For 2025, organizations reported $64.4bn in gross expenditure, which can count transfers between organizations twice.",
+    "short": "For 2025, organizations reported $64.6bn in gross expenditure, which can count transfers between organizations twice.",
     "question": "What is the total expenditure of the UN System?",
     "group": "which-number",
     "rank": 2,

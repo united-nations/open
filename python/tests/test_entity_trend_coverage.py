@@ -47,7 +47,8 @@ class EntityTrendCoverageTests(unittest.TestCase):
                 annual = json.loads(annual_path.read_text())
                 for entity, values in annual.items():
                     self.assertAlmostEqual(actual[entity, year], values["total"], delta=0.01)
-        self.assertIsNone(next(row for row in data["entities"]["ITC"] if row["year"] == 2025)["revenue"])
+        # CEB added ITC 2025 on 20 November 2026.
+        self.assertAlmostEqual(next(row for row in data["entities"]["ITC"] if row["year"] == 2025)["revenue"], 205162560.0, delta=0.01)
 
 
 if __name__ == "__main__":

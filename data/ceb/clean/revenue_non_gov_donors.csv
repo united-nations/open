@@ -5348,6 +5348,44 @@ amount,_currency,entity,calendar_year,rev_name,rev_type,donor,contrib_type
 3363090.0,USD,IOM,2024,Voluntary non core (earmarked) contributions,R03A,Multi Partner Trust Fund Office,C04D
 2859316.0,USD,UNEP,2024,Voluntary non core (earmarked) contributions,R03A,Multi Partner Trust Fund Office,C04D
 2334991.0,USD,ITC,2024,Voluntary non core (earmarked) contributions,R03A,Multi Partner Trust Fund Office,C04D
+537554.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,AFRICAN EXPORT IMPORT BANK,C04A
+11000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,Alibaba Group,C06
+-32028.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,AMC Ernst and Young,C06
+43000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,Caspel LLC,C06
+9400.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,Eurasian Development Bank,C04A
+72459202.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,European Union,C08A
+5000000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,FIFA STIFTUNG/FIFA Foundation,C05
+-39178.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,Food and Agriculture Organization,C04C
+50000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,International Fund For Agricultural Development,C04C
+730411.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,International Islamic Trade Finance Corporation,C04A
+-1766453.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,International Labour Organization (ILO),C04C
+2843805.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,International Trade Centre,C04C
+7758293.0,USD,ITC,2025,Revenue from other activities,R04A,International Trade Centre,C04C
+739204.0,USD,ITC,2025,Revenue from other activities,R04C,International Trade Centre,C04C
+114000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,Mo Ibrahim Foundation,C05
+-12840.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration,C04C
+-8000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,SHENZHEN TECHNOLOGY UNIVERSITY,C07
+20397.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,SHI International Corporation,C06
+64928.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,South African Customs Union,C04E
+41443.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,The Salvation Army International,C02
+33750.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,SWIN TECHNOLOGIES AB,C06
+116256.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,SWISS CONTACT,C05
+15732729.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,The Mastercard Foundation,C05
+-3634624.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,"TradeMark Africa (TMA), formerly TradeMark East Africa",C02
+10000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,ULUDAG EXPORTERS ASSOCIATION - GENERAL SECRETARIAT,C02
+22470.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,United Nations Capital Development Fund,C04C
+447443.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,United Nations Covention to Combat Desertfication,C04C
+559200.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,Programme des Nations Unies pour le Développement (PNUD)/The United Nations Development Programme,C04C
+-2106.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,United Nations Environment Programme,C04C
+71293.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,United Nations Office for Project Services,C04C
+-4590.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,United Nations Population Fund,C04C
+59.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,United Nations Secretariat,C04C
+22473669.0,USD,ITC,2025,Assessed contributions,R01,United Nations Secretariat,C04C
+1584158.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,UPS Foundation,C05
+299030.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,VISA U.S.A. INC.,C05
+22473669.0,USD,ITC,2025,Assessed contributions,R01,WORLD TRADE ORGANIZATION,C04C
+273123.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,WORLD TRADE ORGANIZATION,C04C
+20000.0,USD,ITC,2025,Voluntary non-core (earmarked) contributions,R03E,World Wide Fund for Nature,C02
 2240000.0,USD,UNODC,2024,Voluntary non core (earmarked) contributions,R03A,Multi Partner Trust Fund Office,C04D
 2183000.0,USD,UNODC,2024,Voluntary non core (earmarked) contributions,R03A,Multi Partner Trust Fund Office,C04D
 2058000.0,USD,WFP,2024,Voluntary non core (earmarked) contributions,R03A,Multi Partner Trust Fund Office,C04D
@@ -6877,7 +6915,7 @@ amount,_currency,entity,calendar_year,rev_name,rev_type,donor,contrib_type
 179729.0,USD,UNITAR,2025,UN Inter-agency pooled funds,R03A,Multi Partner Trust Fund Office,C04D
 626835.0,USD,UNITAR,2025,UN Inter-agency pooled funds,R03A,Multi Partner Trust Fund Office,C04D
 660000.0,USD,UNITAR,2025,UN Inter-agency pooled funds,R03A,Multi Partner Trust Fund Office,C04D
-397910.04,USD,UNITAR,2025,Single-agency thematic funds,R03B,UN OCHA,C04C
+397910.04,USD,UNITAR,2025,Project/ programme specific contributions,R03E,UN OCHA,C04C
 2218225.02,USD,UNITAR,2025,Local resources,R03D,European Union,C08A
 320.0,USD,UNITAR,2025,Project/ programme specific contributions,R03E,Private Sector,C06
 776729.0,USD,UNITAR,2025,Other revenue - external to UN,R04C,The World Bank Group,C04A

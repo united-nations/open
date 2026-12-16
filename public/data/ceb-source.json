@@ -1,11 +1,11 @@
 {
-  "retrievedAt": "2026-10-29",
+  "retrievedAt": "2026-12-16",
   "files": [
     {
       "file": "revenue.csv",
       "url": "https://unsceb.org/assets/data/FS/revenue.csv",
-      "sha256": "fbb5954e5145c135a496c5cea468a0c66a8053e9944c69bdbdb499bf6d1f7210",
-      "rows": 68199,
+      "sha256": "8992c5f66d58389ec6265527040a42e31f6516053d40d247260b2795c0dd6979",
+      "rows": 52040,
       "years": [
         2011,
         2012,
@@ -25,7 +25,7 @@
       ],
       "missingAmounts": [
         {
-          "csvRow": 51630,
+          "csvRow": 51636,
           "agency": "UNRWA",
           "calendar_year": 2024,
           "sub_type_name": "Project/ programme specific contributions",
@@ -37,8 +37,8 @@
     {
       "file": "revenue_sub_agency.csv",
       "url": "https://unsceb.org/assets/data/FS/revenue_sub_agency.csv",
-      "sha256": "3231d3a3f4854514aebbc71fca291e3e9757baf3815ca2af60ca2741ee5df883",
-      "rows": 52416,
+      "sha256": "ce0469594cf6abf8e50cae869f318645cc62478dad3309c35482a673e735adde",
+      "rows": 36257,
       "years": [
         2011,
         2012,
@@ -90,8 +90,8 @@
     {
       "file": "revenue_government_donors.csv",
       "url": "https://unsceb.org/assets/data/FS/revenue_government_donors.csv",
-      "sha256": "b2ffc351b922186098d2a8cc9caa729ee46464d70d9c3c1487078fccb8bd245f",
-      "rows": 110325,
+      "sha256": "b408970dc99b42098fbd030d07082a82a214d49f30ebf4855566a6c3926b6d7f",
+      "rows": 110357,
       "years": [
         2013,
         2014,
@@ -122,8 +122,8 @@
     {
       "file": "revenue_non_gov_donors.csv",
       "url": "https://unsceb.org/assets/data/FS/revenue_non_gov_donors.csv",
-      "sha256": "0dd69e3c0bc0ccf564135bd6f7aeb990a6aba6bd79107832e932a2510b068657",
-      "rows": 7161,
+      "sha256": "c2538f260aa0d4f80d8cad0cfc9c23a8fed321d76cdde3dbadbb1548a1b1fc41",
+      "rows": 7199,
       "years": [
         2009,
         2010,
@@ -148,8 +148,8 @@
     {
       "file": "revenue_contrib_type.csv",
       "url": "https://unsceb.org/assets/data/FS/revenue_contrib_type.csv",
-      "sha256": "42bc290d438c8d1f9b11e424d843df9f17393f1f6d165738651fccd841973c58",
-      "rows": 80987,
+      "sha256": "fef9d72e8cf4b887a423055fe2f047eb3cec175e57ad5feb28d45b247c90a4ce",
+      "rows": 81057,
       "years": [
         2021,
         2022,
@@ -170,7 +170,7 @@
           "rev_type_name": "Voluntary non-core (earmarked) contributions"
         },
         {
-          "csvRow": 65331,
+          "csvRow": 65401,
           "entity": "UNRWA",
           "sub_entity": "UNRWA",
           "calendar_year": 2024,
@@ -185,8 +185,8 @@
     {
       "file": "expenses_sub_agency.csv",
       "url": "https://unsceb.org/assets/data/FS/expenses_sub_agency.csv",
-      "sha256": "75a71ac2fc005f12001c8f654b7ecc08f308880acded6e1883071ab698636eb3",
-      "rows": 36459,
+      "sha256": "46491341d46643c18fb6fbdecc9e9088520263df67dac0429708ec0a6ea7da91",
+      "rows": 36460,
       "years": [
         2011,
         2012,
@@ -209,8 +209,8 @@
     {
       "file": "expenses_by_country_region_sub_agency.csv",
       "url": "https://unsceb.org/assets/data/FS/expenses_by_country_region_sub_agency.csv",
-      "sha256": "c074f7fb27eec99aeaf651d34a3aa092d5033e0e25ca5720709ec1786b828cf2",
-      "rows": 147069,
+      "sha256": "4e3b70a6d90cf3075498b8b2b537087f7605cbc8d3a90259ada03f4dca949cf5",
+      "rows": 147637,
       "years": [
         2010,
         2011,
@@ -234,8 +234,8 @@
     {
       "file": "expenses_sdgs.csv",
       "url": "https://unsceb.org/assets/data/FS/expenses_sdgs.csv",
-      "sha256": "2488a24208f13a1a0a9b999302cafb5c20c02e5d9affc7003f0f588010d98051",
-      "rows": 7727,
+      "sha256": "7892b2b01d3eb6d9df2be78b707e1c5d12c45832d265440fa54543a6c0278af3",
+      "rows": 7738,
       "years": [
         2018,
         2019,
@@ -254,11 +254,7 @@
     "Geographic totals select E06, excluding overlapping E06A/B/C components.",
     "SDG expenses include EXP accrual expenses and BUD/legacy BUG budgetary-basis expenditure; original financial-information codes are retained."
   ],
-  "nonReporting": {
-    "2025": [
-      "ITC"
-    ]
-  },
+  "nonReporting": {},
   "reviewedCorrections": [
     {
       "id": "fao-2016-ecuador-extra-row",

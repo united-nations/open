@@ -1238,48 +1238,66 @@
    ]
   },
   "2025": {
-   "IARC": [
+   "ITC": [
     {
-     "measure": "other_revenue",
-     "printed": 5991000,
-     "shown": 5999044.71,
+     "measure": "assessed",
+     "printed": 0,
+     "shown": 44947338.0,
      "report": "A/81/408",
      "table": "Table 2",
      "page": 13,
      "class": "raw_ne_print:value",
-     "note": "Other revenue 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 6.0 million; the CEB data shown give USD 6.0 million. The two CEB sources differ. The site shows the CEB data."
+     "note": "Assessed contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints no figure; the CEB data shown give USD 44.9 million. CEB’s notes then said that ITC did not submit data for 2025. CEB added ITC’s 2025 data to its data files on 20 November 2026. The site shows the CEB data."
+    },
+    {
+     "measure": "other_revenue",
+     "printed": 0,
+     "shown": 8497497.0,
+     "report": "A/81/408",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Other revenue 2025: the CEB report A/81/408 (Table 2, page 13) prints no figure; the CEB data shown give USD 8.5 million. CEB’s notes then said that ITC did not submit data for 2025. CEB added ITC’s 2025 data to its data files on 20 November 2026. The site shows the CEB data."
+    },
+    {
+     "measure": "total_expenses",
+     "printed": 0,
+     "shown": 183681042.0,
+     "report": "A/81/408",
+     "table": "Table 3A",
+     "page": 24,
+     "class": "raw_ne_print:value",
+     "note": "Total expenditure 2025: the CEB report A/81/408 (Table 3A, page 24) prints no figure; the CEB data shown give USD 183.7 million. CEB’s notes then said that ITC did not submit data for 2025. CEB added ITC’s 2025 data to its data files on 20 November 2026. The site shows the CEB data."
+    },
+    {
+     "measure": "total_revenue",
+     "printed": 0,
+     "shown": 205162560.0,
+     "report": "A/81/408",
+     "table": "Table 2",
+     "page": 13,
+     "class": "raw_ne_print:value",
+     "note": "Total revenue 2025: the CEB report A/81/408 (Table 2, page 13) prints no figure; the CEB data shown give USD 205.2 million. CEB’s notes then said that ITC did not submit data for 2025. CEB added ITC’s 2025 data to its data files on 20 November 2026. The site shows the CEB data."
     },
     {
      "measure": "voluntary_earmarked",
-     "printed": 29390000,
-     "shown": 29381192.94,
+     "printed": 0,
+     "shown": 137915896.0,
      "report": "A/81/408",
      "table": "Table 2",
      "page": 13,
      "class": "raw_ne_print:value",
-     "note": "Voluntary earmarked contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 29.4 million; the CEB data shown give USD 29.4 million. The two CEB sources differ. The site shows the CEB data."
-    }
-   ],
-   "UN Secretariat": [
-    {
-     "measure": "voluntary_earmarked",
-     "printed": 2438833000,
-     "shown": 1489645922.2,
-     "report": "A/81/408",
-     "table": "Table 2",
-     "page": 13,
-     "class": "raw_ne_print:category_split",
-     "note": "Voluntary earmarked contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 2,438.8 million; the CEB data shown give USD 1,489.6 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+     "note": "Voluntary earmarked contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints no figure; the CEB data shown give USD 137.9 million. CEB’s notes then said that ITC did not submit data for 2025. CEB added ITC’s 2025 data to its data files on 20 November 2026. The site shows the CEB data."
     },
     {
      "measure": "voluntary_unearmarked",
-     "printed": 227016000,
-     "shown": 1176204116.81,
+     "printed": 0,
+     "shown": 13801829.0,
      "report": "A/81/408",
      "table": "Table 2",
      "page": 13,
-     "class": "raw_ne_print:category_split",
-     "note": "Voluntary core (un-earmarked) contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints USD 227.0 million; the CEB data shown give USD 1,176.2 million. The CEB data split the revenue between financing types differently from the printed report. The organization total is the same. Which split is right is not known; the site shows the CEB data."
+     "class": "raw_ne_print:value",
+     "note": "Voluntary core (un-earmarked) contributions 2025: the CEB report A/81/408 (Table 2, page 13) prints no figure; the CEB data shown give USD 13.8 million. CEB’s notes then said that ITC did not submit data for 2025. CEB added ITC’s 2025 data to its data files on 20 November 2026. The site shows the CEB data."
     }
    ]
   },

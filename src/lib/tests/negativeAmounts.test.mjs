@@ -53,8 +53,10 @@ test("2025 contributors: drawn tiles plus listed negatives equal the headline", 
     (item) => item.name,
   );
   assert.ok(Math.abs(drawn + negatives.total - headline) < 1);
+  // ITC 2025 (CEB, 20 November 2026) adds reported negatives: ILO -1.8M
+  // and TradeMark Africa -3.6M.
   assert.ok(
-    Math.abs(negatives.total / 1e6 + 276) < 5,
+    Math.abs(negatives.total / 1e6 + 281.6) < 5,
     `negatives ${negatives.total / 1e6}M`,
   );
 });

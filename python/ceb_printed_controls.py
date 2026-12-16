@@ -178,9 +178,13 @@ PUBLIC_REASONS = {
     "print_suspect": "The later printings are exactly ten times the first printing (A/67/215) for 2010 and 2011, and UNOPS 2011 revenue (USD 77.5 million) agrees with the CEB data. The site shows the CEB data.",
 }
 NO_NOTE = {"small_print_difference", "withheld_local_currency"}
+# Organization-years that the printed tables show as a dash (control 0):
+# the note says "prints no figure", not "prints USD 0.0 million".
+NOT_PRINTED = {("ITC", 2025)}
 # Reviewed reasons for single cases that the class text does not explain.
 PUBLIC_OVERRIDES = {
     ("UNICEF", 2016): "UNICEF changed its revenue recognition in 2017 and the printed report restates 2016 (A/73/460, Table 2, note h). The CEB data keep the figures before the restatement.",
+    ("ITC", 2025): "CEB’s notes then said that ITC did not submit data for 2025. CEB added ITC’s 2025 data to its data files on 20 November 2026. The site shows the CEB data.",
     ("UNFPA", 2024): "The CEB financing-instrument data give a lower amount, and a balance of USD -77.6 million under “Government (not itemized)” offsets the difference. The site shows the CEB government data.",
 }
 
@@ -198,8 +202,9 @@ def export_notes(data: Path = DATA) -> dict:
         reason = PUBLIC_OVERRIDES.get((row.organization, int(row.year)), PUBLIC_REASONS[row[8]])
         shown = "no figure" if pd.isna(row.published_usd) else money(row.published_usd)
         table = row.table
+        printed = "no figure" if (row.organization, int(row.year)) in NOT_PRINTED else money(row.printed_usd)
         text = (f"{MEASURE_LABELS[row.measure]} {int(row.year)}: the CEB report {row.report} ({table}, page {int(row.page)}) "
-                f"prints {money(row.printed_usd)}; the CEB data shown give {shown}. {reason}")
+                f"prints {printed}; the CEB data shown give {shown}. {reason}")
         organizations.setdefault(str(int(row.year)), {}).setdefault(row.organization, []).append(
             {"measure": row.measure, "printed": int(row.printed_usd),
              "shown": None if pd.isna(row.published_usd) else float(row.published_usd),
