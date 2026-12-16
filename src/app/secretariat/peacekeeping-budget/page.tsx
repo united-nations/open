@@ -23,7 +23,7 @@ export default function PeacekeepingBudgetPage() {
             Assembly decisions.
           </>
         }
-        id="peacekeeping-spending"
+        id="peacekeeping-expenditure"
         title="How are peacekeeping resources used?"
         description="Compare expenditure, approved budgets and proposals for peacekeeping missions, support offices, service centres and the support account."
       />

@@ -10,7 +10,7 @@ import { SHOW_STAFF } from "@/lib/featureFlags";
 export const metadata: Metadata = {
   title: "UN System Locations",
   description:
-    "Explore where UN System funds are spent geographically" +
+    "Explore UN System expenditure by location" +
     (SHOW_STAFF
       ? ", and where staff are based by country of duty station."
       : "."),
