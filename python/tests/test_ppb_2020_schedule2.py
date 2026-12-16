@@ -38,6 +38,19 @@ class Edition2020Schedule2Test(unittest.TestCase):
                 self.assertLessEqual(abs(sum(printed.values()) - CONTROLS['whole'][metric]), 1000)
                 self.assertEqual(meta['printedControl']['printedAmount'], CONTROLS['whole'][metric])
 
+    def test_incomplete_sections_and_their_ancestors_are_never_complete(self):
+        for metric, year in CONTROLS['years'].items():
+            data = json.loads((ROOT / 'public' / 'data' / f'budget-ppb-{metric}-{year}.json').read_text())
+            nodes = {n['id']: n for n in data['nodes']}
+            starts = [item['id'] for item in data['meta']['incompleteSections']]
+            starts += [o['parentId'] for o in data['meta']['omitted']
+                       if o['kind'] == 'section' and o.get('printedAmount')]
+            self.assertTrue(starts)
+            for node_id in starts:
+                while node_id:
+                    self.assertNotEqual(nodes[node_id]['completeness'], 'complete', (metric, node_id))
+                    node_id = nodes[node_id]['parentId']
+
     def test_section34_is_the_regular_budget_table(self):
         for metric, year in CONTROLS['years'].items():
             data = json.loads((ROOT / 'public' / 'data' / f'budget-ppb-{metric}-{year}.json').read_text())
