@@ -135,6 +135,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The overview combines budget expenditure and financial-statement figures.",
+      "Peacekeeping figures are expenditure for each July–June period: 2025 is July 2024 to June 2025.",
     ],
   },
   "peace-operations": {
