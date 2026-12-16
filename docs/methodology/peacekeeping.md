@@ -151,7 +151,7 @@ Figures come from [peacekeeping budget and performance reports](<https://researc
 
 The chart uses gross amounts and reports voluntary contributions in kind separately. Mission appropriations use the amounts for maintaining each mission. The prorated shares used to finance central support are counted in the corresponding support accounts. The 2025/26 approved total uses the final Haiti appropriation in place of the earlier commitment authority.
 
-UNTSO and UNMOGIP are financed from the regular budget. The Secretariat Overview follows the Annual Report compilation, which uses 2024/25 budget allocations for its 2025 peacekeeping records. The expenditure view here follows the expenditure column of the performance reports.
+UNTSO and UNMOGIP are financed from the regular budget. For its 2025 peacekeeping records (July 2024 to June 2025), the Secretariat Overview uses the expenditure column of the 2024/25 performance reports in place of the budget allocations printed in the Annual Report compilation. The expenditure view here also follows the expenditure column of the performance reports.
 
 ## Assessment periods and mission totals
 
