@@ -36,6 +36,11 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { SHOW_UNINFO, SHOW_UNINFO_SORT_CONTROLS } from "@/lib/featureFlags";
+import {
+  SidebarStackedTrend,
+  type FinancingInstrumentDataPoint,
+  type FinancingSeries,
+} from "@/components/SidebarStackedTrend";
 import { SortSelector, SortOption } from "@/components/ui/sort-selector";
 
 const UNINFO_SORT_OPTIONS: SortOption[] = [
@@ -81,6 +86,74 @@ interface CountrySidebarProps {
 
 const formatBudgetFixed = sharedFormatBudget;
 
+const EXPENDITURE_TREND_SERIES: FinancingSeries[] = [
+  {
+    key: "expenditure",
+    label: "Expenditure",
+    color: "var(--color-un-blue)",
+  },
+];
+
+/** Expenditure totals by country code for each year, shared by all panels. */
+const yearTotals = new Map<number, Promise<Map<string, number>>>();
+
+function countryTotals(year: number): Promise<Map<string, number>> {
+  let totals = yearTotals.get(year);
+  if (!totals) {
+    totals = loadYearData<CountryData[]>("country-expenses", year).then(
+      (rows) => new Map(rows.map((row) => [row.iso3, row.total])),
+    );
+    // A failed request is not cached, so the next panel tries again.
+    totals.catch(() => yearTotals.delete(year));
+    yearTotals.set(year, totals);
+  }
+  return totals;
+}
+
+/**
+ * Expenditure in one country for every available year, loaded when the panel
+ * opens. A year without the country is unavailable (null), not zero.
+ */
+function useCountryTrend(iso3: string, years: readonly number[]) {
+  const key = `${iso3}:${years.join(",")}`;
+  const [result, setResult] = useState<{
+    key: string;
+    data: FinancingInstrumentDataPoint[] | null;
+    error: boolean;
+  } | null>(null);
+  useEffect(() => {
+    let active = true;
+    const ascending = [...years].sort((a, b) => a - b);
+    Promise.all(ascending.map(countryTotals)).then(
+      (totals) => {
+        if (!active) return;
+        setResult({
+          key,
+          error: false,
+          data: ascending.map((year, index) => ({
+            year: String(year),
+            expenditure: totals[index].get(iso3) ?? null,
+          })),
+        });
+      },
+      (error: unknown) => {
+        console.error(`Expenditure trend for ${iso3} failed to load:`, error);
+        if (active) setResult({ key, data: null, error: true });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [key, iso3, years]);
+  return result?.key === key
+    ? result
+    : {
+        key,
+        data: null as FinancingInstrumentDataPoint[] | null,
+        error: false,
+      };
+}
+
 export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
   const [showAllEntities, setShowAllEntities] = useState(false);
 
@@ -109,6 +182,8 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
     loadYear,
     null,
   );
+
+  const trend = useCountryTrend(country.iso3, yearRanges.countryExpenses.years);
 
   // UNINFO Cooperation Framework data
   const [uninfoResult, setUninfoResult] = useState<{
@@ -258,6 +333,23 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                   Expenditure data unavailable for this country and year.
                 </p>
               )}
+              <div className="mt-4">
+                {trend.error ? (
+                  <p role="status" className="text-sm text-gray-500">
+                    The expenditure trend could not be loaded.
+                  </p>
+                ) : (
+                  <SidebarStackedTrend
+                    heading="Expenditure over time"
+                    headingClassName="text-sm font-semibold text-foreground"
+                    data={trend.data}
+                    series={EXPENDITURE_TREND_SERIES}
+                    showLegend={false}
+                    allowNegative
+                    accessibleTableLabel={`Expenditure in ${country.name} by year`}
+                  />
+                )}
+              </div>
               <FinancialPanelHeading subheading className="mt-4">
                 Expenditure by organization
               </FinancialPanelHeading>

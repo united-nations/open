@@ -10,7 +10,10 @@ const {
   markPanelLanding,
   isPanelHash,
   nextHistoryAction,
+  PANEL_DEPTH_KEY,
   PANEL_HISTORY_KEY,
+  panelEntryDepth,
+  panelEntryState,
   panelFocusPath,
   panelHash,
   panelHashValue,
@@ -27,6 +30,61 @@ test("selecting another item while a panel is open replaces", () => {
   assert.equal(nextHistoryAction("#entity=WFP", "#entity=UNICEF"), "replace");
   // Another panel type also replaces.
   assert.equal(nextHistoryAction("#entity=WFP", "#donor=Germany"), "replace");
+});
+
+test("a link inside a panel to another kind of panel pushes", () => {
+  assert.equal(
+    nextHistoryAction("#donor=Germany", "#entity=UNICEF", true),
+    "push",
+  );
+  // Within one kind (the trust fund hierarchy) it replaces.
+  assert.equal(
+    nextHistoryAction("#trust-fund=A", "#trust-fund=B", true),
+    "replace",
+  );
+  // The first open from a panel link is a normal open.
+  assert.equal(nextHistoryAction("", "#entity=UNICEF", true), "push");
+});
+
+test("panel entries count their depth", () => {
+  assert.equal(panelEntryDepth(null), 0);
+  assert.equal(panelEntryDepth({ [PANEL_HISTORY_KEY]: true }), 1);
+  assert.equal(panelEntryDepth(panelEntryState(3)), 3);
+  assert.equal(panelEntryState(0), null);
+  assert.equal(
+    withoutPanelMarker(panelEntryState(2)),
+    null,
+    "a year change copies neither key",
+  );
+  assert.equal(panelEntryState(2)[PANEL_DEPTH_KEY], 2);
+});
+
+test("Back returns to the panel left by a link; close leaves no entries", () => {
+  const stack = [{ hash: "", state: null }];
+  const current = () => stack.at(-1);
+  const open = (hash, inPanel = false) => {
+    const action = nextHistoryAction(current().hash, hash, inPanel);
+    const depth = panelEntryDepth(current().state);
+    if (action === "push")
+      stack.push({
+        hash,
+        state: panelEntryState(isPanelHash(current().hash) ? depth + 1 : 1),
+      });
+    if (action === "replace")
+      stack[stack.length - 1] = { hash, state: panelEntryState(depth) };
+  };
+  open(panelHash("donor", "Germany"));
+  open(panelHash("entity", "UNICEF"), true);
+  assert.equal(stack.length, 3);
+  stack.pop(); // Back
+  assert.equal(current().hash, "#donor=Germany");
+  open(panelHash("entity", "WFP"), true);
+  open(panelHash("country", "KEN"), true);
+  // Close: go back past the whole chain.
+  const depth = panelEntryDepth(current().state);
+  assert.equal(closeHistoryAction(current().hash, depth > 0, true), "back");
+  stack.length -= depth;
+  assert.deepEqual(stack, [{ hash: "", state: null }]);
 });
 
 test("the same hash does nothing", () => {

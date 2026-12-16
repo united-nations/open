@@ -276,7 +276,9 @@ try {
       exact: true,
     });
     await assessment.getByText("By organization", { exact: true }).waitFor();
-    const revenue = dialog.getByText("Contributions", { exact: true }).first();
+    const revenue = dialog
+      .getByText(/^Contributions recorded in \d{4}$/)
+      .first();
     await revenue.waitFor();
     assert.ok(
       await revenue.evaluate(

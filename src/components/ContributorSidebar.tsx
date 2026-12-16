@@ -109,6 +109,65 @@ const getContributionBreakdown = (
 
 const formatBudgetFixed = sharedFormatBudget;
 
+interface ContributorStanding {
+  /** 1 for the largest named contributor of the year. */
+  rank: number;
+  /** Named contributors of the year (no aggregates or calculated balances). */
+  named: number;
+  /** All revenue rows of the year, as the Total revenue of the page. */
+  totalRevenue: number;
+}
+
+interface YearContributor {
+  contributor: Contributor;
+  /** Null for reported aggregates and calculated balances. */
+  standing: ContributorStanding | null;
+}
+
+/** Rank among named contributors and the revenue total of the year. */
+function contributorStanding(
+  data: Record<string, Contributor>,
+  name: string,
+): ContributorStanding | null {
+  if (data[name].record_kind !== "reported_named") return null;
+  const own = getTotalContributions(data[name].contributions);
+  let named = 0;
+  let larger = 0;
+  let totalRevenue = 0;
+  for (const row of Object.values(data)) {
+    const total = getTotalContributions(row.contributions);
+    totalRevenue += total;
+    if (row.record_kind !== "reported_named") continue;
+    named += 1;
+    if (total > own) larger += 1;
+  }
+  return { rank: larger + 1, named, totalRevenue };
+}
+
+/**
+ * A note for trend years without contributor detail for this kind of
+ * contributor (see revenue-coverage.json). The chart leaves them blank.
+ */
+function coverageGapNote(years: number[], government: boolean): string | null {
+  const gaps = years.filter((year) => {
+    const coverage = revenueCoverage(year);
+    if (!coverage) return false;
+    return government ? !coverage.government : !coverage.nonGovernment;
+  });
+  if (gaps.length === 0) return null;
+  const span =
+    gaps.length > 1 && gaps.at(-1)! - gaps[0] === gaps.length - 1
+      ? `${gaps[0]}–${gaps.at(-1)}`
+      : gaps.join(", ");
+  return `${government ? "Government" : "Non-government"} contributor detail is unavailable for ${span}; the chart leaves ${gaps.length > 1 ? "these years" : "this year"} blank.`;
+}
+
+function formatShare(share: number): string {
+  const percent = share * 100;
+  if (percent > 0 && percent < 0.1) return "<0.1%";
+  return `${percent.toFixed(percent < 10 ? 1 : 0)}%`;
+}
+
 export function ContributorSidebar({
   contributor,
   assessmentId,
@@ -139,7 +198,7 @@ export function ContributorSidebar({
   const revenueName = contributor?.name ?? assessmentContributor?.name;
   const revenueAliases = assessmentContributor?.aliases;
   const title = revenueName ?? "Assessed contributor";
-  const loadYear = useCallback(async (): Promise<Contributor | null> => {
+  const loadYear = useCallback(async (): Promise<YearContributor | null> => {
     const data = await loadYearData<Record<string, Contributor>>(
       "donors",
       selectedYear,
@@ -147,24 +206,31 @@ export function ContributorSidebar({
     const name = [revenueName, ...(revenueAliases ?? [])].find(
       (candidate) => candidate && Object.hasOwn(data, candidate),
     );
-    return name ? { ...data[name], name } : null;
+    if (!name) return null;
+    return {
+      contributor: { ...data[name], name },
+      standing: contributorStanding(data, name),
+    };
   }, [selectedYear, revenueName, revenueAliases]);
   const {
-    value: yearContributor,
+    value: yearResult,
     loading: loadingYear,
     error: yearError,
-  } = useYearResource<Contributor | null>(
+  } = useYearResource<YearContributor | null>(
     `${revenueName}-${selectedYear}`,
     null,
     !revenueName || !hasDonorYear,
     loadYear,
     null,
   );
+  const yearContributor = yearResult?.contributor ?? null;
+  const standing = yearResult?.standing ?? null;
 
   // Trends data for chart
   const [trendsData, setTrendsData] = useState<FinancingInstrumentDataPoint[]>(
     [],
   );
+  const trendYears = trendsData.map(({ year }) => Number(year));
 
   const focusTrapRef = useRef<HTMLDivElement>(null);
   useSidebarSectionScroll(
@@ -231,6 +297,15 @@ export function ContributorSidebar({
       };
     })
     .sort((a, b) => b.total - a.total);
+
+  const hasAssessmentRows =
+    assessmentHistory.value?.some(
+      (point) => point.year === selectedYear && point.rows.length > 0,
+    ) ?? false;
+  const trendGapNote = coverageGapNote(
+    trendYears,
+    trendCategory === "Government",
+  );
 
   const sidebarTitleId = `contributor-sidebar-title`;
   const assessmentContent =
@@ -344,7 +419,7 @@ export function ContributorSidebar({
 
               <div>
                 <FinancialPanelTotalRow
-                  label="Contributions"
+                  label={`Contributions recorded in ${selectedYear}`}
                   value={
                     <SrcAggregate
                       partsId={partsId(
@@ -370,6 +445,17 @@ export function ContributorSidebar({
                     </SrcAggregate>
                   }
                 />
+                <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                  Revenue that UN System organizations recorded from this
+                  contributor for the year. It can include amounts not yet paid.
+                </p>
+                {standing && (
+                  <p className="mt-2 text-sm text-gray-700">
+                    Rank {standing.rank} of {standing.named} named contributors
+                    · {formatShare(totalContributions / standing.totalRevenue)}{" "}
+                    of total revenue ({formatBudget(standing.totalRevenue)})
+                  </p>
+                )}
 
                 <div className="mt-4">
                   <FinancialPanelHeading subheading>
@@ -400,6 +486,15 @@ export function ContributorSidebar({
                       />
                     ))}
                   </div>
+                  {hasAssessmentRows && (breakdown.Assessed ?? 0) !== 0 && (
+                    <p className="mt-2 text-xs leading-relaxed text-gray-500">
+                      Assessed is the assessed revenue that organizations
+                      recorded. Assessments payable, under Assessments and
+                      payments below, come from a separate CEB dataset with
+                      different organization coverage, so the two amounts
+                      differ.
+                    </p>
+                  )}
                   {trendsData.length > 0 && (
                     <div className="mt-3">
                       <FinancingInstrumentChart
@@ -408,6 +503,11 @@ export function ContributorSidebar({
                         compact
                         showLegend={false}
                       />
+                      {trendGapNote && (
+                        <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                          {trendGapNote}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>

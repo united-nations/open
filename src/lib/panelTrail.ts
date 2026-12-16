@@ -1,10 +1,9 @@
 /**
  * The trail of detail panels that the reader left through a link inside a
- * panel (for example Ukraine in the UNDP panel). The panel history entry is
- * replaced for such links (see panelHistory.ts), so browser Back closes the
- * panel; the back button of SidebarControls uses this trail to step back to
- * the previous panel instead. The trail lives in memory only, not in the URL
- * or in history.
+ * panel (for example Ukraine in the UNDP panel). Such links push a history
+ * entry (see panelHistory.ts), so browser Back returns to the previous panel;
+ * the back button of SidebarControls shows the title of that panel and does
+ * the same. The trail lives in memory only, not in the URL or in history.
  *
  * Panels without a hash (such as a region panel on the Locations map) are
  * not recorded.

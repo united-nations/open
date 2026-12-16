@@ -11,8 +11,10 @@ import {
   closeHistoryAction,
   decodePanelValue,
   endPanelLanding,
+  isPanelHash,
   nextHistoryAction,
-  PANEL_HISTORY_KEY,
+  panelEntryDepth,
+  panelEntryState,
   panelHash,
   panelHashValue,
 } from "@/lib/panelHistory";
@@ -34,18 +36,19 @@ interface UseDeepLinkOptions<T> {
 /** Fired after this module changes the panel hash without a hashchange event. */
 export const PANEL_HASH_EVENT = "open:panel-hash";
 
+/** Panel entries pushed in the current chain (0: not pushed by a panel). */
+function currentDepth() {
+  return panelEntryDepth(window.history.state);
+}
+
 function pushedByPanel() {
-  const state: unknown = window.history.state;
-  return (
-    typeof state === "object" &&
-    state !== null &&
-    (state as Record<string, unknown>)[PANEL_HISTORY_KEY] === true
-  );
+  return currentDepth() > 0;
 }
 
 /**
- * Write a panel hash with the shared policy: push when a panel opens, replace
- * when another item is selected while it is open.
+ * Write a panel hash with the shared policy: push when a panel opens, or when
+ * a link inside a panel opens another kind of panel; replace when another
+ * item is selected while a panel is open.
  */
 function writePanelHash(type: string, value: string | number) {
   endPanelLanding();
@@ -60,15 +63,17 @@ function writePanelHash(type: string, value: string | number) {
       path: window.location.pathname,
     }),
   );
-  const action = nextHistoryAction(window.location.hash, hash);
+  const action = nextHistoryAction(
+    window.location.hash,
+    hash,
+    userActionInPanel,
+  );
   if (action === "push") {
-    window.history.pushState({ [PANEL_HISTORY_KEY]: true }, "", hash);
+    // A first open starts a chain; a link inside a panel extends it.
+    const depth = isPanelHash(window.location.hash) ? currentDepth() + 1 : 1;
+    window.history.pushState(panelEntryState(depth), "", hash);
   } else if (action === "replace") {
-    window.history.replaceState(
-      pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
-      "",
-      hash,
-    );
+    window.history.replaceState(panelEntryState(currentDepth()), "", hash);
   }
   window.dispatchEvent(new Event(PANEL_HASH_EVENT));
 }
@@ -102,8 +107,21 @@ function setPanelTrail(next: readonly PanelTrailEntry[]) {
 }
 
 if (typeof window !== "undefined")
-  // Back and Forward leave the panel chain.
-  window.addEventListener("popstate", () => setPanelTrail([]));
+  // Back to the panel that was left steps back on the trail; any other
+  // Back or Forward leaves the panel chain.
+  window.addEventListener("popstate", () => {
+    const last = panelTrail.at(-1);
+    if (
+      last &&
+      last.hash === window.location.hash &&
+      last.path === window.location.pathname
+    ) {
+      trailHash = last.hash;
+      setPanelTrail(panelTrail.slice(0, -1));
+    } else {
+      setPanelTrail([]);
+    }
+  });
 
 /** The visible title of the open detail panel. */
 function openPanelTitle(): string {
@@ -135,21 +153,23 @@ export function usePanelTrailBack(): PanelTrailEntry | null {
 }
 
 /**
- * Return to the previous panel of the trail. The entry is replaced, as for
- * every switch between panels, so browser Back still closes the panel. This
- * write does not record the panel that is left (the click is inside a panel).
+ * Return to the previous panel of the trail, as browser Back does. When the
+ * entry was not pushed by the link (a year change since then pushed an entry
+ * of its own), replace the hash instead. This write does not record the panel
+ * that is left (the click is inside a panel).
  */
 export function backToPreviousPanel() {
   const entry = panelTrailBack(panelTrail, window.location.pathname);
   if (!entry) return;
   endPanelLanding();
+  if (currentDepth() > 1) {
+    // The popstate listener above steps back on the trail.
+    window.history.back();
+    return;
+  }
   trailHash = entry.hash;
   setPanelTrail(panelTrail.slice(0, -1));
-  window.history.replaceState(
-    pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
-    "",
-    entry.hash,
-  );
+  window.history.replaceState(panelEntryState(currentDepth()), "", entry.hash);
   window.dispatchEvent(new Event(PANEL_HASH_EVENT));
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
@@ -186,15 +206,31 @@ export function clearSidebarHash(mode: "auto" | "replace" = "auto") {
     mode === "auto" && userActionInPanel,
   );
   if (action === "back") {
-    window.history.back();
-  } else if (action === "replace") {
-    window.history.replaceState(
-      null,
-      "",
-      window.location.pathname + window.location.search,
+    // Go back past every panel of the chain. If the entry before the chain
+    // still has a panel (a shared link, or a year change while the panel was
+    // open), close that panel too.
+    window.addEventListener(
+      "popstate",
+      () => {
+        if (!isPanelHash(window.location.hash)) return;
+        replaceWithoutPanel();
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      },
+      { once: true },
     );
-    window.dispatchEvent(new Event(PANEL_HASH_EVENT));
+    window.history.go(-currentDepth());
+  } else if (action === "replace") {
+    replaceWithoutPanel();
   }
+}
+
+function replaceWithoutPanel() {
+  window.history.replaceState(
+    null,
+    "",
+    window.location.pathname + window.location.search,
+  );
+  window.dispatchEvent(new Event(PANEL_HASH_EVENT));
 }
 
 /**
@@ -202,11 +238,7 @@ export function clearSidebarHash(mode: "auto" | "replace" = "auto") {
  * Back still closes a panel this page opened.
  */
 export function replaceUrlKeepingPanel(url: string | URL) {
-  window.history.replaceState(
-    pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
-    "",
-    url,
-  );
+  window.history.replaceState(panelEntryState(currentDepth()), "", url);
 }
 
 function subscribeToPanelHash(onChange: () => void) {
