@@ -1,4 +1,6 @@
 "use client";
+import { negativeAmounts } from "@/lib/negativeAmounts";
+import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import {
   BIG_CHART_HEIGHT_CLASS,
@@ -157,41 +159,53 @@ export function CountryTreemap({
   const visibleTotal = data.reduce((sum, country) => sum + country.total, 0);
 
   return (
-    <GroupedTreemap<string, string, CountryExpense, never>
-      search={chartSearch}
-      narrowView="chart"
-      listOptions={listOptions}
-      viewControlPlacement="start"
-      rows={rows.map((row) => ({
-        ...row,
-        value: data
-          .filter((item) => (item.region || "Unknown") === row.key)
-          .reduce((sum, item) => sum + item.total, 0),
-      }))}
-      hideHeader={hideHeader}
-      hideList={hideHeader}
-      summaries={[
-        {
-          key: "visible-total",
-          label: "Total",
-          value: formatBudget(visibleTotal),
-        },
-      ]}
-      totalLabel="Total"
-      layout={{
-        rowOrder: "value-desc",
-        consolidateSmallRows: true,
-      }}
-      plotClassName={BIG_CHART_HEIGHT_CLASS}
-      formatValue={formatBudget}
-      rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-      selectedId={selectedIso3}
-      formatAccessibleValue={formatAccessibleBudget}
-      emptyContent={
-        <div className="flex h-full items-center justify-center text-lg text-gray-500">
-          No countries match the selected filters
-        </div>
-      }
-    />
+    <>
+      <GroupedTreemap<string, string, CountryExpense, never>
+        search={chartSearch}
+        narrowView="chart"
+        listOptions={listOptions}
+        viewControlPlacement="start"
+        rows={rows.map((row) => ({
+          ...row,
+          value: data
+            .filter((item) => (item.region || "Unknown") === row.key)
+            .reduce((sum, item) => sum + item.total, 0),
+        }))}
+        hideHeader={hideHeader}
+        hideList={hideHeader}
+        summaries={[
+          {
+            key: "visible-total",
+            label: "Total",
+            value: formatBudget(visibleTotal),
+          },
+        ]}
+        totalLabel="Total"
+        layout={{
+          rowOrder: "value-desc",
+          consolidateSmallRows: true,
+        }}
+        plotClassName={BIG_CHART_HEIGHT_CLASS}
+        formatValue={formatBudget}
+        rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+        selectedId={selectedIso3}
+        formatAccessibleValue={formatAccessibleBudget}
+        emptyContent={
+          <div className="flex h-full items-center justify-center text-lg text-gray-500">
+            No countries match the selected filters
+          </div>
+        }
+      />
+      {!hideHeader && (
+        <NegativeAmountsNote
+          noun="locations"
+          negatives={negativeAmounts(
+            data,
+            (country) => country.total,
+            (country) => country.name,
+          )}
+        />
+      )}
+    </>
   );
 }
