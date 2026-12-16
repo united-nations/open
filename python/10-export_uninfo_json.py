@@ -3,6 +3,10 @@ import json
 from pathlib import Path
 from collections import defaultdict
 import country_converter as coco
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from utils import UN_COUNTRY_NAMES_BY_ISO3, canonical_country_name  # noqa: E402
 
 RAW = Path("data/uninfo/raw")
 OUT = Path("public/data")
@@ -229,7 +233,9 @@ def export_per_country(data: dict) -> dict:
         country_data = {
             **scope,
             "workspace_id": ws_id,
-            "name": country,
+            # Site-wide UN name (M-05); the UNINFO spelling stays in sourceName.
+            "name": UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country)),
+            "sourceName": country,
             "totals": {k: v if isinstance(v, (dict, list)) else round(v, 2) for k, v in totals.items()},
             "sdgs": sdgs,
             "projects": projects,
@@ -245,7 +251,8 @@ def export_per_country(data: dict) -> dict:
         countries_index[iso3] = {
             **scope,
             "workspace_id": ws_id,
-            "name": country,
+            "name": UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country)),
+            "sourceName": country,
             "totals": country_data["totals"],
             "project_count": len({p["id"] for p in projects}),
             "has_framework": framework is not None,

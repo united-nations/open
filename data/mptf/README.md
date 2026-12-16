@@ -75,7 +75,8 @@ and independent controls needed to reproduce the financial reconciliation.
 
 Reuse `python/utils.py` normalization, with only reviewed source-specific
 aliases in `identity-aliases.json`. Contributor links require exact membership
-in that year's donor export; organization links require actual same-year CEB
+in that year's donor export, except that a Member State always links to its
+contributor panel (Côte d'Ivoire 2017 has no CEB contributor row); organization links require actual same-year CEB
 financial reporting identities. A department in a CEB aggregate does not
 automatically become a separately linkable System organization. Unmatched
 source names remain visible without invented internal links. Reviewed aliases:

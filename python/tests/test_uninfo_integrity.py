@@ -123,7 +123,7 @@ class UninfoIntegrityTests(unittest.TestCase):
         raw = json.loads((ROOT / 'data/uninfo/raw/frameworks_by_country.json').read_text())
         index = json.loads((ROOT / 'public/data/uninfo-countries-index.json').read_text())
         for iso, entry in index.items():
-            source = raw.get(entry['name'], {})
+            source = raw.get(entry['sourceName'], {})
             expected = {item['id']: item for rows in source.values() for item in rows}
             country = json.loads((ROOT / f'public/data/uninfo-countries/{iso}.json').read_text())
             actual = list(walk(country.get('framework', [])))
@@ -139,7 +139,7 @@ class UninfoIntegrityTests(unittest.TestCase):
         raw = json.loads((ROOT / 'data/uninfo/raw/countries_sdgs.json').read_text())
         index = json.loads((ROOT / 'public/data/uninfo-countries-index.json').read_text())
         for iso, entry in index.items():
-            rows = raw[entry['name']]['sdgs']
+            rows = raw[entry['sourceName']]['sdgs']
             expected = expected_totals(rows)
             country = json.loads((ROOT / f'public/data/uninfo-countries/{iso}.json').read_text())
             with self.subTest(country=iso):

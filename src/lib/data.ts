@@ -75,7 +75,10 @@ export interface UninfoScope {
 // Full country data (loaded per-country)
 export interface UninfoCountryFull extends UninfoScope {
   workspace_id: number;
+  /** UN name used across the site. */
   name: string;
+  /** UNINFO spelling of the workspace or country. */
+  sourceName: string;
   totals: UninfoTotals;
   sdgs: Record<string, UninfoMetrics>;
   projects: UninfoProject[];
@@ -85,7 +88,10 @@ export interface UninfoCountryFull extends UninfoScope {
 // Index entry (for quick lookups)
 export interface UninfoCountryIndex extends UninfoScope {
   workspace_id: number;
+  /** UN name used across the site. */
   name: string;
+  /** UNINFO spelling of the workspace or country. */
+  sourceName: string;
   totals: UninfoTotals;
   project_count: number;
 }
