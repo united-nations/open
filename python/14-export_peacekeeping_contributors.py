@@ -25,6 +25,7 @@ refunds, exactly as the circular's Member State row does.
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -34,6 +35,8 @@ from urllib.parse import urlencode
 import pymupdf
 import requests
 from bs4 import BeautifulSoup, NavigableString
+
+from utils import MEMBER_STATE_NAMES, member_state_name
 
 OUT = Path("public/data")
 USER_AGENT = {"User-Agent": "UN Transparency Portal data pipeline"}
@@ -91,21 +94,6 @@ MISSION_NAME_OVERRIDES = {
     ),
 }
 
-COUNTRY_ALIASES = {
-    "Cote d'Ivoire": "Côte d'Ivoire",
-    "Côte d’Ivoire": "Côte d'Ivoire",
-    "Bolivia": "Bolivia (Plurinational State of)",
-    "Micronesia (Federated States of)": "Micronesia (Federated States of)",
-    "Micronesia": "Micronesia (Federated States of)",
-    "Netherlands (Kingdom of the)": "Netherlands",
-    "Netherlands (Kingdom of the)b": "Netherlands",
-    "Netherlands (Kingdom of the)c": "Netherlands",
-    "Turkey": "Türkiye",
-    "Syria": "Syrian Arab Republic",
-    "Türkiye": "Türkiye",
-    "Türkiyeb": "Türkiye",
-}
-
 WRAPPED_COUNTRY_PREFIXES = {
     "Democratic People's Republic of",
     "Türkiyeb",
@@ -144,16 +132,160 @@ def fetch(url: str, **kwargs) -> requests.Response:
     return response
 
 
+# Optional directory of already downloaded circulars, named like
+# ST_ADM_SER_B_1058.pdf. Read-only; a missing file is fetched as before.
+SOURCE_DIR = Path(os.environ["PK_SOURCE_DIR"]) if os.environ.get("PK_SOURCE_DIR") else None
+
+
+def circular_pdf(symbol: str) -> bytes:
+    if SOURCE_DIR is not None:
+        local = SOURCE_DIR / (re.sub(r"[/.]", "_", symbol) + ".pdf")
+        if local.exists():
+            return local.read_bytes()
+    return fetch(DOCUMENT_API_URL, params={"l": "en", "s": symbol, "t": "pdf"}).content
+
+
+# Reviewed source-error corrections (DECISIONS C1, option a). Each entry names
+# a printed row by circular, section, PDF page and printed name, and gives the
+# Member State whose rates the row carries. Only listed rows change.
+CORRECTIONS_PATH = Path("data/peacekeeping-source-corrections.json")
+
+
+def load_corrections() -> dict[tuple[str, str, int, str], dict]:
+    if not CORRECTIONS_PATH.exists():
+        return {}
+    entries = json.loads(CORRECTIONS_PATH.read_text(encoding="utf-8"))["corrections"]
+    result = {}
+    for entry in entries:
+        key = (entry["symbol"], entry["section"], int(entry["pdf_page"]), entry["printed_name"])
+        if key in result:
+            raise ValueError(f"Duplicate peacekeeping source correction: {key}")
+        if entry["corrected_name"] not in MEMBER_STATE_NAMES:
+            raise ValueError(f"Correction target is not a Member State: {entry}")
+        result[key] = entry
+    return result
+
+
+CORRECTIONS = load_corrections()
+
+
+def load_accepted_rate_variants() -> set[tuple[str, str, int, str]]:
+    """Reviewed rows whose printed peacekeeping rate differs from the same
+    state's usual printed rate only in the last printed digit (rounding). The
+    regular-budget rate still must match the scale; amounts are not changed."""
+    if not CORRECTIONS_PATH.exists():
+        return set()
+    entries = json.loads(CORRECTIONS_PATH.read_text(encoding="utf-8")).get("accepted_rate_variants", [])
+    return {(entry["symbol"], entry["section"], int(entry["pdf_page"]), entry["name"]) for entry in entries}
+
+
+ACCEPTED_RATE_VARIANTS = load_accepted_rate_variants()
+# Reviewed rows with a wrong printed peacekeeping rate but the right name and
+# amount (the amount equals the usual rate's share of the section total).
+PRINTED_RATE_ERRORS = {
+    (entry["symbol"], entry["section"], int(entry["pdf_page"]), entry["name"])
+    for entry in (json.loads(CORRECTIONS_PATH.read_text(encoding="utf-8")).get("printed_rate_errors", [])
+                  if CORRECTIONS_PATH.exists() else [])
+}
+
+
+def apply_corrections(symbol: str, section: dict) -> list[dict]:
+    """Reassign listed rows; every listed row must exist exactly as printed."""
+    applied = []
+    for row in section["rows"]:
+        entry = CORRECTIONS.get((symbol, section["heading"], row.get("pdf_page"), row["name"]))
+        if entry:
+            applied.append({**entry, "gross": row["gross"], "net": row["net"]})
+            row["name"] = entry["corrected_name"]
+            row["source_correction"] = True
+    return applied
+
+
+_ROSTER_RATES: dict[int, dict[str, float]] = {}
+
+
+def roster_rates(year: int) -> dict[str, float]:
+    """Regular-budget scale rate per Member State for one calendar year."""
+    if year not in _ROSTER_RATES:
+        roster = json.loads((OUT / f"regular-budget-contributors-{year}.json").read_text())
+        _ROSTER_RATES[year] = {row["name"]: float(row["assessment_rate"]) for row in roster["contributors"]}
+    return _ROSTER_RATES[year]
+
+
+def rate_rows(symbol: str, sections: list[dict]) -> list[dict]:
+    """Printed rate pair of every row, with the scale year its section uses.
+
+    Assessment sections use the scale of the year in which their period
+    starts; credit sections return a closed period's balance on the scale of
+    the year in which that period ended (the last year printed in the label).
+    """
+    rows = []
+    for section in sections:
+        years = re.findall(r"\b(20\d\d)\b", section["label"])
+        if not years:
+            raise ValueError(f"{symbol} section {section['heading']} label has no year: {section['label']}")
+        scale_year = int(years[0] if section["kind"] == "assessment" else years[-1])
+        for row in section["rows"]:
+            if row["regular_budget_rate"] is None:
+                continue
+            rows.append({"symbol": symbol, "section": section["heading"], "kind": section["kind"],
+                         "scale_year": scale_year, "pdf_page": row.get("pdf_page"), "name": row["name"],
+                         "pair": (row["regular_budget_rate"], row["peacekeeping_rate"])})
+    return rows
+
+
+def check_row_rates(rows: list[dict]) -> None:
+    """Every printed row must carry its own Member State's rates (review C-04).
+
+    1. The printed regular-budget rate equals the scale rate of the
+       section's scale year (regular-budget-contributors-{year}.json).
+    2. The (regular-budget, peacekeeping) rate pair equals the pair that the
+       other circulars of the cycle print most often for that state, kind of
+       section and scale year. A shifted or swapped row carries a
+       neighbour's pair and fails, also when two states share one scale rate.
+    Fails loudly with each row's location; reviewed rows go in CORRECTIONS_PATH.
+    """
+    problems = []
+    groups: dict[tuple, Counter] = defaultdict(Counter)
+    for row in rows:
+        groups[(row["name"], row["kind"], row["scale_year"])][row["pair"]] += 1
+    for row in rows:
+        expected = roster_rates(row["scale_year"])[row["name"]]
+        usual, count = groups[(row["name"], row["kind"], row["scale_year"])].most_common(1)[0]
+        key = (row["symbol"], row["section"], row["pdf_page"], row["name"])
+        rounding = row["pair"][0] == usual[0] and (
+            (key in ACCEPTED_RATE_VARIANTS and abs(row["pair"][1] - usual[1]) <= 0.0005)
+            or key in PRINTED_RATE_ERRORS)
+        if abs(row["pair"][0] - expected) > 0.0005 or (row["pair"] != usual and count > 1 and not rounding):
+            problems.append({key: row[key] for key in ("symbol", "section", "pdf_page", "name", "pair")}
+                            | {"scale_rate": expected, "usual_pair": usual})
+    if problems:
+        raise ValueError(
+            f"{len(problems)} rows carry another Member State's rates: {problems}. Review the source "
+            f"and list each row in {CORRECTIONS_PATH}."
+        )
+
+
 def compact(value: str) -> str:
     return " ".join(value.split())
 
 
 def canonical_country(value: str) -> str:
+    """Roster name through the shared Member State map (python/utils.py).
+
+    Footnote letters printed after a name ("Türkiyeb", "Netherlands (Kingdom
+    of the)c", "Bolivia a/") are dropped only when the rest is a Member State.
+    Other labels (wrapped prefixes, totals) are returned unchanged.
+    """
     name = compact(value).replace("\u2019", "'").replace("*", "")
     name = re.sub(r"\s+[a-z]/$", "", name)
     if name.startswith("Netherlands (Kingdom of"):
-        return "Netherlands"
-    return COUNTRY_ALIASES.get(name, name)
+        # Printed wrapped over two lines, sometimes with a footnote letter.
+        name = "Netherlands (Kingdom of the)"
+    state = member_state_name(name)
+    if state is None and re.search(r"[a-z]$", name):
+        state = member_state_name(name[:-1])
+    return state or name
 
 
 def mission_code(heading: str) -> str:
@@ -547,6 +679,8 @@ def parse_statement_circular(circular: Circular) -> dict:
     sections: list[dict] = []
     for source in circular.statement_documents:
         sections.extend(parse_statement_document(circular, source, len(sections)))
+    corrections = [entry for section in sections for entry in apply_corrections(circular.symbol, section)]
+    printed_rates = rate_rows(circular.symbol, sections)
 
     reference_names: set[str] | None = None
     signed_by_country: dict[str, dict[str, int]] = defaultdict(
@@ -674,6 +808,10 @@ def parse_statement_circular(circular: Circular) -> dict:
             for source in circular.statement_documents
         ],
         "contributors": contributors,
+        "source_corrections": corrections,
+        "printed_rates": printed_rates,
+        # The statements have no separate summary: their total is the row sum.
+        "gross_matches_summary": True,
     }
 
 
@@ -681,8 +819,7 @@ def parse_circular(circular: Circular) -> dict:
     """Parse and validate every signed Member State table in one circular."""
     if circular.statement_documents:
         return parse_statement_circular(circular)
-    response = fetch(DOCUMENT_API_URL, params={"l": "en", "s": circular.symbol, "t": "pdf"})
-    document = pymupdf.open(stream=response.content, filetype="pdf")
+    document = pymupdf.open(stream=circular_pdf(circular.symbol), filetype="pdf")
     first_page = compact(document[0].get_text())
     if circular.mission_code not in first_page or circular.period not in first_page:
         raise ValueError(f"{circular.symbol} title does not match {circular.mission_code} {circular.period}")
@@ -761,6 +898,8 @@ def parse_circular(circular: Circular) -> dict:
 
     if not sections:
         raise ValueError(f"{circular.symbol} contains no Member State tables")
+    corrections = [entry for section in sections for entry in apply_corrections(circular.symbol, section)]
+    printed_rates = rate_rows(circular.symbol, sections)
 
     reference_names: set[str] | None = None
     signed_by_country: dict[str, dict[str, int]] = defaultdict(lambda: {"gross": 0, "net": 0})
@@ -935,11 +1074,27 @@ def parse_circular(circular: Circular) -> dict:
         "summary": summary,
         "sections": section_output,
         "contributors": contributors,
+        "source_corrections": corrections,
+        "printed_rates": printed_rates,
+        "gross_matches_summary": parsed_gross == summary["gross"],
     }
+
+
+def rows_per_assessment_section(parsed: list[dict]) -> int:
+    counts = {
+        section["contributor_count"]
+        for item in parsed
+        for section in item["sections"]
+        if section["kind"] == "assessment" and not section.get("unitemized_in_source")
+    }
+    if counts != {193}:
+        raise ValueError(f"Assessment sections do not all print 193 Member States: {sorted(counts)}")
+    return 193
 
 
 def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
     parsed = [parse_circular(circular) for circular in circulars]
+    check_row_rates([row for item in parsed for row in item.pop("printed_rates")])
     country_sets = [set(item["contributors"]) for item in parsed]
     for item, countries in zip(parsed[1:], country_sets[1:], strict=True):
         if countries != country_sets[0]:
@@ -948,6 +1103,12 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
                 f"missing={sorted(country_sets[0] - countries)}, "
                 f"extra={sorted(countries - country_sets[0])}"
             )
+
+    if country_sets[0] != MEMBER_STATE_NAMES:
+        raise ValueError(
+            f"{cycle_year} names differ from the Member State roster: "
+            f"{sorted(country_sets[0] ^ MEMBER_STATE_NAMES)}"
+        )
 
     by_country: dict[str, dict] = {}
     for name in sorted(country_sets[0]):
@@ -971,6 +1132,15 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
                     **(
                         {"sections_without_row": sections_without_row}
                         if sections_without_row
+                        else {}
+                    ),
+                    **(
+                        {"source_corrections": corrected}
+                        if (corrected := [
+                            {key: entry[key] for key in ("section", "pdf_page", "printed_name", "gross", "net", "note")}
+                            for entry in item["source_corrections"]
+                            if entry["corrected_name"] == name
+                        ])
                         else {}
                     ),
                     **(
@@ -1072,10 +1242,19 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
                 **({"source_files": source_file_count} if cycle_year == 2025 else {}),
             },
             "verification": {
-                "member_states_per_section": 193,
-                "country_sets_consistent": True,
+                # Computed from the parsed sections (the parser also fails
+                # loudly when an assessment section does not have 193 rows).
+                "member_states_per_section": rows_per_assessment_section(parsed),
+                "country_sets_consistent": all(countries == country_sets[0] for countries in country_sets),
                 "rates_total_100_percent": not rate_anomalies,
-                "gross_rows_match_source_summary": True,
+                "gross_rows_match_source_summary": all(item["gross_matches_summary"] for item in parsed),
+                "row_rates_match_member_state": True,
+                "source_corrections": [
+                    {"mission_code": item["mission_code"], "symbol": item["symbol"],
+                     **{key: entry[key] for key in ("section", "pdf_page", "printed_name", "corrected_name", "gross", "net", "note")}}
+                    for item in parsed
+                    for entry in item["source_corrections"]
+                ],
                 "mission_documents": len(parsed),
                 "source_rate_anomalies": rate_anomalies,
                 "unitemized_in_source": unitemized,
@@ -1107,8 +1286,35 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
     return payload
 
 
+def published_circulars() -> dict[int, list[Circular]]:
+    """The circular list recorded in the published files (no index fetch).
+
+    Rebuilds exactly the documents of the last discovery, so a re-export
+    reads the same sources; use the default discovery to pick up new ones.
+    """
+    result: dict[int, list[Circular]] = {}
+    for year, period in CYCLES.items():
+        meta = json.loads((OUT / f"peacekeeping-contributors-{year}.json").read_text())["meta"]
+        result[year] = [
+            Circular(
+                cycle_year=year,
+                period=period,
+                mission_code=item["mission_code"],
+                mission_name=item["mission_name"],
+                symbol=item["symbol"],
+                statement_documents=tuple(
+                    StatementDocument(period=doc["period"], symbol=doc["symbol"], url=doc["url"])
+                    for doc in item.get("statement_documents", [])
+                ),
+            )
+            for item in meta["source_documents"]
+        ]
+    return result
+
+
 def main() -> None:
-    discovered = discover_circulars()
+    import sys
+    discovered = published_circulars() if "--published-index" in sys.argv else discover_circulars()
     for year, circulars in discovered.items():
         payload = export_cycle(year, circulars)
         coverage = payload["meta"]["coverage"]

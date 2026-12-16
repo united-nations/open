@@ -1,0 +1,205 @@
+{
+  "description": "Reviewed peacekeeping assessment circular source errors (review C-04, DECISIONS C1 option a). 'corrections' reassign a printed row to the Member State whose regular-budget and peacekeeping rates it carries; amounts are kept as printed. 'accepted_rate_variants' are rows whose printed peacekeeping rate differs from the same state's usual printed rate only in the fourth decimal (rounding); nothing is changed for them. python/14-export_peacekeeping_contributors.py fails on any unlisted row that carries another rate.",
+  "corrections": [
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Tajikistan",
+      "corrected_name": "Türkiye",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Türkiye (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Thailand",
+      "corrected_name": "Tajikistan",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tajikistan (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Timor-Leste",
+      "corrected_name": "Thailand",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Thailand (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Togo",
+      "corrected_name": "Timor-Leste",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Timor-Leste (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Tonga",
+      "corrected_name": "Togo",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Togo (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Trinidad and Tobago",
+      "corrected_name": "Tonga",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tonga (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Tunisia",
+      "corrected_name": "Trinidad and Tobago",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Trinidad and Tobago (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "B",
+      "pdf_page": 13,
+      "printed_name": "Türkiye",
+      "corrected_name": "Tunisia",
+      "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tunisia (credit section B)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Tajikistan",
+      "corrected_name": "Türkiye",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Türkiye (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Thailand",
+      "corrected_name": "Tajikistan",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tajikistan (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Timor-Leste",
+      "corrected_name": "Thailand",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Thailand (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Togo",
+      "corrected_name": "Timor-Leste",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Timor-Leste (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Tonga",
+      "corrected_name": "Togo",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Togo (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Trinidad and Tobago",
+      "corrected_name": "Tonga",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tonga (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Tunisia",
+      "corrected_name": "Trinidad and Tobago",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Trinidad and Tobago (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1058",
+      "mission_code": "UNFICYP",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Türkiye",
+      "corrected_name": "Tunisia",
+      "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tunisia (assessment section C)."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1064",
+      "mission_code": "MINUSMA",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Türkiye",
+      "corrected_name": "Turkmenistan",
+      "note": "ST/ADM/SER.B/1064 page 18: the names Türkiye and Turkmenistan are swapped against their rates and amounts (compare section A). This row carries the rates of Turkmenistan."
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1064",
+      "mission_code": "MINUSMA",
+      "section": "C",
+      "pdf_page": 18,
+      "printed_name": "Turkmenistan",
+      "corrected_name": "Türkiye",
+      "note": "ST/ADM/SER.B/1064 page 18: the names Türkiye and Turkmenistan are swapped against their rates and amounts (compare section A). This row carries the rates of Türkiye."
+    }
+  ],
+  "accepted_rate_variants": [
+    {
+      "symbol": "ST/ADM/SER.B/1042",
+      "section": "B",
+      "pdf_page": 13,
+      "name": "United States of America",
+      "printed_peacekeeping_rate": 27.8912,
+      "usual": 27.8908
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1048",
+      "section": "E",
+      "pdf_page": 24,
+      "name": "China",
+      "printed_peacekeeping_rate": 18.6857,
+      "usual": 18.6856
+    },
+    {
+      "symbol": "ST/ADM/SER.B/1048",
+      "section": "E",
+      "pdf_page": 27,
+      "name": "Palau",
+      "printed_peacekeeping_rate": 0.0003,
+      "usual": 0.0004
+    }
+  ],
+  "printed_rate_errors": [
+    {
+      "symbol": "ST/ADM/SER.B/1065",
+      "section": "B",
+      "pdf_page": 13,
+      "name": "United States of America",
+      "printed_peacekeeping_rate": 27.8908,
+      "usual": 26.9493,
+      "note": "The printed rate is wrong; the printed amount equals 26.9493% of the section total (also listed in meta.verification.source_rate_anomalies). Nothing is changed."
+    }
+  ],
+  "reviewed": "2026-12-16, against the circular PDFs (rates, amounts and section A pages); evidence in the data review pkcirc notes. CEB UN-DPO revenue agrees with the corrected values."
+}

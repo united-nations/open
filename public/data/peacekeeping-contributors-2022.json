@@ -22,6 +22,8 @@
       "country_sets_consistent": true,
       "rates_total_100_percent": true,
       "gross_rows_match_source_summary": true,
+      "row_rates_match_member_state": true,
+      "source_corrections": [],
       "mission_documents": 11,
       "source_rate_anomalies": [],
       "unitemized_in_source": [

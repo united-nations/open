@@ -22,6 +22,207 @@
       "country_sets_consistent": true,
       "rates_total_100_percent": false,
       "gross_rows_match_source_summary": true,
+      "row_rates_match_member_state": true,
+      "source_corrections": [
+        {
+          "mission_code": "MINUSMA",
+          "symbol": "ST/ADM/SER.B/1064",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Türkiye",
+          "corrected_name": "Turkmenistan",
+          "gross": 18827,
+          "net": 18485,
+          "note": "ST/ADM/SER.B/1064 page 18: the names Türkiye and Turkmenistan are swapped against their rates and amounts (compare section A). This row carries the rates of Turkmenistan."
+        },
+        {
+          "mission_code": "MINUSMA",
+          "symbol": "ST/ADM/SER.B/1064",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Turkmenistan",
+          "corrected_name": "Türkiye",
+          "gross": 467903,
+          "net": 459420,
+          "note": "ST/ADM/SER.B/1064 page 18: the names Türkiye and Turkmenistan are swapped against their rates and amounts (compare section A). This row carries the rates of Türkiye."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Tajikistan",
+          "corrected_name": "Türkiye",
+          "gross": 1879,
+          "net": 1881,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Türkiye (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Thailand",
+          "corrected_name": "Tajikistan",
+          "gross": 7,
+          "net": 7,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tajikistan (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Timor-Leste",
+          "corrected_name": "Thailand",
+          "gross": 818,
+          "net": 818,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Thailand (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Togo",
+          "corrected_name": "Timor-Leste",
+          "gross": 1,
+          "net": 1,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Timor-Leste (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Tonga",
+          "corrected_name": "Togo",
+          "gross": 2,
+          "net": 2,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Togo (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Trinidad and Tobago",
+          "corrected_name": "Tonga",
+          "gross": 2,
+          "net": 2,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tonga (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Tunisia",
+          "corrected_name": "Trinidad and Tobago",
+          "gross": 164,
+          "net": 164,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Trinidad and Tobago (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "B",
+          "pdf_page": 13,
+          "printed_name": "Türkiye",
+          "corrected_name": "Tunisia",
+          "gross": 42,
+          "net": 42,
+          "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tunisia (credit section B)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Tajikistan",
+          "corrected_name": "Türkiye",
+          "gross": 24908,
+          "net": 22793,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Türkiye (assessment section C)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Thailand",
+          "corrected_name": "Tajikistan",
+          "gross": 89,
+          "net": 81,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tajikistan (assessment section C)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Timor-Leste",
+          "corrected_name": "Thailand",
+          "gross": 10848,
+          "net": 9927,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Thailand (assessment section C)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Togo",
+          "corrected_name": "Timor-Leste",
+          "gross": 15,
+          "net": 14,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Timor-Leste (assessment section C)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Tonga",
+          "corrected_name": "Togo",
+          "gross": 29,
+          "net": 27,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Togo (assessment section C)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Trinidad and Tobago",
+          "corrected_name": "Tonga",
+          "gross": 29,
+          "net": 27,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tonga (assessment section C)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Tunisia",
+          "corrected_name": "Trinidad and Tobago",
+          "gross": 2181,
+          "net": 1996,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Trinidad and Tobago (assessment section C)."
+        },
+        {
+          "mission_code": "UNFICYP",
+          "symbol": "ST/ADM/SER.B/1058",
+          "section": "C",
+          "pdf_page": 18,
+          "printed_name": "Türkiye",
+          "corrected_name": "Tunisia",
+          "gross": 560,
+          "net": 512,
+          "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tunisia (assessment section C)."
+        }
+      ],
       "mission_documents": 11,
       "source_rate_anomalies": [
         {
@@ -8259,8 +8460,8 @@
               "Tonga": 18,
               "Trinidad and Tobago": 18,
               "Tunisia": 18,
-              "Türkiye": 18,
               "Turkmenistan": 18,
+              "Türkiye": 18,
               "Tuvalu": 18,
               "Uganda": 18,
               "Ukraine": 18,
@@ -8982,11 +9183,11 @@
                 "gross": 10521,
                 "net": 10330
               },
-              "Türkiye": {
+              "Turkmenistan": {
                 "gross": 18827,
                 "net": 18485
               },
-              "Turkmenistan": {
+              "Türkiye": {
                 "gross": 467903,
                 "net": 459420
               },
@@ -16275,6 +16476,7 @@
               "Sweden": 13,
               "Switzerland": 13,
               "Syrian Arab Republic": 13,
+              "Türkiye": 13,
               "Tajikistan": 13,
               "Thailand": 13,
               "Timor-Leste": 13,
@@ -16282,7 +16484,6 @@
               "Tonga": 13,
               "Trinidad and Tobago": 13,
               "Tunisia": 13,
-              "Türkiye": 13,
               "Turkmenistan": 13,
               "Tuvalu": 13,
               "Uganda": 13,
@@ -16977,35 +17178,35 @@
                 "gross": 20,
                 "net": 20
               },
-              "Tajikistan": {
+              "Türkiye": {
                 "gross": 1879,
                 "net": 1881
               },
-              "Thailand": {
+              "Tajikistan": {
                 "gross": 7,
                 "net": 7
               },
-              "Timor-Leste": {
+              "Thailand": {
                 "gross": 818,
                 "net": 818
               },
-              "Togo": {
+              "Timor-Leste": {
                 "gross": 1,
                 "net": 1
+              },
+              "Togo": {
+                "gross": 2,
+                "net": 2
               },
               "Tonga": {
                 "gross": 2,
                 "net": 2
               },
               "Trinidad and Tobago": {
-                "gross": 2,
-                "net": 2
-              },
-              "Tunisia": {
                 "gross": 164,
                 "net": 164
               },
-              "Türkiye": {
+              "Tunisia": {
                 "gross": 42,
                 "net": 42
               },
@@ -17273,6 +17474,7 @@
               "Sweden": 18,
               "Switzerland": 18,
               "Syrian Arab Republic": 18,
+              "Türkiye": 18,
               "Tajikistan": 18,
               "Thailand": 18,
               "Timor-Leste": 18,
@@ -17280,7 +17482,6 @@
               "Tonga": 18,
               "Trinidad and Tobago": 18,
               "Tunisia": 18,
-              "Türkiye": 18,
               "Turkmenistan": 18,
               "Tuvalu": 18,
               "Uganda": 18,
@@ -17975,35 +18176,35 @@
                 "gross": 265,
                 "net": 243
               },
-              "Tajikistan": {
+              "Türkiye": {
                 "gross": 24908,
                 "net": 22793
               },
-              "Thailand": {
+              "Tajikistan": {
                 "gross": 89,
                 "net": 81
               },
-              "Timor-Leste": {
+              "Thailand": {
                 "gross": 10848,
                 "net": 9927
               },
-              "Togo": {
+              "Timor-Leste": {
                 "gross": 15,
                 "net": 14
+              },
+              "Togo": {
+                "gross": 29,
+                "net": 27
               },
               "Tonga": {
                 "gross": 29,
                 "net": 27
               },
               "Trinidad and Tobago": {
-                "gross": 29,
-                "net": 27
-              },
-              "Tunisia": {
                 "gross": 2181,
                 "net": 1996
               },
-              "Türkiye": {
+              "Tunisia": {
                 "gross": 560,
                 "net": 512
               },
@@ -37484,9 +37685,9 @@
     },
     {
       "name": "Türkiye",
-      "gross_assessment": 10047296,
-      "net_assessment": 9742841,
-      "tax_equalization_adjustment": -304455,
+      "gross_assessment": 10518883,
+      "net_assessment": 10204218,
+      "tax_equalization_adjustment": -314665,
       "missions": [
         {
           "code": "MINURSO",
@@ -37507,10 +37708,20 @@
         {
           "code": "MINUSMA",
           "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
-          "gross_assessment": 942554,
-          "net_assessment": 906656,
+          "gross_assessment": 1391630,
+          "net_assessment": 1347591,
           "source_symbol": "ST/ADM/SER.B/1064",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf",
+          "source_corrections": [
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Turkmenistan",
+              "gross": 467903,
+              "net": 459420,
+              "note": "ST/ADM/SER.B/1064 page 18: the names Türkiye and Turkmenistan are swapped against their rates and amounts (compare section A). This row carries the rates of Türkiye."
+            }
+          ]
         },
         {
           "code": "MONUSCO",
@@ -37531,10 +37742,28 @@
         {
           "code": "UNFICYP",
           "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 35390,
-          "net_assessment": 32381,
+          "gross_assessment": 57901,
+          "net_assessment": 52823,
           "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Tajikistan",
+              "gross": 1879,
+              "net": 1881,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Türkiye (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Tajikistan",
+              "gross": 24908,
+              "net": 22793,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Türkiye (assessment section C)."
+            }
+          ]
         },
         {
           "code": "UNIFIL",
@@ -38252,9 +38481,9 @@
     },
     {
       "name": "Thailand",
-      "gross_assessment": 4552991,
-      "net_assessment": 4416971,
-      "tax_equalization_adjustment": -136020,
+      "gross_assessment": 4562939,
+      "net_assessment": 4426006,
+      "tax_equalization_adjustment": -136933,
       "missions": [
         {
           "code": "MINURSO",
@@ -38299,10 +38528,28 @@
         {
           "code": "UNFICYP",
           "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 15269,
-          "net_assessment": 13972,
+          "gross_assessment": 25217,
+          "net_assessment": 23007,
           "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Timor-Leste",
+              "gross": 818,
+              "net": 818,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Thailand (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Timor-Leste",
+              "gross": 10848,
+              "net": 9927,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Thailand (assessment section C)."
+            }
+          ]
         },
         {
           "code": "UNIFIL",
@@ -41324,9 +41571,9 @@
     },
     {
       "name": "Trinidad and Tobago",
-      "gross_assessment": 919188,
-      "net_assessment": 891814,
-      "tax_equalization_adjustment": -27374,
+      "gross_assessment": 921178,
+      "net_assessment": 893621,
+      "tax_equalization_adjustment": -27557,
       "missions": [
         {
           "code": "MINURSO",
@@ -41371,10 +41618,28 @@
         {
           "code": "UNFICYP",
           "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 3081,
-          "net_assessment": 2820,
+          "gross_assessment": 5071,
+          "net_assessment": 4627,
           "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Tunisia",
+              "gross": 164,
+              "net": 164,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Trinidad and Tobago (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Tunisia",
+              "gross": 2181,
+              "net": 1996,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Trinidad and Tobago (assessment section C)."
+            }
+          ]
         },
         {
           "code": "UNIFIL",
@@ -41413,102 +41678,6 @@
           "name": "United Nations Support Office in Somalia",
           "gross_assessment": 87710,
           "net_assessment": 85743,
-          "source_symbol": "ST/ADM/SER.B/1061",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
-        }
-      ]
-    },
-    {
-      "name": "Turkmenistan",
-      "gross_assessment": 870941,
-      "net_assessment": 850144,
-      "tax_equalization_adjustment": -20797,
-      "missions": [
-        {
-          "code": "MINURSO",
-          "name": "United Nations Mission for the Referendum in Western Sahara",
-          "gross_assessment": 4720,
-          "net_assessment": 4495,
-          "source_symbol": "ST/ADM/SER.B/1057",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
-        },
-        {
-          "code": "MINUSCA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
-          "gross_assessment": 85002,
-          "net_assessment": 83124,
-          "source_symbol": "ST/ADM/SER.B/1065",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
-        },
-        {
-          "code": "MINUSMA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
-          "gross_assessment": 505071,
-          "net_assessment": 495158,
-          "source_symbol": "ST/ADM/SER.B/1064",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
-        },
-        {
-          "code": "MONUSCO",
-          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
-          "gross_assessment": 76568,
-          "net_assessment": 74129,
-          "source_symbol": "ST/ADM/SER.B/1060",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
-        },
-        {
-          "code": "UNDOF",
-          "name": "United Nations Disengagement Observer Force",
-          "gross_assessment": 5101,
-          "net_assessment": 4941,
-          "source_symbol": "ST/ADM/SER.B/1055",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
-        },
-        {
-          "code": "UNFICYP",
-          "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 2329,
-          "net_assessment": 2125,
-          "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
-        },
-        {
-          "code": "UNIFIL",
-          "name": "United Nations Interim Force in Lebanon",
-          "gross_assessment": 39412,
-          "net_assessment": 37944,
-          "source_symbol": "ST/ADM/SER.B/1056",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
-        },
-        {
-          "code": "UNISFA",
-          "name": "United Nations Interim Security Force for Abyei",
-          "gross_assessment": 25655,
-          "net_assessment": 25201,
-          "source_symbol": "ST/ADM/SER.B/1062",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
-        },
-        {
-          "code": "UNMIK",
-          "name": "United Nations Interim Administration Mission in Kosovo",
-          "gross_assessment": 2964,
-          "net_assessment": 2658,
-          "source_symbol": "ST/ADM/SER.B/1059",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
-        },
-        {
-          "code": "UNMISS",
-          "name": "United Nations Mission in South Sudan",
-          "gross_assessment": 83820,
-          "net_assessment": 80974,
-          "source_symbol": "ST/ADM/SER.B/1063",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
-        },
-        {
-          "code": "UNSOS",
-          "name": "United Nations Support Office in Somalia",
-          "gross_assessment": 40299,
-          "net_assessment": 39395,
           "source_symbol": "ST/ADM/SER.B/1061",
           "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
         }
@@ -42475,6 +42644,112 @@
       ]
     },
     {
+      "name": "Turkmenistan",
+      "gross_assessment": 421865,
+      "net_assessment": 409209,
+      "tax_equalization_adjustment": -12656,
+      "missions": [
+        {
+          "code": "MINURSO",
+          "name": "United Nations Mission for the Referendum in Western Sahara",
+          "gross_assessment": 4720,
+          "net_assessment": 4495,
+          "source_symbol": "ST/ADM/SER.B/1057",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
+        },
+        {
+          "code": "MINUSCA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
+          "gross_assessment": 85002,
+          "net_assessment": 83124,
+          "source_symbol": "ST/ADM/SER.B/1065",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
+        },
+        {
+          "code": "MINUSMA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
+          "gross_assessment": 55995,
+          "net_assessment": 54223,
+          "source_symbol": "ST/ADM/SER.B/1064",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf",
+          "source_corrections": [
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Türkiye",
+              "gross": 18827,
+              "net": 18485,
+              "note": "ST/ADM/SER.B/1064 page 18: the names Türkiye and Turkmenistan are swapped against their rates and amounts (compare section A). This row carries the rates of Turkmenistan."
+            }
+          ]
+        },
+        {
+          "code": "MONUSCO",
+          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
+          "gross_assessment": 76568,
+          "net_assessment": 74129,
+          "source_symbol": "ST/ADM/SER.B/1060",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
+        },
+        {
+          "code": "UNDOF",
+          "name": "United Nations Disengagement Observer Force",
+          "gross_assessment": 5101,
+          "net_assessment": 4941,
+          "source_symbol": "ST/ADM/SER.B/1055",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
+        },
+        {
+          "code": "UNFICYP",
+          "name": "United Nations Peacekeeping Force in Cyprus",
+          "gross_assessment": 2329,
+          "net_assessment": 2125,
+          "source_symbol": "ST/ADM/SER.B/1058",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
+        },
+        {
+          "code": "UNIFIL",
+          "name": "United Nations Interim Force in Lebanon",
+          "gross_assessment": 39412,
+          "net_assessment": 37944,
+          "source_symbol": "ST/ADM/SER.B/1056",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
+        },
+        {
+          "code": "UNISFA",
+          "name": "United Nations Interim Security Force for Abyei",
+          "gross_assessment": 25655,
+          "net_assessment": 25201,
+          "source_symbol": "ST/ADM/SER.B/1062",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
+        },
+        {
+          "code": "UNMIK",
+          "name": "United Nations Interim Administration Mission in Kosovo",
+          "gross_assessment": 2964,
+          "net_assessment": 2658,
+          "source_symbol": "ST/ADM/SER.B/1059",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
+        },
+        {
+          "code": "UNMISS",
+          "name": "United Nations Mission in South Sudan",
+          "gross_assessment": 83820,
+          "net_assessment": 80974,
+          "source_symbol": "ST/ADM/SER.B/1063",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
+        },
+        {
+          "code": "UNSOS",
+          "name": "United Nations Support Office in Somalia",
+          "gross_assessment": 40299,
+          "net_assessment": 39395,
+          "source_symbol": "ST/ADM/SER.B/1061",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
+        }
+      ]
+    },
+    {
       "name": "Serbia",
       "gross_assessment": 396857,
       "net_assessment": 384950,
@@ -43340,9 +43615,9 @@
     },
     {
       "name": "Tunisia",
-      "gross_assessment": 237656,
-      "net_assessment": 230446,
-      "tax_equalization_adjustment": -7210,
+      "gross_assessment": 236157,
+      "net_assessment": 229084,
+      "tax_equalization_adjustment": -7073,
       "missions": [
         {
           "code": "MINURSO",
@@ -43387,10 +43662,28 @@
         {
           "code": "UNFICYP",
           "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 2801,
-          "net_assessment": 2549,
+          "gross_assessment": 1302,
+          "net_assessment": 1187,
           "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Türkiye",
+              "gross": 42,
+              "net": 42,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tunisia (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Türkiye",
+              "gross": 560,
+              "net": 512,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tunisia (assessment section C)."
+            }
+          ]
         },
         {
           "code": "UNIFIL",
@@ -46795,102 +47088,6 @@
       ]
     },
     {
-      "name": "Tajikistan",
-      "gross_assessment": 60241,
-      "net_assessment": 57015,
-      "tax_equalization_adjustment": -3226,
-      "missions": [
-        {
-          "code": "MINURSO",
-          "name": "United Nations Mission for the Referendum in Western Sahara",
-          "gross_assessment": 417,
-          "net_assessment": 397,
-          "source_symbol": "ST/ADM/SER.B/1057",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
-        },
-        {
-          "code": "MINUSCA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
-          "gross_assessment": 7500,
-          "net_assessment": 7334,
-          "source_symbol": "ST/ADM/SER.B/1065",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
-        },
-        {
-          "code": "MINUSMA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
-          "gross_assessment": 4941,
-          "net_assessment": 4785,
-          "source_symbol": "ST/ADM/SER.B/1064",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
-        },
-        {
-          "code": "MONUSCO",
-          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
-          "gross_assessment": 6755,
-          "net_assessment": 6541,
-          "source_symbol": "ST/ADM/SER.B/1060",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
-        },
-        {
-          "code": "UNDOF",
-          "name": "United Nations Disengagement Observer Force",
-          "gross_assessment": 451,
-          "net_assessment": 436,
-          "source_symbol": "ST/ADM/SER.B/1055",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
-        },
-        {
-          "code": "UNFICYP",
-          "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 23153,
-          "net_assessment": 21025,
-          "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
-        },
-        {
-          "code": "UNIFIL",
-          "name": "United Nations Interim Force in Lebanon",
-          "gross_assessment": 3478,
-          "net_assessment": 3349,
-          "source_symbol": "ST/ADM/SER.B/1056",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
-        },
-        {
-          "code": "UNISFA",
-          "name": "United Nations Interim Security Force for Abyei",
-          "gross_assessment": 2332,
-          "net_assessment": 2292,
-          "source_symbol": "ST/ADM/SER.B/1062",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
-        },
-        {
-          "code": "UNMIK",
-          "name": "United Nations Interim Administration Mission in Kosovo",
-          "gross_assessment": 262,
-          "net_assessment": 234,
-          "source_symbol": "ST/ADM/SER.B/1059",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
-        },
-        {
-          "code": "UNMISS",
-          "name": "United Nations Mission in South Sudan",
-          "gross_assessment": 7397,
-          "net_assessment": 7146,
-          "source_symbol": "ST/ADM/SER.B/1063",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
-        },
-        {
-          "code": "UNSOS",
-          "name": "United Nations Support Office in Somalia",
-          "gross_assessment": 3555,
-          "net_assessment": 3476,
-          "source_symbol": "ST/ADM/SER.B/1061",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
-        }
-      ]
-    },
-    {
       "name": "Mongolia",
       "gross_assessment": 49698,
       "net_assessment": 48211,
@@ -47917,6 +48114,120 @@
           "name": "United Nations Interim Security Force for Abyei",
           "gross_assessment": 2394,
           "net_assessment": 2353,
+          "source_symbol": "ST/ADM/SER.B/1062",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
+        },
+        {
+          "code": "UNMIK",
+          "name": "United Nations Interim Administration Mission in Kosovo",
+          "gross_assessment": 262,
+          "net_assessment": 234,
+          "source_symbol": "ST/ADM/SER.B/1059",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
+        },
+        {
+          "code": "UNMISS",
+          "name": "United Nations Mission in South Sudan",
+          "gross_assessment": 7397,
+          "net_assessment": 7146,
+          "source_symbol": "ST/ADM/SER.B/1063",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
+        },
+        {
+          "code": "UNSOS",
+          "name": "United Nations Support Office in Somalia",
+          "gross_assessment": 3555,
+          "net_assessment": 3476,
+          "source_symbol": "ST/ADM/SER.B/1061",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
+        }
+      ]
+    },
+    {
+      "name": "Tajikistan",
+      "gross_assessment": 37294,
+      "net_assessment": 36177,
+      "tax_equalization_adjustment": -1117,
+      "missions": [
+        {
+          "code": "MINURSO",
+          "name": "United Nations Mission for the Referendum in Western Sahara",
+          "gross_assessment": 417,
+          "net_assessment": 397,
+          "source_symbol": "ST/ADM/SER.B/1057",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
+        },
+        {
+          "code": "MINUSCA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
+          "gross_assessment": 7500,
+          "net_assessment": 7334,
+          "source_symbol": "ST/ADM/SER.B/1065",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
+        },
+        {
+          "code": "MINUSMA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
+          "gross_assessment": 4941,
+          "net_assessment": 4785,
+          "source_symbol": "ST/ADM/SER.B/1064",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
+        },
+        {
+          "code": "MONUSCO",
+          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
+          "gross_assessment": 6755,
+          "net_assessment": 6541,
+          "source_symbol": "ST/ADM/SER.B/1060",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
+        },
+        {
+          "code": "UNDOF",
+          "name": "United Nations Disengagement Observer Force",
+          "gross_assessment": 451,
+          "net_assessment": 436,
+          "source_symbol": "ST/ADM/SER.B/1055",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
+        },
+        {
+          "code": "UNFICYP",
+          "name": "United Nations Peacekeeping Force in Cyprus",
+          "gross_assessment": 206,
+          "net_assessment": 187,
+          "source_symbol": "ST/ADM/SER.B/1058",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Thailand",
+              "gross": 7,
+              "net": 7,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tajikistan (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Thailand",
+              "gross": 89,
+              "net": 81,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tajikistan (assessment section C)."
+            }
+          ]
+        },
+        {
+          "code": "UNIFIL",
+          "name": "United Nations Interim Force in Lebanon",
+          "gross_assessment": 3478,
+          "net_assessment": 3349,
+          "source_symbol": "ST/ADM/SER.B/1056",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
+        },
+        {
+          "code": "UNISFA",
+          "name": "United Nations Interim Security Force for Abyei",
+          "gross_assessment": 2332,
+          "net_assessment": 2292,
           "source_symbol": "ST/ADM/SER.B/1062",
           "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
         },
@@ -49675,102 +49986,6 @@
       ]
     },
     {
-      "name": "Timor-Leste",
-      "gross_assessment": 16250,
-      "net_assessment": 15146,
-      "tax_equalization_adjustment": -1104,
-      "missions": [
-        {
-          "code": "MINURSO",
-          "name": "United Nations Mission for the Referendum in Western Sahara",
-          "gross_assessment": 69,
-          "net_assessment": 66,
-          "source_symbol": "ST/ADM/SER.B/1057",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
-        },
-        {
-          "code": "MINUSCA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
-          "gross_assessment": 1251,
-          "net_assessment": 1223,
-          "source_symbol": "ST/ADM/SER.B/1065",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
-        },
-        {
-          "code": "MINUSMA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
-          "gross_assessment": 824,
-          "net_assessment": 798,
-          "source_symbol": "ST/ADM/SER.B/1064",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
-        },
-        {
-          "code": "MONUSCO",
-          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
-          "gross_assessment": 1125,
-          "net_assessment": 1090,
-          "source_symbol": "ST/ADM/SER.B/1060",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
-        },
-        {
-          "code": "UNDOF",
-          "name": "United Nations Disengagement Observer Force",
-          "gross_assessment": 75,
-          "net_assessment": 73,
-          "source_symbol": "ST/ADM/SER.B/1055",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
-        },
-        {
-          "code": "UNFICYP",
-          "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 10051,
-          "net_assessment": 9128,
-          "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
-        },
-        {
-          "code": "UNIFIL",
-          "name": "United Nations Interim Force in Lebanon",
-          "gross_assessment": 580,
-          "net_assessment": 558,
-          "source_symbol": "ST/ADM/SER.B/1056",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
-        },
-        {
-          "code": "UNISFA",
-          "name": "United Nations Interim Security Force for Abyei",
-          "gross_assessment": 408,
-          "net_assessment": 402,
-          "source_symbol": "ST/ADM/SER.B/1062",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
-        },
-        {
-          "code": "UNMIK",
-          "name": "United Nations Interim Administration Mission in Kosovo",
-          "gross_assessment": 43,
-          "net_assessment": 39,
-          "source_symbol": "ST/ADM/SER.B/1059",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
-        },
-        {
-          "code": "UNMISS",
-          "name": "United Nations Mission in South Sudan",
-          "gross_assessment": 1232,
-          "net_assessment": 1190,
-          "source_symbol": "ST/ADM/SER.B/1063",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
-        },
-        {
-          "code": "UNSOS",
-          "name": "United Nations Support Office in Somalia",
-          "gross_assessment": 592,
-          "net_assessment": 579,
-          "source_symbol": "ST/ADM/SER.B/1061",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
-        }
-      ]
-    },
-    {
       "name": "South Sudan",
       "gross_assessment": 12536,
       "net_assessment": 12166,
@@ -50827,6 +51042,120 @@
       ]
     },
     {
+      "name": "Togo",
+      "gross_assessment": 12411,
+      "net_assessment": 12042,
+      "tax_equalization_adjustment": -369,
+      "missions": [
+        {
+          "code": "MINURSO",
+          "name": "United Nations Mission for the Referendum in Western Sahara",
+          "gross_assessment": 139,
+          "net_assessment": 133,
+          "source_symbol": "ST/ADM/SER.B/1057",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
+        },
+        {
+          "code": "MINUSCA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
+          "gross_assessment": 2500,
+          "net_assessment": 2445,
+          "source_symbol": "ST/ADM/SER.B/1065",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
+        },
+        {
+          "code": "MINUSMA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
+          "gross_assessment": 1647,
+          "net_assessment": 1595,
+          "source_symbol": "ST/ADM/SER.B/1064",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
+        },
+        {
+          "code": "MONUSCO",
+          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
+          "gross_assessment": 2252,
+          "net_assessment": 2181,
+          "source_symbol": "ST/ADM/SER.B/1060",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
+        },
+        {
+          "code": "UNDOF",
+          "name": "United Nations Disengagement Observer Force",
+          "gross_assessment": 151,
+          "net_assessment": 147,
+          "source_symbol": "ST/ADM/SER.B/1055",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
+        },
+        {
+          "code": "UNFICYP",
+          "name": "United Nations Peacekeeping Force in Cyprus",
+          "gross_assessment": 68,
+          "net_assessment": 63,
+          "source_symbol": "ST/ADM/SER.B/1058",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Tonga",
+              "gross": 2,
+              "net": 2,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Togo (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Tonga",
+              "gross": 29,
+              "net": 27,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Togo (assessment section C)."
+            }
+          ]
+        },
+        {
+          "code": "UNIFIL",
+          "name": "United Nations Interim Force in Lebanon",
+          "gross_assessment": 1159,
+          "net_assessment": 1116,
+          "source_symbol": "ST/ADM/SER.B/1056",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
+        },
+        {
+          "code": "UNISFA",
+          "name": "United Nations Interim Security Force for Abyei",
+          "gross_assessment": 756,
+          "net_assessment": 743,
+          "source_symbol": "ST/ADM/SER.B/1062",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
+        },
+        {
+          "code": "UNMIK",
+          "name": "United Nations Interim Administration Mission in Kosovo",
+          "gross_assessment": 87,
+          "net_assessment": 78,
+          "source_symbol": "ST/ADM/SER.B/1059",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
+        },
+        {
+          "code": "UNMISS",
+          "name": "United Nations Mission in South Sudan",
+          "gross_assessment": 2466,
+          "net_assessment": 2382,
+          "source_symbol": "ST/ADM/SER.B/1063",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
+        },
+        {
+          "code": "UNSOS",
+          "name": "United Nations Support Office in Somalia",
+          "gross_assessment": 1186,
+          "net_assessment": 1159,
+          "source_symbol": "ST/ADM/SER.B/1061",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
+        }
+      ]
+    },
+    {
       "name": "Tonga",
       "gross_assessment": 12411,
       "net_assessment": 12042,
@@ -50878,103 +51207,25 @@
           "gross_assessment": 68,
           "net_assessment": 63,
           "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
-        },
-        {
-          "code": "UNIFIL",
-          "name": "United Nations Interim Force in Lebanon",
-          "gross_assessment": 1159,
-          "net_assessment": 1116,
-          "source_symbol": "ST/ADM/SER.B/1056",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
-        },
-        {
-          "code": "UNISFA",
-          "name": "United Nations Interim Security Force for Abyei",
-          "gross_assessment": 756,
-          "net_assessment": 743,
-          "source_symbol": "ST/ADM/SER.B/1062",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
-        },
-        {
-          "code": "UNMIK",
-          "name": "United Nations Interim Administration Mission in Kosovo",
-          "gross_assessment": 87,
-          "net_assessment": 78,
-          "source_symbol": "ST/ADM/SER.B/1059",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
-        },
-        {
-          "code": "UNMISS",
-          "name": "United Nations Mission in South Sudan",
-          "gross_assessment": 2466,
-          "net_assessment": 2382,
-          "source_symbol": "ST/ADM/SER.B/1063",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
-        },
-        {
-          "code": "UNSOS",
-          "name": "United Nations Support Office in Somalia",
-          "gross_assessment": 1186,
-          "net_assessment": 1159,
-          "source_symbol": "ST/ADM/SER.B/1061",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
-        }
-      ]
-    },
-    {
-      "name": "Togo",
-      "gross_assessment": 12398,
-      "net_assessment": 12030,
-      "tax_equalization_adjustment": -368,
-      "missions": [
-        {
-          "code": "MINURSO",
-          "name": "United Nations Mission for the Referendum in Western Sahara",
-          "gross_assessment": 139,
-          "net_assessment": 133,
-          "source_symbol": "ST/ADM/SER.B/1057",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
-        },
-        {
-          "code": "MINUSCA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
-          "gross_assessment": 2500,
-          "net_assessment": 2445,
-          "source_symbol": "ST/ADM/SER.B/1065",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
-        },
-        {
-          "code": "MINUSMA",
-          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
-          "gross_assessment": 1647,
-          "net_assessment": 1595,
-          "source_symbol": "ST/ADM/SER.B/1064",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
-        },
-        {
-          "code": "MONUSCO",
-          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
-          "gross_assessment": 2252,
-          "net_assessment": 2181,
-          "source_symbol": "ST/ADM/SER.B/1060",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
-        },
-        {
-          "code": "UNDOF",
-          "name": "United Nations Disengagement Observer Force",
-          "gross_assessment": 151,
-          "net_assessment": 147,
-          "source_symbol": "ST/ADM/SER.B/1055",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
-        },
-        {
-          "code": "UNFICYP",
-          "name": "United Nations Peacekeeping Force in Cyprus",
-          "gross_assessment": 55,
-          "net_assessment": 51,
-          "source_symbol": "ST/ADM/SER.B/1058",
-          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf"
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Trinidad and Tobago",
+              "gross": 2,
+              "net": 2,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tonga (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Trinidad and Tobago",
+              "gross": 29,
+              "net": 27,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Tonga (assessment section C)."
+            }
+          ]
         },
         {
           "code": "UNIFIL",
@@ -51109,6 +51360,120 @@
           "name": "United Nations Support Office in Somalia",
           "gross_assessment": 1186,
           "net_assessment": 1159,
+          "source_symbol": "ST/ADM/SER.B/1061",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
+        }
+      ]
+    },
+    {
+      "name": "Timor-Leste",
+      "gross_assessment": 6234,
+      "net_assessment": 6050,
+      "tax_equalization_adjustment": -184,
+      "missions": [
+        {
+          "code": "MINURSO",
+          "name": "United Nations Mission for the Referendum in Western Sahara",
+          "gross_assessment": 69,
+          "net_assessment": 66,
+          "source_symbol": "ST/ADM/SER.B/1057",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1057&t=pdf"
+        },
+        {
+          "code": "MINUSCA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic",
+          "gross_assessment": 1251,
+          "net_assessment": 1223,
+          "source_symbol": "ST/ADM/SER.B/1065",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1065&t=pdf"
+        },
+        {
+          "code": "MINUSMA",
+          "name": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
+          "gross_assessment": 824,
+          "net_assessment": 798,
+          "source_symbol": "ST/ADM/SER.B/1064",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1064&t=pdf"
+        },
+        {
+          "code": "MONUSCO",
+          "name": "United Nations Organization Stabilization Mission in the Democratic Republic of the Congo",
+          "gross_assessment": 1125,
+          "net_assessment": 1090,
+          "source_symbol": "ST/ADM/SER.B/1060",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1060&t=pdf"
+        },
+        {
+          "code": "UNDOF",
+          "name": "United Nations Disengagement Observer Force",
+          "gross_assessment": 75,
+          "net_assessment": 73,
+          "source_symbol": "ST/ADM/SER.B/1055",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1055&t=pdf"
+        },
+        {
+          "code": "UNFICYP",
+          "name": "United Nations Peacekeeping Force in Cyprus",
+          "gross_assessment": 35,
+          "net_assessment": 32,
+          "source_symbol": "ST/ADM/SER.B/1058",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1058&t=pdf",
+          "source_corrections": [
+            {
+              "section": "B",
+              "pdf_page": 13,
+              "printed_name": "Togo",
+              "gross": 1,
+              "net": 1,
+              "note": "ST/ADM/SER.B/1058 page 13: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Timor-Leste (credit section B)."
+            },
+            {
+              "section": "C",
+              "pdf_page": 18,
+              "printed_name": "Togo",
+              "gross": 15,
+              "net": 14,
+              "note": "ST/ADM/SER.B/1058 page 18: the names Tajikistan to Türkiye are printed one row away from their rates and amounts (compare section A, page 8). This row carries the rates of Timor-Leste (assessment section C)."
+            }
+          ]
+        },
+        {
+          "code": "UNIFIL",
+          "name": "United Nations Interim Force in Lebanon",
+          "gross_assessment": 580,
+          "net_assessment": 558,
+          "source_symbol": "ST/ADM/SER.B/1056",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1056&t=pdf"
+        },
+        {
+          "code": "UNISFA",
+          "name": "United Nations Interim Security Force for Abyei",
+          "gross_assessment": 408,
+          "net_assessment": 402,
+          "source_symbol": "ST/ADM/SER.B/1062",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1062&t=pdf"
+        },
+        {
+          "code": "UNMIK",
+          "name": "United Nations Interim Administration Mission in Kosovo",
+          "gross_assessment": 43,
+          "net_assessment": 39,
+          "source_symbol": "ST/ADM/SER.B/1059",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1059&t=pdf"
+        },
+        {
+          "code": "UNMISS",
+          "name": "United Nations Mission in South Sudan",
+          "gross_assessment": 1232,
+          "net_assessment": 1190,
+          "source_symbol": "ST/ADM/SER.B/1063",
+          "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1063&t=pdf"
+        },
+        {
+          "code": "UNSOS",
+          "name": "United Nations Support Office in Somalia",
+          "gross_assessment": 592,
+          "net_assessment": 579,
           "source_symbol": "ST/ADM/SER.B/1061",
           "source_url": "https://documents.un.org/api/symbol/access?l=en&s=ST%2FADM%2FSER.B%2F1061&t=pdf"
         }

@@ -23,6 +23,8 @@
       "country_sets_consistent": true,
       "rates_total_100_percent": true,
       "gross_rows_match_source_summary": true,
+      "row_rates_match_member_state": true,
+      "source_corrections": [],
       "mission_documents": 11,
       "source_rate_anomalies": [],
       "unitemized_in_source": []
@@ -60,12 +62,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -93,7 +95,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -203,7 +205,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -264,7 +266,7 @@
                 "gross": 648569,
                 "net": 616869
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1236122,
                 "net": 1175704
               },
@@ -284,7 +286,7 @@
                 "gross": 163067,
                 "net": 155097
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 3615,
                 "net": 3438
               },
@@ -396,7 +398,7 @@
                 "gross": 268044,
                 "net": 254943
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 65713,
                 "net": 62501
               },
@@ -836,7 +838,7 @@
                 "gross": 3595,
                 "net": 3419
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 8284,
                 "net": 7879
               },
@@ -1058,12 +1060,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -1098,7 +1100,7 @@
               "United Arab Emirates": 4,
               "Estonia": 4,
               "Greece": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Saint Kitts and Nevis": 4,
               "Slovakia": 4,
               "Barbados": 4,
@@ -1200,7 +1202,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -1262,7 +1264,7 @@
                 "gross": 47094,
                 "net": 55222
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 110416,
                 "net": 129473
               },
@@ -1282,7 +1284,7 @@
                 "gross": 13989,
                 "net": 16404
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 362,
                 "net": 424
               },
@@ -1422,7 +1424,7 @@
                 "gross": 5357,
                 "net": 6282
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 4203,
                 "net": 4928
               },
@@ -1830,7 +1832,7 @@
                 "gross": 721,
                 "net": 845
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 383,
                 "net": 449
               },
@@ -2056,12 +2058,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -2089,7 +2091,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -2199,7 +2201,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -2260,7 +2262,7 @@
                 "gross": 324284,
                 "net": 308429
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 618061,
                 "net": 587843
               },
@@ -2280,7 +2282,7 @@
                 "gross": 81533,
                 "net": 77547
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 1807,
                 "net": 1719
               },
@@ -2392,7 +2394,7 @@
                 "gross": 134022,
                 "net": 127469
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 32856,
                 "net": 31250
               },
@@ -2832,7 +2834,7 @@
                 "gross": 1798,
                 "net": 1710
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 4142,
                 "net": 3939
               },
@@ -3054,12 +3056,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -3087,7 +3089,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -3197,7 +3199,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -3258,7 +3260,7 @@
                 "gross": 972058,
                 "net": 924544
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1852666,
                 "net": 1762108
               },
@@ -3278,7 +3280,7 @@
                 "gross": 244600,
                 "net": 232644
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5421,
                 "net": 5156
               },
@@ -3390,7 +3392,7 @@
                 "gross": 402065,
                 "net": 382412
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 116491,
                 "net": 110797
               },
@@ -3830,7 +3832,7 @@
                 "gross": 5393,
                 "net": 5129
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 12425,
                 "net": 11818
               },
@@ -4077,12 +4079,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -4110,7 +4112,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -4220,7 +4222,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -4281,7 +4283,7 @@
                 "gross": 12118299,
                 "net": 11808495
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 23096528,
                 "net": 22506066
               },
@@ -4301,7 +4303,7 @@
                 "gross": 3046849,
                 "net": 2968957
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 67532,
                 "net": 65806
               },
@@ -4413,7 +4415,7 @@
                 "gross": 5008319,
                 "net": 4880282
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 1227825,
                 "net": 1196436
               },
@@ -4853,7 +4855,7 @@
                 "gross": 67167,
                 "net": 65450
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 154776,
                 "net": 150819
               },
@@ -5075,12 +5077,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -5115,7 +5117,7 @@
               "United Arab Emirates": 4,
               "Estonia": 4,
               "Greece": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Saint Kitts and Nevis": 4,
               "Slovakia": 4,
               "Barbados": 4,
@@ -5217,7 +5219,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -5279,7 +5281,7 @@
                 "gross": 695430,
                 "net": 730613
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1630496,
                 "net": 1712985
               },
@@ -5299,7 +5301,7 @@
                 "gross": 206580,
                 "net": 217031
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5347,
                 "net": 5618
               },
@@ -5439,7 +5441,7 @@
                 "gross": 79103,
                 "net": 83105
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 62065,
                 "net": 65205
               },
@@ -5847,7 +5849,7 @@
                 "gross": 10648,
                 "net": 11187
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 5659,
                 "net": 5945
               },
@@ -6073,12 +6075,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -6106,7 +6108,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -6216,7 +6218,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -6277,7 +6279,7 @@
                 "gross": 4039434,
                 "net": 3936165
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 7698846,
                 "net": 7502022
               },
@@ -6297,7 +6299,7 @@
                 "gross": 1015617,
                 "net": 989652
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 22511,
                 "net": 21935
               },
@@ -6409,7 +6411,7 @@
                 "gross": 1669440,
                 "net": 1626760
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 409275,
                 "net": 398812
               },
@@ -6849,7 +6851,7 @@
                 "gross": 22389,
                 "net": 21817
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 51592,
                 "net": 50273
               },
@@ -7071,12 +7073,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -7104,7 +7106,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -7214,7 +7216,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -7275,7 +7277,7 @@
                 "gross": 16144560,
                 "net": 15731821
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 30770267,
                 "net": 29983619
               },
@@ -7295,7 +7297,7 @@
                 "gross": 4062466,
                 "net": 3958609
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 90043,
                 "net": 87741
               },
@@ -7407,7 +7409,7 @@
                 "gross": 6677760,
                 "net": 6507042
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 1934755,
                 "net": 1885293
               },
@@ -7847,7 +7849,7 @@
                 "gross": 89556,
                 "net": 87266
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 206368,
                 "net": 201092
               },
@@ -8094,12 +8096,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -8127,7 +8129,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -8237,7 +8239,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -8298,7 +8300,7 @@
                 "gross": 11245406,
                 "net": 10827828
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 21432862,
                 "net": 20636993
               },
@@ -8318,7 +8320,7 @@
                 "gross": 2827382,
                 "net": 2722392
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 62668,
                 "net": 60341
               },
@@ -8430,7 +8432,7 @@
                 "gross": 4647565,
                 "net": 4474986
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 1139383,
                 "net": 1097075
               },
@@ -8870,7 +8872,7 @@
                 "gross": 62329,
                 "net": 60014
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 143627,
                 "net": 138294
               },
@@ -9092,12 +9094,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -9132,7 +9134,7 @@
               "United Arab Emirates": 4,
               "Estonia": 4,
               "Greece": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Saint Kitts and Nevis": 4,
               "Slovakia": 4,
               "Barbados": 4,
@@ -9234,7 +9236,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -9296,7 +9298,7 @@
                 "gross": 2221565,
                 "net": 2250894
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 5208654,
                 "net": 5277418
               },
@@ -9316,7 +9318,7 @@
                 "gross": 659923,
                 "net": 668635
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 17081,
                 "net": 17307
               },
@@ -9456,7 +9458,7 @@
                 "gross": 252695,
                 "net": 256031
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 198269,
                 "net": 200886
               },
@@ -9864,7 +9866,7 @@
                 "gross": 34017,
                 "net": 34466
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 18077,
                 "net": 18316
               },
@@ -10090,12 +10092,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -10123,7 +10125,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -10233,7 +10235,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -10294,7 +10296,7 @@
                 "gross": 715027,
                 "net": 688473
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1362785,
                 "net": 1312176
               },
@@ -10314,7 +10316,7 @@
                 "gross": 179776,
                 "net": 173100
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 3985,
                 "net": 3837
               },
@@ -10426,7 +10428,7 @@
                 "gross": 295510,
                 "net": 284536
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 72446,
                 "net": 69756
               },
@@ -10866,7 +10868,7 @@
                 "gross": 3963,
                 "net": 3816
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 9132,
                 "net": 8793
               },
@@ -11088,12 +11090,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -11121,7 +11123,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -11231,7 +11233,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -11292,7 +11294,7 @@
                 "gross": 11950679,
                 "net": 11506910
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 22777059,
                 "net": 21931270
               },
@@ -11312,7 +11314,7 @@
                 "gross": 3007158,
                 "net": 2895492
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 66652,
                 "net": 64177
               },
@@ -11424,7 +11426,7 @@
                 "gross": 4943075,
                 "net": 4759522
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 1432163,
                 "net": 1378982
               },
@@ -11864,7 +11866,7 @@
                 "gross": 66292,
                 "net": 63830
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 152760,
                 "net": 147087
               },
@@ -12111,12 +12113,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -12144,7 +12146,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -12254,7 +12256,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -12315,7 +12317,7 @@
                 "gross": 948408,
                 "net": 919036
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1807592,
                 "net": 1751611
               },
@@ -12335,7 +12337,7 @@
                 "gross": 238454,
                 "net": 231069
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5285,
                 "net": 5122
               },
@@ -12447,7 +12449,7 @@
                 "gross": 391964,
                 "net": 379825
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 96093,
                 "net": 93117
               },
@@ -12887,7 +12889,7 @@
                 "gross": 5257,
                 "net": 5094
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 12113,
                 "net": 11738
               },
@@ -13109,12 +13111,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -13149,7 +13151,7 @@
               "United Arab Emirates": 4,
               "Estonia": 4,
               "Greece": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Saint Kitts and Nevis": 4,
               "Slovakia": 4,
               "Barbados": 4,
@@ -13251,7 +13253,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -13313,7 +13315,7 @@
                 "gross": 104911,
                 "net": 104163
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 245972,
                 "net": 244219
               },
@@ -13333,7 +13335,7 @@
                 "gross": 31164,
                 "net": 30942
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 807,
                 "net": 801
               },
@@ -13473,7 +13475,7 @@
                 "gross": 11933,
                 "net": 11848
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 9363,
                 "net": 9296
               },
@@ -13881,7 +13883,7 @@
                 "gross": 1606,
                 "net": 1595
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 854,
                 "net": 848
               },
@@ -14107,12 +14109,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -14140,7 +14142,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -14250,7 +14252,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -14311,7 +14313,7 @@
                 "gross": 947635,
                 "net": 918284
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1806118,
                 "net": 1750178
               },
@@ -14331,7 +14333,7 @@
                 "gross": 238454,
                 "net": 231068
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5285,
                 "net": 5121
               },
@@ -14443,7 +14445,7 @@
                 "gross": 391964,
                 "net": 379823
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 113564,
                 "net": 110047
               },
@@ -14883,7 +14885,7 @@
                 "gross": 5257,
                 "net": 5094
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 12113,
                 "net": 11738
               },
@@ -15130,12 +15132,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -15163,7 +15165,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -15273,7 +15275,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -15334,7 +15336,7 @@
                 "gross": 453104,
                 "net": 413690
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 863580,
                 "net": 788461
               },
@@ -15354,7 +15356,7 @@
                 "gross": 113922,
                 "net": 104012
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 2525,
                 "net": 2305
               },
@@ -15466,7 +15468,7 @@
                 "gross": 187261,
                 "net": 170972
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 45909,
                 "net": 41915
               },
@@ -15906,7 +15908,7 @@
                 "gross": 2511,
                 "net": 2293
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 5787,
                 "net": 5284
               },
@@ -16128,12 +16130,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -16161,7 +16163,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -16271,7 +16273,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -16332,7 +16334,7 @@
                 "gross": 75456,
                 "net": 68893
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 143813,
                 "net": 131303
               },
@@ -16352,7 +16354,7 @@
                 "gross": 18987,
                 "net": 17335
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 421,
                 "net": 384
               },
@@ -16464,7 +16466,7 @@
                 "gross": 31210,
                 "net": 28495
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 9043,
                 "net": 8256
               },
@@ -16904,7 +16906,7 @@
                 "gross": 419,
                 "net": 382
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 965,
                 "net": 881
               },
@@ -17126,12 +17128,12 @@
               "China": 7,
               "France": 7,
               "Russian Federation": 7,
-              "United Kingdom": 7,
+              "United Kingdom of Great Britain and Northern Ireland": 7,
               "United States of America": 7,
               "Andorra": 7,
               "Australia": 7,
               "Austria": 7,
-              "Bahamas (The)": 7,
+              "Bahamas": 7,
               "Bahrain": 7,
               "Belgium": 7,
               "Canada": 7,
@@ -17166,7 +17168,7 @@
               "United Arab Emirates": 7,
               "Estonia": 7,
               "Greece": 7,
-              "Czech Republic": 7,
+              "Czechia": 7,
               "Saint Kitts and Nevis": 7,
               "Slovakia": 7,
               "Barbados": 7,
@@ -17268,7 +17270,7 @@
               "Uzbekistan": 9,
               "Vanuatu": 9,
               "Venezuela (Bolivarian Republic of)": 9,
-              "Vietnam": 9,
+              "Viet Nam": 9,
               "Zimbabwe": 9,
               "Afghanistan": 9,
               "Angola": 9,
@@ -17330,7 +17332,7 @@
                 "gross": 17294,
                 "net": 16535
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 40548,
                 "net": 38769
               },
@@ -17350,7 +17352,7 @@
                 "gross": 5137,
                 "net": 4912
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 133,
                 "net": 127
               },
@@ -17490,7 +17492,7 @@
                 "gross": 1967,
                 "net": 1881
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 1543,
                 "net": 1475
               },
@@ -17898,7 +17900,7 @@
                 "gross": 265,
                 "net": 253
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 141,
                 "net": 135
               },
@@ -18124,12 +18126,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -18157,7 +18159,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -18267,7 +18269,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -18328,7 +18330,7 @@
                 "gross": 377278,
                 "net": 344460
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 719063,
                 "net": 656515
               },
@@ -18348,7 +18350,7 @@
                 "gross": 94935,
                 "net": 86677
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 2104,
                 "net": 1921
               },
@@ -18460,7 +18462,7 @@
                 "gross": 156051,
                 "net": 142477
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 45213,
                 "net": 41280
               },
@@ -18900,7 +18902,7 @@
                 "gross": 2093,
                 "net": 1911
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 4823,
                 "net": 4403
               },
@@ -19147,12 +19149,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -19180,7 +19182,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -19290,7 +19292,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -19351,7 +19353,7 @@
                 "gross": 2511963,
                 "net": 2410481
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 4787604,
                 "net": 4594187
               },
@@ -19371,7 +19373,7 @@
                 "gross": 631571,
                 "net": 606056
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 13998,
                 "net": 13433
               },
@@ -19483,7 +19485,7 @@
                 "gross": 1038158,
                 "net": 996217
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 254512,
                 "net": 244230
               },
@@ -19923,7 +19925,7 @@
                 "gross": 13923,
                 "net": 13360
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 32083,
                 "net": 30787
               },
@@ -20145,12 +20147,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -20185,7 +20187,7 @@
               "United Arab Emirates": 4,
               "Estonia": 4,
               "Greece": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Saint Kitts and Nevis": 4,
               "Slovakia": 4,
               "Barbados": 4,
@@ -20287,7 +20289,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -20349,7 +20351,7 @@
                 "gross": 993618,
                 "net": 987835
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 2329623,
                 "net": 2316064
               },
@@ -20369,7 +20371,7 @@
                 "gross": 295157,
                 "net": 293439
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 7640,
                 "net": 7596
               },
@@ -20509,7 +20511,7 @@
                 "gross": 113021,
                 "net": 112363
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 88678,
                 "net": 88162
               },
@@ -20917,7 +20919,7 @@
                 "gross": 15214,
                 "net": 15126
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 8085,
                 "net": 8038
               },
@@ -21143,12 +21145,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -21176,7 +21178,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -21286,7 +21288,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -21347,7 +21349,7 @@
                 "gross": 5023927,
                 "net": 4820960
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 9575212,
                 "net": 9188373
               },
@@ -21367,7 +21369,7 @@
                 "gross": 1263143,
                 "net": 1212112
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 27997,
                 "net": 26866
               },
@@ -21479,7 +21481,7 @@
                 "gross": 2076317,
                 "net": 1992434
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 509024,
                 "net": 488459
               },
@@ -21919,7 +21921,7 @@
                 "gross": 27846,
                 "net": 26721
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 64166,
                 "net": 61574
               },
@@ -22141,12 +22143,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -22174,7 +22176,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -22284,7 +22286,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -22345,7 +22347,7 @@
                 "gross": 7529746,
                 "net": 7225544
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 14351107,
                 "net": 13771322
               },
@@ -22365,7 +22367,7 @@
                 "gross": 1894715,
                 "net": 1818168
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 41996,
                 "net": 40299
               },
@@ -22477,7 +22479,7 @@
                 "gross": 3114476,
                 "net": 2988651
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 902359,
                 "net": 865904
               },
@@ -22917,7 +22919,7 @@
                 "gross": 41769,
                 "net": 40081
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 96249,
                 "net": 92360
               },
@@ -23164,12 +23166,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -23197,7 +23199,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -23307,7 +23309,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -23368,7 +23370,7 @@
                 "gross": 3190459,
                 "net": 3113887
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 6080765,
                 "net": 5934826
               },
@@ -23388,7 +23390,7 @@
                 "gross": 802163,
                 "net": 782911
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 17780,
                 "net": 17353
               },
@@ -23500,7 +23502,7 @@
                 "gross": 1318571,
                 "net": 1286925
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 323257,
                 "net": 315499
               },
@@ -23940,7 +23942,7 @@
                 "gross": 17683,
                 "net": 17259
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 40749,
                 "net": 39771
               },
@@ -24162,12 +24164,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -24202,7 +24204,7 @@
               "United Arab Emirates": 4,
               "Estonia": 4,
               "Greece": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Saint Kitts and Nevis": 4,
               "Slovakia": 4,
               "Barbados": 4,
@@ -24304,7 +24306,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -24366,7 +24368,7 @@
                 "gross": 286843,
                 "net": 301349
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 672529,
                 "net": 706539
               },
@@ -24386,7 +24388,7 @@
                 "gross": 85208,
                 "net": 89517
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 2205,
                 "net": 2317
               },
@@ -24526,7 +24528,7 @@
                 "gross": 32628,
                 "net": 34278
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 25600,
                 "net": 26895
               },
@@ -24934,7 +24936,7 @@
                 "gross": 4392,
                 "net": 4614
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 2334,
                 "net": 2452
               },
@@ -25160,12 +25162,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -25193,7 +25195,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -25303,7 +25305,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -25364,7 +25366,7 @@
                 "gross": 1063487,
                 "net": 1037967
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 2026923,
                 "net": 1978283
               },
@@ -25384,7 +25386,7 @@
                 "gross": 267388,
                 "net": 260971
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5926,
                 "net": 5784
               },
@@ -25496,7 +25498,7 @@
                 "gross": 439524,
                 "net": 428977
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 107752,
                 "net": 105167
               },
@@ -25936,7 +25938,7 @@
                 "gross": 5894,
                 "net": 5753
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 13583,
                 "net": 13257
               },
@@ -26158,12 +26160,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -26191,7 +26193,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -26301,7 +26303,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -26362,7 +26364,7 @@
                 "gross": 4250477,
                 "net": 4148466
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 8101077,
                 "net": 7906651
               },
@@ -26382,7 +26384,7 @@
                 "gross": 1069550,
                 "net": 1043881
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 23706,
                 "net": 23137
               },
@@ -26494,7 +26496,7 @@
                 "gross": 1758095,
                 "net": 1715901
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 509375,
                 "net": 497150
               },
@@ -26934,7 +26936,7 @@
                 "gross": 23578,
                 "net": 23012
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 54332,
                 "net": 53028
               },
@@ -27181,12 +27183,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -27214,7 +27216,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -27324,7 +27326,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -27385,7 +27387,7 @@
                 "gross": 626747,
                 "net": 560759
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1194531,
                 "net": 1068762
               },
@@ -27405,7 +27407,7 @@
                 "gross": 157580,
                 "net": 140989
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 3493,
                 "net": 3125
               },
@@ -27517,7 +27519,7 @@
                 "gross": 259026,
                 "net": 231754
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 63502,
                 "net": 56816
               },
@@ -27957,7 +27959,7 @@
                 "gross": 3474,
                 "net": 3108
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 8005,
                 "net": 7162
               },
@@ -28179,12 +28181,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -28212,7 +28214,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -28322,7 +28324,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -28383,7 +28385,7 @@
                 "gross": 626236,
                 "net": 560301
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1193557,
                 "net": 1067891
               },
@@ -28403,7 +28405,7 @@
                 "gross": 157580,
                 "net": 140989
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 3493,
                 "net": 3125
               },
@@ -28515,7 +28517,7 @@
                 "gross": 259026,
                 "net": 231754
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 75048,
                 "net": 67147
               },
@@ -28955,7 +28957,7 @@
                 "gross": 3474,
                 "net": 3108
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 8005,
                 "net": 7162
               },
@@ -29177,12 +29179,12 @@
               "China": 7,
               "France": 7,
               "Russian Federation": 7,
-              "United Kingdom": 7,
+              "United Kingdom of Great Britain and Northern Ireland": 7,
               "United States of America": 7,
               "Andorra": 7,
               "Australia": 7,
               "Austria": 7,
-              "Bahamas (The)": 7,
+              "Bahamas": 7,
               "Bahrain": 7,
               "Belgium": 7,
               "Canada": 7,
@@ -29217,7 +29219,7 @@
               "United Arab Emirates": 7,
               "Estonia": 7,
               "Greece": 7,
-              "Czech Republic": 7,
+              "Czechia": 7,
               "Saint Kitts and Nevis": 7,
               "Slovakia": 7,
               "Barbados": 7,
@@ -29319,7 +29321,7 @@
               "Uzbekistan": 9,
               "Vanuatu": 9,
               "Venezuela (Bolivarian Republic of)": 9,
-              "Vietnam": 9,
+              "Viet Nam": 9,
               "Zimbabwe": 9,
               "Afghanistan": 9,
               "Angola": 9,
@@ -29364,7 +29366,7 @@
                 "gross": 9127,
                 "net": 12149
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 21399,
                 "net": 28484
               },
@@ -29384,7 +29386,7 @@
                 "gross": 2711,
                 "net": 3609
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 70,
                 "net": 93
               },
@@ -29524,7 +29526,7 @@
                 "gross": 1038,
                 "net": 1382
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 815,
                 "net": 1085
               },
@@ -29932,7 +29934,7 @@
                 "gross": 140,
                 "net": 186
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 74,
                 "net": 99
               },
@@ -30110,12 +30112,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -30143,7 +30145,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -30253,7 +30255,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -30314,7 +30316,7 @@
                 "gross": 16325992,
                 "net": 15757348
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 31116061,
                 "net": 30032271
               },
@@ -30334,7 +30336,7 @@
                 "gross": 4104770,
                 "net": 3961799
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 90980,
                 "net": 87811
               },
@@ -30446,7 +30448,7 @@
                 "gross": 6747298,
                 "net": 6512286
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 1654148,
                 "net": 1596533
               },
@@ -30886,7 +30888,7 @@
                 "gross": 90489,
                 "net": 87337
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 208517,
                 "net": 201254
               },
@@ -31108,12 +31110,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -31141,7 +31143,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -31251,7 +31253,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -31312,7 +31314,7 @@
                 "gross": 10875113,
                 "net": 10496330
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 20727116,
                 "net": 20005185
               },
@@ -31332,7 +31334,7 @@
                 "gross": 2736512,
                 "net": 2641199
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 60653,
                 "net": 58540
               },
@@ -31444,7 +31446,7 @@
                 "gross": 4498196,
                 "net": 4341523
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 1303266,
                 "net": 1257873
               },
@@ -31884,7 +31886,7 @@
                 "gross": 60326,
                 "net": 58225
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 139011,
                 "net": 134169
               },
@@ -32106,12 +32108,12 @@
               "China": 7,
               "France": 7,
               "Russian Federation": 7,
-              "United Kingdom": 7,
+              "United Kingdom of Great Britain and Northern Ireland": 7,
               "United States of America": 7,
               "Andorra": 7,
               "Australia": 7,
               "Austria": 7,
-              "Bahamas (The)": 7,
+              "Bahamas": 7,
               "Bahrain": 7,
               "Belgium": 7,
               "Canada": 7,
@@ -32146,7 +32148,7 @@
               "United Arab Emirates": 7,
               "Estonia": 7,
               "Greece": 7,
-              "Czech Republic": 7,
+              "Czechia": 7,
               "Saint Kitts and Nevis": 7,
               "Slovakia": 7,
               "Barbados": 7,
@@ -32248,7 +32250,7 @@
               "Uzbekistan": 9,
               "Vanuatu": 9,
               "Venezuela (Bolivarian Republic of)": 9,
-              "Vietnam": 9,
+              "Viet Nam": 9,
               "Zimbabwe": 9,
               "Afghanistan": 9,
               "Angola": 9,
@@ -32310,7 +32312,7 @@
                 "gross": 460035,
                 "net": 487190
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1078593,
                 "net": 1142260
               },
@@ -32330,7 +32332,7 @@
                 "gross": 136655,
                 "net": 144721
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 3537,
                 "net": 3746
               },
@@ -32470,7 +32472,7 @@
                 "gross": 52327,
                 "net": 55416
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 41057,
                 "net": 43480
               },
@@ -32878,7 +32880,7 @@
                 "gross": 7044,
                 "net": 7460
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 3743,
                 "net": 3964
               },
@@ -33104,12 +33106,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -33137,7 +33139,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -33247,7 +33249,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -33308,7 +33310,7 @@
                 "gross": 5437558,
                 "net": 5248166
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 10363560,
                 "net": 10002594
               },
@@ -33328,7 +33330,7 @@
                 "gross": 1368256,
                 "net": 1320600
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 30327,
                 "net": 29271
               },
@@ -33440,7 +33442,7 @@
                 "gross": 2249099,
                 "net": 2170762
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 651633,
                 "net": 628937
               },
@@ -33880,7 +33882,7 @@
                 "gross": 30163,
                 "net": 29112
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 69506,
                 "net": 67085
               },
@@ -34127,12 +34129,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -34160,7 +34162,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -34270,7 +34272,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -34331,7 +34333,7 @@
                 "gross": 2251850,
                 "net": 2236971
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 4291850,
                 "net": 4263492
               },
@@ -34351,7 +34353,7 @@
                 "gross": 566173,
                 "net": 562432
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 12549,
                 "net": 12466
               },
@@ -34463,7 +34465,7 @@
                 "gross": 930657,
                 "net": 924508
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 228157,
                 "net": 226650
               },
@@ -34903,7 +34905,7 @@
                 "gross": 12481,
                 "net": 12399
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 28761,
                 "net": 28571
               },
@@ -35125,12 +35127,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -35158,7 +35160,7 @@
               "Spain": 4,
               "Sweden": 4,
               "Switzerland": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Estonia": 4,
               "Brunei Darussalam": 4,
               "Kuwait": 4,
@@ -35268,7 +35270,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -35329,7 +35331,7 @@
                 "gross": 4500028,
                 "net": 4470292
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 8576701,
                 "net": 8520026
               },
@@ -35349,7 +35351,7 @@
                 "gross": 1132345,
                 "net": 1124862
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 25098,
                 "net": 24932
               },
@@ -35461,7 +35463,7 @@
                 "gross": 1861315,
                 "net": 1849015
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 539281,
                 "net": 535717
               },
@@ -35901,7 +35903,7 @@
                 "gross": 24962,
                 "net": 24797
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 57522,
                 "net": 57142
               },
@@ -36143,12 +36145,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -36176,7 +36178,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -36286,7 +36288,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -36347,7 +36349,7 @@
                 "gross": 7164586,
                 "net": 6983881
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 13655139,
                 "net": 13310730
               },
@@ -36367,7 +36369,7 @@
                 "gross": 1801360,
                 "net": 1755926
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 39926,
                 "net": 38919
               },
@@ -36479,7 +36481,7 @@
                 "gross": 2961021,
                 "net": 2886338
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 725915,
                 "net": 707606
               },
@@ -36919,7 +36921,7 @@
                 "gross": 39710,
                 "net": 38708
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 91507,
                 "net": 89199
               },
@@ -37141,12 +37143,12 @@
               "China": 4,
               "France": 4,
               "Russian Federation": 4,
-              "United Kingdom": 4,
+              "United Kingdom of Great Britain and Northern Ireland": 4,
               "United States of America": 4,
               "Andorra": 4,
               "Australia": 4,
               "Austria": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Belgium": 4,
               "Canada": 4,
@@ -37181,7 +37183,7 @@
               "United Arab Emirates": 4,
               "Estonia": 4,
               "Greece": 4,
-              "Czech Republic": 4,
+              "Czechia": 4,
               "Saint Kitts and Nevis": 4,
               "Slovakia": 4,
               "Barbados": 4,
@@ -37283,7 +37285,7 @@
               "Uzbekistan": 6,
               "Vanuatu": 6,
               "Venezuela (Bolivarian Republic of)": 6,
-              "Vietnam": 6,
+              "Viet Nam": 6,
               "Zimbabwe": 6,
               "Afghanistan": 6,
               "Angola": 6,
@@ -37345,7 +37347,7 @@
                 "gross": 691969,
                 "net": 712937
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 1622383,
                 "net": 1671543
               },
@@ -37365,7 +37367,7 @@
                 "gross": 205552,
                 "net": 211780
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5320,
                 "net": 5481
               },
@@ -37505,7 +37507,7 @@
                 "gross": 78709,
                 "net": 81094
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 61756,
                 "net": 63627
               },
@@ -37913,7 +37915,7 @@
                 "gross": 10595,
                 "net": 10916
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 5631,
                 "net": 5802
               },
@@ -38139,12 +38141,12 @@
               "China": 1,
               "France": 1,
               "Russian Federation": 1,
-              "United Kingdom": 1,
+              "United Kingdom of Great Britain and Northern Ireland": 1,
               "United States of America": 1,
               "Andorra": 1,
               "Australia": 1,
               "Austria": 1,
-              "Bahamas (The)": 1,
+              "Bahamas": 1,
               "Bahrain": 1,
               "Belgium": 1,
               "Canada": 1,
@@ -38172,7 +38174,7 @@
               "Spain": 1,
               "Sweden": 1,
               "Switzerland": 1,
-              "Czech Republic": 1,
+              "Czechia": 1,
               "Estonia": 1,
               "Brunei Darussalam": 1,
               "Kuwait": 1,
@@ -38282,7 +38284,7 @@
               "Uzbekistan": 3,
               "Vanuatu": 3,
               "Venezuela (Bolivarian Republic of)": 3,
-              "Vietnam": 3,
+              "Viet Nam": 3,
               "Zimbabwe": 3,
               "Afghanistan": 3,
               "Angola": 3,
@@ -38343,7 +38345,7 @@
                 "gross": 7158741,
                 "net": 6978191
               },
-              "United Kingdom": {
+              "United Kingdom of Great Britain and Northern Ireland": {
                 "gross": 13644001,
                 "net": 13299887
               },
@@ -38363,7 +38365,7 @@
                 "gross": 1801359,
                 "net": 1755927
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 39926,
                 "net": 38919
               },
@@ -38475,7 +38477,7 @@
                 "gross": 2961020,
                 "net": 2886340
               },
-              "Czech Republic": {
+              "Czechia": {
                 "gross": 857899,
                 "net": 836262
               },
@@ -38915,7 +38917,7 @@
                 "gross": 39710,
                 "net": 38708
               },
-              "Vietnam": {
+              "Viet Nam": {
                 "gross": 91507,
                 "net": 89199
               },
@@ -39686,7 +39688,7 @@
       ]
     },
     {
-      "name": "United Kingdom",
+      "name": "United Kingdom of Great Britain and Northern Ireland",
       "gross_assessment": 252909953,
       "net_assessment": 244152595,
       "tax_equalization_adjustment": -8757358,
@@ -42860,7 +42862,7 @@
       ]
     },
     {
-      "name": "Czech Republic",
+      "name": "Czechia",
       "gross_assessment": 14952508,
       "net_assessment": 14450428,
       "tax_equalization_adjustment": -502080,
@@ -47000,7 +47002,7 @@
       ]
     },
     {
-      "name": "Vietnam",
+      "name": "Viet Nam",
       "gross_assessment": 1737429,
       "net_assessment": 1679710,
       "tax_equalization_adjustment": -57719,
@@ -49346,7 +49348,7 @@
       ]
     },
     {
-      "name": "Bahamas (The)",
+      "name": "Bahamas",
       "gross_assessment": 735200,
       "net_assessment": 709473,
       "tax_equalization_adjustment": -25727,
