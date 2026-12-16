@@ -90,6 +90,7 @@ view of PPB 2027 remains out of scope. Peacekeeping exports expenditure,
 appropriation (labelled approved) and proposed views separately.
 """
 import copy
+from collections import defaultdict
 import csv
 import hashlib
 import itertools
@@ -1593,6 +1594,39 @@ def prune_unpriced_nodes(payload: dict) -> None:
 # Peacekeeping (PKO)
 # --------------------------------------------------------------------------
 
+# One label per cost item across missions and years. The reports print some
+# items with a different number, spelling or wording; the source row label
+# stays as printed in each node's citation (source.rowLabel).
+PKO_ITEM_LABELS = {
+    "National Professional Officers": "National Professional Officer",
+    "National Professional staff": "National Professional Officer",
+    "National General Service": "National General Service staff",
+    "Other supplies, services, and equipment": "Other supplies, services and equipment",
+}
+
+
+def pko_item_label(row_label: str) -> str:
+    return PKO_ITEM_LABELS.get(row_label, row_label)
+
+
+def check_pko_item_labels(payloads: dict[str, dict]) -> None:
+    """Fail when two item labels differ only in case, punctuation or a final s.
+
+    A new variant goes in PKO_ITEM_LABELS.
+    """
+    def key(label: str) -> str:
+        words = re.sub(r"[^a-z ]", "", label.lower()).split()
+        return " ".join(word.removesuffix("s") for word in words)
+
+    labels: dict[str, set[str]] = defaultdict(set)
+    for payload in payloads.values():
+        for node in payload["nodes"]:
+            if node["tier"] == "item":
+                labels[key(node["label"])].add(node["label"])
+    variants = sorted(sorted(group) for group in labels.values() if len(group) > 1)
+    if variants:
+        raise ValueError(f"Peacekeeping item label variants; add them to PKO_ITEM_LABELS: {variants}")
+
 def build_pko(cycle: dict, view: dict) -> dict:
     obs = {o["observationId"]: o for o in cycle["observations"]}
     view_nodes = view["nodes"]
@@ -1615,7 +1649,7 @@ def build_pko(cycle: dict, view: dict) -> dict:
         elif n["nodeId"].startswith("pko-node-class"):
             new_id = f"{o['mission']}~{o['costClass']}"
         else:
-            new_id = f"{o['mission']}~{o['costClass']}~{slug(o['rowLabel'])}"
+            new_id = f"{o['mission']}~{o['costClass']}~{slug(pko_item_label(o['rowLabel']))}"
         candidate, i = new_id, 2
         while candidate in used:
             candidate, i = f"{new_id}-{i}", i + 1
@@ -1633,7 +1667,7 @@ def build_pko(cycle: dict, view: dict) -> dict:
         elif kind == "class":
             label, code = COST_CLASS_LABELS.get(o["costClass"], o["costClass"]), o["costClass"]
         else:
-            label, code = o["rowLabel"], None
+            label, code = pko_item_label(o["rowLabel"]), None
 
         node = {
             "id": ids[n["nodeId"]],
@@ -2016,6 +2050,7 @@ def export(*, pdf_page_index: bool = True) -> None:
             attach_supplement(pko_payloads[key], view, supplement["documents"])
 
     assert set(pko_payloads) == set(supplement["views"]), "Missing peacekeeping reconciliation controls"
+    check_pko_item_labels(pko_payloads)
     for key, payload in pko_payloads.items():
         name = f"budget-pko-{key}"
         check_tree(payload, name)

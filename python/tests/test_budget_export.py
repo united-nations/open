@@ -350,5 +350,46 @@ class OmittedIsTrueTest(unittest.TestCase):
             EXPORTER.reconcile_omissions([item], [{"id": "x", "parentId": "s8", "label": "Court A"}], 2027)
 
 
+
+class PeacekeepingItemLabelTest(unittest.TestCase):
+    """PKO-09: one label per cost item across missions and years."""
+
+    def test_printed_variants_map_to_one_label(self):
+        for printed in ("National Professional Officers", "National Professional staff"):
+            self.assertEqual(EXPORTER.pko_item_label(printed), "National Professional Officer")
+        self.assertEqual(
+            EXPORTER.pko_item_label("National General Service"), "National General Service staff"
+        )
+        self.assertEqual(
+            EXPORTER.pko_item_label("Other supplies, services, and equipment"),
+            "Other supplies, services and equipment",
+        )
+        self.assertEqual(EXPORTER.pko_item_label("Air operations"), "Air operations")
+
+    def test_unmapped_variant_fails(self):
+        payload = {"nodes": [
+            {"tier": "item", "label": "Military observers"},
+            {"tier": "item", "label": "Military observer"},
+        ]}
+        with self.assertRaises(ValueError):
+            EXPORTER.check_pko_item_labels({"x": payload})
+
+    def test_published_files_have_one_label_per_item(self):
+        import json
+        payloads = {
+            path.name: json.loads(path.read_text())
+            for path in (ROOT / "public" / "data").glob("budget-pko-*.json")
+        }
+        self.assertTrue(payloads)
+        EXPORTER.check_pko_item_labels(payloads)
+        labels = {
+            node["label"]
+            for payload in payloads.values()
+            for node in payload["nodes"]
+            if node["tier"] == "item"
+        }
+        self.assertFalse(labels & set(EXPORTER.PKO_ITEM_LABELS))
+
+
 if __name__ == "__main__":
     unittest.main()
