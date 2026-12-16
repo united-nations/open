@@ -120,7 +120,10 @@ test("schedule grouping preserves every signed fund and its original sidebar ide
       data.meta.sourceGroups.find((group) => group.id === "volume_i").amount,
     );
     assert.ok(funds.some((fund) => fund.amount <= 0));
-    assert.ok(funds.some((fund) => fund.id.includes("UNMAPPED")));
+    // Unmapped funds remain in some years only (2021-2023 have none since
+    // SWE and ANC are mapped); every year keeps its funds either way.
+    if (year === 2024)
+      assert.ok(funds.some((fund) => fund.id.includes("UNMAPPED")));
     assert.equal(
       funds.find((fund) => fund.code === "SIM").scheduleGroup.code,
       year < 2020 ? "4" : "2",

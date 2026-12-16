@@ -9,7 +9,7 @@
     "ppb_entity_dimension": "data/references/programme-budget-data-ppb-entities"
   },
   "input_checks": {
-    "named_rows": 798,
+    "named_rows": 795,
     "distinct_labels": 175,
     "distinct_entities": 81,
     "entity_ambiguous_labels": 0,
@@ -32,6 +32,12 @@
         "audited_entity_code": "UNOG",
         "section_ids": "1 | 29E",
         "years": "2019 | 2020 | 2021 | 2022 | 2023"
+      },
+      {
+        "old_open_fund_name": "Trust Fund for UNON Extrabudgetary",
+        "audited_entity_code": "UNON",
+        "section_ids": "29D | 29G",
+        "years": "2019 | 2020 | 2021 | 2022"
       }
     ]
   },
@@ -44,9 +50,9 @@
     "high_confidence": 153,
     "medium_confidence": 1,
     "unresolved_funds": 5,
-    "distinct_audited_entities": 77,
-    "ppb_entity_id_funds": 110,
-    "ppb_entity_id_share": 0.7142857142857143
+    "distinct_audited_entities": 78,
+    "ppb_entity_id_funds": 0,
+    "ppb_entity_id_share": 0.0
   },
   "non_high_confidence_mappings": [
     {
@@ -58,61 +64,54 @@
   ],
   "expense_fingerprint_diagnostic": {
     "purpose": "Independent diagnostic only; expense equality is not a join rule.",
-    "comparable_mapped_funds": 151,
-    "within_one_percent": 102,
+    "comparable_mapped_funds": 149,
+    "within_one_percent": 106,
     "within_five_percent": 131,
-    "weighted_absolute_difference_share": 0.02428313074287936,
+    "weighted_absolute_difference_share": 0.0016999616395554893,
     "largest_absolute_differences": [
-      {
-        "fund_code": "DDN",
-        "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
-        "audited_entity_code": "OCHA",
-        "expense_absolute_difference_usd": 284703068.0,
-        "expense_schedule_absolute_usd": 5887752626.0,
-        "expense_relative_absolute_difference": 0.04835513413772965
-      },
-      {
-        "fund_code": "CER",
-        "fund_name": "Central Emergency Response Fund",
-        "audited_entity_code": "OCHA",
-        "expense_absolute_difference_usd": 38079707.0,
-        "expense_schedule_absolute_usd": 3465776181.0,
-        "expense_relative_absolute_difference": 0.010987353196308438
-      },
       {
         "fund_code": "DSA",
         "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
         "audited_entity_code": "DCO",
-        "expense_absolute_difference_usd": 5628959.0,
+        "expense_absolute_difference_usd": 4225037.0,
         "expense_schedule_absolute_usd": 984781181.0,
-        "expense_relative_absolute_difference": 0.0057159489931398275
+        "expense_relative_absolute_difference": 0.004290330767399179
+      },
+      {
+        "fund_code": "SIM",
+        "fund_name": "Trust Fund in Support of the International Impartial and Independent Mechanism",
+        "audited_entity_code": "IIIM",
+        "expense_absolute_difference_usd": 2906048.0,
+        "expense_schedule_absolute_usd": 31601349.0,
+        "expense_relative_absolute_difference": 0.09195961855932162
+      },
+      {
+        "fund_code": "UDF",
+        "fund_name": "United Nations Democracy Trust Fund",
+        "audited_entity_code": "UNOP",
+        "expense_absolute_difference_usd": 2421414.0,
+        "expense_schedule_absolute_usd": 48568289.0,
+        "expense_relative_absolute_difference": 0.049855863771523845
       },
       {
         "fund_code": "MNA",
         "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
         "audited_entity_code": "UNMAS",
-        "expense_absolute_difference_usd": 3016217.0,
+        "expense_absolute_difference_usd": 1911773.0,
         "expense_schedule_absolute_usd": 347292911.0,
-        "expense_relative_absolute_difference": 0.008684936848595795
+        "expense_relative_absolute_difference": 0.005504785555499001
       },
       {
         "fund_code": "DXA",
         "fund_name": "Trust Fund for Disaster Reduction",
         "audited_entity_code": "UNDRR",
-        "expense_absolute_difference_usd": 3015217.0,
+        "expense_absolute_difference_usd": 1531313.0,
         "expense_schedule_absolute_usd": 210340324.0,
-        "expense_relative_absolute_difference": 0.014334945114946195
+        "expense_relative_absolute_difference": 0.007280168494938707
       }
     ]
   },
   "unresolved": [
-    {
-      "fund_code": "ANC",
-      "fund_name": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
-      "candidate_entity_code": "UNAMA",
-      "confidence": "medium",
-      "mapping_reason": "The schedule title names UNAMA and the expense pattern is close but the only old-open UNAMA fund has a materially different title; an authoritative fund-code bridge is needed."
-    },
     {
       "fund_code": "DVA",
       "fund_name": "Trust Fund for Development Planning and Projections",
@@ -135,11 +134,18 @@
       "mapping_reason": "The Rwanda Tribunal title suggests the residual mechanism but the fund is dormant in the overlap and has no named row in the old extract."
     },
     {
-      "fund_code": "SWE",
-      "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-      "candidate_entity_code": null,
-      "confidence": "none",
-      "mapping_reason": "The five-year expense pattern points to the SWEO row while the schedule title says Joint Inspection Unit; the conflicting institutional labels require authoritative review."
+      "fund_code": "MWF",
+      "fund_name": "Trust Fund for the Memorial Wall for Fallen UN Peacekeepers",
+      "candidate_entity_code": "DPO",
+      "confidence": "low",
+      "mapping_reason": "The memorial for fallen peacekeepers suggests DPO but the fund has no old-open row or useful overlapping expense fingerprint."
+    },
+    {
+      "fund_code": "YEA",
+      "fund_name": "Trust Fund in Support of Office of the Special Envoy of the Secretary General to Yemen (OSESGY)",
+      "candidate_entity_code": "OSESG-Yemen",
+      "confidence": "low",
+      "mapping_reason": "The title explicitly names the Yemen Special Envoy but that entity and fund are absent from the old extract and from the PPB entity dimension."
     }
   ],
   "value_coverage": [
@@ -147,51 +153,51 @@
       "calendar_year": 2017,
       "measure": "expenses",
       "total_usd": 1830924497,
-      "mapped_usd": 1830373359,
-      "unmapped_usd": 551138,
+      "mapped_usd": 1830917584,
+      "unmapped_usd": 6913,
       "absolute_total_usd": 1830978637,
-      "absolute_mapped_usd": 1830427007,
-      "mapped_absolute_share": 0.9996987239562206
+      "absolute_mapped_usd": 1830971232,
+      "mapped_absolute_share": 0.9999959557146925
     },
     {
       "calendar_year": 2017,
       "measure": "voluntary_contributions",
       "total_usd": 2070576592,
-      "mapped_usd": 2070668662,
-      "unmapped_usd": -92070,
+      "mapped_usd": 2070707296,
+      "unmapped_usd": -130704,
       "absolute_total_usd": 2078853958,
-      "absolute_mapped_usd": 2078684620,
-      "mapped_absolute_share": 0.9999185426184709
+      "absolute_mapped_usd": 2078723254,
+      "mapped_absolute_share": 0.9999371268965301
     },
     {
       "calendar_year": 2018,
       "measure": "expenses",
       "total_usd": 2132994935,
-      "mapped_usd": 2132857623,
-      "unmapped_usd": 137312,
+      "mapped_usd": 2132994935,
+      "unmapped_usd": 0,
       "absolute_total_usd": 2133667801,
-      "absolute_mapped_usd": 2133530489,
-      "mapped_absolute_share": 0.9999356450896735
+      "absolute_mapped_usd": 2133667801,
+      "mapped_absolute_share": 1.0
     },
     {
       "calendar_year": 2018,
       "measure": "voluntary_contributions",
       "total_usd": 2784614949,
-      "mapped_usd": 2784594949,
-      "unmapped_usd": 20000,
+      "mapped_usd": 2784614949,
+      "unmapped_usd": 0,
       "absolute_total_usd": 2790860185,
-      "absolute_mapped_usd": 2790840185,
-      "mapped_absolute_share": 0.9999928337506452
+      "absolute_mapped_usd": 2790860185,
+      "mapped_absolute_share": 1.0
     },
     {
       "calendar_year": 2019,
       "measure": "expenses",
       "total_usd": 2382567766,
-      "mapped_usd": 2382554626,
-      "unmapped_usd": 13140,
+      "mapped_usd": 2382567762,
+      "unmapped_usd": 4,
       "absolute_total_usd": 2384809004,
-      "absolute_mapped_usd": 2384795864,
-      "mapped_absolute_share": 0.9999944901247949
+      "absolute_mapped_usd": 2384809000,
+      "mapped_absolute_share": 0.9999999983227168
     },
     {
       "calendar_year": 2019,
@@ -207,11 +213,11 @@
       "calendar_year": 2020,
       "measure": "expenses",
       "total_usd": 2807473452,
-      "mapped_usd": 2807454505,
-      "unmapped_usd": 18947,
+      "mapped_usd": 2807473452,
+      "unmapped_usd": 0,
       "absolute_total_usd": 2807577806,
-      "absolute_mapped_usd": 2807558859,
-      "mapped_absolute_share": 0.9999932514782103
+      "absolute_mapped_usd": 2807577806,
+      "mapped_absolute_share": 1.0
     },
     {
       "calendar_year": 2020,
@@ -227,31 +233,31 @@
       "calendar_year": 2021,
       "measure": "expenses",
       "total_usd": 2593761971,
-      "mapped_usd": 2593761416,
-      "unmapped_usd": 555,
+      "mapped_usd": 2593761971,
+      "unmapped_usd": 0,
       "absolute_total_usd": 2593885723,
-      "absolute_mapped_usd": 2593885168,
-      "mapped_absolute_share": 0.9999997860352925
+      "absolute_mapped_usd": 2593885723,
+      "mapped_absolute_share": 1.0
     },
     {
       "calendar_year": 2021,
       "measure": "voluntary_contributions",
       "total_usd": 2902709570,
-      "mapped_usd": 2902711453,
-      "unmapped_usd": -1883,
+      "mapped_usd": 2902709570,
+      "unmapped_usd": 0,
       "absolute_total_usd": 2905240884,
-      "absolute_mapped_usd": 2905239001,
-      "mapped_absolute_share": 0.9999993518609729
+      "absolute_mapped_usd": 2905240884,
+      "mapped_absolute_share": 1.0
     },
     {
       "calendar_year": 2022,
       "measure": "expenses",
       "total_usd": 3330854614,
-      "mapped_usd": 3330853394,
-      "unmapped_usd": 1220,
+      "mapped_usd": 3330854614,
+      "unmapped_usd": 0,
       "absolute_total_usd": 3360104580,
-      "absolute_mapped_usd": 3360103360,
-      "mapped_absolute_share": 0.9999996369160629
+      "absolute_mapped_usd": 3360104580,
+      "mapped_absolute_share": 1.0
     },
     {
       "calendar_year": 2022,
@@ -267,11 +273,11 @@
       "calendar_year": 2023,
       "measure": "expenses",
       "total_usd": 3381396352,
-      "mapped_usd": 3381285237,
-      "unmapped_usd": 111115,
+      "mapped_usd": 3381396352,
+      "unmapped_usd": 0,
       "absolute_total_usd": 3381734536,
-      "absolute_mapped_usd": 3381623421,
-      "mapped_absolute_share": 0.9999671426012843
+      "absolute_mapped_usd": 3381734536,
+      "mapped_absolute_share": 1.0
     },
     {
       "calendar_year": 2023,
@@ -287,41 +293,41 @@
       "calendar_year": 2024,
       "measure": "expenses",
       "total_usd": 3198967527,
-      "mapped_usd": 3198959003,
-      "unmapped_usd": 8524,
+      "mapped_usd": 3198959382,
+      "unmapped_usd": 8145,
       "absolute_total_usd": 3201815333,
-      "absolute_mapped_usd": 3201806293,
-      "mapped_absolute_share": 0.9999971766016901
+      "absolute_mapped_usd": 3201807188,
+      "mapped_absolute_share": 0.9999974561306156
     },
     {
       "calendar_year": 2024,
       "measure": "voluntary_contributions",
       "total_usd": 2999202065,
-      "mapped_usd": 2997240106,
-      "unmapped_usd": 1961959,
+      "mapped_usd": 2997784390,
+      "unmapped_usd": 1417675,
       "absolute_total_usd": 3047520529,
-      "absolute_mapped_usd": 3045558570,
-      "mapped_absolute_share": 0.9993562113917428
+      "absolute_mapped_usd": 3046102854,
+      "mapped_absolute_share": 0.9995348103527082
     },
     {
       "calendar_year": 2025,
       "measure": "expenses",
       "total_usd": 2907674519,
-      "mapped_usd": 2906225200,
-      "unmapped_usd": 1449319,
+      "mapped_usd": 2906184262,
+      "unmapped_usd": 1490257,
       "absolute_total_usd": 2909141297,
-      "absolute_mapped_usd": 2907691978,
-      "mapped_absolute_share": 0.9995018052229039
+      "absolute_mapped_usd": 2907651040,
+      "mapped_absolute_share": 0.9994877330291462
     },
     {
       "calendar_year": 2025,
       "measure": "voluntary_contributions",
       "total_usd": 2430595967,
-      "mapped_usd": 2429095967,
-      "unmapped_usd": 1500000,
+      "mapped_usd": 2429153498,
+      "unmapped_usd": 1442469,
       "absolute_total_usd": 2441030591,
-      "absolute_mapped_usd": 2439530591,
-      "mapped_absolute_share": 0.9993855054477685
+      "absolute_mapped_usd": 2439588122,
+      "mapped_absolute_share": 0.9994090737718248
     }
   ],
   "limitations": [
