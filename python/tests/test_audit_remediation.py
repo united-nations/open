@@ -99,7 +99,8 @@ class AuditRemediationTests(unittest.TestCase):
         data = read('budget-ppb-proposed-2025.json')
         self.assertEqual(next(n['amount'] for n in data['nodes'] if n['id']=='section-24'),240210200)
         inconsistency = next(n for n in data['nodes'] if n['id'].startswith('section-24~office-') and n['id'].endswith('~programme-of-work'))
-        self.assertEqual(inconsistency['breakdowns']['regular_budget']['difference'], -861200)
+        # Signed as the producer signs it: printed parent minus its children.
+        self.assertEqual(inconsistency['breakdowns']['regular_budget']['difference'], 861200)
         data = read('budget-ppb-proposed-2024.json')
         self.assertEqual(next(n['amount'] for n in data['nodes'] if 'conferencing-infrastructure' in n['id']),3500000)
         for identity in ['section-33','section-33~section-special-purpose-allocations']:
@@ -118,7 +119,7 @@ class AuditRemediationTests(unittest.TestCase):
 
     def test_manifest_points_to_existing_files(self):
         manifest = read('manifest.json')
-        for key, prefix in [('budgetPpb','budget-ppb'),('budgetPpbApproved','budget-ppb-approved'),('budgetPpbProposed','budget-ppb-proposed')]:
+        for key, prefix in [('budgetPpb','budget-ppb-expenditure'),('budgetPpbApproved','budget-ppb-approved'),('budgetPpbProposed','budget-ppb-proposed')]:
             for year in manifest[key]['years']:
                 self.assertTrue((ROOT / 'public/data' / f'{prefix}-{year}.json').exists())
 
@@ -136,7 +137,19 @@ class AuditRemediationTests(unittest.TestCase):
             self.assertEqual(actual['meta']['measure'], measure)
             self.assertEqual(actual['meta']['fiscalYear'], view['lens']['fiscalYear'])
             self.assertEqual(actual['meta']['cycle'], cycle)
-            for node, original in zip(actual['nodes'], view['nodes'], strict=True):
+            # The release nodes come first; account nodes follow them. The root
+            # covers the release missions and the accounts (meta.total); an
+            # account that replaces a mission sets that mission's amount.
+            accounts = {a['code']: a['amount'] for a in actual.get('peacekeepingSupplement', {}).get('accounts', [])}
+            release_nodes = actual['nodes'][:len(view['nodes'])]
+            self.assertTrue(all(n['tier'] in ('account', 'class') for n in actual['nodes'][len(view['nodes']):]))
+            for node, original in zip(release_nodes, view['nodes'], strict=True):
+                if node['parentId'] is None:
+                    self.assertEqual(node['amount'], actual['meta']['total'])
+                    continue
+                if node['tier'] == 'mission' and node['code'] in accounts:
+                    self.assertEqual(node['amount'], accounts[node['code']])
+                    continue
                 # Compare the published money, not a sum reconstructed from children.
                 self.assertEqual(node['amount'], float(original['money']['amountExact']))
                 if original.get('observationId'):

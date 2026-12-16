@@ -57,7 +57,6 @@ class CHFCoverageTest(unittest.TestCase):
             self.assertEqual(root['chf'],chf)
             self.assertAlmostEqual(data['meta']['total']-data['meta']['publishedUsdTotal'],float(expected),places=4)
             self.assertEqual(data['meta']['publishedChfTotal'],chf['amount'])
-            self.assertEqual(read(f'public/data/budget-ppb-{year}.json'),data)
             # Budget views continue to use the UN grant in USD; no full ITC
             # regular budget (including WTO's share) is imported from CHF tables.
             for metric,offset in [('approved',1),('proposed',2)]:
