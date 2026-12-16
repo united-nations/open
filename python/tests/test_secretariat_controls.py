@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 import json  # noqa: E402
 
-from secretariat_controls import check_overview_controls, overview_differences, unexplained  # noqa: E402
+from secretariat_controls import check_overview_controls, other_revenue_measure, overview_differences, unexplained  # noqa: E402
 from secretariat_expenses import load_secretariat_expenses  # noqa: E402
 
 # Last commit before the reviewed corrections (2026-12-16).
@@ -84,11 +84,17 @@ class OverviewControlTests(unittest.TestCase):
             self.assertTrue(entry["reason"] and entry["status"], entry)
             if entry["check"] != "voluntary_without_control":
                 self.assertGreater(abs(entry["difference"]), 1_000, entry)
-        # "Consistently lower" was false; a measure reason must name both printed lines.
-        for entry in reviewed:
-            if entry["status"] == "reviewed_measure":
-                self.assertIn("less Other revenue", entry["reason"], entry)
-                self.assertIn("p. ", entry["reason"], entry)
+        # Owner decision: one measure. Trust-fund rows use the schedule's
+        # "Total expenses"; no difference is accepted as another measure.
+        self.assertFalse([e for e in reviewed if e["status"] == "reviewed_measure"])
+
+    def test_no_fund_year_uses_total_expenses_less_other_revenue(self):
+        self.assertEqual(other_revenue_measure(load_secretariat_expenses()), [])
+        try:
+            old = frame_at("8057aa7")
+        except subprocess.CalledProcessError:
+            self.skipTest("history not available")
+        self.assertEqual(len(other_revenue_measure(old)), 429)
 
     def test_ocha_rows_equal_the_schedules(self):
         keys = {k[2] for k in overview_differences() if k[0] == "trust_fund_expenses"}
@@ -120,7 +126,7 @@ class CorrectionRecordTests(unittest.TestCase):
         for row in rows:
             self.assertTrue(row["source_symbol"], row)
             self.assertTrue(row["page"], row)
-            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3", "c78e05d", "b9a3260"}, row)
+            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3", "c78e05d", "b9a3260", "8057aa7"}, row)
             if row["action"] == "update" and latest[(row["entity"], row["year"], row["source_type"], row["field"])] is row:
                 field = row["field"]
                 entity = row["new"] if field == "ENTITY" else row["entity"]

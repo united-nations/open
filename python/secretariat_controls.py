@@ -14,7 +14,8 @@ python/tests/test_secretariat_controls.py):
   support-account rows summed == the printed support-account expenditure
   (data/peacekeeping-overview-controls.json), within $1.
 * trust_fund_expenses: voluntary rows of one named trust fund == the fund's
-  "Total expenses" in the audited trust-fund schedules
+  "Total expenses" in the audited trust-fund schedules (one measure for all
+  fund-years: never Total expenses less Other revenue)
   (data/trust-fund-schedules/stage2/statement-facts.csv), within $1,000.
 * mptf_fund_expenses: voluntary rows of a Multi-Partner Trust Fund Office fund
   == the fund's "Total expenses" in the MPTF schedule of the same volume
@@ -126,11 +127,14 @@ def _note(value) -> str:
     return "" if pd.isna(value) else str(value)
 
 
-def trust_fund_differences(frame: pd.DataFrame) -> dict[tuple, int]:
+def _trust_fund_sums(frame: pd.DataFrame) -> tuple[dict[tuple, float], dict, dict]:
+    """Voluntary rows summed by (year, entity, fund codes), with the printed
+    current-period Total expenses and Other revenue by (year, fund code)."""
     arrangements = json.loads((ROOT / "data/secretariat-funding-arrangements.json").read_text())
     facts = pd.read_csv(ROOT / "data/trust-fund-schedules/stage2/statement-facts.csv")
-    expenses = facts[(facts.line_item == "Total expenses") & (facts.calendar_year == facts.period_year)]
-    printed = expenses.groupby(["calendar_year", "fund_code"]).amount_usd.first().to_dict()
+    current = facts[facts.calendar_year == facts.period_year]
+    printed = current[current.line_item == "Total expenses"].groupby(["calendar_year", "fund_code"]).amount_usd.first().to_dict()
+    other = current[current.line_item == "Other revenue"].groupby(["calendar_year", "fund_code"]).amount_usd.first().to_dict()
     last_year = int(facts.calendar_year.max())
     voluntary = frame[frame.SOURCE_TYPE == "Voluntary"]
     sums: dict[tuple, float] = defaultdict(float)
@@ -139,6 +143,29 @@ def trust_fund_differences(frame: pd.DataFrame) -> dict[tuple, int]:
         codes = tuple(arrangement.get("fund_codes", []))
         if codes and int(row.YEAR) <= last_year:
             sums[(int(row.YEAR), row.ENTITY, codes)] += row.AMOUNT
+    return sums, printed, other
+
+
+def other_revenue_measure(frame: pd.DataFrame) -> list[str]:
+    """Fund-years whose rows equal Total expenses less Other revenue.
+
+    Owner decision: one measure, the schedule's Total expenses, for every
+    fund-year. Within $5 of the other measure and more than $10 from Total
+    expenses (2019 input rows are rounded to tens) counts as that measure.
+    """
+    sums, printed, other = _trust_fund_sums(frame)
+    out = []
+    for (year, entity, codes), amount in sorted(sums.items()):
+        total = sum(printed.get((year, code), 0) for code in codes)
+        revenue = sum(other.get((year, code), 0) for code in codes)
+        if revenue and abs(amount - (total - revenue)) <= 5 and abs(amount - total) > 10:
+            out.append(f"{year} {entity}:{'+'.join(codes)} uses Total expenses less Other revenue "
+                       f"({amount:,.0f}); use Total expenses ({total:,.0f})")
+    return out
+
+
+def trust_fund_differences(frame: pd.DataFrame) -> dict[tuple, int]:
+    sums, printed, _ = _trust_fund_sums(frame)
     out = {}
     for (year, entity, codes), amount in sorted(sums.items()):
         difference = amount - sum(printed.get((year, code), 0) for code in codes)
@@ -240,8 +267,9 @@ def unexplained(differences: dict[tuple, int], reviewed: list[dict]) -> list[str
 
 
 def check_overview_controls(frame: pd.DataFrame | None = None) -> None:
+    frame = load_secretariat_expenses() if frame is None else frame
     reviewed = json.loads(REVIEWED.read_text())["differences"]
-    problems = unexplained(overview_differences(frame), reviewed)
+    problems = unexplained(overview_differences(frame), reviewed) + other_revenue_measure(frame)
     if problems:
         raise ValueError("Secretariat overview rows disagree with printed controls:\n  " + "\n  ".join(problems))
 
