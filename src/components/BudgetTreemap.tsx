@@ -1231,8 +1231,19 @@ export function BudgetTreemap({
     for (const node of sidebarNodes) {
       if (node.parentId) (map[node.parentId] ??= []).push(node);
     }
+    // Rows below a budget unit follow the printed order of the fascicle, so
+    // that Programme of work stays between Executive direction and Programme
+    // support, and subprogrammes stay in number order. Other lists, such as
+    // the budget units of a section, go by amount.
+    // Positions must also be distinct: an entity view can put the rows of
+    // several budget units under one row, and their positions then clash.
     for (const list of Object.values(map))
-      list.sort((a, b) => b.amount - a.amount);
+      list.sort(
+        list.every((node) => node.order !== undefined) &&
+          new Set(list.map((node) => node.order)).size === list.length
+          ? (a, b) => a.order! - b.order!
+          : (a, b) => b.amount - a.amount,
+      );
     return map;
   }, [sidebarNodes]);
 

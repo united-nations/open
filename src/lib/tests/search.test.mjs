@@ -336,6 +336,7 @@ test("aliases: acronyms in descriptions must stand for the name", () => {
     "Underlying the Complex Risk Analytics Fund (CRAF’d) is an integrated ecosystem.";
   assert.deepEqual(describedAcronyms(craf, "Complex Risk Analytics Fund"), [
     "CRAF",
+    "CRAF’d",
   ]);
   // Lower-case letters continue a word.
   assert.ok(fitsName("LoGIC", "Local Government Initiative on Climate Change"));

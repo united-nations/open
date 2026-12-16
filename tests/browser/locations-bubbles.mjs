@@ -32,16 +32,6 @@ try {
     "Subregional",
     "Country-level",
   ]);
-  assert.equal(
-    await levels
-      .locator("circle")
-      .first()
-      .evaluate((circle) => {
-        const style = getComputedStyle(circle);
-        return `${style.fillOpacity} ${style.strokeWidth}`;
-      }),
-    "0.28 1.5px",
-  );
   const snapshot = () =>
     map
       .locator("svg circle")

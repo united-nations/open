@@ -1,8 +1,8 @@
 "use client";
 import { formatPercent } from "@un-eosg/ui/format-budget";
-import { ChartHeading, SubsectionHeading } from "@/components/ContentHeading";
+import { ChartHeading } from "@/components/ContentHeading";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
@@ -25,6 +25,22 @@ import {
   type FunctionGeographyData,
 } from "@/lib/functionGeography";
 
+/** Tailwind `lg`: below it the section is hidden (see below). */
+const WIDE_QUERY = "(min-width: 1024px)";
+function subscribeWide(onChange: () => void) {
+  const query = window.matchMedia(WIDE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+/** True on screens where the chart is shown; false on the server. */
+function useWideScreen() {
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => false,
+  );
+}
+
 const percent = (share: number | null) =>
   share === null ? "Unavailable" : formatPercent(share * 100);
 
@@ -32,6 +48,8 @@ export function FunctionGeographyChart() {
   const years = useYearRanges().functionGeography;
   const year = useGlobalYear();
   const hasYearData = years.years.includes(year);
+  // The hidden section does not load its data.
+  const wide = useWideScreen();
   const [retry, setRetry] = useState(0);
   const load = useCallback(
     () => loadYearData<FunctionGeographyData>("function-geography", year),
@@ -44,15 +62,20 @@ export function FunctionGeographyChart() {
   } = useYearResource<FunctionGeographyData | null>(
     `${year}-${retry}`,
     null,
-    !hasYearData,
+    !hasYearData || !wide,
     load,
     null,
   );
   const columns = data ? functionGeographyColumns(data) : [];
+  // The chart needs the full width of a large screen. On smaller screens
+  // the section is not shown at all, instead of a reduced version.
   return (
-    <section id="function-geography" className="mt-12 scroll-mt-40 space-y-3">
+    <section
+      id="function-geography"
+      className="mt-12 hidden scroll-mt-40 space-y-3 lg:block"
+    >
       <ChartHeading>Expenditure by function and geographic level</ChartHeading>
-      <p className="hidden max-w-3xl text-sm text-gray-600 lg:block">
+      <p className="max-w-3xl text-sm text-gray-600">
         Column widths show each function’s share of reported expenditure. Within
         each column, the stacked areas show where that expenditure is reported.
       </p>
@@ -114,74 +137,7 @@ export function FunctionGeographyChart() {
             </div>
           ) : (
             <>
-              <div
-                className="space-y-4 lg:hidden"
-                aria-label="Expenditure by function and geographic level"
-              >
-                {columns.map((column) => (
-                  <section key={column.key} className="rounded-sm border p-3">
-                    <SubsectionHeading>
-                      {column.key === "unreported" ? (
-                        column.label
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            navigateToSidebar("function", column.key)
-                          }
-                          className="inline-flex min-h-11 items-center text-left underline underline-offset-2"
-                        >
-                          {column.label}
-                        </button>
-                      )}
-                    </SubsectionHeading>
-                    <p className="mb-2 text-sm text-gray-600">
-                      {formatBudget(column.total)} · {percent(column.share)} of
-                      total
-                    </p>
-                    <dl className="divide-y">
-                      {column.cells.map((cell) => (
-                        <div
-                          key={cell.level}
-                          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 py-2 text-sm"
-                        >
-                          <dt className="flex items-center gap-2">
-                            <span
-                              className="size-2.5 shrink-0 rounded-full"
-                              style={{ backgroundColor: cell.color }}
-                              aria-hidden
-                            />
-                            {cell.label}
-                          </dt>
-                          <dd className="text-right tabular-nums">
-                            <span className="block font-medium">
-                              {formatBudget(cell.amount)}
-                            </span>
-                            <span className="block text-xs text-gray-600">
-                              {percent(cell.share)} of function
-                            </span>
-                            <span className="block text-xs text-gray-600">
-                              {percent(
-                                data && data.total > 0
-                                  ? cell.amount / data.total
-                                  : null,
-                              )}{" "}
-                              of total
-                            </span>
-                          </dd>
-                          {cell.negativeAdjustments < 0 && (
-                            <dd className="col-span-2 text-xs text-gray-600">
-                              Includes {formatBudget(cell.negativeAdjustments)}{" "}
-                              in negative source amounts
-                            </dd>
-                          )}
-                        </div>
-                      ))}
-                    </dl>
-                  </section>
-                ))}
-              </div>
-              <div className="hidden overflow-x-auto pb-2 lg:block">
+              <div className="overflow-x-auto pb-2">
                 <div
                   className="flex min-w-[720px] gap-2"
                   role="group"

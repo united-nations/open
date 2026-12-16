@@ -85,24 +85,23 @@ try {
     ) {
       const notes = page.locator("[data-map-notes]");
       await notes.waitFor();
-      const disclaimer = notes.locator("[data-map-boundary-disclaimer]");
-      assert.equal(await disclaimer.getAttribute("open"), null);
       assert.equal(
         await notes.evaluate((node) => Boolean(node.closest(".text-gray-500"))),
         true,
       );
-      const boundaryText = disclaimer.getByText(
-        /The boundaries and names shown/,
-      );
-      assert.equal(await boundaryText.isVisible(), false);
-      const toggle = disclaimer.locator("summary");
-      await toggle.press("Enter");
-      assert.equal(await boundaryText.isVisible(), true);
+      // The boundary disclaimer is an info button in the map corner.
+      const toggle = page
+        .locator("[data-map-boundary-disclaimer] button")
+        .first();
+      const boundaryText = page.getByText(/The boundaries and names shown/);
+      assert.equal(await boundaryText.count(), 0);
+      await toggle.click();
+      await boundaryText.waitFor();
       assert.match(
         await boundaryText.innerText(),
         /Falkland Islands \(Malvinas\)/,
       );
-      await toggle.click();
+      await page.keyboard.press("Escape");
       await boundaryText.waitFor({ state: "hidden" });
       if (route === "/secretariat/peacekeeping-budget/")
         assert.doesNotMatch(

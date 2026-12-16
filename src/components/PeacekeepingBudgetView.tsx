@@ -14,7 +14,6 @@ import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
 } from "@/components/charts/treemapSizing";
-import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { missionLocationLabel } from "@/lib/missionLocations";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
@@ -961,7 +960,6 @@ export function PeacekeepingBudgetView() {
                 account marker represents shared support for peacekeeping
                 operations.
               </p>
-              <MapBoundaryDisclaimer />
             </div>
           </section>
         </div>

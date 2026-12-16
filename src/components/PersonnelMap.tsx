@@ -1,6 +1,5 @@
 "use client";
 
-import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { useMemo, type ReactNode } from "react";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
@@ -240,6 +239,12 @@ export function PersonnelMap({
               colorDomain={["Staff"]}
               radius={referenceRadius}
               testId="personnel-map"
+              boundaryNote={
+                <p>
+                  References to Kosovo shall be understood in the context of
+                  Security Council resolution 1244 (1999).
+                </p>
+              }
               subject="country"
               ariaLabel={`Staff by country of duty station in ${data.year}`}
               tooltip={(point) => (
@@ -275,12 +280,6 @@ export function PersonnelMap({
               and are not plotted.
             </p>
           )}
-          <MapBoundaryDisclaimer>
-            <p className="mt-2">
-              References to Kosovo shall be understood in the context of
-              Security Council resolution 1244 (1999).
-            </p>
-          </MapBoundaryDisclaimer>
         </>
       )}
     </section>

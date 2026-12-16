@@ -7,14 +7,17 @@ import type { ReactNode } from "react";
  */
 export function RowDetails({
   depth = 0,
+  id,
   children,
 }: {
   /** The depth of the row that opens, as in FinancialBreakdownRow. */
   depth?: number;
+  /** For the aria-controls of the button that opens it. */
+  id?: string;
   children: ReactNode;
 }) {
   return (
-    <div style={{ paddingInlineStart: `${depth * 0.75}rem` }}>
+    <div id={id} style={{ paddingInlineStart: `${depth * 0.75}rem` }}>
       <div className="ms-9 mb-2 space-y-2 border-s border-gray-200 ps-3 pt-1 text-xs text-gray-700">
         {children}
       </div>

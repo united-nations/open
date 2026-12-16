@@ -4,6 +4,7 @@ import { DotDensityMap } from "@undp/data-viz/DotDensityMap";
 import { useCallback, useRef, useState } from "react";
 import type { PointerEventHandler, ReactNode } from "react";
 import { useMapBubbleZoom } from "@/hooks/useMapBubbleZoom";
+import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { MapInteraction } from "@/components/MapInteraction";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { cn } from "@/lib/utils";
@@ -63,6 +64,8 @@ interface FinancialBubbleMapProps<TPoint extends BubblePoint> {
    * a data point without a location. Gets the narrow-screen radius scale.
    */
   overlay?: (radiusScale: number) => ReactNode;
+  /** Extra text for the map boundary disclaimer, such as the Kosovo note. */
+  boundaryNote?: ReactNode;
 }
 
 /** Shared geographic presentation; callers own amounts, size references and selection. */
@@ -75,6 +78,7 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
   dimmedOpacity,
   subject,
   overlay,
+  boundaryNote,
   ...props
 }: FinancialBubbleMapProps<TPoint>) {
   const zoomContainer = useMapBubbleZoom();
@@ -143,6 +147,7 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
             },
           }}
         />
+        <MapBoundaryDisclaimer>{boundaryNote}</MapBoundaryDisclaimer>
         {overlay && (
           <div className="absolute right-3 bottom-3 z-10 max-sm:static max-sm:m-2 max-sm:w-fit">
             {overlay(radiusScale)}

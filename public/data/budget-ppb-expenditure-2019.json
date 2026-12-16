@@ -2958,6 +2958,7 @@
       "kind": "component",
       "code": "A",
       "label": "Programme of work",
+      "order": 0,
       "amount": 135502800,
       "basis": "derived",
       "values": {
@@ -3143,6 +3144,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Security and safety services",
+      "order": 0,
       "amount": 105882600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -3263,6 +3265,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Regional field operations",
+      "order": 1,
       "amount": 28025600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -3383,6 +3386,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Specialized operational support",
+      "order": 2,
       "amount": 1594600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -3470,6 +3474,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 2921100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -3557,6 +3562,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme support",
+      "order": 2,
       "amount": 2795100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -4358,6 +4364,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 92563200,
       "basis": "derived",
       "values": {
@@ -4543,6 +4550,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "News services",
+      "order": 1,
       "amount": 34123600,
       "basis": "derived",
       "values": {
@@ -4722,6 +4730,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Strategic communications services",
+      "order": 0,
       "amount": 33953300,
       "basis": "derived",
       "values": {
@@ -4901,6 +4910,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Outreach and knowledge services",
+      "order": 2,
       "amount": 24486300,
       "basis": "derived",
       "values": {
@@ -5083,6 +5093,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 2,
       "amount": 4274100,
       "basis": "derived",
       "values": {
@@ -5265,6 +5276,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1776900,
       "basis": "derived",
       "values": {
@@ -6123,6 +6135,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 56361900,
       "basis": "derived",
       "values": {
@@ -6308,6 +6321,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Internal audit",
+      "order": 0,
       "amount": 35206500,
       "basis": "derived",
       "values": {
@@ -6487,6 +6501,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Investigations",
+      "order": 2,
       "amount": 15663000,
       "basis": "derived",
       "values": {
@@ -6666,6 +6681,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Inspection and evaluation",
+      "order": 1,
       "amount": 5492400,
       "basis": "derived",
       "values": {
@@ -6845,6 +6861,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 2,
       "amount": 1743200,
       "basis": "derived",
       "values": {
@@ -7027,6 +7044,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1392000,
       "basis": "derived",
       "values": {
@@ -8362,6 +8380,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 44959100,
       "basis": "derived",
       "values": {
@@ -8735,6 +8754,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 15012800,
       "basis": "derived",
       "values": {
@@ -9108,6 +9128,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 10577700,
       "basis": "derived",
       "values": {
@@ -9481,6 +9502,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 5928400,
       "basis": "derived",
       "values": {
@@ -9854,6 +9876,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 5122300,
       "basis": "derived",
       "values": {
@@ -10202,6 +10225,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Travel of representatives of Member States that are least developed countries",
+      "order": 0,
       "amount": 1375300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -10289,6 +10313,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 1,
       "amount": 2640500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -10409,6 +10434,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Department for General Assembly and Conference Management backstopping of the Presidents of the General Assembly",
+      "order": 2,
       "amount": 1316600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -10631,6 +10657,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 3866000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -10886,6 +10913,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 962500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -11141,6 +11169,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 3647000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -11396,6 +11425,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 5057000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -11651,6 +11681,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 2809500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -11906,6 +11937,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 989000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -12161,6 +12193,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 11134300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -12416,6 +12449,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 4610200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -13913,6 +13947,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 237300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -14036,6 +14071,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 3790100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -14159,6 +14195,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Conference management, New York",
+      "order": 2,
       "amount": 156914200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -14387,6 +14424,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "General Assembly and Economic and Social Council affairs",
+      "order": 0,
       "amount": 6578600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -14510,6 +14548,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Planning and coordination of conference services",
+      "order": 1,
       "amount": 8943100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -14630,6 +14669,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Documentation services",
+      "order": 2,
       "amount": 86181000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -14750,6 +14790,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Meetings and publishing services",
+      "order": 3,
       "amount": 55211500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -14870,6 +14911,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Conference management, Geneva",
+      "order": 3,
       "amount": 118705700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15064,6 +15106,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Planning and coordination of conference services",
+      "order": 0,
       "amount": 21615100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15184,6 +15227,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Documentation services",
+      "order": 1,
       "amount": 61210200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15304,6 +15348,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Meetings and publishing services",
+      "order": 2,
       "amount": 35880400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15424,6 +15469,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Conference management, Vienna",
+      "order": 4,
       "amount": 27072300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15544,6 +15590,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Conference management, Nairobi",
+      "order": 5,
       "amount": 20533900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15738,6 +15785,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Planning and coordination of conference services",
+      "order": 0,
       "amount": 6857100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15858,6 +15906,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Documentation services",
+      "order": 1,
       "amount": 7141300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -15978,6 +16027,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Meetings and publishing services",
+      "order": 2,
       "amount": 6535500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -16098,6 +16148,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 6,
       "amount": 19949300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -17183,6 +17234,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 9790000,
       "basis": "derived",
       "values": {
@@ -17497,6 +17549,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 342000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -17617,6 +17670,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 7966500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -17737,6 +17791,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 66102600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -17863,6 +17918,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Prevention, management and resolution of conflicts",
+      "order": 0,
       "amount": 23115400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -17950,6 +18006,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Electoral assistance",
+      "order": 1,
       "amount": 3595800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18037,6 +18094,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Security Council affairs",
+      "order": 2,
       "amount": 7069300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18124,6 +18182,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Decolonization",
+      "order": 3,
       "amount": 868500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18211,6 +18270,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Question of Palestine",
+      "order": 4,
       "amount": 2581800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18298,6 +18358,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Peacebuilding Support Office",
+      "order": 5,
       "amount": 3267200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18385,6 +18446,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Cooperation between the United Nations and the League of Arab States",
+      "order": 6,
       "amount": 148600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18472,6 +18534,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Extrabudgetary lower-level breakdown not published",
+      "order": 7,
       "amount": 25456000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18559,6 +18622,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 3687500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -18814,6 +18878,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 34663500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -19069,6 +19134,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 3435300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -19291,6 +19357,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 8652100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -23537,6 +23604,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 127317100,
       "basis": "derived",
       "values": {
@@ -23722,6 +23790,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Rule of Law and Security Institutions",
+      "order": 2,
       "amount": 66496700,
       "basis": "derived",
       "values": {
@@ -23901,6 +23970,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Military",
+      "order": 1,
       "amount": 27379900,
       "basis": "derived",
       "values": {
@@ -24080,6 +24150,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Policy, Evaluation and Training",
+      "order": 3,
       "amount": 18758100,
       "basis": "derived",
       "values": {
@@ -24259,6 +24330,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Operations",
+      "order": 0,
       "amount": 14682400,
       "basis": "derived",
       "values": {
@@ -24438,6 +24510,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 17988700,
       "basis": "derived",
       "values": {
@@ -24617,6 +24690,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 2,
       "amount": 2804000,
       "basis": "derived",
       "values": {
@@ -25363,6 +25437,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -25486,6 +25561,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 2555800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -25609,6 +25685,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 23604200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -25735,6 +25812,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Multilateral negotiations and deliberations on disarmament and arms limitation",
+      "order": 0,
       "amount": 6979600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -25855,6 +25933,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Weapons of mass destruction",
+      "order": 1,
       "amount": 4903500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -25975,6 +26054,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Conventional arms",
+      "order": 2,
       "amount": 5456400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26095,6 +26175,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Information and outreach",
+      "order": 3,
       "amount": 1790400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26215,6 +26296,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Regional disarmament",
+      "order": 4,
       "amount": 4474200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26335,6 +26417,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 1061700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26725,6 +26808,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 5272700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27510,6 +27594,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 31023500,
       "basis": "derived",
       "values": {
@@ -27695,6 +27780,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Provision of legal services to the United Nations system as a whole",
+      "order": 0,
       "amount": 1920100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27782,6 +27868,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "General legal services provided to United Nations organs and programmes",
+      "order": 1,
       "amount": 3440700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27869,6 +27956,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Progressive development and codification of international law",
+      "order": 2,
       "amount": 3915000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27956,6 +28044,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Law of the sea and ocean affairs",
+      "order": 3,
       "amount": 5694300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -28043,6 +28132,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Progressive harmonization, modernization and unification of the law of international trade",
+      "order": 4,
       "amount": 3182300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -28130,6 +28220,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Custody, registration and publication of treaties",
+      "order": 5,
       "amount": 3248100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -28217,6 +28308,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Lower-level funding breakdown not published",
+      "order": 6,
       "amount": 9623000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -28337,6 +28429,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 1602600,
       "basis": "derived",
       "values": {
@@ -28520,6 +28613,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 1185800,
       "basis": "derived",
       "values": {
@@ -28702,6 +28796,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 1061500,
       "basis": "derived",
       "values": {
@@ -29022,6 +29117,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 8421800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -29479,6 +29575,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Members of the Court",
+      "order": 0,
       "amount": 7237300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -29566,6 +29663,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Registry",
+      "order": 1,
       "amount": 15182800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -29653,6 +29751,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 3977700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -30548,6 +30647,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 1157000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -30671,6 +30771,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 6256600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -30791,6 +30892,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 96462900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -30917,6 +31019,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Intergovernmental support and coordination for sustainable development",
+      "order": 0,
       "amount": 7653000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31037,6 +31140,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Inclusive social development",
+      "order": 1,
       "amount": 10187700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31157,6 +31261,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Sustainable development",
+      "order": 2,
       "amount": 17233900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31277,6 +31382,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Statistics",
+      "order": 3,
       "amount": 27184300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31397,6 +31503,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Population",
+      "order": 4,
       "amount": 7999800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31517,6 +31624,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Economic analysis and policy",
+      "order": 5,
       "amount": 7831200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31637,6 +31745,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Public institutions and digital government",
+      "order": 6,
       "amount": 10032200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31757,6 +31866,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "Sustainable forest management",
+      "order": 7,
       "amount": 2759600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31877,6 +31987,7 @@
       "kind": "subprogramme",
       "code": "9",
       "label": "Financing for sustainable development",
+      "order": 8,
       "amount": 5581300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -31997,6 +32108,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 75362900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -32472,6 +32584,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1396800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -32595,6 +32708,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 5915400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -32755,6 +32869,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Least developed countries",
+      "order": 0,
       "amount": 3991400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -32875,6 +32990,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Landlocked developing countries",
+      "order": 1,
       "amount": 1264000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -32995,6 +33111,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Small island developing States",
+      "order": 2,
       "amount": 660000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -33115,6 +33232,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 2,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -33509,6 +33627,7 @@
       "kind": "programme",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 10574200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -33669,6 +33788,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Coordination of global advocacy of and support for the New Partnership for Africa\u2019s Development",
+      "order": 0,
       "amount": 8606100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -33789,6 +33909,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Regional coordination of and support for the New Partnership for Africa\u2019s Development",
+      "order": 1,
       "amount": 760200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -33876,6 +33997,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Public information and awareness activities in support of the New Partnership for Africa\u2019s Development",
+      "order": 2,
       "amount": 1207900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -34335,6 +34457,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 155600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -34458,6 +34581,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 5676800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -34578,6 +34702,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 95044000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -34704,6 +34829,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Globalization, interdependence and development",
+      "order": 0,
       "amount": 17305100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -34824,6 +34950,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Investment and enterprise",
+      "order": 1,
       "amount": 17430100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -34944,6 +35071,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "International trade and commodities",
+      "order": 2,
       "amount": 18016400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -35064,6 +35192,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Technology and logistics",
+      "order": 3,
       "amount": 35991600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -35184,6 +35313,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Africa, least developed countries and special programmes",
+      "order": 4,
       "amount": 6300800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -35304,6 +35434,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 12803800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36146,6 +36277,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 1772400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36266,6 +36398,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 7349200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36386,6 +36519,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 358176200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36512,6 +36646,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Climate change",
+      "order": 0,
       "amount": 93606400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36632,6 +36767,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Resilience to disasters and conflicts",
+      "order": 1,
       "amount": 23001300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36752,6 +36888,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Healthy and productive ecosystems",
+      "order": 2,
       "amount": 95362500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36872,6 +37009,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Environment governance",
+      "order": 3,
       "amount": 27911400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -36992,6 +37130,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Chemicals, waste and air quality",
+      "order": 4,
       "amount": 58324900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -37112,6 +37251,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Resource efficiency",
+      "order": 5,
       "amount": 38253400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -37232,6 +37372,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Environment under review",
+      "order": 6,
       "amount": 21716300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -37352,6 +37493,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 11434600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -38184,6 +38326,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 853000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -38304,6 +38447,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 9978600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -38424,6 +38568,7 @@
       "kind": "programme",
       "code": null,
       "label": "2018\u20132019 programmatic structure",
+      "order": 2,
       "amount": 145727500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -38754,6 +38899,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Urban legislation, land and governance",
+      "order": 0,
       "amount": 12610200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -38874,6 +39020,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Urban planning and design",
+      "order": 1,
       "amount": 18968700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -38994,6 +39141,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Urban economy and municipal finance",
+      "order": 2,
       "amount": 4950100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -39114,6 +39262,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Urban basic services",
+      "order": 3,
       "amount": 9157300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -39234,6 +39383,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Housing and slum upgrading",
+      "order": 4,
       "amount": 4143900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -39354,6 +39504,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Risk reduction, rehabilitation and urban resilience",
+      "order": 5,
       "amount": 92238700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -39474,6 +39625,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Urban research and capacity development",
+      "order": 6,
       "amount": 3658600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -39594,6 +39746,7 @@
       "kind": "programme",
       "code": null,
       "label": "2021 programmatic structure",
+      "order": 3,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -39826,6 +39979,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Reduced spatial inequality and poverty in communities across the urban-rural continuum",
+      "order": 0,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -39950,6 +40104,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Enhanced shared prosperity of cities and regions",
+      "order": 1,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -40074,6 +40229,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Strengthened climate action and improved urban environment",
+      "order": 2,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -40198,6 +40354,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Effective urban crisis prevention and response",
+      "order": 3,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -40322,6 +40479,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 4,
       "amount": 8824700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -40814,6 +40972,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 675600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -40937,6 +41096,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 3775700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41057,6 +41217,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 347808900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41183,6 +41344,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Countering transnational organized crime",
+      "order": 0,
       "amount": 119036000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41303,6 +41465,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "A comprehensive and balanced approach to counter the world drug problem",
+      "order": 1,
       "amount": 94268100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41423,6 +41586,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Countering corruption",
+      "order": 2,
       "amount": 26429300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41543,6 +41707,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Terrorism prevention",
+      "order": 3,
       "amount": 14610800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41663,6 +41828,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Justice",
+      "order": 4,
       "amount": 39354900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41783,6 +41949,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Research, trend analysis and forensics",
+      "order": 5,
       "amount": 28051000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -41903,6 +42070,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Policy support",
+      "order": 6,
       "amount": 7392300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -42023,6 +42191,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "Technical cooperation and field support",
+      "order": 7,
       "amount": 10588100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -42143,6 +42312,7 @@
       "kind": "subprogramme",
       "code": "9",
       "label": "Provision of secretariat services and substantive support to the United Nations intergovernmental bodies, the International Narcotics Control Board and the United Nations Congress on Crime Prevention and Criminal Justice",
+      "order": 8,
       "amount": 8078300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -42263,6 +42433,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 16450900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -42755,6 +42926,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 796400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -42875,6 +43047,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 11514900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -42995,6 +43168,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 393988200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -43121,6 +43295,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Intergovernmental support, coordination and strategic partnerships",
+      "order": 0,
       "amount": 23206800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -43241,6 +43416,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Policy and programme activities",
+      "order": 1,
       "amount": 370781400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -43361,6 +43537,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 33000600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44057,6 +44234,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 300500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44180,6 +44358,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 9336800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44300,6 +44479,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 49254400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44426,6 +44606,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Macroeconomic policy and governance",
+      "order": 0,
       "amount": 3382100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44546,6 +44727,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Regional integration and trade",
+      "order": 1,
       "amount": 8826100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44666,6 +44848,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Private sector development and finance",
+      "order": 2,
       "amount": 2532700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44786,6 +44969,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Data and statistics",
+      "order": 3,
       "amount": 6542500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -44906,6 +45090,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Climate change, environment and natural resources management",
+      "order": 4,
       "amount": 7218700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -45026,6 +45211,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Gender equality and women\u2019s empowerment",
+      "order": 5,
       "amount": 1154600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -45146,6 +45332,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Subregional activities for development",
+      "order": 6,
       "amount": 15559100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -45266,6 +45453,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "Economic development and planning",
+      "order": 7,
       "amount": 1126200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -45389,6 +45577,7 @@
       "kind": "subprogramme",
       "code": "9",
       "label": "Poverty, inequality and social policy",
+      "order": 8,
       "amount": 2912400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -45509,6 +45698,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 38168200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46097,6 +46287,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 339200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46220,6 +46411,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 3718000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46340,6 +46532,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 43197700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46466,6 +46659,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Macroeconomic policy, poverty reduction and financing for development",
+      "order": 0,
       "amount": 4594200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46586,6 +46780,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Trade, investment and innovation",
+      "order": 1,
       "amount": 5096100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46706,6 +46901,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Transport",
+      "order": 2,
       "amount": 4215300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46826,6 +47022,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Environment and development",
+      "order": 3,
       "amount": 5357000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -46946,6 +47143,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Information and communications technology and disaster risk reduction and management",
+      "order": 4,
       "amount": 6033100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -47066,6 +47264,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Social development",
+      "order": 5,
       "amount": 4400000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -47186,6 +47385,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Statistics",
+      "order": 6,
       "amount": 5669900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -47306,6 +47506,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "Subregional activities for development",
+      "order": 7,
       "amount": 5964500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -47426,6 +47627,7 @@
       "kind": "subprogramme",
       "code": "9",
       "label": "Energy",
+      "order": 8,
       "amount": 1867600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -47546,6 +47748,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 26053100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48004,6 +48207,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 4736100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48124,6 +48328,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 44857300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48250,6 +48455,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Environment",
+      "order": 0,
       "amount": 16533900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48370,6 +48576,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Transport",
+      "order": 1,
       "amount": 9817300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48490,6 +48697,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Statistics",
+      "order": 2,
       "amount": 4816200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48610,6 +48818,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Economic cooperation and integration",
+      "order": 3,
       "amount": 2794500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48730,6 +48939,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Sustainable energy",
+      "order": 4,
       "amount": 3271500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48850,6 +49060,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Trade",
+      "order": 5,
       "amount": 3834800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -48970,6 +49181,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Forests and the forest industry",
+      "order": 6,
       "amount": 1900800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -49090,6 +49302,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "Housing, land management and population",
+      "order": 7,
       "amount": 1888200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -49210,6 +49423,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 2,
       "amount": 3685500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -49702,6 +49916,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 621600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -49825,6 +50040,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 4512500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -49945,6 +50161,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 42233800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50071,6 +50288,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "International trade, integration and infrastructure",
+      "order": 0,
       "amount": 3594300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50191,6 +50409,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Production and innovation",
+      "order": 1,
       "amount": 3717000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50311,6 +50530,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Macroeconomic policies and growth",
+      "order": 2,
       "amount": 5393000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50431,6 +50651,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Social development and equality",
+      "order": 3,
       "amount": 2944000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50551,6 +50772,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Mainstreaming the gender perspective in regional development",
+      "order": 4,
       "amount": 1623400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50671,6 +50893,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Population and development",
+      "order": 5,
       "amount": 2152600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50791,6 +51014,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "Sustainable development and human settlements",
+      "order": 6,
       "amount": 4183100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -50911,6 +51135,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "Natural resources",
+      "order": 7,
       "amount": 2311900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -51031,6 +51256,7 @@
       "kind": "subprogramme",
       "code": "9",
       "label": "Planning and public management for development",
+      "order": 8,
       "amount": 3022000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -51151,6 +51377,7 @@
       "kind": "subprogramme",
       "code": "10",
       "label": "Statistics",
+      "order": 9,
       "amount": 3423800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -51271,6 +51498,7 @@
       "kind": "subprogramme",
       "code": "11",
       "label": "Subregional activities in Central America, Cuba, the Dominican Republic, Haiti and Mexico",
+      "order": 10,
       "amount": 5170800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -51391,6 +51619,7 @@
       "kind": "subprogramme",
       "code": "12",
       "label": "Subregional activities in the Caribbean",
+      "order": 11,
       "amount": 4058300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -51511,6 +51740,7 @@
       "kind": "subprogramme",
       "code": "13",
       "label": "Support for regional and subregional integration and cooperation processes and organizations",
+      "order": 12,
       "amount": 639500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -51634,6 +51864,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 21728000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -52432,6 +52663,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 77400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -52555,6 +52787,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 2367500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -52675,6 +52908,7 @@
       "kind": "programme",
       "code": null,
       "label": "2020 programmatic structure (discontinued subprogrammes)",
+      "order": 2,
       "amount": 9823300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -52903,6 +53137,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Social development",
+      "order": 0,
       "amount": 3591200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -53026,6 +53261,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Technology for development and regional integration",
+      "order": 1,
       "amount": 1521900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -53149,6 +53385,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Statistics for evidence-based policymaking",
+      "order": 2,
       "amount": 2752500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -53269,6 +53506,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Advancement of women",
+      "order": 3,
       "amount": 1957700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -53389,6 +53627,7 @@
       "kind": "programme",
       "code": null,
       "label": "2021 programmatic structure",
+      "order": 3,
       "amount": 13286600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -53685,6 +53924,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Climate change and natural resource sustainability (formerly subprogramme 1, Integrated management of natural resources for sustainable development)",
+      "order": 0,
       "amount": 5657200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -53805,6 +54045,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Gender justice, population and inclusive development",
+      "order": 1,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -53929,6 +54170,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Shared economic prosperity (formerly subprogramme 3, Economic development and integration)",
+      "order": 2,
       "amount": 5198200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -54049,6 +54291,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Statistics, the information society and technology",
+      "order": 3,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -54173,6 +54416,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "2030 Agenda and SDG coordination",
+      "order": 4,
       "amount": 0,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -54297,6 +54541,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Governance and conflict prevention (formerly subprogramme 7, Conflict mitigation and development)",
+      "order": 5,
       "amount": 2431200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -54417,6 +54662,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 4,
       "amount": 16215700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -54744,6 +54990,7 @@
       "kind": "component",
       "code": "A",
       "label": "Sectoral advisory services",
+      "order": 0,
       "amount": 13693400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -54831,6 +55078,7 @@
       "kind": "component",
       "code": "B",
       "label": "Regional and subregional advisory services",
+      "order": 1,
       "amount": 19332700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -55594,6 +55842,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 2,
       "amount": 245032500,
       "basis": "derived",
       "values": {
@@ -55830,6 +56079,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Advisory services, technical cooperation and field activities",
+      "order": 2,
       "amount": 150272300,
       "basis": "derived",
       "values": {
@@ -56009,6 +56259,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Human rights mainstreaming, right to development, and research and analysis",
+      "order": 0,
       "amount": 32418900,
       "basis": "derived",
       "values": {
@@ -56188,6 +56439,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Supporting human rights treaty bodies",
+      "order": 1,
       "amount": 26862300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -56308,6 +56560,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Supporting the Human Rights Council, its subsidiary bodies and mechanisms",
+      "order": 3,
       "amount": 35479000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -56428,6 +56681,7 @@
       "kind": "component",
       "code": "A",
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 8632200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -56548,6 +56802,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 37155700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -56668,6 +56923,7 @@
       "kind": "component",
       "code": "D",
       "label": "Programme support",
+      "order": 3,
       "amount": 14460500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -57222,6 +57478,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 661900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -57345,6 +57602,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 3539999800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -57468,6 +57726,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 2,
       "amount": 833230600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -57555,6 +57814,7 @@
       "kind": "allocation",
       "code": null,
       "label": "C Programme support",
+      "order": 3,
       "amount": 42665900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -57912,6 +58172,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 0,
       "amount": 925446800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -58356,6 +58617,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 12643400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -58476,6 +58738,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 294884700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -58602,6 +58865,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Policy and analysis",
+      "order": 0,
       "amount": 4881400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -58722,6 +58986,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Coordination of humanitarian action and emergency response",
+      "order": 1,
       "amount": 212342700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -58842,6 +59107,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Natural disaster risk reduction",
+      "order": 2,
       "amount": 31952700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -58962,6 +59228,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Emergency support services",
+      "order": 3,
       "amount": 21247600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -59082,6 +59349,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Humanitarian emergency information and advocacy",
+      "order": 4,
       "amount": 19011700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -59202,6 +59470,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "Office of the United Nations Emergency Ebola Response Coordinator",
+      "order": 5,
       "amount": 5448700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -59325,6 +59594,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 2,
       "amount": 22343100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -60553,6 +60823,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Administration, New York",
+      "order": 4,
       "amount": 193359800,
       "basis": "derived",
       "values": {
@@ -60732,6 +61003,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Subprogramme 2. Supply chain management",
+      "order": 2,
       "amount": 45291500,
       "basis": "derived",
       "values": {
@@ -60951,6 +61223,7 @@
       "kind": "component",
       "code": "1",
       "label": "Component 1: Integrated supply chain management",
+      "order": 0,
       "amount": 36289600,
       "basis": "derived",
       "values": {
@@ -61130,6 +61403,7 @@
       "kind": "component",
       "code": "2",
       "label": "Component 2: Uniformed capabilities support",
+      "order": 1,
       "amount": 9001900,
       "basis": "derived",
       "values": {
@@ -61312,6 +61586,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Subprogramme 1. Support operations",
+      "order": 1,
       "amount": 33913700,
       "basis": "derived",
       "values": {
@@ -61565,6 +61840,7 @@
       "kind": "component",
       "code": "1",
       "label": "Component 1: Human resources support",
+      "order": 0,
       "amount": 16772500,
       "basis": "derived",
       "values": {
@@ -61744,6 +62020,7 @@
       "kind": "component",
       "code": "3",
       "label": "Component 3: Health care management and occupational safety and health",
+      "order": 2,
       "amount": 9226900,
       "basis": "derived",
       "values": {
@@ -61923,6 +62200,7 @@
       "kind": "component",
       "code": "2",
       "label": "Component 2: Capacity development and operational training",
+      "order": 1,
       "amount": 7914300,
       "basis": "derived",
       "values": {
@@ -62102,6 +62380,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Special activities",
+      "order": 3,
       "amount": 11675500,
       "basis": "derived",
       "values": {
@@ -62281,6 +62560,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 7999200,
       "basis": "derived",
       "values": {
@@ -62463,6 +62743,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 5,
       "amount": 5762700,
       "basis": "derived",
       "values": {
@@ -63149,6 +63430,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 141750900,
       "basis": "derived",
       "values": {
@@ -63402,6 +63684,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Operations support",
+      "order": 1,
       "amount": 86028100,
       "basis": "derived",
       "values": {
@@ -63581,6 +63864,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Enterprise solutions",
+      "order": 2,
       "amount": 36475800,
       "basis": "derived",
       "values": {
@@ -63760,6 +64044,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Strategy and technology innovation",
+      "order": 0,
       "amount": 19247000,
       "basis": "derived",
       "values": {
@@ -63939,6 +64224,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 3282900,
       "basis": "derived",
       "values": {
@@ -65067,6 +65353,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Subprogramme 2. Programme planning, finance and budget",
+      "order": 2,
       "amount": 43784800,
       "basis": "derived",
       "values": {
@@ -65354,6 +65641,7 @@
       "kind": "component",
       "code": "1",
       "label": "Component 1: Finance",
+      "order": 0,
       "amount": 31113900,
       "basis": "derived",
       "values": {
@@ -65533,6 +65821,7 @@
       "kind": "component",
       "code": "3",
       "label": "Component 3: Programme planning and budgeting",
+      "order": 2,
       "amount": 7308800,
       "basis": "derived",
       "values": {
@@ -65712,6 +66001,7 @@
       "kind": "component",
       "code": "2",
       "label": "Component 2: Field operations finance",
+      "order": 1,
       "amount": 5362100,
       "basis": "derived",
       "values": {
@@ -65891,6 +66181,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Subprogramme 1. Enterprise resource planning solution, services to the Fifth Committee of the General Assembly and to the Committee for Programme and Coordination, management services, and management evaluation component of the administration of justice",
+      "order": 1,
       "amount": 41901200,
       "basis": "derived",
       "values": {
@@ -66229,6 +66520,7 @@
       "kind": "component",
       "code": "1",
       "label": "Component 1: Enterprise resource planning solution",
+      "order": 0,
       "amount": 38213000,
       "basis": "derived",
       "values": {
@@ -66408,6 +66700,7 @@
       "kind": "component",
       "code": "4",
       "label": "Component 4: Management evaluation component for the administration of justice",
+      "order": 3,
       "amount": 1402600,
       "basis": "derived",
       "values": {
@@ -66591,6 +66884,7 @@
       "kind": "component",
       "code": "3",
       "label": "Component 3: Secretariat of the Headquarters Committee on Contracts and the Headquarters Property Survey Board",
+      "order": 2,
       "amount": 1153900,
       "basis": "derived",
       "values": {
@@ -66773,6 +67067,7 @@
       "kind": "component",
       "code": "2",
       "label": "Component 2: Services to the Fifth Committee of the General Assembly and to the Committee for Programme and Coordination",
+      "order": 1,
       "amount": 1131700,
       "basis": "derived",
       "values": {
@@ -66955,6 +67250,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Subprogramme 3. Human resources",
+      "order": 3,
       "amount": 29069200,
       "basis": "derived",
       "values": {
@@ -67191,6 +67487,7 @@
       "kind": "component",
       "code": "1",
       "label": "Component 1: Global strategy and policy",
+      "order": 0,
       "amount": 22814500,
       "basis": "derived",
       "values": {
@@ -67370,6 +67667,7 @@
       "kind": "component",
       "code": "2",
       "label": "Component 2: Administrative law",
+      "order": 1,
       "amount": 6254700,
       "basis": "derived",
       "values": {
@@ -67549,6 +67847,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Business transformation and accountability",
+      "order": 4,
       "amount": 12597100,
       "basis": "derived",
       "values": {
@@ -67728,6 +68027,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 6613300,
       "basis": "derived",
       "values": {
@@ -67907,6 +68207,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
+      "order": 5,
       "amount": 3595700,
       "basis": "derived",
       "values": {
@@ -68390,6 +68691,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1604900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -68510,6 +68812,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 103960300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -68636,6 +68939,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Programme planning, finance and budget",
+      "order": 0,
       "amount": 15406300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -68756,6 +69060,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Human resources management",
+      "order": 1,
       "amount": 15157800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -68876,6 +69181,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Support services",
+      "order": 2,
       "amount": 46250000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -68996,6 +69302,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Information communications technology operations",
+      "order": 3,
       "amount": 18537300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -69116,6 +69423,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Library services",
+      "order": 4,
       "amount": 8608900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -69540,6 +69848,7 @@
       "kind": "component",
       "code": "A",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 3831800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -69660,6 +69969,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
+      "order": 1,
       "amount": 30298300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -69786,6 +70096,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Programme planning, finance and budget",
+      "order": 0,
       "amount": 5649500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -69906,6 +70217,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Human resources management",
+      "order": 1,
       "amount": 5470000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -70026,6 +70338,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Support services",
+      "order": 2,
       "amount": 11568500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -70146,6 +70459,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Information and communications technology operations",
+      "order": 3,
       "amount": 7610300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -70570,6 +70884,7 @@
       "kind": "component",
       "code": "B",
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1033100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -70690,6 +71005,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
+      "order": 1,
       "amount": 32808300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -70816,6 +71132,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Programme planning, finance and budget",
+      "order": 0,
       "amount": 7410800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -70936,6 +71253,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Human resources management",
+      "order": 1,
       "amount": 6199500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -71056,6 +71374,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Support services",
+      "order": 2,
       "amount": 13961100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -71176,6 +71495,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Information and communications technology operations",
+      "order": 3,
       "amount": 5236900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -71948,6 +72268,7 @@
       "kind": "component",
       "code": "A",
       "label": "Contributions to after-service health insurance",
+      "order": 0,
       "amount": 82114900,
       "basis": "derived",
       "values": {
@@ -72127,6 +72448,7 @@
       "kind": "component",
       "code": "B",
       "label": "Compensatory payments",
+      "order": 1,
       "amount": 1319500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -72214,6 +72536,7 @@
       "kind": "component",
       "code": "C",
       "label": "General insurance",
+      "order": 2,
       "amount": 3476000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -72301,6 +72624,7 @@
       "kind": "component",
       "code": "D",
       "label": "Bank charges",
+      "order": 3,
       "amount": 169800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -72388,6 +72712,7 @@
       "kind": "component",
       "code": "E",
       "label": "Pension payments to former Secretaries-General",
+      "order": 4,
       "amount": 580300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -73436,6 +73761,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Headquarters",
+      "order": 0,
       "amount": 19485400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -73546,6 +73872,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 1966300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -73633,6 +73960,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 17519100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -73720,6 +74048,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Geneva",
+      "order": 1,
       "amount": 48430800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -73830,6 +74159,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvementa",
+      "order": 0,
       "amount": 42021700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -73917,6 +74247,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 6409100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74004,6 +74335,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Vienna",
+      "order": 2,
       "amount": 1512500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74114,6 +74446,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 865600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74201,6 +74534,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 646900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74288,6 +74622,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Nairobi",
+      "order": 3,
       "amount": 8885600,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74398,6 +74733,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 7106100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74485,6 +74821,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 1779500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74572,6 +74909,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "ESCAP",
+      "order": 4,
       "amount": 5203900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74682,6 +75020,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 5192000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74769,6 +75108,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 11900,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74856,6 +75196,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "ECLAC",
+      "order": 5,
       "amount": 1815800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -74966,6 +75307,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 1013300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75053,6 +75395,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 802500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75140,6 +75483,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "ECA",
+      "order": 6,
       "amount": 15410400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75250,6 +75594,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 14144300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75337,6 +75682,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 1266100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75424,6 +75770,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "ESCWA",
+      "order": 7,
       "amount": 256100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75517,6 +75864,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 256100,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75604,6 +75952,7 @@
       "kind": "component",
       "code": "B",
       "label": "United Nations enterprise network",
+      "order": 8,
       "amount": 1034800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -75697,6 +76046,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Unlabelled printed allocation",
+      "order": 0,
       "amount": 1034800,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -76067,6 +76417,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Development Account",
+      "order": 0,
       "amount": 14199400,
       "basis": "derived_available_funding_sum",
       "values": {

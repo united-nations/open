@@ -225,7 +225,6 @@ export function FinancingInstrumentChart({
   );
   const visibleKeys = visibleSeries.map((s) => s.key);
   const selectedOnly = visibleSeries.length < activeSeries.length;
-  const signedChart = allowNegative || omitNegativeFromPlot;
   const showTotal = showTooltipTotal ?? visibleSeries.length > 1;
   // Recharts draws no area for a single year, so one year gets a figure.
   const reportedYears = yearsWithData(data, visibleKeys);
@@ -334,8 +333,6 @@ export function FinancingInstrumentChart({
     const values = visibleKeys.map((key) => row?.[key]);
     return trendTotalLabel({
       selected: selectedOnly,
-      net:
-        signedChart || values.some((value) => isReported(value) && value < 0),
       partial: values.some((value) => !isReported(value)),
       unconsolidated: unconsolidatedTotal,
       share: showShare,
@@ -343,11 +340,6 @@ export function FinancingInstrumentChart({
   }
   const tableTotalLabel = trendTotalLabel({
     selected: selectedOnly,
-    net:
-      signedChart ||
-      data.some((row) =>
-        visibleKeys.some((key) => isReported(row[key]) && row[key] < 0),
-      ),
     unconsolidated: unconsolidatedTotal,
     share: showShare,
   });
@@ -376,7 +368,6 @@ export function FinancingInstrumentChart({
             ? {
                 label: trendTotalLabel({
                   selected: selectedOnly,
-                  net: signedChart || items.some((item) => item.value < 0),
                   partial: items.length < visibleSeries.length,
                   unconsolidated: unconsolidatedTotal,
                 }),

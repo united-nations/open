@@ -107,13 +107,15 @@ function expansion(before: string, acronym: string): string | undefined {
  * in "the Complex Risk Analytics Fund (CRAF’d)": the words before the
  * parenthesis that the acronym fits must be part of the name, so that
  * "(UNSOM)" after the name of a predecessor mission does not count.
- * Trailing ’d and ’s go; generic acronyms are left out.
+ * Trailing ’d and ’s go (a ’d spelling is kept as well); generic acronyms
+ * are left out.
  */
 export function describedAcronyms(text: string, name: string): string[] {
   const out: string[] = [];
   const folded = ` ${fold(name)} `;
   for (const match of text.matchAll(/\(([^()]{2,20})\)/g)) {
-    const acronym = match[1].trim().replace(/['’][ds]$/, "");
+    const raw = match[1].trim();
+    const acronym = raw.replace(/['’][ds]$/, "");
     if (!/^[A-Z][\p{L}\p{N}&+.-]*$/u.test(acronym)) continue;
     if ((acronym.match(/\p{Lu}/gu) ?? []).length < 2) continue;
     const key = letters(acronym);
@@ -121,6 +123,9 @@ export function describedAcronyms(text: string, name: string): string[] {
     const phrase = expansion(text.slice(0, match.index), acronym);
     if (!phrase || !folded.includes(` ${phrase} `)) continue;
     if (!out.some((known) => letters(known) === key)) out.push(acronym);
+    // A trailing ’d is part of a brand name ("CRAF’d"): keep that spelling
+    // too, so that "CRAFD" and "CRAF’d" also find the item.
+    if (/['’]d$/.test(raw) && !out.includes(raw)) out.push(raw);
   }
   return out;
 }
