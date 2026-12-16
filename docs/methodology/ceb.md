@@ -629,7 +629,7 @@ Source: [CEB Financial Statistics](<https://unsceb.org/statistics/financial-stat
 
 6. Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China. Please also refer to the official announcement by WTO at [https://www.wto.org/english/news_e/pres01_e/pr253_e.htm](<https://www.wto.org/english/news_e/pres01_e/pr253_e.htm>)
 
-   Portal terminology note: [Open UN uses the United Nations name, Taiwan Province of China.]
+   Portal terminology note: [The United Nations name, Taiwan Province of China, is used on this site.]
 
 7. References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).
 

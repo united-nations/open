@@ -31,7 +31,7 @@ const CEB_NOTES: readonly ReactNode[] = [
     </a>
     .{" "}
     <span className="text-gray-500">
-      [Open UN uses the United Nations name, Taiwan Province of China.]
+      [The United Nations name, Taiwan Province of China, is used on this site.]
     </span>
   </>,
   "References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).",

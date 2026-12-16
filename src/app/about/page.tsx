@@ -159,7 +159,7 @@ export default function AboutPage() {
           className="mt-8 space-y-3 border-t border-gray-200 pt-4 text-sm leading-relaxed text-gray-600"
         >
           <SectionHeading id="reading-the-data">
-            How Open UN uses the data
+            Reading the data
           </SectionHeading>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
