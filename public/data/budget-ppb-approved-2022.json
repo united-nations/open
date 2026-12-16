@@ -1253,9 +1253,15 @@
           ]
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, p. 11) prints $3,121,651,000, $6,000,000 more than the amount shown: the Section 8 subventions (see Section 8).",
       "metricAmounts": {
         "approved": 3115651000
+      },
+      "controlDifference": {
+        "control": "A/77/6 (Introduction), Table 2",
+        "pdfPage": 11,
+        "printedAmount": 3121651000,
+        "difference": 6000000
       },
       "breakdowns": {
         "regular_budget": {
@@ -12445,12 +12451,13 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/77/6 (Introduction)) prints $64,331,100 for this section, $6,000,000 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, p. 11) prints $64,331,100 for this section, $6,000,000 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
       "metricAmounts": {
         "approved": 58331100
       },
       "controlDifference": {
-        "control": "A/77/6 (Introduction)",
+        "control": "A/77/6 (Introduction), Table 2",
+        "pdfPage": 11,
         "printedAmount": 64331100,
         "difference": 6000000
       },

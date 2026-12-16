@@ -146,15 +146,20 @@ def _fmt(amount):
 # the independent review harness (CONTROL vs_introduction).
 # (metric, year) -> (section value in the tree, Introduction value, document).
 # Expenditure years: data/ppb-introduction-expenditure-controls.json.
+# (metric, year) -> (tree value, Introduction value, document, table, pdf page,
+# Introduction total of the regular budget).
+# Checked for every approved and proposed year (F07); only these differ.
 SECTION8_INTRODUCTION_CONTROLS = {
-    ('approved', 2022): (58331100, 64331100, 'A/77/6 (Introduction)'),
+    ('approved', 2022): (58331100, 64331100, 'A/77/6 (Introduction)', 'Table 2', 11, 3121651000),
+    # 2,968,000: Special Tribunal for Lebanon subvention for 2023.
+    ('approved', 2023): (60838700, 63806700, 'A/78/6 (Introduction)', 'Table 2', 13, 3396308300),
 }
 INTRODUCTION_EXPENDITURE_CONTROLS = json.loads(
     (Path(__file__).resolve().parent.parent / 'data' / 'ppb-introduction-expenditure-controls.json').read_text()
 )
 SECTION8_SUBVENTIONS = (
     'The fascicle schedules do not itemize the difference: the Introduction includes the '
-    'subventions to the special courts in this section.'
+    'subventions to the special courts and tribunals in this section.'
 )
 
 
@@ -226,18 +231,27 @@ def disclose_section8_introduction_difference(payload, metric):
     control = SECTION8_INTRODUCTION_CONTROLS.get((metric, payload['meta']['year']))
     if not control:
         return
-    tree_value, printed, symbol = control
+    tree_value, printed, symbol, table, page, printed_whole = control
     section = next(n for n in payload['nodes'] if n['id'] == 'section-8')
+    root = next(n for n in payload['nodes'] if n['parentId'] is None)
     if section['values'].get('regular_budget') != tree_value:
         raise ValueError(
             f"Section 8 {metric} {payload['meta']['year']}: regular budget "
             f"{section['values'].get('regular_budget')} is not the reviewed {tree_value}"
         )
     difference = printed - tree_value
-    section['controlDifference'] = {'control': symbol, 'printedAmount': printed, 'difference': difference}
+    if root['values'].get('regular_budget') + difference != printed_whole:
+        raise ValueError(f"{metric} {payload['meta']['year']}: the total differs from the Introduction by more than Section 8")
+    where = f'{symbol}, {table}'
+    section['controlDifference'] = {'control': where, 'pdfPage': page, 'printedAmount': printed, 'difference': difference}
+    root['controlDifference'] = {'control': where, 'pdfPage': page, 'printedAmount': printed_whole, 'difference': difference}
     _add_note(section, (
-        f'Regular budget: the Introduction ({symbol}) prints {_fmt(printed)} for this section, '
+        f'Regular budget: the Introduction ({where}, p. {page}) prints {_fmt(printed)} for this section, '
         f'{_fmt(difference)} more than the units shown. ' + SECTION8_SUBVENTIONS
+    ))
+    _add_note(root, (
+        f'Regular budget: the Introduction ({where}, p. {page}) prints {_fmt(printed_whole)}, '
+        f'{_fmt(difference)} more than the amount shown: the Section 8 subventions (see Section 8).'
     ))
 
 

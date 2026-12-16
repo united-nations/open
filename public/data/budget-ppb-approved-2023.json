@@ -1295,9 +1295,15 @@
           ]
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, p. 13) prints $3,396,308,300, $2,968,000 more than the amount shown: the Section 8 subventions (see Section 8).",
       "metricAmounts": {
         "approved": 3393340300
+      },
+      "controlDifference": {
+        "control": "A/78/6 (Introduction), Table 2",
+        "pdfPage": 13,
+        "printedAmount": 3396308300,
+        "difference": 2968000
       },
       "breakdowns": {
         "regular_budget": {
@@ -12531,9 +12537,15 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, p. 13) prints $63,806,700 for this section, $2,968,000 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
       "metricAmounts": {
         "approved": 60838700
+      },
+      "controlDifference": {
+        "control": "A/78/6 (Introduction), Table 2",
+        "pdfPage": 13,
+        "printedAmount": 63806700,
+        "difference": 2968000
       },
       "breakdowns": {
         "regular_budget": {
