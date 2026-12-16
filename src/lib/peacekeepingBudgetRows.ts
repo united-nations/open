@@ -67,3 +67,39 @@ export function peacekeepingAccountKind(
   }
   return "pko";
 }
+
+/**
+ * Line items of an account row whose code also has mission nodes in the
+ * file (UNMISS 2023/24 approved: the account adds the commitment authority
+ * to the mission total). Keyed by the breakdown label of the class.
+ * Fails loudly when the items do not add up to the class row.
+ */
+export function peacekeepingAccountItems(
+  data: BudgetData,
+  account: PeacekeepingBudgetAccount,
+  classLabels: Readonly<Record<string, string>>,
+): Map<string, BudgetNode[]> {
+  const out = new Map<string, BudgetNode[]>();
+  for (const row of account.breakdown) {
+    const costClass = Object.keys(classLabels).find(
+      (key) => classLabels[key] === row.label,
+    );
+    if (!costClass) continue;
+    const items = data.nodes
+      .filter(
+        (node) =>
+          node.tier === "item" &&
+          node.mission === account.code &&
+          node.costClass === costClass,
+      )
+      .sort((a, b) => b.amount - a.amount || a.label.localeCompare(b.label));
+    if (!items.length) continue;
+    const sum = items.reduce((total, node) => total + node.amount, 0);
+    if (Math.abs(sum - row.amount) > 0.5)
+      throw new Error(
+        `${account.code} ${row.label}: items ${sum} ≠ ${row.amount}`,
+      );
+    out.set(row.label, items);
+  }
+  return out;
+}
