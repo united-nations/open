@@ -5,8 +5,8 @@
     "measure": "Contributions and transfers",
     "statement_total_usd": 3168991110,
     "named_rows_total_usd": 2622440434,
-    "contributor_total_usd": 3141313684,
-    "adjustment_total_usd": 27677426,
+    "contributor_total_usd": 3140999185,
+    "adjustment_total_usd": 27991925,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
     "unresolved_entity_amount_usd": -643,
@@ -6922,7 +6922,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -16111,7 +16111,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -22227,7 +22227,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -29090,7 +29090,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -34275,7 +34275,7 @@
       ]
     },
     {
-      "name": "UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -67422,94 +67422,6 @@
       ]
     },
     {
-      "name": "UNAKRT - UN Assistance for the Khmer Rouge Trails (KRT)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 314499,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "XES — Voluntary contributions",
-              "rowLabel": "From/(To) UNAKRT - UN Assistance for the Khmer Rouge Trails (KRT)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.39.1 — Voluntary contributions",
-              "pdfPage": 281,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 314499,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 314499,
-      "positive_amount_usd": 314499,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) UNAKRT - UN Assistance for the Khmer Rouge Trails (KRT)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "XES",
-          "fund_name": "Trust Fund for Department of Economic and Social Affairs Capacity Development Programme",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 314499,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "XES — Voluntary contributions",
-                  "rowLabel": "From/(To) UNAKRT - UN Assistance for the Khmer Rouge Trails (KRT)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.39.1 — Voluntary contributions",
-                  "pdfPage": 281,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 314499,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 314499,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "XES — Voluntary contributions",
-              "rowLabel": "From/(To) UNAKRT - UN Assistance for the Khmer Rouge Trails (KRT)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.39.1 — Voluntary contributions",
-              "pdfPage": 281,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 314499,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Trinidad and Tobago",
       "flows": [
         {
@@ -80292,168 +80204,6 @@
       ]
     },
     {
-      "name": "Trust Fund for Global and Regional Disarmament Activities (DGA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 79541,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "PIA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.47.1 — Voluntary contributions",
-              "pdfPage": 135,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 79541,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 8500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DRA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Internal transfers",
-              "pdfPage": 48,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 88041,
-      "positive_amount_usd": 88041,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "PIA",
-          "fund_name": "Trust Fund for Public Awareness on Disarmament Affairs",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 79541,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "PIA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.47.1 — Voluntary contributions",
-                  "pdfPage": 135,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 79541,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 79541,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "PIA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.47.1 — Voluntary contributions",
-              "pdfPage": 135,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 79541,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DRA",
-          "fund_name": "United Nations Institute for Disarmament Research",
-          "entity_code": "UNIDIR",
-          "entity_name": "United Nations Institute for Disarmament Research",
-          "entity_id": "trust-fund-entity:UNIDIR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 8500,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "DRA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.14.1 — Internal transfers",
-                  "pdfPage": 48,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 8500,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 8500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DRA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Internal transfers",
-              "pdfPage": 48,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Inter American Development Bank - IADB",
       "flows": [
         {
@@ -82844,7 +82594,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -95744,6 +95494,227 @@
       ]
     },
     {
+      "name": "Viet Nam",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 12500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Viet Nam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 175,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 32500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Vietnam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 296,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 10000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Viet Nam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 267,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -30000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 12500,
+      "positive_amount_usd": 42500,
+      "negative_amount_usd": -30000,
+      "reported_names": [
+        "Viet Nam",
+        "Vietnam"
+      ],
+      "destinations": [
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 32500,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                  "label": "BKT — Voluntary contributions",
+                  "rowLabel": "Viet Nam",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+                  "pdfPage": 175,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 32500,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 32500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Viet Nam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 175,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 32500,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "CER",
+          "fund_name": "Central Emergency Response Fund",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 10000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                  "label": "CER — Voluntary contributions",
+                  "rowLabel": "Vietnam",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+                  "pdfPage": 296,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 10000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 10000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Vietnam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 296,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 10000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": -30000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Viet Nam",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 267,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -30000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -30000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Viet Nam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 267,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -30000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Unilever",
       "flows": [
         {
@@ -97416,94 +97387,6 @@
       ]
     },
     {
-      "name": "Vietnam",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 10000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Vietnam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 296,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 10000,
-      "positive_amount_usd": 10000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Vietnam"
-      ],
-      "destinations": [
-        {
-          "fund_code": "CER",
-          "fund_name": "Central Emergency Response Fund",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 10000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "CER — Voluntary contributions",
-                  "rowLabel": "Vietnam",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-                  "pdfPage": 296,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 10000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 10000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Vietnam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 296,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "The End Fund",
       "flows": [
         {
@@ -97914,6 +97797,94 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 8545,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trust Fund for Global and Regional Disarmament Activities (DGA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 8500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "DRA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Internal transfers",
+              "pdfPage": 48,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8500,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 8500,
+      "positive_amount_usd": 8500,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DRA",
+          "fund_name": "United Nations Institute for Disarmament Research",
+          "entity_code": "UNIDIR",
+          "entity_name": "United Nations Institute for Disarmament Research",
+          "entity_id": "trust-fund-entity:UNIDIR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 8500,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                  "label": "DRA — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.14.1 — Internal transfers",
+                  "pdfPage": 48,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 8500,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 8500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+              "label": "DRA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Internal transfers",
+              "pdfPage": 48,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8500,
                 "currency": "USD"
               }
             }
@@ -99080,94 +99051,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 5500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Activities (DGA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 5498,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DWA — Voluntary contributions",
-              "rowLabel": "Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.46.1 — Voluntary contributions",
-              "pdfPage": 132,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5498,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 5498,
-      "positive_amount_usd": 5498,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Activities (DGA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DWA",
-          "fund_name": "Trust Fund for the United Nations Disarmament Information Programme",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 5498,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "DWA — Voluntary contributions",
-                  "rowLabel": "Activities (DGA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.46.1 — Voluntary contributions",
-                  "pdfPage": 132,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 5498,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 5498,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DWA — Voluntary contributions",
-              "rowLabel": "Activities (DGA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.46.1 — Voluntary contributions",
-              "pdfPage": 132,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5498,
                 "currency": "USD"
               }
             }
@@ -101192,160 +101075,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 2574,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Viet Nam",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 2500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Viet Nam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 175,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 32500,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Viet Nam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -30000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 2500,
-      "positive_amount_usd": 32500,
-      "negative_amount_usd": -30000,
-      "reported_names": [
-        "Viet Nam"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 32500,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "BKT — Voluntary contributions",
-                  "rowLabel": "Viet Nam",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-                  "pdfPage": 175,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 32500,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 32500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Viet Nam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 175,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 32500,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": -30000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Viet Nam",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 267,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -30000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -30000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Viet Nam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 267,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -30000,
                 "currency": "USD"
               }
             }
@@ -105204,94 +104933,6 @@
       ]
     },
     {
-      "name": "Trust Fund for the United Nations Disarmament Info Programme (DWA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -5498,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the United Nations Disarmament Info Programme (DWA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -5498,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -5498,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -5498,
-      "reported_names": [
-        "From/(To) Trust Fund for the United Nations Disarmament Info Programme (DWA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DGA",
-          "fund_name": "Trust Fund for Global and Regional Disarmament Activities",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -5498,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund for the United Nations Disarmament Info Programme (DWA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 39,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -5498,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -5498,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the United Nations Disarmament Info Programme (DWA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -5498,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Sub-account for supporting the implementation of the Arms Trade Treaty and Programme of Action (DGT)",
       "flows": [
         {
@@ -107536,94 +107177,6 @@
       ]
     },
     {
-      "name": "Trust fund for Public Awareness on Disarmament Affair (PIA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -79541,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust fund for Public Awareness on Disarmament Affair (PIA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -79541,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -79541,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -79541,
-      "reported_names": [
-        "From/(To) Trust fund for Public Awareness on Disarmament Affair (PIA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DGA",
-          "fund_name": "Trust Fund for Global and Regional Disarmament Activities",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -79541,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                  "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust fund for Public Awareness on Disarmament Affair (PIA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 39,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -79541,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -79541,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-              "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust fund for Public Awareness on Disarmament Affair (PIA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -79541,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Egypt",
       "flows": [
         {
@@ -108438,12 +107991,28 @@
       "amount_usd": 0
     },
     {
+      "label": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
+      "amount_usd": 85039
+    },
+    {
       "label": "From/(To) Trust Fund for Peacebuilding in Somalia (SOP)",
       "amount_usd": -5554
     },
     {
+      "label": "From/(To) Trust Fund for the United Nations Disarmament Info Programme (DWA)",
+      "amount_usd": -5498
+    },
+    {
       "label": "From/(To) Trust Fund in Support of the Somali Transitional Security Institutions (STS)",
       "amount_usd": 5554
+    },
+    {
+      "label": "From/(To) Trust fund for Public Awareness on Disarmament Affair (PIA)",
+      "amount_usd": -79541
+    },
+    {
+      "label": "From/(To) UNAKRT - UN Assistance for the Khmer Rouge Trails (KRT)",
+      "amount_usd": 314499
     }
   ],
   "reconciliation": [

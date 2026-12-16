@@ -116,7 +116,6 @@ import {
   type TreemapItem,
 } from "@/lib/treemapLayout";
 import {
-  auditedFiscalYearLabel,
   BUDGET_FUNDING_SOURCES,
   COST_CLASS_BAND_COLORS,
   COST_CLASS_SHORT,
@@ -809,8 +808,6 @@ interface BudgetTreemapProps {
     | "budget-ppb-proposed"
     | "budget-ppb-approved"
     | "budget-ppb-expenditure"
-    | "budget-audited-ppb"
-    | "budget-audited-pko"
     | "budget-trust-funds";
   /** Hash prefix for deep links, e.g. "secretariat" or "pko". */
   hashPrefix: string;
@@ -878,30 +875,20 @@ export function BudgetTreemap({
   const chartSearch = useChartSearch("budget items");
   const listOptions = useListOptions();
   const yearRanges = useYearRanges();
-  const isAudited = dataset.startsWith("budget-audited-");
   const isTrustFund = dataset === "budget-trust-funds";
   const usesOverviewGroupLayout = isTrustFund && trustFundLevel === "fund";
   const isAlignedPpb = dataset.startsWith("budget-ppb-");
   const isPko = dataset.endsWith("-pko");
-  const yearLabel = isPko
-    ? isAudited
-      ? auditedFiscalYearLabel
-      : fiscalYearLabel
-    : undefined;
+  const yearLabel = isPko ? fiscalYearLabel : undefined;
   const range = isTrustFund
     ? yearRanges.budgetTrustFunds
-    : dataset === "budget-audited-ppb"
-      ? yearRanges.budgetAuditedPpb
-      : dataset === "budget-audited-pko"
-        ? yearRanges.budgetAuditedPko
-        : isPko
-          ? yearRanges.budgetPko
-          : yearRanges.budgetPpb;
+    : isPko
+      ? yearRanges.budgetPko
+      : yearRanges.budgetPpb;
 
   const globalYear = useGlobalYear();
-  // Only the budget-document PKO files are keyed by the first year of the
-  // cycle; the audited PKO files are keyed by the calendar year it ends in.
-  const keyedByCycleStart = isPko && !isAudited;
+  // The budget-document PKO files are keyed by the first year of the cycle.
+  const keyedByCycleStart = isPko;
   const year =
     selectedYear ??
     (keyedByCycleStart ? peacekeepingKey(globalYear) : globalYear);
@@ -1668,7 +1655,7 @@ export function BudgetTreemap({
     />
   );
   const hasCostClassDetail =
-    filteredData?.nodes.some((node) => node.kind === "item") ?? !isAudited;
+    filteredData?.nodes.some((node) => node.kind === "item") ?? true;
   const hasSplitEntities = Object.values(entityPlacements).some(
     (placements) => placements.size > 1,
   );

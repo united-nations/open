@@ -46,7 +46,13 @@ REVIEWED_FUND_TITLES = {
     "DJA": "Trust Fund for the Establishment of a Joint Investigative Mechanism (JIM) Pursuant to UNSCR 2235 (2015)",
     "OAU": "Trust Fund to Support the UNOAU Pursuant to Security Councils 2230 (2016), 2378 (2017) and 2457 (2019)",
     "HCB": "Host Country Agreements - UNHQ (Volume 1)",
+    # Contents page 5 of the 2017 schedule; the extracted title has a damaged
+    # font ("Resolution UOT (NVVP)") in every year 2017-2020.
+    "IOA": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
 }
+# Glyph runs that a damaged PDF font produces in extracted titles. A fund title
+# that contains one needs a REVIEWED_FUND_TITLES entry (checked on export).
+DAMAGED_TITLE = re.compile(r"\b(?:rken|rkp`o|UOT|NVVP|OOPR|OMNR)\b|`")
 REVIEWED_SOURCE_ROW_LABELS = json.loads(
     (Path(__file__).resolve().parents[1] / "data/trust-fund-reviewed-row-labels.json")
     .read_text(encoding="utf-8")
@@ -63,11 +69,17 @@ COUNTERPARTY_ALIASES = {
     "united states of america": "United States of America",
 }
 
+TRANSFER_PREFIX = r"(?:from/\(to\)|\(to\)/from|to/from)"
+# Row labels that are adjustments in every printed subsection.
+GENERAL_ADJUSTMENTS = re.compile(
+    r"present value adjustment|discounting of non-current receivable|^add/\(less\):?\s*other adjustments", re.I)
 ADJUSTMENT_PATTERNS = (
-    re.compile(r"present value adjustment", re.I),
-    re.compile(r"discounting of non-current receivable", re.I),
-    re.compile(r"^(?:from/\(to\)|\(to\)/from|to/from)(?:\s|$)", re.I),
+    GENERAL_ADJUSTMENTS,
+    # A fund-to-fund transfer printed in the voluntary-contribution section
+    # (with or without a space after the prefix).
+    re.compile(rf"^{TRANSFER_PREFIX}", re.I),
 )
+FOOTNOTE_MARKER = re.compile(r"\s+(?:/[a-z]|[a-z]/)$")
 
 
 def compact(value: Any) -> str:
@@ -76,8 +88,48 @@ def compact(value: Any) -> str:
 
 def canonical_counterparty(value: str) -> str:
     name = compact(value)
-    name = re.sub(r"^(?:From/\(To\)|\(To\)/From|To/From)\s+", "", name, flags=re.I)
-    return COUNTERPARTY_ALIASES.get(name.casefold(), name)
+    name = re.sub(rf"^{TRANSFER_PREFIX}\s*", "", name, flags=re.I)
+    name = FOOTNOTE_MARKER.sub("", name)
+    name = COUNTERPARTY_ALIASES.get(name.casefold(), name)
+    return clean_donor_name(name)
+
+
+def name_key(name: str) -> str:
+    """Spelling-insensitive key: letter case, spaces and punctuation ignored."""
+    return re.sub(r"[^a-z0-9]+", "", name.casefold())
+
+
+def merge_spelling_variants(names: pd.Series, weights: pd.Series) -> pd.Series:
+    """One name per spelling key: the variant with most rows, then the first."""
+    frame = pd.DataFrame({"name": names, "key": names.map(name_key), "weight": weights})
+    counts = frame.groupby(["key", "name"]).size().reset_index(name="rows")
+    chosen = (counts.sort_values(["key", "rows", "name"], ascending=[True, False, True])
+              .drop_duplicates("key").set_index("key")["name"])
+    return frame["key"].map(chosen)
+
+
+def merged_transfer_label(label: str, fund_names: dict[str, str], default_prefix: str) -> str:
+    """Restore a transfer label that the extractor wrapped or joined.
+
+    Two shapes occur: two transfer rows joined into one label, and the tail of
+    a wrapped label on its own row ("Activities (DGA)"). The amount belongs to
+    the fund whose bracketed code ends the first part, so that part becomes the
+    fund's title. A tail must be the end of that title; a label that names no
+    known fund stays as printed.
+    """
+    starts = [m.start() for m in re.finditer(TRANSFER_PREFIX, label, flags=re.I)]
+    if len(starts) == 1 and starts[0] == 0:
+        return label
+    prefixed = bool(starts) and starts[0] == 0
+    first = (label[: starts[1]] if prefixed else label[: starts[0]] if starts else label).strip()
+    code = re.search(r"\(([A-Z0-9]{3})\)$", first)
+    if code and code[1] in fund_names:
+        head = re.sub(rf"^{TRANSFER_PREFIX}\s*", "", first[: code.start()], flags=re.I).strip()
+        title = compact(fund_names[code[1]])
+        if prefixed or title.casefold().endswith(head.casefold()):
+            prefix = re.match(TRANSFER_PREFIX, label[starts[0]:], flags=re.I)[0] if prefixed else default_prefix
+            return f"{prefix} {title} ({code[1]})"
+    return first if prefixed else label
 
 
 def reviewed_contributor_labels(rows: pd.DataFrame, year: int) -> pd.DataFrame:
@@ -268,12 +320,14 @@ def financial_position(year: int, facts: pd.DataFrame, codes: list[str], source:
         rows = annual.loc[normalized.isin(aliases)]
         # Current and non-current balances are separate source rows and both belong
         # in the aggregate. Missing source facts must never silently become zero.
-        expected_rows = 2 if key in {"investments", "contributionsReceivable", "otherReceivables"} else 1
+        # Some funds print one "Other receivables" line only (current or
+        # non-current); the printed lines are then the whole balance.
+        expected_rows = 2 if key in {"investments", "contributionsReceivable"} else 1
         per_fund = rows.groupby("fund_code").size()
         covered = int(per_fund.ge(expected_rows).sum())
         references = row_references(rows, source, year, position_label=label)
         components = []
-        if expected_rows == 2 and "section" in rows:
+        if key in {"investments", "contributionsReceivable", "otherReceivables"} and "section" in rows:
             for section, component_label in [("Current assets", "Current"), ("Non-current assets", "Non-current")]:
                 component_rows = rows.loc[rows["section"].str.endswith(section)]
                 if component_rows["fund_code"].nunique() == len(codes):
@@ -322,6 +376,9 @@ def build_entity_export(
         joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"].map(funds.set_index("fund_code")["fund_name"]))
     joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"])
     joined["fund_name"] = joined["fund_code"].map(REVIEWED_FUND_TITLES).fillna(joined["fund_name"])
+    damaged = joined.loc[joined["fund_name"].str.contains(DAMAGED_TITLE), "fund_code"]
+    if not damaged.empty:
+        raise ValueError(f"{year}: damaged-font fund titles need a reviewed title: {sorted(damaged)}")
 
     root_id = "trust-funds"
     part_id = "trust-funds~xb"
@@ -580,8 +637,11 @@ def selected_funding_rows(
         & ~annual["is_total"].astype(bool)
         & ~annual[keys].apply(tuple, axis=1).isin(selected_keys)
     ].copy()
-    internal = transfers["flow_type"].eq("other_transfer_allocation_internal_transfers") | transfers["counterparty"].str.match(
-        r"(?i)^(?:from/\(to\)|\(to\)/from|to/from)"
+    # The printed subsection decides. The prefix decides only for rows that
+    # the extractor kept in a voluntary-contribution table (continuation pages).
+    internal = transfers["flow_type"].eq("other_transfer_allocation_internal_transfers") | (
+        transfers["flow_type"].eq("voluntary_contribution")
+        & transfers["counterparty"].str.match(rf"(?i)^{TRANSFER_PREFIX}")
     )
     transfers["flow_type"] = "other_transfer_allocation_contributions"
     transfers.loc[internal, "flow_type"] = "other_transfer_allocation_internal_transfers"
@@ -674,39 +734,48 @@ def build_contributor_export(
     rows, reconciliation = selected_funding_rows(year, flows, statements)
     rows = reviewed_contributor_labels(rows, year)
     fund_lookup = {**funds.set_index("fund_code")["fund_name"].to_dict(), **REVIEWED_FUND_TITLES}
+    damaged = sorted(code for code, title in fund_lookup.items() if DAMAGED_TITLE.search(str(title)))
+    if damaged:
+        raise ValueError(f"Damaged-font fund titles need a reviewed title: {damaged}")
     crosswalk_lookup = crosswalk.set_index("fund_code")
-    rows["is_adjustment"] = rows["counterparty"].str.contains("present value adjustment|discounting of non-current receivable", case=False, regex=True) | (
-        rows["flow_type"].eq("voluntary_contribution") & rows["counterparty"].map(is_adjustment)
-    )
-    contributor_rows = rows.loc[~rows["is_adjustment"]].copy()
-    adjustment_rows = rows.loc[rows["is_adjustment"]].copy()
-    # Correct reviewed wrapped labels after classifying the source rows.
-    # A printed transfer prefix must not change the retained flow category.
-    contributor_rows["source_counterparty"] = contributor_rows["counterparty"]
+    # Restore reviewed and merged labels first, then classify the printed row:
+    # a fund-to-fund transfer in the voluntary section is an adjustment.
+    rows["source_counterparty"] = rows["counterparty"]
     for review in REVIEWED_SOURCE_ROW_LABELS:
         if review["year"] != year:
             continue
         match = (
-            contributor_rows["fund_code"].eq(review["fundCode"])
-            & contributor_rows["page"].eq(review["pdfPage"])
-            & contributor_rows["counterparty"].eq(review["extractedLabel"])
-            & contributor_rows["effective_amount_usd"].eq(review["amountUsd"])
+            rows["fund_code"].eq(review["fundCode"])
+            & rows["page"].eq(review["pdfPage"])
+            & rows["counterparty"].eq(review["extractedLabel"])
+            & rows["effective_amount_usd"].eq(review["amountUsd"])
         )
         if "sourceTableId" in review:
-            match &= contributor_rows["source_table_id"].eq(review["sourceTableId"])
+            match &= rows["source_table_id"].eq(review["sourceTableId"])
         if "sourceRowIndex" in review:
-            match &= contributor_rows["source_row_index"].eq(review["sourceRowIndex"])
-        if match.sum() > 1:
-            raise ValueError(f"Ambiguous reviewed contributor row: {review}")
+            match &= rows["source_row_index"].eq(review["sourceRowIndex"])
+        if match.sum() != 1:
+            raise ValueError(f"Reviewed contributor row matches {int(match.sum())} rows: {review}")
         if review["printedLabel"] is None:
             if review["amountUsd"] != 0:
                 raise ValueError(f"A removed continuation line must have zero amount: {review}")
-            contributor_rows = contributor_rows.loc[~match].copy()
+            rows = rows.loc[~match].copy()
         else:
-            contributor_rows.loc[match, "source_counterparty"] = review["printedLabel"]
+            rows.loc[match, "source_counterparty"] = review["printedLabel"]
+    # The 2017 schedule prints "(To)/From"; later schedules print "From/(To)".
+    default_prefix = "(To)/From" if year == 2017 else "From/(To)"
+    rows["source_counterparty"] = rows["source_counterparty"].map(
+        lambda label: merged_transfer_label(compact(label), fund_lookup, default_prefix))
+    rows["is_adjustment"] = rows["source_counterparty"].str.contains(GENERAL_ADJUSTMENTS) | (
+        rows["flow_type"].eq("voluntary_contribution") & rows["source_counterparty"].map(is_adjustment)
+    )
+    contributor_rows = rows.loc[~rows["is_adjustment"]].copy()
+    adjustment_rows = rows.loc[rows["is_adjustment"]].copy()
     contributor_rows["name"] = contributor_rows["source_counterparty"].map(
         canonical_counterparty
     )
+    contributor_rows["name"] = merge_spelling_variants(
+        contributor_rows["name"], contributor_rows["effective_amount_usd"])
     # In the same WKA schedule, receivables prints Norway and the
     # contribution row prints Noway. Keep that original spelling in evidence.
     if year == 2024:
@@ -777,7 +846,7 @@ def build_contributor_export(
             "label": label,
             "amount_usd": int(group["effective_amount_usd"].sum()),
         }
-        for label, group in adjustment_rows.groupby("counterparty", sort=True)
+        for label, group in adjustment_rows.groupby("source_counterparty", sort=True)
     ]
     statement_total = int(reconciliation["statement_amount_usd"].sum())
     named_total = int(reconciliation["named_rows_amount_usd"].sum())

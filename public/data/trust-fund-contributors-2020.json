@@ -5,8 +5,8 @@
     "measure": "Contributions and transfers",
     "statement_total_usd": 3290889817,
     "named_rows_total_usd": 2668590455,
-    "contributor_total_usd": 3276641197,
-    "adjustment_total_usd": 14251950,
+    "contributor_total_usd": 3276616197,
+    "adjustment_total_usd": 14276950,
     "unallocated_residual_usd": -3330,
     "named_row_completeness": 0.999999,
     "unresolved_entity_amount_usd": 0,
@@ -16133,7 +16133,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -32237,7 +32237,7 @@
       ]
     },
     {
-      "name": "UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -66703,8 +66703,23 @@
           "type": "voluntary_contribution",
           "group": "other",
           "label": "Other voluntary contributions",
-          "amount_usd": 223125,
+          "amount_usd": 225000,
           "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Beijing Sindicatum Clean Energy Technology And Services Company Ltd.",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 423,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1875,
+                "currency": "USD"
+              }
+            },
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
               "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
@@ -66724,11 +66739,12 @@
         }
       ],
       "counterparty_group": "Others",
-      "amount_usd": 223125,
-      "positive_amount_usd": 223125,
+      "amount_usd": 225000,
+      "positive_amount_usd": 225000,
       "negative_amount_usd": 0,
       "reported_names": [
-        "Beijing Sindicatum Clean Energy Technology And Services Company Ltd"
+        "Beijing Sindicatum Clean Energy Technology And Services Company Ltd",
+        "Beijing Sindicatum Clean Energy Technology And Services Company Ltd."
       ],
       "destinations": [
         {
@@ -66777,6 +66793,57 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 223125,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Resident coordinator system",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 1875,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                  "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                  "label": "DSA — Voluntary contributions",
+                  "rowLabel": "Beijing Sindicatum Clean Energy Technology And Services Company Ltd.",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+                  "pdfPage": 423,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1875,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1875,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Beijing Sindicatum Clean Energy Technology And Services Company Ltd.",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 423,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1875,
                 "currency": "USD"
               }
             }
@@ -84825,86 +84892,153 @@
       ]
     },
     {
-      "name": "Activities (DGA)",
+      "name": "Viet Nam",
       "flows": [
         {
           "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 25000,
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 25500,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
               "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DWA — Voluntary contributions",
-              "rowLabel": "Activities (DGA)",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Viet Nam",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 1.46.1 — Voluntary contributions",
-              "pdfPage": 140,
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 190,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
-                "amount": 25000,
+                "amount": 20500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+              "label": "SZA — Voluntary contributions",
+              "rowLabel": "Vietnam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
+              "pdfPage": 118,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
                 "currency": "USD"
               }
             }
           ]
         }
       ],
-      "counterparty_group": "Others",
-      "amount_usd": 25000,
-      "positive_amount_usd": 25000,
+      "counterparty_group": "Government",
+      "amount_usd": 25500,
+      "positive_amount_usd": 25500,
       "negative_amount_usd": 0,
       "reported_names": [
-        "Activities (DGA)"
+        "Viet Nam",
+        "Vietnam"
       ],
       "destinations": [
         {
-          "fund_code": "DWA",
-          "fund_name": "Trust Fund for the United Nations Disarmament Information Programme",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
           "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 25000,
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 20500,
               "supportingSources": [
                 {
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
                   "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                  "label": "DWA — Voluntary contributions",
-                  "rowLabel": "Activities (DGA)",
+                  "label": "BKT — Voluntary contributions",
+                  "rowLabel": "Viet Nam",
                   "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.46.1 — Voluntary contributions",
-                  "pdfPage": 140,
+                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+                  "pdfPage": 190,
                   "pdfPageScope": "row",
                   "pageStatus": "extracted_pdf_row",
                   "operand": {
-                    "amount": 25000,
+                    "amount": 20500,
                     "currency": "USD"
                   }
                 }
               ]
             }
           ],
-          "amount_usd": 25000,
+          "amount_usd": 20500,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
               "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DWA — Voluntary contributions",
-              "rowLabel": "Activities (DGA)",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Viet Nam",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 1.46.1 — Voluntary contributions",
-              "pdfPage": 140,
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 190,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
-                "amount": 25000,
+                "amount": 20500,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SZA",
+          "fund_name": "Trust Fund in Support of Political Affairs",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 5000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                  "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                  "label": "SZA — Voluntary contributions",
+                  "rowLabel": "Vietnam",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
+                  "pdfPage": 118,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 5000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 5000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+              "label": "SZA — Voluntary contributions",
+              "rowLabel": "Vietnam",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
+              "pdfPage": 118,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
                 "currency": "USD"
               }
             }
@@ -86951,94 +87085,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 20556,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Viet Nam",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 20500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Viet Nam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 190,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 20500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 20500,
-      "positive_amount_usd": 20500,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Viet Nam"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 20500,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                  "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                  "label": "BKT — Voluntary contributions",
-                  "rowLabel": "Viet Nam",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-                  "pdfPage": 190,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 20500,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 20500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Viet Nam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 190,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 20500,
                 "currency": "USD"
               }
             }
@@ -94659,94 +94705,6 @@
       ]
     },
     {
-      "name": "Vietnam",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 5000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "Vietnam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 118,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 5000,
-      "positive_amount_usd": 5000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Vietnam"
-      ],
-      "destinations": [
-        {
-          "fund_code": "SZA",
-          "fund_name": "Trust Fund in Support of Political Affairs",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 5000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                  "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                  "label": "SZA — Voluntary contributions",
-                  "rowLabel": "Vietnam",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-                  "pdfPage": 118,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 5000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 5000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "Vietnam",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 118,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Vodafone Group plc",
       "flows": [
         {
@@ -99692,94 +99650,6 @@
       ]
     },
     {
-      "name": "Beijing Sindicatum Clean Energy Technology And Services Company Ltd.",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 1875,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Beijing Sindicatum Clean Energy Technology And Services Company Ltd.",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 423,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1875,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 1875,
-      "positive_amount_usd": 1875,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Beijing Sindicatum Clean Energy Technology And Services Company Ltd."
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 1875,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                  "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                  "label": "DSA — Voluntary contributions",
-                  "rowLabel": "Beijing Sindicatum Clean Energy Technology And Services Company Ltd.",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-                  "pdfPage": 423,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1875,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1875,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Beijing Sindicatum Clean Energy Technology And Services Company Ltd.",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 423,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1875,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Iraq",
       "flows": [
         {
@@ -102237,145 +102107,6 @@
               "operand": {
                 "amount": 27,
                 "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "(DWA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 0,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(DWA)",
-              "columnHeader": "Monetary",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 41,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 0,
-                "currency": "USD",
-                "rowSign": 0
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(DWA)",
-              "columnHeader": "In-kind",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 41,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 0,
-                "currency": "USD",
-                "rowSign": 0
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 0,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(DWA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DGA",
-          "fund_name": "Trust Fund for Global and Regional Disarmament Activities",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 0,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                  "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "(DWA)",
-                  "columnHeader": "Monetary",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 41,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 0,
-                    "currency": "USD",
-                    "rowSign": 0
-                  }
-                },
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                  "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "(DWA)",
-                  "columnHeader": "In-kind",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 41,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 0,
-                    "currency": "USD",
-                    "rowSign": 0
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 0,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(DWA)",
-              "columnHeader": "Monetary",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 41,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 0,
-                "currency": "USD",
-                "rowSign": 0
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-              "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "(DWA)",
-              "columnHeader": "In-kind",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 41,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 0,
-                "currency": "USD",
-                "rowSign": 0
               }
             }
           ]
@@ -105358,7 +105089,7 @@
     },
     {
       "label": "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)",
-      "amount_usd": -506899
+      "amount_usd": -481899
     },
     {
       "label": "From/(To) Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs (JPO)",
@@ -105415,6 +105146,10 @@
     {
       "label": "From/(To) Trust Fund for the United Nations Disarmament Info Programme",
       "amount_usd": -25000
+    },
+    {
+      "label": "From/(To) Trust Fund for the United Nations Disarmament Information Programme (DWA)",
+      "amount_usd": 0
     },
     {
       "label": "From/(To) Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",

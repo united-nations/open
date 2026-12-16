@@ -205,7 +205,8 @@ class AuditRemediationTests(unittest.TestCase):
         for path, references, reporting_year, lens in [
             ('un-secretariat-expenses.csv', {'A/78/726', 'A/78/638'}, 2023, 'expenditure-2022'),
             ('un-secretariat-expenses-2024.csv', {'A/79/788', 'A/79/680'}, 2024, 'expenditure-2023'),
-            ('un-secretariat-expenses-2025.csv', {'A/80/643', 'A/80/631'}, 2025, 'approved-2024'),
+            # 2025 rows are 2024/25 expenditure (reviewed corrections, DECISION S1).
+            ('un-secretariat-expenses-2025.csv', {'A/80/643', 'A/80/631'}, 2025, 'expenditure-2024'),
         ]:
             with (ROOT / 'data' / path).open() as stream:
                 arwo_total = sum(float(row['AMOUNT']) for row in csv.DictReader(stream)

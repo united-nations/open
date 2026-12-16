@@ -212,7 +212,7 @@
   },
   "itc-estimate": {
     "kind": "limitation",
-    "short": "The overview converts the International Trade Centre’s reported expenditure from Swiss francs to US dollars using the budget document’s exchange rate.",
+    "short": "From 2022, the overview converts International Trade Centre expenditure from Swiss francs to US dollars at the next year’s budget rate. Earlier figures are US-dollar amounts.",
     "charts": ["secretariat-overview"]
   },
   "latest-year": {
@@ -229,14 +229,6 @@
     "question": "On the Locations page, does a country’s figure show money used there or money that the country gives?",
     "group": "which-number",
     "rank": 5,
-    "charts": ["locations-map"]
-  },
-  "location-coverage-by-year": {
-    "kind": "faq",
-    "short": "The location data reports peacekeeping by country from 2019, and under its own name from 2020; earlier years show one global amount or none.",
-    "question": "Why does peacekeeping appear differently on the Locations page in some years?",
-    "group": "which-number",
-    "rank": 8,
     "charts": ["locations-map"]
   },
   "location-totals": {
@@ -269,15 +261,15 @@
   },
   "outstanding-over-100": {
     "kind": "faq",
-    "short": "The balance includes amounts the UN Secretariat shows as outstanding for the current year and earlier years.",
+    "short": "The balance includes amounts the Committee on Contributions shows as outstanding for the current year and earlier years.",
     "question": "What does a regular-budget outstanding balance include?",
     "group": "payments",
     "rank": 3,
     "charts": ["rb-contributors"]
   },
-  "overview-2025-apportionments": {
+  "overview-2025-irmct-budget": {
     "kind": "limitation",
-    "short": "For 2025, the Residual Mechanism’s assessed figure is its approved budget. Peacekeeping, including support in Headquarters departments, shows expenditure for July 2024 to June 2025.",
+    "short": "For 2025, the Residual Mechanism figure is its approved budget, because its 2025 expenditure is not yet published. Peacekeeping figures for 2025 are expenditure for July 2024 to June 2025.",
     "charts": ["secretariat-overview"]
   },
   "pooled-funds-not-additive": {
@@ -295,7 +287,7 @@
   },
   "ppb-provisional": {
     "kind": "limitation",
-    "short": "Some budget sections say that their expenditure is not final: 13 sections for 2024 and 12 sections for 2025.",
+    "short": "The 2026 budget documents for UNHCR and UN-Women call their 2024 expenditure provisional.",
     "charts": ["programme-budget"]
   },
   "programme-vs-regular-budget": {
@@ -308,12 +300,12 @@
   },
   "rb-grants-to-entities": {
     "kind": "definition",
-    "short": "The programme budget shows regular-budget grants for UNHCR, UNRWA and UN-Women. The expenditure view also includes their extrabudgetary expenditure.",
+    "short": "The programme budget shows regular-budget grants for UNHCR, UNRWA and UN-Women.",
     "charts": ["programme-budget"]
   },
   "rb-outstanding-snapshot": {
     "kind": "definition",
-    "short": "The UN Secretariat’s financial situation presentations show the amount outstanding at the end of September (4 October in 2019, 8 October in 2021), including earlier years.",
+    "short": "The Committee on Contributions shows the amount outstanding on 30 September, including earlier years.",
     "charts": ["rb-contributors"]
   },
   "regular-budget-definition": {
@@ -391,7 +383,7 @@
   },
   "unhcr-unrwa-unwomen": {
     "kind": "faq",
-    "short": "Each of these organizations receives a regular-budget grant, and the programme budget documents also report their extrabudgetary expenditure.",
+    "short": "The programme budget shows a regular-budget grant for each of these organizations.",
     "question": "Why do UNHCR, UNRWA and UN-Women appear in the Secretariat’s budget?",
     "group": "who-is-counted",
     "rank": 2,

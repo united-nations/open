@@ -1,0 +1,796 @@
+{
+ "description": "Printed expenditure by peacekeeping component for each 1 July-30 June period, from the table 'Financial position and performance ... by peacekeeping component' in the consolidated overview report on the financing of peacekeeping operations. Amounts are printed in thousands of USD and stored here in USD. Year = the calendar year in which the period ends. SUPPORT_ACCOUNT is the support account for peacekeeping operations; budgeted voluntary contributions in kind are not included. Reviewed transcription (2026-12-16); python/secretariat_controls.py checks the overview rows against it.",
+ "years": [
+  {
+   "year": 2019,
+   "financialYear": "2018/19",
+   "symbol": "A/74/736",
+   "url": "https://documents.un.org/api/symbol/access?s=A/74/736&l=en&t=pdf",
+   "printedSubtotal": 7117062500,
+   "components": [
+    {
+     "code": "MINUJUSTH",
+     "printedLabel": "MINUJUSTH",
+     "expenditure": 121266600,
+     "apportionment": 121455900,
+     "pdfPage": 68
+    },
+    {
+     "code": "MINURSO",
+     "printedLabel": "MINURSO",
+     "expenditure": 52315100,
+     "apportionment": 52350800,
+     "pdfPage": 68
+    },
+    {
+     "code": "MINUSCA",
+     "printedLabel": "MINUSCA",
+     "expenditure": 900643400,
+     "apportionment": 930211900,
+     "pdfPage": 69
+    },
+    {
+     "code": "MINUSMA",
+     "printedLabel": "MINUSMA",
+     "expenditure": 1105667000,
+     "apportionment": 1107318900,
+     "pdfPage": 69
+    },
+    {
+     "code": "MONUSCO",
+     "printedLabel": "MONUSCO",
+     "expenditure": 1194557200,
+     "apportionment": 1194619500,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNAMID",
+     "printedLabel": "UNAMID",
+     "expenditure": 714977600,
+     "apportionment": 715522700,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNDOF",
+     "printedLabel": "UNDOF",
+     "expenditure": 59037100,
+     "apportionment": 60295100,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNFICYP",
+     "printedLabel": "UNFICYP",
+     "expenditure": 51556900,
+     "apportionment": 52938900,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNIFIL",
+     "printedLabel": "UNIFIL",
+     "expenditure": 474375900,
+     "apportionment": 474406700,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNISFA",
+     "printedLabel": "UNISFA",
+     "expenditure": 259766300,
+     "apportionment": 263858100,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNMIK",
+     "printedLabel": "UNMIK",
+     "expenditure": 37191700,
+     "apportionment": 37192700,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNMISS",
+     "printedLabel": "UNMISS",
+     "expenditure": 1150107100,
+     "apportionment": 1150894000,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNSOS",
+     "printedLabel": "UNSOS",
+     "expenditure": 557382200,
+     "apportionment": 558152300,
+     "pdfPage": 69
+    },
+    {
+     "code": "UNLB",
+     "printedLabel": "United Nations Logistics Base at Brindisi",
+     "expenditure": 82078800,
+     "apportionment": 82448900,
+     "pdfPage": 69
+    },
+    {
+     "code": "RSCE",
+     "printedLabel": "Regional Service Centre in Entebbe",
+     "expenditure": 31436100,
+     "apportionment": 31438900,
+     "pdfPage": 69
+    },
+    {
+     "code": "SUPPORT_ACCOUNT",
+     "printedLabel": "Support account",
+     "expenditure": 324703500,
+     "apportionment": 324703500,
+     "pdfPage": 69
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "financialYear": "2019/20",
+   "symbol": "A/75/786",
+   "url": "https://documents.un.org/api/symbol/access?s=A/75/786&l=en&t=pdf",
+   "printedSubtotal": 6711367300,
+   "components": [
+    {
+     "code": "MINUJUSTH",
+     "printedLabel": "MINUJUSTH",
+     "expenditure": 38694400,
+     "apportionment": 49122900,
+     "pdfPage": 73
+    },
+    {
+     "code": "MINURSO",
+     "printedLabel": "MINURSO",
+     "expenditure": 55734000,
+     "apportionment": 56347400,
+     "pdfPage": 73
+    },
+    {
+     "code": "MINUSCA",
+     "printedLabel": "MINUSCA",
+     "expenditure": 895690300,
+     "apportionment": 910057500,
+     "pdfPage": 73
+    },
+    {
+     "code": "MINUSMA",
+     "printedLabel": "MINUSMA",
+     "expenditure": 1136908900,
+     "apportionment": 1138457900,
+     "pdfPage": 73
+    },
+    {
+     "code": "MONUSCO",
+     "printedLabel": "MONUSCO",
+     "expenditure": 1036092000,
+     "apportionment": 1048690400,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNAMID",
+     "printedLabel": "UNAMID",
+     "expenditure": 509292600,
+     "apportionment": 514505600,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNDOF",
+     "printedLabel": "UNDOF",
+     "expenditure": 60927100,
+     "apportionment": 69409400,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNFICYP",
+     "printedLabel": "UNFICYP",
+     "expenditure": 49392500,
+     "apportionment": 50785300,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNIFIL",
+     "printedLabel": "UNIFIL",
+     "expenditure": 479886100,
+     "apportionment": 480102600,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNISFA",
+     "printedLabel": "UNISFA",
+     "expenditure": 259010300,
+     "apportionment": 260177000,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNMIK",
+     "printedLabel": "UNMIK",
+     "expenditure": 37239900,
+     "apportionment": 37246700,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNMISS",
+     "printedLabel": "UNMISS",
+     "expenditure": 1182499200,
+     "apportionment": 1183447300,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNSOS",
+     "printedLabel": "UNSOS",
+     "expenditure": 522490200,
+     "apportionment": 564558100,
+     "pdfPage": 73
+    },
+    {
+     "code": "UNLB",
+     "printedLabel": "United Nations Logistics Base at Brindisi",
+     "expenditure": 63266500,
+     "apportionment": 63381400,
+     "pdfPage": 73
+    },
+    {
+     "code": "RSCE",
+     "printedLabel": "Regional Service Centre in Entebbe",
+     "expenditure": 35375900,
+     "apportionment": 35386900,
+     "pdfPage": 73
+    },
+    {
+     "code": "SUPPORT_ACCOUNT",
+     "printedLabel": "Support account",
+     "expenditure": 348867400,
+     "apportionment": 348868000,
+     "pdfPage": 73
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "financialYear": "2020/21",
+   "symbol": "A/76/717",
+   "url": "https://documents.un.org/api/symbol/access?s=A/76/717&l=en&t=pdf",
+   "printedSubtotal": 6610340900,
+   "components": [
+    {
+     "code": "MINURSO",
+     "printedLabel": "MINURSO",
+     "expenditure": 56239800,
+     "apportionment": 57524700,
+     "pdfPage": 79
+    },
+    {
+     "code": "MINUSCA",
+     "printedLabel": "MINUSCA",
+     "expenditure": 936317800,
+     "apportionment": 937711700,
+     "pdfPage": 79
+    },
+    {
+     "code": "MINUSMA",
+     "printedLabel": "MINUSMA",
+     "expenditure": 1103359200,
+     "apportionment": 1183384700,
+     "pdfPage": 79
+    },
+    {
+     "code": "MONUSCO",
+     "printedLabel": "MONUSCO",
+     "expenditure": 1002121600,
+     "apportionment": 1075338600,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNAMID",
+     "printedLabel": "UNAMID",
+     "expenditure": 477342800,
+     "apportionment": 484687100,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNDOF",
+     "printedLabel": "UNDOF",
+     "expenditure": 60282300,
+     "apportionment": 63343200,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNFICYP",
+     "printedLabel": "UNFICYP",
+     "expenditure": 51726300,
+     "apportionment": 51750100,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNIFIL",
+     "printedLabel": "UNIFIL",
+     "expenditure": 468733300,
+     "apportionment": 480649100,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNISFA",
+     "printedLabel": "UNISFA",
+     "expenditure": 263187500,
+     "apportionment": 263783900,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNMIK",
+     "printedLabel": "UNMIK",
+     "expenditure": 39682800,
+     "apportionment": 39827300,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNMISS",
+     "printedLabel": "UNMISS",
+     "expenditure": 1171901300,
+     "apportionment": 1178515100,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNSOS",
+     "printedLabel": "UNSOS",
+     "expenditure": 525615700,
+     "apportionment": 550608600,
+     "pdfPage": 79
+    },
+    {
+     "code": "UNLB",
+     "printedLabel": "UNLB",
+     "expenditure": 62053100,
+     "apportionment": 62058200,
+     "pdfPage": 79
+    },
+    {
+     "code": "RSCE",
+     "printedLabel": "RSCE",
+     "expenditure": 36284500,
+     "apportionment": 37159200,
+     "pdfPage": 79
+    },
+    {
+     "code": "SUPPORT_ACCOUNT",
+     "printedLabel": "Support account",
+     "expenditure": 355492900,
+     "apportionment": 355694200,
+     "pdfPage": 79
+    }
+   ]
+  },
+  {
+   "year": 2022,
+   "financialYear": "2021/22",
+   "symbol": "A/77/779",
+   "url": "https://documents.un.org/api/symbol/access?s=A/77/779&l=en&t=pdf",
+   "printedSubtotal": 6393718200,
+   "components": [
+    {
+     "code": "MINURSO",
+     "printedLabel": "MINURSO",
+     "expenditure": 55851000,
+     "apportionment": 56537800,
+     "pdfPage": 100
+    },
+    {
+     "code": "MINUSCA",
+     "printedLabel": "MINUSCA",
+     "expenditure": 1036279000,
+     "apportionment": 1036595600,
+     "pdfPage": 100
+    },
+    {
+     "code": "MINUSMA",
+     "printedLabel": "MINUSMA",
+     "expenditure": 1170031300,
+     "apportionment": 1171612500,
+     "pdfPage": 100
+    },
+    {
+     "code": "MONUSCO",
+     "printedLabel": "MONUSCO",
+     "expenditure": 1018856400,
+     "apportionment": 1042728900,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNAMID",
+     "printedLabel": "UNAMID",
+     "expenditure": 64881700,
+     "apportionment": 78855900,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNDOF",
+     "printedLabel": "UNDOF",
+     "expenditure": 61197700,
+     "apportionment": 61218200,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNFICYP",
+     "printedLabel": "UNFICYP",
+     "expenditure": 52139200,
+     "apportionment": 53798000,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNIFIL",
+     "printedLabel": "UNIFIL",
+     "expenditure": 476825800,
+     "apportionment": 476842000,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNISFA",
+     "printedLabel": "UNISFA",
+     "expenditure": 326810000,
+     "apportionment": 327949000,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNMIK",
+     "printedLabel": "UNMIK",
+     "expenditure": 40612600,
+     "apportionment": 41298500,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNMISS",
+     "printedLabel": "UNMISS",
+     "expenditure": 1115045600,
+     "apportionment": 1115633900,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNSOS",
+     "printedLabel": "UNSOS",
+     "expenditure": 516411000,
+     "apportionment": 519874500,
+     "pdfPage": 100
+    },
+    {
+     "code": "UNLB",
+     "printedLabel": "UNLB",
+     "expenditure": 65621700,
+     "apportionment": 65694700,
+     "pdfPage": 100
+    },
+    {
+     "code": "RSCE",
+     "printedLabel": "RSCE",
+     "expenditure": 39751400,
+     "apportionment": 40272300,
+     "pdfPage": 100
+    },
+    {
+     "code": "SUPPORT_ACCOUNT",
+     "printedLabel": "Support account",
+     "expenditure": 353403800,
+     "apportionment": 356413100,
+     "pdfPage": 100
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "financialYear": "2022/23",
+   "symbol": "A/78/726",
+   "url": "https://documents.un.org/api/symbol/access?s=A/78/726&l=en&t=pdf",
+   "printedSubtotal": 6382792300,
+   "components": [
+    {
+     "code": "MINURSO",
+     "printedLabel": "MINURSO",
+     "expenditure": 57863500,
+     "apportionment": 60592700,
+     "pdfPage": 77
+    },
+    {
+     "code": "MINUSCA",
+     "printedLabel": "MINUSCA",
+     "expenditure": 1073901900,
+     "apportionment": 1074387700,
+     "pdfPage": 77
+    },
+    {
+     "code": "MINUSMA",
+     "printedLabel": "MINUSMA",
+     "expenditure": 1192292200,
+     "apportionment": 1245045100,
+     "pdfPage": 77
+    },
+    {
+     "code": "MONUSCO",
+     "printedLabel": "MONUSCO",
+     "expenditure": 1015835500,
+     "apportionment": 1030269900,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNDOF",
+     "printedLabel": "UNDOF",
+     "expenditure": 64987600,
+     "apportionment": 65578400,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNFICYP",
+     "printedLabel": "UNFICYP",
+     "expenditure": 53027300,
+     "apportionment": 54018600,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNIFIL",
+     "printedLabel": "UNIFIL",
+     "expenditure": 502919100,
+     "apportionment": 502920500,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNISFA",
+     "printedLabel": "UNISFA",
+     "expenditure": 267775400,
+     "apportionment": 268169700,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNMIK",
+     "printedLabel": "UNMIK",
+     "expenditure": 40665900,
+     "apportionment": 41947300,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNMISS",
+     "printedLabel": "UNMISS",
+     "expenditure": 1121657800,
+     "apportionment": 1121659000,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNSOS",
+     "printedLabel": "UNSOS",
+     "expenditure": 517284000,
+     "apportionment": 521696700,
+     "pdfPage": 77
+    },
+    {
+     "code": "UNLB",
+     "printedLabel": "UNLB",
+     "expenditure": 64295500,
+     "apportionment": 65958600,
+     "pdfPage": 78
+    },
+    {
+     "code": "RSCE",
+     "printedLabel": "RSCE",
+     "expenditure": 41733700,
+     "apportionment": 43122200,
+     "pdfPage": 78
+    },
+    {
+     "code": "SUPPORT_ACCOUNT",
+     "printedLabel": "Support account",
+     "expenditure": 368552900,
+     "apportionment": 371787000,
+     "pdfPage": 78
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "financialYear": "2023/24",
+   "symbol": "A/79/788",
+   "url": "https://documents.un.org/api/symbol/access?s=A/79/788&l=en&t=pdf",
+   "printedSubtotal": 6187007400,
+   "components": [
+    {
+     "code": "MINURSO",
+     "printedLabel": "MINURSO",
+     "expenditure": 64209100,
+     "apportionment": 64559200,
+     "pdfPage": 83
+    },
+    {
+     "code": "MINUSCA",
+     "printedLabel": "MINUSCA",
+     "expenditure": 1142981500,
+     "apportionment": 1145558700,
+     "pdfPage": 83
+    },
+    {
+     "code": "MINUSMA",
+     "printedLabel": "MINUSMA",
+     "expenditure": 833809900,
+     "apportionment": 866865700,
+     "pdfPage": 83
+    },
+    {
+     "code": "MONUSCO",
+     "printedLabel": "MONUSCO",
+     "expenditure": 1000358900,
+     "apportionment": 1064353200,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNDOF",
+     "printedLabel": "UNDOF",
+     "expenditure": 66910500,
+     "apportionment": 69314200,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNFICYP",
+     "printedLabel": "UNFICYP",
+     "expenditure": 56086300,
+     "apportionment": 56225300,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNIFIL",
+     "printedLabel": "UNIFIL",
+     "expenditure": 511532400,
+     "apportionment": 537367000,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNISFA",
+     "printedLabel": "UNISFA",
+     "expenditure": 287112000,
+     "apportionment": 287220900,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNMIK",
+     "printedLabel": "UNMIK",
+     "expenditure": 40628900,
+     "apportionment": 40666500,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNMISS",
+     "printedLabel": "UNMISS",
+     "expenditure": 1154913900,
+     "apportionment": 1164288000,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNSOS",
+     "printedLabel": "UNSOS",
+     "expenditure": 532975400,
+     "apportionment": 551590900,
+     "pdfPage": 83
+    },
+    {
+     "code": "UNLB",
+     "printedLabel": "United Nations Logistics Base",
+     "expenditure": 65766400,
+     "apportionment": 65977500,
+     "pdfPage": 84
+    },
+    {
+     "code": "RSCE",
+     "printedLabel": "Regional Service Centre",
+     "expenditure": 43533200,
+     "apportionment": 43647400,
+     "pdfPage": 84
+    },
+    {
+     "code": "SUPPORT_ACCOUNT",
+     "printedLabel": "Support account",
+     "expenditure": 386189000,
+     "apportionment": 387808200,
+     "pdfPage": 84
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "financialYear": "2024/25",
+   "symbol": "A/80/643",
+   "url": "https://documents.un.org/api/symbol/access?s=A/80/643&l=en&t=pdf",
+   "printedSubtotal": 5432349200,
+   "components": [
+    {
+     "code": "MINURSO",
+     "printedLabel": "MINURSO",
+     "expenditure": 64732400,
+     "apportionment": 68791100,
+     "pdfPage": 74
+    },
+    {
+     "code": "MINUSCA",
+     "printedLabel": "MINUSCA",
+     "expenditure": 1146269100,
+     "apportionment": 1171619700,
+     "pdfPage": 74
+    },
+    {
+     "code": "MINUSMA",
+     "printedLabel": "MINUSMA",
+     "expenditure": 164805900,
+     "apportionment": 202783500,
+     "pdfPage": 74
+    },
+    {
+     "code": "MONUSCO",
+     "printedLabel": "MONUSCO",
+     "expenditure": 893099400,
+     "apportionment": 907983500,
+     "pdfPage": 74
+    },
+    {
+     "code": "UNDOF",
+     "printedLabel": "UNDOF",
+     "expenditure": 67872200,
+     "apportionment": 68743800,
+     "pdfPage": 74
+    },
+    {
+     "code": "UNFICYP",
+     "printedLabel": "UNFICYP",
+     "expenditure": 55269000,
+     "apportionment": 56436100,
+     "pdfPage": 74
+    },
+    {
+     "code": "UNIFIL",
+     "printedLabel": "UNIFIL",
+     "expenditure": 519991200,
+     "apportionment": 536808200,
+     "pdfPage": 74
+    },
+    {
+     "code": "UNISFA",
+     "printedLabel": "UNISFA",
+     "expenditure": 296804100,
+     "apportionment": 297776200,
+     "pdfPage": 74
+    },
+    {
+     "code": "UNMIK",
+     "printedLabel": "UNMIK",
+     "expenditure": 43659600,
+     "apportionment": 43684700,
+     "pdfPage": 74
+    },
+    {
+     "code": "UNMISS",
+     "printedLabel": "UNMISS",
+     "expenditure": 1199382400,
+     "apportionment": 1237887300,
+     "pdfPage": 74
+    },
+    {
+     "code": "UNSOS",
+     "printedLabel": "UNSOS",
+     "expenditure": 486293900,
+     "apportionment": 499765200,
+     "pdfPage": 75
+    },
+    {
+     "code": "UNLB",
+     "printedLabel": "UNLB",
+     "expenditure": 66750100,
+     "apportionment": 67935300,
+     "pdfPage": 75
+    },
+    {
+     "code": "RSCE",
+     "printedLabel": "RSCE",
+     "expenditure": 48000700,
+     "apportionment": 48004100,
+     "pdfPage": 75
+    },
+    {
+     "code": "SUPPORT_ACCOUNT",
+     "printedLabel": "Support account",
+     "expenditure": 379419200,
+     "apportionment": 384229600,
+     "pdfPage": 75
+    }
+   ]
+  }
+ ]
+}

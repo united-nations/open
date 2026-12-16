@@ -20,6 +20,10 @@ from trust_fund_frontend_exports import (  # noqa: E402
     flow_breakdown,
     row_references,
     selected_contribution_rows,
+    merged_transfer_label,
+    merge_spelling_variants,
+    DAMAGED_TITLE,
+    REVIEWED_FUND_TITLES,
 )
 
 
@@ -292,6 +296,72 @@ class TrustFundFrontendExportTests(unittest.TestCase):
             "United States of America",
         )
         self.assertEqual(canonical_counterparty("Europena Union"), "European Union")
+
+
+    def test_transfer_rows_are_adjustments_with_or_without_space(self) -> None:
+        self.assertTrue(is_adjustment("From/(To)Trust Fund for Special Projects (LJA)"))
+        self.assertTrue(is_adjustment("(To)/From Trust Fund for Partnerships (QGB)"))
+        self.assertTrue(is_adjustment("Add/(Less): Other adjustments"))
+        self.assertFalse(is_adjustment("The Pacific Community (SPC)"))
+        self.assertEqual(canonical_counterparty("Foundation for the Global Compact /a"),
+                         "Foundation for the Global Compact")
+
+    def test_wrapped_and_joined_transfer_labels_restore_the_fund_title(self) -> None:
+        names = {"DGA": "Trust Fund for Global and Regional Disarmament Activities",
+                 "QGB": "Trust Fund for Partnerships"}
+        self.assertEqual(merged_transfer_label("Activities (DGA)", names, "From/(To)"),
+                         "From/(To) Trust Fund for Global and Regional Disarmament Activities (DGA)")
+        self.assertEqual(
+            merged_transfer_label("(To)/From Trust Fund for Partnerships (QGB) (To)/From Trust Fund for Statistical", names, "From/(To)"),
+            "(To)/From Trust Fund for Partnerships (QGB)")
+        # A donor that is not a fund keeps its printed name.
+        self.assertEqual(merged_transfer_label("The Pacific Community (SPC)", names, "From/(To)"),
+                         "The Pacific Community (SPC)")
+        # The tail must be the end of the fund title.
+        self.assertEqual(merged_transfer_label("Partners (DGA)", names, "From/(To)"), "Partners (DGA)")
+
+    def test_spelling_variants_take_one_name(self) -> None:
+        names = pd.Series(["Viet Nam", "Viet nam", "Viet Nam", "Japan"])
+        self.assertEqual(merge_spelling_variants(names, pd.Series([1, 2, 3, 4])).tolist(),
+                         ["Viet Nam", "Viet Nam", "Viet Nam", "Japan"])
+
+    def test_damaged_font_titles_have_reviewed_titles(self) -> None:
+        self.assertIn("827 (1993)", REVIEWED_FUND_TITLES["IOA"])
+        self.assertTrue(DAMAGED_TITLE.search("Established by Security Council Resolution UOT (NVVP)"))
+        self.assertFalse(any(DAMAGED_TITLE.search(t) for t in REVIEWED_FUND_TITLES.values()))
+
+    def test_published_contributors_have_no_fund_rows_fragments_or_variants(self) -> None:
+        import json
+        import re
+        root = Path(__file__).resolve().parents[2] / "public/data"
+        legitimate_coded_donors = {"The Pacific Community (SPC)", "Corporacion de Desarrollo Productivo (CDP)"}
+        for year in range(2017, 2026):
+            payload = json.loads((root / f"trust-fund-contributors-{year}.json").read_text())
+            keys: dict[str, str] = {}
+            for contributor in payload["contributors"]:
+                name = contributor["name"]
+                voluntary = any(flow["type"] == "voluntary_contribution" for flow in contributor["flows"])
+                if voluntary and re.search(r"\([A-Z0-9]{3}\)$", name):
+                    self.assertIn(name, legitimate_coded_donors, (year, name))
+                self.assertFalse(re.search(r"(?:\s/[a-z]|\s-|\bof|\bNorthern)$", name), (year, name))
+                key = re.sub(r"[^a-z0-9]+", "", name.casefold())
+                self.assertNotIn(key, keys, (year, name, keys.get(key)))
+                keys[key] = name
+            for adjustment in payload["adjustments"]:
+                self.assertNotRegex(adjustment["label"], r"(?i)(?:from/\(to\)|\(to\)/from).*(?:from/\(to\)|\(to\)/from)")
+
+
+    def test_published_fund_labels_are_current(self) -> None:
+        """A stale export kept damaged-font titles (2025 HCB printed "rken")."""
+        import json
+        root = Path(__file__).resolve().parents[2] / "public/data"
+        for year in range(2017, 2026):
+            payload = json.loads((root / f"budget-trust-funds-{year}.json").read_text())
+            for node in payload["nodes"]:
+                code = node["id"].rsplit(":fund:", 1)[-1] if ":fund:" in node["id"] else None
+                self.assertFalse(DAMAGED_TITLE.search(node.get("label") or ""), (year, node["id"]))
+                if code in REVIEWED_FUND_TITLES:
+                    self.assertEqual(node["label"], REVIEWED_FUND_TITLES[code], (year, node["id"]))
 
 
 if __name__ == "__main__":

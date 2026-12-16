@@ -22,16 +22,43 @@ test("the ITC 2024 extrabudgetary amount is labelled converted 2024 expenditure 
   assert.equal(record.reference, "A/79/6");
 });
 
-test("only reviewed cells carry an amount basis", () => {
+test("every cell states its amount basis; only ITC 2022-2025 is converted", () => {
   for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025]) {
-    const labelled = overview(year).entities.flatMap((entity) =>
+    const data = overview(year);
+    for (const entity of data.entities)
+      for (const cell of entity.cells)
+        assert.ok(cell.amountBasis, `${year}:${entity.code}`);
+    const converted = data.entities.flatMap((entity) =>
       entity.cells
-        .filter((cell) => cell.amountBasis)
+        .filter((cell) => cell.amountBasis === "converted_expenditure")
         .map((cell) => `${year}:${entity.code}:${cell.funding_source}`),
     );
     assert.deepEqual(
-      labelled,
-      year === 2024 ? ["2024:ITC:extrabudgetary"] : [],
+      converted,
+      year >= 2022 ? [`${year}:ITC:extrabudgetary`] : [],
     );
   }
+});
+
+test("2025 peacekeeping rows are 2024/25 expenditure; IRMCT 2025 is labelled approved budget", () => {
+  const data = overview(2025);
+  const record = (code) =>
+    data.records.filter(
+      (r) => r.code === code && r.funding_source === "other_assessed",
+    );
+  const [minurso] = record("MINURSO");
+  assert.equal(minurso.amount, 64732400);
+  assert.equal(minurso.amountBasis, "performance_report_expenditure");
+  assert.equal(minurso.financial_year, "2024/25");
+  const [irmct] = data.records.filter(
+    (r) => r.original_code === "MICT" && r.funding_source === "other_assessed",
+  );
+  assert.equal(irmct.amountBasis, "approved_budget");
+});
+
+test("every peacekeeping record has a July-June financial year", () => {
+  for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025])
+    for (const record of overview(year).records)
+      if (record.amountBasis === "performance_report_expenditure")
+        assert.match(record.financial_year, /^\d{4}\/\d{2}$/);
 });

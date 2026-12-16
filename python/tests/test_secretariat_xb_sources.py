@@ -37,6 +37,20 @@ class AmountTests(unittest.TestCase):
         with self.assertRaises(Exception):
             xb.amount('')  # A blank is not an observed zero.
 
+    def test_amount_pattern_is_strict(self):
+        for value in ['97 174a', '1 2 3', '12 34', '31 December 2023', '1.234.567']:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                xb.amount(value)
+        self.assertEqual(xb.amount('1 234 567', unit=1), ('1234567', False))
+        self.assertEqual(xb.amount('1234567', unit=1), ('1234567', False))
+
+    def test_unreviewed_dropped_or_borrowed_rows_fail(self):
+        xb.check_table_events('itc-accounts-2023', 41, {'dropped': [{'label': 'Reference'}], 'borrowed': []})
+        with self.assertRaises(ValueError):
+            xb.check_table_events('itc-accounts-2023', 41, {'dropped': [{'label': 'Total expenses'}], 'borrowed': []})
+        with self.assertRaises(ValueError):
+            xb.check_table_events('unep-accounts-2023', 142, {'dropped': [], 'borrowed': [{'label': 'support cost'}]})
+
 
 class SourceCorpusTests(unittest.TestCase):
     @classmethod

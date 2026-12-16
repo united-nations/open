@@ -5,8 +5,8 @@
     "measure": "Contributions and transfers",
     "statement_total_usd": 3397433009,
     "named_rows_total_usd": 2932159160,
-    "contributor_total_usd": 3420052474,
-    "adjustment_total_usd": -22619465,
+    "contributor_total_usd": 3416110420,
+    "adjustment_total_usd": -18677411,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
     "unresolved_entity_amount_usd": 20000,
@@ -9614,7 +9614,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -19764,7 +19764,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -22991,7 +22991,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -28936,7 +28936,7 @@
         },
         {
           "fund_code": "IOA",
-          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution UOT (NVVP)",
+          "fund_name": "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by Security Council Resolution 827 (1993)",
           "entity_code": "MICT",
           "entity_name": "MICT",
           "entity_id": "trust-fund-entity:MICT",
@@ -43691,7 +43691,7 @@
       ]
     },
     {
-      "name": "UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -45864,168 +45864,6 @@
       ]
     },
     {
-      "name": "Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 2590799,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "AHA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-              "pdfPage": 286,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2590799,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 8560,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "RIA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Internal transfers",
-              "pdfPage": 250,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8560,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 2599359,
-      "positive_amount_usd": 2599359,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "AHA",
-          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 2590799,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "AHA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-                  "pdfPage": 286,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2590799,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2590799,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "AHA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Voluntary contributions",
-              "pdfPage": 286,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2590799,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "RIA",
-          "fund_name": "United Nations Research Institute for Social Development",
-          "entity_code": "UNRISD",
-          "entity_name": "United Nations Research Institute for Social Development",
-          "entity_id": "trust-fund-entity:UNRISD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 8560,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "RIA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.32.1 — Internal transfers",
-                  "pdfPage": 250,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 8560,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 8560,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "RIA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Internal transfers",
-              "pdfPage": 250,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8560,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Kazakhstan",
       "flows": [
         {
@@ -47874,366 +47712,6 @@
       ]
     },
     {
-      "name": "Trust Fund for United Nations Peace and Development (PDF)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 299600,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 377,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 299600,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 1624184,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "BKT — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Internal transfers",
-              "pdfPage": 163,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 392327,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "HDM — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Internal transfers",
-              "pdfPage": 203,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 294188,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "LLS — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.24.1 — Internal transfers",
-              "pdfPage": 226,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 496044,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "TXB — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Internal transfers",
-              "pdfPage": 259,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 441625,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 1923784,
-      "positive_amount_usd": 1923784,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund for United Nations Peace and Development (PDF)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LLS",
-          "fund_name": "Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS)",
-          "entity_code": "UN-OHRLLS",
-          "entity_name": "Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States",
-          "entity_id": "trust-fund-entity:UN-OHRLLS",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 496044,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "LLS — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.24.1 — Internal transfers",
-                  "pdfPage": 226,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 496044,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 496044,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "LLS — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.24.1 — Internal transfers",
-              "pdfPage": 226,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 496044,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 441625,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "TXB — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Internal transfers",
-                  "pdfPage": 259,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 441625,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 441625,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "TXB — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Internal transfers",
-              "pdfPage": 259,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 441625,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 392327,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "BKT — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Internal transfers",
-                  "pdfPage": 163,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 392327,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 392327,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "BKT — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Internal transfers",
-              "pdfPage": 163,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 392327,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 299600,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "LJA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-                  "pdfPage": 377,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 299600,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 299600,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 377,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 299600,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HDM",
-          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 294188,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "HDM — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.15.1 — Internal transfers",
-                  "pdfPage": 203,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 294188,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 294188,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "HDM — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Internal transfers",
-              "pdfPage": 203,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 294188,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Poland",
       "flows": [
         {
@@ -49114,6 +48592,292 @@
       ]
     },
     {
+      "name": "Trust Fund for United Nations Peace and Development (PDF)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 1624184,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "BKT — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Internal transfers",
+              "pdfPage": 163,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 392327,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "HDM — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Internal transfers",
+              "pdfPage": 203,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 294188,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "LLS — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.24.1 — Internal transfers",
+              "pdfPage": 226,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 496044,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "TXB — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Internal transfers",
+              "pdfPage": 259,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 441625,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 1624184,
+      "positive_amount_usd": 1624184,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "From/(To) Trust Fund for United Nations Peace and Development (PDF)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "LLS",
+          "fund_name": "Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS)",
+          "entity_code": "UN-OHRLLS",
+          "entity_name": "Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States",
+          "entity_id": "trust-fund-entity:UN-OHRLLS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 496044,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                  "label": "LLS — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.24.1 — Internal transfers",
+                  "pdfPage": 226,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 496044,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 496044,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "LLS — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.24.1 — Internal transfers",
+              "pdfPage": 226,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 496044,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 441625,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                  "label": "TXB — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Internal transfers",
+                  "pdfPage": 259,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 441625,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 441625,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "TXB — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Internal transfers",
+              "pdfPage": 259,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 441625,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 392327,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                  "label": "BKT — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Internal transfers",
+                  "pdfPage": 163,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 392327,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 392327,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "BKT — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Internal transfers",
+              "pdfPage": 163,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 392327,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HDM",
+          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 294188,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                  "label": "HDM — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.15.1 — Internal transfers",
+                  "pdfPage": 203,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 294188,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 294188,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "HDM — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Internal transfers",
+              "pdfPage": 203,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 294188,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Nigeria",
       "flows": [
         {
@@ -49810,94 +49574,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -6575,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 1453286,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 40,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1453286,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 1453286,
-      "positive_amount_usd": 1453286,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DGA",
-          "fund_name": "Trust Fund for Global and Regional Disarmament Activities",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 1453286,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 40,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1453286,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1453286,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 40,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1453286,
                 "currency": "USD"
               }
             }
@@ -57716,94 +57392,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 502341,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "From/(To) ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 163,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 502341,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 502341,
-      "positive_amount_usd": 502341,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 502341,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "BKT — Voluntary contributions",
-                  "rowLabel": "From/(To) ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-                  "pdfPage": 163,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 502341,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 502341,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "From/(To) ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 163,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 502341,
                 "currency": "USD"
               }
             }
@@ -66216,94 +65804,6 @@
       ]
     },
     {
-      "name": "Trust Fund in Support Peacekeeping Activities (CPK)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 233935,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund in Support Peacekeeping Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 115,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 233935,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 233935,
-      "positive_amount_usd": 233935,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund in Support Peacekeeping Activities (CPK)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "SZA",
-          "fund_name": "Trust Fund in Support of Political Affairs",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 233935,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "SZA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund in Support Peacekeeping Activities (CPK)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-                  "pdfPage": 115,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 233935,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 233935,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund in Support Peacekeeping Activities (CPK)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 115,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 233935,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Eswatini",
       "flows": [
         {
@@ -70616,94 +70116,6 @@
       ]
     },
     {
-      "name": "Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 159287,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 377,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 159287,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 159287,
-      "positive_amount_usd": 159287,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 159287,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "LJA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-                  "pdfPage": 377,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 159287,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 159287,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 377,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 159287,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Global Entrepreneurship Network",
       "flows": [
         {
@@ -70968,7 +70380,7 @@
       ]
     },
     {
-      "name": "OPEC",
+      "name": "Organization of the Petroleum Exporting Countries - OPEC",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -70980,7 +70392,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
               "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
               "label": "TTA — Voluntary contributions",
-              "rowLabel": "OPEC",
+              "rowLabel": "Organization of the Petroleum Exporting Countries - OPEC",
               "columnHeader": "Total",
               "tableTitle": "Schedule 2.11.1 — Voluntary contributions",
               "pdfPage": 156,
@@ -70999,7 +70411,7 @@
       "positive_amount_usd": 146598,
       "negative_amount_usd": 0,
       "reported_names": [
-        "OPEC"
+        "Organization of the Petroleum Exporting Countries - OPEC"
       ],
       "destinations": [
         {
@@ -71020,7 +70432,7 @@
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                   "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
                   "label": "TTA — Voluntary contributions",
-                  "rowLabel": "OPEC",
+                  "rowLabel": "Organization of the Petroleum Exporting Countries - OPEC",
                   "columnHeader": "Total",
                   "tableTitle": "Schedule 2.11.1 — Voluntary contributions",
                   "pdfPage": 156,
@@ -71040,7 +70452,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
               "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
               "label": "TTA — Voluntary contributions",
-              "rowLabel": "OPEC",
+              "rowLabel": "Organization of the Petroleum Exporting Countries - OPEC",
               "columnHeader": "Total",
               "tableTitle": "Schedule 2.11.1 — Voluntary contributions",
               "pdfPage": 156,
@@ -82240,94 +81652,6 @@
       ]
     },
     {
-      "name": "Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 49621,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 40,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 49621,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 49621,
-      "positive_amount_usd": 49621,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DGA",
-          "fund_name": "Trust Fund for Global and Regional Disarmament Activities",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 49621,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "DGA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-                  "pdfPage": 40,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 49621,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 49621,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "DGA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.11.1 — Voluntary contributions",
-              "pdfPage": 40,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 49621,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "International Organization for Migration - IOM",
       "flows": [
         {
@@ -82980,94 +82304,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 12160,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund in Support of the Office of the President of the General Assembly (GAC)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 45662,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund in Support of the Office of the President of the General Assembly (GAC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 115,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 45662,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 45662,
-      "positive_amount_usd": 45662,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund in Support of the Office of the President of the General Assembly (GAC)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "SZA",
-          "fund_name": "Trust Fund in Support of Political Affairs",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 45662,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "SZA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund in Support of the Office of the President of the General Assembly (GAC)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-                  "pdfPage": 115,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 45662,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 45662,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund in Support of the Office of the President of the General Assembly (GAC)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 115,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 45662,
                 "currency": "USD"
               }
             }
@@ -91018,94 +90254,6 @@
       ]
     },
     {
-      "name": "Trust Funds converted from IMIS to be closed (CLO)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 14585,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Funds converted from IMIS to be closed (CLO)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 115,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 14585,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 14585,
-      "positive_amount_usd": 14585,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Funds converted from IMIS to be closed (CLO)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "SZA",
-          "fund_name": "Trust Fund in Support of Political Affairs",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 14585,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "SZA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Funds converted from IMIS to be closed (CLO)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-                  "pdfPage": 115,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 14585,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 14585,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "SZA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Funds converted from IMIS to be closed (CLO)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.38.1 — Voluntary contributions",
-              "pdfPage": 115,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 14585,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Mauritius",
       "flows": [
         {
@@ -93562,6 +92710,94 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 8934,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 8560,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "RIA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Internal transfers",
+              "pdfPage": 250,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8560,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 8560,
+      "positive_amount_usd": 8560,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "RIA",
+          "fund_name": "United Nations Research Institute for Social Development",
+          "entity_code": "UNRISD",
+          "entity_name": "United Nations Research Institute for Social Development",
+          "entity_id": "trust-fund-entity:UNRISD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 8560,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                  "label": "RIA — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.32.1 — Internal transfers",
+                  "pdfPage": 250,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 8560,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 8560,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+              "label": "RIA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Internal transfers",
+              "pdfPage": 250,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8560,
                 "currency": "USD"
               }
             }
@@ -96320,94 +95556,6 @@
       ]
     },
     {
-      "name": "Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD (OUN)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 518,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "From/(To) Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD (OUN)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 258,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 518,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 518,
-      "positive_amount_usd": 518,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD (OUN)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 518,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "From/(To) Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD (OUN)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 258,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 518,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 518,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "From/(To) Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD (OUN)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 258,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 518,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Tajikistan",
       "flows": [
         {
@@ -96753,97 +95901,6 @@
               "operand": {
                 "amount": 50,
                 "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Organization of the Petroleum Exporting Countries -",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 0,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "TTA — Voluntary contributions",
-              "rowLabel": "Organization of the Petroleum Exporting Countries -",
-              "columnHeader": "In-kind",
-              "tableTitle": "Schedule 2.11.1 — Voluntary contributions",
-              "pdfPage": 156,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 0,
-                "currency": "USD",
-                "rowSign": 0
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 0,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Organization of the Petroleum Exporting Countries -"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TTA",
-          "fund_name": "United Nations Commission on International Trade Law Symposia",
-          "entity_code": "OLA",
-          "entity_name": "Office of Legal Affairs",
-          "entity_id": "trust-fund-entity:OLA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 0,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "TTA — Voluntary contributions",
-                  "rowLabel": "Organization of the Petroleum Exporting Countries -",
-                  "columnHeader": "In-kind",
-                  "tableTitle": "Schedule 2.11.1 — Voluntary contributions",
-                  "pdfPage": 156,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 0,
-                    "currency": "USD",
-                    "rowSign": 0
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 0,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "TTA — Voluntary contributions",
-              "rowLabel": "Organization of the Petroleum Exporting Countries -",
-              "columnHeader": "In-kind",
-              "tableTitle": "Schedule 2.11.1 — Voluntary contributions",
-              "pdfPage": 156,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 0,
-                "currency": "USD",
-                "rowSign": 0
               }
             }
           ]
@@ -98694,424 +97751,6 @@
       ]
     },
     {
-      "name": "Review (UPR)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -200000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Review (UPR)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-              "pdfPage": 313,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -200000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -200000,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -200000,
-      "reported_names": [
-        "Review (UPR)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -200000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "HCA — Voluntary contributions",
-                  "rowLabel": "Review (UPR)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-                  "pdfPage": 313,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -200000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -200000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Review (UPR)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-              "pdfPage": 313,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -200000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "(SZA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -279597,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 22,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -233935,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "GAC — Voluntary contributions",
-              "rowLabel": "(SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.5.1 — Voluntary contributions",
-              "pdfPage": 360,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -45662,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -279597,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -279597,
-      "reported_names": [
-        "(SZA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "GAC",
-          "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
-          "entity_code": "OPGA",
-          "entity_name": "OPGA",
-          "entity_id": "trust-fund-entity:OPGA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -45662,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "GAC — Voluntary contributions",
-                  "rowLabel": "(SZA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.5.1 — Voluntary contributions",
-                  "pdfPage": 360,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -45662,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -45662,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "GAC — Voluntary contributions",
-              "rowLabel": "(SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.5.1 — Voluntary contributions",
-              "pdfPage": 360,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -45662,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CPK",
-          "fund_name": "Trust Fund in Support Peacekeeping Activities",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -233935,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "CPK — Voluntary contributions",
-                  "rowLabel": "(SZA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-                  "pdfPage": 22,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -233935,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -233935,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "CPK — Voluntary contributions",
-              "rowLabel": "(SZA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.4.1 — Voluntary contributions",
-              "pdfPage": 22,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -233935,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund to Support Activities for the Follow-up to the International Conference on Financing for Development (HIA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -425642,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund to Support Activities for the Follow-up to the International Conference on Financing for Development (HIA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 266,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -425642,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -425642,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -425642,
-      "reported_names": [
-        "From/(To) Trust Fund to Support Activities for the Follow-up to the International Conference on Financing for Development (HIA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "WKA",
-          "fund_name": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -425642,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "WKA — Voluntary contributions",
-                  "rowLabel": "From/(To) Trust Fund to Support Activities for the Follow-up to the International Conference on Financing for Development (HIA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-                  "pdfPage": 266,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -425642,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -425642,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "WKA — Voluntary contributions",
-              "rowLabel": "From/(To) Trust Fund to Support Activities for the Follow-up to the International Conference on Financing for Development (HIA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.36.1 — Voluntary contributions",
-              "pdfPage": 266,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -425642,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Funds - Local (BKT)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -502341,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "Funds - Local (BKT)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 170,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -502341,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -502341,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -502341,
-      "reported_names": [
-        "Funds - Local (BKT)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -502341,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                  "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                  "label": "BTS — Voluntary contributions",
-                  "rowLabel": "Funds - Local (BKT)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-                  "pdfPage": 170,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -502341,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -502341,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-              "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "Funds - Local (BKT)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 170,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -502341,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Food and Agriculture Organization - FAO",
       "flows": [
         {
@@ -99540,12 +98179,16 @@
       "amount_usd": 52192
     },
     {
-      "label": "From/(To) ECLAC - Miscellaneous project accounts From/(To) ESCAP - Technical Cooperation Project Trust",
+      "label": "From/(To) ECLAC - Miscellaneous project accounts",
       "amount_usd": 1
     },
     {
       "label": "From/(To) ECLAC Santiago - Technical Cooperation Project Trust Funds (BTS)",
-      "amount_usd": -1
+      "amount_usd": 502340
+    },
+    {
+      "label": "From/(To) ESCAP - Technical Cooperation Project Trust Funds - Local (BKT)",
+      "amount_usd": -502341
     },
     {
       "label": "From/(To) Programme Support Cost Volume One",
@@ -99554,6 +98197,10 @@
     {
       "label": "From/(To) Programme Support Cost Volume One (RPS)",
       "amount_usd": -10561
+    },
+    {
+      "label": "From/(To) Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD (OUN)",
+      "amount_usd": 518
     },
     {
       "label": "From/(To) Trust Fund for ECA Construction (CFE)",
@@ -99576,6 +98223,10 @@
       "amount_usd": -518
     },
     {
+      "label": "From/(To) Trust Fund for United Nations Peace and Development (PDF)",
+      "amount_usd": 299600
+    },
+    {
       "label": "From/(To) Trust Fund for Will and Gift to the UN",
       "amount_usd": -845
     },
@@ -99584,12 +98235,28 @@
       "amount_usd": 12188
     },
     {
+      "label": "From/(To) Trust Fund for the Support to the Activities of the Centre for Human Rights (HCA)",
+      "amount_usd": 2590799
+    },
+    {
       "label": "From/(To) Trust Fund for the Support to the Activities the Centre for Human Rights (HCA)",
       "amount_usd": 200000
     },
     {
+      "label": "From/(To) Trust Fund for the United Nations Regional Centre for Peace and Disarmament in Asia (DFA)",
+      "amount_usd": 49621
+    },
+    {
+      "label": "From/(To) Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015) (DJA)",
+      "amount_usd": 1453286
+    },
+    {
       "label": "From/(To) Trust Fund in Support Peacekeeping (CPK)",
       "amount_usd": 43
+    },
+    {
+      "label": "From/(To) Trust Fund in Support Peacekeeping Activities (CPK)",
+      "amount_usd": 233935
     },
     {
       "label": "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS) (LLS)",
@@ -99597,19 +98264,27 @@
     },
     {
       "label": "From/(To) Trust Fund in Support of Political Affairs (SZA)",
-      "amount_usd": -14584
+      "amount_usd": -294181
     },
     {
-      "label": "From/(To) Trust Fund in Support of the Department Peacekeeping Operations (LLA) From/(To) Trust Fund in Support of Political Affairs",
+      "label": "From/(To) Trust Fund in Support of Victims of Sexual Exploitaion and Abuse (SVB)",
+      "amount_usd": 159287
+    },
+    {
+      "label": "From/(To) Trust Fund in Support of the Department of Peacekeeping Operations (LLA)",
       "amount_usd": -43
     },
     {
-      "label": "From/(To) Trust Fund in Support of the Implementation the UNSCR 2379 (2017) (IIT) From/(To) Trust Fund in Support of Political Affairs",
-      "amount_usd": -11415
+      "label": "From/(To) Trust Fund in Support of the Office of the President of the General Assembly (GAC)",
+      "amount_usd": 57078
     },
     {
-      "label": "From/(To) Trust Fund in Support of the Office of the President of the General Assembly (GAC)",
-      "amount_usd": 11416
+      "label": "From/(To) Trust Fund to Support Activities for the Follow-up to the International Conference on Financing for Development (HIA)",
+      "amount_usd": -425642
+    },
+    {
+      "label": "From/(To) Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017) (IIT)",
+      "amount_usd": -11415
     },
     {
       "label": "From/(To) Trust Fund to Support the launch and operationalization of the Technology Bank for LDCs (OTB)",
@@ -99620,8 +98295,16 @@
       "amount_usd": 425642
     },
     {
-      "label": "From/(To) Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights (AHA) From/(To) Voluntary Fund for Financial and Technical Assistance for the Implementation of the Universal Periodic",
+      "label": "From/(To) Trust Funds converted from IMIS to be closed (CLO)",
+      "amount_usd": 14585
+    },
+    {
+      "label": "From/(To) Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights (AHA)",
       "amount_usd": -2590798
+    },
+    {
+      "label": "From/(To) Voluntary Fund for Financial and Technical Assistance for the Implementation of the Universal Periodic Review (UPR)",
+      "amount_usd": -200000
     }
   ],
   "reconciliation": [

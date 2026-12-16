@@ -5,9 +5,9 @@
  * - "start": budget-pko-{approved,proposed,expenditure}-* and
  *   peacekeeping-contributors-* are keyed by the year in which the cycle
  *   starts (budget-pko-expenditure-2024.json = 2024/25).
- * - "end": budget-audited-pko-* is keyed by the year in which the cycle ends
- *   (budget-audited-pko-2024.json = 2023/24). CEB uses the same rule: CEB
- *   "2024" for UN-DPO is 1 July 2023 – 30 June 2024.
+ * - "end": the Secretariat overview (secretariat-overview-*) and CEB key a
+ *   cycle by the year in which it ends: CEB "2024" for UN-DPO is
+ *   1 July 2023 – 30 June 2024.
  *
  * Every PKO meta block carries `fiscalYearEnd` (`fiscal_year_end` in the
  * snake_case peacekeeping-contributors files). Join PKO data with CEB data or
@@ -21,7 +21,6 @@ export const PKO_YEAR_KEY_CONVENTION = {
   "budget-pko-proposed": "start",
   "budget-pko-expenditure": "start",
   "peacekeeping-contributors": "start",
-  "budget-audited-pko": "end",
 } as const satisfies Record<string, PkoYearKeyConvention>;
 
 export type PkoDataset = keyof typeof PKO_YEAR_KEY_CONVENTION;

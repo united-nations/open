@@ -24,9 +24,37 @@ class AmountBasisTest(unittest.TestCase):
             ledger.amount_basis(code, year, {"SOURCE_TYPE": source, "REFERENCE": cited}).get("amountBasis")
             for (code, year, source), (cited, _) in ledger.CONVERTED_EXPENDITURE.items()})
 
-    def test_other_rows_are_not_labelled(self):
-        self.assertEqual(ledger.amount_basis("ITC", 2024, {"SOURCE_TYPE": "Regular assessed", "REFERENCE": "A/80/6"}), {})
-        self.assertEqual(ledger.amount_basis("ITC", 2025, {"SOURCE_TYPE": "Voluntary", "REFERENCE": "A/81/6"}), {})
+    def test_every_row_is_labelled_by_what_it_measures(self):
+        basis = lambda code, year, source, reference: ledger.amount_basis(
+            code, year, {"SOURCE_TYPE": source, "REFERENCE": reference})["amountBasis"]
+        self.assertEqual(basis("ITC", 2024, "Regular assessed", "A/80/6"), "budget_document_expenditure")
+        self.assertEqual(basis("ITC", 2025, "Voluntary", "A/81/6"), "converted_expenditure")
+        self.assertEqual(basis("ITC", 2021, "Voluntary", "Financial Statement ITC (estimates)"), "estimate")
+        self.assertEqual(basis("OCHA", 2022, "Voluntary", "Financial Statement"), "financial_statement_expenses")
+        self.assertEqual(basis("UNMISS", 2025, "Other Assessed", "A/80/643"), "performance_report_expenditure")
+        self.assertEqual(basis("MICT", 2024, "Other Assessed", "A/80/505"), "budget_document_expenditure")
+        self.assertEqual(basis("MICT", 2025, "Other Assessed", "A/80/505"), "approved_budget")
+        with self.assertRaises(ValueError):
+            basis("MICT", 2021, "Other Assessed", "ST/ADM/SER.B/1025")
+        with self.assertRaises(ValueError):
+            basis("OCHA", 2022, "Voluntary", "A/80/6")
+
+    def test_float_noise_is_removed_and_precision_kept(self):
+        self.assertEqual(ledger.exact_amount("-349377.05000000005"), "-349377.05")
+        self.assertEqual(ledger.exact_amount("19918355.31291509"), "19918355.31291509")
+        self.assertEqual(ledger.exact_amount("125294282.0"), "125294282.0")
+
+    def test_peacekeeping_financial_year_is_july_june(self):
+        row = {"ENTITY": "UNMISS", "SOURCE_TYPE": "Other Assessed", "REFERENCE": "A/76/717", "FINANCIAL_YEAR": "2021"}
+        self.assertEqual(ledger.financial_year(2021, row), "2020/21")
+        with self.assertRaises(ValueError):
+            ledger.financial_year(2021, {**row, "FINANCIAL_YEAR": "2019/20"})
+
+    def test_case_variant_entity_code_fails(self):
+        with self.assertRaises(ValueError):
+            ledger.check_entity_spelling("SASG-Cyp")
+        ledger.check_entity_spelling("SASG-CYP")
+        ledger.check_entity_spelling("UNRoD")
 
     def test_changed_citation_fails(self):
         with self.assertRaises(ValueError):
@@ -34,8 +62,11 @@ class AmountBasisTest(unittest.TestCase):
 
     def test_cell_cannot_mix_bases(self):
         with self.assertRaises(ValueError):
-            ledger.cell_basis([{"amountBasis": "converted_expenditure", "basisSource": ITC_SOURCE}, {}])
-        self.assertEqual(ledger.cell_basis([{}, {}]), {})
+            ledger.cell_basis([{"amountBasis": "converted_expenditure", "basisSource": ITC_SOURCE},
+                               {"amountBasis": "estimate", "basisSource": "x"}])
+        self.assertEqual(ledger.cell_basis([{"amountBasis": "estimate", "basisSource": "b"},
+                                            {"amountBasis": "estimate", "basisSource": "a"}]),
+                         {"amountBasis": "estimate", "basisSource": "a; b"})
 
 
 if __name__ == "__main__":

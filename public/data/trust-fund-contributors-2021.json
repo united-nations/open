@@ -5,8 +5,8 @@
     "measure": "Contributions and transfers",
     "statement_total_usd": 4110808307,
     "named_rows_total_usd": 3278403679,
-    "contributor_total_usd": 4128983907,
-    "adjustment_total_usd": -18175600,
+    "contributor_total_usd": 4128990915,
+    "adjustment_total_usd": -18182608,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
     "unresolved_entity_amount_usd": -1883,
@@ -35165,7 +35165,7 @@
       ]
     },
     {
-      "name": "UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -67100,6 +67100,25 @@
               }
             }
           ]
+        },
+        {
+          "fund_code": "LJA",
+          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
+          "entity_code": "EOSG",
+          "entity_name": "Executive Office of the Secretary-General",
+          "entity_id": "trust-fund-entity:EOSG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 0,
+              "supportingSources": []
+            }
+          ],
+          "amount_usd": 0,
+          "supportingSources": []
         }
       ]
     },
@@ -105472,46 +105491,6 @@
       ]
     },
     {
-      "name": "(QGA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 0,
-          "supportingSources": []
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 0,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "(QGA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 0,
-              "supportingSources": []
-            }
-          ],
-          "amount_usd": 0,
-          "supportingSources": []
-        }
-      ]
-    },
-    {
       "name": "Ford Foundation",
       "flows": [
         {
@@ -105666,7 +105645,7 @@
       ]
     },
     {
-      "name": "UN Special Coordinator for the Development in the Sahel (SCS)",
+      "name": "Trust Fund in Support of the Activities of the Office of the UN Special Coordinator for the Development in the Sahel (SCS)",
       "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
@@ -105681,7 +105660,7 @@
       "positive_amount_usd": 0,
       "negative_amount_usd": 0,
       "reported_names": [
-        "UN Special Coordinator for the Development in the Sahel (SCS)"
+        "From/(To) Trust Fund in Support of the Activities of the Office of the UN Special Coordinator for the Development in the Sahel (SCS)"
       ],
       "destinations": [
         {
@@ -106556,94 +106535,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -4543,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Add/(Less): Other Adjustments",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -7008,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Add/(Less): Other Adjustments",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -7008,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -7008,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -7008,
-      "reported_names": [
-        "Add/(Less): Other Adjustments"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -7008,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                  "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                  "label": "DSA — Voluntary contributions",
-                  "rowLabel": "Add/(Less): Other Adjustments",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-                  "pdfPage": 398,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -7008,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -7008,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-              "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Add/(Less): Other Adjustments",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -7008,
                 "currency": "USD"
               }
             }
@@ -108743,6 +108634,10 @@
     }
   ],
   "adjustments": [
+    {
+      "label": "Add/(Less): Other Adjustments",
+      "amount_usd": -7008
+    },
     {
       "label": "Add/(Less): Present Value Adjustment",
       "amount_usd": -18091735

@@ -5,8 +5,8 @@
     "measure": "Contributions and transfers",
     "statement_total_usd": 3357734801,
     "named_rows_total_usd": 3152837231,
-    "contributor_total_usd": 3330520939,
-    "adjustment_total_usd": 27213862,
+    "contributor_total_usd": 3330787609,
+    "adjustment_total_usd": 26947192,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
     "unresolved_entity_amount_usd": 288385,
@@ -49083,7 +49083,7 @@
           "type": "other_transfer_allocation_contributions",
           "group": "inter_organizational",
           "label": "Inter-organizational arrangements",
-          "amount_usd": 5144943,
+          "amount_usd": 5149443,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
@@ -49163,6 +49163,21 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
               "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "International Organization For Migration - IOM",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 346,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 4500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
               "label": "HCA — Inter-agency contributions and transfers",
               "rowLabel": "International Organization for Migration - IOM",
               "columnHeader": "Total",
@@ -49194,10 +49209,11 @@
         }
       ],
       "counterparty_group": "Others",
-      "amount_usd": 6250407,
-      "positive_amount_usd": 6306600,
+      "amount_usd": 6254907,
+      "positive_amount_usd": 6311100,
       "negative_amount_usd": -56193,
       "reported_names": [
+        "International Organization For Migration - IOM",
         "International Organization for Migration - IOM"
       ],
       "destinations": [
@@ -49629,6 +49645,57 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 71113,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESA",
+          "fund_name": "Trust Fund for Economic and Social Information",
+          "entity_code": "DGC",
+          "entity_name": "Department of Global Communications",
+          "entity_id": "trust-fund-entity:DGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 4500,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "ESA — Inter-agency contributions and transfers",
+                  "rowLabel": "International Organization For Migration - IOM",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 346,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 4500,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 4500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "International Organization For Migration - IOM",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 346,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 4500,
                 "currency": "USD"
               }
             }
@@ -55666,6 +55733,623 @@
       ]
     },
     {
+      "name": "United Nations Office for Project Services - UNOPS",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 4084751,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "BKT — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 269205,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2460442,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ECE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office For Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.8.1 — Inter-agency contributions and transfers",
+              "pdfPage": 199,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 167562,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 346,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 4500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "HCA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 319,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 50000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 784530,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "SWE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 33692,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "TXB — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+              "pdfPage": 265,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 272820,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "XES — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.39.1 — Inter-agency contributions and transfers",
+              "pdfPage": 280,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 42000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 4084751,
+      "positive_amount_usd": 4084751,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "United Nations Office For Project Services - UNOPS",
+        "United Nations Office for Project Services - UNOPS"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Resident coordinator system",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 2460442,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 403,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 2460442,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 2460442,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2460442,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Resident coordinator system",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 784530,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 410,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 784530,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 784530,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 784530,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 272820,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "TXB — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 265,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 272820,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 272820,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "TXB — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+              "pdfPage": 265,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 272820,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 269205,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "BKT — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 185,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 269205,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 269205,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "BKT — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 269205,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ECE",
+          "fund_name": "ECE Local Technical Co-operation Trust Funds",
+          "entity_code": "ECE",
+          "entity_name": "Economic Commission for Europe",
+          "entity_id": "trust-fund-entity:ECE",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 167562,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "ECE — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office For Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.8.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 199,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 167562,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 167562,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ECE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office For Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.8.1 — Inter-agency contributions and transfers",
+              "pdfPage": 199,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 167562,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 50000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "HCA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 319,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 50000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 50000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "HCA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 319,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 50000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "XES",
+          "fund_name": "Trust Fund for Department of Economic and Social Affairs Capacity Development Programme",
+          "entity_code": "DESA",
+          "entity_name": "Department of Economic and Social Affairs",
+          "entity_id": "trust-fund-entity:DESA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 42000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "XES — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.39.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 280,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 42000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 42000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "XES — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.39.1 — Inter-agency contributions and transfers",
+              "pdfPage": 280,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 42000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SWE",
+          "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
+          "entity_code": "UNMAPPED",
+          "entity_name": "Unmapped Trust Funds",
+          "entity_id": "trust-fund-entity:UNMAPPED",
+          "mapping_status": "unresolved",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 33692,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "SWE — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 260,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 33692,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 33692,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "SWE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 33692,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESA",
+          "fund_name": "Trust Fund for Economic and Social Information",
+          "entity_code": "DGC",
+          "entity_name": "Department of Global Communications",
+          "entity_id": "trust-fund-entity:DGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 4500,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "ESA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Office for Project Services - UNOPS",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 346,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 4500,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 4500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 346,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 4500,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "United Nations Educational, Scientific and Cultural Organization - UNESCO",
       "flows": [
         {
@@ -56018,563 +56702,36 @@
       ]
     },
     {
-      "name": "United Nations Office for Project Services - UNOPS",
+      "name": "United Nations General Fund (UNA)",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
           "group": "inter_organizational",
           "label": "Inter-organizational arrangements",
-          "amount_usd": 3917189,
+          "amount_usd": 2977296,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
               "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "BKT — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
+              "label": "KRT — Inter-agency contributions and transfers",
+              "rowLabel": "From/(To) United Nations General Fund (UNA)",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 185,
+              "tableTitle": "Schedule 3.21.1 — Inter-agency contributions and transfers",
+              "pdfPage": 228,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
-                "amount": 269205,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2460442,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 346,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4500,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "HCA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 319,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 784530,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "SWE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-              "pdfPage": 260,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 33692,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "TXB — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-              "pdfPage": 265,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 272820,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "XES — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.39.1 — Inter-agency contributions and transfers",
-              "pdfPage": 280,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 42000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 3917189,
-      "positive_amount_usd": 3917189,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "United Nations Office for Project Services - UNOPS"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 2460442,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 403,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2460442,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2460442,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2460442,
+                "amount": 2977296,
                 "currency": "USD"
               }
             }
           ]
         },
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 784530,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 410,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 784530,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 784530,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 784530,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 272820,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "TXB — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 265,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 272820,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 272820,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "TXB — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-              "pdfPage": 265,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 272820,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 269205,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "BKT — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 185,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 269205,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 269205,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "BKT — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 185,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 269205,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 50000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "HCA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 319,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 50000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 50000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "HCA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 319,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "XES",
-          "fund_name": "Trust Fund for Department of Economic and Social Affairs Capacity Development Programme",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 42000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "XES — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.39.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 280,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 42000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 42000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "XES — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.39.1 — Inter-agency contributions and transfers",
-              "pdfPage": 280,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 42000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SWE",
-          "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 33692,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "SWE — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 260,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 33692,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 33692,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "SWE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-              "pdfPage": 260,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 33692,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "ESA",
-          "fund_name": "Trust Fund for Economic and Social Information",
-          "entity_code": "DGC",
-          "entity_name": "Department of Global Communications",
-          "entity_id": "trust-fund-entity:DGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 4500,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "ESA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office for Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 346,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 4500,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 4500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office for Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 346,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Nations General Fund (UNA)",
-      "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
           "group": "internal",
           "label": "Internal transfers",
-          "amount_usd": 3807151,
+          "amount_usd": 829855,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
@@ -56588,21 +56745,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 817200,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "KRT — Internal transfers",
-              "rowLabel": "From/(To) United Nations General Fund (UNA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.21.1 — Internal transfers",
-              "pdfPage": 228,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2977296,
                 "currency": "USD"
               }
             },
@@ -56641,18 +56783,18 @@
           "mapping_status": "mapped",
           "flows": [
             {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
               "amount_usd": 2977296,
               "supportingSources": [
                 {
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
                   "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "KRT — Internal transfers",
+                  "label": "KRT — Inter-agency contributions and transfers",
                   "rowLabel": "From/(To) United Nations General Fund (UNA)",
                   "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.21.1 — Internal transfers",
+                  "tableTitle": "Schedule 3.21.1 — Inter-agency contributions and transfers",
                   "pdfPage": 228,
                   "pdfPageScope": "row",
                   "pageStatus": "extracted_pdf_row",
@@ -56669,10 +56811,10 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
               "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "KRT — Internal transfers",
+              "label": "KRT — Inter-agency contributions and transfers",
               "rowLabel": "From/(To) United Nations General Fund (UNA)",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 3.21.1 — Internal transfers",
+              "tableTitle": "Schedule 3.21.1 — Inter-agency contributions and transfers",
               "pdfPage": 228,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
@@ -88894,94 +89036,6 @@
       ]
     },
     {
-      "name": "United Nations Office For Project Services - UNOPS",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 167562,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ECE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office For Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.8.1 — Inter-agency contributions and transfers",
-              "pdfPage": 199,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 167562,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 167562,
-      "positive_amount_usd": 167562,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "United Nations Office For Project Services - UNOPS"
-      ],
-      "destinations": [
-        {
-          "fund_code": "ECE",
-          "fund_name": "ECE Local Technical Co-operation Trust Funds",
-          "entity_code": "ECE",
-          "entity_name": "Economic Commission for Europe",
-          "entity_id": "trust-fund-entity:ECE",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 167562,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "ECE — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Office For Project Services - UNOPS",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.8.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 199,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 167562,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 167562,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ECE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Office For Project Services - UNOPS",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.8.1 — Inter-agency contributions and transfers",
-              "pdfPage": 199,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 167562,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Albania",
       "flows": [
         {
@@ -107088,94 +107142,6 @@
       ]
     },
     {
-      "name": "International Organization For Migration - IOM",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 4500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "International Organization For Migration - IOM",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 346,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 4500,
-      "positive_amount_usd": 4500,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "International Organization For Migration - IOM"
-      ],
-      "destinations": [
-        {
-          "fund_code": "ESA",
-          "fund_name": "Trust Fund for Economic and Social Information",
-          "entity_code": "DGC",
-          "entity_name": "Department of Global Communications",
-          "entity_id": "trust-fund-entity:DGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 4500,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "ESA — Inter-agency contributions and transfers",
-                  "rowLabel": "International Organization For Migration - IOM",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 346,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 4500,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 4500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "International Organization For Migration - IOM",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 346,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 4500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "North Macedonia",
       "flows": [
         {
@@ -110630,94 +110596,6 @@
       ]
     },
     {
-      "name": "Add/(Less): Other adjustments",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": -266670,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "JTA — Inter-agency contributions and transfers",
-              "rowLabel": "Add/(Less): Other adjustments",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 373,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -266670,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": -266670,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -266670,
-      "reported_names": [
-        "Add/(Less): Other adjustments"
-      ],
-      "destinations": [
-        {
-          "fund_code": "JTA",
-          "fund_name": "Trust Fund for the Millennium Assembly and the Millennium Summit of the United Nations",
-          "entity_code": "OTHER",
-          "entity_name": "OTHER",
-          "entity_id": "trust-fund-entity:OTHER",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -266670,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "JTA — Inter-agency contributions and transfers",
-                  "rowLabel": "Add/(Less): Other adjustments",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.9.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 373,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -266670,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -266670,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "JTA — Inter-agency contributions and transfers",
-              "rowLabel": "Add/(Less): Other adjustments",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 373,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -266670,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Trust Fund for Special Projects of the Secretary-General (LJA)",
       "flows": [
         {
@@ -110961,6 +110839,10 @@
     }
   ],
   "adjustments": [
+    {
+      "label": "Add/(Less): Other adjustments",
+      "amount_usd": -266670
+    },
     {
       "label": "Add/(Less): Present Value Adjustment",
       "amount_usd": 27346412

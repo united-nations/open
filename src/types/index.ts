@@ -437,12 +437,21 @@ export interface SecretariatOverviewCell {
   priority_area: string;
   funding_source: SecretariatFundingSource;
   amount: number;
-  /** Set for expenditure that a budget document prints in Swiss francs,
-   * converted at the budget rate (see isConvertedAmount). */
-  amountBasis?: "converted_expenditure";
+  /** What the amount measures (python/secretariat_ledger.py amount_basis).
+   * "converted_expenditure": printed in Swiss francs, converted at the budget
+   * rate (see isConvertedAmount). */
+  amountBasis?: SecretariatAmountBasis;
   /** Document that prints the amount, e.g. "A/80/6 (Sect. 13), table 13.4". */
   basisSource?: string;
 }
+
+export type SecretariatAmountBasis =
+  | "budget_document_expenditure"
+  | "performance_report_expenditure"
+  | "financial_statement_expenses"
+  | "converted_expenditure"
+  | "approved_budget"
+  | "estimate";
 
 export interface SecretariatOverviewEntity {
   name: string;

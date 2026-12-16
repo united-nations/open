@@ -294,34 +294,6 @@
     "min": 2019,
     "max": 2025
   },
-  "budgetAuditedPpb": {
-    "years": [
-      2019,
-      2020,
-      2021,
-      2022,
-      2023,
-      2024,
-      2025
-    ],
-    "default": 2025,
-    "min": 2019,
-    "max": 2025
-  },
-  "budgetAuditedPko": {
-    "years": [
-      2019,
-      2020,
-      2021,
-      2022,
-      2023,
-      2024,
-      2025
-    ],
-    "default": 2025,
-    "min": 2019,
-    "max": 2025
-  },
   "budgetTrustFunds": {
     "years": [
       2017,

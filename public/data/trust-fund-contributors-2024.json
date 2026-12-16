@@ -5,8 +5,8 @@
     "measure": "Contributions and transfers",
     "statement_total_usd": 3325944295,
     "named_rows_total_usd": 3195338703,
-    "contributor_total_usd": 3310745859,
-    "adjustment_total_usd": 15198439,
+    "contributor_total_usd": 3310017560,
+    "adjustment_total_usd": 15926738,
     "unallocated_residual_usd": -3,
     "named_row_completeness": 1.0,
     "unresolved_entity_amount_usd": 1900904,
@@ -42590,7 +42590,7 @@
           "type": "other_transfer_allocation_contributions",
           "group": "inter_organizational",
           "label": "Inter-organizational arrangements",
-          "amount_usd": 18841198,
+          "amount_usd": 19214113,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
@@ -42610,6 +42610,21 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
               "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DBA — Inter-agency contributions and transfers",
+              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 36,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 257975,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
               "label": "DDN — Inter-agency contributions and transfers",
               "rowLabel": "United Nations Development Programme - UNDP",
               "columnHeader": "Total",
@@ -42619,6 +42634,21 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 328490,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DFA — Inter-agency contributions and transfers",
+              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.10.1 — Inter-agency contributions and transfers",
+              "pdfPage": 39,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 114940,
                 "currency": "USD"
               }
             },
@@ -42889,44 +42919,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 66280,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 372915,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DBA — Internal transfers",
-              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.9.1 — Internal transfers",
-              "pdfPage": 36,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 257975,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DFA — Internal transfers",
-              "rowLabel": "From/(To) United Nations Development Programme - UNDP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.10.1 — Internal transfers",
-              "pdfPage": 39,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 114940,
                 "currency": "USD"
               }
             }
@@ -43397,18 +43389,18 @@
           "mapping_status": "mapped",
           "flows": [
             {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
               "amount_usd": 257975,
               "supportingSources": [
                 {
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
                   "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DBA — Internal transfers",
+                  "label": "DBA — Inter-agency contributions and transfers",
                   "rowLabel": "From/(To) United Nations Development Programme - UNDP",
                   "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.9.1 — Internal transfers",
+                  "tableTitle": "Schedule 1.9.1 — Inter-agency contributions and transfers",
                   "pdfPage": 36,
                   "pdfPageScope": "row",
                   "pageStatus": "extracted_pdf_row",
@@ -43425,10 +43417,10 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
               "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DBA — Internal transfers",
+              "label": "DBA — Inter-agency contributions and transfers",
               "rowLabel": "From/(To) United Nations Development Programme - UNDP",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 1.9.1 — Internal transfers",
+              "tableTitle": "Schedule 1.9.1 — Inter-agency contributions and transfers",
               "pdfPage": 36,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
@@ -43601,18 +43593,18 @@
           "mapping_status": "mapped",
           "flows": [
             {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
               "amount_usd": 114940,
               "supportingSources": [
                 {
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
                   "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DFA — Internal transfers",
+                  "label": "DFA — Inter-agency contributions and transfers",
                   "rowLabel": "From/(To) United Nations Development Programme - UNDP",
                   "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.10.1 — Internal transfers",
+                  "tableTitle": "Schedule 1.10.1 — Inter-agency contributions and transfers",
                   "pdfPage": 39,
                   "pdfPageScope": "row",
                   "pageStatus": "extracted_pdf_row",
@@ -43629,10 +43621,10 @@
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
               "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DFA — Internal transfers",
+              "label": "DFA — Inter-agency contributions and transfers",
               "rowLabel": "From/(To) United Nations Development Programme - UNDP",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 1.10.1 — Internal transfers",
+              "tableTitle": "Schedule 1.10.1 — Inter-agency contributions and transfers",
               "pdfPage": 39,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
@@ -45096,6 +45088,161 @@
       ]
     },
     {
+      "name": "Foundation for the Global Compact",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 11160000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "GKA — Voluntary contributions",
+              "rowLabel": "Foundation for the Global Compact /a",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.14.1 — Voluntary contributions",
+              "pdfPage": 214,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 11000000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Foundation for the Global Compact",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 160000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 11160000,
+      "positive_amount_usd": 11160000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Foundation for the Global Compact",
+        "Foundation for the Global Compact /a"
+      ],
+      "destinations": [
+        {
+          "fund_code": "GKA",
+          "fund_name": "Global Compact Trust Fund",
+          "entity_code": "UNGC",
+          "entity_name": "United Nations Global Compact",
+          "entity_id": "trust-fund-entity:UNGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 11000000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "GKA — Voluntary contributions",
+                  "rowLabel": "Foundation for the Global Compact /a",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.14.1 — Voluntary contributions",
+                  "pdfPage": 214,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 11000000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 11000000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "GKA — Voluntary contributions",
+              "rowLabel": "Foundation for the Global Compact /a",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.14.1 — Voluntary contributions",
+              "pdfPage": 214,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 11000000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 160000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Foundation for the Global Compact",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 268,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 160000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 160000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Foundation for the Global Compact",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 160000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "New Zealand",
       "flows": [
         {
@@ -45440,94 +45587,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 6215,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Foundation for the Global Compact /a",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 11000000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "GKA — Voluntary contributions",
-              "rowLabel": "Foundation for the Global Compact /a",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.14.1 — Voluntary contributions",
-              "pdfPage": 214,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 11000000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 11000000,
-      "positive_amount_usd": 11000000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Foundation for the Global Compact /a"
-      ],
-      "destinations": [
-        {
-          "fund_code": "GKA",
-          "fund_name": "Global Compact Trust Fund",
-          "entity_code": "UNGC",
-          "entity_name": "United Nations Global Compact",
-          "entity_id": "trust-fund-entity:UNGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 11000000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "GKA — Voluntary contributions",
-                  "rowLabel": "Foundation for the Global Compact /a",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.14.1 — Voluntary contributions",
-                  "pdfPage": 214,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 11000000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 11000000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "GKA — Voluntary contributions",
-              "rowLabel": "Foundation for the Global Compact /a",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.14.1 — Voluntary contributions",
-              "pdfPage": 214,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 11000000,
                 "currency": "USD"
               }
             }
@@ -65061,7 +65120,7 @@
           "type": "other_transfer_allocation_contributions",
           "group": "inter_organizational",
           "label": "Inter-organizational arrangements",
-          "amount_usd": 2939096,
+          "amount_usd": 2949096,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
@@ -65075,6 +65134,21 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 52727,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "BTF — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.3.1 — Inter-agency contributions and transfers",
+              "pdfPage": 192,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 10000,
                 "currency": "USD"
               }
             },
@@ -65232,11 +65306,12 @@
         }
       ],
       "counterparty_group": "Mixed",
-      "amount_usd": 2939096,
-      "positive_amount_usd": 2951307,
+      "amount_usd": 2949096,
+      "positive_amount_usd": 2961307,
       "negative_amount_usd": -12211,
       "reported_names": [
-        "United Nations Entity for Gender Equality and the Empowerment of Women - UNWOMEN"
+        "United Nations Entity for Gender Equality and the Empowerment of Women - UNWOMEN",
+        "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN"
       ],
       "destinations": [
         {
@@ -65642,6 +65717,57 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 15000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BTF",
+          "fund_name": "General Trust Fund for ESCAP Regional Activities",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 10000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "BTF — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.3.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 192,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 10000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 10000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "BTF — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.3.1 — Inter-agency contributions and transfers",
+              "pdfPage": 192,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 10000,
                 "currency": "USD"
               }
             }
@@ -72832,6 +72958,763 @@
       ]
     },
     {
+      "name": "United Nations Children's Fund - UNICEF",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": -569,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "BTS — Voluntary contributions",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
+              "pdfPage": 195,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -569,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 1279795,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "AHA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children'S Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
+              "pdfPage": 296,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 475109,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 311,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 214000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DRA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 86497,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 347,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 22704,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LSS — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.12.1 — Inter-agency contributions and transfers",
+              "pdfPage": 383,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 85000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "MNA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
+              "pdfPage": 330,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 220000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "PSO — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.28.1 — Inter-agency contributions and transfers",
+              "pdfPage": 81,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "RIA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
+              "pdfPage": 261,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 73696,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SEA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.28.1 — Inter-agency contributions and transfers",
+              "pdfPage": 420,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 110000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SWE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+              "pdfPage": 264,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -12211,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 1279226,
+      "positive_amount_usd": 1292006,
+      "negative_amount_usd": -12780,
+      "reported_names": [
+        "United Nations Children'S Fund - UNICEF",
+        "United Nations Children's Fund - UNICEF"
+      ],
+      "destinations": [
+        {
+          "fund_code": "AHA",
+          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 475109,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "AHA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children'S Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 296,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 475109,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 475109,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "AHA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children'S Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
+              "pdfPage": 296,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 475109,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "MNA",
+          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
+          "entity_code": "UNMAS",
+          "entity_name": "UNMAS",
+          "entity_id": "trust-fund-entity:UNMAS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 220000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "MNA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 330,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 220000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 220000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "MNA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
+              "pdfPage": 330,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 220000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DDN",
+          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 214000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DDN — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 311,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 214000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 214000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 311,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 214000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SEA",
+          "fund_name": "Trust Fund in Support of the Office of the Special Coordinator on Improving United Nations Response to Sexual Exploitation and Abuse",
+          "entity_code": "OSC-SEA",
+          "entity_name": "Office of the United Nations Special Coordinator on Improving the United Nations Response to Sexual Exploitation and Abuse",
+          "entity_id": "trust-fund-entity:OSC-SEA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 110000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "SEA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.28.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 420,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 110000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 110000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SEA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.28.1 — Inter-agency contributions and transfers",
+              "pdfPage": 420,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 110000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DRA",
+          "fund_name": "United Nations Institute for Disarmament Research",
+          "entity_code": "UNIDIR",
+          "entity_name": "United Nations Institute for Disarmament Research",
+          "entity_id": "trust-fund-entity:UNIDIR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 86497,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DRA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 50,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 86497,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 86497,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DRA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 86497,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LSS",
+          "fund_name": "Trust Fund for UNOG Local Support Services",
+          "entity_code": "UNOG",
+          "entity_name": "United Nations Office at Geneva",
+          "entity_id": "trust-fund-entity:UNOG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 85000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "LSS — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.12.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 383,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 85000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 85000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LSS — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.12.1 — Inter-agency contributions and transfers",
+              "pdfPage": 383,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 85000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "RIA",
+          "fund_name": "United Nations Research Institute for Social Development",
+          "entity_code": "UNRISD",
+          "entity_name": "United Nations Research Institute for Social Development",
+          "entity_id": "trust-fund-entity:UNRISD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 73696,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "RIA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 261,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 73696,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 73696,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "RIA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
+              "pdfPage": 261,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 73696,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESA",
+          "fund_name": "Trust Fund for Economic and Social Information",
+          "entity_code": "DGC",
+          "entity_name": "Department of Global Communications",
+          "entity_id": "trust-fund-entity:DGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 22704,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "ESA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 347,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 22704,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 22704,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ESA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
+              "pdfPage": 347,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 22704,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "PSO",
+          "fund_name": "Trust Fund for the Peacebuilding Support Office",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 5000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "PSO — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.28.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 81,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 5000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 5000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "PSO — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.28.1 — Inter-agency contributions and transfers",
+              "pdfPage": 81,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BTS",
+          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
+          "entity_code": "ECLAC",
+          "entity_name": "Economic Commission for Latin America and the Caribbean",
+          "entity_id": "trust-fund-entity:ECLAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": -569,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "BTS — Voluntary contributions",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
+                  "pdfPage": 195,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -569,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -569,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "BTS — Voluntary contributions",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
+              "pdfPage": 195,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -569,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SWE",
+          "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
+          "entity_code": "UNMAPPED",
+          "entity_name": "Unmapped Trust Funds",
+          "entity_id": "trust-fund-entity:UNMAPPED",
+          "mapping_status": "unresolved",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -12211,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "SWE — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 264,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -12211,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -12211,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SWE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+              "pdfPage": 264,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -12211,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "East Africa Community Secretariat",
       "flows": [
         {
@@ -76396,696 +77279,6 @@
       ]
     },
     {
-      "name": "United Nations Children's Fund - UNICEF",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -569,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 195,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -569,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 804686,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 311,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 214000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DRA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 86497,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 347,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 22704,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LSS — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.12.1 — Inter-agency contributions and transfers",
-              "pdfPage": 383,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 85000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "MNA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
-              "pdfPage": 330,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 220000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "PSO — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.28.1 — Inter-agency contributions and transfers",
-              "pdfPage": 81,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "RIA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
-              "pdfPage": 261,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 73696,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SEA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.28.1 — Inter-agency contributions and transfers",
-              "pdfPage": 420,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 110000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SWE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-              "pdfPage": 264,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -12211,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 804117,
-      "positive_amount_usd": 816897,
-      "negative_amount_usd": -12780,
-      "reported_names": [
-        "United Nations Children's Fund - UNICEF"
-      ],
-      "destinations": [
-        {
-          "fund_code": "MNA",
-          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
-          "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
-          "entity_id": "trust-fund-entity:UNMAS",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 220000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "MNA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 330,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 220000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 220000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "MNA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
-              "pdfPage": 330,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 220000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DDN",
-          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 214000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DDN — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 311,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 214000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 214000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 311,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 214000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SEA",
-          "fund_name": "Trust Fund in Support of the Office of the Special Coordinator on Improving United Nations Response to Sexual Exploitation and Abuse",
-          "entity_code": "OSC-SEA",
-          "entity_name": "Office of the United Nations Special Coordinator on Improving the United Nations Response to Sexual Exploitation and Abuse",
-          "entity_id": "trust-fund-entity:OSC-SEA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 110000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "SEA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.28.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 420,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 110000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 110000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SEA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.28.1 — Inter-agency contributions and transfers",
-              "pdfPage": 420,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 110000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DRA",
-          "fund_name": "United Nations Institute for Disarmament Research",
-          "entity_code": "UNIDIR",
-          "entity_name": "United Nations Institute for Disarmament Research",
-          "entity_id": "trust-fund-entity:UNIDIR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 86497,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DRA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 50,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 86497,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 86497,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DRA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 86497,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LSS",
-          "fund_name": "Trust Fund for UNOG Local Support Services",
-          "entity_code": "UNOG",
-          "entity_name": "United Nations Office at Geneva",
-          "entity_id": "trust-fund-entity:UNOG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 85000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "LSS — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.12.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 383,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 85000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 85000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LSS — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.12.1 — Inter-agency contributions and transfers",
-              "pdfPage": 383,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 85000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "RIA",
-          "fund_name": "United Nations Research Institute for Social Development",
-          "entity_code": "UNRISD",
-          "entity_name": "United Nations Research Institute for Social Development",
-          "entity_id": "trust-fund-entity:UNRISD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 73696,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "RIA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 261,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 73696,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 73696,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "RIA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
-              "pdfPage": 261,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 73696,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "ESA",
-          "fund_name": "Trust Fund for Economic and Social Information",
-          "entity_code": "DGC",
-          "entity_name": "Department of Global Communications",
-          "entity_id": "trust-fund-entity:DGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 22704,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "ESA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 347,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 22704,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 22704,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ESA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Inter-agency contributions and transfers",
-              "pdfPage": 347,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 22704,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "PSO",
-          "fund_name": "Trust Fund for the Peacebuilding Support Office",
-          "entity_code": "DPPA",
-          "entity_name": "Department of Political and Peacebuilding Affairs",
-          "entity_id": "trust-fund-entity:DPPA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 5000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "PSO — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.28.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 81,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 5000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 5000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "PSO — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.28.1 — Inter-agency contributions and transfers",
-              "pdfPage": 81,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -569,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "BTS — Voluntary contributions",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-                  "pdfPage": 195,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -569,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -569,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "BTS — Voluntary contributions",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Voluntary contributions",
-              "pdfPage": 195,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -569,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SWE",
-          "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -12211,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "SWE — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 264,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -12211,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -12211,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SWE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-              "pdfPage": 264,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -12211,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Central Emergency Response Fund (CERF)",
       "flows": [
         {
@@ -78002,6 +78195,425 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 18190,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trust Fund for Special Projects of the Secretary-General (LJA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 748366,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ESA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Internal transfers",
+              "pdfPage": 347,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 240825,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ESW — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.26.1 — Internal transfers",
+              "pdfPage": 414,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 403504,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "GKA — Internal transfers",
+              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.14.1 — Internal transfers",
+              "pdfPage": 214,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 25000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 411,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -24739,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "NNA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.25.1 — Internal transfers",
+              "pdfPage": 72,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 42227,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SVD — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.37.1 — Internal transfers",
+              "pdfPage": 104,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 61549,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 748366,
+      "positive_amount_usd": 773105,
+      "negative_amount_usd": -24739,
+      "reported_names": [
+        "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+        "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "ESW",
+          "fund_name": "Trust Fund in Support of the System-Wide Evaluation",
+          "entity_code": "DMSPC",
+          "entity_name": "Department of Management Strategy, Policy and Compliance",
+          "entity_id": "trust-fund-entity:DMSPC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 403504,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "ESW — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.26.1 — Internal transfers",
+                  "pdfPage": 414,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 403504,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 403504,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ESW — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.26.1 — Internal transfers",
+              "pdfPage": 414,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 403504,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESA",
+          "fund_name": "Trust Fund for Economic and Social Information",
+          "entity_code": "DGC",
+          "entity_name": "Department of Global Communications",
+          "entity_id": "trust-fund-entity:DGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 240825,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "ESA — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 5.2.1 — Internal transfers",
+                  "pdfPage": 347,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 240825,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 240825,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "ESA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 5.2.1 — Internal transfers",
+              "pdfPage": 347,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 240825,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SVD",
+          "fund_name": "Trust Fund in Support of the Special Representative of the Secretary-General on Violence against Children",
+          "entity_code": "OSRSG-VAC",
+          "entity_name": "Office of the Special Representative of the Secretary-General on Violence against Children",
+          "entity_id": "trust-fund-entity:OSRSG-VAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 61549,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "SVD — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.37.1 — Internal transfers",
+                  "pdfPage": 104,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 61549,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 61549,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "SVD — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.37.1 — Internal transfers",
+              "pdfPage": 104,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 61549,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "NNA",
+          "fund_name": "Trust Fund for Children and Armed Conflict",
+          "entity_code": "OSRSG-CAAC",
+          "entity_name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
+          "entity_id": "trust-fund-entity:OSRSG-CAAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 42227,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "NNA — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.25.1 — Internal transfers",
+                  "pdfPage": 72,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 42227,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 42227,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "NNA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.25.1 — Internal transfers",
+              "pdfPage": 72,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 42227,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "GKA",
+          "fund_name": "Global Compact Trust Fund",
+          "entity_code": "UNGC",
+          "entity_name": "United Nations Global Compact",
+          "entity_id": "trust-fund-entity:UNGC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 25000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "GKA — Internal transfers",
+                  "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.14.1 — Internal transfers",
+                  "pdfPage": 214,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 25000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 25000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "GKA — Internal transfers",
+              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.14.1 — Internal transfers",
+              "pdfPage": 214,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 25000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Resident coordinator system",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": -24739,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "LMR — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
+                  "pdfPage": 411,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -24739,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -24739,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 411,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -24739,
                 "currency": "USD"
               }
             }
@@ -79000,94 +79612,6 @@
       ]
     },
     {
-      "name": "Nations (JTA)",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 728299,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "Nations (JTA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 380,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 728299,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 728299,
-      "positive_amount_usd": 728299,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Nations (JTA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 728299,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "LJA — Voluntary contributions",
-                  "rowLabel": "Nations (JTA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-                  "pdfPage": 380,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 728299,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 728299,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LJA — Voluntary contributions",
-              "rowLabel": "Nations (JTA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Voluntary contributions",
-              "pdfPage": 380,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 728299,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Cyprus",
       "flows": [
         {
@@ -80026,358 +80550,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 1000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Trust Fund for Special Projects of the Secretary-General (LJA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 723366,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ESA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Internal transfers",
-              "pdfPage": 347,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 240825,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ESW — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.26.1 — Internal transfers",
-              "pdfPage": 414,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 403504,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 411,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -24739,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "NNA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.25.1 — Internal transfers",
-              "pdfPage": 72,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 42227,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SVD — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.37.1 — Internal transfers",
-              "pdfPage": 104,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 61549,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 723366,
-      "positive_amount_usd": 748105,
-      "negative_amount_usd": -24739,
-      "reported_names": [
-        "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "ESW",
-          "fund_name": "Trust Fund in Support of the System-Wide Evaluation",
-          "entity_code": "DMSPC",
-          "entity_name": "Department of Management Strategy, Policy and Compliance",
-          "entity_id": "trust-fund-entity:DMSPC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 403504,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "ESW — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.26.1 — Internal transfers",
-                  "pdfPage": 414,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 403504,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 403504,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ESW — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.26.1 — Internal transfers",
-              "pdfPage": 414,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 403504,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "ESA",
-          "fund_name": "Trust Fund for Economic and Social Information",
-          "entity_code": "DGC",
-          "entity_name": "Department of Global Communications",
-          "entity_id": "trust-fund-entity:DGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 240825,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "ESA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 5.2.1 — Internal transfers",
-                  "pdfPage": 347,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 240825,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 240825,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "ESA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 5.2.1 — Internal transfers",
-              "pdfPage": 347,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 240825,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SVD",
-          "fund_name": "Trust Fund in Support of the Special Representative of the Secretary-General on Violence against Children",
-          "entity_code": "OSRSG-VAC",
-          "entity_name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-          "entity_id": "trust-fund-entity:OSRSG-VAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 61549,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "SVD — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.37.1 — Internal transfers",
-                  "pdfPage": 104,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 61549,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 61549,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "SVD — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.37.1 — Internal transfers",
-              "pdfPage": 104,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 61549,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "NNA",
-          "fund_name": "Trust Fund for Children and Armed Conflict",
-          "entity_code": "OSRSG-CAAC",
-          "entity_name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-          "entity_id": "trust-fund-entity:OSRSG-CAAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 42227,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "NNA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.25.1 — Internal transfers",
-                  "pdfPage": 72,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 42227,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 42227,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "NNA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.25.1 — Internal transfers",
-              "pdfPage": 72,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 42227,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": -24739,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "LMR — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
-                  "pdfPage": 411,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -24739,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -24739,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 411,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -24739,
                 "currency": "USD"
               }
             }
@@ -83628,94 +83800,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 21598,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Nations Children'S Fund - UNICEF",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 475109,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "AHA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children'S Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
-              "pdfPage": 296,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 475109,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 475109,
-      "positive_amount_usd": 475109,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "United Nations Children'S Fund - UNICEF"
-      ],
-      "destinations": [
-        {
-          "fund_code": "AHA",
-          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 475109,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "AHA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children'S Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 296,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 475109,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 475109,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "AHA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children'S Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
-              "pdfPage": 296,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 475109,
                 "currency": "USD"
               }
             }
@@ -94428,6 +94512,161 @@
       ]
     },
     {
+      "name": "Education Above All Foundation",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 200000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Education above all Foundation",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 405,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1980,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "QGB — Voluntary contributions",
+              "rowLabel": "Education Above All Foundation",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 7.2.1 — Voluntary contributions",
+              "pdfPage": 429,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 198020,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 200000,
+      "positive_amount_usd": 200000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Education Above All Foundation",
+        "Education above all Foundation"
+      ],
+      "destinations": [
+        {
+          "fund_code": "QGB",
+          "fund_name": "Trust Fund for Partnerships",
+          "entity_code": "UNOP",
+          "entity_name": "United Nations Office for Partnerships",
+          "entity_id": "trust-fund-entity:UNOP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 198020,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "QGB — Voluntary contributions",
+                  "rowLabel": "Education Above All Foundation",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 7.2.1 — Voluntary contributions",
+                  "pdfPage": 429,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 198020,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 198020,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "QGB — Voluntary contributions",
+              "rowLabel": "Education Above All Foundation",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 7.2.1 — Voluntary contributions",
+              "pdfPage": 429,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 198020,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Resident coordinator system",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 1980,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DSA — Voluntary contributions",
+                  "rowLabel": "Education above all Foundation",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+                  "pdfPage": 405,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1980,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1980,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Education above all Foundation",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 405,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1980,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Gibraltar",
       "flows": [
         {
@@ -94772,94 +95011,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 200000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Education Above All Foundation",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 198020,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "QGB — Voluntary contributions",
-              "rowLabel": "Education Above All Foundation",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 7.2.1 — Voluntary contributions",
-              "pdfPage": 429,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 198020,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 198020,
-      "positive_amount_usd": 198020,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Education Above All Foundation"
-      ],
-      "destinations": [
-        {
-          "fund_code": "QGB",
-          "fund_name": "Trust Fund for Partnerships",
-          "entity_code": "UNOP",
-          "entity_name": "United Nations Office for Partnerships",
-          "entity_id": "trust-fund-entity:UNOP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 198020,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "QGB — Voluntary contributions",
-                  "rowLabel": "Education Above All Foundation",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 7.2.1 — Voluntary contributions",
-                  "pdfPage": 429,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 198020,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 198020,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "QGB — Voluntary contributions",
-              "rowLabel": "Education Above All Foundation",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 7.2.1 — Voluntary contributions",
-              "pdfPage": 429,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 198020,
                 "currency": "USD"
               }
             }
@@ -95256,94 +95407,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 189061,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Foundation for the Global Compact",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 160000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Foundation for the Global Compact",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 160000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 160000,
-      "positive_amount_usd": 160000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Foundation for the Global Compact"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 160000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Foundation for the Global Compact",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 268,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 160000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 160000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Foundation for the Global Compact",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 160000,
                 "currency": "USD"
               }
             }
@@ -109796,94 +109859,6 @@
       ]
     },
     {
-      "name": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 25000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "GKA — Internal transfers",
-              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.14.1 — Internal transfers",
-              "pdfPage": 214,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 25000,
-      "positive_amount_usd": 25000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "GKA",
-          "fund_name": "Global Compact Trust Fund",
-          "entity_code": "UNGC",
-          "entity_name": "United Nations Global Compact",
-          "entity_id": "trust-fund-entity:UNGC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 25000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "GKA — Internal transfers",
-                  "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.14.1 — Internal transfers",
-                  "pdfPage": 214,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 25000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 25000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "GKA — Internal transfers",
-              "rowLabel": "From/(To)Trust Fund for Special Projects of the Secretary-General (LJA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.14.1 — Internal transfers",
-              "pdfPage": 214,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Haiti",
       "flows": [
         {
@@ -114416,94 +114391,6 @@
       ]
     },
     {
-      "name": "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 10000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "BTF — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.3.1 — Inter-agency contributions and transfers",
-              "pdfPage": 192,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 10000,
-      "positive_amount_usd": 10000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BTF",
-          "fund_name": "General Trust Fund for ESCAP Regional Activities",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 10000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "BTF — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.3.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 192,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 10000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 10000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "BTF — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Entity for Gender Equality and the Empowerment of Women -UNWOMEN",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.3.1 — Inter-agency contributions and transfers",
-              "pdfPage": 192,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "United Nations Volunteer Programme - UNV",
       "flows": [
         {
@@ -116366,94 +116253,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 2000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Education above all Foundation",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 1980,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Education above all Foundation",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 405,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1980,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 1980,
-      "positive_amount_usd": 1980,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Education above all Foundation"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 1980,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DSA — Voluntary contributions",
-                  "rowLabel": "Education above all Foundation",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-                  "pdfPage": 405,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1980,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1980,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Education above all Foundation",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 405,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1980,
                 "currency": "USD"
               }
             }
@@ -118746,12 +118545,16 @@
       "amount_usd": 560950
     },
     {
-      "label": "From/(To) Trust Fund for Climate Change Support (CCS) From/(To) Trust Fund for the Millennium Assembly and the Millennium Summit of the United",
+      "label": "From/(To) Trust Fund for Climate Change Support (CCS)",
       "amount_usd": 13149
     },
     {
       "label": "From/(To) Trust Fund for Special Projects of the Secretary-General (LJA)",
       "amount_usd": -741449
+    },
+    {
+      "label": "From/(To) Trust Fund for the Millennium Assembly and the Millennium Summit of the United Nations (JTA)",
+      "amount_usd": 728299
     }
   ],
   "reconciliation": [

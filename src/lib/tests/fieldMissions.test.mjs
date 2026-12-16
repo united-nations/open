@@ -46,14 +46,14 @@ test("the full annual composition conserves expenditure and anchors each mission
   const model = buildFieldMissionModel(read(2025), geography, ["spm", "pko"]);
   near(
     model.totals.regional + model.totals.common + model.totals.unallocated,
-    1114725018.79,
+    1114673218.79,
   );
   near(
     model.connectors.reduce(
       (sum, connector) => sum + connector.end - connector.start,
       0,
     ),
-    43.50850768756021,
+    42.82490103168488,
   );
 });
 
