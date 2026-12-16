@@ -315,13 +315,7 @@
       2025
     ],
     "default": 2025,
-    "earlierPartialYears": [
-      2018
-    ],
     "fundingSourcesByYear": {
-      "2018": [
-        "regular_budget"
-      ],
       "2019": [
         "regular_budget",
         "other_assessed",
@@ -372,9 +366,6 @@
       2026
     ],
     "default": 2026,
-    "earlierPartialYears": [
-      2019
-    ],
     "min": 2020,
     "max": 2026
   },
@@ -389,9 +380,6 @@
       2027
     ],
     "default": 2027,
-    "earlierPartialYears": [
-      2020
-    ],
     "min": 2021,
     "max": 2027
   },

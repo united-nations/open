@@ -86,7 +86,7 @@ Row counts are for all years in the manifest.
 
 ### Rules for each table
 
-- Use years from `manifest.json`, not a file glob. Do not export `earlierPartialYears` files that the page does not show.
+- Use years from `manifest.json`, not a file glob.
 - Use the same display scope as the page: drop IRMCT, and ICAO 2024, from assessments; `volume_i` trust funds; peacekeeping rows from `buildRows` (accounts replace their mission node, so UNMISS 2023 is not counted twice); in-kind as `memo`.
 - Keep rows with zero and negative amounts. Pages hide them in tiles but count them in totals.
 - Keep the source key and add the display label where they differ (financing instruments: "Voluntary un-earmarked" → "Voluntary core").

@@ -31,9 +31,9 @@ Outputs, one file per year, following the portal's `{view}-{year}.json` rule:
                                    fascicles print below them
     budget-pko-{2022..2024}.json   all missions -> missions -> classes -> items
 
-All eight PPB editions are cached and can be built (`PPB_EDITIONS`). The portal
-exports expenditure for 2019 onward (`PPB_EDITIONS_DRAWN`); expenditure for
-2018 is omitted because that edition publishes only regular-budget expenditure.
+The portal caches and draws the seven PPB editions 2021-2027 (`PPB_EDITIONS`):
+expenditure 2019-2025, approved 2020-2026 and proposed 2021-2027. The 2020
+edition (A/74/6) is not used: the release leaves out sections 6, 13 and 29A-C.
 
 The level below the section is what v1.5 made stable. Until then it was not one
 kind of thing — a section resolved into organizational entities, or straight
@@ -170,15 +170,14 @@ def release_source(financial: dict | None = None) -> dict:
         }
     return source
 
-PPB_EDITIONS = range(2020, 2028)
+PPB_EDITIONS = range(2021, 2028)
 
 # The recosting basis of the proposed estimates in each edition: the basis of
 # the edition's printed section controls (Introduction and section totals).
-# A/74/6 and A/75/6 print their controls after recosting; A/76/6 to A/81/6
+# A/75/6 prints its controls after recosting; A/76/6 to A/81/6
 # print them before recosting.
 RECOSTING_MEASURES = ("estimate_after_recosting", "estimate_before_recosting")
 PROPOSED_RECOSTING_BASIS = {
-    2020: "estimate_after_recosting",
     2021: "estimate_after_recosting",
     **{edition: "estimate_before_recosting" for edition in range(2022, 2028)},
 }
@@ -187,11 +186,6 @@ RECOSTING_LABELS = {
     "estimate_before_recosting": "before recosting",
 }
 PKO_CYCLES = (2024, 2025, 2026)
-
-# PPB 2020 is retained as a partial regular-budget-only view; its source
-# hierarchy and unavailable funding streams remain explicit. Editions 2021+
-# have the complete funding-stream coverage used for comparable expenditure.
-PPB_EDITIONS_DRAWN = range(2020, 2028)
 
 SECRETARIAT_TAXONOMIES = load_secretariat_taxonomies()
 PART_DESCRIPTIONS = {
@@ -300,7 +294,7 @@ def money(block: dict | None) -> int | None:
 
 
 def short_id(tree_node_id: str) -> str:
-    """tree:ppb2027:part:Part VI -> part-VI ; tree:ppb2020:section:6 -> section-6.
+    """tree:ppb2027:part:Part VI -> part-VI ; tree:ppb2021:section:6 -> section-6.
 
     The ids must not carry the edition, because the same section keeps the same
     id across years. That is what lets a deep link, and an open sidebar, survive
@@ -380,10 +374,6 @@ def inherit_metric_sources(nodes: list[dict]) -> None:
 
 
 PDF_PAGE_INDEX_OFF_FLAG = "--no-pdf-page-index"
-# The producer has no PDF page index for the 2020 edition (A/74/6); its
-# citations keep no page. This is declared here, not inferred from a missing
-# file: every other edition must have its index.
-PPB_EDITIONS_WITHOUT_PAGE_INDEX = frozenset({2020})
 
 
 def pdf_page_index_path(edition: int) -> Path:
@@ -869,9 +859,7 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                 "label": clean_label(n["label"], code),
                 "values": published,
                 "reason": (
-                    # The release, not necessarily the printed budget: edition
-                    # 2020 prints Sect. 6 2018 expenditure that the release
-                    # does not carry.
+                    # The release, not necessarily the printed budget.
                     f"The source release has no combined total for this {n['kind']}."
                     if published else
                     f"The source release has no expenditure amount for this {n['kind']}."
@@ -1828,7 +1816,7 @@ def prepare(release_dir: Path) -> None:
         cache(f"financial/{edition}.json", SRC / "financial" / f"{edition}.json")
         view = json.loads((SRC / "ppb" / f"{edition}.json").read_text())
         assert view["lens"]["currency"] == "USD" and view["lens"]["measure"] == "expenditure"
-        assert edition < 2021 or view.get("entityDimension"), f"PPB {edition}: missing embedded entities"
+        assert view.get("entityDimension"), f"PPB {edition}: missing embedded entities"
         print(f"  cached PPB {edition}: {len(view['nodes'])} nodes")
     for cycle in PKO_CYCLES:
         cache(f"financial/pko/{cycle}.json", SRC / "pko" / f"{cycle}.json")
@@ -1842,7 +1830,7 @@ def prepare_local_financial() -> None:
     """Cache each expenditure view from the sibling checkout's current build."""
     target_dir = SRC / "ppb"
     target_dir.mkdir(parents=True, exist_ok=True)
-    for edition in PPB_EDITIONS_DRAWN:
+    for edition in PPB_EDITIONS:
         financial_path = (
             PROGRAMME_BUDGET_DATA / "data" / "processed" / "financial" /
             f"{edition}.json"
@@ -1899,9 +1887,8 @@ def export(*, pdf_page_index: bool = True) -> None:
 
     expected_ppb_files = {
         f"budget-ppb-{metric}-{edition + definition['yearOffset']}.json"
-        for edition in PPB_EDITIONS_DRAWN
+        for edition in PPB_EDITIONS
         for metric, definition in PPB_METRICS.items()
-        if metric != "expenditure" or edition + definition["yearOffset"] >= 2018
     }
     # Only the stage files are written: no unprefixed compatibility copies
     # (budget-ppb-YYYY.json, budget-pko-YYYY.json).
@@ -1916,15 +1903,14 @@ def export(*, pdf_page_index: bool = True) -> None:
         path.unlink()
         print(f"removed {path.name} (not a stage file of a drawn edition or cycle)")
 
-    for edition in PPB_EDITIONS_DRAWN:
+    for edition in PPB_EDITIONS:
         source_path = SRC / "ppb" / f"{edition}.json"
         view = json.loads(source_path.read_text())
         financial_path = SRC / "financial" / f"{edition}.json"
         assert financial_path.is_file(), f"PPB {edition}: missing released financial source"
         financial = json.loads(financial_path.read_text())
-        page_index_required = pdf_page_index and edition not in PPB_EDITIONS_WITHOUT_PAGE_INDEX
-        pages, citations = apply_pdf_page_index(view, edition, required=page_index_required)
-        apply_pdf_page_index(financial, edition, required=page_index_required)
+        pages, citations = apply_pdf_page_index(view, edition, required=pdf_page_index)
+        apply_pdf_page_index(financial, edition, required=pdf_page_index)
         payload = build_ppb(view, financial)
         for metric in ("proposed", "approved", "expenditure"):
             annual = annual_metric_payload(payload, metric)
@@ -1934,11 +1920,8 @@ def export(*, pdf_page_index: bool = True) -> None:
             inherit_metric_sources(annual["nodes"])
             mark_printed_nil(annual, financial)
             note_preliminary_sources(annual, financial)
-            if edition >= 2021:
-                add_chf_layout(annual, financial, citation_source)
+            add_chf_layout(annual, financial, citation_source)
             year = annual["meta"]["year"]
-            if metric == "expenditure" and year < 2018:
-                continue
             name = f"budget-ppb-{metric}-{year}"
             check_tree(annual, name)
             (OUT / f"{name}.json").write_text(json.dumps(annual, indent=2))

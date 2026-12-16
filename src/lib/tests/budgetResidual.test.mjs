@@ -127,9 +127,14 @@ test("parents whose items exceed the published total are listed", () => {
   );
 });
 
-test("approved 2019: no section exceeds its published total (doubled remainders fixed)", () => {
-  const { nodes } = JSON.parse(
-    fs.readFileSync("public/data/budget-ppb-approved-2019.json", "utf8"),
+test("approved files: no section exceeds its published total", () => {
+  const { budgetPpbApproved } = JSON.parse(
+    fs.readFileSync("public/data/manifest.json", "utf8"),
   );
-  assert.deepEqual(exceedingParents(nodes), []);
+  for (const year of budgetPpbApproved.years) {
+    const { nodes } = JSON.parse(
+      fs.readFileSync(`public/data/budget-ppb-approved-${year}.json`, "utf8"),
+    );
+    assert.deepEqual(exceedingParents(nodes), [], `approved ${year}`);
+  }
 });
