@@ -1,4 +1,5 @@
 import profiles from "../../config/features.json";
+import { isSeparateEntityTrustFundId } from "./trustFundIds";
 
 export type Feature = keyof typeof profiles.public;
 export type SiteVariant = "public" | "preview" | "full";
@@ -44,10 +45,21 @@ export const PANEL_FOCUS = FEATURES.panelFocus;
 const DRAWER_FEATURES = profiles.drawers as Readonly<Record<string, Feature>>;
 const NOTE_FEATURES = profiles.notes as Readonly<Record<string, Feature>>;
 
-/** False if the drawer kind (a deep-link hash key) needs a disabled feature. */
-export function isDrawerEnabled(drawer: string): boolean {
+/**
+ * False if the drawer kind (a deep-link hash key) needs a disabled feature.
+ * With a value: also false for a trust fund of a separately reporting
+ * entity when `additionalTrustFunds` is off (the page cannot open it).
+ */
+export function isDrawerEnabled(drawer: string, value?: string): boolean {
   const feature = DRAWER_FEATURES[drawer];
-  return feature === undefined || FEATURES[feature];
+  if (feature !== undefined && !FEATURES[feature]) return false;
+  if (
+    drawer === "trustFund" &&
+    value !== undefined &&
+    isSeparateEntityTrustFundId(value)
+  )
+    return FEATURES.additionalTrustFunds;
+  return true;
 }
 
 /** False if the note or FAQ item needs a disabled feature. */

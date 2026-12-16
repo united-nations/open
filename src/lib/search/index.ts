@@ -111,7 +111,8 @@ export function toLinkTarget(target: IndexTarget): LinkTarget {
 /** The checks of one build profile (src/lib/featureFlags, navigation). */
 export interface TargetGates {
   route: (path: string) => boolean;
-  drawer: (drawer: string) => boolean;
+  /** The drawer kind and its value (a trust fund id can need a feature). */
+  drawer: (drawer: string, value: string) => boolean;
   note: (id: string) => boolean;
 }
 
@@ -127,7 +128,7 @@ export function isTargetEnabled(
   gates: TargetGates,
 ): boolean {
   if (!gates.route(route)) return false;
-  if (target[0] !== "page") return gates.drawer(target[0]);
+  if (target[0] !== "page") return gates.drawer(target[0], target[1]);
   const faq = target[1].match(/#faq-(.+)$/)?.[1];
   return faq === undefined || gates.note(faq);
 }
