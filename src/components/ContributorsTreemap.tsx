@@ -43,6 +43,7 @@ import {
   getContributionTypeOrder,
   getDisplayName,
   getTotalContributions,
+  isGovernmentBand,
   isGovernmentDonor,
   isUnattributed,
 } from "@/lib/contributors";
@@ -311,7 +312,7 @@ export function ContributorsTreemap() {
         );
       const row = isUnattributed(contributor)
         ? ROWS.unattributed
-        : isGovernmentDonor(contributor.status)
+        : isGovernmentBand(contributor)
           ? ROWS.government
           : ROWS["non-government"];
       const hasNegativeAdjustment = breakdownEntries.some(
@@ -361,7 +362,7 @@ export function ContributorsTreemap() {
     const government = positiveContributors
       .filter(
         (contributor) =>
-          isGovernmentDonor(contributor.status) && !isUnattributed(contributor),
+          isGovernmentBand(contributor) && !isUnattributed(contributor),
       )
       .sort(
         (left, right) =>
@@ -371,7 +372,7 @@ export function ContributorsTreemap() {
       );
     const nonGovernment = positiveContributors.filter(
       (contributor) =>
-        !isGovernmentDonor(contributor.status) && !isUnattributed(contributor),
+        !isGovernmentBand(contributor) && !isUnattributed(contributor),
     );
     const unattributed = positiveContributors
       .filter(isUnattributed)
@@ -517,7 +518,7 @@ export function ContributorsTreemap() {
                   (item) =>
                     (isUnattributed(item)
                       ? "unattributed"
-                      : isGovernmentDonor(item.status)
+                      : isGovernmentBand(item)
                         ? "government"
                         : "non-government") === row.key,
                 )

@@ -77,6 +77,97 @@ def get_donor_info(donor_name: str, contrib_code: str | None, code_to_name: dict
     return name, code or "Unknown", dtype, is_other
 
 
+def align_government_financing(gov: pd.DataFrame, instruments: pd.DataFrame) -> pd.DataFrame:
+    """Take a government row's financing type from the financing-instrument file.
+
+    Two CEB files give the same government detail. When one government's
+    amount is equal in both files but the financing type differs (UNITAR 2023:
+    R04C in the donor file, R03E in the financing-instrument file and in the
+    printed T2A), the financing-instrument file wins. Each corrected row must
+    match exactly one row of that file; anything else fails loudly.
+    """
+    gov = gov.copy()
+    if instruments.empty:
+        return gov  # No second source to compare (reduced test inputs).
+    detail = instruments[instruments.contributor_type == "C01"].copy()
+    detail["entity"] = detail.entity.map(normalize_entity).replace({"DPO": normalize_entity("UN-DPO")})
+    detail["rev_code"] = detail.revenue_code.map(lambda code: canonical_code(code))
+    entity = gov.entity.map(normalize_entity)
+    years = set(detail.calendar_year)
+    keys = ["calendar_year", "entity", "donor"]
+    left = gov.assign(entity=entity, donor=gov.government_donor)[gov.calendar_year.isin(years)]
+    right = detail.rename(columns={"contributor_name": "donor"})
+    by_type = lambda frame: frame.groupby(keys + ["rev_code"]).amount.sum().round(2)
+    totals = lambda frame: frame.groupby(keys).amount.sum().round(2)
+    same_total = totals(left).subtract(totals(right)).abs() < 1
+    split = by_type(left).subtract(by_type(right), fill_value=0)
+    split = split[split.abs() >= 1]
+    changed = []
+    for key in sorted({index[:3] for index in split.index}):
+        if not same_total.get(key, False):
+            continue
+        rows = left[(left.calendar_year == key[0]) & (left.entity == key[1]) & (left.donor == key[2])]
+        for index, row in rows.iterrows():
+            match = right[(right.calendar_year == key[0]) & (right.entity == key[1]) & (right.donor == key[2])
+                          & ((right.amount - row.amount).abs() < 1)]
+            codes = set(match.rev_code)
+            if len(codes) != 1:
+                raise ValueError(f"Government financing type differs between CEB files without a unique match: {key} {row.amount}")
+            code = codes.pop()
+            if code != row.rev_code:
+                gov.loc[index, "rev_code"] = code
+                changed.append((key, row.rev_code, code, row.amount))
+    if changed:
+        print(f"Government financing types taken from the financing-instrument file: {len(changed)} rows, "
+              f"{sorted({(key[0], key[1]) for key, *_ in changed})}")
+    return gov
+
+
+def align_government_category_financing(contrib_type: pd.DataFrame, instruments: pd.DataFrame) -> pd.DataFrame:
+    """Same rule for the Government (C01) category totals of revenue_contrib_type.csv.
+
+    When an organization-year's C01 total equals the financing-instrument
+    file's government total but the split by financing type differs, take the
+    split from the financing-instrument file (UNITAR 2023). When the totals
+    differ, coverage differs, so the source split is kept and listed.
+    """
+    if instruments.empty:
+        return contrib_type
+    detail = instruments[instruments.contributor_type == "C01"].copy()
+    detail["entity"] = detail.entity.map(normalize_entity).replace({"DPO": normalize_entity("UN-DPO")})
+    detail["rev_code"] = detail.revenue_code.map(canonical_code)
+    years = set(detail.calendar_year) & set(contrib_type.calendar_year)
+    government = contrib_type[(contrib_type.contrib_type == "C01") & contrib_type.calendar_year.isin(years)]
+    keys = ["calendar_year", "entity"]
+    left = government.groupby(keys + ["rev_code"]).amount.sum()
+    right = detail.groupby(keys + ["rev_code"]).amount.sum()
+    split = left.subtract(right, fill_value=0)
+    # Rounded source cells differ by a few dollars; a financing-type
+    # disagreement moves at least USD 1,000 between types.
+    reported = {key[:2] for key in left.index}
+    changed = sorted({key[:2] for key in split[split.abs() >= 1000].index} & reported)
+    replacements = []
+    for year, entity in changed:
+        mine = government[(government.calendar_year == year) & (government.entity == entity)]
+        theirs = detail[(detail.calendar_year == year) & (detail.entity == entity)]
+        if abs(mine.amount.sum() - theirs.amount.sum()) >= 1000:
+            print(f"Government category totals differ between CEB files; source split kept: {year} {entity} "
+                  f"{mine.amount.sum():.0f} vs {theirs.amount.sum():.0f}")
+            continue
+        template = mine.iloc[0]
+        for code, amount in theirs.groupby("rev_code").amount.sum().items():
+            replacements.append({**template.to_dict(), "rev_code": code, "amount": amount,
+                                 "rev_type": "financing-instrument file"})
+        contrib_type = contrib_type.drop(mine.index)
+        print(f"Government category financing split taken from the financing-instrument file: {year} {entity}")
+    return pd.concat([contrib_type, pd.DataFrame(replacements)], ignore_index=True) if replacements else contrib_type
+
+
+def canonical_code(code: str) -> str:
+    canonical = {"Assessed": "R01", "Voluntary un-earmarked": "R02", "Voluntary earmarked": "R03", "Other": "R04"}
+    return "" if code in UNRESOLVED_FINANCING_CODES else canonical[rev_category(code)]
+
+
 def fuse_revenue():
     code_to_name, desc_to_code = load_contrib_mapping()
     rev_type_map = load_rev_type_mapping()
@@ -99,7 +190,6 @@ def fuse_revenue():
     
     # Reconcile at the four financing instruments: donor sources do not all
     # retain the detailed R-subtype, so subtype-level residuals would be false precision.
-    canonical = {"Assessed": "R01", "Voluntary un-earmarked": "R02", "Voluntary earmarked": "R03", "Other": "R04"}
     revenue["rev_code"] = revenue["rev_type"].map(lambda value: normalize_rev_type(value, rev_type_map))
     contrib_type["rev_code"] = contrib_type["rev_type"].map(lambda value: normalize_rev_type(value, rev_type_map))
     # Keep each detail row's CEB entity code as printed; control codes come
@@ -109,7 +199,10 @@ def fuse_revenue():
     control_codes = revenue_control_source_codes()
     for frame in [revenue, gov, nongov, contrib_type]:
         frame["entity"] = frame["entity"].map(normalize_entity)
-        frame["rev_code"] = frame["rev_code"].map(lambda code: "" if code in UNRESOLVED_FINANCING_CODES else canonical[rev_category(code)])
+        frame["rev_code"] = frame["rev_code"].map(canonical_code)
+    instruments = load("revenue_by_financing_instruments_and_government_contributors.csv")
+    gov = align_government_financing(gov, instruments)
+    contrib_type = align_government_category_financing(contrib_type, instruments)
     control_years = set(revenue["calendar_year"])
     years = sorted(control_years | set(nongov["calendar_year"]))
     reporting_controls = revenue.rename(columns={"entity": "agency"})
@@ -127,7 +220,7 @@ def fuse_revenue():
         entity_control_codes = control_codes.get((int(year), entity), set())
         def codes_of(selected):
             return set().union(*(split_source_codes(r["source_entity_codes"]) for r in selected))
-        def add(code, rev, name, amount, kind, dtype=None, source=None, source_file=None, codes=None):
+        def add(code, rev, name, amount, kind, dtype=None, source=None, source_file=None, codes=None, missing=0):
             if pd.isna(amount):
                 return
             # A reported zero is an observation, not missing coverage. Suppress
@@ -143,7 +236,9 @@ def fuse_revenue():
                          "source_contrib_type": source.get("contrib_type"),
                          "source_rev_type": source.get("rev_type"),
                          "source_row": source.get("source_row"), "source_file": source_file,
-                         "source_entity_codes": join_source_codes(codes if codes is not None else [source["source_entity"]])})
+                         "source_entity_codes": join_source_codes(codes if codes is not None else [source["source_entity"]]),
+                         # Blank source cells behind a calculated figure: it is partial.
+                         "missing_source_cells": int(missing)})
         g = gov[(gov["calendar_year"] == year) & (gov["entity"] == entity)]
         n = nongov[(nongov["calendar_year"] == year) & (nongov["entity"] == entity)]
         for _, row in g.dropna(subset=["amount"]).iterrows():
@@ -177,16 +272,22 @@ def fuse_revenue():
                 group_codes = set(group["source_entity"])
                 category = code_to_name.get(code, code)
                 total = group["amount"].sum(min_count=1)
+                blanks = int(group["amount"].isna().sum())
                 if code in detailed_categories:
                     add(code, rev, balance_label(category), total - named, "calculated_balance",
-                        codes=group_codes | codes_of(named_rows))
+                        codes=group_codes | codes_of(named_rows), missing=blanks)
                 else:
                     # Without contributor detail this is the reported category
                     # total itself, rather than a remainder within the category.
                     add(code, rev, category, total, "reported_aggregate",
                         source={"contrib_type": code, "rev_type": rev},
-                        source_file="revenue_contrib_type.csv", codes=group_codes)
+                        source_file="revenue_contrib_type.csv", codes=group_codes, missing=blanks)
         amounts = controls.groupby("rev_code")["amount"].sum().to_dict()
+        # Blank control cells and blank donor cells leave the balance partial.
+        blank_detail = pd.concat([g[g["amount"].isna()], n[n["amount"].isna()]])
+        detail_blanks = len(blank_detail)
+        detail_blanks_by_rev = blank_detail.groupby("rev_code").size().to_dict() if detail_blanks else {}
+        control_blanks = controls.groupby("rev_code")["missing_cells"].sum().to_dict() if "missing_cells" in controls else {}
         if year in control_years:
             if any(not r["financing_resolved"] for r in rows):
                 # Preserve known donor amounts without guessing their financing
@@ -194,13 +295,13 @@ def fuse_revenue():
                 # too; organization-level financing controls remain separate.
                 residual = sum(amounts.values()) - sum(r["amount"] for r in rows)
                 add("Unknown", "", "Unattributed", residual, "calculated_balance", "Unattributed",
-                    codes=entity_control_codes | codes_of(rows))
+                    codes=entity_control_codes | codes_of(rows), missing=detail_blanks + sum(control_blanks.values()))
             else:
                 for rev in sorted(set(amounts) | {r["rev_type"] for r in rows}):
                     rev_rows = [r for r in rows if r["rev_type"] == rev]
                     residual = amounts.get(rev, 0) - sum(r["amount"] for r in rev_rows)
                     add("Unknown", rev, "Unattributed", residual, "calculated_balance", "Unattributed",
-                        codes=entity_control_codes | codes_of(rev_rows))
+                        codes=entity_control_codes | codes_of(rev_rows), missing=detail_blanks_by_rev.get(rev, 0) + control_blanks.get(rev, 0))
         results.extend(rows)
 
     df = pd.DataFrame(results)

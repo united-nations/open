@@ -24,6 +24,8 @@ from urllib.parse import urlencode
 import pandas as pd
 import pymupdf
 import requests
+
+from utils import MEMBER_STATE_NAME_ALIASES, member_state_name
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,24 +60,9 @@ ASSESSMENT_DOCUMENTS = {
     2026: "ST/ADM/SER.B/1096",
 }
 
-# Source pages use different official/short names in different years. Values
-# here are stable display names and join keys for the exported dataset.
-COUNTRY_ALIASES = {
-    "Bahamas (The)": "Bahamas",
-    "Bolivia": "Bolivia (Plurinational State of)",
-    "Cote d'Ivoire": "Côte d'Ivoire",
-    "Czech Republic": "Czechia",
-    "Democratic People's Republic of Korea": (
-        "Democratic People's Republic of Korea"
-    ),
-    "Lao People's Democratic Republic": "Lao People's Democratic Republic",
-    "Micronesia": "Micronesia (Federated States of)",
-    "Netherlands (Kingdom of the)": "Netherlands",
-    "The former Yugoslav Republic of Macedonia": "North Macedonia",
-    "Turkey": "Türkiye",
-    "United Kingdom": "United Kingdom of Great Britain and Northern Ireland",
-    "Venezuela (Bolivarian republic of)": "Venezuela (Bolivarian Republic of)",
-}
+# Source pages use different official/short names in different years. The
+# shared Member State map in python/utils.py gives the stable display names.
+COUNTRY_ALIASES = MEMBER_STATE_NAME_ALIASES
 
 
 def fetch(url: str, **kwargs) -> requests.Response:
@@ -92,7 +79,7 @@ def canonical_country(value: str) -> str:
     name = compact(value).replace("\u2019", "'").replace("*", "")
     name = re.sub(r"\s+[a-z]/$", "", name)
     name = re.sub(r"\s*\(formerly.*?\)\s*", "", name, flags=re.IGNORECASE)
-    return COUNTRY_ALIASES.get(name, name)
+    return member_state_name(name) or name
 
 
 def document_url(symbol: str) -> str:

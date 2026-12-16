@@ -220,13 +220,13 @@ export function ContributorTrendsChart() {
         } else if (id.startsWith("cat:") && data.aggregates[id]) {
           // Category aggregate - prefix to avoid collision with individual donors
           const catName = id.replace("cat:", "") + " (all)";
-          point[catName] = contributorYearAvailable(
-            id,
-            year,
-            data.meta.governmentContributors,
-          )
-            ? (data.aggregates[id][idx]?.total ?? 0)
-            : null;
+          const row = data.aggregates[id][idx];
+          // A category outside that year's CEB scheme is unknown, not zero.
+          point[catName] =
+            row?.available !== false &&
+            contributorYearAvailable(id, year, data.meta.governmentContributors)
+              ? (row?.total ?? 0)
+              : null;
         } else if (
           data.categoryContributors &&
           Object.entries(data.categoryContributors).some(([category, donors]) =>

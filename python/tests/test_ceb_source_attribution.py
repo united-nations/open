@@ -49,7 +49,8 @@ class SourceAttributionTests(unittest.TestCase):
         ])
         sources = {"revenue.csv": controls,
                    "revenue_government_donors.csv": gov, "revenue_non_gov_donors.csv": nongov,
-                   "revenue_contrib_type.csv": categories}
+                   "revenue_contrib_type.csv": categories,
+                   "revenue_by_financing_instruments_and_government_contributors.csv": pd.DataFrame()}
         with patch.object(fusion, "load", side_effect=lambda name: sources[name].copy()), \
                 patch.object(pd.DataFrame, "to_csv"):
             frame = fusion.fuse_revenue()

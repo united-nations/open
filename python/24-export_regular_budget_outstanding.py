@@ -66,15 +66,10 @@ def country_aliases(roster: list[str]) -> dict[str, str]:
     for alias, canonical in assessments.COUNTRY_ALIASES.items():
         if normalize(canonical) in aliases:
             aliases[normalize(alias)] = aliases[normalize(canonical)]
-    for alias, canonical in {
-        "Bahamas (The)": "Bahamas", "United States": "United States of America",
-        "Venezuela": "Venezuela (Bolivarian Republic of)",
-        "Netherlands": "Netherlands (Kingdom of the)", "Turkey": "Türkiye",
-        "Naoero": "Nauru", "Timor - Leste": "Timor-Leste",
-        "Democratic Republic of Congo": "Democratic Republic of the Congo",
-    }.items():
-        if normalize(canonical) in aliases:
-            aliases[normalize(alias)] = aliases[normalize(canonical)]
+    # Older rosters print "Netherlands (Kingdom of the)"; the shared map
+    # points the other way, so keep this one reverse spelling here.
+    if normalize("Netherlands (Kingdom of the)") in aliases:
+        aliases[normalize("Netherlands")] = aliases[normalize("Netherlands (Kingdom of the)")]
     return aliases
 
 

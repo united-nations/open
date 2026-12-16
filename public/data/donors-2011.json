@@ -397,7 +397,7 @@
       ]
     }
   },
-  "Global Environment Facility (thru UNDP or UNEP)": {
+  "Global Environment Facility": {
     "status": "organization",
     "category": "Non-Government",
     "categories": [
@@ -830,7 +830,7 @@
     }
   },
   "Unattributed": {
-    "status": "organization",
+    "status": "balance",
     "category": "Unattributed",
     "categories": [
       "Unattributed"

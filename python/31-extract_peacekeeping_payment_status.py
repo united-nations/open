@@ -170,10 +170,8 @@ def find_page(document: pymupdf.Document, pattern: str) -> tuple[int, str]:
 def name_matcher(year: int):
     roster_file = OUT / f"regular-budget-contributors-{min(year, 2026)}.json"
     roster = [row["name"] for row in json.loads(roster_file.read_text())["contributors"]]
+    # Shared Member State spellings (python/utils.py) through step 24.
     aliases = outstanding.country_aliases(roster)
-    for alias, canonical in {"Czech Republic": "Czechia",
-                             "United States": "United States of America"}.items():
-        aliases.setdefault(normalize(alias), canonical)
     return roster, aliases
 
 

@@ -28,7 +28,7 @@ import {
   getFinancingInstrumentColor,
 } from "@/lib/financingInstruments";
 import { UN_FUNCTIONS, type FunctionExpenses } from "@/lib/functions";
-import { isGovernmentDonor, type ContributorData } from "@/lib/contributors";
+import { isGovernmentBand, type ContributorData } from "@/lib/contributors";
 import { SDG_COLORS, SDG_SHORT_TITLES } from "@/lib/sdgs";
 import { formatBudget } from "@/lib/entities";
 import type { CountryExpense, Entity } from "@/types";
@@ -163,7 +163,7 @@ export function SystemFlows() {
                   group:
                     name === "Unattributed"
                       ? "Unattributed"
-                      : isGovernmentDonor(contributor.status)
+                      : isGovernmentBand(contributor)
                         ? "Government"
                         : "Non-Government",
                 },

@@ -79327,7 +79327,9 @@
         "source_codes": [
           "UNRWA"
         ],
-        "source_names": []
+        "source_names": [],
+        "partial": true,
+        "missingSourceCells": 1
       },
       {
         "donor": "Maldives",
@@ -79797,7 +79799,10 @@
     ],
     "source_codes": [
       "UNRWA"
-    ]
+    ],
+    "partialControls": {
+      "Voluntary earmarked": 1
+    }
   },
   "UNSSC": {
     "total": 21818950.0,
