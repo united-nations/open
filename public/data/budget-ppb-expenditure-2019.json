@@ -8,14 +8,14 @@
     "year": 2019,
     "fiscalYear": "2019",
     "currency": "USD",
-    "total": 11274135823.47,
+    "total": 11410375723.47,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2019,
-        "total": 11274135823.47,
+        "total": 11410375723.47,
         "sourceEdition": 2021,
         "sourceDocument": "A/75/6"
       }
@@ -100,7 +100,7 @@
     "sourceEdition": 2021,
     "sourcePublicationYear": 2020,
     "sourceDocument": "A/75/6",
-    "publishedUsdTotal": 11182360100,
+    "publishedUsdTotal": 11318600000,
     "publishedChfTotal": 91335200,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
@@ -112,19 +112,19 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 11274135823.47,
+      "amount": 11410375723.47,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
         "regular_budget": 3049819400,
         "other_assessed": 355669000,
-        "extrabudgetary": 7868647423.47
+        "extrabudgetary": 8004887323.47
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 3049819400,
           "other_assessed": 355669000,
-          "extrabudgetary": 7868647423.47
+          "extrabudgetary": 8004887323.47
         }
       },
       "metricSources": {
@@ -2192,6 +2192,40 @@
               }
             },
             {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=152",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0184|r0010|c0001",
+              "pdfPage": 152,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Evolution of financial resources by component",
+              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 149811700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=151",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0183|r0003|c0001",
+              "pdfPage": 151,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Fellowships, grants and contributionsa",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Financial resources",
+              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13571800,
+                "currency": "USD"
+              }
+            },
+            {
               "symbol": "A/75/6 (Sect. 13)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=15",
               "sourceCellId": "ppb2021:A_75_6 (SECT. 13)|word/document.xml|t0009|r0004|c0001",
@@ -2211,7 +2245,7 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 11274135823.47,
+      "fundingBreakdownTotal": 11410375723.47,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 3049819400,
@@ -2226,7 +2260,7 @@
           "completeness": "incomplete"
         },
         "extrabudgetary": {
-          "childAmount": 7868647423.47,
+          "childAmount": 8004887323.47,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2238,7 +2272,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 11274135823.47,
+          "childAmount": 11410375723.47,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2284,7 +2318,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\", p. 65) prints $3,058,529,800, $8,710,400 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
-        "expenditure": 11274135823.47
+        "expenditure": 11410375723.47
       },
       "controlDifference": {
         "control": "A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\"",
@@ -2329,7 +2363,7 @@
           }
         }
       },
-      "publishedUsdAmount": 11182360100
+      "publishedUsdAmount": 11318600000
     },
     {
       "id": "part-XII",
@@ -6894,19 +6928,19 @@
       "kind": "part",
       "code": "I",
       "label": "Overall policymaking, direction and coordination",
-      "amount": 484449600,
+      "amount": 620689500,
       "basis": "derived_available_funding_sum",
       "values": {
         "regular_budget": 403345200,
         "other_assessed": 9500300,
-        "extrabudgetary": 71604100
+        "extrabudgetary": 207844000
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 403345200,
           "other_assessed": 9500300,
-          "extrabudgetary": 71604100
+          "extrabudgetary": 207844000
         }
       },
       "metricSources": {
@@ -7289,11 +7323,45 @@
                 "amount": 21918100,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=152",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0184|r0010|c0001",
+              "pdfPage": 152,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Evolution of financial resources by component",
+              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 149811700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=151",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0183|r0003|c0001",
+              "pdfPage": 151,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Fellowships, grants and contributionsa",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Financial resources",
+              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13571800,
+                "currency": "USD"
+              }
             }
           ]
         }
       },
-      "fundingBreakdownTotal": 484449600,
+      "fundingBreakdownTotal": 620689500,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 403345200,
@@ -7308,7 +7376,7 @@
           "completeness": "incomplete"
         },
         "extrabudgetary": {
-          "childAmount": 71604100,
+          "childAmount": 207844000,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -7320,7 +7388,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 484449600,
+          "childAmount": 620689500,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -7366,7 +7434,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 484449600
+        "expenditure": 620689500
       }
     },
     {
@@ -7376,19 +7444,19 @@
       "kind": "section",
       "code": "1",
       "label": "Overall policymaking, direction and coordination",
-      "amount": 137247000,
+      "amount": 273486900,
       "basis": "derived",
       "values": {
         "regular_budget": 78060700,
         "other_assessed": 9500300,
-        "extrabudgetary": 49686000
+        "extrabudgetary": 185925900
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 78060700,
           "other_assessed": 9500300,
-          "extrabudgetary": 49686000
+          "extrabudgetary": 185925900
         }
       },
       "metricSources": {
@@ -7737,12 +7805,46 @@
                 "amount": 1784000,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=152",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0184|r0010|c0001",
+              "pdfPage": 152,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Evolution of financial resources by component",
+              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 149811700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=151",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0183|r0003|c0001",
+              "pdfPage": 151,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Fellowships, grants and contributionsa",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Financial resources",
+              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13571800,
+                "currency": "USD"
+              }
             }
           ]
         }
       },
-      "allSourcesAmount": 137247000,
-      "fundingBreakdownTotal": 137247000,
+      "allSourcesAmount": 273486900,
+      "fundingBreakdownTotal": 273486900,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
@@ -7758,7 +7860,7 @@
           "completeness": "incomplete"
         },
         "extrabudgetary": {
-          "childAmount": 49686000,
+          "childAmount": 185925900,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -7770,7 +7872,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 137247000,
+          "childAmount": 273486900,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -7812,18 +7914,6 @@
           "rowLabel": "Subtotal, 2",
           "columnHeader": "2019 expenditure",
           "tableTitle": "(2) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/75/6 (Sect. 1)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=4",
-          "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0002|r0017|c0001",
-          "pdfPage": 4,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "Total",
-          "columnHeader": "2019 expenditure",
-          "tableTitle": "Financial resources"
         }
       },
       "source": {
@@ -7842,7 +7932,7 @@
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
       "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
-        "expenditure": 137247000
+        "expenditure": 273486900
       }
     },
     {
@@ -12456,15 +12546,17 @@
       "kind": "entity",
       "code": "XII",
       "label": "Resident coordinator system",
-      "amount": 13571800,
+      "amount": 149811700,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 13571800
+        "regular_budget": 13571800,
+        "extrabudgetary": 136239900
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 13571800
+          "regular_budget": 13571800,
+          "extrabudgetary": 136239900
         }
       },
       "metricSources": {
@@ -12487,10 +12579,46 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=152",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0184|r0010|c0001",
+              "pdfPage": 152,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Evolution of financial resources by component",
+              "label": "Extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 149811700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=151",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0183|r0003|c0001",
+              "pdfPage": 151,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Fellowships, grants and contributionsa",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Financial resources",
+              "label": "Less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13571800,
+                "currency": "USD"
+              }
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 13571800,
+      "fundingBreakdownTotal": 149811700,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -12529,6 +12657,18 @@
           "rowLabel": "Total",
           "columnHeader": "2019 expenditure",
           "tableTitle": "Financial resources"
+        },
+        "extrabudgetary": {
+          "symbol": "A/75/6 (Sect. 1)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=pdf#page=152",
+          "sourceCellId": "ppb2021:A_75_6 (SECT. 1)|word/document.xml|t0184|r0010|c0001",
+          "pdfPage": 152,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "Total",
+          "columnHeader": "2019 expenditure",
+          "tableTitle": "Evolution of financial resources by component"
         }
       },
       "unitType": "entity",
@@ -12542,7 +12682,7 @@
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 13571800
+        "expenditure": 149811700
       }
     },
     {

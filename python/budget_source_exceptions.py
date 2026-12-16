@@ -403,12 +403,202 @@ def bind_expenditure_subtotals(payload, financial, citation_source):
                 record['outcome'] = 'printed_source_discrepancy'
 
 
+
+# Resident coordinator system: extrabudgetary expenditure (owner decision B1).
+# The release keeps the RC special purpose trust fund (SPTF) and locally
+# mobilized resources (LMR) schedules as observations outside the treemap: the
+# printed Section 1 XB control excludes them. The SPTF is partly funded by the
+# regular-budget grant to the RC system (the Secretariat share of the cost
+# sharing), which is already in the RC unit as RB. The XB shown is therefore
+# SPTF + LMR - RB grant of the same year, as the Section 1 annex does for the
+# estimates (A/78/6 to A/81/6). Only the first SPTF schedule is used, never
+# the parallel object-of-expenditure table, except where the release has no
+# observation for it (edition 2026). Expenditure year -> (cells,
+# printed amounts in USD). Each cell: (observation id suffix, part, release
+# funding label, row label, amount, reviewed physical PDF page).
+RC_SYSTEM_ID = 'section-1~resident-coordinator-system'
+RC_XB_CELLS = {
+    2019: ('ppb2021:A_75_6 (SECT. 1)', [
+        ('t0184|r0010', 'sptf', 'extrabudgetary', 'Total', 149811700, 152),
+        ('t0183|r0003', 'grant', 'regular_budget', 'Fellowships, grants and contributionsa', 13571800, 151),
+    ]),
+    2020: ('ppb2022:A_76_6 (SECT. 1)', [
+        ('t0190|r0012', 'sptf', 'extrabudgetary', 'Total', 191884300, 180),
+        ('t0188|r0003', 'grant', 'regular_budget', 'Grants and contributionsa', 13571800, 179),
+    ]),
+    # A/77/6 Table 1.155 prints SPTF and LMR as one total (footnote a).
+    2021: ('ppb2023:A_77_6 (SECT. 1)', [
+        ('t0202|r0010', 'sptf_lmr', 'extrabudgetary', 'Total', 206670000, 171),
+        ('t0201|r0003', 'grant', 'regular_budget', 'Grants and contributionsa', 13571800, 170),
+    ]),
+    2022: ('ppb2024:A_78_6 (SECT. 1)', [
+        ('t0203|r0010', 'sptf', 'extrabudgetary', 'Total', 225634800, 171),
+        ('t0204|r0004', 'lmr', 'extrabudgetary', 'Total', 1046900, 171),
+        ('t0202|r0003', 'grant', 'regular_budget', 'Grants and contributionsa', 13442500, 170),
+    ]),
+    2023: ('ppb2025:A_79_6 (SECT. 1)', [
+        ('t0205|r0010', 'sptf', 'extrabudgetary', 'Total', 209193900, 147),
+        ('t0206|r0004', 'lmr', 'extrabudgetary', 'Total', 4874300, 147),
+        ('t0204|r0003', 'grant', 'regular_budget', 'Grants and contributionsa', 13442500, 146),
+    ]),
+    # Edition 2026 is the financial-data-v1.8 copy: the RC schedules are
+    # labelled regular budget, and only the object-of-expenditure SPTF table
+    # (Table 1.152) has an observation. The LMR total of Table 1.151 (b) has
+    # none; it is bound below as a reviewed printed cell (RC_XB_REVIEWED_CELLS).
+    2024: ('ppb2026:A_80_6 (SECT. 1)', [
+        ('t0203|r0012', 'sptf', 'regular_budget', 'Total', 214926300, 139),
+        ('t0200|r0003', 'grant', 'regular_budget', 'Grants and contributions', 13442500, 138),
+    ]),
+    # The 2025 grant includes $53 million of commitment authority
+    # (resolution 79/258 A; Table 1.145 footnote a).
+    2025: ('ppb2027:A_81_6 (SECT. 1)', [
+        ('t0196|r0010', 'sptf', 'extrabudgetary', 'Total', 247273100, 138),
+        ('t0197|r0005', 'lmr', 'extrabudgetary', 'Total', 6015600, 138),
+        ('t0195|r0003', 'grant', 'regular_budget', 'Grants and contributions', 66842300, 137),
+    ]),
+}
+# Printed cells the release does not carry as observations: expenditure year
+# -> (part, symbol, table title, row label, column, USD amount, PDF page, cell).
+RC_XB_REVIEWED_CELLS = {
+    2024: [('lmr', 'A/80/6 (Sect. 1)', 'Financial resources by component: (b) Locally mobilized resources',
+            'Total', '2024 expenditure', 6858600, 139,
+            'ppb2026:A_80_6 (SECT. 1)|word/document.xml|t0202|r0004|c0001')],
+}
+RC_XB_LABELS = {
+    'sptf': 'Extrabudgetary: special purpose trust fund',
+    'lmr': 'Extrabudgetary: locally mobilized resources',
+    'sptf_lmr': 'Extrabudgetary: special purpose trust fund and locally mobilized resources',
+    'grant': 'Less the regular-budget grant to the special purpose trust fund',
+}
+# Section 1 annex net estimates (resident coordinator system, extrabudgetary)
+# printed as SPTF + LMR - grant: edition -> (year, annex cell, grant cell,
+# SPTF cell, LMR cell). Checked at each export, so the formula stays the one
+# the budget uses.
+RC_ANNEX_CHECKS = {
+    2027: [(2027, 't0287', 't0195|r0003', 't0196|r0010', 't0197|r0005')],
+    2025: [(2025, 't0264', 't0204|r0003', 't0205|r0010', 't0206|r0004')],
+    2024: [(2024, 't0245', 't0202|r0003', 't0203|r0010', 't0204|r0004')],
+}
+
+
+def _rc_observation(financial, identity):
+    matches = [o for o in financial['observations'] if o['observationId'] == identity]
+    if len(matches) != 1:
+        raise ValueError(f'Expected one observation {identity}, found {len(matches)}')
+    observation = matches[0]
+    citation = next(c for c in financial['citations'] if c['citationId'] == observation['citationId'])
+    return observation, citation
+
+
+def check_rc_annex(financial):
+    """The annex net RC estimate equals SPTF + LMR - grant of the same year."""
+    for year, annex, *cells in RC_ANNEX_CHECKS.get(financial['edition'], []):
+        prefix = next(v[0] for v in RC_XB_CELLS.values() if v[0].startswith(f"ppb{financial['edition']}:"))
+        values = []
+        for cell in cells:
+            matches = [
+                o for o in financial['observations']
+                if o['observationId'].startswith(f'{prefix}|word/document.xml|{cell}|')
+                and o['lens']['dataYear'] == year and o['lens']['currency'] == 'USD'
+                and o['lens']['measure'] in ('estimate', 'proposed', 'estimate_before_recosting')
+            ]
+            if len(matches) != 1:
+                raise ValueError(f'RC annex check {financial["edition"]}: {len(matches)} cells for {cell} {year}')
+            values.append(int(matches[0]['money']['amountExact']))
+        printed = [
+            int(o['money']['amountExact']) for o in financial['observations']
+            if o['observationId'].startswith(f'{prefix}|word/document.xml|{annex}|')
+            and o['lens']['fundingSource'] == 'extrabudgetary' and o['lens']['dataYear'] == year
+            and o['lens']['measure'] in ('estimate', 'proposed')
+            and next(c for c in financial['citations'] if c['citationId'] == o['citationId'])['rowLabel']
+            == 'XIII. Resident coordinator system'
+        ]
+        grant, sptf, lmr = values
+        if printed != [sptf + lmr - grant]:
+            raise ValueError(f'RC annex {financial["edition"]} {year}: {printed} != {sptf} + {lmr} - {grant}')
+
+
+def add_resident_coordinator_extrabudgetary(payload, financial, citation_source):
+    """Add the net RC extrabudgetary expenditure to the RC unit and its parents."""
+    year = payload['meta']['year']
+    check_rc_annex(financial)
+    if year not in RC_XB_CELLS:
+        return
+    prefix, cells = RC_XB_CELLS[year]
+    references = []
+    net = 0
+    for suffix, part, funding, row_label, amount, page in cells:
+        identity = f'{prefix}|word/document.xml|{suffix}|c0001'
+        observation, citation = _rc_observation(financial, identity)
+        lens = observation['lens']
+        if ((lens['measure'], lens['dataYear'], lens['fundingSource'], lens['currency'])
+                != ('expenditure', year, funding, 'USD')
+                or citation['rowLabel'] != row_label
+                or int(observation['money']['amountExact']) != amount):
+            raise ValueError(f'RC {year}: {identity} is not the reviewed {part} cell')
+        if citation.get('pdfPage') not in (None, page):
+            raise ValueError(f'RC {year}: {identity} page {citation.get("pdfPage")} is not {page}')
+        source = citation_source({
+            **citation, 'pdfPage': page, 'pdfPageScope': 'row', 'pageStatus': 'located',
+            'pageLocatedBy': citation.get('pageLocatedBy') or 'reviewed_final_pdf_row',
+        })
+        sign = -1 if part == 'grant' else 1
+        references.append({**source, 'label': RC_XB_LABELS[part],
+                           'operand': {'amount': sign * amount, 'currency': 'USD'}})
+        net += sign * amount
+    for part, symbol, table, row_label, column, amount, page, cell in RC_XB_REVIEWED_CELLS.get(year, []):
+        source = reference(symbol, page, row_label, year, table)
+        source.update(columnHeader=column, sourceCellId=cell, label=RC_XB_LABELS[part],
+                      operand={'amount': amount, 'currency': 'USD'})
+        references.append(source)
+        net += amount
+
+    nodes = {n['id']: n for n in payload['nodes']}
+    unit = nodes[RC_SYSTEM_ID]
+    if 'extrabudgetary' in unit['values'] or any(n['parentId'] == RC_SYSTEM_ID for n in payload['nodes']):
+        raise ValueError(f'RC {year}: the RC unit already has XB or children; review the RC binding')
+    unit['values']['extrabudgetary'] = net
+    unit['metricSources'].setdefault('expenditure', {})['extrabudgetary'] = references
+    unit.setdefault('sources', {})['extrabudgetary'] = {
+        k: v for k, v in references[0].items() if k not in ('label', 'operand')
+    }
+    unit['breakdowns'].pop('selected_funding_sources', None)
+    supporting = [{**ref, 'label': f'Extrabudgetary — {ref["label"][0].lower()}{ref["label"][1:]}'}
+                  for ref in references]
+    node = unit
+    while node:
+        if node is not unit:
+            node['values']['extrabudgetary'] = node['values'].get('extrabudgetary', 0) + net
+            for key in ('extrabudgetary', 'selected_funding_sources', 'total_all_sources'):
+                record = node['breakdowns'].get(key)
+                if record and record.get('childAmount') is not None:
+                    record['childAmount'] += net
+            listed = node['metricSources'].get('expenditure', {}).get('extrabudgetary')
+            if listed:
+                listed.extend(supporting)
+            # The printed all-source control of the node excludes the RC
+            # trust fund; it no longer cites the amount shown.
+            node.get('sources', {}).pop('total_all_sources', None)
+        node['metricValues']['expenditure'] = dict(node['values'])
+        node['amount'] += net
+        if 'expenditure' in node.get('metricAmounts', {}):
+            node['metricAmounts']['expenditure'] = node['amount']
+        for key in ('allSourcesAmount', 'fundingBreakdownTotal'):
+            if node.get(key) is not None:
+                node[key] += net
+        node = nodes.get(node['parentId'])
+    root = next(n for n in payload['nodes'] if n['parentId'] is None)
+    payload['meta']['total'] = root['amount']
+    payload['meta']['metrics']['expenditure']['total'] = root['amount']
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
     add_basis_notes(payload, metric)
     disclose_section8_introduction_difference(payload, metric)
     if metric == 'expenditure':
         disclose_introduction_expenditure_differences(payload)
         bind_expenditure_subtotals(payload, financial, citation_source)
+        add_resident_coordinator_extrabudgetary(payload, financial, citation_source)
         return
     year = payload['meta']['year']
     nodes = {n['id']: n for n in payload['nodes']}

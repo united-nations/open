@@ -8,14 +8,14 @@
     "year": 2023,
     "fiscalYear": "2023",
     "currency": "USD",
-    "total": 12815439350.85,
+    "total": 13016065050.85,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2023,
-        "total": 12815439350.85,
+        "total": 13016065050.85,
         "sourceEdition": 2025,
         "sourceDocument": "A/79/6"
       }
@@ -100,7 +100,7 @@
     "sourceEdition": 2025,
     "sourcePublicationYear": 2024,
     "sourceDocument": "A/79/6",
-    "publishedUsdTotal": 12703367000,
+    "publishedUsdTotal": 12903992700,
     "publishedChfTotal": 100685800,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
@@ -112,19 +112,19 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 12815439350.85,
+      "amount": 13016065050.85,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
         "regular_budget": 3361837700,
         "other_assessed": 372411800,
-        "extrabudgetary": 9081189850.85
+        "extrabudgetary": 9281815550.85
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 3361837700,
           "other_assessed": 372411800,
-          "extrabudgetary": 9081189850.85
+          "extrabudgetary": 9281815550.85
         }
       },
       "metricSources": {
@@ -2345,6 +2345,57 @@
               }
             },
             {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0205|r0010|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (a) Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 209193900,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0206|r0004|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (b) Locally mobilized resources",
+              "label": "Extrabudgetary \u2014 extrabudgetary: locally mobilized resources",
+              "operand": {
+                "amount": 4874300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=146",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0204|r0003|c0001",
+              "pdfPage": 146,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Grants and contributionsa",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Evolution of financial resources by object of expenditure",
+              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13442500,
+                "currency": "USD"
+              }
+            },
+            {
               "symbol": "A/79/6 (Sect. 13)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=12",
               "sourceCellId": "ppb2025:A_79_6 (SECT. 13)|word/document.xml|t0009|r0004|c0001",
@@ -2364,7 +2415,7 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 12815439350.85,
+      "fundingBreakdownTotal": 13016065050.85,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 3361837700,
@@ -2379,7 +2430,7 @@
           "completeness": "incomplete"
         },
         "extrabudgetary": {
-          "childAmount": 9081189850.85,
+          "childAmount": 9281815550.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2391,7 +2442,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 12815439350.85,
+          "childAmount": 13016065050.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2437,7 +2488,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/79/6 (Introduction), Table 2, column \"2023 expenditure\", p. 13) prints $3,370,212,300, $8,374,600 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
-        "expenditure": 12815439350.85
+        "expenditure": 13016065050.85
       },
       "controlDifference": {
         "control": "A/79/6 (Introduction), Table 2, column \"2023 expenditure\"",
@@ -2482,7 +2533,7 @@
           }
         }
       },
-      "publishedUsdAmount": 12703367000
+      "publishedUsdAmount": 12903992700
     },
     {
       "id": "part-XII",
@@ -7261,19 +7312,19 @@
       "kind": "part",
       "code": "I",
       "label": "Overall policymaking, direction and coordination",
-      "amount": 505143300,
+      "amount": 705769000,
       "basis": "derived_available_funding_sum",
       "values": {
         "regular_budget": 412908800,
         "other_assessed": 9203200,
-        "extrabudgetary": 83031300
+        "extrabudgetary": 283657000
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 412908800,
           "other_assessed": 9203200,
-          "extrabudgetary": 83031300
+          "extrabudgetary": 283657000
         }
       },
       "metricSources": {
@@ -7741,11 +7792,62 @@
                 "amount": 21469900,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0205|r0010|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (a) Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 209193900,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0206|r0004|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (b) Locally mobilized resources",
+              "label": "Extrabudgetary \u2014 extrabudgetary: locally mobilized resources",
+              "operand": {
+                "amount": 4874300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=146",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0204|r0003|c0001",
+              "pdfPage": 146,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Grants and contributionsa",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Evolution of financial resources by object of expenditure",
+              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13442500,
+                "currency": "USD"
+              }
             }
           ]
         }
       },
-      "fundingBreakdownTotal": 505143300,
+      "fundingBreakdownTotal": 705769000,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 412908800,
@@ -7760,7 +7862,7 @@
           "completeness": "incomplete"
         },
         "extrabudgetary": {
-          "childAmount": 83031300,
+          "childAmount": 283657000,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -7772,7 +7874,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 505143300,
+          "childAmount": 705769000,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -7818,7 +7920,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 505143300
+        "expenditure": 705769000
       }
     },
     {
@@ -7828,19 +7930,19 @@
       "kind": "section",
       "code": "1",
       "label": "Overall policymaking, direction and coordination",
-      "amount": 154770200,
+      "amount": 355395900,
       "basis": "derived",
       "values": {
         "regular_budget": 84005600,
         "other_assessed": 9203200,
-        "extrabudgetary": 61561400
+        "extrabudgetary": 262187100
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 84005600,
           "other_assessed": 9203200,
-          "extrabudgetary": 61561400
+          "extrabudgetary": 262187100
         }
       },
       "metricSources": {
@@ -8274,12 +8376,63 @@
                 "amount": 432600,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0205|r0010|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (a) Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 209193900,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0206|r0004|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (b) Locally mobilized resources",
+              "label": "Extrabudgetary \u2014 extrabudgetary: locally mobilized resources",
+              "operand": {
+                "amount": 4874300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=146",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0204|r0003|c0001",
+              "pdfPage": 146,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Grants and contributionsa",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Evolution of financial resources by object of expenditure",
+              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13442500,
+                "currency": "USD"
+              }
             }
           ]
         }
       },
-      "allSourcesAmount": 154770200,
-      "fundingBreakdownTotal": 154770200,
+      "allSourcesAmount": 355395900,
+      "fundingBreakdownTotal": 355395900,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
@@ -8295,7 +8448,7 @@
           "completeness": "incomplete"
         },
         "extrabudgetary": {
-          "childAmount": 61561400,
+          "childAmount": 262187100,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -8307,7 +8460,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 154770200,
+          "childAmount": 355395900,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -8349,18 +8502,6 @@
           "rowLabel": "Subtotal, 2",
           "columnHeader": "2023 expenditure",
           "tableTitle": "(2) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/79/6 (Sect. 1)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=4",
-          "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0003|r0017|c0001",
-          "pdfPage": 4,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "Total",
-          "columnHeader": "2023 expenditure",
-          "tableTitle": "Evolution of financial resources by object of expenditure"
         }
       },
       "source": {
@@ -8379,7 +8520,7 @@
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
       "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
-        "expenditure": 154770200
+        "expenditure": 355395900
       }
     },
     {
@@ -14113,15 +14254,17 @@
       "kind": "entity",
       "code": "XIII",
       "label": "Resident coordinator system",
-      "amount": 13442500,
+      "amount": 214068200,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 13442500
+        "regular_budget": 13442500,
+        "extrabudgetary": 200625700
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 13442500
+          "regular_budget": 13442500,
+          "extrabudgetary": 200625700
         }
       },
       "metricSources": {
@@ -14144,10 +14287,63 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0205|r0010|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (a) Special purpose trust fund",
+              "label": "Extrabudgetary: special purpose trust fund",
+              "operand": {
+                "amount": 209193900,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0206|r0004|c0001",
+              "pdfPage": 147,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Financial resources by component: (b) Locally mobilized resources",
+              "label": "Extrabudgetary: locally mobilized resources",
+              "operand": {
+                "amount": 4874300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/79/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=146",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0204|r0003|c0001",
+              "pdfPage": 146,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Grants and contributionsa",
+              "columnHeader": "2023 expenditure",
+              "tableTitle": "Evolution of financial resources by object of expenditure",
+              "label": "Less the regular-budget grant to the special purpose trust fund",
+              "operand": {
+                "amount": -13442500,
+                "currency": "USD"
+              }
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 13442500,
+      "fundingBreakdownTotal": 214068200,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -14186,6 +14382,18 @@
           "rowLabel": "Total",
           "columnHeader": "2023 expenditure",
           "tableTitle": "Evolution of financial resources by object of expenditure"
+        },
+        "extrabudgetary": {
+          "symbol": "A/79/6 (Sect. 1)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%201%29&l=en&t=pdf#page=147",
+          "sourceCellId": "ppb2025:A_79_6 (SECT. 1)|word/document.xml|t0205|r0010|c0001",
+          "pdfPage": 147,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "Total",
+          "columnHeader": "2023 expenditure",
+          "tableTitle": "Financial resources by component: (a) Special purpose trust fund"
         }
       },
       "unitType": "entity",
@@ -14199,7 +14407,7 @@
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 13442500
+        "expenditure": 214068200
       }
     },
     {

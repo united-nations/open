@@ -55,8 +55,10 @@ class PPBFundingCoverageTest(unittest.TestCase):
             node = units[entity_key(row["entity"])]
             self.assertEqual(Decimal(str(node["values"][row["funding_source"]])), Decimal(row["amount_usd"]))
         section = next(n for n in data["nodes"] if n["id"] == "section-1")
-        self.assertEqual(section["amount"], 224719800)
-        self.assertEqual(data["meta"]["publishedUsdTotal"], 12085071200)
+        # 224,719,800 printed for Section 1 plus the net resident
+        # coordinator system XB (186,446,400), which the printed control excludes.
+        self.assertEqual(section["amount"], 411166200)
+        self.assertEqual(data["meta"]["publishedUsdTotal"], 12271517600)
 
     def test_unreported_section_stream_stays_unavailable(self):
         data = json.loads((ROOT / "public/data/budget-ppb-expenditure-2025.json").read_text())

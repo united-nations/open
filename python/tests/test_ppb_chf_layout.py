@@ -77,8 +77,9 @@ class CHFCoverageTest(unittest.TestCase):
         data=read('public/data/budget-ppb-expenditure-2025.json')
         root=next(n for n in data['nodes'] if n['parentId'] is None)
         self.assertEqual(root['chf']['usdEquivalent'],131470920.45)
-        self.assertEqual(root['values']['extrabudgetary'],8343955420.45)
-        self.assertEqual(data['meta']['total'],12216542120.45)
+        # Includes the net resident coordinator system XB of 186,446,400.
+        self.assertEqual(root['values']['extrabudgetary'],8530401820.45)
+        self.assertEqual(data['meta']['total'],12402988520.45)
 
 
 class ITCRateRuleTest(unittest.TestCase):
