@@ -95,7 +95,17 @@
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
+      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "dataVerification": "partial",
+      "releaseIntegrity": "pass",
+      "verification": {
+        "verdict": "fail",
+        "artifactKind": "unverified_snapshot",
+        "verificationRunId": "financial-unverified-snapshot:2027:50ea8e805ab06b5f",
+        "producerGitHead": "ef2d9ab18eca7e2115b662d767c9fd15a3fb7eba",
+        "reviewedException": "Every edition of financial-data-v1.8 is an unverified snapshot (verdict fail). It stays the published input until its successor release replaces it."
+      }
     },
     "sourceNote": "2025 expenditure, reported in PPB 2027 (A/81/6), published in 2026. Regular budget is shown by default; other assessed and extrabudgetary expenditure can be added. OA/XB estimates are not used for the proposed or approved categories.",
     "sourceEdition": 2027,

@@ -67,7 +67,10 @@
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
+      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "dataVerification": "partial",
+      "releaseIntegrity": "pass"
     }
   },
   "nodes": [

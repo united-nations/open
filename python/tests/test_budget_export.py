@@ -233,5 +233,30 @@ class SupersedePkoPayloadTest(unittest.TestCase):
             EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2025, 12))
 
 
+class ReleaseVerdictTest(unittest.TestCase):
+    """The release verdict is carried into meta.source; fail needs a reviewed exception."""
+
+    def financial(self, verdict):
+        return {"edition": 2025, "verificationRuns": [{
+            "verdict": verdict, "artifactKind": "unverified_snapshot",
+            "verificationRunId": "run", "gitHead": "abc",
+        }]}
+
+    def test_verdict_is_recorded(self):
+        source = EXPORTER.release_source(self.financial("pass"))
+        self.assertEqual(source["verification"]["verdict"], "pass")
+        self.assertEqual(source["verification"]["producerGitHead"], "abc")
+        self.assertIn("manifestSha256", source)
+
+    def test_fail_without_reviewed_exception_raises(self):
+        saved = dict(EXPORTER.REVIEWED_RELEASE_VERDICTS)
+        EXPORTER.REVIEWED_RELEASE_VERDICTS.clear()
+        try:
+            with self.assertRaises(AssertionError):
+                EXPORTER.release_source(self.financial("fail"))
+        finally:
+            EXPORTER.REVIEWED_RELEASE_VERDICTS.update(saved)
+
+
 if __name__ == "__main__":
     unittest.main()

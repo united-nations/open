@@ -121,7 +121,54 @@ RELEASE = {
     "release": "financial-data-v1.8",
     "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
 }
-PKO_RELEASE = RELEASE
+
+# Release verdicts that may be published, with the reason. Any other
+# verdict "fail" stops the export.
+REVIEWED_RELEASE_VERDICTS = {
+    ("financial-data-v1.8", "fail"): (
+        "Every edition of financial-data-v1.8 is an unverified snapshot "
+        "(verdict fail). It stays the published input until its successor "
+        "release replaces it."
+    ),
+}
+
+
+def release_source(financial: dict | None = None) -> dict:
+    """The release reference for meta.source, with its verification state.
+
+    `financial` is one edition's financial file; its verification run gives
+    the edition verdict and the producer's git head.
+    """
+    manifest_path = SRC / "release-manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["releaseId"] == RELEASE["release"], "unexpected release manifest"
+    source = {
+        **RELEASE,
+        "manifestSha256": sha256(manifest_path),
+        "dataVerification": manifest["dataVerification"],
+        "releaseIntegrity": manifest["releaseIntegrity"],
+    }
+    if financial is not None:
+        runs = financial["verificationRuns"]
+        assert len(runs) == 1, f"PPB {financial['edition']}: expected one verification run"
+        run = runs[0]
+        verdict = run["verdict"]
+        if verdict == "fail":
+            reason = REVIEWED_RELEASE_VERDICTS.get((RELEASE["release"], verdict))
+            if reason is None:
+                raise AssertionError(
+                    f"PPB {financial['edition']}: release verdict fail, and no reviewed exception"
+                )
+        else:
+            reason = None
+        source["verification"] = {
+            "verdict": verdict,
+            "artifactKind": run["artifactKind"],
+            "verificationRunId": run["verificationRunId"],
+            "producerGitHead": run["gitHead"],
+            **({"reviewedException": reason} if reason else {}),
+        }
+    return source
 
 PPB_EDITIONS = range(2020, 2028)
 
@@ -1241,7 +1288,7 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                     f"{table}|r{row}|{funding}" for (table, row), funding in other_basis_rows
                 ),
             },
-            "source": RELEASE,
+            "source": release_source(financial),
         },
         "nodes": nodes,
     }
@@ -1503,7 +1550,7 @@ def build_pko(cycle: dict, view: dict) -> dict:
             "scopeWarning": warning,
             "coverage": coverage,
             "verification": view["verification"],
-            "source": PKO_RELEASE,
+            "source": release_source(),
         },
         "nodes": nodes,
     }

@@ -102,7 +102,17 @@
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
+      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "dataVerification": "partial",
+      "releaseIntegrity": "pass",
+      "verification": {
+        "verdict": "fail",
+        "artifactKind": "unverified_snapshot",
+        "verificationRunId": "financial-unverified-snapshot:2020:50ea8e805ab06b5f",
+        "producerGitHead": "ef2d9ab18eca7e2115b662d767c9fd15a3fb7eba",
+        "reviewedException": "Every edition of financial-data-v1.8 is an unverified snapshot (verdict fail). It stays the published input until its successor release replaces it."
+      }
     },
     "sourceNote": "This year covers the regular budget only: the budget for 2020 (document A/74/6) publishes no other assessed and extrabudgetary expenditure for 2018. The total is therefore much lower than the years that carry all three funding sources, and the two are not comparable. 8 rows cannot be drawn (Peaceful uses of outer space, Section-wide allocations, Department of Management Strategy, Policy and Compliance, Department of Operational Support, Office of Information and Communications Technology, International Civil Service Commission, United Nations System Chief Executives Board for Coordination, Section-wide/shared allocations); see the note below. The tiles are the budget units of each section: the entities the fascicle names, and clearly labelled remainders for what it leaves undivided. The 2020 edition has no entity dimension, so the units carry the headings as printed.",
     "sourceEdition": 2020,

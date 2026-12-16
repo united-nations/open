@@ -895,7 +895,22 @@ export interface BudgetMeta {
   /** PPB approved/proposed only: expenditure-tree nodes with no value for this stage, left out of the file. */
   prunedNodes?: Array<{ id: string; parentId: string | null; label: string }>;
   verification?: Record<string, string>;
-  source: { repo: string; release: string; url: string };
+  source: {
+    repo: string;
+    release: string;
+    url: string;
+    /** Release manifest checksum and verification state (budget documents). */
+    manifestSha256?: string;
+    dataVerification?: string;
+    releaseIntegrity?: string;
+    verification?: {
+      verdict: string;
+      artifactKind: string;
+      verificationRunId: string;
+      producerGitHead: string;
+      reviewedException?: string;
+    };
+  };
 }
 
 export interface BudgetData {
