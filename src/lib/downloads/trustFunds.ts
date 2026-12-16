@@ -168,6 +168,9 @@ function expenseRows(raw: BudgetData, year: number): Row[] {
   return rows;
 }
 
+/** Years with one total per separately reporting entity (see the notes). */
+const SEPARATE_ENTITY_YEARS = [2023, 2024];
+
 export const trustFundExpenses: DownloadBuilder = {
   route: EXPENSES_ROUTE,
   flags: ["additionalTrustFunds"],
@@ -179,6 +182,7 @@ export const trustFundExpenses: DownloadBuilder = {
     ...(SHOW_ADDITIONAL_TRUST_FUNDS
       ? [
           "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file follows the page and gives one total per entity, taken from the entity’s own financial report (entity_mapping_status separate_financial_reporting_entity). For UNEP, UNODC and UN-Habitat this is audited expenditure without regular-budget expenses, and for ITC it is the “gross extrabudgetary expenditures” that the financial overview (chapter IV) of its financial report gives.",
+          "Only 2023 and 2024 have rows for UNEP, UNODC, UN-Habitat and ITC. The other years have no rows for these four entities, so their totals don’t include them.",
         ]
       : []),
   ],
@@ -193,6 +197,21 @@ export const trustFundExpenses: DownloadBuilder = {
         );
       rows.push(...expenseRows(data, year));
     }
+    const separateYears = new Set(
+      rows
+        .filter(
+          (row) =>
+            row.entity_mapping_status === "separate_financial_reporting_entity",
+        )
+        .map((row) => row.year),
+    );
+    if (
+      SHOW_ADDITIONAL_TRUST_FUNDS &&
+      [...separateYears].sort().join() !== SEPARATE_ENTITY_YEARS.join()
+    )
+      throw new Error(
+        `trust_fund_expenses: separate entity rows in ${[...separateYears].join(", ")}; update the notes`,
+      );
     return {
       tables: [
         {

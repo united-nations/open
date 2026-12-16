@@ -239,10 +239,15 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   },
 };
 
-export function secretariatPageFooter(page: SecretariatFooterPage): PageFooter {
+export function secretariatPageFooter(
+  page: SecretariatFooterPage,
+  /** The download of the contributors page has no separate entity rows. */
+  { separateEntityRows = true }: { separateEntityRows?: boolean } = {},
+): PageFooter {
   const entry = SECRETARIAT_FOOTERS[page];
   const additional =
     SHOW_ADDITIONAL_TRUST_FUNDS &&
+    separateEntityRows &&
     (page === "trust-funds" || page === "trust-fund-contributors");
   return {
     page: `secretariat-${page}`,
