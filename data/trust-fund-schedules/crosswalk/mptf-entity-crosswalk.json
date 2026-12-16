@@ -12,28 +12,28 @@
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 481,
+        "csv_row": 480,
         "YEAR": "2021",
         "ENTITY": "OCHA",
         "NOTE": "MPTF - Human Rights and Humanitarian Affairs"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 907,
+        "csv_row": 906,
         "YEAR": "2020",
         "ENTITY": "OCHA",
         "NOTE": "MPTF - Human Rights and Humanitarian Affairs"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1149,
+        "csv_row": 1148,
         "YEAR": "2022",
         "ENTITY": "OCHA",
         "NOTE": "MPTF - Human Rights and Humanitarian Affairs"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1625,
+        "csv_row": 1624,
         "YEAR": "2023",
         "ENTITY": "OCHA",
         "NOTE": "MPTF - Humananitarian Funds"
@@ -47,7 +47,7 @@
       },
       {
         "input_path": "data/un-secretariat-expenses-2025.csv",
-        "csv_row": 151,
+        "csv_row": 149,
         "YEAR": "2025",
         "ENTITY": "OCHA",
         "NOTE": "MPTF - Humananitarian Funds"
@@ -67,28 +67,28 @@
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 482,
+        "csv_row": 481,
         "YEAR": "2021",
         "ENTITY": "MPTF-PBF",
         "NOTE": "MPTF - Peacebuilding Fund"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 969,
+        "csv_row": 968,
         "YEAR": "2020",
         "ENTITY": "MPTF-PBF",
         "NOTE": "MPTF - Peacebuilding Fund"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1150,
+        "csv_row": 1149,
         "YEAR": "2022",
         "ENTITY": "MPTF-PBF",
         "NOTE": "MPTF - Peacebuilding Fund"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1628,
+        "csv_row": 1626,
         "YEAR": "2023",
         "ENTITY": "MPTF-PBF",
         "NOTE": "MPTF - Peacebuilding Fund"
@@ -102,7 +102,7 @@
       },
       {
         "input_path": "data/un-secretariat-expenses-2025.csv",
-        "csv_row": 154,
+        "csv_row": 152,
         "YEAR": "2025",
         "ENTITY": "MPTF-PBF",
         "NOTE": "MPTF - Peacebuilding Fund"
@@ -122,7 +122,7 @@
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 968,
+        "csv_row": 967,
         "YEAR": "2020",
         "ENTITY": "OSRSG Migration",
         "NOTE": "MPTF on Migration"
@@ -142,28 +142,28 @@
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 480,
+        "csv_row": 479,
         "YEAR": "2021",
         "ENTITY": "MPTF-HTI",
         "NOTE": "MPTF - Haiti Cholera Response Fund"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 967,
+        "csv_row": 966,
         "YEAR": "2020",
         "ENTITY": "MPTF-HTI",
         "NOTE": "MPTF - Haiti Cholera Response Fund"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1148,
+        "csv_row": 1147,
         "YEAR": "2022",
         "ENTITY": "MPTF-HTI",
         "NOTE": "MPTF - Haiti Cholera Response Fund"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1629,
+        "csv_row": 1627,
         "YEAR": "2023",
         "ENTITY": "MPTF-HTI",
         "NOTE": "MPTF - Haiti Cholera Response Fund"
@@ -177,7 +177,7 @@
       },
       {
         "input_path": "data/un-secretariat-expenses-2025.csv",
-        "csv_row": 152,
+        "csv_row": 150,
         "YEAR": "2025",
         "ENTITY": "MPTF-HTI",
         "NOTE": "MPTF - Haiti Cholera Response Fund"
@@ -190,28 +190,28 @@
     "evidence": [
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 479,
+        "csv_row": 478,
         "YEAR": "2021",
         "ENTITY": "MPTF-CVD",
         "NOTE": "MPTF - COVID-19"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 906,
+        "csv_row": 905,
         "YEAR": "2020",
         "ENTITY": "MPTF-CVD",
         "NOTE": "MPTF - COVID-19"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1147,
+        "csv_row": 1146,
         "YEAR": "2022",
         "ENTITY": "MPTF-CVD",
         "NOTE": "MPTF - COVID-19"
       },
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1630,
+        "csv_row": 1628,
         "YEAR": "2023",
         "ENTITY": "MPTF-CVD",
         "NOTE": "MPTF - UN COVID-19 Multi Partner Trust Fund"
@@ -225,7 +225,7 @@
       },
       {
         "input_path": "data/un-secretariat-expenses-2025.csv",
-        "csv_row": 150,
+        "csv_row": 148,
         "YEAR": "2025",
         "ENTITY": "MPTF-CVD",
         "NOTE": "MPTF - UN COVID-19 Multi Partner Trust Fund"
@@ -238,7 +238,7 @@
     "evidence": [
       {
         "input_path": "data/un-secretariat-expenses.csv",
-        "csv_row": 1587,
+        "csv_row": 1586,
         "YEAR": "2023",
         "ENTITY": "OSET",
         "NOTE": "MPTF - Digital Cooperation Fund"
@@ -252,7 +252,7 @@
       },
       {
         "input_path": "data/un-secretariat-expenses-2025.csv",
-        "csv_row": 153,
+        "csv_row": 151,
         "YEAR": "2025",
         "ENTITY": "ODET",
         "NOTE": "MPTF - Digital Cooperation Fund"
@@ -272,7 +272,7 @@
       },
       {
         "input_path": "data/un-secretariat-expenses-2025.csv",
-        "csv_row": 155,
+        "csv_row": 153,
         "YEAR": "2025",
         "ENTITY": "OTHER",
         "NOTE": "Spotlight Initiative 2.0 Trust Fund"

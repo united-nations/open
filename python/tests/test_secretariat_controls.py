@@ -10,7 +10,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
-from secretariat_controls import check_overview_controls, overview_differences  # noqa: E402
+import json  # noqa: E402
+
+from secretariat_controls import check_overview_controls, overview_differences, unexplained  # noqa: E402
 from secretariat_expenses import load_secretariat_expenses  # noqa: E402
 
 # Last commit before the reviewed corrections (2026-12-16).
@@ -45,6 +47,46 @@ class OverviewControlTests(unittest.TestCase):
                          "('regular_budget_section', 2022, '29G')"]:        # S-15
             self.assertIn(expected, message)
 
+    def test_regular_budget_control_is_the_printed_introduction(self):
+        controls = json.loads((ROOT / "data/regular-budget-introduction-controls.json").read_text())["years"]
+        self.assertEqual(sorted(controls), [str(y) for y in range(2019, 2026)])
+        for year, table in controls.items():
+            self.assertEqual(len(table["sections"]), 41, year)
+            self.assertTrue(all(isinstance(s["pdfPage"], int) for s in table["sections"].values()), year)
+        # Re-review: the overview equals the Introduction where the fascicle files differ.
+        self.assertEqual(controls["2024"]["sections"]["3"]["amount"], 761_369_700)
+        self.assertEqual(controls["2024"]["sections"]["30"]["amount"], 24_303_700)
+        keys = {k for k in overview_differences() if k[0] == "regular_budget_section"}
+        for year, section in [(2019, "28"), (2019, "33"), (2020, "29F"), (2020, "33"), (2022, "20"),
+                              (2022, "24"), (2024, "3"), (2024, "30"), (2024, "21")]:
+            self.assertNotIn(("regular_budget_section", year, section), keys)
+
+    def test_small_trust_fund_differences_are_listed_not_ignored(self):
+        key = ("trust_fund_expenses", 2024, "X:ABC")
+        self.assertEqual(unexplained({key: -5_000}, []), [f"unreviewed difference {key}: -5,000"])
+        reviewed = json.loads((ROOT / "data/secretariat-overview-reviewed-differences.json").read_text())["differences"]
+        for entry in reviewed:
+            self.assertTrue(entry["reason"] and entry["status"], entry)
+            if entry["check"] != "voluntary_without_control":
+                self.assertGreater(abs(entry["difference"]), 1_000, entry)
+        # "Consistently lower" was false; a measure reason must name both printed lines.
+        for entry in reviewed:
+            if entry["status"] == "reviewed_measure":
+                self.assertIn("less Other revenue", entry["reason"], entry)
+                self.assertIn("p. ", entry["reason"], entry)
+
+    def test_ocha_rows_equal_the_schedules(self):
+        keys = {k[2] for k in overview_differences() if k[0] == "trust_fund_expenses"}
+        self.assertFalse({k for k in keys if k.startswith("OCHA:")})
+
+    def test_every_voluntary_row_has_a_control_or_a_listed_reason(self):
+        listed = {(r["year"], r["key"]) for r in json.loads(
+            (ROOT / "data/secretariat-overview-reviewed-differences.json").read_text())["differences"]
+            if r["check"] == "voluntary_without_control"}
+        found = {(k[1], k[2]) for k in overview_differences() if k[0] == "voluntary_without_control"}
+        self.assertEqual(found, listed)
+        self.assertIn((2025, "UNEP:"), found)
+
     def test_peacekeeping_rows_equal_printed_expenditure(self):
         self.assertFalse([k for k in overview_differences() if k[0] == "peacekeeping_component"])
 
@@ -57,6 +99,8 @@ class CorrectionRecordTests(unittest.TestCase):
         self.assertTrue(rows)
         for row in rows:
             self.assertTrue(row["source_symbol"], row)
+            self.assertTrue(row["page"], row)
+            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc"}, row)
             if row["action"] == "update":
                 field = row["field"]
                 matches = frame[(frame.ENTITY == row["entity"]) & (frame.YEAR == row["year"])

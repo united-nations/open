@@ -182,7 +182,8 @@ export default function AboutPage() {
             <li>
               Amounts are in nominal US dollars. A figure that the source prints
               in another currency keeps that currency. Sums with US dollar
-              amounts use the UN budget rate.
+              amounts use the UN budget rate of the year after the expenditure
+              year.
             </li>
             <li>A gap means that the source has no figure.</li>
             <li>

@@ -16,16 +16,18 @@ class LedgerTests(unittest.TestCase):
     def test_source_coverage_and_financing(self):
         # 2,456 input rows less two removed by reviewed corrections
         # (data/secretariat-expenses-reviewed-corrections.csv); SASG-Cyp is SASG-CYP.
-        self.assertEqual(len(self.records), 2454)
-        self.assertEqual(len({r["id"] for r in self.records}), 2454)
+        self.assertEqual(len(self.records), 2450)
+        self.assertEqual(len({r["id"] for r in self.records}), 2450)
         self.assertEqual(len({r["code"] for r in self.records}), 160)
         self.assertEqual(Counter(r["arrangement"]["family"] for r in self.records
                                  if r["source_type"] == "Voluntary"),
-                         {"trust_funds": 1104, "treaty": 12, "unitemized": 28, "unresolved": 3})
+                         {"trust_funds": 1100, "treaty": 12, "unitemized": 28, "unresolved": 3})
 
     def test_known_annual_controls_and_historical_exceptions(self):
-        totals = ["14302137080", "13882294719", "13761805949", "14539360868",
-                  "14791811849", "14527956692", "13538376714.10"]
+        # Round 2: trust-fund rows set to the printed schedule totals
+        # (data/secretariat-expenses-reviewed-corrections.csv, base e8ae6dc).
+        totals = ["14303225027", "13924095420", "13761131208", "14540465312",
+                  "14828151019", "14527956692", "13614075602.17"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))
