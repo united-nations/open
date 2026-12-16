@@ -1,0 +1,353 @@
+{
+ "_note": "Printed controls for the 2020 edition (A/74/6). Schedule 2, Summary of the proposed programme budget for 2020, A/74/6 (Introduction), pp. 57-59 (whole: p. 59). Thousands of USD in print, stored here in USD. Columns: 2018 expenditure, 2019 appropriation, 2020 estimate (after recosting); the proposed 2020 file uses the after-recosting basis. Read from the PDF and checked: the sections add to the printed totals (2018 expenditure: 100 USD rounding).",
+ "symbol": "A/74/6 (Introduction)",
+ "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20(Introduction)&l=en&t=pdf",
+ "table": "Schedule 2. Summary of the proposed programme budget for 2020",
+ "columns": {
+  "expenditure": "2018 expenditure",
+  "approved": "2019 appropriation",
+  "proposed": "2020 estimate (after recosting)"
+ },
+ "years": {
+  "expenditure": 2018,
+  "approved": 2019,
+  "proposed": 2020
+ },
+ "whole": {
+  "label": "Total, regular budget",
+  "pdfPage": 59,
+  "expenditure": 2614290500,
+  "approved": 2947478500,
+  "proposed": 2939908800
+ },
+ "sections": {
+  "1": {
+   "label": "Overall policymaking, direction and coordination",
+   "parentId": "part-I",
+   "pdfPage": 57,
+   "expenditure": 61573100,
+   "approved": 75995800,
+   "proposed": 78640200
+  },
+  "2": {
+   "label": "General Assembly and Economic and Social Council affairs and conference management",
+   "parentId": "part-I",
+   "pdfPage": 57,
+   "expenditure": 307101700,
+   "approved": 323781000,
+   "proposed": 327764300
+  },
+  "3": {
+   "label": "Political affairs",
+   "parentId": "part-II",
+   "pdfPage": 57,
+   "expenditure": 658573500,
+   "approved": 715666300,
+   "proposed": 705660000
+  },
+  "4": {
+   "label": "Disarmament",
+   "parentId": "part-II",
+   "pdfPage": 57,
+   "expenditure": 12379400,
+   "approved": 12959300,
+   "proposed": 13692800
+  },
+  "5": {
+   "label": "Peacekeeping operations",
+   "parentId": "part-II",
+   "pdfPage": 57,
+   "expenditure": 49577000,
+   "approved": 51596800,
+   "proposed": 52348000
+  },
+  "6": {
+   "label": "Peaceful uses of outer space",
+   "parentId": "part-II",
+   "pdfPage": 57,
+   "expenditure": 3852800,
+   "approved": 3914300,
+   "proposed": 4154700
+  },
+  "7": {
+   "label": "International Court of Justice",
+   "parentId": "part-III",
+   "pdfPage": 57,
+   "expenditure": 25342100,
+   "approved": 24681700,
+   "proposed": 27040100
+  },
+  "8": {
+   "label": "Legal affairs",
+   "parentId": "part-III",
+   "pdfPage": 57,
+   "expenditure": 36335700,
+   "approved": 37358000,
+   "proposed": 60155700
+  },
+  "9": {
+   "label": "Economic and social affairs",
+   "parentId": "part-IV",
+   "pdfPage": 57,
+   "expenditure": 80292000,
+   "approved": 82013000,
+   "proposed": 84181000
+  },
+  "10": {
+   "label": "Least developed countries, landlocked developing countries and small island developing States",
+   "parentId": "part-IV",
+   "pdfPage": 57,
+   "expenditure": 5526800,
+   "approved": 5508100,
+   "proposed": 5756700
+  },
+  "11": {
+   "label": "United Nations support for the New Partnership for Africa’s Development",
+   "parentId": "part-IV",
+   "pdfPage": 57,
+   "expenditure": 7765400,
+   "approved": 8286400,
+   "proposed": 8663400
+  },
+  "12": {
+   "label": "Trade and development",
+   "parentId": "part-IV",
+   "pdfPage": 57,
+   "expenditure": 68669200,
+   "approved": 68273400,
+   "proposed": 70543300
+  },
+  "13": {
+   "label": "International Trade Centre",
+   "parentId": "part-IV",
+   "pdfPage": 57,
+   "expenditure": 18679800,
+   "approved": 19110900,
+   "proposed": 19397600
+  },
+  "14": {
+   "label": "Environment",
+   "parentId": "part-IV",
+   "pdfPage": 58,
+   "expenditure": 20486900,
+   "approved": 20482300,
+   "proposed": 21417700
+  },
+  "15": {
+   "label": "Human settlements",
+   "parentId": "part-IV",
+   "pdfPage": 58,
+   "expenditure": 11544300,
+   "approved": 11162600,
+   "proposed": 11794800
+  },
+  "16": {
+   "label": "International drug control, crime and terrorism prevention and criminal justice",
+   "parentId": "part-IV",
+   "pdfPage": 58,
+   "expenditure": 21473800,
+   "approved": 20435700,
+   "proposed": 22428600
+  },
+  "17": {
+   "label": "UN-Women",
+   "parentId": "part-IV",
+   "pdfPage": 58,
+   "expenditure": 8961300,
+   "approved": 8365300,
+   "proposed": 9224700
+  },
+  "18": {
+   "label": "Economic and social development in Africa",
+   "parentId": "part-V",
+   "pdfPage": 58,
+   "expenditure": 70263600,
+   "approved": 84176700,
+   "proposed": 87704800
+  },
+  "19": {
+   "label": "Economic and social development in Asia and the Pacific",
+   "parentId": "part-V",
+   "pdfPage": 58,
+   "expenditure": 52117500,
+   "approved": 53274400,
+   "proposed": 53395800
+  },
+  "20": {
+   "label": "Economic development in Europe",
+   "parentId": "part-V",
+   "pdfPage": 58,
+   "expenditure": 34180600,
+   "approved": 31973300,
+   "proposed": 33150600
+  },
+  "21": {
+   "label": "Economic and social development in Latin America and the Caribbean",
+   "parentId": "part-V",
+   "pdfPage": 58,
+   "expenditure": 57450500,
+   "approved": 58449500,
+   "proposed": 59933900
+  },
+  "22": {
+   "label": "Economic and social development in Western Asia",
+   "parentId": "part-V",
+   "pdfPage": 58,
+   "expenditure": 35533300,
+   "approved": 37115800,
+   "proposed": 38321000
+  },
+  "23": {
+   "label": "Regular programme of technical cooperation",
+   "parentId": "part-V",
+   "pdfPage": 58,
+   "expenditure": 28574800,
+   "approved": 32887800,
+   "proposed": 37166500
+  },
+  "24": {
+   "label": "Human rights",
+   "parentId": "part-VI",
+   "pdfPage": 58,
+   "expenditure": 114353000,
+   "approved": 111633700,
+   "proposed": 98714300
+  },
+  "25": {
+   "label": "International protection, durable solutions and assistance to refugees",
+   "parentId": "part-VI",
+   "pdfPage": 58,
+   "expenditure": 42954400,
+   "approved": 43275100,
+   "proposed": 42833200
+  },
+  "26": {
+   "label": "Palestine refugees",
+   "parentId": "part-VI",
+   "pdfPage": 58,
+   "expenditure": 28457600,
+   "approved": 27525400,
+   "proposed": 29201800
+  },
+  "27": {
+   "label": "Humanitarian assistance",
+   "parentId": "part-VI",
+   "pdfPage": 58,
+   "expenditure": 17688300,
+   "approved": 17896900,
+   "proposed": 18418300
+  },
+  "28": {
+   "label": "Global communications",
+   "parentId": "part-VII",
+   "pdfPage": 58,
+   "expenditure": 91402800,
+   "approved": 91893100,
+   "proposed": 94774400
+  },
+  "29A": {
+   "label": "Department of Management Strategy, Policy and Compliance",
+   "parentId": "part-VIII",
+   "pdfPage": 59,
+   "expenditure": 0,
+   "approved": 55153600,
+   "proposed": 57054500
+  },
+  "29B": {
+   "label": "Department of Operational Support",
+   "parentId": "part-VIII",
+   "pdfPage": 59,
+   "expenditure": 0,
+   "approved": 97162800,
+   "proposed": 88614700
+  },
+  "29C": {
+   "label": "Office of Information and Communications Technology",
+   "parentId": "part-VIII",
+   "pdfPage": 59,
+   "expenditure": 0,
+   "approved": 47834300,
+   "proposed": 49887300
+  },
+  "29E": {
+   "label": "Administration, Geneva",
+   "parentId": "part-VIII",
+   "pdfPage": 59,
+   "expenditure": 69230900,
+   "approved": 69300000,
+   "proposed": 71481200
+  },
+  "29F": {
+   "label": "Administration, Vienna",
+   "parentId": "part-VIII",
+   "pdfPage": 59,
+   "expenditure": 18565700,
+   "approved": 18757900,
+   "proposed": 19367200
+  },
+  "29G": {
+   "label": "Administration, Nairobi",
+   "parentId": "part-VIII",
+   "pdfPage": 59,
+   "expenditure": 15287700,
+   "approved": 16395200,
+   "proposed": 17700300
+  },
+  "30": {
+   "label": "Internal oversight",
+   "parentId": "part-IX",
+   "pdfPage": 59,
+   "expenditure": 21428600,
+   "approved": 20569100,
+   "proposed": 21662800
+  },
+  "31": {
+   "label": "Jointly financed administrative activities",
+   "parentId": "part-X",
+   "pdfPage": 59,
+   "expenditure": 6194000,
+   "approved": 6300700,
+   "proposed": 6328400
+  },
+  "32": {
+   "label": "Special expenses",
+   "parentId": "part-X",
+   "pdfPage": 59,
+   "expenditure": 77781300,
+   "approved": 65946700,
+   "proposed": 76211200
+  },
+  "33": {
+   "label": "Construction, alteration, improvement and major maintenance",
+   "parentId": "part-XI",
+   "pdfPage": 59,
+   "expenditure": 36239400,
+   "approved": 73004600,
+   "proposed": 16591700
+  },
+  "34": {
+   "label": "Safety and security",
+   "parentId": "part-XII",
+   "pdfPage": 59,
+   "expenditure": 125352100,
+   "approved": 121062600,
+   "proposed": 120788100
+  },
+  "35": {
+   "label": "Development Account",
+   "parentId": "part-XIII",
+   "pdfPage": 59,
+   "expenditure": 14199400,
+   "approved": 14199400,
+   "proposed": 14199400
+  },
+  "36": {
+   "label": "Staff assessment",
+   "parentId": "part-XIV",
+   "pdfPage": 60,
+   "expenditure": 258900100,
+   "approved": 262099000,
+   "proposed": 263543800
+  }
+ }
+}

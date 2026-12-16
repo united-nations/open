@@ -9,7 +9,7 @@ import {
 import { budgetFundingPoint } from "@/lib/budgetFunding";
 import { budgetTrendSources } from "@/lib/budgetTrendSources";
 import { loadYearData } from "@/lib/data";
-import { budgetMeasureLabel } from "@/lib/budgetMeasure";
+import { budgetBasisBreakNote, budgetMeasureLabel } from "@/lib/budgetMeasure";
 import type { BudgetData, BudgetNode } from "@/types";
 
 function matchBudgetNode(
@@ -71,6 +71,7 @@ export function ProgrammeBudgetNodeTrend({
   const [data, setData] = useState<FinancingInstrumentDataPoint[] | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [measureLabel, setMeasureLabel] = useState("Expenditure");
+  const [basisNote, setBasisNote] = useState<string | undefined>(undefined);
   const [sourceFiles, setSourceFiles] = useState<
     Record<string, { file: BudgetData; node: BudgetNode }>
   >({});
@@ -90,8 +91,9 @@ export function ProgrammeBudgetNodeTrend({
         if (!active) return;
         const sources: Record<string, { file: BudgetData; node: BudgetNode }> =
           {};
-        // One measure per stage; the recosting basis of proposed files can
-        // differ between editions, so the note names the measure only.
+        // One measure per stage. The recosting basis of proposed files can
+        // differ between editions: the label names the measure, and a note
+        // below the chart names the basis of each run of years.
         const measures = new Set(
           rows.map(({ file }) => budgetMeasureLabel(file.meta).split(",")[0]),
         );
@@ -100,6 +102,11 @@ export function ProgrammeBudgetNodeTrend({
             `${dataset}: mixed measures ${[...measures].join("; ")}`,
           );
         setMeasureLabel([...measures][0]);
+        setBasisNote(
+          budgetBasisBreakNote(
+            rows.map(({ year, file }) => ({ year, meta: file.meta })),
+          ),
+        );
         setData(
           rows.flatMap(({ year, file }) => {
             const match = matchBudgetNode(file.nodes, node);
@@ -136,23 +143,26 @@ export function ProgrammeBudgetNodeTrend({
       </p>
     );
   return (
-    <SidebarStackedTrend
-      measureLabel={measureLabel}
-      key={`${dataset}-${node.id}`}
-      tooltipSources={(year, keys) => {
-        const row = sourceFiles[year];
-        if (!row) return [];
-        const metric =
-          row.file.meta.measure === "approved" ||
-          row.file.meta.measure === "proposed"
-            ? row.file.meta.measure
-            : "expenditure";
-        return budgetTrendSources(row.file.nodes, row.node, metric, keys);
-      }}
-      allowNegative
-      showLegend={false}
-      data={data}
-      series={FUNDING_SOURCE_TREND_SERIES}
-    />
+    <>
+      <SidebarStackedTrend
+        measureLabel={measureLabel}
+        key={`${dataset}-${node.id}`}
+        tooltipSources={(year, keys) => {
+          const row = sourceFiles[year];
+          if (!row) return [];
+          const metric =
+            row.file.meta.measure === "approved" ||
+            row.file.meta.measure === "proposed"
+              ? row.file.meta.measure
+              : "expenditure";
+          return budgetTrendSources(row.file.nodes, row.node, metric, keys);
+        }}
+        allowNegative
+        showLegend={false}
+        data={data}
+        series={FUNDING_SOURCE_TREND_SERIES}
+      />
+      {basisNote && <p className="mt-1 text-xs text-gray-600">{basisNote}</p>}
+    </>
   );
 }
