@@ -35,15 +35,14 @@ test("isolated points have no reported neighbour", () => {
 
 test("total labels state what the sum covers", () => {
   assert.equal(trendTotalLabel({}), "Total");
-  assert.equal(trendTotalLabel({ net: true }), "Net total");
   assert.equal(trendTotalLabel({ selected: true }), "Selected total");
   assert.equal(
-    trendTotalLabel({ selected: true, net: true, partial: true }),
-    "Selected net total (reported series only)",
+    trendTotalLabel({ selected: true, partial: true }),
+    "Selected total (reported series only)",
   );
   assert.equal(trendTotalLabel({ share: true }), "Total amount");
   assert.equal(
-    trendTotalLabel({ unconsolidated: true, net: true }),
-    "Net sum (not consolidated)",
+    trendTotalLabel({ unconsolidated: true }),
+    "Sum (not consolidated)",
   );
 });

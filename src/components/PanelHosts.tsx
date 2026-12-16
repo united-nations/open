@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect } from "react";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
+import { CountrySidebar } from "@/components/CountrySidebar";
 import { EntitySidebar } from "@/components/EntitySidebar";
 import { FunctionSidebar } from "@/components/FunctionsChart";
 import SDGModal from "@/components/SDGModal";
@@ -25,7 +26,7 @@ import { getSDGColor, getSDGDetail, type SDG } from "@/lib/sdgs";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { Entity } from "@/types";
 
-type PanelKind = "entity" | "donor" | "sdg" | "function";
+type PanelKind = "entity" | "donor" | "sdg" | "function" | "country";
 
 /**
  * The page that opens each panel kind itself. Elsewhere in the UN System
@@ -39,6 +40,7 @@ const OWNERS: Record<string, readonly PanelKind[]> = {
   "/system/contributors/assessments": ["entity"],
   "/system/goals": ["sdg"],
   "/system/functions": ["function"],
+  "/system/locations": ["country"],
 };
 
 function useHostLink(kind: PanelKind) {
@@ -187,6 +189,47 @@ function FunctionHost() {
   );
 }
 
+function CountryHost() {
+  const ranges = useYearRanges();
+  const { link, close, setLink } = useHostLink("country");
+  const iso3 = link ?? "";
+  // Only the country's name is read here; the panel loads the data of the
+  // page year itself. The name comes from the page year, else from the
+  // latest year.
+  const pageYear = useGlobalYear();
+  const latest = Math.max(...ranges.countryExpenses.years);
+  const year = ranges.countryExpenses.years.includes(pageYear)
+    ? pageYear
+    : latest;
+  const load = useCallback(async () => {
+    const find = async (dataYear: number) =>
+      (
+        await loadYearData<{ iso3: string; name: string }[]>(
+          "country-expenses",
+          dataYear,
+        )
+      ).find((row) => row.iso3 === iso3);
+    const row =
+      (await find(year)) ?? (year === latest ? undefined : await find(latest));
+    return row ? { iso3: row.iso3, name: row.name } : null;
+  }, [iso3, year, latest]);
+  const {
+    value: country,
+    error,
+    loading,
+  } = useYearResource<{ iso3: string; name: string } | null>(
+    iso3,
+    null,
+    !iso3,
+    load,
+    null,
+  );
+  useClearUnknown(!!iso3 && !loading && !error && !country, setLink);
+  if (error) return <LoadError what="Country" />;
+  if (!iso3 || !country) return null;
+  return <CountrySidebar key={iso3} country={country} onClose={close} />;
+}
+
 /** Opens linked panels in place on every UN System page (see OWNERS). */
 export function PanelHosts() {
   const path = usePathname().replace(/\/+$/, "") || "/";
@@ -197,6 +240,7 @@ export function PanelHosts() {
       {!owned.includes("donor") && <DonorHost />}
       {!owned.includes("sdg") && <GoalHost />}
       {!owned.includes("function") && <FunctionHost />}
+      {!owned.includes("country") && <CountryHost />}
     </>
   );
 }

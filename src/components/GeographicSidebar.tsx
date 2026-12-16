@@ -14,6 +14,7 @@ import { useGlobalYear } from "@/lib/globalYear";
 import { formatBudget } from "@/lib/entities";
 import {
   geographicStyle,
+  sidebarNotes,
   type GeographicExpense,
 } from "@/lib/geographicExpenses";
 
@@ -72,7 +73,7 @@ export function GeographicSidebar({
               label={`Expenditure in ${location.name}`}
               value={formatBudget(row.total)}
             />
-            {row.notes.map((note) => (
+            {sidebarNotes(row.notes).map((note) => (
               <p key={note} className="text-sm">
                 {note}
               </p>

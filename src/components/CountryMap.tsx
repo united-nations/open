@@ -1,5 +1,5 @@
 "use client";
-import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
+import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { SrcAggregate } from "@/components/sources/Sourced";
@@ -22,10 +22,7 @@ import {
 } from "@/lib/geographicExpenses";
 import type { Entity } from "@/types";
 import { useEffect, useState, useMemo, type ReactNode } from "react";
-import {
-  FinancialBubbleMap,
-  MapBubbleLegendCircle,
-} from "@/components/FinancialBubbleMap";
+import { FinancialBubbleMap } from "@/components/FinancialBubbleMap";
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { CountrySidebar } from "@/components/CountrySidebar";
 import {
@@ -348,23 +345,19 @@ export function CountryMap({
         </span>
       )}
       {GEOGRAPHIC_LEVELS.map((level) => (
-        <button
+        <LegendLabel
           key={level.key}
-          type="button"
-          aria-pressed={levels.includes(level.key)}
-          onClick={() =>
+          label={level.label}
+          color={level.color}
+          selected={levels.includes(level.key)}
+          onToggle={() =>
             setLevels((current) =>
               current.includes(level.key)
                 ? current.filter((key) => key !== level.key)
                 : [...current, level.key],
             )
           }
-          // Same look as the legend chips of the trend charts.
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs text-gray-900 focus-visible:outline-2 focus-visible:outline-un-blue pointer-coarse:min-h-9 ${levels.includes(level.key) ? "border-border bg-secondary" : "border-gray-200 bg-white opacity-50"}`}
-        >
-          <MapBubbleLegendCircle color={level.color} radius={showMap ? 5 : 4} />
-          {level.label}
-        </button>
+        />
       ))}
     </div>
   );
@@ -542,7 +535,6 @@ export function CountryMap({
           </>
         )}
       </ChartFrame>
-      {showMap && mapData.length > 0 && <MapBoundaryDisclaimer />}
 
       {active && selectedGeography && (
         <GeographicSidebar

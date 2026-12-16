@@ -13,7 +13,11 @@ import {
 } from "@un-eosg/ui/components/grouped-treemap";
 import { formatBudget } from "@/lib/entities";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
-import { geographicStyle, geographicSubregion } from "@/lib/geographicExpenses";
+import {
+  geographicStyle,
+  geographicSubregion,
+  tooltipNotes,
+} from "@/lib/geographicExpenses";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { useListOptions } from "@/hooks/useListOptions";
 
@@ -76,7 +80,7 @@ export function CountryFinancialTooltip({
             })
           : undefined
       }
-      notes={country.notes?.join(" ")}
+      notes={tooltipNotes(country.notes).join(" ") || undefined}
       total={{
         label: "Expenditure",
         value: formatAccessibleBudget(country.total),

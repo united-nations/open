@@ -366,6 +366,18 @@ html:has([data-detail-drawer-layout="modal"]) {
   }
 }
 
+/* Panel title row (DetailPanel of @un-eosg/ui). The package gives the title
+   a fixed minimum width of 11rem, so the title moves below the controls
+   whenever the panel is narrower than 11rem plus the controls, also for a
+   short name that would fit beside them. The panel is narrower beside the
+   page (from 1024px) than as a drawer below that, so the title went down and
+   up again as the window got wider. Use the width of the title text instead:
+   the title stays beside the controls when its text fits on one line there,
+   and takes its own full-width row below them when it does not. */
+[data-detail-drawer] header > div:has(> h2) > h2 {
+  flex: 1 1 auto;
+}
+
 /* Print the page at full width; the side panel is screen-only. */
 @media print {
   html[data-detail-panel="side"] body {
@@ -411,10 +423,39 @@ html:has([data-detail-drawer-layout="modal"]) {
   fill-opacity: 0.55 !important;
 }
 
+/* The map package draws tall, narrow + and − buttons. Make them square,
+ * with the symbol in the centre. */
+.zoom-buttons {
+  gap: 4px;
+}
+.zoom-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-gray-700);
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.zoom-buttons button:hover {
+  background: var(--color-gray-100);
+  color: var(--color-gray-900);
+}
+.zoom-buttons button:focus-visible {
+  outline: 2px solid var(--color-un-blue);
+  outline-offset: 2px;
+}
+
 @media (any-pointer: coarse) {
-  [data-financial-map] .zoom-buttons button {
-    min-width: 44px;
-    min-height: 44px;
+  .zoom-buttons button {
+    width: 44px;
+    height: 44px;
   }
 }
 

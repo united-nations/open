@@ -40,8 +40,6 @@ export function isIsolatedPoint(
 export interface TrendTotalLabelOptions {
   /** Some series are hidden by the legend or by outside controls. */
   selected?: boolean;
-  /** Signed values: the total is a net sum, not the stack height. */
-  net?: boolean;
   /** At least one drawn series has no value in this year. */
   partial?: boolean;
   /** The series overlap, so their sum is not a consolidated total. */
@@ -52,14 +50,12 @@ export interface TrendTotalLabelOptions {
 
 export function trendTotalLabel({
   selected = false,
-  net = false,
   partial = false,
   unconsolidated = false,
   share = false,
 }: TrendTotalLabelOptions): string {
   const words = [
     selected && "selected",
-    net && "net",
     unconsolidated ? "sum" : "total",
     share && "amount",
   ].filter(Boolean);
