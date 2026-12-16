@@ -91,8 +91,12 @@ def amount_basis(code: str, year: int, raw: dict) -> dict:
         return {"amountBasis": "financial_statement_expenses", "basisSource": reference}
     if source == "Regular assessed":
         if year in PRELIMINARY_REGULAR_BUDGET_YEARS:
+            # Review r6b (SEC6B-07): the amounts are the compilation's own
+            # (accounting extract in cents), not the figures printed in the
+            # document that the compilation cites.
             return {"amountBasis": "preliminary_expenditure",
-                    "basisSource": f"{reference} (preliminary: the {year} rows add up to less than the printed section totals)"}
+                    "basisSource": (f"UN Secretariat annual-report compilation for {year}: preliminary "
+                                    f"regular-budget expenditure (the compilation cites {reference})")}
         entry = UNRECONCILED.get((year, raw.get("SECTION_ID")))
         if entry is not None and (not entry.get("entities") or raw["ENTITY"] in entry["entities"]):
             return {"amountBasis": "unreconciled_expenditure",

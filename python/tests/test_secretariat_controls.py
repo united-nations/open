@@ -120,19 +120,29 @@ class CorrectionRecordTests(unittest.TestCase):
         self.assertTrue(rows)
         # A later record of the same cell replaces an earlier one.
         latest = {}
+        # A later ENTITY update moves a row: its earlier records name the old entity.
+        moved = {}
         for row in rows:
             if row["action"] == "update":
                 latest[(row["entity"], row["year"], row["source_type"], row["field"])] = row
+            if row["action"] == "update" and row["field"] == "ENTITY":
+                moved.setdefault((row["old"], row["year"], row["source_type"]), set()).add(row["new"])
         for row in rows:
             self.assertTrue(row["source_symbol"], row)
             self.assertTrue(row["page"], row)
             self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3", "c78e05d", "b9a3260", "8057aa7", "a14eae3", "d51e353"}, row)
             if row["action"] == "update" and latest[(row["entity"], row["year"], row["source_type"], row["field"])] is row:
                 field = row["field"]
-                entity = row["new"] if field == "ENTITY" else row["entity"]
-                matches = frame[(frame.ENTITY == entity) & (frame.YEAR == row["year"])
+                entities = {row["new"]} if field == "ENTITY" else (
+                    {row["entity"]} | moved.get((row["entity"], row["year"], row["source_type"]), set()))
+                matches = frame[(frame.ENTITY.isin(entities)) & (frame.YEAR == row["year"])
                                 & (frame[field] == row["new"])]
                 self.assertTrue(len(matches), row)
+            if row["action"] == "insert":
+                # An added row: its amount, entity, year and source type are in the input.
+                matches = frame[(frame.ENTITY == row["entity"]) & (frame.YEAR == row["year"])
+                                & (frame.SOURCE_TYPE == row["source_type"]) & (frame.AMOUNT == row["new"])]
+                self.assertEqual(len(matches), 1, row)
 
     def test_no_internal_check_notes(self):
         frame = load_secretariat_expenses()

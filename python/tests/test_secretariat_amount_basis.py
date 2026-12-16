@@ -84,6 +84,11 @@ class OpenDecisionLabelTest(unittest.TestCase):
         records, _, _ = ledger.resolve_records()
         regular = [r for r in records if r["source_type"] == "Regular assessed"]
         self.assertTrue(all(r["amountBasis"] == "preliminary_expenditure" for r in regular if r["year"] == 2025))
+        # Review r6b (SEC6B-07): the source is the compilation, not the
+        # document that it cites (A/81/6 prints other amounts).
+        self.assertEqual({r["basisSource"] for r in regular if r["year"] == 2025}, {
+            "UN Secretariat annual-report compilation for 2025: preliminary regular-budget expenditure "
+            "(the compilation cites A/81/6)"})
         poe = [r for r in regular if r["year"] == 2019 and r["code"] == "POE-SOMALIA"]
         self.assertEqual({r["amountBasis"] for r in poe}, {"unreconciled_expenditure"})
         other_2019_s3 = [r for r in regular if r["year"] == 2019 and r["code"] != "POE-SOMALIA"

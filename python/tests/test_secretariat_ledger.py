@@ -16,11 +16,14 @@ class LedgerTests(unittest.TestCase):
     def test_source_coverage_and_financing(self):
         # 2,456 input rows less two removed by reviewed corrections
         # (data/secretariat-expenses-reviewed-corrections.csv); SASG-Cyp is SASG-CYP.
-        self.assertEqual(len(self.records), 2450)
-        self.assertEqual(len({r["id"] for r in self.records}), 2450)
+        # Review r6b: one added row (the 2019 Regional Commissions New York
+        # Office, taken out of the whole-section ECA row).
+        self.assertEqual(len(self.records), 2451)
+        self.assertEqual(len({r["id"] for r in self.records}), 2451)
         # Round 3: the SWE fund rows are the Joint Inspection Unit, not SWEO.
         # Review r6: the 2025 UIC row is OTHER as in 2019-2024 (no UNOCI tile).
-        self.assertEqual(len({r["code"] for r in self.records}), 158)
+        # Review r6b: the 2022 SPM remainder is OTHER (no SPM tile).
+        self.assertEqual(len({r["code"] for r in self.records}), 157)
         self.assertEqual(Counter(r["arrangement"]["family"] for r in self.records
                                  if r["source_type"] == "Voluntary"),
                          {"trust_funds": 1100, "treaty": 12, "unitemized": 28, "unresolved": 3})
