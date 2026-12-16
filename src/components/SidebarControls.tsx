@@ -1,11 +1,12 @@
 "use client";
 
-import { Check, Share2, X } from "lucide-react";
+import { ArrowLeft, Check, Share2, X } from "lucide-react";
 import { useState } from "react";
 import {
   DetailPanelControls,
   type DetailPanelAction,
 } from "@un-eosg/ui/components/detail-panel-controls";
+import { backToPreviousPanel, usePanelTrailBack } from "@/hooks/useDeepLink";
 import { STAGE_PARAM, stageInSearch, yearInSearch } from "@/lib/globalYear";
 import { pageYears } from "@/lib/pageYears";
 import { YEAR_PARAM } from "@/lib/yearParam";
@@ -24,9 +25,22 @@ export function SidebarControls({
   const [copied, setCopied] = useState(false);
   const share = useShareAction(shareHash, copied, setCopied);
   const close = action(closeLabel, onClose, <X className="size-4" />);
+  const back = usePanelTrailBack();
 
   return (
-    <div className="relative">
+    <div className="relative flex items-center gap-2">
+      {back && (
+        // Same look as the controls of @un-eosg/ui, which has no slot for it.
+        <button
+          type="button"
+          onClick={backToPreviousPanel}
+          aria-label={back.title ? `Back to ${back.title}` : "Back"}
+          title={back.title ? `Back to ${back.title}` : "Back"}
+          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none sm:size-8"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+        </button>
+      )}
       <DetailPanelControls
         share={share}
         resize={{

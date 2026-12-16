@@ -16,6 +16,11 @@ import {
   panelHash,
   panelHashValue,
 } from "@/lib/panelHistory";
+import {
+  nextPanelTrail,
+  panelTrailBack,
+  type PanelTrailEntry,
+} from "@/lib/panelTrail";
 
 interface UseDeepLinkOptions<T> {
   /** The hash prefix to match (e.g., "donor", "entity", "country", "sdg") */
@@ -45,6 +50,15 @@ function pushedByPanel() {
 function writePanelHash(type: string, value: string | number) {
   endPanelLanding();
   const hash = panelHash(type, value);
+  setPanelTrail(
+    nextPanelTrail(panelTrail, {
+      current: window.location.hash,
+      next: hash,
+      inPanel: userActionInPanel,
+      title: openPanelTitle(),
+      path: window.location.pathname,
+    }),
+  );
   const action = nextHistoryAction(window.location.hash, hash);
   if (action === "push") {
     window.history.pushState({ [PANEL_HISTORY_KEY]: true }, "", hash);
@@ -67,6 +81,69 @@ export function navigateToSidebar(type: string, value: string | number) {
 /** Open a sidebar whose state the caller already set (no hashchange event). */
 export function replaceToSidebar(type: string, value: string | number) {
   writePanelHash(type, value);
+}
+
+// ---- Panel trail (see src/lib/panelTrail.ts) ---------------------------
+
+let panelTrail: readonly PanelTrailEntry[] = [];
+const trailListeners = new Set<() => void>();
+
+function setPanelTrail(next: readonly PanelTrailEntry[]) {
+  if (next === panelTrail) return;
+  panelTrail = next;
+  for (const listener of trailListeners) listener();
+}
+
+if (typeof window !== "undefined")
+  // Back and Forward leave the panel chain.
+  window.addEventListener("popstate", () => setPanelTrail([]));
+
+/** The visible title of the open detail panel. */
+function openPanelTitle(): string {
+  const drawer = document.querySelector("[data-detail-drawer]");
+  const id = drawer?.getAttribute("aria-labelledby");
+  const title = id ? document.getElementById(id) : null;
+  return title?.textContent?.trim() ?? "";
+}
+
+function subscribeToPanelTrail(onChange: () => void) {
+  trailListeners.add(onChange);
+  return () => {
+    trailListeners.delete(onChange);
+  };
+}
+
+const NO_TRAIL: readonly PanelTrailEntry[] = [];
+
+/** The panel that a back button returns to, or null. */
+export function usePanelTrailBack(): PanelTrailEntry | null {
+  const trail = useSyncExternalStore(
+    subscribeToPanelTrail,
+    () => panelTrail,
+    () => NO_TRAIL,
+  );
+  return typeof window === "undefined"
+    ? null
+    : panelTrailBack(trail, window.location.pathname);
+}
+
+/**
+ * Return to the previous panel of the trail. The entry is replaced, as for
+ * every switch between panels, so browser Back still closes the panel. This
+ * write does not record the panel that is left (the click is inside a panel).
+ */
+export function backToPreviousPanel() {
+  const entry = panelTrailBack(panelTrail, window.location.pathname);
+  if (!entry) return;
+  endPanelLanding();
+  setPanelTrail(panelTrail.slice(0, -1));
+  window.history.replaceState(
+    pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
+    "",
+    entry.hash,
+  );
+  window.dispatchEvent(new Event(PANEL_HASH_EVENT));
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
 /** True while the user acts inside a detail panel (see markPanelUserAction). */
@@ -94,6 +171,7 @@ export function markPanelUserAction() {
  */
 export function clearSidebarHash(mode: "auto" | "replace" = "auto") {
   endPanelLanding();
+  setPanelTrail([]);
   const action = closeHistoryAction(
     window.location.hash,
     pushedByPanel(),
