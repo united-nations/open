@@ -9,7 +9,7 @@
     "adjustment_total_usd": -18677411,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 20000,
+    "unresolved_entity_amount_usd": 0,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
       "url": "https://digitallibrary.un.org/record/3930166"
@@ -829,7 +829,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -2104,7 +2104,7 @@
           "fund_code": "HBP",
           "fund_name": "Trust Fund for Support of the Activities of the Chief Executives Board for Coordination (CEB) Secretariat, Geneva",
           "entity_code": "CEB",
-          "entity_name": "United Nations System Chief Executives Board for Coordination",
+          "entity_name": "Secretariat of the UN System Chief Executives Board for Coordination",
           "entity_id": "trust-fund-entity:CEB",
           "mapping_status": "mapped",
           "flows": [
@@ -3089,7 +3089,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -5187,7 +5187,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -7525,7 +7525,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -10472,7 +10472,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -16996,7 +16996,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -18389,7 +18389,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -23987,7 +23987,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -27918,7 +27918,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -29500,7 +29500,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -31827,7 +31827,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -36240,7 +36240,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -39671,7 +39671,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -41380,7 +41380,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -45457,7 +45457,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -46310,7 +46310,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -46768,10 +46768,10 @@
         {
           "fund_code": "ANC",
           "fund_name": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "UNAMA",
+          "entity_name": "United Nations Assistance Mission in Afghanistan",
+          "entity_id": "trust-fund-entity:UNAMA",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -49789,7 +49789,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -50651,7 +50651,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -54584,7 +54584,7 @@
       ]
     },
     {
-      "name": "Education Above All",
+      "name": "Education Above All Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -55284,7 +55284,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -59076,7 +59076,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -68241,7 +68241,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -68585,7 +68585,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -76782,7 +76782,7 @@
       ]
     },
     {
-      "name": "The Tides Foundation",
+      "name": "Tides Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -81476,7 +81476,7 @@
       ]
     },
     {
-      "name": "Organization of Islamic Cooperation",
+      "name": "Organization of Islamic Cooperation - OIC",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -89273,7 +89273,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
