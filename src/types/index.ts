@@ -1054,6 +1054,8 @@ export interface XBContributorSeries {
   reportedTotal: number | null;
   rowTotal: number;
   difference: number | null;
+  /** The printed rows do not add to the printed total by rounding only. */
+  differenceIsRounding?: boolean;
   notes: string[];
   sources: BudgetNodeSource[];
 }
