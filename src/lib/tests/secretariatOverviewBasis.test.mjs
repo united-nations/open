@@ -19,10 +19,10 @@ test("the ITC 2024 extrabudgetary amount is labelled converted 2024 expenditure 
   assert.equal(record.amountBasis, "converted_expenditure");
   assert.equal(record.basisSource, "A/80/6 (Sect. 13), table 13.4");
   // The input row's own citation stays as published.
-  assert.equal(record.reference, "A/79/6");
+  assert.equal(record.reference, "A/80/6");
 });
 
-test("every cell states its amount basis; only ITC 2022-2025 is converted", () => {
+test("every cell states its amount basis; only ITC 2021-2025 is converted", () => {
   for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025]) {
     const data = overview(year);
     for (const entity of data.entities)
@@ -35,12 +35,12 @@ test("every cell states its amount basis; only ITC 2022-2025 is converted", () =
     );
     assert.deepEqual(
       converted,
-      year >= 2022 ? [`${year}:ITC:extrabudgetary`] : [],
+      year >= 2021 ? [`${year}:ITC:extrabudgetary`] : [],
     );
   }
 });
 
-test("2025 peacekeeping rows are 2024/25 expenditure; IRMCT 2025 is labelled approved budget", () => {
+test("2025 peacekeeping rows are 2024/25 expenditure; IRMCT 2025 is audited expenditure", () => {
   const data = overview(2025);
   const record = (code) =>
     data.records.filter(
@@ -53,7 +53,10 @@ test("2025 peacekeeping rows are 2024/25 expenditure; IRMCT 2025 is labelled app
   const [irmct] = data.records.filter(
     (r) => r.original_code === "MICT" && r.funding_source === "other_assessed",
   );
-  assert.equal(irmct.amountBasis, "approved_budget");
+  // A/81/5/Add.15, statement V, p. 46: actual 2025 expenditure 60,964 thousand.
+  assert.equal(irmct.amountBasis, "budget_document_expenditure");
+  assert.equal(irmct.basisSource, "A/81/5/Add.15");
+  assert.equal(irmct.amount, 60964000);
 });
 
 test("every peacekeeping record has a July-June financial year", () => {

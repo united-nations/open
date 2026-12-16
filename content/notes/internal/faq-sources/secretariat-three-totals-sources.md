@@ -20,3 +20,4 @@ Sources and checks behind the public answer `secretariat-three-totals` (round 3 
 - Merged in round 3: the labels Accounts, Expenditure and Budget report (former chart-source-labels, now retired).
 - 13 December 2026: the answer now uses 2025 figures from scripts/faq-figures.mjs. 2025: CEB UN Secretariat $7.44bn and Peacekeeping Operations $6.15bn, overview $13.68bn, A/81/6 regular budget $3.48bn.
 - 16 December 2026 (review D-03): the overview line now says that the 2025 IRMCT assessed row (MICT, 60,964,000, data/un-secretariat-expenses-2025.csv:352) is the approved budget, A/80/505 table 10 (60 963.8 thousand, 2025 approved). The text assumes DECISION S1(a): 2025 peacekeeping and support-account rows replaced with printed 2024/25 expenditure.
+- 16 December 2026 (review S3-06): A/81/5/Add.15, statement V, p. 46 prints the 2025 IRMCT actual expenditure (budget basis), 60,964 thousand. The row now cites it and the approved-budget sentence is removed.

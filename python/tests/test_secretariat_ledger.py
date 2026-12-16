@@ -18,7 +18,8 @@ class LedgerTests(unittest.TestCase):
         # (data/secretariat-expenses-reviewed-corrections.csv); SASG-Cyp is SASG-CYP.
         self.assertEqual(len(self.records), 2450)
         self.assertEqual(len({r["id"] for r in self.records}), 2450)
-        self.assertEqual(len({r["code"] for r in self.records}), 160)
+        # Round 3: the SWE fund rows are the Joint Inspection Unit, not SWEO.
+        self.assertEqual(len({r["code"] for r in self.records}), 159)
         self.assertEqual(Counter(r["arrangement"]["family"] for r in self.records
                                  if r["source_type"] == "Voluntary"),
                          {"trust_funds": 1100, "treaty": 12, "unitemized": 28, "unresolved": 3})
@@ -26,8 +27,11 @@ class LedgerTests(unittest.TestCase):
     def test_known_annual_controls_and_historical_exceptions(self):
         # Round 2: trust-fund rows set to the printed schedule totals
         # (data/secretariat-expenses-reviewed-corrections.csv, base e8ae6dc).
-        totals = ["14303225027", "13924095420", "13761131208", "14540465312",
-                  "14828151019", "14527956692", "13614075602.17"]
+        # Round 3 (base a05e073): MPTF rows (Common Humanitarian Fund 2019-2022,
+        # Peacebuilding, COVID-19, Haiti) set to schedule 8.1; IRMCT 2025 to
+        # A/81/5/Add.15 statement V (60,964 thousand).
+        totals = ["14414411434", "14212833112", "14000028172", "15258971241",
+                  "14828151019", "14527956692", "13619710963.80"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))

@@ -22,26 +22,22 @@ SOURCES = {"Regular assessed": "regular_budget", "Other Assessed": "other_assess
            "Voluntary": "extrabudgetary"}
 MISSION = {"A/74/736", "A/75/786", "A/76/717", "A/77/779", "A/78/726", "A/79/788", "A/80/643"}
 SUPPORT = {"A/74/743", "A/75/656", "A/76/596", "A/77/631", "A/78/638", "A/79/680", "A/80/631"}
-# IRMCT budget reports that print the expenditure of a year (data/secretariat-
-# expenses-reviewed-corrections.csv). A/80/505 also prints the 2025 appropriation,
-# which the 2025 row uses because no 2025 expenditure is published yet.
-IRMCT = {"A/75/383", "A/76/411", "A/77/528", "A/78/534", "A/79/555", "A/80/505"}
-IRMCT_APPROVED_BUDGET = {2025}
+# IRMCT documents that print the expenditure of a year (data/secretariat-
+# expenses-reviewed-corrections.csv): budget reports, and for 2025 the audited
+# statements (A/81/5/Add.15, statement V, actual expenditure on budget basis).
+IRMCT = {"A/75/383", "A/76/411", "A/77/528", "A/78/534", "A/79/555", "A/80/505", "A/81/5/Add.15"}
 # Reviewed rows whose amount is expenditure that a budget document prints in
 # Swiss francs, divided by the budget rate that the row note states (rate rule:
 # docs/research/arwo-chf-conversion.md; python/reconcile_arwo_chf_rates.py
 # fails the build when a row does not reproduce its note):
 # (entity code, year, SOURCE_TYPE) -> (REFERENCE as the input cites it, source).
-# ITC 2024: the input row cites A/79/6, whose 2024 figure is an estimate
-# (SwF 91,959.0 thousand); the amount is the 2024 expenditure in A/80/6.
 CONVERTED_EXPENDITURE = {
+    ("ITC", 2021, "Voluntary"): ("A/77/6", "A/77/6 (Sect. 13)"),
     ("ITC", 2022, "Voluntary"): ("A/78/6", "A/78/6 (Sect. 13)"),
     ("ITC", 2023, "Voluntary"): ("A/79/6", "A/79/6 (Sect. 13)"),
-    ("ITC", 2024, "Voluntary"): ("A/79/6", "A/80/6 (Sect. 13), table 13.4"),
+    ("ITC", 2024, "Voluntary"): ("A/80/6", "A/80/6 (Sect. 13), table 13.4"),
     ("ITC", 2025, "Voluntary"): ("A/81/6", "A/81/6 (Sect. 13)"),
 }
-# The 2021 ITC row is labelled an estimate by the input (its REFERENCE).
-ESTIMATE_REFERENCES = {"Financial Statement ITC (estimates)"}
 # 2025 regular-budget rows add up to less than the A/81/6 (Introduction)
 # section totals: a preliminary extract (DECISION S2 keeps the values).
 PRELIMINARY_REGULAR_BUDGET_YEARS = {2025}
@@ -88,8 +84,6 @@ def amount_basis(code: str, year: int, raw: dict) -> dict:
             raise ValueError(f"{code} {year}: input cites {reference}, reviewed {cited}; review the rule")
         return {"amountBasis": "converted_expenditure", "basisSource": document}
     if source == "Voluntary":
-        if reference in ESTIMATE_REFERENCES:
-            return {"amountBasis": "estimate", "basisSource": reference}
         if not reference.startswith("Financial Statement"):
             raise ValueError(f"{code} {year}: voluntary row cites {reference}; add a reviewed basis")
         return {"amountBasis": "financial_statement_expenses", "basisSource": reference}
@@ -106,8 +100,9 @@ def amount_basis(code: str, year: int, raw: dict) -> dict:
     if reference in MISSION | SUPPORT:
         return {"amountBasis": "performance_report_expenditure", "basisSource": reference}
     if reference in IRMCT:
-        if year in IRMCT_APPROVED_BUDGET:
-            return {"amountBasis": "approved_budget", "basisSource": reference}
+        # A/80/505 prints the 2025 appropriation, not 2025 expenditure.
+        if year == 2025 and reference != "A/81/5/Add.15":
+            raise ValueError(f"{code} 2025: cites {reference}; the 2025 expenditure is in A/81/5/Add.15")
         return {"amountBasis": "budget_document_expenditure", "basisSource": reference}
     raise ValueError(f"{code} {year}: no amount basis for {source} / {reference}")
 

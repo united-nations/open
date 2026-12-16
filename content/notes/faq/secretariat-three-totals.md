@@ -25,5 +25,5 @@ status: current
 The pages use different sources. For 2025:
 
 - **UN System pages.** CEB reports {{ceb.2025.secretariat}} for the UN Secretariat and {{ceb.2025.peacekeeping}} for Peacekeeping Operations, from audited accounts.
-- **Secretariat overview.** The annual report data shows {{overview.2025.total}}. This total combines budget expenditure and financial-statement figures. The 2025 assessed figure for the Residual Mechanism is its approved budget, because no printed 2025 expenditure was available.
+- **Secretariat overview.** The annual report data shows {{overview.2025.total}}. This total combines budget expenditure and financial-statement figures.
 - **Programme budget.** The budget documents show {{ppb.2025.regular-budget}} in regular-budget expenditure.

@@ -78,7 +78,8 @@ export const CHARTS = {
   "ceb-outstanding": {
     title: "Outstanding assessments",
     dataset: "ceb-outstanding",
-    basis: "Balances each organization reports as outstanding at the end of its fiscal year.",
+    basis:
+      "Balances each organization reports as outstanding at the end of its fiscal year.",
     covers: "Organizations that publish their financial situation.",
     notes: ["balance-ratio", "gaps-are-not-zero"],
   },
@@ -96,9 +97,9 @@ export const CHARTS = {
     covers:
       "The Secretariat with UNEP, UNODC, UN-Habitat, the International Trade Centre and the Residual Mechanism for Criminal Tribunals.",
     notes: [
-      "overview-2025-irmct-budget",
+      "overview-2025-sources",
+      "overview-not-consolidated",
       "itc-estimate",
-      "fiscal-year-july-june",
     ],
   },
   "programme-budget": {
@@ -150,7 +151,11 @@ export const CHARTS = {
     dataset: "trust-funds",
     basis: "Contributions and transfers recorded in the trust-fund accounts.",
     covers: "Trust funds of the UN Secretariat.",
-    notes: ["trust-fund-schedules-scope", "nominal-usd"],
+    notes: [
+      "trust-fund-schedules-scope",
+      "overview-not-consolidated",
+      "nominal-usd",
+    ],
   },
   "pooled-funds": {
     title: "Pooled funds",
