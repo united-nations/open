@@ -43870,6 +43870,557 @@
       ]
     },
     {
+      "name": "United Nations Children's Fund - UNICEF",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 9767586,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 69889,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DRA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 303493,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8100759,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LJA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.11.1 — Inter-agency contributions and transfers",
+              "pdfPage": 378,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 216953,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 468631,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "MNA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
+              "pdfPage": 328,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 572515,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "PGA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.31.1 — Inter-agency contributions and transfers",
+              "pdfPage": 254,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1654,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "SWE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 33692,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 9767586,
+      "positive_amount_usd": 9767586,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "United Nations Children Fund - UNICEF",
+        "United Nations Children's Fund - UNICEF"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 8100759,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 403,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 8100759,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 8100759,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 8100759,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "MNA",
+          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
+          "entity_code": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
+          "entity_id": "trust-fund-entity:UNMAS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 572515,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "MNA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 328,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 572515,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 572515,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "MNA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
+              "pdfPage": 328,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 572515,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 468631,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 410,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 468631,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 468631,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 468631,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DRA",
+          "fund_name": "United Nations Institute for Disarmament Research",
+          "entity_code": "UNIDIR",
+          "entity_name": "United Nations Institute for Disarmament Research",
+          "entity_id": "trust-fund-entity:UNIDIR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 303493,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DRA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 50,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 303493,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 303493,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DRA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 303493,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LJA",
+          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
+          "entity_code": "EOSG",
+          "entity_name": "Executive Office of the Secretary-General",
+          "entity_id": "trust-fund-entity:EOSG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 216953,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "LJA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.11.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 378,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 216953,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 216953,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LJA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.11.1 — Inter-agency contributions and transfers",
+              "pdfPage": 378,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 216953,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DDN",
+          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 69889,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DDN — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 309,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 69889,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 69889,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 69889,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "SWE",
+          "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 33692,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "SWE — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 260,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 33692,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 33692,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "SWE — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
+              "pdfPage": 260,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 33692,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "PGA",
+          "fund_name": "Trust Fund for Population and Development",
+          "entity_code": "DESA",
+          "entity_name": "Department of Economic and Social Affairs",
+          "entity_id": "trust-fund-entity:DESA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 1654,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "PGA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Children's Fund - UNICEF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.31.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 254,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1654,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1654,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "PGA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Children's Fund - UNICEF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.31.1 — Inter-agency contributions and transfers",
+              "pdfPage": 254,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1654,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Trust Fund for United Nations Peace and Development (PDF)",
       "flows": [
         {
@@ -47118,94 +47669,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 27525,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Nations Children Fund - UNICEF",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 8100759,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8100759,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 8100759,
-      "positive_amount_usd": 8100759,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "United Nations Children Fund - UNICEF"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 8100759,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 403,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 8100759,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 8100759,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 8100759,
                 "currency": "USD"
               }
             }
@@ -56909,6 +57372,623 @@
       ]
     },
     {
+      "name": "World Food Programme - WFP",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 3518120,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 192,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 37526,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "CSA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.5.1 — Inter-agency contributions and transfers",
+              "pdfPage": 195,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -626,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 177800,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Program - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2435656,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ESW — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.26.1 — Inter-agency contributions and transfers",
+              "pdfPage": 413,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 21400,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "HDM — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
+              "pdfPage": 213,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 295320,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LLB — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.44.1 — Inter-agency contributions and transfers",
+              "pdfPage": 122,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15563,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 413876,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "RIA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
+              "pdfPage": 257,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 121605,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 3518120,
+      "positive_amount_usd": 3518746,
+      "negative_amount_usd": -626,
+      "reported_names": [
+        "World Food Program - WFP",
+        "World Food Programme - WFP"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 2435656,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Program - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 403,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 2435656,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 2435656,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Program - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2435656,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 413876,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 410,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 413876,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 413876,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 413876,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HDM",
+          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 295320,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "HDM — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 213,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 295320,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 295320,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "HDM — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
+              "pdfPage": 213,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 295320,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DDN",
+          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 177800,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DDN — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 309,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 177800,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 177800,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 177800,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "RIA",
+          "fund_name": "United Nations Research Institute for Social Development",
+          "entity_code": "UNRISD",
+          "entity_name": "United Nations Research Institute for Social Development",
+          "entity_id": "trust-fund-entity:UNRISD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 121605,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "RIA — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 257,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 121605,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 121605,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "RIA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
+              "pdfPage": 257,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 121605,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BTS",
+          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
+          "entity_code": "ECLAC",
+          "entity_name": "Economic Commission for Latin America and the Caribbean",
+          "entity_id": "trust-fund-entity:ECLAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 37526,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "BTS — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 192,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 37526,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 37526,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 192,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 37526,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "ESW",
+          "fund_name": "Trust Fund in Support of the System-Wide Evaluation",
+          "entity_code": "DMSPC",
+          "entity_name": "Department of Management Strategy, Policy and Compliance",
+          "entity_id": "trust-fund-entity:DMSPC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 21400,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "ESW — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.26.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 413,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 21400,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 21400,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "ESW — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.26.1 — Inter-agency contributions and transfers",
+              "pdfPage": 413,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 21400,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LLB",
+          "fund_name": "Trust Fund in Support of the Department of Operational Support",
+          "entity_code": "DOS",
+          "entity_name": "Department of Operational Support",
+          "entity_id": "trust-fund-entity:DOS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 15563,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "LLB — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.44.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 122,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 15563,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 15563,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LLB — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.44.1 — Inter-agency contributions and transfers",
+              "pdfPage": 122,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15563,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "CSA",
+          "fund_name": "Trust Fund for Case Studies on the Functioning of the Operational Activities for Development of the United Nations System",
+          "entity_code": "DESA",
+          "entity_name": "Department of Economic and Social Affairs",
+          "entity_id": "trust-fund-entity:DESA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -626,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "CSA — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.5.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 195,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -626,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -626,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "CSA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.5.1 — Inter-agency contributions and transfers",
+              "pdfPage": 195,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -626,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Bangladesh",
       "flows": [
         {
@@ -61604,94 +62684,6 @@
       ]
     },
     {
-      "name": "World Food Program - WFP",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 2435656,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Program - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2435656,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 2435656,
-      "positive_amount_usd": 2435656,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "World Food Program - WFP"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 2435656,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Program - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 403,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2435656,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2435656,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Program - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2435656,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Saint Vincent and the Grenadines",
       "flows": [
         {
@@ -63782,94 +64774,6 @@
       ]
     },
     {
-      "name": "International Fund for Agriculture Development - IFAD",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 1681381,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1681381,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 1681381,
-      "positive_amount_usd": 1681381,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "International Fund for Agriculture Development - IFAD"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 1681381,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund for Agriculture Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 403,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1681381,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1681381,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1681381,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Kuwait",
       "flows": [
         {
@@ -64214,490 +65118,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Nations Children's Fund - UNICEF",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 1666827,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 69889,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DRA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 303493,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LJA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Inter-agency contributions and transfers",
-              "pdfPage": 378,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 216953,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 468631,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "MNA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
-              "pdfPage": 328,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 572515,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "PGA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.31.1 — Inter-agency contributions and transfers",
-              "pdfPage": 254,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1654,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "SWE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-              "pdfPage": 260,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 33692,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 1666827,
-      "positive_amount_usd": 1666827,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "United Nations Children's Fund - UNICEF"
-      ],
-      "destinations": [
-        {
-          "fund_code": "MNA",
-          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
-          "entity_code": "UNMAS",
-          "entity_name": "United Nations Mine Action Service",
-          "entity_id": "trust-fund-entity:UNMAS",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 572515,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "MNA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 328,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 572515,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 572515,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "MNA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Inter-agency contributions and transfers",
-              "pdfPage": 328,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 572515,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 468631,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 410,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 468631,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 468631,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 468631,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DRA",
-          "fund_name": "United Nations Institute for Disarmament Research",
-          "entity_code": "UNIDIR",
-          "entity_name": "United Nations Institute for Disarmament Research",
-          "entity_id": "trust-fund-entity:UNIDIR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 303493,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DRA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 50,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 303493,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 303493,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DRA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Inter-agency contributions and transfers",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 303493,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LJA",
-          "fund_name": "Trust Fund for Special Projects of the Secretary-General",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 216953,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "LJA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.11.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 378,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 216953,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 216953,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LJA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.11.1 — Inter-agency contributions and transfers",
-              "pdfPage": 378,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 216953,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DDN",
-          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 69889,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DDN — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 309,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 69889,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 69889,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 69889,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "SWE",
-          "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "JIU",
-          "entity_name": "Joint Inspection Unit",
-          "entity_id": "trust-fund-entity:JIU",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 33692,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "SWE — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 260,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 33692,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 33692,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "SWE — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.33.1 — Inter-agency contributions and transfers",
-              "pdfPage": 260,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 33692,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "PGA",
-          "fund_name": "Trust Fund for Population and Development",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 1654,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "PGA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Children's Fund - UNICEF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.31.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 254,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1654,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1654,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "PGA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Children's Fund - UNICEF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.31.1 — Inter-agency contributions and transfers",
-              "pdfPage": 254,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1654,
                 "currency": "USD"
               }
             }
@@ -65314,6 +65734,227 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -3294,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "International Fund for Agricultural Development - IFAD",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 1642080,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agricultural Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 192,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -53520,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1681381,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agricultural Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 14219,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 1642080,
+      "positive_amount_usd": 1695600,
+      "negative_amount_usd": -53520,
+      "reported_names": [
+        "International Fund for Agricultural Development - IFAD",
+        "International Fund for Agriculture Development - IFAD"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 1681381,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund for Agriculture Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 403,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1681381,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1681381,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1681381,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 14219,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund for Agricultural Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 410,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 14219,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 14219,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agricultural Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 14219,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BTS",
+          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
+          "entity_code": "ECLAC",
+          "entity_name": "Economic Commission for Latin America and the Caribbean",
+          "entity_id": "trust-fund-entity:ECLAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -53520,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "BTS — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund for Agricultural Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 192,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -53520,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -53520,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agricultural Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 192,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -53520,
                 "currency": "USD"
               }
             }
@@ -69054,556 +69695,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 234375,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "World Food Programme - WFP",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 1082464,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 192,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 37526,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "CSA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.5.1 — Inter-agency contributions and transfers",
-              "pdfPage": 195,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -626,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 177800,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ESW — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.26.1 — Inter-agency contributions and transfers",
-              "pdfPage": 413,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 21400,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "HDM — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
-              "pdfPage": 213,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 295320,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LLB — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.44.1 — Inter-agency contributions and transfers",
-              "pdfPage": 122,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15563,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 413876,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "RIA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
-              "pdfPage": 257,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 121605,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 1082464,
-      "positive_amount_usd": 1083090,
-      "negative_amount_usd": -626,
-      "reported_names": [
-        "World Food Programme - WFP"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 413876,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 410,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 413876,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 413876,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 413876,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HDM",
-          "fund_name": "ECA as Executing Agency for Miscellaneous Technical Co-operation Funds",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 295320,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "HDM — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 213,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 295320,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 295320,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "HDM — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.15.1 — Inter-agency contributions and transfers",
-              "pdfPage": 213,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 295320,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DDN",
-          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 177800,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DDN — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 309,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 177800,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 177800,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 177800,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "RIA",
-          "fund_name": "United Nations Research Institute for Social Development",
-          "entity_code": "UNRISD",
-          "entity_name": "United Nations Research Institute for Social Development",
-          "entity_id": "trust-fund-entity:UNRISD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 121605,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "RIA — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 257,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 121605,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 121605,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "RIA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Inter-agency contributions and transfers",
-              "pdfPage": 257,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 121605,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 37526,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "BTS — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 192,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 37526,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 37526,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 192,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 37526,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "ESW",
-          "fund_name": "Trust Fund in Support of the System-Wide Evaluation",
-          "entity_code": "DMSPC",
-          "entity_name": "Department of Management Strategy, Policy and Compliance",
-          "entity_id": "trust-fund-entity:DMSPC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 21400,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "ESW — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.26.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 413,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 21400,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 21400,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "ESW — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.26.1 — Inter-agency contributions and transfers",
-              "pdfPage": 413,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 21400,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LLB",
-          "fund_name": "Trust Fund in Support of the Department of Operational Support",
-          "entity_code": "DOS",
-          "entity_name": "Department of Operational Support",
-          "entity_id": "trust-fund-entity:DOS",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 15563,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "LLB — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.44.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 122,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 15563,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 15563,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LLB — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.44.1 — Inter-agency contributions and transfers",
-              "pdfPage": 122,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15563,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CSA",
-          "fund_name": "Trust Fund for Case Studies on the Functioning of the Operational Activities for Development of the United Nations System",
-          "entity_code": "DESA",
-          "entity_name": "Department of Economic and Social Affairs",
-          "entity_id": "trust-fund-entity:DESA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -626,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "CSA — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.5.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 195,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -626,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -626,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "CSA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.5.1 — Inter-agency contributions and transfers",
-              "pdfPage": 195,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -626,
                 "currency": "USD"
               }
             }
@@ -81360,7 +81451,7 @@
       ]
     },
     {
-      "name": "Office of United Nations High Commissioner for Right - OHCHR",
+      "name": "Office of United Nations High Commissioner for Human Rights - OHCHR",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -88071,7 +88162,7 @@
       ]
     },
     {
-      "name": "World Intelellectual Property Organization - WIPO",
+      "name": "World Intellectual Property Organization - WIPO",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -91261,7 +91352,7 @@
       ]
     },
     {
-      "name": "United Nations Institute for Disarmament Research Geneva - UNIDIR",
+      "name": "United Nations Institute for Disarmament Research - UNIDIR",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -109602,160 +109693,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -21862,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "International Fund for Agricultural Development - IFAD",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": -39301,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agricultural Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 192,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -53520,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agricultural Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 14219,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": -39301,
-      "positive_amount_usd": 14219,
-      "negative_amount_usd": -53520,
-      "reported_names": [
-        "International Fund for Agricultural Development - IFAD"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 14219,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund for Agricultural Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 410,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 14219,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 14219,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agricultural Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 14219,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -53520,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "BTS — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund for Agricultural Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 192,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -53520,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -53520,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agricultural Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 192,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -53520,
                 "currency": "USD"
               }
             }

@@ -30644,11 +30644,11 @@
       "sourceGroup": "volume_i"
     },
     {
-      "id": "trust-fund-entity:IIMP",
+      "id": "trust-fund-entity:IIMP-SYRIA",
       "parentId": "trust-funds~entities",
       "tier": "budget_unit",
       "kind": "entity",
-      "code": "IIMP",
+      "code": "IIMP-SYRIA",
       "label": "Independent Institution on Missing Persons in the Syrian Arab Republic",
       "amount": 942546,
       "basis": "derived_from_printed_fund_totals",
@@ -30659,7 +30659,7 @@
       "role": "source_node",
       "entity": {
         "name": "Independent Institution on Missing Persons in the Syrian Arab Republic",
-        "acronym": "IIMP",
+        "acronym": "IIMP-SYRIA",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -30917,8 +30917,8 @@
       "sourceGroup": "volume_i"
     },
     {
-      "id": "trust-fund-entity:IIMP:fund:MPS",
-      "parentId": "trust-fund-entity:IIMP",
+      "id": "trust-fund-entity:IIMP-SYRIA:fund:MPS",
+      "parentId": "trust-fund-entity:IIMP-SYRIA",
       "tier": "detail",
       "kind": "allocation",
       "code": "MPS",

@@ -19,7 +19,7 @@ from typing import Any
 import pandas as pd
 from trust_fund_descriptions import extract_descriptions
 from trust_fund_groups import annotate_groups
-from trust_fund_schedules import COUNTERPARTY_GROUPS, REVIEWED_CATEGORY_SUBTOTALS
+from trust_fund_schedules import COUNTERPARTY_GROUPS, REVIEWED_CATEGORY_SUBTOTALS, UNNAMED_CONTRIBUTOR
 from utils import clean_donor_name, member_state_name
 
 DEFAULT_STAGE2 = Path("data/trust-fund-schedules/stage2")
@@ -152,6 +152,68 @@ COUNTERPARTY_ALIASES = {
     "united nations secretariat": "United Nations General Fund (UNA)",
     "un secretariat": "United Nations General Fund (UNA)",
 }
+
+# Review r6b (SEC6B-01): UN-system organizations and partners that the
+# schedules print under several names. The 2017-2022 schedules mostly print
+# the acronym only ("UNICEF"); from 2023 they print the name and the acronym.
+# Spelling variants occur in the same year. One display name per
+# organization in every year; the target is a printed spelling, and the
+# printed names stay in each contributor's reported_names. Source pages
+# (year, physical PDF page) of a variant are in the comments.
+UN_SYSTEM_COUNTERPARTY_ALIASES = {
+    # "UNICEF" 2017 p. 113 to 2022; "United Nations Children Fund" 2023 p. 403, 2024 p. 405.
+    "unicef": "United Nations Children's Fund - UNICEF",
+    "united nations children fund - unicef": "United Nations Children's Fund - UNICEF",
+    # "World Food Program" 2017 p. 171 to 2024; "Programme" 2017 p. 170, 2022 p. 185.
+    "world food program - wfp": "World Food Programme - WFP",
+    # "Agriculture Development" 2017 p. 164 to 2024; "Agricultural" 2022 p. 397.
+    "international fund for agriculture development - ifad": "International Fund for Agricultural Development - IFAD",
+    # 2023 p. 33 "... Research Geneva"; 2025 p. 33 "UN Institute ... Geneva"; 2024 p. 33 the name.
+    "united nations institute for disarmament research geneva - unidir": "United Nations Institute for Disarmament Research - UNIDIR",
+    "un institute for disarmament research geneva - unidir": "United Nations Institute for Disarmament Research - UNIDIR",
+    # 2025 p. 60 "Organisation de la Francophonie"; p. 338 the full name.
+    "organisation de la francophonie - oif": "Organisation Internationale de la Francophonie - OIF",
+    # "OHCHR" 2017 p. 164; "... for Right" 2022 p. 179, 2023 p. 94; 2025 p. 416 "Office of the ...".
+    "ohchr": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+    "office of united nations high commissioner for right - ohchr": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+    "office of the united nations high commissioner for human rights - ohchr": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+    # 2021 p. 261, 2022 p. 257 short name; 2025 p. 270 "Secretariat, Convention ..."; 2023 p. 265 full name.
+    "convention on international trade in endangered species - cites": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
+    "secretariat, convention on international trade in endangered species - cites": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
+    # 2019 p. 267 and 2020 p. 280: "Convention on International Trade in Endangered Species (CITES)".
+    "convention on international trade in endangered species (cites)": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
+    # Acronym only in 2017-2022 (first pages: UNFPA 2017 p. 171, UNHCR 2017 p. 300,
+    # UNOPS 2017 p. 164, UNESCO 2017 p. 164, UNIDO 2017 p. 260, UNODC 2017 p. 309,
+    # UN Women 2017 p. 145, UNAIDS 2017 p. 311, UN Habitat 2017 p. 164, UNEP 2017
+    # p. 171, UNCDF 2022 p. 397, UNDESA 2022 p. 90, MINUSCA 2019 p. 103, UNMISS 2019
+    # p. 103, MONUSCO 2019 p. 103, OCHA 2021 p. 312, UNOCHA 2020 p. 405, UNRWA 2020
+    # p. 356, UNFIP 2018 p. 378); the name and acronym from 2023 (2023 p. 403 and later).
+    "unfpa": "United Nations Population Fund - UNFPA",
+    "unhcr": "United Nations High Commissioner for Refugees - UNHCR",
+    "unops": "United Nations Office for Project Services - UNOPS",
+    "unesco": "United Nations Educational, Scientific and Cultural Organization - UNESCO",
+    "unido": "United Nations Industrial Development Organization - UNIDO",
+    "unodc": "United Nations Office on Drugs and Crime - UNODC",
+    "un women": "United Nations Entity for Gender Equality and the Empowerment of Women - UNWOMEN",
+    "unaids": "Joint United Nations Programme on HIV/AIDS - UNAIDS",
+    "un habitat": "United Nations Human Settlements Programme - UNHABITAT",
+    # 2018 pp. 163 and 203: "UN-Habitat".
+    "un-habitat": "United Nations Human Settlements Programme - UNHABITAT",
+    "unep": "United Nations Environment Programme - UNEP",
+    "uncdf": "UN Capital Development Fund - UNCDF",
+    "undesa": "United Nations Department of Economic and Social Affairs - UNDESA",
+    "minusca": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic - MINUSCA",
+    "unmiss": "United Nations Mission in South Sudan - UNMISS",
+    "monusco": "UN Organization Stabilization Mission in the Democratic Republic of the Congo-MONUSCO",
+    "ocha": "United Nations Office for the Coordination of Humanitarian Affairs - OCHA",
+    "unocha": "United Nations Office for the Coordination of Humanitarian Affairs - OCHA",
+    "unrwa": "United Nations Relief and Works Agency - UNRWA",
+    "unfip": "United Nations Fund for International Partnerships - UNFIP",
+    # Typing errors: 2017 pp. 170-171 "Oroganization"; 2023 p. 403 "Intelellectual".
+    "food and agriculture oroganization- fao": "Food and Agriculture Organization - FAO",
+    "world intelellectual property organization - wipo": "World Intellectual Property Organization - WIPO",
+}
+COUNTERPARTY_ALIASES.update(UN_SYSTEM_COUNTERPARTY_ALIASES)
 
 # Trailing acronyms that name a second institution, not the first one
 # ("University of Lausanne - EPFL": EPFL is a separate school).
@@ -918,6 +980,12 @@ def build_contributor_export(
         lambda label: canonical_counterparty(compact(label)))
     contributor_rows["name"] = merge_spelling_variants(
         contributor_rows["name"], contributor_rows["effective_amount_usd"], universe)
+    # Review r6b (SEC6B-05): a row printed without a contributor name is not
+    # one contributor across funds. Each fund's unnamed rows stay apart, so
+    # unrelated rows (and their sections) are not added together.
+    unnamed = contributor_rows["source_counterparty"].eq(UNNAMED_CONTRIBUTOR)
+    contributor_rows.loc[unnamed, "name"] = (
+        UNNAMED_CONTRIBUTOR + " (fund " + contributor_rows.loc[unnamed, "fund_code"] + ")")
     # In the same WKA schedule, receivables prints Norway and the
     # contribution row prints Noway. Keep that original spelling in evidence.
     if year == 2024:

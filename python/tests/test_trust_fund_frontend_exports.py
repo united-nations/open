@@ -422,6 +422,54 @@ class TrustFundFrontendExportTests(unittest.TestCase):
             self.assertIn(name_key(merged), every_year)
 
 
+    def test_un_system_organizations_take_one_name_in_every_year(self) -> None:
+        # Review r6b (SEC6B-01): acronym-only names (2017-2022) and spelling
+        # variants are one contributor; the printed names stay in reported_names.
+        from trust_fund_frontend_exports import UN_SYSTEM_COUNTERPARTY_ALIASES
+        root = Path(__file__).resolve().parents[2]
+        flows = pd.read_csv(root / "data/trust-fund-schedules/stage2/counterparty-flows.csv",
+                            usecols=["counterparty"], low_memory=False)
+        printed = {re.sub(r"^(?:from/\(to\)|\(to\)/from)\s*", "", " ".join(str(v).split()), flags=re.I).casefold()
+                   for v in flows["counterparty"].dropna()}
+        # A reviewed alias names a spelling that the schedules print.
+        self.assertEqual(sorted(set(UN_SYSTEM_COUNTERPARTY_ALIASES) - printed), [])
+        targets = set(UN_SYSTEM_COUNTERPARTY_ALIASES.values())
+        names: dict[str, dict[int, int]] = {}
+        reported: dict[str, set[str]] = {}
+        for year in range(2017, 2026):
+            payload = json.loads((root / f"public/data/trust-fund-contributors-{year}.json").read_text())
+            for contributor in payload["contributors"]:
+                names.setdefault(contributor["name"], {})[year] = contributor["amount_usd"]
+                reported.setdefault(contributor["name"], set()).update(contributor["reported_names"])
+        for target in targets:
+            acronym = re.search(r"([A-Z]+)$", target)[1]
+            variants = {name for name in names
+                        if re.search(rf"(?:^|[-(]\s*){acronym}\)?$", name.replace(" ", "").replace("UNWomen", "UNWOMEN"))}
+            self.assertEqual(variants, {target}, acronym)
+        unicef = names["United Nations Children's Fund - UNICEF"]
+        self.assertEqual(unicef[2023], 8_100_759 + 1_666_827)
+        self.assertIn(2017, unicef)
+        self.assertIn("UNICEF", reported["United Nations Children's Fund - UNICEF"])
+        self.assertEqual(names["World Food Programme - WFP"][2023], 3_518_120)
+        self.assertEqual(names["Organisation Internationale de la Francophonie - OIF"][2025], 240_251)
+        # Review r6b (SEC6B-02): wrapped transfer labels take their fund.
+        self.assertEqual(names["Office of United Nations High Commissioner for Human Rights - OHCHR"][2024], 946_823)
+        self.assertFalse([name for name in names if re.search(r"\b(?:for|the)$", name)])
+
+    def test_unnamed_rows_stay_apart_by_fund(self) -> None:
+        # Review r6b (SEC6B-05): blank-label rows of four funds are not one
+        # contributor, and the inter-agency DXA row is not a Government row.
+        root = Path(__file__).resolve().parents[2]
+        payload = json.loads((root / "public/data/trust-fund-contributors-2022.json").read_text())
+        unnamed = {c["name"]: c for c in payload["contributors"] if c["name"].startswith("Contributor not identified")}
+        self.assertEqual({name: c["amount_usd"] for name, c in unnamed.items()}, {
+            "Contributor not identified in source (fund CER)": 1_637_695,
+            "Contributor not identified in source (fund DDN)": 110_000,
+            "Contributor not identified in source (fund HCA)": 9_970,
+            "Contributor not identified in source (fund DXA)": 3_834_998,
+        })
+        self.assertNotEqual(unnamed["Contributor not identified in source (fund DXA)"]["counterparty_group"], "Government")
+
     def test_partial_position_lines_show_the_sum_of_the_funds_that_print_them(self) -> None:
         """Decision C7 (T5): "N of M funds" with their sum, never a blank."""
         import json

@@ -42326,7 +42326,7 @@
       ]
     },
     {
-      "name": "UNICEF",
+      "name": "United Nations Children's Fund - UNICEF",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -47342,300 +47342,6 @@
       ]
     },
     {
-      "name": "Contributor not identified in source",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 1757665,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 287,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1637695,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DDN — Voluntary contributions",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
-              "pdfPage": 299,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 110000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-              "pdfPage": 308,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 9970,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 3834998,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DXA — Inter-agency contributions and transfers",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.8.1 — Inter-agency contributions and transfers",
-              "pdfPage": 305,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 3834998,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 5592663,
-      "positive_amount_usd": 5592663,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Contributor not identified in source"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DXA",
-          "fund_name": "Trust Fund for Disaster Reduction",
-          "entity_code": "UNDRR",
-          "entity_name": "United Nations Office for Disaster Risk Reduction",
-          "entity_id": "trust-fund-entity:UNDRR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 3834998,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "DXA — Inter-agency contributions and transfers",
-                  "rowLabel": "Contributor not identified in source",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.8.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 305,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 3834998,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 3834998,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DXA — Inter-agency contributions and transfers",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.8.1 — Inter-agency contributions and transfers",
-              "pdfPage": 305,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 3834998,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "CER",
-          "fund_name": "Central Emergency Response Fund",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 1637695,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "CER — Voluntary contributions",
-                  "rowLabel": "Contributor not identified in source",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-                  "pdfPage": 287,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1637695,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1637695,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 287,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1637695,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DDN",
-          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 110000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "DDN — Voluntary contributions",
-                  "rowLabel": "Contributor not identified in source",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
-                  "pdfPage": 299,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 110000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 110000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DDN — Voluntary contributions",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
-              "pdfPage": 299,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 110000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 9970,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "HCA — Voluntary contributions",
-                  "rowLabel": "Contributor not identified in source",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-                  "pdfPage": 308,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 9970,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 9970,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HCA — Voluntary contributions",
-              "rowLabel": "Contributor not identified in source",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
-              "pdfPage": 308,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 9970,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Indonesia",
       "flows": [
         {
@@ -49457,7 +49163,7 @@
       ]
     },
     {
-      "name": "UNFPA",
+      "name": "United Nations Population Fund - UNFPA",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -51085,7 +50791,7 @@
       ]
     },
     {
-      "name": "UNOPS",
+      "name": "United Nations Office for Project Services - UNOPS",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -51701,7 +51407,7 @@
       ]
     },
     {
-      "name": "UNESCO",
+      "name": "United Nations Educational, Scientific and Cultural Organization - UNESCO",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -54473,6 +54179,94 @@
       ]
     },
     {
+      "name": "Contributor not identified in source (fund DXA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 3834998,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DXA — Inter-agency contributions and transfers",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.8.1 — Inter-agency contributions and transfers",
+              "pdfPage": 305,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 3834998,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 3834998,
+      "positive_amount_usd": 3834998,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Contributor not identified in source"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DXA",
+          "fund_name": "Trust Fund for Disaster Reduction",
+          "entity_code": "UNDRR",
+          "entity_name": "United Nations Office for Disaster Risk Reduction",
+          "entity_id": "trust-fund-entity:UNDRR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 3834998,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "DXA — Inter-agency contributions and transfers",
+                  "rowLabel": "Contributor not identified in source",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.8.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 305,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 3834998,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 3834998,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DXA — Inter-agency contributions and transfers",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.8.1 — Inter-agency contributions and transfers",
+              "pdfPage": 305,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 3834998,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "African Development Bank",
       "flows": [
         {
@@ -54707,6 +54501,420 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 2982409,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "World Food Programme - WFP",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 9750,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DDN — Voluntary contributions",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
+              "pdfPage": 300,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 9750,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 2905308,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 50000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "COC — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 349,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 300,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Program - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 391,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2435656,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 219652,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 2915058,
+      "positive_amount_usd": 2915058,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "World Food Program - WFP",
+        "World Food Programme - WFP"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 2435656,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Program - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 391,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 2435656,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 2435656,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Program - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 391,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2435656,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 219652,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 398,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 219652,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 219652,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 219652,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DDN",
+          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 9750,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "DDN — Voluntary contributions",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
+                  "pdfPage": 300,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 9750,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 100000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "DDN — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 300,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 100000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 109750,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DDN — Voluntary contributions",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
+              "pdfPage": 300,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 9750,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DDN — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
+              "pdfPage": 300,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "COC",
+          "fund_name": "Trust Fund to Support Management and Reform Activities",
+          "entity_code": "EOSG",
+          "entity_name": "Executive Office of the Secretary-General",
+          "entity_id": "trust-fund-entity:EOSG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 100000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "COC — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 349,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 100000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 100000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "COC — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 349,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BTS",
+          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
+          "entity_code": "ECLAC",
+          "entity_name": "Economic Commission for Latin America and the Caribbean",
+          "entity_id": "trust-fund-entity:ECLAC",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 50000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "BTS — Inter-agency contributions and transfers",
+                  "rowLabel": "World Food Programme - WFP",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 185,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 50000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 50000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "BTS — Inter-agency contributions and transfers",
+              "rowLabel": "World Food Programme - WFP",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 185,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 50000,
                 "currency": "USD"
               }
             }
@@ -55463,7 +55671,7 @@
       ]
     },
     {
-      "name": "UN Women",
+      "name": "United Nations Entity for Gender Equality and the Empowerment of Women - UNWOMEN",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -56211,7 +56419,7 @@
       ]
     },
     {
-      "name": "UNIDO",
+      "name": "United Nations Industrial Development Organization - UNIDO",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -56915,7 +57123,7 @@
       ]
     },
     {
-      "name": "UNHCR",
+      "name": "United Nations High Commissioner for Refugees - UNHCR",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -58653,94 +58861,6 @@
       ]
     },
     {
-      "name": "World Food Program - WFP",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 2435656,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Program - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 391,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2435656,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 2435656,
-      "positive_amount_usd": 2435656,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "World Food Program - WFP"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 2435656,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Program - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 391,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2435656,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2435656,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Program - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 391,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2435656,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Argentina",
       "flows": [
         {
@@ -58895,7 +59015,7 @@
       ]
     },
     {
-      "name": "UNAIDS",
+      "name": "Joint United Nations Programme on HIV/AIDS - UNAIDS",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -60132,6 +60252,161 @@
       ]
     },
     {
+      "name": "International Fund for Agricultural Development - IFAD",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 1720298,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 391,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1681381,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agricultural Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 38917,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 1720298,
+      "positive_amount_usd": 1720298,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "International Fund for Agricultural Development - IFAD",
+        "International Fund for Agriculture Development - IFAD"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 1681381,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund for Agriculture Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 391,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1681381,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1681381,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agriculture Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 391,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1681381,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 38917,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "International Fund for Agricultural Development - IFAD",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 398,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 38917,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 38917,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "International Fund for Agricultural Development - IFAD",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 38917,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Chao Du",
       "flows": [
         {
@@ -60212,94 +60487,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 1695000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "International Fund for Agriculture Development - IFAD",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 1681381,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 391,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1681381,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 1681381,
-      "positive_amount_usd": 1681381,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "International Fund for Agriculture Development - IFAD"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 1681381,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund for Agriculture Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 391,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1681381,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1681381,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agriculture Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 391,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1681381,
                 "currency": "USD"
               }
             }
@@ -60520,6 +60707,94 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 80000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contributor not identified in source (fund CER)",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 1637695,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 287,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1637695,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 1637695,
+      "positive_amount_usd": 1637695,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Contributor not identified in source"
+      ],
+      "destinations": [
+        {
+          "fund_code": "CER",
+          "fund_name": "Central Emergency Response Fund",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 1637695,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "CER — Voluntary contributions",
+                  "rowLabel": "Contributor not identified in source",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+                  "pdfPage": 287,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1637695,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1637695,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 287,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1637695,
                 "currency": "USD"
               }
             }
@@ -71221,7 +71496,7 @@
       ]
     },
     {
-      "name": "UNDESA",
+      "name": "United Nations Department of Economic and Social Affairs - UNDESA",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -73479,353 +73754,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 5575,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "World Food Programme - WFP",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 9750,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DDN — Voluntary contributions",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
-              "pdfPage": 300,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 9750,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 469652,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 185,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "COC — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 349,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 100000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 300,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 100000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 219652,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 479402,
-      "positive_amount_usd": 479402,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "World Food Programme - WFP"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 219652,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 398,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 219652,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 219652,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 219652,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DDN",
-          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 9750,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "DDN — Voluntary contributions",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
-                  "pdfPage": 300,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 9750,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 100000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "DDN — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 300,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 100000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 109750,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DDN — Voluntary contributions",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
-              "pdfPage": 300,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 9750,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "DDN — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.6.1 — Inter-agency contributions and transfers",
-              "pdfPage": 300,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 100000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "COC",
-          "fund_name": "Trust Fund to Support Management and Reform Activities",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 100000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "COC — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 349,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 100000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 100000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "COC — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 349,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 100000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "BTS",
-          "fund_name": "ECLAC Santiago - Technical Cooperation Project Trust Funds",
-          "entity_code": "ECLAC",
-          "entity_name": "Economic Commission for Latin America and the Caribbean",
-          "entity_id": "trust-fund-entity:ECLAC",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 50000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "BTS — Inter-agency contributions and transfers",
-                  "rowLabel": "World Food Programme - WFP",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 185,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 50000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 50000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "BTS — Inter-agency contributions and transfers",
-              "rowLabel": "World Food Programme - WFP",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 185,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
                 "currency": "USD"
               }
             }
@@ -79157,7 +79085,7 @@
       ]
     },
     {
-      "name": "UNRWA",
+      "name": "United Nations Relief and Works Agency - UNRWA",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -80169,7 +80097,7 @@
       ]
     },
     {
-      "name": "MINUSCA",
+      "name": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic - MINUSCA",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -84482,7 +84410,7 @@
       ]
     },
     {
-      "name": "Convention on International Trade in Endangered Species - CITES",
+      "name": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -84562,6 +84490,94 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 110250,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contributor not identified in source (fund DDN)",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 110000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DDN — Voluntary contributions",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
+              "pdfPage": 299,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 110000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 110000,
+      "positive_amount_usd": 110000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Contributor not identified in source"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DDN",
+          "fund_name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 110000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "DDN — Voluntary contributions",
+                  "rowLabel": "Contributor not identified in source",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
+                  "pdfPage": 299,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 110000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 110000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "DDN — Voluntary contributions",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.6.1 — Voluntary contributions",
+              "pdfPage": 299,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 110000,
                 "currency": "USD"
               }
             }
@@ -84958,94 +84974,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 109133,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Nations Office for the Coordination of Humanitarian Affairs - OCHA",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 103500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 103500,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 103500,
-      "positive_amount_usd": 103500,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 103500,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "LMR — Internal transfers",
-                  "rowLabel": "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
-                  "pdfPage": 398,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 103500,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 103500,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 103500,
                 "currency": "USD"
               }
             }
@@ -87783,6 +87711,169 @@
       ]
     },
     {
+      "name": "United Nations Office for the Coordination of Humanitarian Affairs - OCHA",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": -37219,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HCA — Inter-agency contributions and transfers",
+              "rowLabel": "UNOCHA",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -37219,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 103500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 103500,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 66281,
+      "positive_amount_usd": 103500,
+      "negative_amount_usd": -37219,
+      "reported_names": [
+        "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA",
+        "UNOCHA"
+      ],
+      "destinations": [
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 103500,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "LMR — Internal transfers",
+                  "rowLabel": "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
+                  "pdfPage": 398,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 103500,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 103500,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) United Nations Office for the Coordination of Humanitarian Affairs - UNOCHA",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 398,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 103500,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -37219,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "HCA — Inter-agency contributions and transfers",
+                  "rowLabel": "UNOCHA",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 309,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -37219,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -37219,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HCA — Inter-agency contributions and transfers",
+              "rowLabel": "UNOCHA",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
+              "pdfPage": 309,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -37219,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Brunei Darussalam",
       "flows": [
         {
@@ -88905,7 +88996,7 @@
       ]
     },
     {
-      "name": "Office of United Nations High Commissioner for Right - OHCHR",
+      "name": "Office of United Nations High Commissioner for Human Rights - OHCHR",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -91762,94 +91853,6 @@
       ]
     },
     {
-      "name": "International Fund for Agricultural Development - IFAD",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 38917,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agricultural Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 38917,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 38917,
-      "positive_amount_usd": 38917,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "International Fund for Agricultural Development - IFAD"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 38917,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "International Fund for Agricultural Development - IFAD",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 398,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 38917,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 38917,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "International Fund for Agricultural Development - IFAD",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 398,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 38917,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Paraguay",
       "flows": [
         {
@@ -94644,7 +94647,7 @@
       ]
     },
     {
-      "name": "UNODC",
+      "name": "United Nations Office on Drugs and Crime - UNODC",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -97988,7 +97991,7 @@
       ]
     },
     {
-      "name": "MONUSCO",
+      "name": "UN Organization Stabilization Mission in the Democratic Republic of the Congo-MONUSCO",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -99858,7 +99861,95 @@
       ]
     },
     {
-      "name": "UNCDF",
+      "name": "Contributor not identified in source (fund HCA)",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 9970,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HCA — Voluntary contributions",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
+              "pdfPage": 308,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 9970,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 9970,
+      "positive_amount_usd": 9970,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Contributor not identified in source"
+      ],
+      "destinations": [
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 9970,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+                  "label": "HCA — Voluntary contributions",
+                  "rowLabel": "Contributor not identified in source",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
+                  "pdfPage": 308,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 9970,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 9970,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
+              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
+              "label": "HCA — Voluntary contributions",
+              "rowLabel": "Contributor not identified in source",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Voluntary contributions",
+              "pdfPage": 308,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 9970,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UN Capital Development Fund - UNCDF",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -100034,7 +100125,7 @@
       ]
     },
     {
-      "name": "UN Habitat",
+      "name": "United Nations Human Settlements Programme - UNHABITAT",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -102000,7 +102091,7 @@
       ]
     },
     {
-      "name": "UNEP",
+      "name": "United Nations Environment Programme - UNEP",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -102300,94 +102391,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -18842,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "UNOCHA",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": -37219,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HCA — Inter-agency contributions and transfers",
-              "rowLabel": "UNOCHA",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -37219,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": -37219,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -37219,
-      "reported_names": [
-        "UNOCHA"
-      ],
-      "destinations": [
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -37219,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-                  "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-                  "label": "HCA — Inter-agency contributions and transfers",
-                  "rowLabel": "UNOCHA",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 309,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -37219,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -37219,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2022",
-              "url": "https://digitallibrary.un.org/record/4017052/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2022-EN.pdf",
-              "label": "HCA — Inter-agency contributions and transfers",
-              "rowLabel": "UNOCHA",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Inter-agency contributions and transfers",
-              "pdfPage": 309,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -37219,
                 "currency": "USD"
               }
             }

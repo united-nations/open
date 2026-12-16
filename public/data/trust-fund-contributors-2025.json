@@ -2017,9 +2017,9 @@
         {
           "fund_code": "MPS",
           "fund_name": "Trust Fund for the Independent Institution on Missing Persons in the Syrian Arab Republic (IIMP)",
-          "entity_code": "IIMP",
+          "entity_code": "IIMP-SYRIA",
           "entity_name": "Independent Institution on Missing Persons in the Syrian Arab Republic",
-          "entity_id": "trust-fund-entity:IIMP",
+          "entity_id": "trust-fund-entity:IIMP-SYRIA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -7375,9 +7375,9 @@
         {
           "fund_code": "MPS",
           "fund_name": "Trust Fund for the Independent Institution on Missing Persons in the Syrian Arab Republic (IIMP)",
-          "entity_code": "IIMP",
+          "entity_code": "IIMP-SYRIA",
           "entity_name": "Independent Institution on Missing Persons in the Syrian Arab Republic",
-          "entity_id": "trust-fund-entity:IIMP",
+          "entity_id": "trust-fund-entity:IIMP-SYRIA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -40360,9 +40360,9 @@
         {
           "fund_code": "MPS",
           "fund_name": "Trust Fund for the Independent Institution on Missing Persons in the Syrian Arab Republic (IIMP)",
-          "entity_code": "IIMP",
+          "entity_code": "IIMP-SYRIA",
           "entity_name": "Independent Institution on Missing Persons in the Syrian Arab Republic",
-          "entity_id": "trust-fund-entity:IIMP",
+          "entity_id": "trust-fund-entity:IIMP-SYRIA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -82963,9 +82963,9 @@
         {
           "fund_code": "MPS",
           "fund_name": "Trust Fund for the Independent Institution on Missing Persons in the Syrian Arab Republic (IIMP)",
-          "entity_code": "IIMP",
+          "entity_code": "IIMP-SYRIA",
           "entity_name": "Independent Institution on Missing Persons in the Syrian Arab Republic",
-          "entity_id": "trust-fund-entity:IIMP",
+          "entity_id": "trust-fund-entity:IIMP-SYRIA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -91477,6 +91477,359 @@
       ]
     },
     {
+      "name": "Organisation Internationale de la Francophonie - OIF",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 240251,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "DRA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 11463,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LLA — Voluntary contributions",
+              "rowLabel": "Organisation de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
+              "pdfPage": 60,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 65582,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LLB — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.44.1 — Voluntary contributions",
+              "pdfPage": 122,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 62440,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LSS — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.12.1 — Voluntary contributions",
+              "pdfPage": 387,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -277,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "UPR — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.15.1 — Voluntary contributions",
+              "pdfPage": 338,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 101043,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 240251,
+      "positive_amount_usd": 240528,
+      "negative_amount_usd": -277,
+      "reported_names": [
+        "Organisation Internationale de la Francophonie - OIF",
+        "Organisation de la Francophonie - OIF"
+      ],
+      "destinations": [
+        {
+          "fund_code": "UPR",
+          "fund_name": "Voluntary Fund for Financial and Technical Assistance for the Implementation of the Universal Periodic Review",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 101043,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "UPR — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.15.1 — Voluntary contributions",
+                  "pdfPage": 338,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 101043,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 101043,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "UPR — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.15.1 — Voluntary contributions",
+              "pdfPage": 338,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 101043,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LLA",
+          "fund_name": "Trust Fund in Support of the Department of Peacekeeping Operations",
+          "entity_code": "DPO",
+          "entity_name": "Department of Peace Operations",
+          "entity_id": "trust-fund-entity:DPO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 65582,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "LLA — Voluntary contributions",
+                  "rowLabel": "Organisation de la Francophonie - OIF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
+                  "pdfPage": 60,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 65582,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 65582,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LLA — Voluntary contributions",
+              "rowLabel": "Organisation de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
+              "pdfPage": 60,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 65582,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LLB",
+          "fund_name": "Trust Fund in Support of the Department of Operational Support",
+          "entity_code": "DOS",
+          "entity_name": "Department of Operational Support",
+          "entity_id": "trust-fund-entity:DOS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 62440,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "LLB — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.44.1 — Voluntary contributions",
+                  "pdfPage": 122,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 62440,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 62440,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LLB — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.44.1 — Voluntary contributions",
+              "pdfPage": 122,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 62440,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DRA",
+          "fund_name": "United Nations Institute for Disarmament Research",
+          "entity_code": "UNIDIR",
+          "entity_name": "United Nations Institute for Disarmament Research",
+          "entity_id": "trust-fund-entity:UNIDIR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 11463,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "DRA — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
+                  "pdfPage": 50,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 11463,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 11463,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "DRA — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 11463,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LSS",
+          "fund_name": "Trust Fund for UNOG Local Support Services",
+          "entity_code": "UNOG",
+          "entity_name": "United Nations Office at Geneva",
+          "entity_id": "trust-fund-entity:UNOG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": -277,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "LSS — Voluntary contributions",
+                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.12.1 — Voluntary contributions",
+                  "pdfPage": 387,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -277,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -277,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "LSS — Voluntary contributions",
+              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.12.1 — Voluntary contributions",
+              "pdfPage": 387,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -277,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "United Nations Mission in South Sudan - UNMISS",
       "flows": [
         {
@@ -93229,292 +93582,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 189127,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Organisation Internationale de la Francophonie - OIF",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 174669,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DRA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 11463,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LLB — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.44.1 — Voluntary contributions",
-              "pdfPage": 122,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 62440,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LSS — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.12.1 — Voluntary contributions",
-              "pdfPage": 387,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -277,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "UPR — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.15.1 — Voluntary contributions",
-              "pdfPage": 338,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 101043,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 174669,
-      "positive_amount_usd": 174946,
-      "negative_amount_usd": -277,
-      "reported_names": [
-        "Organisation Internationale de la Francophonie - OIF"
-      ],
-      "destinations": [
-        {
-          "fund_code": "UPR",
-          "fund_name": "Voluntary Fund for Financial and Technical Assistance for the Implementation of the Universal Periodic Review",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 101043,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "UPR — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.15.1 — Voluntary contributions",
-                  "pdfPage": 338,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 101043,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 101043,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "UPR — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.15.1 — Voluntary contributions",
-              "pdfPage": 338,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 101043,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LLB",
-          "fund_name": "Trust Fund in Support of the Department of Operational Support",
-          "entity_code": "DOS",
-          "entity_name": "Department of Operational Support",
-          "entity_id": "trust-fund-entity:DOS",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 62440,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "LLB — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.44.1 — Voluntary contributions",
-                  "pdfPage": 122,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 62440,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 62440,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LLB — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.44.1 — Voluntary contributions",
-              "pdfPage": 122,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 62440,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DRA",
-          "fund_name": "United Nations Institute for Disarmament Research",
-          "entity_code": "UNIDIR",
-          "entity_name": "United Nations Institute for Disarmament Research",
-          "entity_id": "trust-fund-entity:UNIDIR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 11463,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "DRA — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
-                  "pdfPage": 50,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 11463,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 11463,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DRA — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Voluntary contributions",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 11463,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LSS",
-          "fund_name": "Trust Fund for UNOG Local Support Services",
-          "entity_code": "UNOG",
-          "entity_name": "United Nations Office at Geneva",
-          "entity_id": "trust-fund-entity:UNOG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -277,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "LSS — Voluntary contributions",
-                  "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.12.1 — Voluntary contributions",
-                  "pdfPage": 387,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -277,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -277,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LSS — Voluntary contributions",
-              "rowLabel": "Organisation Internationale de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.12.1 — Voluntary contributions",
-              "pdfPage": 387,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -277,
                 "currency": "USD"
               }
             }
@@ -98121,7 +98188,7 @@
       ]
     },
     {
-      "name": "Secretariat, Convention on International Trade in Endangered Species - CITES",
+      "name": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -102381,94 +102448,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 67000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Organisation de la Francophonie - OIF",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 65582,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LLA — Voluntary contributions",
-              "rowLabel": "Organisation de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-              "pdfPage": 60,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 65582,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 65582,
-      "positive_amount_usd": 65582,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Organisation de la Francophonie - OIF"
-      ],
-      "destinations": [
-        {
-          "fund_code": "LLA",
-          "fund_name": "Trust Fund in Support of the Department of Peacekeeping Operations",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 65582,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "LLA — Voluntary contributions",
-                  "rowLabel": "Organisation de la Francophonie - OIF",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-                  "pdfPage": 60,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 65582,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 65582,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "LLA — Voluntary contributions",
-              "rowLabel": "Organisation de la Francophonie - OIF",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.20.1 — Voluntary contributions",
-              "pdfPage": 60,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 65582,
                 "currency": "USD"
               }
             }
@@ -113895,7 +113874,7 @@
       ]
     },
     {
-      "name": "Trust Fund in Support of the Office of the Special Representative of the",
+      "name": "Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
       "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
@@ -113907,7 +113886,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
               "label": "DRA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund in Support of the Office of the Special Representative of the",
+              "rowLabel": "From/(To) Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
               "columnHeader": "Total",
               "tableTitle": "Schedule 1.14.1 — Internal transfers",
               "pdfPage": 50,
@@ -113926,7 +113905,7 @@
       "positive_amount_usd": 5000,
       "negative_amount_usd": 0,
       "reported_names": [
-        "From/(To) Trust Fund in Support of the Office of the Special Representative of the"
+        "From/(To) Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)"
       ],
       "destinations": [
         {
@@ -113947,7 +113926,7 @@
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
                   "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
                   "label": "DRA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund in Support of the Office of the Special Representative of the",
+                  "rowLabel": "From/(To) Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
                   "columnHeader": "Total",
                   "tableTitle": "Schedule 1.14.1 — Internal transfers",
                   "pdfPage": 50,
@@ -113967,7 +113946,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
               "label": "DRA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund in Support of the Office of the Special Representative of the",
+              "rowLabel": "From/(To) Trust Fund in Support of the Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict (SVC)",
               "columnHeader": "Total",
               "tableTitle": "Schedule 1.14.1 — Internal transfers",
               "pdfPage": 50,
@@ -115457,7 +115436,7 @@
       ]
     },
     {
-      "name": "Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the",
+      "name": "Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS) (LLS)",
       "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
@@ -115469,7 +115448,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
               "label": "XES — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the",
+              "rowLabel": "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS) (LLS)",
               "columnHeader": "Total",
               "tableTitle": "Schedule 3.39.1 — Internal transfers",
               "pdfPage": 284,
@@ -115488,7 +115467,7 @@
       "positive_amount_usd": 0,
       "negative_amount_usd": -1677,
       "reported_names": [
-        "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the"
+        "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS) (LLS)"
       ],
       "destinations": [
         {
@@ -115509,7 +115488,7 @@
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
                   "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
                   "label": "XES — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the",
+                  "rowLabel": "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS) (LLS)",
                   "columnHeader": "Total",
                   "tableTitle": "Schedule 3.39.1 — Internal transfers",
                   "pdfPage": 284,
@@ -115529,7 +115508,7 @@
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
               "label": "XES — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the",
+              "rowLabel": "From/(To) Trust Fund in Support of Activities Undertaken by the Office of the High Representative for the Least Developed Countries, Landlocked Developing Countries and Small Island Developing States (OHRLLS) (LLS)",
               "columnHeader": "Total",
               "tableTitle": "Schedule 3.39.1 — Internal transfers",
               "pdfPage": 284,
@@ -115713,94 +115692,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -4364,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Nations Institute for Disarmament Research - UNIDIR",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": -7104,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DAA — Internal transfers",
-              "rowLabel": "From/(To) United Nations Institute for Disarmament Research (DRA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.8.1 — Internal transfers",
-              "pdfPage": 33,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -7104,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": -7104,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -7104,
-      "reported_names": [
-        "From/(To) United Nations Institute for Disarmament Research (DRA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DAA",
-          "fund_name": "United Nations Regional Centre for Peace and Disarmament in Africa",
-          "entity_code": "ODA",
-          "entity_name": "Office for Disarmament Affairs",
-          "entity_id": "trust-fund-entity:ODA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": -7104,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "DAA — Internal transfers",
-                  "rowLabel": "From/(To) United Nations Institute for Disarmament Research (DRA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.8.1 — Internal transfers",
-                  "pdfPage": 33,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -7104,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -7104,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "DAA — Internal transfers",
-              "rowLabel": "From/(To) United Nations Institute for Disarmament Research (DRA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.8.1 — Internal transfers",
-              "pdfPage": 33,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -7104,
                 "currency": "USD"
               }
             }
@@ -116711,7 +116602,7 @@
       ]
     },
     {
-      "name": "UN Institute for Disarmament Research Geneva - UNIDIR",
+      "name": "United Nations Institute for Disarmament Research - UNIDIR",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -116735,13 +116626,37 @@
               }
             }
           ]
+        },
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": -7104,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "DAA — Internal transfers",
+              "rowLabel": "From/(To) United Nations Institute for Disarmament Research (DRA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.8.1 — Internal transfers",
+              "pdfPage": 33,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -7104,
+                "currency": "USD"
+              }
+            }
+          ]
         }
       ],
       "counterparty_group": "Mixed",
-      "amount_usd": -119095,
+      "amount_usd": -126199,
       "positive_amount_usd": 0,
-      "negative_amount_usd": -119095,
+      "negative_amount_usd": -126199,
       "reported_names": [
+        "From/(To) United Nations Institute for Disarmament Research (DRA)",
         "UN Institute for Disarmament Research Geneva - UNIDIR"
       ],
       "destinations": [
@@ -116775,9 +116690,32 @@
                   }
                 }
               ]
+            },
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": -7104,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "DAA — Internal transfers",
+                  "rowLabel": "From/(To) United Nations Institute for Disarmament Research (DRA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.8.1 — Internal transfers",
+                  "pdfPage": 33,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -7104,
+                    "currency": "USD"
+                  }
+                }
+              ]
             }
           ],
-          "amount_usd": -119095,
+          "amount_usd": -126199,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
@@ -116791,6 +116729,21 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -119095,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "DAA — Internal transfers",
+              "rowLabel": "From/(To) United Nations Institute for Disarmament Research (DRA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.8.1 — Internal transfers",
+              "pdfPage": 33,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -7104,
                 "currency": "USD"
               }
             }
