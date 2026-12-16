@@ -95,7 +95,20 @@
     "basis": {
       "recosting": "estimate_before_recosting",
       "label": "Proposed, before recosting",
-      "rowsOnOtherBasisOnly": []
+      "rowsOnOtherBasisOnly": [],
+      "requirementsRows": {
+        "count": 49,
+        "measure": "requirements",
+        "control": {
+          "nodeId": "section-3",
+          "symbol": "A/78/6 (Introduction)",
+          "table": "Table 2",
+          "column": "2024 estimate (before recosting)",
+          "pdfPage": 13,
+          "amount": 851187100
+        },
+        "note": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Table 2, column \"2024 estimate (before recosting)\") prints $851,187,100 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget."
+      }
     },
     "prunedNodes": [
       {
@@ -6960,6 +6973,11 @@
           "outcome": "exact",
           "completeness": "complete"
         }
+      },
+      "basisNote": {
+        "text": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Table 2, column \"2024 estimate (before recosting)\") prints $851,187,100 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget.",
+        "symbol": "A/78/6 (Introduction)",
+        "pdfPage": 13
       }
     },
     {

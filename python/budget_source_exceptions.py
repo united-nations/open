@@ -261,6 +261,71 @@ def add_basis_notes(payload, metric):
         node['basisNote'] = {'text': text, 'symbol': symbol, 'pdfPage': page}
 
 
+# Proposed Sect. 3: the special political missions addenda print one
+# requirements column per mission, with no before/after recosting split. The
+# exporter uses it next to the edition basis of the other rows. The
+# Introduction prints the same total, so it counts the mission requirements on
+# the edition basis. (edition) -> (node id, amount, symbol, table, column, pdf page).
+SECTION3_PROPOSED_BASIS = {
+    # Edition 2020: the source set has no Introduction (A/74/6), so there is
+    # no printed control; the rows are labelled only.
+    2020: None,
+    2021: ('section-3', 769777700, 'A/75/6 (Introduction)', 'Schedule 2', '2021 estimate (after recosting)', 63),
+    2022: ('section-3', 793298400, 'A/76/6 (Introduction)', 'Table 2', '2022 estimate (before recosting)', 20),
+    2023: ('section-3', 835382200, 'A/77/6 (Introduction)', 'Table 2', '2023 estimate (before recosting)', 11),
+    2024: ('section-3', 851187100, 'A/78/6 (Introduction)', 'Table 2', '2024 estimate (before recosting)', 13),
+    2025: ('section-3', 843173800, 'A/79/6 (Introduction)', 'Table 2', '2025 estimate (before recosting)', 11),
+    2026: ('section-3', 778071600, 'A/80/6 (Introduction)', 'Table 2', '2026 estimate', 11),
+    2027: ('section-3~special-political-missions', 422671000, 'A/81/6 (Introduction)', 'Table 2', '2027 estimate', 12),
+}
+
+
+def label_section3_requirements_basis(payload, metric):
+    if metric != 'proposed':
+        return
+    edition = payload['meta']['edition']
+    rows = [
+        n['id'] for n in payload['nodes']
+        if any('equirement' in (source.get('columnHeader') or '')
+               for source in n.get('metricSources', {}).get('proposed', {}).get('regular_budget', []))
+    ]
+    if edition not in SECTION3_PROPOSED_BASIS:
+        if rows:
+            raise ValueError(f'Proposed {edition}: {len(rows)} requirements rows without a reviewed basis')
+        return
+    if not rows:
+        raise ValueError(f'Proposed {edition}: no requirements rows in Section 3')
+    if SECTION3_PROPOSED_BASIS[edition] is None:
+        payload['meta']['basis']['requirementsRows'] = {
+            'count': len(rows), 'measure': 'requirements', 'control': None,
+            'note': ('Special political missions: the Sect. 3 addenda print one requirements column per '
+                     'mission, with no before/after recosting split, and these rows use it. The source set '
+                     'has no Introduction for this edition, so no printed total confirms the basis.'),
+        }
+        return
+    node_id, amount, symbol, table, column, page = SECTION3_PROPOSED_BASIS[edition]
+    node = next(n for n in payload['nodes'] if n['id'] == node_id)
+    if node['values'].get('regular_budget') != amount:
+        raise ValueError(
+            f"Proposed {edition} {node_id}: {node['values'].get('regular_budget')} is not the "
+            f"Introduction amount {amount}"
+        )
+    text = (
+        'Special political missions: the Sect. 3 addenda print one requirements column per mission, '
+        'with no before/after recosting split, and these rows use it. The Introduction '
+        f'({table}, column "{column}") prints {_fmt(amount)} for this node, the amount shown: it '
+        'counts the mission requirements on the same basis as the rest of the budget.'
+    )
+    node['basisNote'] = {'text': text, 'symbol': symbol, 'pdfPage': page}
+    payload['meta']['basis']['requirementsRows'] = {
+        'count': len(rows),
+        'measure': 'requirements',
+        'control': {'nodeId': node_id, 'symbol': symbol, 'table': table, 'column': column,
+                    'pdfPage': page, 'amount': amount},
+        'note': text,
+    }
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
     add_basis_notes(payload, metric)
     disclose_section8_introduction_difference(payload, metric)
@@ -627,3 +692,4 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
     root = next(n for n in payload['nodes'] if n['parentId'] is None)
     payload['meta']['total'] = root['amount']
     payload['meta']['metrics'][metric]['total'] = root['amount']
+    label_section3_requirements_basis(payload, metric)

@@ -99,7 +99,20 @@
         "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0012|r5|regular_budget",
         "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0020|r5|regular_budget",
         "ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0032|r5|regular_budget"
-      ]
+      ],
+      "requirementsRows": {
+        "count": 42,
+        "measure": "requirements",
+        "control": {
+          "nodeId": "section-3",
+          "symbol": "A/75/6 (Introduction)",
+          "table": "Schedule 2",
+          "column": "2021 estimate (after recosting)",
+          "pdfPage": 63,
+          "amount": 769777700
+        },
+        "note": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Schedule 2, column \"2021 estimate (after recosting)\") prints $769,777,700 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget."
+      }
     },
     "prunedNodes": [
       {
@@ -5465,6 +5478,11 @@
           "outcome": "exact",
           "completeness": "complete"
         }
+      },
+      "basisNote": {
+        "text": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The Introduction (Schedule 2, column \"2021 estimate (after recosting)\") prints $769,777,700 for this node, the amount shown: it counts the mission requirements on the same basis as the rest of the budget.",
+        "symbol": "A/75/6 (Introduction)",
+        "pdfPage": 63
       }
     },
     {

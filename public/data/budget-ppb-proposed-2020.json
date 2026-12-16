@@ -62,7 +62,13 @@
     "basis": {
       "recosting": "estimate_after_recosting",
       "label": "Proposed, after recosting",
-      "rowsOnOtherBasisOnly": []
+      "rowsOnOtherBasisOnly": [],
+      "requirementsRows": {
+        "count": 5,
+        "measure": "requirements",
+        "control": null,
+        "note": "Special political missions: the Sect. 3 addenda print one requirements column per mission, with no before/after recosting split, and these rows use it. The source set has no Introduction for this edition, so no printed total confirms the basis."
+      }
     },
     "prunedNodes": [
       {

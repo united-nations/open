@@ -938,7 +938,25 @@ export interface BudgetMeta {
   /** PKO only: views of the same fiscal lens from earlier release cycles that this view replaces. */
   supersedes?: Array<{ cycle: number; total: number }>;
   /** PPB proposed only: the one recosting basis of the edition's proposed estimates. */
-  basis?: { recosting: string; label: string; rowsOnOtherBasisOnly: string[] };
+  basis?: {
+    recosting: string;
+    label: string;
+    rowsOnOtherBasisOnly: string[];
+    /** Rows (Sect. 3 special political missions) that use a requirements column without a recosting split. */
+    requirementsRows?: {
+      count: number;
+      measure: string;
+      control: {
+        nodeId: string;
+        symbol: string;
+        table: string;
+        column: string;
+        pdfPage: number;
+        amount: number;
+      } | null;
+      note: string;
+    };
+  };
   /** PPB approved/proposed only: expenditure-tree nodes with no value for this stage, left out of the file. */
   prunedNodes?: Array<{ id: string; parentId: string | null; label: string }>;
   verification?: Record<string, string>;
