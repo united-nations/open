@@ -138,6 +138,10 @@ import {
   TRUST_FUND_GROUP_COLORS,
 } from "@/lib/secretariatGroupings";
 import { useListOptions } from "@/hooks/useListOptions";
+import {
+  BUDGET_ROUNDING_TOLERANCE,
+  budgetBreakdownOutcome,
+} from "@/lib/budgetDisclosures";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -1052,6 +1056,10 @@ export function BudgetTreemap({
       )
         .map((source) => node.breakdowns?.[source])
         .filter((item) => item !== undefined);
+      const componentDifference = selectedBreakdowns.reduce(
+        (sum, item) => sum + (item.difference ?? 0),
+        0,
+      );
       const componentBreakdown =
         selectedBreakdowns.length > 0 &&
         selectedBreakdowns.length === Object.keys(values).length &&
@@ -1063,15 +1071,14 @@ export function BudgetTreemap({
                 (sum, item) => sum + (item.childAmount ?? 0),
                 0,
               ),
-              difference: selectedBreakdowns.reduce(
-                (sum, item) => sum + (item.difference ?? 0),
-                0,
+              difference: componentDifference,
+              // The exporter's rule (B-18): only a zero difference is exact.
+              outcome: budgetBreakdownOutcome(
+                componentDifference,
+                selectedBreakdowns.some(
+                  (item) => item.outcome === "printed_source_discrepancy",
+                ),
               ),
-              outcome: selectedBreakdowns.some(
-                (item) => item.outcome === "printed_source_discrepancy",
-              )
-                ? "printed_source_discrepancy"
-                : "exact",
               completeness: selectedBreakdowns.every(
                 (item) => item.completeness === "complete",
               )
@@ -1288,7 +1295,10 @@ export function BudgetTreemap({
 
     if (!isPko) {
       const root = filteredData.nodes.find((node) => node.parentId === null);
-      if (root && Math.abs(root.breakdown?.difference ?? 0) > 5000) {
+      if (
+        root &&
+        Math.abs(root.breakdown?.difference ?? 0) > BUDGET_ROUNDING_TOLERANCE
+      ) {
         const tile = tileOf(root, root.label);
         return {
           bands: [
@@ -1390,7 +1400,9 @@ export function BudgetTreemap({
         );
       for (const [index, part] of parts.entries()) {
         const groups: Group[] = [];
-        if (Math.abs(part.breakdown?.difference ?? 0) > 5000) {
+        if (
+          Math.abs(part.breakdown?.difference ?? 0) > BUDGET_ROUNDING_TOLERANCE
+        ) {
           const tile = tileOf(part, part.label);
           const code = part.code ?? "";
           built.push({
@@ -1866,7 +1878,7 @@ export function BudgetTreemap({
 
     const root = filteredData.nodes.find((node) => node.parentId === null);
     if (!root || root.amount <= 0) return [];
-    if (Math.abs(root.breakdown?.difference ?? 0) > 5000) {
+    if (Math.abs(root.breakdown?.difference ?? 0) > BUDGET_ROUNDING_TOLERANCE) {
       const color = BAND_PALETTE[0].bg;
       return [
         {
@@ -2404,7 +2416,7 @@ export function BudgetTreemap({
   const withheldBreakdowns = filteredData.nodes.filter(
     (node) =>
       ["whole", "part", "section"].includes(node.tier) &&
-      Math.abs(node.breakdown?.difference ?? 0) > 5000,
+      Math.abs(node.breakdown?.difference ?? 0) > BUDGET_ROUNDING_TOLERANCE,
   ).length;
   const publishedRoot = data.nodes.find((node) => node.parentId === null);
   const headlineSources = headlineFundingSource
@@ -2986,7 +2998,7 @@ export function BudgetTreemap({
                                   )}
                                   {Math.abs(
                                     tile.node.breakdown?.difference ?? 0,
-                                  ) > 5000 && (
+                                  ) > BUDGET_ROUNDING_TOLERANCE && (
                                     <TriangleAlert
                                       className="h-3 w-3 shrink-0 text-amber-200"
                                       aria-label="See the individual amounts in the source"
