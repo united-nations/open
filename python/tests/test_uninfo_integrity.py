@@ -71,6 +71,31 @@ class UninfoIntegrityTests(unittest.TestCase):
         actual = {item['id']: parent for item, parent in walk(exporter.build_framework_tree(data, control(20)))}
         self.assertEqual(actual, {1: None, 2: None, 3: 1, 4: 2, 5: 3, 6: 4})
 
+    def test_framework_children_are_in_natural_code_order(self):
+        # Review U1: "2.10" after "2.9" and "33" before "300", not text order.
+        codes = ['2.10', '2.9', '2.1', '300', '33', '10.4', '7.4']
+        data = {'sp': [node(1, spent=7)],
+                'oc': [node(10 + i, code=code, parent=1, spent=1) for i, code in enumerate(codes)]}
+        tree = exporter.build_framework_tree(data, control(7))
+        self.assertEqual([item['code'] for item in tree[0]['children']],
+                         ['2.1', '2.9', '2.10', '7.4', '10.4', '33', '300'])
+
+    def test_published_framework_codes_are_in_natural_order(self):
+        for path in sorted((ROOT / 'public/data/uninfo-countries').glob('*.json')):
+            for item, _ in walk(json.loads(path.read_text()).get('framework') or []):
+                children = item.get('children', [])
+                with self.subTest(country=path.stem, parent=item['id']):
+                    self.assertEqual(children, sorted(children, key=exporter.code_order))
+
+    def test_shared_workspace_members_use_site_names(self):
+        # Review U3: the site's UN names, as in each file's "name".
+        index = public('uninfo-countries-index.json')
+        names = {entry['name'] for entry in index.values()}
+        for iso, entry in index.items():
+            with self.subTest(country=iso):
+                self.assertTrue(set(entry['workspace_countries']) <= names)
+        self.assertIn('British Virgin Islands', index['VGB']['workspace_countries'])
+
     def test_versions_that_repeat_the_amount_count_once_and_keep_latest_metadata(self):
         old = node(2, parent=1, endDate='2024-12-31')
         latest = {**old, 'name': 'Updated description', 'endDate': '2026-12-31'}

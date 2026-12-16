@@ -318,9 +318,8 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
 
               {!uninfoData ? (
                 <p className="text-xs text-gray-500 italic">
-                  No Cooperation Framework data available. Frameworks are
-                  agreements between the UN and programme countries — developed
-                  countries and some others are not included.
+                  UNINFO has no 2024 Cooperation Framework financial data for
+                  this country.
                 </p>
               ) : (
                 <>

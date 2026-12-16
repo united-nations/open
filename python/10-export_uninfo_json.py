@@ -1,5 +1,6 @@
 """Export UNINFO Cooperation Framework data to JSON for frontend."""
 import json
+import re
 from pathlib import Path
 from collections import defaultdict
 import country_converter as coco
@@ -166,6 +167,18 @@ def build_projects(agencies: list[dict], control: dict[str, float]) -> list[dict
     projects.sort(key=lambda x: -x["required"])
     return projects
 
+def code_order(item: dict) -> tuple:
+    """Natural order of a framework code: "2.2" before "2.10", "33" before "300".
+
+    Digit runs compare as numbers, other runs as text; the full code and the
+    source ID break ties, so the order is deterministic.
+    """
+    code = str(item.get("code") or "")
+    parts = tuple((0, int(run), "") if run.isdigit() else (1, 0, run.lower())
+                  for run in re.findall(r"\d+|\D+", code))
+    return parts, code, str(item["id"])
+
+
 def build_framework_tree(fw: dict, control: dict[str, float]) -> list[dict] | None:
     """Build nested framework tree from SP/OC/OU data.
 
@@ -221,16 +234,24 @@ def build_framework_tree(fw: dict, control: dict[str, float]) -> list[dict] | No
     
     # Build tree: SP -> OC -> OU
     tree = []
-    for sp in sorted(sps, key=lambda x: x.get("code", "")):
+    for sp in sorted(sps, key=code_order):
         sp_ocs = ocs_by_parent.get(sp["id"], [])
         oc_items = []
-        for oc in sorted(sp_ocs, key=lambda x: x.get("code", "")):
+        for oc in sorted(sp_ocs, key=code_order):
             oc_ous = ous_by_parent.get(oc["id"], [])
-            ou_items = [fmt_item(ou) for ou in sorted(oc_ous, key=lambda x: x.get("code", ""))]
+            ou_items = [fmt_item(ou) for ou in sorted(oc_ous, key=code_order)]
             oc_items.append(fmt_item(oc, ou_items if ou_items else None))
         tree.append(fmt_item(sp, oc_items if oc_items else None))
     
     return tree if tree else None
+
+def site_name(country: str) -> str:
+    """The site-wide UN name of a UNINFO country name."""
+    iso3 = get_iso3(country)
+    if not iso3:
+        raise ValueError(f"UNINFO {country}: no ISO3 code")
+    return UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country))
+
 
 def export_per_country(data: dict) -> dict:
     """Export per-country files with SDG breakdown, projects, and framework.
@@ -289,7 +310,8 @@ def export_per_country(data: dict) -> dict:
             "period_status": "year_filtered",
             "retrievedAt": provenance["retrievedAt"],
             "geographic_scope": "workspace" if len(members) > 1 else "country",
-            "workspace_countries": sorted(members),
+            # Site-wide UN names, as in "name" (the UNINFO spellings are in workspaces.json).
+            "workspace_countries": sorted(site_name(member) for member in members),
             "projects_year": year,
             "framework_year": year,
         }

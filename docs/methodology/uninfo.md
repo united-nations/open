@@ -26,8 +26,12 @@ territories. A country listed by more than one workspace with 2024 data is
 assigned to the workspace for that country alone (Seychelles). Countries in a
 shared workspace (the Pacific, the Caribbean, and Malaysia with Brunei
 Darussalam and Singapore) carry the workspace totals, labelled as shared; these
-are not allocations to each country. Djibouti, Jordan, Myanmar and Syria have
-no row in the 2024 controls and are not in the 2024 view.
+are not allocations to each country. Djibouti, Jordan, Kuwait, Myanmar,
+Nicaragua, the Syrian Arab Republic, the United Arab Emirates and the Democratic
+People's Republic of Korea have a UNINFO workspace but no row in the 2024
+controls (checked 16 December 2026), so they are not in the 2024 view. Their
+country panels say that UNINFO has no 2024 data for them, as for every country
+without a 2024 row.
 
 ## SDG groups and overall resources
 
