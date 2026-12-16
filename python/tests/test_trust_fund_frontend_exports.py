@@ -27,6 +27,7 @@ from trust_fund_frontend_exports import (  # noqa: E402
     name_key,
     DAMAGED_TITLE,
     REVIEWED_FUND_TITLES,
+    printed_fund_title,
 )
 
 
@@ -367,6 +368,15 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         self.assertIn("827 (1993)", REVIEWED_FUND_TITLES["IOA"])
         self.assertTrue(DAMAGED_TITLE.search("Established by Security Council Resolution UOT (NVVP)"))
         self.assertFalse(any(DAMAGED_TITLE.search(t) for t in REVIEWED_FUND_TITLES.values()))
+        # The decoded damaged font gives the reviewed titles.
+        self.assertEqual(printed_fund_title("Host Country Agreements - rken (Volume 1)"), REVIEWED_FUND_TITLES["HCB"])
+        self.assertEqual(printed_fund_title(
+            "Voluntary Trust Fund to Support the Activities of the International Tribunal Established by "
+            "Security Council Resolution UOT (NVVP)"), REVIEWED_FUND_TITLES["IOA"])
+        self.assertEqual(printed_fund_title(
+            "Trust Fund to Support the Iraq Investigative Team pursuant to rkp`o OPTV (OMNT)"), REVIEWED_FUND_TITLES["IIT"])
+        with self.assertRaises(ValueError):
+            printed_fund_title("Trust Fund for rkp`o OXYZ`")
 
     def test_published_contributors_have_no_fund_rows_fragments_or_variants(self) -> None:
         import json
@@ -410,17 +420,41 @@ class TrustFundFrontendExportTests(unittest.TestCase):
             self.assertIn(name_key(merged), every_year)
 
 
-    def test_published_fund_labels_are_current(self) -> None:
-        """A stale export kept damaged-font titles (2025 HCB printed "rken")."""
+    def test_partial_position_lines_show_the_sum_of_the_funds_that_print_them(self) -> None:
+        """Decision C7 (T5): "N of M funds" with their sum, never a blank."""
         import json
         root = Path(__file__).resolve().parents[2] / "public/data"
+        partial = 0
         for year in range(2017, 2026):
             payload = json.loads((root / f"budget-trust-funds-{year}.json").read_text())
             for node in payload["nodes"]:
+                position = node.get("financialPosition")
+                for metric in (position or {}).get("metrics", []):
+                    if metric["amount"] is None and metric["fundsCovered"]:
+                        partial += 1
+                        self.assertLess(metric["fundsCovered"], position["fundCount"], (year, node["id"]))
+                        self.assertIsInstance(metric.get("partialAmount"), int, (year, node["id"], metric["key"]))
+                    else:
+                        self.assertNotIn("partialAmount", metric, (year, node["id"], metric["key"]))
+        self.assertGreater(partial, 0)
+
+    def test_published_fund_labels_are_current(self) -> None:
+        """A stale export kept damaged-font titles (2025 HCB printed "rken").
+        Decision C7: each year shows the title printed in that year."""
+        import json
+        root = Path(__file__).resolve().parents[2]
+        fund_years = pd.read_csv(root / "data/trust-fund-schedules/stage2/fund-years.csv")
+        printed = {(int(r.calendar_year), r.fund_code): printed_fund_title(r.fund_name) for r in fund_years.itertuples()}
+        renamed = 0
+        for year in range(2017, 2026):
+            payload = json.loads((root / f"public/data/budget-trust-funds-{year}.json").read_text())
+            for node in payload["nodes"]:
                 code = node["id"].rsplit(":fund:", 1)[-1] if ":fund:" in node["id"] else None
                 self.assertFalse(DAMAGED_TITLE.search(node.get("label") or ""), (year, node["id"]))
-                if code in REVIEWED_FUND_TITLES:
-                    self.assertEqual(node["label"], REVIEWED_FUND_TITLES[code], (year, node["id"]))
+                if (year, code) in printed:
+                    self.assertEqual(node["label"], printed[(year, code)], (year, node["id"]))
+                    renamed += node["label"] != printed[(2025, code)] if (2025, code) in printed else 0
+        self.assertGreater(renamed, 0)
 
 
 if __name__ == "__main__":

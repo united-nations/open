@@ -117,7 +117,10 @@ then rerun the frontend export. The sidebar renders the stored links within
 the source wording.
 These citations remain separate from the financial statement evidence and are
 shown in the sidebar's existing Source references section. The sidebar displays
-the full fund name as its title and its code as the subtitle.
+the full fund name as its title and its code as the subtitle. Each year shows
+the fund name printed in that year's schedule; damaged-font runs in extracted
+titles are decoded (`printed_fund_title`). Search finds a fund by its latest
+name and by its earlier printed names.
 
 ## Validation policy
 
@@ -227,8 +230,10 @@ the quality profile.
 
 ARWO supplies attribution evidence only. Its separately reported Peacebuilding,
 Haiti and COVID-19 groupings are labelled fund accounts rather than departments.
-Expenses and available balance categories come directly from Schedule 8.1;
-incomplete aggregated balance categories remain unavailable. Matrix expenses
+Expenses and available balance categories come directly from Schedule 8.1.
+Where only some funds of a group print a balance category, the sidebar shows
+the sum of those funds as a partial sum ("N of M funds"), never as the group
+total. Matrix expenses
 include grants and transfers and are not an elimination-adjusted addition to
 Secretariat or system totals. These accounts already appear in the ARWO-based
 Overview; this export changes only the Trust Funds view. Differences between

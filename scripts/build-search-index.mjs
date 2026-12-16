@@ -305,10 +305,20 @@ export async function buildSearchIndex() {
       }),
     ),
   );
+  // Each year shows the fund title printed in that year (decision C7); the
+  // record takes the latest title and finds the fund by the earlier ones.
+  const trustFundTitles = new Map();
   const trustFundNodes = across(
     "budgetTrustFunds",
     "budget-trust-funds",
-    (data) => data.nodes.map((node) => [node.id, { node }]),
+    (data) =>
+      data.nodes.map((node) => {
+        trustFundTitles.set(
+          node.id,
+          (trustFundTitles.get(node.id) ?? new Set()).add(node.label),
+        );
+        return [node.id, { node }];
+      }),
   );
   /** The node of each entity acronym (latest year) in a budget. */
   const entityNodes = (nodes, isUnit) => {
@@ -804,10 +814,14 @@ export async function buildSearchIndex() {
     const { node } = info;
     if (node.tier === "detail") {
       const entity = id.match(/^trust-fund-entity:([^:]+):fund:/)?.[1];
+      const earlier = [...trustFundTitles.get(id)].filter(
+        (title) => title !== node.label,
+      );
       const record = add({
         id: `tf:${id}`,
         type: "trustFund",
         label: node.label,
+        aliases: earlier.length ? earlier : undefined,
         code: node.code ?? undefined,
         context: entity ? `Trust fund · ${entity}` : "Trust fund",
         targets: [target("trustFund", id, years)],

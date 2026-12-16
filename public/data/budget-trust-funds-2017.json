@@ -1576,7 +1576,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "HBP",
-      "label": "Trust Fund for Support of the Activities of the Chief Executives Board for Coordination (CEB) Secretariat, Geneva",
+      "label": "Trust Fund for the Implementation of HLCM Plan of Action for the Harmonization of Business Practices in the United Nations system",
       "note": null,
       "amount": 643837,
       "basis": "directly_printed",
@@ -5605,7 +5605,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "WKA",
-      "label": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
+      "label": "Trust Fund to Support the work of the High-level Political Forum on Sustainable Development",
       "note": null,
       "amount": 1476648,
       "basis": "directly_printed",
@@ -8772,7 +8772,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "OTB",
-      "label": "Trust Fund to Support the Launch and Operationalization of the Technology Bank for LDCs",
+      "label": "Trust Fund to Support the launch and operationalization of the Technology Bank for LDCs",
       "note": null,
       "amount": 23384,
       "basis": "directly_printed",
@@ -12479,7 +12479,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "SNA",
-      "label": "Trust Fund to Promote Information to United Nations Staff about the Work of the Organization (formerly Secretariat News Trust Fund)",
+      "label": "Trust Fund to promote information to United Nations staff about the work of the Organization (formerly Secretariat News Trust Fund)",
       "note": null,
       "amount": 10680,
       "basis": "directly_printed",
@@ -14427,7 +14427,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CPK",
-      "label": "Trust Fund in Support Peacekeeping Activities",
+      "label": "Trust Fund for Peacekeeping Support Activities",
       "note": null,
       "amount": 206235,
       "basis": "directly_printed",
@@ -21136,7 +21136,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "LAC",
-      "label": "ECLAC - Miscellaneous Project Accounts",
+      "label": "ECLAC - Miscellaneous project accounts",
       "note": null,
       "amount": 133423,
       "basis": "directly_printed",
@@ -29914,7 +29914,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CAF",
-      "label": "Trust Fund in Support of Peacebuilding Efforts in the Central African Republic",
+      "label": "Trust Fund in Support of Peace and Security in the Central African Republic",
       "note": null,
       "amount": 386653,
       "basis": "directly_printed",
@@ -32232,7 +32232,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 55244935
           },
           {
             "key": "investments",
@@ -32330,7 +32331,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 643080834
           },
           {
             "key": "contributionsReceivable",
@@ -32541,7 +32543,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 24160508
           },
           {
             "key": "totalAssets",
@@ -32594,7 +32597,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 1300432569
           },
           {
             "key": "totalLiabilities",
@@ -32647,7 +32651,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 128473565
           },
           {
             "key": "netAssets",
@@ -32738,7 +32743,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 134615386
           }
         ],
         "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
@@ -33409,7 +33415,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CLR",
-      "label": "Trust Fund Central Emergency Response Fund Loan Component",
+      "label": "Trust Fund Central Emergency Response Fund Loan component",
       "note": null,
       "amount": 0,
       "basis": "directly_printed",
@@ -35964,7 +35970,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "DJA",
-      "label": "Trust Fund for the Establishment of a Joint Investigative Mechanism (JIM) Pursuant to UNSCR 2235 (2015)",
+      "label": "Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015)",
       "note": null,
       "amount": 1872985,
       "basis": "directly_printed",
@@ -36597,7 +36603,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "DGT",
-      "label": "Sub-account for Supporting the Implementation of the Arms Trade Treaty and Programme of Action",
+      "label": "Sub-account for supporting the implementation of the Arms Trade Treaty and Programme of Action",
       "note": null,
       "amount": 1694079,
       "basis": "directly_printed",
@@ -44085,7 +44091,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CLA",
-      "label": "Trust Fund for Legal Affairs and Related Issues",
+      "label": "Trust Fund for Legal Affairs and related issues",
       "note": null,
       "amount": 224005,
       "basis": "directly_printed",
@@ -45356,7 +45362,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "SBA",
-      "label": "Trust Fund in Support of United Nations Programme on Peaceful Uses of Outer Space",
+      "label": "Trust Fund in Support of the Programme on the Preaceful Uses of Outer Space",
       "note": null,
       "amount": 922562,
       "basis": "directly_printed",
@@ -47114,7 +47120,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "GLA",
-      "label": "Trust Fund in Support of the Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
+      "label": "Trust Fund in support of the Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
       "note": null,
       "amount": 480078,
       "basis": "directly_printed",
@@ -52604,7 +52610,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "ANC",
-      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
+      "label": "Trust Fund for the Promotion of Social and Economic Development in Afghanistan",
       "note": null,
       "amount": 416121,
       "basis": "directly_printed",
@@ -53190,7 +53196,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CIB",
-      "label": "Trust Fund in Support of the Construction and Renovation of the United Nations Compound in Baghdad",
+      "label": "Trust Fund in support of the construction and renovation of the United Nations compound in Baghdad",
       "note": null,
       "amount": 5672102,
       "basis": "directly_printed",
@@ -55881,7 +55887,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "OUN",
-      "label": "Technical Cooperation Trust Fund for One UN Projects Implemented by UNCTAD",
+      "label": "Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD",
       "note": null,
       "amount": 382517,
       "basis": "directly_printed",
@@ -60768,7 +60774,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "EER",
-      "label": "Trust Fund in Support of the UN Coordinated Response to the Ebola Crisis",
+      "label": "Trust Fund in support of the UN Coordinated Response to the Ebola Crisis",
       "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
       "amount": -246,
       "basis": "directly_printed",
@@ -64684,7 +64690,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "UDF",
-      "label": "United Nations Democracy Trust Fund",
+      "label": "UN Democracy Trust Fund",
       "note": null,
       "amount": 11054996,
       "basis": "directly_printed",

@@ -35323,7 +35323,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 179123576
           },
           {
             "key": "investments",
@@ -35421,7 +35422,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 1458287300
           },
           {
             "key": "contributionsReceivable",
@@ -35632,7 +35634,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 59801244
           },
           {
             "key": "totalAssets",
@@ -35685,7 +35688,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 2328299058
           },
           {
             "key": "totalLiabilities",
@@ -35738,7 +35742,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 67522281
           },
           {
             "key": "netAssets",
@@ -35829,7 +35834,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 2065931
           },
           {
             "key": "accountsPayable",
@@ -35852,7 +35858,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 560097
           },
           {
             "key": "otherLiabilities",
@@ -35875,7 +35882,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 0
           }
         ],
         "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
@@ -41345,7 +41353,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 724264
           },
           {
             "key": "investments",
@@ -41413,7 +41422,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 5906122
           },
           {
             "key": "contributionsReceivable",
@@ -41564,7 +41574,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 0
           },
           {
             "key": "totalAssets",
@@ -41602,7 +41613,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 6657588
           },
           {
             "key": "totalLiabilities",
@@ -41640,7 +41652,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 879793
           },
           {
             "key": "netAssets",
@@ -41716,7 +41729,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 3087728
           },
           {
             "key": "accountsPayable",
@@ -41739,7 +41753,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 849295
           },
           {
             "key": "otherLiabilities",
@@ -41762,7 +41777,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 0
           }
         ],
         "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
@@ -56956,7 +56972,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 12507444
           },
           {
             "key": "investments",
@@ -57114,7 +57131,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 101985060
           },
           {
             "key": "contributionsReceivable",
@@ -57445,7 +57463,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 25875
           },
           {
             "key": "totalAssets",
@@ -57528,7 +57547,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 116042208
           },
           {
             "key": "totalLiabilities",
@@ -57611,7 +57631,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 4074709
           },
           {
             "key": "netAssets",
@@ -57732,7 +57753,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 753276
           },
           {
             "key": "accountsPayable",
@@ -57755,7 +57777,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 0
           },
           {
             "key": "otherLiabilities",
@@ -57778,7 +57801,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 36848566
           }
         ],
         "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
@@ -67530,7 +67554,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "IIT",
-      "label": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
+      "label": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
       "note": null,
       "amount": 68250,
       "basis": "directly_printed",
@@ -71516,7 +71540,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "OAU",
-      "label": "Trust Fund to Support the UNOAU Pursuant to Security Councils 2230 (2016), 2378 (2017) and 2457 (2019)",
+      "label": "Trust Fund to Support the UNOAU Pursuant to Security Councils 2230 (2016) 2378 (2017) and 2457 (2019)",
       "note": null,
       "amount": 875121,
       "basis": "directly_printed",

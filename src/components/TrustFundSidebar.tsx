@@ -96,13 +96,16 @@ type PositionMetric = NonNullable<
   BudgetNode["financialPosition"]
 >["metrics"][number];
 
-function PositionValue({ metric }: { metric: PositionMetric }) {
-  if (metric.amount === null)
-    return (
-      <span title={`${metric.fundsCovered} funds have source data`}>
-        Not available
-      </span>
-    );
+function PositionValue({
+  metric,
+  fundCount,
+}: {
+  metric: PositionMetric;
+  fundCount: number;
+}) {
+  const amount = metric.amount ?? metric.partialAmount;
+  if (amount === undefined || amount === null)
+    return <span>Not available</span>;
   return (
     <Tooltip
       interactive
@@ -117,12 +120,19 @@ function PositionValue({ metric }: { metric: PositionMetric }) {
           ))}
           <SourceCalculation
             references={metric.supportingSources}
-            amount={metric.amount}
+            amount={amount}
           />
         </div>
       }
     >
-      <InfoHint>{formatBudget(metric.amount)}</InfoHint>
+      <InfoHint>
+        {formatBudget(amount)}
+        {metric.amount === null && (
+          <span className="ml-1 text-gray-500">
+            ({metric.fundsCovered} of {fundCount} funds)
+          </span>
+        )}
+      </InfoHint>
     </Tooltip>
   );
 }
@@ -159,7 +169,7 @@ function FundPosition({
         <div key={metric.key} className="flex justify-between gap-4">
           <dt>{metric.label}</dt>
           <dd className="shrink-0 tabular-nums">
-            <PositionValue metric={metric} />
+            <PositionValue metric={metric} fundCount={position.fundCount} />
           </dd>
         </div>
       ))}
@@ -199,7 +209,7 @@ function FundPosition({
             )}
           </dt>
           <dd className="shrink-0 tabular-nums">
-            <PositionValue metric={metric} />
+            <PositionValue metric={metric} fundCount={position.fundCount} />
           </dd>
         </dl>
         {expanded.has(key) && detailRows(components, `${positionId}-${key}`)}

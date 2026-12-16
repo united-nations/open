@@ -836,6 +836,8 @@ export interface BudgetNode {
       label: string;
       amount: number | null;
       fundsCovered: number;
+      /** Sum of the funds that print the line, where only some do. */
+      partialAmount?: number;
       components?: Array<{ label: string; amount: number }>;
       supportingSources: BudgetNodeSource[];
     }>;

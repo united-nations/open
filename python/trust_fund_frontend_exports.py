@@ -53,7 +53,24 @@ REVIEWED_FUND_TITLES = {
 }
 # Glyph runs that a damaged PDF font produces in extracted titles. A fund title
 # that contains one needs a REVIEWED_FUND_TITLES entry (checked on export).
-DAMAGED_TITLE = re.compile(r"\b(?:rken|rkp`o|UOT|NVVP|OOPR|OMNR)\b|`")
+DAMAGED_TITLE = re.compile(r"\b(?:rken|rkp`o|UOT|NVVP|OOPR|OMNR)\b|[`^]")
+# Decision C7: each year shows the fund title printed in that year. In the
+# damaged font every character is 29 code points above the printed one
+# ("rkp`o OPTV (OMNT)" is "UNSCR 2379 (2017)"). These runs are the reviewed
+# ones (the REVIEWED_FUND_TITLES pages); an unknown run fails the export.
+DAMAGED_FONT_RUNS = ("rkp`o", "rkl^r", "rken", "gfj", "OOPR", "OMNR", "OPTV", "OMNT",
+                     "OOPM", "OMNS", "OPTU", "OQRT", "OMNV", "UOT", "NVVP")
+
+
+def printed_fund_title(title: str) -> str:
+    """The title as printed in that year's schedule, with damaged-font runs decoded."""
+    text = compact(title)
+    for run in DAMAGED_FONT_RUNS:
+        printed = "".join(chr(ord(char) - 29) for char in run)
+        text = re.sub(rf"(?<![\w`^]){re.escape(run)}(?![\w`^])", printed, text)
+    if DAMAGED_TITLE.search(text):
+        raise ValueError(f"Damaged-font fund title needs a reviewed run: {title}")
+    return text
 REVIEWED_SOURCE_ROW_LABELS = json.loads(
     (Path(__file__).resolve().parents[1] / "data/trust-fund-reviewed-row-labels.json")
     .read_text(encoding="utf-8")
@@ -394,18 +411,26 @@ def financial_position(year: int, facts: pd.DataFrame, codes: list[str], source:
         expected_rows = 2 if key in {"investments", "contributionsReceivable"} else 1
         per_fund = rows.groupby("fund_code").size()
         covered = int(per_fund.ge(expected_rows).sum())
-        references = row_references(rows, source, year, position_label=label)
+        complete = bool(codes) and covered == len(codes)
+        # Decision C7 (T5): where only some funds print the line, the sum of
+        # those funds is shown as a partial sum ("N of M funds").
+        partial_rows = rows.loc[rows["fund_code"].isin(per_fund[per_fund.ge(expected_rows)].index)]
+        references = row_references(rows if complete or not covered else partial_rows,
+                                    source, year, position_label=label)
         components = []
         if key in {"investments", "contributionsReceivable", "otherReceivables"} and "section" in rows:
             for section, component_label in [("Current assets", "Current"), ("Non-current assets", "Non-current")]:
                 component_rows = rows.loc[rows["section"].str.endswith(section)]
                 if component_rows["fund_code"].nunique() == len(codes):
                     components.append({"label": component_label, "amount": int(component_rows["amount_usd"].sum())})
-        metrics.append({
+        metric = {
             "key": key, "label": label,
-            "amount": int(rows["amount_usd"].sum()) if covered == len(codes) and codes else None,
+            "amount": int(rows["amount_usd"].sum()) if complete else None,
             "fundsCovered": int(covered), "supportingSources": references, "components": components,
-        })
+        }
+        if not complete and covered:
+            metric["partialAmount"] = int(partial_rows["amount_usd"].sum())
+        metrics.append(metric)
     return {"asOf": f"{year}-12-31", "fundCount": len(codes), "metrics": metrics}
 
 
@@ -445,6 +470,10 @@ def build_entity_export(
         joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"].map(funds.set_index("fund_code")["fund_name"]))
     joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"])
     joined["fund_name"] = joined["fund_code"].map(REVIEWED_FUND_TITLES).fillna(joined["fund_name"])
+    # Decision C7: the title printed in this year's schedule, where there is one.
+    printed = {code: printed_fund_title(group["fund_name"]) for code, group in (schedule_groups or {}).items()
+               if isinstance(group.get("fund_name"), str)}
+    joined["fund_name"] = joined["fund_code"].map(printed).fillna(joined["fund_name"])
     damaged = joined.loc[joined["fund_name"].str.contains(DAMAGED_TITLE), "fund_code"]
     if not damaged.empty:
         raise ValueError(f"{year}: damaged-font fund titles need a reviewed title: {sorted(damaged)}")
@@ -799,6 +828,7 @@ def build_contributor_export(
     crosswalk: pd.DataFrame,
     source: dict[str, Any],
     entity_names: dict[str, str],
+    printed_titles: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     rows, reconciliation = selected_funding_rows(year, flows, statements)
     rows = reviewed_contributor_labels(rows, year)
@@ -872,7 +902,7 @@ def build_contributor_export(
             destinations.append(
                 {
                     "fund_code": fund_code,
-                    "fund_name": fund_lookup[fund_code],
+                    "fund_name": (printed_titles or {}).get(fund_code, fund_lookup[fund_code]),
                     "entity_code": mapping["audited_entity_code"] if approved else UNMAPPED_CODE,
                     "entity_name": (
                         entity_name(mapping, entity_names) if approved else UNMAPPED_NAME
@@ -1040,7 +1070,8 @@ def export_all(
         mptf_heading = schedule_groups.loc[schedule_groups.calendar_year.eq(year) & schedule_groups.schedule_group_code.eq("8")].iloc[0].to_dict()
         spending = extend_mptf(spending, year, mptf_facts, source, mptf_heading, entity_names, mptf_scope, mptf_crosswalk)
         contributors = build_contributor_export(
-            year, flows, facts, funds, crosswalk, source, entity_names
+            year, flows, facts, funds, crosswalk, source, entity_names,
+            {code: printed_fund_title(name) for code, name in zip(annual_funds.fund_code, annual_funds.fund_name)},
         )
         extend_contributors(contributors, mptf_facts, source, spending, mptf_controls)
         if xb_stage2 is not None:

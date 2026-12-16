@@ -1576,7 +1576,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "HBP",
-      "label": "Trust Fund for Support of the Activities of the Chief Executives Board for Coordination (CEB) Secretariat, Geneva",
+      "label": "Trust Fund for the Implementation of HLCM Plan of Action for the Harmonization of Business Practices in the United Nations system",
       "note": null,
       "amount": 175871,
       "basis": "directly_printed",
@@ -2162,7 +2162,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CNM",
-      "label": "Trust Fund in Support of the Cameroon-Nigeria Border Demarcation and Other Activities Related to Preventive Diplomacy and Peacemaking",
+      "label": "Trust Fund in Support of the Cameroon-Nigeria Border Demarcation",
       "note": null,
       "amount": 746925,
       "basis": "directly_printed",
@@ -14465,7 +14465,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "SNA",
-      "label": "Trust Fund to Promote Information to United Nations Staff about the Work of the Organization (formerly Secretariat News Trust Fund)",
+      "label": "Trust Fund to promote information to United Nations staff about the work of the Organization (formerly Secretariat News Trust Fund)",
       "note": null,
       "amount": 1645,
       "basis": "directly_printed",
@@ -16686,7 +16686,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CPK",
-      "label": "Trust Fund in Support Peacekeeping Activities",
+      "label": "Trust Fund for Peacekeeping Support Activities",
       "note": null,
       "amount": -1090,
       "basis": "directly_printed",
@@ -20057,7 +20057,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "IDP",
-      "label": "African Institute for Economic Development and Planning (IDEP)",
+      "label": "African Institute for Economic Development and Planning",
       "note": null,
       "amount": 1661042,
       "basis": "directly_printed",
@@ -33149,7 +33149,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CAF",
-      "label": "Trust Fund in Support of Peacebuilding Efforts in the Central African Republic",
+      "label": "Trust Fund in Support of Peace and Security in the Central African Republic",
       "note": null,
       "amount": 593360,
       "basis": "directly_printed",
@@ -35467,7 +35467,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 126481513
           },
           {
             "key": "investments",
@@ -35565,7 +35566,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 1029034996
           },
           {
             "key": "contributionsReceivable",
@@ -35776,7 +35778,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 34021777
           },
           {
             "key": "totalAssets",
@@ -35829,7 +35832,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 1995654413
           },
           {
             "key": "totalLiabilities",
@@ -35882,7 +35886,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 100090573
           },
           {
             "key": "netAssets",
@@ -35973,7 +35978,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 135993503
           },
           {
             "key": "accountsPayable",
@@ -35996,7 +36002,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 17261951
           },
           {
             "key": "otherLiabilities",
@@ -36019,7 +36026,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 0
           }
         ],
         "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
@@ -40509,7 +40517,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "DWA",
-      "label": "Trust Fund for the United Nations Disarmament Information Programme",
+      "label": "Trust Fund for the United Nations Disarmament Info Programme",
       "note": null,
       "amount": 36139,
       "basis": "directly_printed",
@@ -40822,7 +40830,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "PIA",
-      "label": "Trust Fund for Public Awareness on Disarmament Affairs",
+      "label": "Trust fund for Public Awareness on Disarmament Affair",
       "note": null,
       "amount": 30680,
       "basis": "directly_printed",
@@ -41135,7 +41143,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "DJA",
-      "label": "Trust Fund for the Establishment of a Joint Investigative Mechanism (JIM) Pursuant to UNSCR 2235 (2015)",
+      "label": "Trust Fund for the Establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015)",
       "note": null,
       "amount": 59,
       "basis": "directly_printed",
@@ -45414,7 +45422,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "VTA",
-      "label": "Voluntary Technical Assistance Trust Fund to Support the Paticipation of Least Developed Countries & Small Island Developing States in the work of the Human Rights Council",
+      "label": "Voluntary Technical Assistance Trust Fund to Support the Paticipation of Least Developed Countries and Small Island Developing States in the work of the Human Rights Council",
       "note": null,
       "amount": 231087,
       "basis": "directly_printed",
@@ -58036,7 +58044,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "KRT",
-      "label": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
+      "label": "UNAKRT - UN Assistance for the Khmer Rouge Trials",
       "note": null,
       "amount": 10795180,
       "basis": "directly_printed",
@@ -58622,7 +58630,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "ANC",
-      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
+      "label": "Trust Fund for the Promotion of Social and Economic Development in Afghanistan",
       "note": null,
       "amount": 103,
       "basis": "directly_printed",
@@ -65839,7 +65847,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "IIT",
-      "label": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
+      "label": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
       "note": null,
       "amount": 4785766,
       "basis": "directly_printed",
