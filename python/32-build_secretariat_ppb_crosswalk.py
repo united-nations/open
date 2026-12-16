@@ -70,6 +70,8 @@ MANUAL_UNITS: dict[str, tuple[str, tuple[int, ...] | None]] = {
 SHARED_UNITS: dict[str, str] = {
     "OCHA": "section-27~section-wide-allocations",
     "UNDRR": "section-27~section-wide-allocations",
+    # Section 11 has one section-wide unit for OSAA, ECA and DGC subprogrammes.
+    "OSAA": "section-11~section-wide-allocations",
 }
 
 # Reviewed: the proposed programme budget has no budget unit for these entities.
@@ -166,6 +168,11 @@ def build_year(year: int, used_no_unit: set[str] | None = None) -> dict:
             if unit is None:
                 problems.append(f"{code}: MANUAL_UNITS target {manual[0]!r} does not resolve")
                 continue
+        if unit is None and SHARED_UNITS.get(code) in units:
+            # A reviewed shared unit wins over an acronym match on the same unit.
+            shared = SHARED_UNITS[code]
+            entities[code] = {"match": "shared", "unit": shared, "section": section_of(shared)}
+            continue
         if unit is None:
             unit = resolve(code)
             basis = "acronym"

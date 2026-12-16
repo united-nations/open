@@ -96,7 +96,7 @@ export const CHARTS = {
     covers:
       "The Secretariat with UNEP, UNODC, UN-Habitat, the International Trade Centre and the Residual Mechanism for Criminal Tribunals.",
     notes: [
-      "overview-2025-apportionments",
+      "overview-2025-irmct-budget",
       "itc-estimate",
       "fiscal-year-july-june",
     ],

@@ -6,7 +6,7 @@ import json
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
-from utils import normalize_entity
+from utils import ENTITY_MAPPING, normalize_entity
 from trust_fund_entity_crosswalk import normalize_fund_name
 
 INPUTS = [Path("data/un-secretariat-expenses.csv"),
@@ -22,17 +22,26 @@ SOURCES = {"Regular assessed": "regular_budget", "Other Assessed": "other_assess
            "Voluntary": "extrabudgetary"}
 MISSION = {"A/74/736", "A/75/786", "A/76/717", "A/77/779", "A/78/726", "A/79/788", "A/80/643"}
 SUPPORT = {"A/74/743", "A/75/656", "A/76/596", "A/77/631", "A/78/638", "A/79/680", "A/80/631"}
-IRMCT = {"A/75/383", "ST/ADM/SER.B/1010", "ST/ADM/SER.B/1025", "A/77/528", "A/79/555", "A/80/505"}
+# IRMCT budget reports that print the expenditure of a year (data/secretariat-
+# expenses-reviewed-corrections.csv). A/80/505 also prints the 2025 appropriation,
+# which the 2025 row uses because no 2025 expenditure is published yet.
+IRMCT = {"A/75/383", "A/76/411", "A/77/528", "A/78/534", "A/79/555", "A/80/505"}
+IRMCT_APPROVED_BUDGET = {2025}
 # Reviewed rows whose amount is expenditure that a budget document prints in
-# Swiss francs, converted at the budget rate:
+# Swiss francs, divided by the budget rate that the row note states (rate rule:
+# docs/research/arwo-chf-conversion.md; python/reconcile_arwo_chf_rates.py
+# fails the build when a row does not reproduce its note):
 # (entity code, year, SOURCE_TYPE) -> (REFERENCE as the input cites it, source).
-# ITC 2024 extrabudgetary, $125.3m: the 2024 expenditure in A/80/6 (Sect. 13),
-# table 13.4 (SwF 102,991.9 thousand at SwF 0.8220 = $1, para. 13.33). The input
-# row cites A/79/6, whose 2024 figure is an estimate (SwF 91,959.0 thousand), so
-# that citation is not the source of the amount.
+# ITC 2024: the input row cites A/79/6, whose 2024 figure is an estimate
+# (SwF 91,959.0 thousand); the amount is the 2024 expenditure in A/80/6.
 CONVERTED_EXPENDITURE = {
+    ("ITC", 2022, "Voluntary"): ("A/78/6", "A/78/6 (Sect. 13)"),
+    ("ITC", 2023, "Voluntary"): ("A/79/6", "A/79/6 (Sect. 13)"),
     ("ITC", 2024, "Voluntary"): ("A/79/6", "A/80/6 (Sect. 13), table 13.4"),
+    ("ITC", 2025, "Voluntary"): ("A/81/6", "A/81/6 (Sect. 13)"),
 }
+# The 2021 ITC row is labelled an estimate by the input (its REFERENCE).
+ESTIMATE_REFERENCES = {"Financial Statement ITC (estimates)"}
 
 
 def read_json(path: str) -> dict:
@@ -56,21 +65,67 @@ def funding(row: dict, arrangements: dict) -> dict:
 
 
 def amount_basis(code: str, year: int, raw: dict) -> dict:
-    rule = CONVERTED_EXPENDITURE.get((code, year, raw["SOURCE_TYPE"]))
-    if rule is None:
-        return {}
-    cited, source = rule
-    if raw["REFERENCE"] != cited:
-        raise ValueError(f"{code} {year}: input cites {raw['REFERENCE']}, reviewed {cited}; review the rule")
-    return {"amountBasis": "converted_expenditure", "basisSource": source}
+    """What the amount measures, for every record (no record is left unlabelled)."""
+    source, reference = raw["SOURCE_TYPE"], raw["REFERENCE"]
+    rule = CONVERTED_EXPENDITURE.get((code, year, source))
+    if rule is not None:
+        cited, document = rule
+        if reference != cited:
+            raise ValueError(f"{code} {year}: input cites {reference}, reviewed {cited}; review the rule")
+        return {"amountBasis": "converted_expenditure", "basisSource": document}
+    if source == "Voluntary":
+        if reference in ESTIMATE_REFERENCES:
+            return {"amountBasis": "estimate", "basisSource": reference}
+        if not reference.startswith("Financial Statement"):
+            raise ValueError(f"{code} {year}: voluntary row cites {reference}; add a reviewed basis")
+        return {"amountBasis": "financial_statement_expenses", "basisSource": reference}
+    if source == "Regular assessed":
+        return {"amountBasis": "budget_document_expenditure", "basisSource": reference}
+    if reference in MISSION | SUPPORT:
+        return {"amountBasis": "performance_report_expenditure", "basisSource": reference}
+    if reference in IRMCT:
+        if year in IRMCT_APPROVED_BUDGET:
+            return {"amountBasis": "approved_budget", "basisSource": reference}
+        return {"amountBasis": "budget_document_expenditure", "basisSource": reference}
+    raise ValueError(f"{code} {year}: no amount basis for {source} / {reference}")
+
+
+def financial_year(year: int, raw: dict) -> str:
+    """July-June label for peacekeeping rows; the input prints only the ending
+    year for 2020/21 and 2021/22 (keyed by the year in which the period ends)."""
+    if raw["SOURCE_TYPE"] == "Other Assessed" and raw["REFERENCE"] in MISSION | SUPPORT:
+        label = f"{year - 1}/{str(year)[-2:]}"
+        if raw["FINANCIAL_YEAR"] not in {label, str(year)}:
+            raise ValueError(f"{raw['ENTITY']} {year}: unexpected FINANCIAL_YEAR {raw['FINANCIAL_YEAR']}")
+        return label
+    if raw["FINANCIAL_YEAR"] != str(year):
+        raise ValueError(f"{raw['ENTITY']} {year}: unexpected FINANCIAL_YEAR {raw['FINANCIAL_YEAR']}")
+    return str(year)
+
+
+def exact_amount(text: str) -> str:
+    """The input amount as a decimal string, without binary float noise
+    ("-349377.05000000005" -> "-349377.05"). Real sub-cent precision stays."""
+    value = Decimal(text)
+    cents = value.quantize(Decimal("0.01"))
+    return str(cents) if abs(value - cents) < Decimal("1e-6") and value != cents else text
+
+
+def check_entity_spelling(code: str) -> None:
+    """An entity code that differs from a mapping key only in letter case would
+    become a second entity (SASG-Cyp / SASG-CYP): fail instead."""
+    folded = {key.casefold(): key for key in ENTITY_MAPPING}
+    key = folded.get(code.casefold())
+    if key is not None and key != code and code not in ENTITY_MAPPING.values():
+        raise ValueError(f"Entity code {code!r} differs from {key!r} only in case; correct the input")
 
 
 def cell_basis(rows: list[dict]) -> dict:
-    bases = {(r.get("amountBasis"), r.get("basisSource")) for r in rows}
+    bases = {r["amountBasis"] for r in rows}
     if len(bases) != 1:
-        raise ValueError(f"Cell mixes amount bases: {sorted(map(str, bases))}")
-    basis, document = bases.pop()
-    return {"amountBasis": basis, "basisSource": document} if basis else {}
+        raise ValueError(f"Cell mixes amount bases: {sorted(bases)}")
+    return {"amountBasis": bases.pop(),
+            "basisSource": "; ".join(sorted({r["basisSource"] for r in rows}))}
 
 
 def resolve_records() -> tuple[list[dict], dict, dict]:
@@ -84,6 +139,9 @@ def resolve_records() -> tuple[list[dict], dict, dict]:
         with path.open() as stream:
             source_rows = list(csv.DictReader(stream))
         for ordinal, raw in enumerate(source_rows, 1):
+            check_entity_spelling(raw["ENTITY"])
+            if "check" in raw["NOTE"].casefold().split():
+                raise ValueError(f"{path.name}:{ordinal + 1}: internal check note in the input: {raw['NOTE']!r}")
             code, year = normalize_entity(raw["ENTITY"]), int(raw["YEAR"])
             entity = taxonomy["entities"][code].copy()
             overrides = [o for o in taxonomy["source_identity_overrides"] if
@@ -102,7 +160,7 @@ def resolve_records() -> tuple[list[dict], dict, dict]:
                            r["entityId"] == entity["entity_id"]) and r["disposition"] == "named_member"]
             records.append({
                 "id": f"{digest}:{ordinal}", "input": path.name, "ordinal": ordinal,
-                "year": year, "financial_year": raw["FINANCIAL_YEAR"],
+                "year": year, "financial_year": financial_year(year, raw),
                 "original_code": raw["ENTITY"], "code": code, "entity_id": entity["entity_id"],
                 "name": entity["name"], "group": entity["group"], "group_basis": entity["basis"],
                 "budgetary_spm": (True if membership else False if entity["group"] != "spm" or code in {"UNOAU", "UNSCO"} else None),
@@ -117,7 +175,7 @@ def resolve_records() -> tuple[list[dict], dict, dict]:
                 "priority_area": raw["PRIORITY_AREA"], "source_type": raw["SOURCE_TYPE"],
                 "funding_source": SOURCES[raw["SOURCE_TYPE"]],
                 "reference": raw["REFERENCE"], "note": raw["NOTE"],
-                "amount_exact": raw["AMOUNT"], "amount": float(Decimal(raw["AMOUNT"])),
+                "amount_exact": exact_amount(raw["AMOUNT"]), "amount": float(Decimal(raw["AMOUNT"])),
                 "arrangement": arrangement,
                 **amount_basis(code, year, raw),
             })

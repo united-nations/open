@@ -411,7 +411,7 @@ function SecretariatEntityDetails({
                 the extrabudgetary amount,{" "}
                 <Src
                   kind="data"
-                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · A/80/6 (Sect. 13) table 13.4`}
+                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · ${estimate.reference}`}
                 >
                   {formatBudget(estimate.amount)}
                 </Src>

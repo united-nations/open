@@ -28,13 +28,11 @@ def generate_manifest():
         "peacekeepingContributors": {"years": detect_years("peacekeeping-contributors"), "default": "latest"},
         "trustFundContributors": {"years": detect_years("trust-fund-contributors"), "default": "latest"},
         "secretariatOverview": {"years": detect_years("secretariat-overview"), "default": "latest"},
-        "budgetAuditedPpb": {"years": detect_years("budget-audited-ppb"), "default": "latest"},
-        "budgetAuditedPko": {"years": detect_years("budget-audited-pko"), "default": "latest"},
         "budgetTrustFunds": {"years": detect_years("budget-trust-funds"), "default": "latest"},
         # Budget documents (python/12). PPB is keyed by target budget year;
         # proposed, approved and expenditure files cover different subsets.
         # PKO is keyed by the first year and starts at 2022, which is its
-        # 2022/23 cycle and matches audited PKO file 2023 (keyed by ending year).
+        # 2022/23 cycle.
         "budgetPpb": {"years": detect_years("budget-ppb"), "default": "latest"},
         "budgetPpbApproved": {"years": detect_years("budget-ppb-approved"), "default": "latest"},
         "budgetPpbProposed": {"years": detect_years("budget-ppb-proposed"), "default": "latest"},

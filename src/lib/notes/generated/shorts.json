@@ -212,7 +212,7 @@
   },
   "itc-estimate": {
     "kind": "limitation",
-    "short": "The overview converts the International Trade Centre’s reported expenditure from Swiss francs to US dollars using the budget document’s exchange rate.",
+    "short": "From 2022, the overview converts International Trade Centre expenditure from Swiss francs to US dollars at the next year’s budget rate. Earlier figures are US-dollar amounts.",
     "charts": ["secretariat-overview"]
   },
   "latest-year": {
@@ -267,9 +267,9 @@
     "rank": 3,
     "charts": ["rb-contributors"]
   },
-  "overview-2025-apportionments": {
+  "overview-2025-irmct-budget": {
     "kind": "limitation",
-    "short": "For 2025, peacekeeping in the overview shows approved budgets for July 2024 to June 2025, not expenditure.",
+    "short": "For 2025, the Residual Mechanism figure is its approved budget, because its 2025 expenditure is not yet published. Peacekeeping figures for 2025 are expenditure for July 2024 to June 2025.",
     "charts": ["secretariat-overview"]
   },
   "pooled-funds-not-additive": {

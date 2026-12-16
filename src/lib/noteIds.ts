@@ -44,7 +44,7 @@ export type PublicNoteId =
   | "mptf-not-additive"
   | "nominal-usd"
   | "outstanding-over-100"
-  | "overview-2025-apportionments"
+  | "overview-2025-irmct-budget"
   | "pooled-funds-not-additive"
   | "ppb-editions"
   | "ppb-provisional"

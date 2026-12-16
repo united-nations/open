@@ -53,12 +53,10 @@ function isEarlierEdition(reference: string, year: number | undefined) {
 
 /**
  * True for an amount that the overview takes from a budget document in Swiss
- * francs, converted at the budget exchange rate. Today this is ITC's 2024
- * extrabudgetary amount: the 2024 expenditure in A/80/6 (Sect. 13), table
- * 13.4 (SwF 102,991.9 thousand at SwF 0.8220 = $1). The export labels it
- * amountBasis "converted_expenditure" with that source
- * (python/secretariat_ledger.py). Without a label, an ITC extrabudgetary
- * record that cites an earlier budget edition counts too.
+ * francs, converted at the budget exchange rate: ITC's extrabudgetary amount
+ * from 2022 (python/secretariat_ledger.py labels it amountBasis
+ * "converted_expenditure" with its source). Without a label, an ITC
+ * extrabudgetary record that cites an earlier budget edition counts too.
  */
 export function isConvertedAmount(record: AmountRecord): boolean {
   if (record.amountBasis !== undefined)
