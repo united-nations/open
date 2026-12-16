@@ -3,7 +3,9 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-const { budgetMeasureLabel } = await moduleAt("src/lib/budgetMeasure.ts");
+const { budgetMeasureLabel, budgetBasisBreakNote } = await moduleAt(
+  "src/lib/budgetMeasure.ts",
+);
 const { budgetFundingPoint } = await moduleAt("src/lib/budgetFunding.ts");
 const { hasReportingGaps } = await moduleAt(
   "src/components/charts/trendCoverage.ts",
@@ -98,4 +100,46 @@ test("a node without a published value is 'Not published', never $0", async () =
   const node = { id: "x", amount: 0, values: {}, notPublished: true };
   assert.equal(formatBudgetNode(node), "Not published");
   assert.equal(formatBudgetNode({ ...node, notPublished: false }), "$0");
+});
+
+test("a trend across recosting bases says so", () => {
+  const after = {
+    measure: "proposed",
+    basis: { recosting: "estimate_after_recosting" },
+  };
+  const before = {
+    measure: "proposed",
+    basis: { recosting: "estimate_before_recosting" },
+  };
+  const note = budgetBasisBreakNote([
+    { year: 2022, meta: before },
+    { year: 2021, meta: after },
+    { year: 2023, meta: before },
+  ]);
+  assert.match(note, /2021: after recosting; 2022–2023: before recosting/);
+  assert.equal(
+    budgetBasisBreakNote([
+      { year: 2022, meta: before },
+      { year: 2023, meta: before },
+    ]),
+    undefined,
+  );
+  assert.equal(
+    budgetBasisBreakNote([{ year: 2022, meta: { measure: "approved" } }]),
+    undefined,
+  );
+});
+
+test("the proposed files on the year selector are not on one basis", () => {
+  const years = manifest.budgetPpbProposed.years;
+  const rows = years.map((year) => ({
+    year,
+    meta: JSON.parse(
+      fs.readFileSync(`public/data/budget-ppb-proposed-${year}.json`, "utf8"),
+    ).meta,
+  }));
+  const note = budgetBasisBreakNote(rows);
+  // Decision F06 (open): 2021 stays after recosting until the 29B detail is
+  // available before recosting; the trend must name the break.
+  if (years.includes(2021)) assert.match(note, /2021: after recosting/);
 });
