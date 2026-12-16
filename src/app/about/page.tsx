@@ -118,7 +118,8 @@ export default function AboutPage() {
             id="secretariat-programme-budget-contributors"
             className="scroll-mt-20"
           >
-            The Committee on Contributions publishes{" "}
+            The General Assembly adopts the scale of assessments on the advice
+            of its Committee on Contributions. The UN Secretariat issues the{" "}
             <PageSourceLink
               source="regularAssessments"
               label="regular-budget"
@@ -127,8 +128,9 @@ export default function AboutPage() {
             <PageSourceLink
               source="peacekeepingAssessments"
               label="peacekeeping assessment circulars"
-            />{" "}
-            and the <PageSourceLink source="honourRoll" />.
+            />
+            . The circulars and the <PageSourceLink source="honourRoll" /> are
+            on the Committee on Contributions website.
             {SHOW_REGULAR_BUDGET_OUTSTANDING && (
               <>
                 {" "}

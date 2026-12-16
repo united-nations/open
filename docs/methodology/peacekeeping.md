@@ -3,7 +3,7 @@
 ## Scope
 
 The contributor export covers assessed contributions to the peacekeeping
-mission accounts indexed by the UN Committee on Contributions for the completed
+mission accounts listed on the UN Committee on Contributions website for the completed
 2022/23 through 2025/26 cycles. It does not infer contributions from the mission
 budgets and it does not include voluntary or trust-fund contributions.
 

@@ -9,8 +9,8 @@ with other assessed or extrabudgetary contributions.
 One exported file is produced for each calendar year from 2019 onward, with one
 row per Member State.
 
-- **Assessment amount:** the annual `ST/ADM/SER.B/*` assessment circular linked
-  from the Committee on Contributions' [regular budget and working capital fund
+- **Assessment amount:** the annual `ST/ADM/SER.B/*` assessment circular, a UN
+  Secretariat document, linked from the Committee on Contributions' [regular budget and working capital fund
   page](https://www.un.org/en/ga/contributions/budget.shtml). These circulars
   publish the complete table of assessment rates and net/total contributions for
   all 193 Member States.

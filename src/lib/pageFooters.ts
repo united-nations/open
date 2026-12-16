@@ -164,7 +164,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "programme-budget-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The Committee on Contributions publishes the assessment circulars and the honour roll." +
+      "The UN Secretariat issues the assessment circulars. The circulars and the honour roll are on the Committee on Contributions website." +
       (SHOW_REGULAR_BUDGET_OUTSTANDING
         ? " The UN Secretariat presents the financial situation, with outstanding balances."
         : ""),
@@ -201,7 +201,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "peacekeeping-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The Committee on Contributions publishes peacekeeping assessments by mission and Member State.",
+      "The UN Secretariat issues the peacekeeping assessment circulars, by mission and Member State. They are listed on the Committee on Contributions website.",
     explore: [
       link(
         "peacekeepingAssessments",
