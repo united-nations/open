@@ -66,7 +66,7 @@ const GOAL_COLUMNS: readonly Column[] = [
     key: "goal_key",
     type: "text",
     description:
-      "1 to 17 for the Sustainable Development Goals, non_sdg for expenditure that organizations report as Non-SDG, and sdg_not_specified for the balance that Open UN calculates.",
+      "1 to 17 for the Sustainable Development Goals, non_sdg for expenditure that organizations report as Non-SDG, and sdg_not_specified for the calculated balance.",
   },
   {
     key: "goal_label",
@@ -99,7 +99,7 @@ const goals: DownloadBuilder = {
   route: ROUTE,
   notes: [
     "goal_expenditure: each row is one organization’s expenditure on one goal in one year. An organization’s rows for a year add up to its expenditure on the Organizations page.",
-    "Not specified is the organization’s total expenditure minus what it reports for goals 1–17 and Non-SDG. It covers missing reports as well as signed differences, and Open UN does not divide it among the goals.",
+    "Not specified is the organization’s total expenditure minus what it reports for goals 1–17 and Non-SDG. It covers missing reports as well as signed differences, and it is not divided among the goals.",
     "goal_expenditure_by_basis has the same reported figures (goals 1–17 and Non-SDG), split by the accounting basis the organization uses: accrual expenses (EXP) or budgetary-basis expenditure (BUD, historical BUG). An organization can report on both bases in the same year. The table has no rows for Not specified. Don’t add it to goal_expenditure.",
   ],
   build(reader) {

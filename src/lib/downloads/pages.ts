@@ -38,7 +38,7 @@ export const DOWNLOAD_PAGES: readonly DownloadPage[] = [
   page(
     "/secretariat/programme-budget",
     "UN Secretariat programme budget",
-    "The files follow the structure of the budget documents: parts, sections and budget units. The “By entity” view on the page is Open UN’s own regrouping of these figures, and the files don’t include it.",
+    "The files follow the structure of the budget documents: parts, sections and budget units. The “By entity” view on the page is a regrouping of these figures by entity, and the files don’t include it.",
   ),
   page(
     "/secretariat/programme-budget/contributors",
