@@ -541,6 +541,35 @@ export async function buildSearchIndex() {
     );
   }
 
+  // A contributor that is a country or area (not a Member State) joins the
+  // country record: by an entry in contributor-places.json, or by the same
+  // folded name. One result per place, with the contributor targets.
+  const contributorPlaces = loadStatic(
+    "src/lib/search/contributor-places.json",
+  ).contributors;
+  for (const [name, iso3] of Object.entries(contributorPlaces)) {
+    if (!contributors.has(name))
+      throw new Error(`contributor-places: no contributor ${name}`);
+    if (!records.has(`country:${iso3}`))
+      throw new Error(`contributor-places: no country ${iso3} (${name})`);
+  }
+  const countryByName = new Map();
+  for (const record of records.values())
+    if (record.type === "country")
+      countryByName.set(fold(record.label), record);
+  for (const [name, record] of contributors) {
+    const iso3 = contributorPlaces[name];
+    const place = iso3
+      ? records.get(`country:${iso3}`)
+      : countryByName.get(fold(name));
+    if (!place) continue;
+    place.targets.push(...record.targets);
+    if (fold(name) !== fold(place.label))
+      place.aliases = uniq([...(place.aliases ?? []), name]);
+    records.delete(record.id);
+    contributors.delete(name);
+  }
+
   // ---- Programme budget: parts, sections, subprogrammes, units ----------
   // One record per budget line. Node ids change between budget years
   // (renamed or renumbered subprogrammes, special political missions that
