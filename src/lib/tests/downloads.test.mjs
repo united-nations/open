@@ -129,3 +129,28 @@ test("the built index matches its profile when present", () => {
   const index = JSON.parse(fs.readFileSync(file, "utf8"));
   assert.ok(["public", "preview", "full"].includes(index.siteVariant));
 });
+
+test("Secretariat overview download: no two rows differ only in amount", () => {
+  const result = inVariant(
+    "full",
+    `
+import fs from "node:fs";
+import path from "node:path";
+import { moduleAt } from "./src/lib/tests/moduleAt.mjs";
+const { downloadBuilder } = await moduleAt("src/lib/downloads/registry.ts");
+const reader = { json: (file) => JSON.parse(fs.readFileSync(path.join("public/data", file), "utf8")) };
+const [table] = downloadBuilder("/secretariat").build(reader).tables;
+const seen = new Set();
+let duplicates = 0;
+for (const row of table.rows) {
+  const { expenditure_usd, ...rest } = row;
+  const key = JSON.stringify(rest);
+  if (seen.has(key)) duplicates += 1;
+  seen.add(key);
+}
+console.log(JSON.stringify({ rows: table.rows.length, duplicates }));
+`,
+  );
+  assert.ok(result.rows > 2000);
+  assert.equal(result.duplicates, 0);
+});
