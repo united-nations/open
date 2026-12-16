@@ -1441,6 +1441,56 @@ def reconcile_omissions(omitted: list[dict], nodes: list[dict], edition: int) ->
         )
 
 
+def note_preliminary_sources(payload: dict, financial: dict) -> None:
+    """Say where a figure comes from a document the release marks as preliminary.
+
+    The release names such a document with a documentId that ends in
+    " PRELIMINARY" (edition 2027: A/81/6 (Sect. 1)). Each section with a
+    figure cited from it gets a note, and meta.preliminarySources lists the
+    documents and sections. Values do not change.
+    """
+    documents = {
+        d["documentId"]: d["symbol"] for d in financial["documents"]
+        if d["documentId"].endswith(" PRELIMINARY")
+    }
+    if not documents:
+        return
+    nodes = {n["id"]: n for n in payload["nodes"]}
+
+    def section_of(node: dict) -> dict | None:
+        while node and node["tier"] != "section":
+            node = nodes.get(node["parentId"])
+        return node
+
+    found: dict[str, set[str]] = {}
+    for node in payload["nodes"]:
+        section = section_of(node)
+        if section is None:
+            continue
+        for by_funding in node.get("metricSources", {}).values():
+            for rows in by_funding.values():
+                for row in rows:
+                    document = (row.get("sourceCellId") or "").split("|")[0]
+                    if document in documents:
+                        found.setdefault(document, set()).add(section["id"])
+    if not found:
+        return
+    payload["meta"]["preliminarySources"] = []
+    for document, section_ids in sorted(found.items()):
+        symbol = documents[document]
+        note = (
+            f"The figures of this section come from a preliminary version of {symbol}, "
+            "as the source release marks it. The final document can differ."
+        )
+        for section_id in sorted(section_ids):
+            node = nodes[section_id]
+            node["note"] = f"{node['note']} {note}" if node.get("note") else note
+        payload["meta"]["preliminarySources"].append({
+            "symbol": symbol, "documentId": document, "status": "preliminary",
+            "sectionIds": sorted(section_ids), "note": note,
+        })
+
+
 def mark_printed_nil(payload: dict, financial: dict) -> None:
     """Flag zero values that the source prints as a dash ("–", nil).
 
@@ -1883,6 +1933,7 @@ def export(*, pdf_page_index: bool = True) -> None:
                 prune_unpriced_nodes(annual)
             inherit_metric_sources(annual["nodes"])
             mark_printed_nil(annual, financial)
+            note_preliminary_sources(annual, financial)
             if edition >= 2021:
                 add_chf_layout(annual, financial, citation_source)
             year = annual["meta"]["year"]

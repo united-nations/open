@@ -148,6 +148,17 @@
         "parentId": "section-18~economic-commission-for-africa~programme-of-work",
         "label": "Technology, innovation, connectivity and infrastructure"
       }
+    ],
+    "preliminarySources": [
+      {
+        "symbol": "A/81/6 (Sect. 1)",
+        "documentId": "ppb2027:A_81_6 (SECT. 1) PRELIMINARY",
+        "status": "preliminary",
+        "sectionIds": [
+          "section-1"
+        ],
+        "note": "The figures of this section come from a preliminary version of A/81/6 (Sect. 1), as the source release marks it. The final document can differ."
+      }
     ]
   },
   "nodes": [
@@ -18606,7 +18617,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
-      "note": "The value is source-bound, but this gate does not certify a complete lower allocation. Its lineage may combine several printed source controls, but those are not the expandable lower rows shown on the page; the displayed-child sum is therefore left blank.",
+      "note": "The value is source-bound, but this gate does not certify a complete lower allocation. Its lineage may combine several printed source controls, but those are not the expandable lower rows shown on the page; the displayed-child sum is therefore left blank. The figures of this section come from a preliminary version of A/81/6 (Sect. 1), as the source release marks it. The final document can differ.",
       "metricAmounts": {
         "approved": 92738500
       },
