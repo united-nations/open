@@ -12482,12 +12482,12 @@
       }
     },
     {
-      "id": "section-8~not-itemized-in-the-section-document",
+      "id": "section-8~special-tribunal-for-lebanon",
       "parentId": "section-8",
       "tier": "budget_unit",
       "kind": "allocation",
       "code": null,
-      "label": "Not itemized in the section document",
+      "label": "Special Tribunal for Lebanon",
       "amount": 6000000,
       "basis": "derived",
       "values": {
@@ -12588,8 +12588,13 @@
           "tableTitle": "Table 2"
         }
       },
-      "unitType": "unassigned",
-      "role": "source_node"
+      "unitType": "entity",
+      "role": "source_node",
+      "basisNote": {
+        "text": "The Introduction includes the 2022 appropriation for the Special Tribunal for Lebanon in the Section 8 total. The section document does not include it; a footnote to its table of posts gives the appropriation.",
+        "symbol": "A/77/6 (Sect. 8)",
+        "pdfPage": 96
+      }
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar",

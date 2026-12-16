@@ -3518,7 +3518,7 @@
       "entity": {
         "id": "entity:office-of-the-victims-rights-advocate:5e396287da",
         "name": "Office of the Victims' Rights Advocate",
-        "acronym": "VRA",
+        "acronym": "OVRA",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -4196,7 +4196,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:36aaf7096f",
         "name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-        "acronym": "OSRSG-CAAC",
+        "acronym": "SRSG-CAAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -4306,7 +4306,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:69920669e2",
         "name": "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict",
-        "acronym": "OSRSG-SVC",
+        "acronym": "SRSG-SVC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -4416,7 +4416,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:9a789bfb19",
         "name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-        "acronym": "OSRSG-VAC",
+        "acronym": "SRSG-VAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -19490,7 +19490,7 @@
       "entity": {
         "id": "entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f",
         "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
-        "acronym": "UN Women",
+        "acronym": "UN-Women",
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2017%29&l=en&t=docx"
       },
@@ -19604,7 +19604,7 @@
       "entity": {
         "id": "entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f",
         "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
-        "acronym": "UN Women",
+        "acronym": "UN-Women",
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2017%29&l=en&t=docx"
       },

@@ -109,7 +109,9 @@ from budget_source_exceptions import (
     assert_value_corrections_applied,
     correct_ola_year,
     correct_verified_pdf_pages,
+    group_a75_special_political_missions,
     merge_split_funding_rows,
+    normalize_entity_acronyms,
     strip_reviewed_footnote_markers,
 )
 from ppb_funding_coverage import validate_section1_funding
@@ -200,7 +202,15 @@ PROPOSED_RECOSTING_BASIS = {
 RECOSTING_LABELS = {
     "estimate_after_recosting": "after recosting",
     "estimate_before_recosting": "before recosting",
+    "no_recosting": "estimate, no recosting",
 }
+# The stage the proposed figures are at, as the files label it. From 2027 the
+# General Assembly decided not to recost the proposed programme budget: the
+# 2027 estimate already reflects changed prices and standard costs, and the
+# Introduction column is "2027 estimate" (A/81/6 (Introduction), paras 14 (g)
+# and 16 (b), table 2). The value selection above keeps the release measure
+# (one A/81/6 (Sect. 1) table still prints "2027 estimate (before recosting)").
+PROPOSED_STAGE_BASIS = {**PROPOSED_RECOSTING_BASIS, 2027: "no_recosting"}
 PKO_CYCLES = (2024, 2025, 2026)
 
 SECRETARIAT_TAXONOMIES = load_secretariat_taxonomies()
@@ -1299,8 +1309,8 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             "documentUrl": doc_url,
             "omitted": omitted,
             "recostingBasis": {
-                "measure": PROPOSED_RECOSTING_BASIS[edition],
-                "label": RECOSTING_LABELS[PROPOSED_RECOSTING_BASIS[edition]],
+                "measure": PROPOSED_STAGE_BASIS[edition],
+                "label": RECOSTING_LABELS[PROPOSED_STAGE_BASIS[edition]],
                 # Source rows (table, row, funding) that print a proposed value
                 # only on the other basis; they carry no proposed value.
                 "rowsOnOtherBasisOnly": sorted(
@@ -1319,16 +1329,12 @@ STAGE_NOTE_WORDING = (
     ("The expenditure total is source-linked;", "The {metric} total is source-linked;"),
     ("and is not treated as expenditure.", "and is not treated as part of the {metric} budget."),
 )
-# Notes that speak of expenditure on purpose.
-STAGE_NOTES_ABOUT_EXPENDITURE = ("no historical expenditure is inferred",)
 
 
 def stage_note(note: str, metric: str) -> str:
     for old, new in STAGE_NOTE_WORDING:
         note = note.replace(old, new.format(metric=metric))
-    if "expenditure" in note.casefold() and not any(
-        phrase in note for phrase in STAGE_NOTES_ABOUT_EXPENDITURE
-    ):
+    if "expenditure" in note.casefold():
         raise ValueError(f"A {metric} note speaks of expenditure: {note!r}")
     return note
 
@@ -1382,12 +1388,20 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
     root = next(node for node in result["nodes"] if node["parentId"] is None)
     if metric == "proposed":
         recosting = payload["meta"]["recostingBasis"]
-        source_note = (
-            f"{target_year} proposed regular budget from PPB {source_edition} "
-            f"({document_symbol}), published in {source_edition - 1}, "
-            f"{recosting['label']}."
-        )
-        scope_label = f"Proposed regular budget, {recosting['label']}"
+        if recosting["measure"] == "no_recosting":
+            source_note = (
+                f"{target_year} proposed regular budget from PPB {source_edition} "
+                f"({document_symbol}), published in {source_edition - 1}. From "
+                f"{target_year} the proposed budget is not recosted."
+            )
+            scope_label = "Proposed regular budget"
+        else:
+            source_note = (
+                f"{target_year} proposed regular budget from PPB {source_edition} "
+                f"({document_symbol}), published in {source_edition - 1}, "
+                f"{recosting['label']}."
+            )
+            scope_label = f"Proposed regular budget, {recosting['label']}"
     elif metric == "approved":
         source_note = (
             f"{target_year} approved regular budget, reported in PPB "
@@ -1439,7 +1453,10 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
     if metric == "proposed":
         result["meta"]["basis"] = {
             "recosting": recosting["measure"],
-            "label": f"Proposed, {recosting['label']}",
+            "label": (
+                "Proposed, not recosted" if recosting["measure"] == "no_recosting"
+                else f"Proposed, {recosting['label']}"
+            ),
             "rowsOnOtherBasisOnly": recosting["rowsOnOtherBasisOnly"],
         }
     result["meta"].pop("recostingBasis", None)
@@ -2035,6 +2052,9 @@ def export(*, pdf_page_index: bool = True) -> None:
             apply_annual_exceptions(annual, metric, financial, citation_source)
             if metric != "expenditure":
                 prune_unpriced_nodes(annual)
+            if edition == 2021:
+                group_a75_special_political_missions(annual, metric, financial, citation_source)
+            normalize_entity_acronyms(annual, edition)
             inherit_metric_sources(annual["nodes"])
             mark_printed_nil(annual, financial)
             note_preliminary_sources(annual, financial)

@@ -28376,12 +28376,12 @@
       }
     },
     {
-      "id": "section-8~not-itemized-in-the-section-document",
+      "id": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77",
       "parentId": "section-8",
       "tier": "budget_unit",
       "kind": "allocation",
       "code": null,
-      "label": "Not itemized in the section document",
+      "label": "Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)",
       "amount": 9397300,
       "basis": "derived",
       "values": {
@@ -28482,8 +28482,13 @@
           "tableTitle": "Table 2"
         }
       },
-      "unitType": "unassigned",
+      "unitType": "combined_entity",
       "role": "source_node",
+      "basisNote": {
+        "text": "Combined regular-budget expenditure of the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone. The Introduction includes it in the Section 8 total. The section document does not include these courts and names them in a footnote to its table of posts.",
+        "symbol": "A/76/6 (Sect. 8)",
+        "pdfPage": 110
+      },
       "fundingBreakdownTotal": 9397300
     },
     {

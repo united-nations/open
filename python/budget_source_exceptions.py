@@ -204,11 +204,64 @@ INTRODUCTION_ROWS = json.loads(
 )['years']
 
 
+# Section 8: the amount that the section document does not itemize is the
+# regular budget of the special courts. A footnote to the post table of each
+# Sect. 8 fascicle names them as not included (from A/77/6 it also gives the
+# amount). The child takes the id and label of the unit that A/81/6 prints for
+# 2025 ("... (combined expenditure)"), so that it can be followed across
+# years. The Special Tribunal for Lebanon has regular-budget resources from
+# 2021: the 2019 and 2020 amounts are the two other courts (A/75/6 (Sect. 8)
+# names only them). In the approved stage the amount is the Tribunal's
+# appropriation that the footnote gives. (metric, year) -> (id suffix, label,
+# unit type, Sect. 8 symbol, pdf page of the footnote).
+SECTION8_COURTS_ID = 'extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77'
+SECTION8_TWO_COURTS = (
+    'Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone '
+    '(combined expenditure)'
+)
+SECTION8_THREE_COURTS = (
+    'Extraordinary Chambers in the Courts of Cambodia, Residual Special Court for Sierra Leone and '
+    'Special Tribunal for Lebanon (combined expenditure)'
+)
+SECTION8_COURT_NAMES = {
+    SECTION8_TWO_COURTS: 'the Extraordinary Chambers in the Courts of Cambodia and the Residual Special '
+                         'Court for Sierra Leone',
+    SECTION8_THREE_COURTS: 'the Extraordinary Chambers in the Courts of Cambodia, the Residual Special '
+                           'Court for Sierra Leone and the Special Tribunal for Lebanon',
+}
+SECTION8_NOT_ITEMIZED = {
+    ('expenditure', 2019): (SECTION8_COURTS_ID, SECTION8_TWO_COURTS, 'combined_entity', 'A/75/6 (Sect. 8)', 98),
+    ('expenditure', 2020): (SECTION8_COURTS_ID, SECTION8_TWO_COURTS, 'combined_entity', 'A/76/6 (Sect. 8)', 110),
+    ('expenditure', 2021): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/77/6 (Sect. 8)', 96),
+    ('expenditure', 2022): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/78/6 (Sect. 8)', 96),
+    ('expenditure', 2023): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/79/6 (Sect. 8)', 80),
+    ('expenditure', 2024): (SECTION8_COURTS_ID, SECTION8_TWO_COURTS, 'combined_entity', 'A/80/6 (Sect. 8)', 86),
+    ('approved', 2022): ('special-tribunal-for-lebanon', 'Special Tribunal for Lebanon', 'entity', 'A/77/6 (Sect. 8)', 96),
+    ('approved', 2023): ('special-tribunal-for-lebanon', 'Special Tribunal for Lebanon', 'entity', 'A/78/6 (Sect. 8)', 96),
+}
+
+
+def section8_identity(metric, year):
+    """Id suffix, label, unit type and basis note of the Section 8 courts row."""
+    suffix, label, unit_type, symbol, page = SECTION8_NOT_ITEMIZED[(metric, year)]
+    if unit_type == 'entity':
+        text = (f'The Introduction includes the {year} appropriation for the {label} in the Section 8 '
+                'total. The section document does not include it; a footnote to its table of posts '
+                'gives the appropriation.')
+    else:
+        names = SECTION8_COURT_NAMES[label]
+        text = (f'Combined regular-budget expenditure of {names}. '
+                'The Introduction includes it in the Section 8 total. The section document does not '
+                'include these courts and names them in a footnote to its table of posts.')
+    return suffix, label, unit_type, {'text': text, 'symbol': symbol, 'pdfPage': page}
+
+
 def add_not_itemized_child(payload, metric, section_id, printed, intro_source):
     """Section = the Introduction total; a signed child holds the difference.
 
     The child cites the Introduction amount and, with negative operands, the
-    section-document rows that the section showed before.
+    section-document rows that the section showed before. In Section 8 the
+    child is the special courts (`SECTION8_NOT_ITEMIZED`).
     """
     nodes = {n['id']: n for n in payload['nodes']}
     section = nodes[section_id]
@@ -227,19 +280,24 @@ def add_not_itemized_child(payload, metric, section_id, printed, intro_source):
         for ref in previous
     ]
     replaced = {(ref.get('sourceCellId'), ref['operand']['amount']) for ref in previous}
-    child_id = f'{section_id}~not-itemized-in-the-section-document'
+    suffix, label, unit_type, basis_note = 'not-itemized-in-the-section-document', NOT_ITEMIZED_LABEL, 'unassigned', None
+    if section_id == 'section-8':
+        suffix, label, unit_type, basis_note = section8_identity(metric, payload['meta']['year'])
+    child_id = f'{section_id}~{suffix}'
     if child_id in nodes:
         raise ValueError(f'{child_id} already exists')
     child = {
         'id': child_id, 'parentId': section_id, 'tier': 'budget_unit', 'kind': 'allocation',
-        'code': None, 'label': NOT_ITEMIZED_LABEL, 'amount': difference, 'basis': 'derived',
+        'code': None, 'label': label, 'amount': difference, 'basis': 'derived',
         'values': {'regular_budget': difference}, 'completeness': 'complete',
         'metricValues': {metric: {'regular_budget': difference}},
         'metricAmounts': {metric: difference},
         'metricSources': {metric: {'regular_budget': child_refs}},
         'sources': {'regular_budget': {k: v for k, v in intro_source.items() if k != 'label'}},
-        'unitType': 'unassigned', 'role': 'source_node',
+        'unitType': unit_type, 'role': 'source_node',
     }
+    if basis_note:
+        child['basisNote'] = basis_note
     if metric == 'expenditure':
         child['fundingBreakdownTotal'] = difference
     payload['nodes'].insert(payload['nodes'].index(section) + 1, child)
@@ -909,13 +967,13 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         source = reference('A/79/6 (Sect. 24)/Corr.1', 9, 'Total', 2025, 'Annex III')
         source['operand'] = {'amount': 240210200, 'currency': 'USD'}
         set_amount(node, 240210200, [source])
-        node['note'] = 'Corrected explicit section control from corrigendum Annex III.'
+        node['note'] = 'The corrigendum A/79/6 (Sect. 24)/Corr.1 (annex III) replaces this total.'
         # Part/root are calculated rollups, not independent source controls.
         parent = node['parentId']
         while parent:
             ancestor = nodes[parent]
             set_amount(ancestor, ancestor['amount'] + delta)
-            ancestor['note'] = 'Calculated rollup incorporating the corrected section 24 control (Corr.1 Annex III).'
+            ancestor['note'] = 'Includes the corrigendum A/79/6 (Sect. 24)/Corr.1 to Section 24.'
             parent = ancestor['parentId']
     if metric == 'proposed' and year == 2024:
         wrapper = nodes['section-33~section-special-purpose-allocations']
@@ -925,7 +983,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         source['operand'] = {'amount': 3500000, 'currency': 'USD'}
         node = {'id': identity, 'parentId': parent['id'], 'tier': 'detail', 'kind': 'allocation',
                 'code': None, 'label': 'Conferencing infrastructure and equipment', 'basis': 'printed',
-                'completeness': 'complete', 'note': 'New proposed allocation; no historical expenditure is inferred.'}
+                'completeness': 'complete'}
         set_amount(node, 3500000, [source])
         # Table 33.1 prints it after the existing ICT allocations.
         node['order'] = 1 + max(
@@ -1267,3 +1325,273 @@ def assert_value_corrections_applied():
     stale = sorted({c['sourceCellId'] for c in VALUE_CORRECTIONS} - APPLIED_VALUE_CORRECTIONS)
     if stale:
         raise ValueError(f'Reviewed value corrections not applied: {stale}')
+
+
+# --------------------------------------------------------------------------
+# A/75/6: special political missions under one budget unit
+# --------------------------------------------------------------------------
+
+# The release projects each special political mission of PPB 2021 (A/75/6)
+# onto its own budget unit under Section 3. A/75/6 (Sect. 3)/Add.1 groups
+# them: table 4 (p. 22) prints clusters I-III, UNAMA, UNAMI and the Regional
+# Service Centre provision; table 5 (pp. 23-28) prints the missions with a
+# subtotal per cluster and the total. Later editions (A/76/6 to A/81/6) put
+# the missions under one "Special political missions" unit. Values are not
+# changed: only the parent of each row.
+SPM_UNIT_ID = 'section-3~special-political-missions'
+A75_SPM_ADD1 = 'ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0007|r{:04d}|c{:04d}'
+# (child id below the unit, label, table 5 subtotal row, pdf page, release node ids in table 5 order)
+A75_SPM_GROUPS = (
+    ('cluster-i', 'Cluster I', 14, 24, (
+        'office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8',
+        'office-of-the-special-adviser-to-the-secretary-gener-e7ded5a',
+        'personal-envoy-of-the-secretary-general-for-western-sahara',
+        'office-of-the-special-envoy-of-the-secretary-general-7e119f0',
+        'united-nations-representative-to-the-geneva-internat-b0afa9e',
+        'office-of-the-special-envoy-of-the-secretary-general-1157dcc',
+        'office-of-the-special-envoy-of-the-secretary-general-475081a',
+        'office-of-the-special-envoy-of-the-secretary-general-be887c8',
+        'office-of-the-special-envoy-of-the-secretary-general-04b1cc7',
+        'office-of-the-special-envoy-of-the-secretary-general-3c97c44',
+        'office-of-the-special-envoy-of-the-secretary-general-a9c3d31',
+    )),
+    ('cluster-ii', 'Cluster II', 30, 25, (
+        'group-of-experts-on-the-democratic-republic-of-the-congo',
+        'panel-of-experts-on-the-sudan',
+        'panel-of-experts-on-the-democratic-people-s-republic-5f2e61c',
+        'panel-of-experts-on-libya',
+        'panel-of-experts-on-the-central-african-republic',
+        'panel-of-experts-on-yemen',
+        'panel-of-experts-on-south-sudan',
+        'analytical-support-and-sanctions-monitoring-team-pur-30e89a9',
+        'office-of-the-ombudsperson-established-pursuant-to-s-7a22730',
+        'implementation-of-security-council-resolution-2231-2015',
+        'panel-of-experts-on-mali',
+        'panel-of-experts-on-somalia',
+        'support-to-the-security-council-committee-establishe-9dea129',
+        'counter-terrorism-committee-executive-directorate',
+        'united-nations-investigative-team-to-promote-account-2bd5355',
+    )),
+    ('cluster-iii', 'Cluster III', 43, 28, (
+        'united-nations-office-for-west-africa-and-the-sahel',
+        'united-nations-integrated-peacebuilding-office-in-gu-be21bbb',
+        'united-nations-assistance-mission-in-somalia',
+        'united-nations-regional-centre-for-preventive-diplom-f5aab34',
+        'united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06',
+        'office-of-the-united-nations-special-coordinator-for-lebanon',
+        'united-nations-regional-office-for-central-africa',
+        'united-nations-support-mission-in-libya',
+        'united-nations-verification-mission-in-colombia',
+        'united-nations-mission-to-support-the-hudaydah-agreement',
+        'united-nations-integrated-office-in-haiti',
+    )),
+)
+# Table 5 rows of the missions (3-13, 15-29, 32-42), UNAMA (44) and UNAMI (45).
+A75_SPM_MISSION_ROWS = (
+    *range(3, 14), *range(15, 30), *range(32, 43),
+)
+A75_SPM_DIRECT = (
+    ('united-nations-assistance-mission-in-afghanistan', 44),
+    ('united-nations-assistance-mission-for-iraq', 45),
+)
+A75_SPM_RSC = (
+    'regional-service-centre-share-for-special-political-missions',
+    'provision-for-the-share-of-special-political-mission-1d9a3e8',
+    'Provision for the share of special political missions for the Regional Service Centre',
+)
+# Table 7 (p. 32), "Total (net requirements)", 2019 expenditure: the missions
+# without the Regional Service Centre provision.
+A75_SPM_EXPENDITURE_2019 = 705616300
+
+
+def _rollup_fields(node, metric, amount, child_total):
+    """Amount, reconciliation and coverage fields of a regular-budget roll-up."""
+    difference = amount - child_total
+    outcome = _outcome(difference, False)
+    node.update({
+        'amount': amount, 'values': {'regular_budget': amount},
+        'metricValues': {metric: {'regular_budget': amount}},
+        'metricAmounts': {metric: amount},
+    })
+    if metric == 'expenditure':
+        # As the expenditure roll-ups of the later editions: the regular
+        # budget only, other streams not published.
+        record = {'childAmount': child_total, 'difference': difference, 'outcome': outcome,
+                  'completeness': 'incomplete'}
+        missing = {'childAmount': None, 'difference': None, 'outcome': 'not_testable',
+                   'completeness': 'not_published'}
+        node['completeness'] = 'not_published'
+        node['fundingBreakdownTotal'] = amount
+        node['breakdowns'] = {
+            'regular_budget': record, 'other_assessed': dict(missing),
+            'extrabudgetary': dict(missing), 'total_all_sources': dict(missing),
+            'selected_funding_sources': dict(record),
+        }
+    else:
+        complete = difference == 0
+        node['completeness'] = 'complete' if complete else 'incomplete'
+        node['breakdowns'] = {'regular_budget': {
+            'childAmount': child_total, 'difference': difference, 'outcome': outcome,
+            'completeness': 'complete' if complete else 'incomplete'}}
+
+
+def group_a75_special_political_missions(payload, metric, financial, citation_source):
+    """Put the A/75/6 special political missions under one budget unit.
+
+    The unit has the id of the later editions; its children are the groups of
+    A/75/6 (Sect. 3)/Add.1 table 4. In the approved (2020) and proposed (2021)
+    files every mission, cluster subtotal and the total must equal table 5;
+    in the 2019 expenditure file the missions must add to table 7. The
+    Section 3 total does not change.
+    """
+    nodes = {n['id']: n for n in payload['nodes']}
+    section = nodes['section-3']
+    before = (section['amount'], sum(n['amount'] for n in payload['nodes'] if n['parentId'] == 'section-3'))
+    programme_units = [n for n in payload['nodes']
+                       if n['parentId'] == 'section-3' and n.get('unitType') == 'programme']
+    expected = {f'section-3~{suffix}' for *_, members in A75_SPM_GROUPS for suffix in members}
+    expected |= {f'section-3~{suffix}' for suffix, _ in A75_SPM_DIRECT}
+    expected.add(f'section-3~{A75_SPM_RSC[0]}')
+    if SPM_UNIT_ID in nodes or {n['id'] for n in programme_units} != expected:
+        raise ValueError(f'{metric} {payload["meta"]["year"]}: the A/75/6 special political missions changed')
+    if any(n['parentId'] in expected for n in payload['nodes']):
+        raise ValueError('An A/75/6 special political mission has rows below it; review the grouping')
+    if any(set(nodes[i]['values']) != {'regular_budget'} for i in expected):
+        raise ValueError('An A/75/6 special political mission has a value other than the regular budget')
+
+    printed = metric in ('approved', 'proposed')
+    year = payload['meta']['year']
+    column, measure = {'approved': (1, 'appropriation'), 'proposed': (2, 'requirements')}.get(metric, (None, None))
+
+    def table5(row, label, page):
+        return reviewed_reference(financial, citation_source, A75_SPM_ADD1.format(row, column),
+                                  year, measure, label, page)
+
+    def check_mission(mission, row):
+        """The mission row of table 5 prints the amount shown (approved and proposed)."""
+        if not printed:
+            return
+        observation = [o for o in financial['observations']
+                       if o['observationId'] == A75_SPM_ADD1.format(row, column)]
+        if len(observation) != 1 or int(observation[0]['money']['amountExact']) != mission['amount']:
+            raise ValueError(f'{mission["id"]}: not the A/75/6 (Sect. 3)/Add.1 table 5 amount')
+
+    unit = {
+        'id': SPM_UNIT_ID, 'parentId': 'section-3', 'tier': 'budget_unit', 'kind': 'programme',
+        'code': None, 'label': 'Special political missions', 'unitType': 'programme',
+        'role': 'source_node',
+    }
+    new_nodes = [unit]
+    children = []
+    mission_rows = iter(A75_SPM_MISSION_ROWS)
+
+    def move(old_suffix, parent_id, order, label=None, new_suffix=None):
+        node = nodes[f'section-3~{old_suffix}']
+        node['id'] = f'{parent_id}~{new_suffix or old_suffix}'
+        node['parentId'] = parent_id
+        node['tier'] = 'detail'
+        node['kind'] = 'allocation' if label else 'subprogramme'
+        node['order'] = order
+        node.pop('unitType', None)
+        node.pop('role', None)
+        if label:
+            node['label'] = label
+        return node
+
+    for order, (suffix, label, subtotal_row, page, members) in enumerate(A75_SPM_GROUPS):
+        cluster_id = f'{SPM_UNIT_ID}~{suffix}'
+        cluster = {'id': cluster_id, 'parentId': SPM_UNIT_ID, 'tier': 'detail', 'kind': 'allocation',
+                   'code': None, 'label': label, 'order': order}
+        missions = []
+        for position, member in enumerate(members):
+            row = next(mission_rows)
+            mission = move(member, cluster_id, position)
+            check_mission(mission, row)
+            missions.append(mission)
+        total = sum(m['amount'] for m in missions)
+        if printed:
+            amount, source = table5(subtotal_row, 'Subtotal', page)
+            _rollup_fields(cluster, metric, amount, total)
+            cluster['metricSources'] = {metric: {'regular_budget': [source]}}
+            cluster['basis'] = 'printed'
+        else:
+            _rollup_fields(cluster, metric, total, total)
+            cluster['basis'] = 'derived_available_funding_sum'
+        new_nodes.append(cluster)
+        new_nodes.extend(missions)
+        children.append(cluster)
+    for position, (suffix, row) in enumerate(A75_SPM_DIRECT, start=len(A75_SPM_GROUPS)):
+        mission = move(suffix, SPM_UNIT_ID, position)
+        check_mission(mission, row)
+        new_nodes.append(mission)
+        children.append(mission)
+    old_rsc, new_rsc, rsc_label = A75_SPM_RSC
+    rsc = move(old_rsc, SPM_UNIT_ID, len(children), label=rsc_label, new_suffix=new_rsc)
+    new_nodes.append(rsc)
+    children.append(rsc)
+
+    total = sum(n['amount'] for n in children)
+    if printed:
+        amount, source = table5(49, 'Total', 28)
+        _rollup_fields(unit, metric, amount, total)
+        unit['metricSources'] = {metric: {'regular_budget': [source]}}
+        unit['basis'] = 'printed'
+    else:
+        missions_total = total - rsc['amount']
+        if abs(missions_total - A75_SPM_EXPENDITURE_2019) > ROUNDING_TOLERANCE:
+            raise ValueError(f'2019 special political missions {missions_total:,} differ from table 7')
+        _rollup_fields(unit, metric, total, total)
+        unit['basis'] = 'derived_available_funding_sum'
+    if unit['amount'] != total or any(c['amount'] != sum(n['amount'] for n in new_nodes if n['parentId'] == c['id'])
+                                      for c in children if c['id'].rsplit('~', 1)[1].startswith('cluster-')):
+        raise ValueError(f'{metric} {year}: the A/75/6 special political missions do not add up')
+
+    moved = {id(n) for n in new_nodes}
+    first = next(i for i, n in enumerate(payload['nodes']) if id(n) in moved)
+    rest = [n for n in payload['nodes'] if id(n) not in moved]
+    payload['nodes'] = rest[:first] + new_nodes + rest[first:]
+    after = sum(n['amount'] for n in payload['nodes'] if n['parentId'] == 'section-3')
+    if (section['amount'], after) != before:
+        raise ValueError(f'{metric} {year}: grouping the missions changed Section 3')
+    units = [n for n in payload['nodes'] if n['tier'] == 'budget_unit']
+    payload['meta']['metricCoverage'] = {
+        'budgetUnits': len(units),
+        'byMetric': {metric: sum(bool(n['values']) for n in units)},
+    }
+
+
+# --------------------------------------------------------------------------
+# Entity acronyms of PPB 2026 (A/80/6)
+# --------------------------------------------------------------------------
+
+# The entity dimension of edition 2026 gives five entities other acronyms than
+# the other six editions, which use the System Chart short names. The tile
+# caption shows the acronym, so the same office would change its name for one
+# year. Only `entity.acronym` changes; the citations keep the printed labels.
+# edition -> entity id -> (release acronym, acronym of the other editions).
+REVIEWED_ENTITY_ACRONYMS = {
+    2026: {
+        'entity:office-of-the-special-representative-of-the-secretary-ge:36aaf7096f': ('OSRSG-CAAC', 'SRSG-CAAC'),
+        'entity:office-of-the-special-representative-of-the-secretary-ge:69920669e2': ('OSRSG-SVC', 'SRSG-SVC'),
+        'entity:office-of-the-special-representative-of-the-secretary-ge:9a789bfb19': ('OSRSG-VAC', 'SRSG-VAC'),
+        'entity:office-of-the-victims-rights-advocate:5e396287da': ('VRA', 'OVRA'),
+        'entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f': ('UN Women', 'UN-Women'),
+    },
+}
+
+
+def normalize_entity_acronyms(payload, edition):
+    """Give an entity the acronym that the other editions use (`REVIEWED_ENTITY_ACRONYMS`)."""
+    reviewed = REVIEWED_ENTITY_ACRONYMS.get(edition, {})
+    applied = set()
+    for node in payload['nodes']:
+        entity = node.get('entity')
+        if not entity or entity['id'] not in reviewed:
+            continue
+        release, common = reviewed[entity['id']]
+        if entity.get('acronym') != release:
+            raise ValueError(f"PPB {edition} {node['id']}: acronym {entity.get('acronym')!r} is not the reviewed {release!r}")
+        node['entity'] = {**entity, 'acronym': common}
+        applied.add(entity['id'])
+    if applied != set(reviewed):
+        raise ValueError(f'PPB {edition}: reviewed acronyms not applied: {sorted(set(reviewed) - applied)}')

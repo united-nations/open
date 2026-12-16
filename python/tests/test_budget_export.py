@@ -119,6 +119,20 @@ class RecostingBasisTest(unittest.TestCase):
         for edition in EXPORTER.PPB_EDITIONS:
             self.assertIn(EXPORTER.PROPOSED_RECOSTING_BASIS[edition], EXPORTER.RECOSTING_MEASURES)
 
+    def test_2027_is_not_labelled_before_recosting(self):
+        """A/81/6 (Introduction), paras 14 (g) and 16 (b): no recosting from 2027."""
+        import json
+        for year in range(2022, 2028):
+            meta = json.loads((ROOT / f"public/data/budget-ppb-proposed-{year}.json").read_text())["meta"]
+            with self.subTest(year=year):
+                if year < 2027:
+                    self.assertEqual(meta["basis"]["recosting"], "estimate_before_recosting")
+                    self.assertIn("before recosting", meta["scopeLabel"])
+                else:
+                    self.assertEqual(meta["basis"]["recosting"], "no_recosting")
+                    self.assertEqual(meta["scopeLabel"], "Proposed regular budget")
+                    self.assertNotIn("recosting", meta["scopeLabel"] + meta["scopeWarning"].replace("not recosted", ""))
+
 
 class NodeIdTest(unittest.TestCase):
     """B-01: ids do not depend on truncation or on row order."""
@@ -274,7 +288,9 @@ class IntroductionControlTest(unittest.TestCase):
             for code in sections:
                 with self.subTest(year=year, section=code):
                     section = nodes[f"section-{code}"]
-                    child = nodes[f"section-{code}~not-itemized-in-the-section-document"]
+                    suffix = ("not-itemized-in-the-section-document" if code != "8"
+                              else exceptions.SECTION8_NOT_ITEMIZED[("expenditure", year)][0])
+                    child = nodes[f"section-{code}~{suffix}"]
                     printed = controls[str(year)]["sections"][code]
                     self.assertEqual(section["values"]["regular_budget"], printed)
                     self.assertEqual(child["amount"], controls[str(year)]["reviewedDifferences"][code])
@@ -393,3 +409,46 @@ class PeacekeepingItemLabelTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReaderLabelsTest(unittest.TestCase):
+    """Labels that a reader can follow across years (data review round 6)."""
+
+    def load(self, name):
+        import json
+        return json.loads((ROOT / f"public/data/budget-ppb-{name}.json").read_text())
+
+    def test_section8_courts_row_is_named_and_followable(self):
+        import budget_source_exceptions as exceptions
+        courts = "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77"
+        two = self.load("expenditure-2025")
+        label_2025 = next(n["label"] for n in two["nodes"] if n["id"] == courts)
+        for (metric, year), (suffix, label, _, symbol, page) in exceptions.SECTION8_NOT_ITEMIZED.items():
+            with self.subTest(metric=metric, year=year):
+                data = self.load(f"{metric}-{year}")
+                node, = [n for n in data["nodes"] if n["id"] == f"section-8~{suffix}"]
+                self.assertEqual((node["parentId"], node["label"]), ("section-8", label))
+                self.assertEqual((node["basisNote"]["symbol"], node["basisNote"]["pdfPage"]), (symbol, page))
+                self.assertNotIn("$", node["basisNote"]["text"])
+                self.assertFalse(any("not-itemized" in n["id"] for n in data["nodes"] if n["parentId"] == "section-8"))
+                if label == exceptions.SECTION8_TWO_COURTS:
+                    self.assertEqual((node["id"], node["label"]), (courts, label_2025))
+
+    def test_a80_files_use_the_common_acronyms(self):
+        import budget_source_exceptions as exceptions
+        reviewed = exceptions.REVIEWED_ENTITY_ACRONYMS[2026]
+        for name in ("expenditure-2024", "approved-2025", "proposed-2026", "expenditure-2023", "expenditure-2025"):
+            data = self.load(name)
+            found = {n["entity"]["id"]: n["entity"]["acronym"] for n in data["nodes"]
+                     if n.get("entity") and n["entity"]["id"] in reviewed}
+            with self.subTest(name=name):
+                self.assertGreaterEqual(len(found), 4)
+                self.assertEqual(found, {entity: reviewed[entity][1] for entity in found})
+
+    def test_no_pipeline_notes(self):
+        import glob
+        import json
+        for path in glob.glob(str(ROOT / "public/data/budget-ppb-*.json")):
+            text = json.dumps([n.get("note") for n in json.loads(Path(path).read_text())["nodes"]])
+            for phrase in ("rollup", "explicit section control", "no historical expenditure is inferred"):
+                self.assertNotIn(phrase, text, path)

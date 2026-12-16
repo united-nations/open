@@ -54,25 +54,15 @@ MANUAL_UNITS: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "DEV-ACCT": ("id:section-35~section-special-purpose-allocations", None),
     "STA": ("id:section-36~section-special-purpose-allocations", None),
     "Special Expenses": ("id:section-32~section-special-purpose-allocations", None),
-    # financial-data-v1.11 names these units with their System Chart short
-    # names in editions 2021-2025 and 2027; edition 2026 (2024 expenditure)
-    # keeps the overview acronyms.
+    # The budget files name these units with their System Chart short names
+    # (edition 2026 too: REVIEWED_ENTITY_ACRONYMS in budget_source_exceptions.py).
     **{
-        code: (acronym, (2019, 2020, 2021, 2022, 2023, 2025))
+        code: (acronym, None)
         for code, acronym in (
             ("OSRSG-CAAC", "SRSG-CAAC"), ("OSRSG-SVC", "SRSG-SVC"),
             ("OSRSG-VAC", "SRSG-VAC"), ("VRA", "OVRA"),
         )
     },
-    # PPB 2021 (2019 expenditure) prints each special political mission as a
-    # budget unit, with other acronyms. Later editions group them (rule 5).
-    "ASM-AQMT": ("ASMT", (2019,)),
-    "OJSRS": ("OSESG-SYRIA", (2019,)),
-    "OSESG-FG": ("OSESG-BDI", (2019,)),  # the overview names it the Envoy for Burundi
-    "OSESG-GL": ("SESG-GL", (2019,)),
-    "OSESG-Horn": ("SESG-Horn of Africa", (2019,)),
-    "OSESG-Myanmar": ("SESG-MYR", (2019,)),
-    "OSESG-Yemen": ("OSESGY", (2019,)),
 }
 
 # Overview code -> budget unit that also covers other entities. Used only when
@@ -116,7 +106,6 @@ NO_UNIT: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "MPTF-HTI": ("unallocated", _ALL),
     "MPTF-PBF": ("unallocated", _ALL),
     "OTHER": ("unallocated", _ALL),
-    "SPM": ("unallocated", _ALL),
 }
 
 

@@ -27,6 +27,13 @@ test("measure labels: approved and proposed never say expenditure", () => {
     }),
     "Proposed regular budget, before recosting",
   );
+  assert.equal(
+    budgetMeasureLabel({
+      measure: "proposed",
+      basis: { recosting: "no_recosting" },
+    }),
+    "Proposed regular budget",
+  );
   assert.throws(() =>
     budgetMeasureLabel({ measure: "proposed", basis: { recosting: "x" } }),
   );
@@ -142,4 +149,12 @@ test("the proposed files on the year selector are not on one basis", () => {
   // Decision F06 (open): 2021 stays after recosting until the 29B detail is
   // available before recosting; the trend must name the break.
   if (years.includes(2021)) assert.match(note, /2021: after recosting/);
+  // A/81/6 (Introduction), paras 14 (g) and 16 (b): no recosting from 2027.
+  if (years.includes(2027)) {
+    assert.match(note, /–2026: before recosting; 2027: estimate, no recosting/);
+    assert.equal(
+      budgetMeasureLabel(rows.find((row) => row.year === 2027).meta),
+      "Proposed regular budget",
+    );
+  }
 });

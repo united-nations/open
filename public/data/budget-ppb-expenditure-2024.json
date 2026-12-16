@@ -11228,7 +11228,7 @@
       "entity": {
         "id": "entity:office-of-the-victims-rights-advocate:5e396287da",
         "name": "Office of the Victims' Rights Advocate",
-        "acronym": "VRA",
+        "acronym": "OVRA",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -12785,7 +12785,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:36aaf7096f",
         "name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-        "acronym": "OSRSG-CAAC",
+        "acronym": "SRSG-CAAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -13041,7 +13041,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:69920669e2",
         "name": "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict",
-        "acronym": "OSRSG-SVC",
+        "acronym": "SRSG-SVC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -13297,7 +13297,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:9a789bfb19",
         "name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-        "acronym": "OSRSG-VAC",
+        "acronym": "SRSG-VAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -32439,12 +32439,12 @@
       }
     },
     {
-      "id": "section-8~not-itemized-in-the-section-document",
+      "id": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77",
       "parentId": "section-8",
       "tier": "budget_unit",
       "kind": "allocation",
       "code": null,
-      "label": "Not itemized in the section document",
+      "label": "Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)",
       "amount": 4222900,
       "basis": "derived",
       "values": {
@@ -32545,8 +32545,13 @@
           "tableTitle": "Table 2"
         }
       },
-      "unitType": "unassigned",
+      "unitType": "combined_entity",
       "role": "source_node",
+      "basisNote": {
+        "text": "Combined regular-budget expenditure of the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone. The Introduction includes it in the Section 8 total. The section document does not include these courts and names them in a footnote to its table of posts.",
+        "symbol": "A/80/6 (Sect. 8)",
+        "pdfPage": 86
+      },
       "fundingBreakdownTotal": 4222900
     },
     {
@@ -47487,7 +47492,7 @@
       "entity": {
         "id": "entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f",
         "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
-        "acronym": "UN Women",
+        "acronym": "UN-Women",
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2017%29&l=en&t=docx"
       },
@@ -47724,7 +47729,7 @@
       "entity": {
         "id": "entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f",
         "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
-        "acronym": "UN Women",
+        "acronym": "UN-Women",
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2017%29&l=en&t=docx"
       },
