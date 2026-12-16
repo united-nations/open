@@ -102,33 +102,64 @@ def reviewed_reference(financial, citation_source, identity, year, measure, row_
     }
 
 
-# Printed programme-of-work subtotals that differ from the sum of their printed
-# rows, while the printed parent agrees with that sum (source arithmetic
-# errors, confirmed by the independent harness, SOURCE_ARITH). The node shows
-# the sum of its rows and a note that cites the printed subtotal.
-# (metric, year, node id) -> printed subtotal.
+# Printed subtotals that differ from the sum of their printed rows (owner
+# decision B6, revised: show what the documents print and link there; no
+# reader-facing note). Every node keeps its printed value. The build lists each
+# case: a new or changed difference fails check_tree / the breakdown check.
+# Signed as parent minus children. (metric, year, node id) -> difference.
+#  - Programme-of-work subtotals with source arithmetic errors (harness
+#    SOURCE_ARITH); the printed Total above them agrees with the rows, so the
+#    wrapper above differs by the opposite amount.
+#  - Corr.1 S24 subtotal kept while its rows changed; section 1 LDC travel line.
+# Programme-of-work subtotals with source arithmetic errors: (metric, year,
+# node id) -> printed subtotal. The node keeps it; generated roll-ups above it
+# keep the sum of the rows, which is what the printed Total above prints.
 REVIEWED_SUBTOTAL_ERRORS = {
     ('proposed', 2022, 'section-29G~section-wide-allocations~programme-of-work'): 15531300,
     ('proposed', 2025, 'section-29D~section-wide-allocations~programme-of-work'): 14469400,
     ('proposed', 2027, 'section-5~department-of-peace-operations~programme-of-work'): 6090100,
+    ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs~programme-of-work'): 103318100,
+    ('proposed', 2027, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): 191643200,
+    ('expenditure', 2024, 'section-5~department-of-peace-operations~programme-of-work'): 5248900,
 }
 
-# Reviewed parent/child differences kept as printed (signed: parent minus
-# children), each with the note that the sidebar shows.
-# (metric, year, node id) -> (difference, note).
+# Generated wrappers whose printed table Total ("Subtotal, 1") agrees with
+# the rows rather than with the printed subtotal below it: the wrapper cites
+# that Total, so the source overlay links to it. (metric, year, wrapper id) ->
+# (cell, release measure, row label, physical PDF page).
+PARENT_BINDINGS = {
+    ('proposed', 2022, 'section-29G~section-wide-allocations'): (
+        'ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0010|c0008', 'estimate_before_recosting', 'Subtotal, 1', 31),
+    ('proposed', 2025, 'section-29D~section-wide-allocations'): (
+        'ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0012|c0008', 'estimate_before_recosting', 'Subtotal, 1', 25),
+}
+
+# Printed subtotal cells that the release does not bind (it shows the sum of
+# the rows there). (metric, year, node id) -> (cell, release measure, row
+# label, physical PDF page).
+SUBTOTAL_BINDINGS = {
+    ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs~programme-of-work'): (
+        'ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0013|c0008', 'estimate', 'Subtotal, C', 47),
+    ('proposed', 2027, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): (
+        'ppb2027:A_81_6 (SECT. 24)|word/document.xml|t0045|r0010|c0008', 'proposed', 'Subtotal, C', 50),
+    ('expenditure', 2024, 'section-5~department-of-peace-operations~programme-of-work'): (
+        'ppb2026:A_80_6 (SECT. 5)|word/document.xml|t0022|r0010|c0001', 'expenditure', 'Subtotal, C', 27),
+}
+
 REVIEWED_SOURCE_DIFFERENCES = {
-    ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): (
-        861200,
-        'Corr.1 retains a printed subtotal of $198,776,300; its corrected children sum to $197,915,100. This is a source inconsistency.',
-    ),
-    ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62'): (
-        -861200,
-        'The printed programme-of-work subtotal (Corr.1) exceeds its corrected rows by $861,200; the office total agrees with the corrected rows.',
-    ),
-    ('approved', 2024, 'section-1'): (
-        10000,
-        'A/79/6 (Sect. 1) Table 1.5 prints $1,544,100 as the General Assembly total for travel of representatives of the least developed countries; its object rows and the annex print $1,554,100. The units of this section therefore add to $10,000 less than the printed section total.',
-    ),
+    ('proposed', 2022, 'section-29G~section-wide-allocations~programme-of-work'): 18000,
+    ('proposed', 2022, 'section-29G~section-wide-allocations'): -18000,
+    ('proposed', 2025, 'section-29D~section-wide-allocations~programme-of-work'): -110300,
+    ('proposed', 2025, 'section-29D~section-wide-allocations'): 110300,
+    ('proposed', 2027, 'section-5~department-of-peace-operations~programme-of-work'): 9000,
+    ('proposed', 2027, 'section-5~department-of-peace-operations'): -9000,
+    ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): 861200,
+    ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62'): -861200,
+    ('approved', 2024, 'section-1'): 10000,
+    ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs~programme-of-work'): -156100,
+    ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs'): 156100,
+    ('proposed', 2027, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): 180000,
+    ('proposed', 2027, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62'): -180000,
 }
 
 
@@ -577,12 +608,49 @@ def label_section3_requirements_basis(payload, metric):
     }
 
 
+def bind_expenditure_subtotals(payload, financial, citation_source):
+    """Show printed regular-budget expenditure subtotals that the release
+    replaced with the sum of their rows (owner decision B6). The node shows the
+    printed subtotal; its printed parent keeps the sum of the rows. Both
+    differences are flagged so that check_tree lists them."""
+    year = payload['meta']['year']
+    nodes = {n['id']: n for n in payload['nodes']}
+    for (metric, target_year, node_id), printed in REVIEWED_SUBTOTAL_ERRORS.items():
+        if (metric, target_year) != ('expenditure', year):
+            continue
+        cell, measure, row_label, page = SUBTOTAL_BINDINGS[(metric, target_year, node_id)]
+        amount, source = reviewed_reference(financial, citation_source, cell, year, measure, row_label, page)
+        node = nodes[node_id]
+        rows = [n for n in nodes.values() if n['parentId'] == node_id]
+        rows_total = sum(n['values']['regular_budget'] for n in rows)
+        if amount != printed or node['values'].get('regular_budget') != rows_total:
+            raise ValueError(f'Reviewed expenditure subtotal changed for {node_id} in {year}')
+        delta = printed - rows_total
+        node['values']['regular_budget'] = printed
+        node['metricValues']['expenditure'] = dict(node['values'])
+        for key in ['amount', 'allSourcesAmount', 'fundingBreakdownTotal']:
+            if key in node:
+                node[key] += delta
+        node['metricAmounts']['expenditure'] = node['amount']
+        node['metricSources'].setdefault('expenditure', {})['regular_budget'] = [source]
+        node['basis'] = 'printed'
+        parent = nodes[node['parentId']]
+        for target, sign in ((node, 1), (parent, -1)):
+            for key in ['regular_budget', 'total_all_sources', 'selected_funding_sources']:
+                record = target['breakdowns'][key]
+                if target is parent:
+                    record['childAmount'] += delta
+                record['difference'] = sign * delta
+                record['outcome'] = 'printed_source_discrepancy'
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
     add_basis_notes(payload, metric)
     disclose_section8_introduction_difference(payload, metric)
     if metric == 'expenditure':
         disclose_introduction_expenditure_differences(payload)
         apply_edition_2020_controls(payload, metric)
+        bind_expenditure_subtotals(payload, financial, citation_source)
         mark_schedule2_incomplete(payload)
         return
     year = payload['meta']['year']
@@ -714,38 +782,46 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
             continue
         node = nodes[node_id]
         rows = [n for n in nodes.values() if n['parentId'] == node_id]
+        binding = SUBTOTAL_BINDINGS.get((target_metric, target_year, node_id))
+        if binding:
+            cell, measure, row_label, page = binding
+            amount, source = reviewed_reference(financial, citation_source, cell, year, measure, row_label, page)
+            if amount != printed or node['amount'] != sum(n['amount'] for n in rows):
+                raise ValueError(f'Reviewed subtotal binding changed for {node_id} in {year}')
+            set_amount(node, amount, [source])
         if node['amount'] != printed or not rows or any('regular_budget' not in n['values'] for n in rows):
             raise ValueError(f'Reviewed subtotal error changed for {node_id} in {year}')
-        cited = node['metricSources'][metric]['regular_budget']
-        if len(cited) != 1:
-            raise ValueError(f'Expected one printed subtotal citation for {node_id}')
-        source = cited[0]
+        node['basis'] = 'printed'
         rows_total = sum(n['amount'] for n in rows)
-        set_amount(node, rows_total)
-        node['basis'] = 'derived'
         # Generated roll-ups above the subtotal added the printed subtotal;
-        # move them with it. Stop at the first parent that is not such a
-        # roll-up: that is the printed total which agrees with the rows.
+        # give them the sum of the rows instead. Stop at the first parent that
+        # is not such a roll-up: that printed total agrees with the rows.
+        effective = {node_id: rows_total}
         delta = rows_total - printed
         parent = node['parentId']
         while parent:
             ancestor = nodes[parent]
-            children_total = sum(n['amount'] for n in nodes.values() if n['parentId'] == parent)
+            children_total = sum(effective.get(n['id'], n['amount'])
+                                 for n in nodes.values() if n['parentId'] == parent)
             if ancestor['amount'] != children_total - delta:
                 break
             set_amount(ancestor, children_total)
+            effective[parent] = children_total
             parent = ancestor['parentId']
-        node['sourceDiscrepancy'] = {'printedAmount': printed, 'childAmount': rows_total, 'source': source}
-        node['note'] = (
-            f"Sum of the itemized rows. {source['symbol']} prints a subtotal of {_fmt(printed)} "
-            f"(\"{source['rowLabel']}\", p. {source['pdfPage']}); its itemized rows add to {_fmt(rows_total)}. "
-            'The printed parent total agrees with the rows.'
-        )
 
-    for (target_metric, target_year, node_id), (difference, note) in REVIEWED_SOURCE_DIFFERENCES.items():
+    for (target_metric, target_year, node_id), binding in PARENT_BINDINGS.items():
+        if (target_metric, target_year) != (metric, year):
+            continue
+        cell, measure, row_label, page = binding
+        amount, source = reviewed_reference(financial, citation_source, cell, year, measure, row_label, page)
+        if nodes[node_id]['amount'] != amount:
+            raise ValueError(f'Printed Total changed for {node_id} in {year}')
+        set_amount(nodes[node_id], amount, [source])
+        nodes[node_id]['basis'] = 'printed'
+
+    for (target_metric, target_year, node_id), difference in REVIEWED_SOURCE_DIFFERENCES.items():
         if (target_metric, target_year) == (metric, year):
             source_discrepancies[node_id] = difference
-            nodes[node_id]['note'] = note
 
     if metric == 'proposed' and year == 2027:
         controls = (
@@ -769,9 +845,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
             for node in (section_node, wrapper):
                 set_amount(node, amount, [source])
                 node['basis'] = 'printed'
-                node['note'] = 'Uses the printed regular-budget section total. The source programme-of-work subtotal differs from its itemized amounts.'
             programme_id = f'{wrapper_id}~programme-of-work'
-            nodes[programme_id]['note'] = 'The printed programme-of-work subtotal differs from the sum of its itemized amounts.'
             source_discrepancies[wrapper_id] = section_difference
             source_discrepancies[programme_id] = programme_difference
             parent = section_node['parentId']
@@ -794,7 +868,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         source = reference('A/79/6 (Sect. 24)/Corr.1', 9, 'Total', 2025, 'Annex III')
         source['operand'] = {'amount': 240210200, 'currency': 'USD'}
         set_amount(node, 240210200, [source])
-        node['note'] = 'Corrected explicit section control from corrigendum Annex III. The printed programme-of-work subtotal has a separate source inconsistency.'
+        node['note'] = 'Corrected explicit section control from corrigendum Annex III.'
         # Part/root are calculated rollups, not independent source controls.
         parent = node['parentId']
         while parent:

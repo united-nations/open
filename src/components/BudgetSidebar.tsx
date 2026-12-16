@@ -473,20 +473,6 @@ function BudgetDisclosureItem({ item }: { item: BudgetDisclosure }) {
           />
         </div>
       );
-    case "sourceDiscrepancy":
-      return (
-        <div className="space-y-1 text-xs">
-          <RowDetailsAmount
-            label={`Subtotal printed in ${item.reference.symbol}`}
-            value={formatPrintedUsd(item.printedAmount)}
-          />
-          <RowDetailsAmount
-            label="Sum of the itemized rows, shown here"
-            value={formatPrintedUsd(item.childAmount)}
-          />
-          <SourceReferenceLinks references={[item.reference]} />
-        </div>
-      );
     default: {
       const unknown: never = item;
       throw new Error(`Unknown budget disclosure ${JSON.stringify(unknown)}`);

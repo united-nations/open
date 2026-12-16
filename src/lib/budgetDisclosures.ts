@@ -48,12 +48,6 @@ export type BudgetDisclosure =
       printedAmount: number;
       shownAmount: number;
       difference: number;
-    }
-  | {
-      kind: "sourceDiscrepancy";
-      printedAmount: number;
-      childAmount: number;
-      reference: BudgetNodeSource;
     };
 
 function finite(value: unknown, field: string, id: string): number {
@@ -138,27 +132,6 @@ export function budgetNodeDisclosures(node: BudgetNode): BudgetDisclosure[] {
       printedAmount: printed,
       shownAmount: shown,
       difference: gap,
-    });
-  }
-  if (node.sourceDiscrepancy) {
-    const { printedAmount, childAmount, source } = node.sourceDiscrepancy;
-    if (!source?.url || !source.symbol)
-      throw new Error(
-        `Budget node ${node.id}: sourceDiscrepancy has no printed source`,
-      );
-    out.push({
-      kind: "sourceDiscrepancy",
-      printedAmount: finite(
-        printedAmount,
-        "sourceDiscrepancy.printedAmount",
-        node.id,
-      ),
-      childAmount: finite(
-        childAmount,
-        "sourceDiscrepancy.childAmount",
-        node.id,
-      ),
-      reference: source,
     });
   }
   return out;

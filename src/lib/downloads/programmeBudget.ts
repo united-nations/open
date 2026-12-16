@@ -202,7 +202,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "notes",
     type: "text",
     description:
-      "Note on the figure, as the detail panel shows it: for example a reviewed correction of the source (such as a printed subtotal replaced by the sum of its rows) or what a printed amount includes.",
+      "Note on the figure, as the detail panel shows it: for example a reviewed correction of the source or what a printed amount includes.",
   },
   {
     ...ROW_TYPE_COLUMN,

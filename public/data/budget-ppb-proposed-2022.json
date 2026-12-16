@@ -30221,11 +30221,11 @@
       "code": null,
       "label": "Section-wide allocations",
       "amount": 16421500,
-      "basis": "derived_available_funding_sum",
+      "basis": "printed",
       "values": {
         "regular_budget": 16421500
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 16421500
@@ -30244,103 +30244,35 @@
       "metricAmounts": {
         "proposed": 16421500
       },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 16421500,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
-        }
-      },
       "metricSources": {
         "proposed": {
           "regular_budget": [
             {
               "symbol": "A/76/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0003|c0008",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2022 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 908200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0005|c0008",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Programme planning, finance and budget",
-              "columnHeader": "2022 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 3121900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0006|c0008",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Human resources management",
-              "columnHeader": "2022 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 2809700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0007|c0008",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Support services",
-              "columnHeader": "2022 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 7827100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 29G)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=31",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0008|c0008",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0010|c0008",
               "pdfPage": 31,
               "pageStatus": "located",
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Information and communications technology operations",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Subtotal, 1",
               "columnHeader": "2022 estimate (before recosting)",
               "tableTitle": "(1) Regular budget",
+              "label": "Regular budget",
               "operand": {
-                "amount": 1754600,
+                "amount": 16421500,
                 "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              }
             }
           ]
+        }
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 16439500,
+          "difference": -18000,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },
@@ -30397,48 +30329,15 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
-      "amount": 15513300,
-      "basis": "derived",
+      "amount": 15531300,
+      "basis": "printed",
       "values": {
-        "regular_budget": 15513300
+        "regular_budget": 15531300
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 15513300
-        }
-      },
-      "note": "Sum of the itemized rows. A/76/6 (Sect. 29G) prints a subtotal of $15,531,300 (\"Subtotal, B\", p. 31); its itemized rows add to $15,513,300. The printed parent total agrees with the rows.",
-      "metricAmounts": {
-        "proposed": 15513300
-      },
-      "sourceDiscrepancy": {
-        "printedAmount": 15531300,
-        "childAmount": 15513300,
-        "source": {
-          "symbol": "A/76/6 (Sect. 29G)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=31",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0009|c0008",
-          "pdfPage": 31,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "Subtotal, B",
-          "columnHeader": "2022 estimate (before recosting)",
-          "tableTitle": "(1) Regular budget",
-          "operand": {
-            "amount": 15531300,
-            "currency": "USD"
-          },
-          "label": "regular budget"
-        }
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 15513300,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "regular_budget": 15531300
         }
       },
       "metricSources": {
@@ -30446,73 +30345,34 @@
           "regular_budget": [
             {
               "symbol": "A/76/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0005|c0008",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Programme planning, finance and budget",
-              "columnHeader": "2022 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 3121900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0006|c0008",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Human resources management",
-              "columnHeader": "2022 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 2809700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=30",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0007|c0008",
-              "pdfPage": 30,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Support services",
-              "columnHeader": "2022 estimate (before recosting)",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 7827100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 29G)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029G%29&l=en&t=pdf#page=31",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0008|c0008",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 29G)|word/document.xml|t0020|r0009|c0008",
               "pdfPage": 31,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Information and communications technology operations",
+              "rowLabel": "Subtotal, B",
               "columnHeader": "2022 estimate (before recosting)",
               "tableTitle": "(1) Regular budget",
               "operand": {
-                "amount": 1754600,
+                "amount": 15531300,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget"
             }
           ]
+        }
+      },
+      "note": "This selected source outline does not publish a value for this funding stream.",
+      "metricAmounts": {
+        "proposed": 15531300
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 15513300,
+          "difference": 18000,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },

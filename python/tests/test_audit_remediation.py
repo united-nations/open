@@ -226,9 +226,33 @@ class AuditRemediationTests(unittest.TestCase):
                     if row.get('expenses_type', 'E06') == 'E06':
                         controls[int(row['calendar_year'])] += float(row['amount'])
         for year, expected in controls.items():
+            if year < 2012:  # Owner decision D4: Locations starts in 2012.
+                continue
             actual = next(n['total'] for n in read(f'country-expenses-{year}.json') if n['iso3']=='CUW')
             self.assertAlmostEqual(actual,expected,places=2)
 
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PrintedSubtotalTests(unittest.TestCase):
+    """Owner decision B6: printed subtotals show the printed value, no note."""
+
+    def test_every_reviewed_case_shows_its_printed_value_without_a_note(self):
+        from budget_source_exceptions import REVIEWED_SUBTOTAL_ERRORS, REVIEWED_SOURCE_DIFFERENCES
+        for (metric, year, node_id), printed in REVIEWED_SUBTOTAL_ERRORS.items():
+            data = read(f'budget-ppb-{metric}-{year}.json')
+            node = next(n for n in data['nodes'] if n['id'] == node_id)
+            self.assertEqual(node['values']['regular_budget'], printed, node_id)
+            self.assertEqual(node['basis'], 'printed', node_id)
+            self.assertNotIn('sourceDiscrepancy', node)
+            cited = node['metricSources'][metric]['regular_budget']
+            self.assertEqual([c['operand']['amount'] for c in cited], [printed], node_id)
+        for (metric, year, node_id), difference in REVIEWED_SOURCE_DIFFERENCES.items():
+            data = read(f'budget-ppb-{metric}-{year}.json')
+            node = next(n for n in data['nodes'] if n['id'] == node_id)
+            record = node['breakdowns']['regular_budget']
+            self.assertEqual((record['difference'], record['outcome']),
+                             (difference, 'printed_source_discrepancy'), node_id)
+            self.assertNotRegex(node.get('note') or '', r'itemized|subtotal|LDC|least developed', node_id)

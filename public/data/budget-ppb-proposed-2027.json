@@ -829,7 +829,7 @@
       "values": {
         "regular_budget": 219128800
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 219128800
@@ -873,10 +873,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 219128800,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "childAmount": 219308800,
+          "difference": -180000,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },
@@ -887,15 +887,15 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
-      "amount": 191463200,
-      "basis": "derived",
+      "amount": 191643200,
+      "basis": "printed",
       "values": {
-        "regular_budget": 191463200
+        "regular_budget": 191643200
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 191463200
+          "regular_budget": 191643200
         }
       },
       "metricSources": {
@@ -904,84 +904,33 @@
             {
               "symbol": "A/81/6 (Sect. 24)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=50",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 24)|word/document.xml|t0045|r0006|c0008",
+              "sourceCellId": "ppb2027:A_81_6 (SECT. 24)|word/document.xml|t0045|r0010|c0008",
               "pdfPage": 50,
               "pageStatus": "located",
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Human rights mainstreaming, right to development, and research and analysis",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Subtotal, C",
               "columnHeader": "2027 proposed",
               "tableTitle": "(1) Regular budget",
+              "label": "Regular budget",
               "operand": {
-                "amount": 34413900,
+                "amount": 191643200,
                 "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=50",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 24)|word/document.xml|t0045|r0007|c0008",
-              "pdfPage": 50,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Supporting human rights treaty bodies",
-              "columnHeader": "2027 proposed",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 18853200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=50",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 24)|word/document.xml|t0045|r0008|c0008",
-              "pdfPage": 50,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Advisory services, technical cooperation and field activities",
-              "columnHeader": "2027 proposed",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 103964600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=50",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 24)|word/document.xml|t0045|r0009|c0008",
-              "pdfPage": 50,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Supporting the Human Rights Council, its subsidiary bodies and mechanisms",
-              "columnHeader": "2027 proposed",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 34231500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              }
             }
           ]
         }
       },
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "proposed": 191463200
+        "proposed": 191643200
       },
       "breakdowns": {
         "regular_budget": {
           "childAmount": 191463200,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "difference": 180000,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },
@@ -7177,7 +7126,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2011%29&l=en&t=docx"
       },
-      "note": "Uses the printed regular-budget section total. The source programme-of-work subtotal differs from its itemized amounts.",
+      "note": "The value is source-bound, but this gate does not certify a complete lower allocation. Its lineage may combine several printed source controls, but those are not the expandable lower rows shown on the page; the displayed-child sum is therefore left blank.",
       "metricAmounts": {
         "proposed": 11029000
       },
@@ -7240,7 +7189,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2011%29&l=en&t=docx"
       },
-      "note": "Uses the printed regular-budget section total. The source programme-of-work subtotal differs from its itemized amounts.",
+      "note": "The generated wrapper cannot publish an all-source value because at least one of RB, OA or XB is unavailable.",
       "metricAmounts": {
         "proposed": 11029000
       },
@@ -7340,7 +7289,7 @@
           ]
         }
       },
-      "note": "The printed programme-of-work subtotal differs from the sum of its itemized amounts.",
+      "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 7764000
       },
@@ -12075,7 +12024,7 @@
       "values": {
         "regular_budget": 7351200
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 7351200
@@ -12119,10 +12068,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 7351200,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "childAmount": 7360200,
+          "difference": -9000,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },
@@ -12133,48 +12082,15 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
-      "amount": 6081100,
-      "basis": "derived",
+      "amount": 6090100,
+      "basis": "printed",
       "values": {
-        "regular_budget": 6081100
+        "regular_budget": 6090100
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 6081100
-        }
-      },
-      "note": "Sum of the itemized rows. A/81/6 (Sect. 5) prints a subtotal of $6,090,100 (\"Subtotal, B\", p. 29); its itemized rows add to $6,081,100. The printed parent total agrees with the rows.",
-      "metricAmounts": {
-        "proposed": 6081100
-      },
-      "sourceDiscrepancy": {
-        "printedAmount": 6090100,
-        "childAmount": 6081100,
-        "source": {
-          "symbol": "A/81/6 (Sect. 5)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
-          "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0009|c0008",
-          "pdfPage": 29,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "Subtotal, B",
-          "columnHeader": "2027 proposed",
-          "tableTitle": "(1) Regular budget",
-          "operand": {
-            "amount": 6090100,
-            "currency": "USD"
-          },
-          "label": "regular budget"
-        }
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 6081100,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "regular_budget": 6090100
         }
       },
       "metricSources": {
@@ -12183,72 +12099,33 @@
             {
               "symbol": "A/81/6 (Sect. 5)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0007|c0008",
+              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0009|c0008",
               "pdfPage": 29,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Rule of law and security institutions",
+              "rowLabel": "Subtotal, B",
               "columnHeader": "2027 proposed",
               "tableTitle": "(1) Regular budget",
               "operand": {
-                "amount": 1125900,
+                "amount": 6090100,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0006|c0008",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Military",
-              "columnHeader": "2027 proposed",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 634600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0008|c0008",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Policy, evaluation and training",
-              "columnHeader": "2027 proposed",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 290000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0005|c0008",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Operations",
-              "columnHeader": "2027 proposed",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4030600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget"
             }
           ]
+        }
+      },
+      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
+      "metricAmounts": {
+        "proposed": 6090100
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 6081100,
+          "difference": 9000,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },
@@ -15469,7 +15346,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2029E%29&l=en&t=docx"
       },
-      "note": "Uses the printed regular-budget section total. The source programme-of-work subtotal differs from its itemized amounts.",
+      "note": "The value is source-bound, but this gate does not certify a complete lower allocation. Its lineage may combine several printed source controls, but those are not the expandable lower rows shown on the page; the displayed-child sum is therefore left blank.",
       "metricAmounts": {
         "proposed": 84903500
       },
@@ -15532,7 +15409,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2029E%29&l=en&t=docx"
       },
-      "note": "Uses the printed regular-budget section total. The source programme-of-work subtotal differs from its itemized amounts.",
+      "note": "The generated wrapper cannot publish an all-source value because at least one of RB, OA or XB is unavailable.",
       "metricAmounts": {
         "proposed": 84903500
       },
@@ -15632,7 +15509,7 @@
           ]
         }
       },
-      "note": "The printed programme-of-work subtotal differs from the sum of its itemized amounts.",
+      "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 83618400
       },
@@ -29324,7 +29201,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "Uses the printed regular-budget section total. The source programme-of-work subtotal differs from its itemized amounts.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
       "metricAmounts": {
         "proposed": 24088500
       },
@@ -29387,7 +29264,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "Uses the printed regular-budget section total. The source programme-of-work subtotal differs from its itemized amounts.",
+      "note": "Orthogonal sum of the generated wrapper's complete RB, OA and XB values.",
       "metricAmounts": {
         "proposed": 24088500
       },
@@ -29441,7 +29318,7 @@
           ]
         }
       },
-      "note": "The printed programme-of-work subtotal differs from the sum of its itemized amounts.",
+      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
         "proposed": 20815800
       },

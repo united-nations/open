@@ -2831,7 +2831,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
-      "note": "A/79/6 (Sect. 1) Table 1.5 prints $1,544,100 as the General Assembly total for travel of representatives of the least developed countries; its object rows and the annex print $1,554,100. The units of this section therefore add to $10,000 less than the printed section total.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
       "metricAmounts": {
         "approved": 92383700
       },

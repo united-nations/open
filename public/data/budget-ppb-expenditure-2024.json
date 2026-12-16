@@ -28170,9 +28170,9 @@
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 6457700,
-          "difference": 0,
-          "outcome": "exact",
+          "childAmount": 6485900,
+          "difference": -28200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "complete"
         },
         "other_assessed": {
@@ -28188,15 +28188,15 @@
           "completeness": "complete"
         },
         "total_all_sources": {
-          "childAmount": 173389400,
-          "difference": 0,
-          "outcome": "exact",
+          "childAmount": 173417600,
+          "difference": -28200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "complete"
         },
         "selected_funding_sources": {
-          "childAmount": 173389400,
-          "difference": 0,
-          "outcome": "exact",
+          "childAmount": 173417600,
+          "difference": -28200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "complete"
         }
       },
@@ -28283,17 +28283,17 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
-      "amount": 140155900,
-      "basis": "derived",
+      "amount": 140184100,
+      "basis": "printed",
       "values": {
-        "regular_budget": 5220700,
+        "regular_budget": 5248900,
         "other_assessed": 81653500,
         "extrabudgetary": 53281700
       },
       "completeness": "complete",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 5220700,
+          "regular_budget": 5248900,
           "other_assessed": 81653500,
           "extrabudgetary": 53281700
         }
@@ -28304,68 +28304,17 @@
             {
               "symbol": "A/80/6 (Sect. 5)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%205%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 5)|word/document.xml|t0022|r0006|c0001",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 5)|word/document.xml|t0022|r0010|c0001",
               "pdfPage": 27,
               "pageStatus": "located",
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Operations",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Subtotal, C",
               "columnHeader": "2024 expenditurea",
               "tableTitle": "(1) Regular budget",
-              "label": "regular budget \u2014 supporting row for calculated total",
+              "label": "Regular budget",
               "operand": {
-                "amount": 3339700,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%205%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 5)|word/document.xml|t0022|r0007|c0001",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Military",
-              "columnHeader": "2024 expenditurea",
-              "tableTitle": "(1) Regular budget",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 505700,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%205%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 5)|word/document.xml|t0022|r0008|c0001",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Rule of law and security institutions",
-              "columnHeader": "2024 expenditurea",
-              "tableTitle": "(1) Regular budget",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 1057600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%205%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 5)|word/document.xml|t0022|r0009|c0001",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Policy, evaluation and training",
-              "columnHeader": "2024 expenditurea",
-              "tableTitle": "(1) Regular budget",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 317700,
+                "amount": 5248900,
                 "currency": "USD"
               }
             }
@@ -28410,14 +28359,14 @@
           ]
         }
       },
-      "allSourcesAmount": 140155900,
-      "fundingBreakdownTotal": 140155900,
+      "allSourcesAmount": 140184100,
+      "fundingBreakdownTotal": 140184100,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 5220700,
-          "difference": 0,
-          "outcome": "exact",
+          "difference": 28200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "complete"
         },
         "other_assessed": {
@@ -28434,14 +28383,14 @@
         },
         "total_all_sources": {
           "childAmount": 140155900,
-          "difference": 0,
-          "outcome": "exact",
+          "difference": 28200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "complete"
         },
         "selected_funding_sources": {
           "childAmount": 140155900,
-          "difference": 0,
-          "outcome": "exact",
+          "difference": 28200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "complete"
         }
       },
@@ -28509,7 +28458,7 @@
       },
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "expenditure": 140155900
+        "expenditure": 140184100
       }
     },
     {

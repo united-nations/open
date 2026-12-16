@@ -7323,7 +7323,7 @@
       "values": {
         "regular_budget": 109320500
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 109320500
@@ -7367,10 +7367,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 109320500,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "childAmount": 109164400,
+          "difference": 156100,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },
@@ -7473,15 +7473,15 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
-      "amount": 103474200,
-      "basis": "derived_available_funding_sum",
+      "amount": 103318100,
+      "basis": "printed",
       "values": {
-        "regular_budget": 103474200
+        "regular_budget": 103318100
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 103474200
+          "regular_budget": 103318100
         }
       },
       "metricSources": {
@@ -7489,136 +7489,34 @@
           "regular_budget": [
             {
               "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=46",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0006|c0008",
-              "pdfPage": 46,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Prevention, management and resolution of conflicts",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 31319600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=46",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0007|c0008",
-              "pdfPage": 46,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Electoral assistance",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4566100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=46",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0008|c0008",
-              "pdfPage": 46,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Security Council affairs",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 8261700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0009|c0008",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0013|c0008",
               "pdfPage": 47,
               "pageStatus": "located",
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Decolonization",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Subtotal, C",
               "columnHeader": "2026 estimate",
               "tableTitle": "(1) Regular budget",
+              "label": "Regular budget",
               "operand": {
-                "amount": 989400,
+                "amount": 103318100,
                 "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0010|c0008",
-              "pdfPage": 47,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Question of Palestine",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 3209900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0011|c0008",
-              "pdfPage": 47,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Peacebuilding Support Office",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 54773600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0045|r0012|c0008",
-              "pdfPage": 47,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "7. Cooperation between the United Nations and the League of Arab States",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 353900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              }
             }
           ]
         }
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "proposed": 103474200
+        "proposed": 103318100
       },
       "breakdowns": {
         "regular_budget": {
           "childAmount": 103474200,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "difference": -156100,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         }
       }
     },

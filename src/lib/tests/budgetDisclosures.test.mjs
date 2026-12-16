@@ -43,10 +43,11 @@ test("every PPB/PKO node disclosure reads, and each reviewed record is shown", (
       if (node.basisNote) assert.ok(items.some((i) => i.kind === "basis"));
       if (node.controlDifference)
         assert.ok(items.some((i) => i.kind === "control"));
-      if (node.sourceDiscrepancy)
-        assert.ok(items.some((i) => i.kind === "sourceDiscrepancy"));
+      // Owner decision B6: printed subtotals that differ from their rows
+      // show the printed value and carry no reader-facing record.
+      assert.equal(node.sourceDiscrepancy, undefined, node.id);
       // Every reviewed record also explains itself in words.
-      if (node.controlDifference || node.sourceDiscrepancy)
+      if (node.controlDifference)
         assert.ok(
           items.some((i) => i.kind === "note"),
           node.id,
@@ -59,9 +60,7 @@ test("every PPB/PKO node disclosure reads, and each reviewed record is shown", (
           );
     }
   }
-  assert.ok(
-    kinds.basis >= 1 && kinds.control >= 1 && kinds.sourceDiscrepancy >= 1,
-  );
+  assert.ok(kinds.basis >= 1 && kinds.control >= 1);
 });
 
 test("a malformed disclosure fails loudly", () => {
@@ -81,12 +80,6 @@ test("a malformed disclosure fails loudly", () => {
     budgetNodeDisclosures({
       ...base,
       basisNote: { text: "t", symbol: "A/1", pdfPage: 0 },
-    }),
-  );
-  assert.throws(() =>
-    budgetNodeDisclosures({
-      ...base,
-      sourceDiscrepancy: { printedAmount: 1, childAmount: 2 },
     }),
   );
   const [control] = budgetNodeDisclosures({
