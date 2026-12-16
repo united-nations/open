@@ -18,12 +18,16 @@ SPEC.loader.exec_module(MODULE)
 
 
 class SecretariatOverviewTests(unittest.TestCase):
-    def test_entity_groups_come_from_validated_source_data(self) -> None:
-        classifications = MODULE.SECRETARIAT_ENTITIES["entities"]
-        self.assertEqual(classifications["UNHCR"]["group"], "other")
-        self.assertEqual(classifications["BINUH"]["group"], "spm")
-        self.assertEqual(classifications["MONUSCO"]["group"], "pko")
-        self.assertEqual(classifications["DOS"]["group"], "secretariat")
+    def test_map_kinds_come_from_validated_source_data(self) -> None:
+        # Map geography only; the financial groups are in the overview classification.
+        entities = MODULE.SECRETARIAT_ENTITIES["entities"]
+        self.assertNotIn("mapKind", entities["UNHCR"])
+        self.assertEqual(entities["BINUH"]["mapKind"], "spm")
+        self.assertEqual(entities["MONUSCO"]["mapKind"], "pko")
+        self.assertEqual(entities["UNSOS"]["mapKind"], "support")
+        self.assertEqual(entities["UNRoD"]["mapKind"], "other")
+        self.assertNotIn("mapKind", entities["DOS"])
+        self.assertNotIn("groups", MODULE.SECRETARIAT_ENTITIES)
 
     def test_primary_priority_is_only_a_placement_hint(self) -> None:
         source, taxonomy, snapshots = MODULE.resolve_records()
