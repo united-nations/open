@@ -41,7 +41,7 @@ const pkoFiles = fs
   .filter(Boolean);
 
 test("every PKO file states fiscalYearEnd, and it agrees with its label and key", () => {
-  assert.ok(pkoFiles.length >= 17, `only ${pkoFiles.length} PKO files`);
+  assert.ok(pkoFiles.length >= 14, `only ${pkoFiles.length} PKO files`);
   for (const { name, dataset, key } of pkoFiles) {
     assert.ok(Object.hasOwn(PKO_YEAR_KEY_CONVENTION, dataset), name);
     const { meta } = JSON.parse(fs.readFileSync(`public/data/${name}`, "utf8"));

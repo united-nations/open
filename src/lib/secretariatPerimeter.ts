@@ -71,13 +71,19 @@ export function isConvertedAmount(record: AmountRecord): boolean {
   );
 }
 
-/** The converted part of one entity's records and its source, or null if none. */
+/**
+ * The converted or estimated part of one entity's records and its source, or
+ * null if none. An "estimate" amountBasis (ITC 2021) counts, so the panel can
+ * call it an estimate.
+ */
 export function convertedAmount(
   records: readonly AmountRecord[],
   code: string,
 ): { amount: number; reference: string } | null {
   const estimates = records.filter(
-    (record) => record.code === code && isConvertedAmount(record),
+    (record) =>
+      record.code === code &&
+      (isConvertedAmount(record) || record.amountBasis === "estimate"),
   );
   if (!estimates.length) return null;
   return {
