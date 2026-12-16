@@ -99,6 +99,8 @@ WRAPPED_COUNTRY_PREFIXES = {
     "Türkiyeb",
     "United Kingdom of Great Britain",
     "United Kingdom of Great Britain and",
+    # 2025/26 credit tables (ST/ADM/SER.B/1091) wrap before "Ireland".
+    "United Kingdom of Great Britain and Northern",
 }
 
 
@@ -120,8 +122,9 @@ class Circular:
 
     @property
     def url(self) -> str:
-        # PK-04: a mission read from Umoja statements links to its first
-        # statement PDF, not to the index page that lists them.
+        # PK-04: a mission read from Umoja statements (only while its
+        # circular is not issued) links to its first statement PDF, not to
+        # the index page that lists them.
         if self.statement_documents:
             return self.statement_documents[0].url
         query = urlencode({"l": "en", "s": self.symbol, "t": "pdf"})
@@ -298,7 +301,11 @@ def mission_code(heading: str) -> str:
 
 
 def discover_prior_circulars() -> list[Circular]:
-    """Discover the prior cycle's statement PDFs from its list-based index."""
+    """Discover the 2025/26 statement PDFs from the prior-year index.
+
+    Only used for missions whose 2025/26 circular is not yet listed on the
+    main assessment index (see ``discover_circulars``).
+    """
     soup = BeautifulSoup(fetch(PRIOR_ASSESSMENTS_PAGE_URL).text, "html.parser")
     heading = next(
         (
@@ -369,7 +376,7 @@ def discover_prior_circulars() -> list[Circular]:
 def discover_circulars() -> dict[int, list[Circular]]:
     """Discover the target cycles from the official assessment index."""
     soup = BeautifulSoup(fetch(ASSESSMENTS_PAGE_URL).text, "html.parser")
-    by_period = {period: year for year, period in CYCLES.items() if year < 2025}
+    by_period = {period: year for year, period in CYCLES.items()}
     result: dict[int, list[Circular]] = {year: [] for year in CYCLES}
 
     for heading in soup.find_all("h5"):
@@ -400,7 +407,19 @@ def discover_circulars() -> dict[int, list[Circular]]:
                 )
             )
 
-    result[2025] = discover_prior_circulars()
+    # The issued 2025/26 circulars replace the provisional Umoja statements
+    # with the same symbol (same Member State amounts). A mission without an
+    # issued circular keeps its statements and their own symbol.
+    issued = {circular.mission_code: circular for circular in result[2025]}
+    for statement in discover_prior_circulars():
+        circular = issued.get(statement.mission_code)
+        if circular is None:
+            result[2025].append(statement)
+        elif circular.symbol != statement.symbol:
+            raise ValueError(
+                f"2025 {statement.mission_code}: circular {circular.symbol} and "
+                f"statements {statement.symbol} disagree"
+            )
 
     for year, circulars in result.items():
         codes = [circular.mission_code for circular in circulars]
@@ -795,7 +814,10 @@ def parse_statement_circular(circular: Circular) -> dict:
             for section in section_output
             if section["pages"][0] == 1
         ),
-        "summary": {"gross": gross, "net_before_us_tax_credit": net},
+        # The statements print no circular summary: the net total before the
+        # United States tax credit is not printed. Their section totals
+        # (checked above) equal the row sums, which include that credit.
+        "summary": {"gross": gross, "net_before_us_tax_credit": None},
         "sections": section_output,
         "statement_documents": [
             {"period": source.period, "symbol": source.symbol, "url": source.url}
@@ -844,11 +866,19 @@ def parse_circular(circular: Circular) -> dict:
             continue
         current["pages"].append(page_number)
         pending_name: list[str] = []
+        raised_name: list[tuple] = []
         for words in group_words_by_line(page):
             source_total = parse_section_total(words)
             if source_total:
                 current["source_total"] = source_total
                 continue
+            # A footnote letter after a name ("Naurub" in ST/ADM/SER.B/1086
+            # and 1090) can lift the name above the baseline of its figures.
+            # Join that name-only line with the next line only when the next
+            # line has figures and no name of its own.
+            if raised_name and not any(word[0] < 220 for word in words):
+                words = raised_name + words
+            raised_name = []
             row = parse_member_row(words)
             if row is None and pending_name and current["kind"] == "credit":
                 # In some sparse credit tables the wrapped United Kingdom row
@@ -889,6 +919,12 @@ def parse_circular(circular: Circular) -> dict:
             normalized_prefix = name_text.replace("\u2019", "'")
             if normalized_prefix in WRAPPED_COUNTRY_PREFIXES:
                 pending_name = name_words
+            elif (
+                name_words
+                and len(name_words) == len(words)
+                and canonical_country(name_text) in MEMBER_STATE_NAMES
+            ):
+                raised_name = words
 
     if not sections:
         raise ValueError(f"{circular.symbol} contains no Member State tables")
@@ -1059,6 +1095,12 @@ def parse_circular(circular: Circular) -> dict:
             f"{[(item['heading'], item['gross']) for item in section_output]}"
         )
 
+    parsed_net = sum(value["net"] for value in contributors.values()) + sum(
+        section["sign"] * section["unitemized_in_source"]["net"]
+        for section in unitemized_sections
+    )
+    check_summary_net(circular.symbol, summary, parsed_net, printed_rates)
+
     return {
         "mission_code": circular.mission_code,
         "mission_name": circular.mission_name,
@@ -1072,6 +1114,38 @@ def parse_circular(circular: Circular) -> dict:
         "printed_rates": printed_rates,
         "gross_matches_summary": parsed_gross == summary["gross"],
     }
+
+
+US_NAME = "United States of America"
+
+
+def check_summary_net(
+    symbol: str, summary: dict, parsed_net: int, printed_rates: list[dict]
+) -> None:
+    """Compare the printed summary net total with the signed row sum.
+
+    The rows' net sum (with any printed section balance without a row)
+    exceeds the printed net by the United States share of the staff
+    assessment, which the United States row retains for tax refunds. That share is the United States peacekeeping rate applied to
+    the printed staff assessment (gross minus net); fail if it is not.
+    """
+    printed_net = summary["net_before_us_tax_credit"]
+    staff = summary["gross"] - printed_net
+    retained = parsed_net - printed_net
+    us_rates = {
+        row["pair"][1]
+        for row in printed_rates
+        if row["name"] == US_NAME and row["kind"] == "assessment"
+    }
+    if staff <= 0 or not us_rates:
+        raise ValueError(f"{symbol}: no staff assessment or no United States rate: {summary}")
+    share = retained / staff
+    if not any(abs(share - rate / 100) <= 0.01 for rate in us_rates):
+        raise ValueError(
+            f"{symbol}: Member State net rows exceed the printed net total by "
+            f"{retained:,} ({share:.4f} of the staff assessment), not the United "
+            f"States rate {sorted(us_rates)}"
+        )
 
 
 def rows_per_assessment_section(parsed: list[dict]) -> int:
@@ -1211,11 +1285,7 @@ def export_cycle(cycle_year: int, circulars: list[Circular]) -> dict:
             "measure": "net_assessment",
             "total_gross_assessment": total_gross,
             "total_net_assessment": total_net,
-            "source_page": (
-                PRIOR_ASSESSMENTS_PAGE_URL
-                if cycle_year == 2025
-                else ASSESSMENTS_PAGE_URL
-            ),
+            "source_page": ASSESSMENTS_PAGE_URL,
             "scope": (
                 (
                     "Mission assessment documents indexed by the Committee on "
