@@ -52,24 +52,34 @@ test("excludes IRMCT in both years and ICAO only in 2024 without altering source
   }
 });
 
-test("retained 2024 and 2025 assessments have no unknown payment status", () => {
-  for (const [year, count] of [
-    // CEB's file of 18 November 2026 drops ITC 2024 and UN Women 2025.
-    [2024, 27],
-    [2025, 27],
-  ]) {
+test("every manifest year is shown, without IRMCT and ICAO 2024", () => {
+  // Owner decision (December 2026): earlier years are not filtered out.
+  // CEB's file of 18 November 2026 drops ITC 2024 and UN Women 2025.
+  const counts = { 2020: 26, 2021: 29, 2022: 29, 2023: 29, 2024: 27, 2025: 27 };
+  const manifest = JSON.parse(
+    fs.readFileSync("public/data/manifest.json", "utf8"),
+  );
+  assert.deepEqual(
+    manifest.cebAssessments.years,
+    Object.keys(counts).map(Number),
+  );
+  for (const [year, count] of Object.entries(counts)) {
     const source = JSON.parse(
       fs.readFileSync(`public/data/ceb-assessments-${year}.json`, "utf8"),
     );
     const displayed = assessmentsForDisplay(source);
     const groups = assessmentOrganizationGroups(displayed.contributors);
-    assert.equal(groups.length, count);
-    assert.equal(assessmentTotals(displayed.contributors).unknownCurrent, 0);
+    assert.equal(groups.length, count, year);
     assert.ok(groups.every(({ id }) => id !== "IRMCT"));
     assert.equal(
       groups.some(({ id }) => id === "ICAO"),
-      year === 2025,
+      year !== "2024",
     );
+    // 2024 and 2025 have no blank same-year payments after the exclusions;
+    // earlier years have some (shown as unknown, not zero).
+    const unknown = assessmentTotals(displayed.contributors).unknownCurrent;
+    if (year >= "2024") assert.equal(unknown, 0, year);
+    else if (year !== "2020") assert.ok(unknown > 0, year);
   }
 });
 

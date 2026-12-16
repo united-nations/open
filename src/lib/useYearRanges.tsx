@@ -2,7 +2,6 @@
 // build time (the app is a static export, so the file is known at build).
 // Regenerate the manifest before building if data years change.
 import manifest from "../../public/data/manifest.json";
-import { CEB_ASSESSMENT_DISPLAY_YEARS } from "@/lib/cebAssessments";
 
 interface YearRange {
   years: number[];
@@ -39,28 +38,14 @@ interface YearRanges {
   budgetPkoProposed: YearRange;
 }
 
-function assessmentDisplayRange(range: YearRange): YearRange {
-  const years = range.years.filter((year) =>
-    CEB_ASSESSMENT_DISPLAY_YEARS.includes(year),
-  );
-  const min = years[0];
-  const max = years[years.length - 1];
-  return { years, min, max, default: max };
-}
+// CEB assessment data shows every year in the manifest (owner decision,
+// December 2026: earlier years are not filtered out).
+export const CEB_ASSESSMENT_YEAR_RANGE: YearRange = manifest.cebAssessments;
 
-export const CEB_ASSESSMENT_YEAR_RANGE = assessmentDisplayRange(
-  manifest.cebAssessments,
-);
+export const CEB_ASSESSMENT_OUTSTANDING_YEAR_RANGE: YearRange =
+  manifest.cebAssessmentOutstanding;
 
-export const CEB_ASSESSMENT_OUTSTANDING_YEAR_RANGE = assessmentDisplayRange(
-  manifest.cebAssessmentOutstanding,
-);
-
-const YEAR_RANGES: YearRanges = {
-  ...manifest,
-  cebAssessments: CEB_ASSESSMENT_YEAR_RANGE,
-  cebAssessmentOutstanding: CEB_ASSESSMENT_OUTSTANDING_YEAR_RANGE,
-};
+const YEAR_RANGES: YearRanges = manifest;
 
 export function useYearRanges(): YearRanges {
   return YEAR_RANGES;

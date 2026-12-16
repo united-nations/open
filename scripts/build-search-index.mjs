@@ -449,10 +449,8 @@ export async function buildSearchIndex() {
     );
   }
 
-  const assessmentYears = yearsOf("cebAssessments").filter(
-    // As CEB_ASSESSMENT_DISPLAY_YEARS (src/lib/cebAssessments.ts).
-    (year) => [2024, 2025].includes(year),
-  );
+  // Every year in the manifest, as on the page (src/lib/pageYears.ts).
+  const assessmentYears = yearsOf("cebAssessments");
   for (const [id, { years, info: row }] of across(
     "cebAssessments",
     "ceb-assessments",

@@ -144,8 +144,7 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
 const assessments: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "The files cover the same years as the page. The source has earlier years, but they are not reliable enough to show.",
-    "Like the page, the files leave out organizations whose payment reporting is not reliable: IRMCT in all years and ICAO in 2024.",
+    "The files cover the same years as the page. Like the page, they leave out IRMCT in all years and ICAO in 2024, because their payment data is unavailable.",
     "Subtracting receipts from assessments does not give an outstanding balance. Use the outstanding_assessments table for that.",
     "The CEB assessments for “UN Secretariat” and “Peacekeeping Operations” overlap with the Secretariat downloads on regular budget and peacekeeping assessments, so adding them would count the same assessments twice.",
     "The outstanding balances come from a different source than the assessments: the CEB report on the budgetary and financial situation of the organizations.",

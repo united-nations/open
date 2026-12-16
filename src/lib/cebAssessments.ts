@@ -8,13 +8,6 @@ import { formatBudget } from "@/lib/contributors";
 import { FINANCING_INSTRUMENT_COLORS } from "@/lib/financingInstruments";
 import { REGULAR_BUDGET_STATUS_STYLES } from "@/lib/regularBudgetContributors";
 
-/**
- * CEB assessment data (assessments, receipts and outstanding balances) is
- * shown only for these years, on every view and in the downloads. Earlier
- * years in the source are not reliable enough to show.
- */
-export const CEB_ASSESSMENT_DISPLAY_YEARS: readonly number[] = [2024, 2025];
-
 export const CEB_ASSESSMENTS_HASH = "assessment";
 export const CEB_ASSESSMENTS_SECTION = "ceb-assessments";
 export const CEB_ASSESSMENT_COLORS = {
@@ -27,9 +20,15 @@ export const CEB_ASSESSMENTS_SOURCE =
   "https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/";
 
 // Compared with all organizations in the 2020–2025 annual CEB exports.
+// IRMCT is left out of every view (assessmentExcludedOrganizations), so it
+// is not listed here for 2020, 2021 and 2023.
 export const ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS: Partial<
   Record<number, readonly string[]>
 > = {
+  2020: ["ISA", "UNCCD", "UNITAID", "UNITAR"],
+  2021: ["UNITAR"],
+  2022: ["UNITAR"],
+  2023: ["ISA"],
   2024: ["PAHO", "UNITAR"],
   2025: ["UNITAID", "UNITAR", "UNOPS"],
 };
