@@ -3,10 +3,12 @@
     "UNITEDKINGDO_GROUP_0001": "United Kingdom of Great Britain and Northern Ireland",
     "TURKIYE_GROUP_0001": "Türkiye",
     "CÔTEDIVOIRE_GROUP_0001": "Côte d'Ivoire",
-    "BILLANDMELIN_GROUP_0001": "Bill & Melinda Gates Foundation"
+    "BILLANDMELIN_GROUP_0001": "Bill & Melinda Gates Foundation",
+    "UNOFFICEFORP_GROUP_0001": "United Nations Office for Project Services"
   },
   "organizations": {
-    "PAHO/WHO": "PAHO"
+    "PAHO/WHO": "PAHO",
+    "UNDP(UNV)": "UNV"
   },
   "unlinkedContributors": {
     "PRIVATESECTO_GROUP_0001": "MPTF's generic private-sector group is not the CEB reported aggregate of the same name (review P07)."
