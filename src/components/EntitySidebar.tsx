@@ -27,7 +27,10 @@ import {
   BudgetEntry,
 } from "@/types";
 import { formatBudget } from "@/lib/entities";
-import { getContributionTypeOrder } from "@/lib/contributors";
+import {
+  blankSourceCellsNote,
+  getContributionTypeOrder,
+} from "@/lib/contributors";
 import { FinancingInstrumentLabel } from "@/components/FinancingInstrumentLabel";
 import {
   getFinancingInstrumentColor,
@@ -573,6 +576,31 @@ export function EntitySidebar({
                     {didNotReport
                       ? `CEB reports that ${entity.entity} did not submit data for ${selectedYear}.`
                       : "Revenue data unavailable for this organization and year."}
+                  </p>
+                )}
+                {yearRevenue?.partialControls && (
+                  <p className="mt-1 text-xs text-gray-500">
+                    {blankSourceCellsNote(
+                      true,
+                      yearRevenue.partialControls,
+                      "the financing-type totals",
+                    )}
+                  </p>
+                )}
+                {yearRevenue?.by_donor.some((row) => row.partial) && (
+                  <p className="mt-1 text-xs text-gray-500">
+                    {blankSourceCellsNote(
+                      true,
+                      Object.fromEntries(
+                        yearRevenue.by_donor
+                          .filter((row) => row.partial)
+                          .map((row) => [
+                            row.donor,
+                            row.missingSourceCells ?? 0,
+                          ]),
+                      ),
+                      "the contributor detail",
+                    )}
                   </p>
                 )}
               </div>

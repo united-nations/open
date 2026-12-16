@@ -70,6 +70,31 @@ export interface ContributorData {
   unresolvedFinancingRecords?: UnresolvedFinancingRecord[];
   unresolvedTotal?: number;
   financingIncomplete?: boolean;
+  /** The CEB source leaves cells blank behind this amount: it is partial. */
+  partial?: boolean;
+  /** Blank source cells per organization. */
+  missingSourceCells?: Record<string, number>;
+}
+
+/**
+ * The note for CEB amounts with blank source cells (C-11): blank is unknown,
+ * not zero. Undefined when nothing is blank; a flag without counts fails.
+ */
+export function blankSourceCellsNote(
+  partial: boolean | undefined,
+  cells: Record<string, number> | number | undefined,
+  what: string,
+): string | undefined {
+  if (!partial && cells === undefined) return undefined;
+  const counts = typeof cells === "number" ? { "": cells } : (cells ?? {});
+  const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+  if (!partial || !Number.isInteger(total) || total < 1)
+    throw new Error(`Inconsistent blank-cell flags for ${what}`);
+  const where = Object.entries(counts)
+    .filter(([key]) => key)
+    .map(([key, n]) => `${key}: ${n}`)
+    .join(", ");
+  return `Partial: the CEB source leaves ${total} ${total === 1 ? "cell" : "cells"} blank behind ${what}${where ? ` (${where})` : ""}. Blank cells are unknown, not zero.`;
 }
 
 export const contributorOriginLabel = (kind?: ContributorRecordKind): string =>

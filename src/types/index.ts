@@ -135,6 +135,9 @@ export interface DonorContribution {
   source_codes?: string[];
   /** CEB contributor spellings; empty for calculated balances. */
   source_names?: string[];
+  /** The CEB source leaves cells blank behind this amount: it is partial. */
+  partial?: boolean;
+  missingSourceCells?: number;
 }
 
 export type RegularBudgetPaymentStatus =
@@ -533,6 +536,8 @@ export interface EntityRevenue {
   by_donor: DonorContribution[];
   /** CEB entity codes as the source rows print them. */
   source_codes?: string[];
+  /** Blank CEB control cells per financing type; those controls are partial. */
+  partialControls?: Record<string, number>;
 }
 
 export interface CountryExpense {
@@ -755,9 +760,17 @@ export interface BudgetNode {
   /** Reviewed note on what this printed figure includes (e.g. commitment authority), with its source. */
   basisNote?: { text: string; symbol: string; pdfPage: number };
   /** A printed control (e.g. the Introduction section total) that differs from the amount shown; difference = printed minus shown. */
-  controlDifference?: { control: string; printedAmount: number; difference: number };
+  controlDifference?: {
+    control: string;
+    printedAmount: number;
+    difference: number;
+  };
   /** A printed subtotal that differs from its printed rows; the node shows the sum of the rows. */
-  sourceDiscrepancy?: { printedAmount: number; childAmount: number; source: BudgetNodeSource };
+  sourceDiscrepancy?: {
+    printedAmount: number;
+    childAmount: number;
+    source: BudgetNodeSource;
+  };
   /** Fund purpose and authority, as printed in the selected year's schedule annex. */
   description?: string;
   descriptionBlocks?: (

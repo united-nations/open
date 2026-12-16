@@ -22,6 +22,7 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, contributorAggregate } from "@/lib/sources/cebSrc";
 import {
+  blankSourceCellsNote,
   contributorOriginLabel,
   contributorFinancingPoint,
   Contributor,
@@ -370,6 +371,15 @@ export function ContributorSidebar({
                     </SrcAggregate>
                   }
                 />
+                {displayContributor.partial && (
+                  <p className="mt-1 text-xs text-gray-500">
+                    {blankSourceCellsNote(
+                      displayContributor.partial,
+                      displayContributor.missingSourceCells,
+                      "this amount",
+                    )}
+                  </p>
+                )}
 
                 <div className="mt-4">
                   <FinancialPanelHeading subheading>
