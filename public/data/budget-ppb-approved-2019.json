@@ -39,17 +39,7 @@
     "entityDimension": null,
     "documentSymbol": "A/74/6",
     "documentUrl": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%201%29&l=en&t=docx",
-    "omitted": [
-      {
-        "kind": "allocation",
-        "code": "8",
-        "label": "Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone",
-        "values": {
-          "regular_budget": 10037000
-        },
-        "reason": "A/74/6 (Sect. 8), Table III, prints this subvention in the section total, but the fascicle schedules do not itemize it."
-      }
-    ],
+    "omitted": [],
     "source": {
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
@@ -15037,6 +15027,11 @@
       "note": "Sum of the three units of the section. A/74/6 (Sect. 8), Table III, prints a 2019 appropriation of $47,395,000 for the section. That total also includes $10,037,000 for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone, which the fascicle schedules do not itemize and which are not included here.",
       "metricAmounts": {
         "approved": 37358000
+      },
+      "controlDifference": {
+        "control": "A/74/6 (Sect. 8), Table III",
+        "printedAmount": 47395000,
+        "difference": 10037000
       },
       "breakdowns": {
         "regular_budget": {

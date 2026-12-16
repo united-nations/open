@@ -30990,9 +30990,14 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/79/6 (Introduction)) prints $67,279,000 for this section, $8,374,200 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 84019800
+      },
+      "controlDifference": {
+        "control": "A/79/6 (Introduction)",
+        "printedAmount": 67279000,
+        "difference": 8374200
       }
     },
     {

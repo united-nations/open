@@ -136,7 +136,50 @@ def _fmt(amount):
     return f'${amount:,}'
 
 
+# Section 8 regular budget: the Introduction prints a section total that
+# includes subventions to the special courts; the fascicle schedules, from
+# which the tree is built, do not itemize them. Values read from the DOCX by
+# the independent review harness (CONTROL vs_introduction).
+# (metric, year) -> (section value in the tree, Introduction value, document).
+SECTION8_INTRODUCTION_CONTROLS = {
+    ('expenditure', 2019): (30091200, 38801200, 'A/75/6 (Introduction)'),
+    ('expenditure', 2020): (48880100, 58277400, 'A/76/6 (Introduction)'),
+    ('expenditure', 2021): (49883200, 74552400, 'A/77/6 (Introduction)'),
+    ('approved', 2022): (58331100, 64331100, 'A/77/6 (Introduction)'),
+    ('expenditure', 2023): (58904800, 67279000, 'A/79/6 (Introduction)'),
+    ('expenditure', 2024): (59191700, 63414600, 'A/80/6 (Introduction)'),
+}
+
+
+def disclose_section8_introduction_difference(payload, metric):
+    """Note on Section 8 where the Introduction total includes un-itemized subventions.
+
+    The amount in the tree is not changed (DECISIONS P2 is open): the node
+    gets a note and a controlDifference record. A changed tree value stops
+    the export, so that the reviewed list is checked again.
+    """
+    control = SECTION8_INTRODUCTION_CONTROLS.get((metric, payload['meta']['year']))
+    if not control:
+        return
+    tree_value, printed, symbol = control
+    section = next(n for n in payload['nodes'] if n['id'] == 'section-8')
+    if section['values'].get('regular_budget') != tree_value:
+        raise ValueError(
+            f"Section 8 {metric} {payload['meta']['year']}: regular budget "
+            f"{section['values'].get('regular_budget')} is not the reviewed {tree_value}"
+        )
+    difference = printed - tree_value
+    section['controlDifference'] = {'control': symbol, 'printedAmount': printed, 'difference': difference}
+    note = (
+        f'Regular budget: the Introduction ({symbol}) prints {_fmt(printed)} for this section, '
+        f'{_fmt(difference)} more than the units shown. The fascicle schedules do not itemize the '
+        'difference: the Introduction includes the subventions to the special courts in this section.'
+    )
+    section['note'] = f"{section['note']} {note}" if section.get('note') else note
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
+    disclose_section8_introduction_difference(payload, metric)
     if metric == 'expenditure':
         return
     year = payload['meta']['year']
@@ -248,12 +291,10 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
                 'for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for '
                 'Sierra Leone, which the fascicle schedules do not itemize and which are not included here.'
             )
-            payload['meta']['omitted'] = [{
-                'kind': 'allocation', 'code': '8',
-                'label': 'Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone',
-                'values': {'regular_budget': subventions},
-                'reason': 'A/74/6 (Sect. 8), Table III, prints this subvention in the section total, but the fascicle schedules do not itemize it.',
-            }]
+            section['controlDifference'] = {
+                'control': 'A/74/6 (Sect. 8), Table III', 'printedAmount': printed,
+                'difference': printed - total,
+            }
         else:
             section['note'] = (
                 'Sum of the three units of the section, after recosting. A/74/6 (Sect. 8), Table III, '
