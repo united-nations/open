@@ -271,6 +271,12 @@ export async function buildSearchIndex() {
   }
 
   // ---- Secretariat entities ---------------------------------------------
+  // Reviewed codes of one entity (OSRSG-VAC and SRSG-VAC, MICT and IRMCT):
+  // budget editions and the overview spell some codes differently.
+  const codeAliases = loadStatic(
+    "data/secretariat-overview-classification.json",
+  ).aliases;
+  const sameCode = (code) => codeAliases[code] ?? code;
   /** The entity that a budget node is the budget of (not a section owner). */
   const entityOf = (node) =>
     node.entity?.acronym && node.entity.relationship !== "section_owner"
@@ -291,7 +297,7 @@ export async function buildSearchIndex() {
         const byId = new Map(data.nodes.map((node) => [node.id, node]));
         return data.nodes.map((node) => {
           const slices = ppbSlices.get(node.id) ?? new Map();
-          const key = entityOf(node)?.acronym ?? "";
+          const key = sameCode(entityOf(node)?.acronym ?? "");
           const slice = slices.get(key) ?? { stages: new Map(), year };
           slice.stages.set(
             year,
@@ -333,10 +339,14 @@ export async function buildSearchIndex() {
     return out;
   };
   const ppbEntity = entityNodes(ppbNodes, (node) =>
-    node.kind === "entity" ? node.entity?.acronym : null,
+    node.kind === "entity" && node.entity?.acronym
+      ? sameCode(node.entity.acronym)
+      : null,
   );
   const trustFundEntity = entityNodes(trustFundNodes, (node) =>
-    node.tier === "budget_unit" && node.kind === "entity" ? node.code : null,
+    node.tier === "budget_unit" && node.kind === "entity" && node.code
+      ? sameCode(node.code)
+      : null,
   );
   const matchedUnits = new Set();
   const secretariat = across(
@@ -351,15 +361,17 @@ export async function buildSearchIndex() {
       ["budget", ppbEntity],
       ["trustFund", trustFundEntity],
     ]) {
-      const unit = units.get(code);
+      const unit = units.get(sameCode(code));
       if (!unit) continue;
       matchedUnits.add(unit.id);
       targets.push(target(drawer, unit.id, unit.years));
     }
-    const org = orgRecords.get(code);
+    const org = orgRecords.get(code) ?? orgRecords.get(sameCode(code));
     if (org) {
       // Reports to CEB on its own and is part of the Secretariat overview.
       org.targets.push(...targets);
+      if (fold(code) !== fold(org.code ?? org.label))
+        org.aliases = uniq([...(org.aliases ?? []), code]);
       continue;
     }
     const record = add({
@@ -444,7 +456,10 @@ export async function buildSearchIndex() {
       throw new Error(`CEB member ${name} is not in member-states.json`);
     const kind = donor.record_kind ?? "reported_named";
     if (kind !== "reported_named") {
-      const context = AGGREGATE_CONTEXT[kind];
+      const context =
+        name === "Unattributed"
+          ? "Part of organization revenue not covered by contributor detail"
+          : AGGREGATE_CONTEXT[kind];
       if (!context) throw new Error(`donors: record_kind ${kind} (${name})`);
       contributorRecord(name, context).targets.push(
         target("donor", name, years),
@@ -697,25 +712,39 @@ export async function buildSearchIndex() {
   const renamed = new Map();
   for (const item of ppbItems) {
     if (item.entity) {
-      const key = `entity:${item.entity.acronym}`;
+      const key = `entity:${sameCode(item.entity.acronym)}`;
       ppbGroups.set(key, [...(ppbGroups.get(key) ?? []), item]);
     } else if (item.kind === "subprogramme" && item.section) {
       const key = item.section.code;
       renamed.set(key, [...(renamed.get(key) ?? []), item]);
+    } else if (item.kind === "section") {
+      // A renumbered section (29G "Administration, Nairobi" became 29D).
+      const key = `section:${fold(item.node.label)}`;
+      renamed.set(key, [...(renamed.get(key) ?? []), item]);
     } else ppbGroups.set(`id:${item.id}`, [item]);
   }
+  const sameLabel = (a, b) =>
+    minYear(a) <= maxYear(b) + 1 &&
+    minYear(b) <= maxYear(a) + 1 &&
+    fold(a.node.label) === fold(b.node.label);
   for (const [key, items] of renamed) {
     const groups = [];
     for (const item of [...items].sort(
       (a, b) => minYear(a) - minYear(b) || (a.id < b.id ? -1 : 1),
     )) {
       const own = new Set(stageYears(item));
-      const group = groups.find(
+      const open = groups.filter(
         (group) =>
           !group.some((other) =>
             stageYears(other).some((year) => own.has(year)),
-          ) && group.some((other) => sameLine(item, other)),
+          ),
       );
+      // A line of the same name before a line of a similar name.
+      const group =
+        open.find((group) => group.some((other) => sameLabel(item, other))) ??
+        (item.kind === "subprogramme"
+          ? open.find((group) => group.some((other) => sameLine(item, other)))
+          : undefined);
       if (group) group.push(item);
       else groups.push([item]);
     }
@@ -774,9 +803,13 @@ export async function buildSearchIndex() {
     const known = new Set(
       [record.label, record.code].filter(Boolean).map(fold),
     );
-    const earlier = uniq(group.map((item) => item.node.label)).filter(
-      (label) => !known.has(fold(label)),
-    );
+    const earlier = uniq(
+      group.flatMap((item) => [
+        item.node.label,
+        ...(item.kind === "section" ? [`Section ${item.node.code}`] : []),
+        item.entity?.acronym,
+      ]),
+    ).filter((label) => label && !known.has(fold(label)));
     const added = add({
       // An id that names two entities in different years: one record each.
       id: records.has(`ppb:${latest.id}`)
@@ -854,7 +887,11 @@ export async function buildSearchIndex() {
         stem,
         (data) =>
           data.nodes
-            .filter((node) => node.kind === "mission")
+            // Accounts (support account, UNSOH, a mission in liquidation)
+            // open on the same page, with the same hash.
+            .filter(
+              (node) => node.kind === "mission" || node.kind === "account",
+            )
             .map((node) => [node.id, node]),
         // Years are the calendar years in which the July–June cycle ends.
         { shift: 1 },
