@@ -841,6 +841,8 @@ export interface BudgetMeta {
   title: string;
   label: string;
   measure: string;
+  /** Proposed programme budget files: the recosting basis of the edition. */
+  basis?: { recosting: string; label: string };
   /** Expenditure year (PPB), or the first year of the July-June cycle (PKO). */
   year: number;
   /** How the year is written: "2023", or "2024/25" for peacekeeping. */

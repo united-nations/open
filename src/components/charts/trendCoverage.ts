@@ -74,3 +74,21 @@ export function trendTotalLabel({
     (qualifiers.length ? ` (${qualifiers.join(", ")})` : "")
   );
 }
+
+/**
+ * True when a series that the data reports in some year is missing in
+ * another year: a real gap. A series that the data never reports (other
+ * assessed and extrabudgetary in an approved regular-budget file) is not a
+ * gap.
+ */
+export function hasReportingGaps(
+  rows: readonly Row[],
+  keys: readonly string[],
+): boolean {
+  const reported = keys.filter((key) =>
+    rows.some((row) => isReported(valueAt(row, key))),
+  );
+  return rows.some((row) =>
+    reported.some((key) => !isReported(valueAt(row, key))),
+  );
+}

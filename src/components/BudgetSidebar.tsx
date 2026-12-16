@@ -51,6 +51,7 @@ import type { YearKind } from "@/lib/pageYears";
 import { BUDGET_FUNDING_SOURCES, FUNDING_SOURCES } from "@/lib/budgetGroupings";
 import { TrustFundSidebar } from "@/components/TrustFundSidebar";
 import { ProgrammeBudgetNodeTrend } from "@/components/ProgrammeBudgetNodeTrend";
+import { budgetMeasureLabel } from "@/lib/budgetMeasure";
 
 interface BudgetSidebarProps {
   /** The node id from the panel hash; the same in every year. */
@@ -454,13 +455,18 @@ function BudgetDetailSidebar({
   meta: BudgetMeta;
   yearControl: React.ReactNode;
 }) {
+  // Programme budget approved and proposed files hold the regular budget
+  // only; the proposed label names the recosting basis (meta.basis).
   const metricLabel =
-    meta.measure === "approved"
-      ? "Approved budget"
-      : meta.measure === "proposed"
-        ? "Proposed budget"
-        : (meta.metrics?.[meta.measure as BudgetMetricKey]?.label ??
-          "Expenditure");
+    meta.stream === "ppb" &&
+    (meta.measure === "approved" || meta.measure === "proposed")
+      ? budgetMeasureLabel(meta)
+      : meta.measure === "approved"
+        ? "Approved budget"
+        : meta.measure === "proposed"
+          ? "Proposed budget"
+          : (meta.metrics?.[meta.measure as BudgetMetricKey]?.label ??
+            "Expenditure");
 
   const childNodes = childrenByParent[node.id] ?? [];
   let breakdownNodes = childNodes;
