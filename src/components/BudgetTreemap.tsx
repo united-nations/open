@@ -1,4 +1,9 @@
 "use client";
+import {
+  childLayout,
+  exceedingParents,
+  RESIDUAL_TOLERANCE,
+} from "@/lib/budgetResidual";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { ColorKeyPanelContext } from "@/components/ColorKeyDisclosure";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
@@ -334,8 +339,31 @@ function remainderNode(
     values,
     completeness: "incomplete",
     isRemainder: true,
-    note: "Published parent amount not assigned to the displayed lower-level source placements.",
+    note: [
+      "Published parent amount not assigned to the displayed lower-level source placements.",
+      ...exceededFundingSources(parent, children).map(
+        ([source, excess]) =>
+          `For ${fundingSources[source].label.toLowerCase()}, the items exceed the published amount by ${formatBudget(excess)}; this tile does not show that difference.`,
+      ),
+    ].join(" "),
   };
+}
+
+/** Funding sources whose children add up to more than the parent. */
+function exceededFundingSources(
+  parent: BudgetNode,
+  children: readonly BudgetNode[],
+): [BudgetFundingSource, number][] {
+  return BUDGET_FUNDING_SOURCES.flatMap((source) => {
+    const published = parent.values?.[source];
+    if (published === undefined || published === null) return [];
+    const excess =
+      children.reduce((sum, child) => sum + (child.values?.[source] ?? 0), 0) -
+      published;
+    return excess > RESIDUAL_TOLERANCE
+      ? [[source, excess] as [BudgetFundingSource, number]]
+      : [];
+  });
 }
 
 /**
@@ -1666,6 +1694,13 @@ export function BudgetTreemap({
     [filteredData, usesSharedTrustFundExpenses],
   );
 
+  const exceeding = useMemo(
+    () =>
+      filteredData && usesSharedProgrammeBudget
+        ? exceedingParents(filteredData.nodes)
+        : [],
+    [filteredData, usesSharedProgrammeBudget],
+  );
   const sharedRows = useMemo<SharedBudgetRow[]>(() => {
     if (!filteredData || !usesSharedTreemap) return [];
 
@@ -1923,12 +1958,18 @@ export function BudgetTreemap({
             `${section.id}::${unit.id}`,
           ),
         );
-        if (unitTotal === 0) {
+        const unitLayout = childLayout(
+          section.amount,
+          units.map((unit) => unit.amount),
+        );
+        if (unitLayout.drawResidual) {
           const remainder = remainderNode(
             section,
             units,
             `${section.id}::unassigned-entity`,
-            "Not assigned to a single entity",
+            unitTotal === 0
+              ? "Not assigned to a single entity"
+              : "Not itemized in the source",
           );
           leaves.push(
             leaf(
@@ -1946,22 +1987,28 @@ export function BudgetTreemap({
           label: `Section ${section.code ?? ""}: ${section.label}`,
           data: section,
           labelVisibility: "tooltip-only" as const,
+          // Units keep their true share; a residual has its own tile.
           leaves: leaves.map((item) => ({
             ...item,
-            layoutValue:
-              unitTotal > 0
-                ? (item.value / unitTotal) * section.amount
-                : item.value,
+            layoutValue: item.data?.node.isRemainder
+              ? item.value
+              : item.value * unitLayout.scale,
           })),
         };
       });
 
-      if (sectionTotal === 0) {
+      const sectionLayout = childLayout(
+        part.amount,
+        sections.map((section) => section.amount),
+      );
+      if (sectionLayout.drawResidual) {
         const remainder = remainderNode(
           part,
           sections,
           `${part.id}::unassigned-section`,
-          "Not assigned to a budget section",
+          sectionTotal === 0
+            ? "Not assigned to a budget section"
+            : "Not itemized in the source",
         );
         subgroups.push({
           key: remainder.id,
@@ -1992,9 +2039,9 @@ export function BudgetTreemap({
           leaves: subgroup.leaves.map((item) => ({
             ...item,
             layoutValue:
-              sectionTotal > 0
-                ? (item.layoutValue / sectionTotal) * part.amount
-                : item.layoutValue,
+              item.key === `${part.id}::unassigned-section`
+                ? item.layoutValue
+                : item.layoutValue * sectionLayout.scale,
           })),
         })),
       });
@@ -2602,6 +2649,19 @@ export function BudgetTreemap({
             }
           />
         </ColorKeyPanelContext.Provider>
+        {exceeding.length > 0 && (
+          <p className="mt-2 text-sm text-gray-600">
+            In the source, the items of{" "}
+            {exceeding
+              .map(
+                (item) =>
+                  `${item.label} (${formatBudget(item.excess)} more than the published total)`,
+              )
+              .join("; ")}{" "}
+            add up to more than the published total. The chart scales these
+            items down to the published total.
+          </p>
+        )}
 
         {panel}
       </div>
