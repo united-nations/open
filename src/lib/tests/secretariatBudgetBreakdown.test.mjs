@@ -136,3 +136,39 @@ test("peacekeeping year labels and the year key", async () => {
     "/secretariat/programme-budget/?view=editorial&year=2024#regular-budget=a%7Eb",
   );
 });
+
+test("2021: components with the same letter stay separate rows", async () => {
+  const { sameRowLabel } = await moduleAt(
+    "src/lib/secretariatBudgetBreakdown.ts",
+  );
+  assert.equal(
+    sameRowLabel(
+      "Executive direction and managementa",
+      "Executive direction and management",
+    ),
+    true,
+  );
+  assert.equal(
+    sameRowLabel(
+      "Executive management and direction",
+      "Executive direction and management",
+    ),
+    true,
+  );
+  assert.equal(
+    sameRowLabel("Programme of work", "Executive direction and management"),
+    false,
+  );
+  const ppb = json("budget-ppb-expenditure-2021.json");
+  for (const [code, other] of [
+    ["DSS", "Programme of work"],
+    ["OIOS", "Programme of work"],
+    ["UNODC", "Policymaking organs"],
+  ]) {
+    const result = budgetBreakdown(crosswalk, ppb, 2021, code, ALL);
+    assert.equal(result.kind, "unit", code);
+    const labels = result.rows.map((row) => row.label);
+    assert.ok(labels.includes("Executive direction and management"), code);
+    assert.ok(labels.includes(other), `${code}: ${labels.join("; ")}`);
+  }
+});

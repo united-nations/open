@@ -13,15 +13,17 @@ import { YearNotice } from "@/components/YearNotice";
 import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import { COST_CLASS_LABELS } from "@/lib/budgetGroupings";
 import { formatBudget } from "@/lib/entities";
+import { peacekeepingAccountItems } from "@/lib/peacekeepingBudgetRows";
 import {
   PEACEKEEPING_METRICS,
   PEACEKEEPING_SIDEBAR_HASH,
   type PeacekeepingMetric,
 } from "@/lib/peacekeepingBudget";
-import type { BudgetData } from "@/types";
+import type { BudgetData, BudgetNode } from "@/types";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelBar,
+  FinancialPanelBreakdownRow,
   FinancialPanelRankedRow,
   FinancialPanelSection,
 } from "@un-eosg/ui/components/financial-panel-parts";
@@ -84,8 +86,19 @@ export function PeacekeepingAccountSidebar({
           ]
         : [],
     );
+  // Line items of the mission nodes with the same code, under their class.
+  const accountItems: Map<string, BudgetNode[]> =
+    data && account
+      ? peacekeepingAccountItems(data, account, COST_CLASS_LABELS)
+      : new Map();
   const references = account
-    ? [account.source, ...account.breakdown.map((row) => row.source)]
+    ? [
+        account.source,
+        ...account.breakdown.map((row) => row.source),
+        ...[...accountItems.values()]
+          .flat()
+          .flatMap((node) => collectBudgetNodeSources(node)),
+      ]
     : missionNodes.flatMap((node) => collectBudgetNodeSources(node));
   const titleId = "peacekeeping-account-title";
 
@@ -165,16 +178,34 @@ export function PeacekeepingAccountSidebar({
           <FinancialPanelSection heading="Cost breakdown">
             <div className="space-y-2">
               {breakdown.map((row) => (
-                <FinancialPanelRankedRow
-                  key={row.label}
-                  label={row.label}
-                  value={formatBudget(row.amount)}
-                >
-                  <FinancialPanelBar
-                    percent={amount ? (row.amount / amount) * 100 : 0}
-                    color="var(--color-un-blue)"
-                  />
-                </FinancialPanelRankedRow>
+                <div key={row.label}>
+                  <FinancialPanelRankedRow
+                    label={row.label}
+                    value={formatBudget(row.amount)}
+                  >
+                    <FinancialPanelBar
+                      percent={amount ? (row.amount / amount) * 100 : 0}
+                      color="var(--color-un-blue)"
+                    />
+                  </FinancialPanelRankedRow>
+                  {accountItems.has(row.label) && (
+                    <div className="mt-1 space-y-1 ps-4">
+                      {(accountItems.get(row.label) ?? []).map((node) => (
+                        <FinancialPanelBreakdownRow
+                          key={node.id}
+                          label={node.label}
+                          value={formatBudget(node.amount)}
+                          color="var(--color-un-blue)"
+                          percent={
+                            row.amount
+                              ? (Math.max(0, node.amount) / row.amount) * 100
+                              : 0
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
           </FinancialPanelSection>

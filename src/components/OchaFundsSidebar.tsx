@@ -181,7 +181,7 @@ export function OchaFundsSidebar({
                 color="#bb663c"
               />
               <PooledFundsRankedRows
-                title="Grants approved by country"
+                title="Grants approved by destination"
                 rows={allocationRows(fund.countries)}
                 color="#bb663c"
               />

@@ -1,4 +1,6 @@
 "use client";
+import { negativeAmounts } from "@/lib/negativeAmounts";
+import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { SHOW_SECRETARIAT_ENTITY_CATEGORIES } from "@/lib/featureFlags";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
@@ -529,6 +531,14 @@ export function SecretariatOverview() {
             No entities match the active filters.
           </div>
         }
+      />
+      <NegativeAmountsNote
+        noun="entity amounts"
+        negatives={negativeAmounts(
+          signedAmounts,
+          (item) => item.amount,
+          (item) => `${item.label} · ${item.group}`,
+        )}
       />
 
       {panel}

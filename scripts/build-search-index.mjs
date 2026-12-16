@@ -102,13 +102,14 @@ export async function buildSearchIndex() {
   const { moduleAt } = await import("../src/lib/tests/moduleAt.mjs");
   const cwd = process.cwd();
   process.chdir(ROOT);
-  let navigation, functions, deepLinks, searchLib, aliasLib;
+  let navigation, functions, deepLinks, searchLib, aliasLib, personnelLib;
   try {
     navigation = await moduleAt("src/lib/navigation.ts");
     functions = await moduleAt("src/lib/functions.ts");
     deepLinks = await moduleAt("src/lib/deepLinks.ts");
     searchLib = await moduleAt("src/lib/search/index.ts");
     aliasLib = await moduleAt("src/lib/search/aliases.ts");
+    personnelLib = await moduleAt("src/lib/personnel.ts");
   } finally {
     process.chdir(cwd);
   }
@@ -363,6 +364,33 @@ export async function buildSearchIndex() {
     actorRecords.set(code, record);
   }
 
+  // Organizations with staff data only (CEB, ICJ, JIU, UNJSPF, …): the
+  // staff target joins the Secretariat entity record when there is one;
+  // otherwise a record with the staff target alone. Profiles without the
+  // staff drawer drop that target (and a record without another target).
+  for (const [code, { years }] of staffOrgs) {
+    if (orgRecords.has(code)) continue;
+    const staffTarget = target("personnel", personnelValue(code), years);
+    const actor = actorRecords.get(code);
+    if (actor) {
+      actor.targets.push(staffTarget);
+      continue;
+    }
+    const entity = entities.get(code);
+    const placed = personnelLib.STAFF_ORGANIZATION_GROUPS[code];
+    const long = entity?.entity_long ?? placed?.name;
+    const record = add({
+      id: `org:${code}`,
+      type: "organization",
+      label: long && long !== code ? long : code,
+      code: long && long !== code ? code : undefined,
+      context: entity?.system_grouping ?? placed?.group,
+      targets: [staffTarget],
+    });
+    addDerivedAliases(record, entity?.entity_description);
+    actorRecords.set(code, record);
+  }
+
   // ---- Contributors -------------------------------------------------------
   // UN entities that also make contributions: explicit names only.
   const contributorEntities = loadStatic(
@@ -511,6 +539,35 @@ export async function buildSearchIndex() {
     countryRecord(iso3, row.country, row.region).targets.push(
       target("staffInCountry", staffCountryValue(iso3), years),
     );
+  }
+
+  // A contributor that is a country or area (not a Member State) joins the
+  // country record: by an entry in contributor-places.json, or by the same
+  // folded name. One result per place, with the contributor targets.
+  const contributorPlaces = loadStatic(
+    "src/lib/search/contributor-places.json",
+  ).contributors;
+  for (const [name, iso3] of Object.entries(contributorPlaces)) {
+    if (!contributors.has(name))
+      throw new Error(`contributor-places: no contributor ${name}`);
+    if (!records.has(`country:${iso3}`))
+      throw new Error(`contributor-places: no country ${iso3} (${name})`);
+  }
+  const countryByName = new Map();
+  for (const record of records.values())
+    if (record.type === "country")
+      countryByName.set(fold(record.label), record);
+  for (const [name, record] of contributors) {
+    const iso3 = contributorPlaces[name];
+    const place = iso3
+      ? records.get(`country:${iso3}`)
+      : countryByName.get(fold(name));
+    if (!place) continue;
+    place.targets.push(...record.targets);
+    if (fold(name) !== fold(place.label))
+      place.aliases = uniq([...(place.aliases ?? []), name]);
+    records.delete(record.id);
+    contributors.delete(name);
   }
 
   // ---- Programme budget: parts, sections, subprogrammes, units ----------

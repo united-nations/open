@@ -70,7 +70,7 @@ function ViewportBoundedContent({
       ref={ref}
       className="max-h-[calc(100dvh-2rem)] w-max max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain"
       role="region"
-      aria-label="Annual expenditure details"
+      aria-label="Annual figures"
       tabIndex={0}
     >
       {children}

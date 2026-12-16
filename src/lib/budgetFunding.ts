@@ -47,6 +47,7 @@ function onlyChf(node: BudgetNode, usd: number | undefined): boolean {
 }
 
 export function formatBudgetNode(node: BudgetNode): string {
+  if (node.notPublished) return "Not published";
   return onlyChf(node, node.amount)
     ? formatChf(node.chf!.amount)
     : formatBudget(node.amount);

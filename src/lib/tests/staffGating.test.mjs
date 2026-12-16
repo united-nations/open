@@ -138,3 +138,34 @@ test("no preview page source names the HR dataset outside gated code", () => {
     "src/components/OrganizationsOverview.tsx",
   ]);
 });
+
+const TRUST_FUNDS = `
+  import fs from 'node:fs';
+  import { moduleAt } from './src/lib/tests/moduleAt.mjs';
+  const flags = await moduleAt('src/lib/featureFlags.ts');
+  const { isRouteEnabled } = await moduleAt('src/lib/navigation.ts');
+  const { enabledRecords } = await moduleAt('src/lib/search/index.ts');
+  const { trustFundReportingData } = await moduleAt('src/lib/trustFundReporting.ts');
+  const manifest = JSON.parse(fs.readFileSync('public/data/manifest.json', 'utf8'));
+  const openable = new Set();
+  for (const year of manifest.budgetTrustFunds.years) {
+    const data = JSON.parse(fs.readFileSync('public/data/budget-trust-funds-' + year + '.json', 'utf8'));
+    for (const node of trustFundReportingData(data).nodes) openable.add(node.id);
+  }
+  const index = JSON.parse(fs.readFileSync('public/data/search-index.json', 'utf8'));
+  const records = enabledRecords(index.records, {
+    route: isRouteEnabled, drawer: flags.isDrawerEnabled, note: flags.isNoteEnabled });
+  const targets = records.flatMap((r) => r.targets.filter((t) => t[0] === 'trustFund'));
+  console.log(JSON.stringify({
+    count: targets.length,
+    dead: targets.filter((t) => !openable.has(t[1])).map((t) => t[1]),
+  }));
+`;
+
+test("every trust-fund search target opens on the page, in preview and full", () => {
+  for (const variant of ["preview", "full"]) {
+    const result = inVariant(variant, TRUST_FUNDS);
+    assert.ok(result.count > 100, variant);
+    assert.deepEqual(result.dead, [], variant);
+  }
+});

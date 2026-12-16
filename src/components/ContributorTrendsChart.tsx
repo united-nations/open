@@ -6,6 +6,8 @@ import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 import {
   contributorYearAvailable,
+  categoryYearAvailable,
+  CONTRIBUTOR_CATEGORY_BREAK_YEAR,
   revenueCoverage,
 } from "@/lib/revenueCoverage";
 import { contributorFinancingPoint } from "@/lib/contributors";
@@ -45,7 +47,7 @@ interface ContributorYearData {
   available?: boolean;
   financingIncomplete?: boolean;
   unresolved?: number;
-  total: number;
+  total: number | null;
   assessed: number;
   other: number;
   voluntary_earmarked: number;
@@ -207,7 +209,7 @@ export function ContributorTrendsChart() {
             year,
             data.meta.governmentContributors,
           )
-            ? (data.aggregates.gov[idx]?.total ?? 0)
+            ? (data.aggregates.gov[idx]?.total ?? null)
             : null;
         } else if (id === "non-gov") {
           const value = data.aggregates["non-gov"][idx];
@@ -215,17 +217,20 @@ export function ContributorTrendsChart() {
         } else if (id === "unattributed" || id === "all") {
           point[id === "all" ? "All contributors" : "Unattributed"] =
             contributorYearAvailable(id, year, data.meta.governmentContributors)
-              ? (data.aggregates[id][idx]?.total ?? 0)
+              ? (data.aggregates[id][idx]?.total ?? null)
               : null;
         } else if (id.startsWith("cat:") && data.aggregates[id]) {
           // Category aggregate - prefix to avoid collision with individual donors
-          const catName = id.replace("cat:", "") + " (all)";
-          point[catName] = contributorYearAvailable(
+          const category = id.replace("cat:", "");
+          const row = data.aggregates[id][idx];
+          point[category + " (all)"] = categoryYearAvailable(
             id,
-            year,
-            data.meta.governmentContributors,
+            row,
+            Object.values(data.categoryContributors?.[category] ?? {}).map(
+              (series) => series[idx],
+            ),
           )
-            ? (data.aggregates[id][idx]?.total ?? 0)
+            ? row.total
             : null;
         } else if (
           data.categoryContributors &&
@@ -253,7 +258,7 @@ export function ContributorTrendsChart() {
               year,
               data.meta.governmentContributors,
             ) && data.contributors[id][idx]?.available !== false
-              ? (data.contributors[id][idx]?.total ?? 0)
+              ? (data.contributors[id][idx]?.total ?? null)
               : null;
         }
       });
@@ -438,6 +443,15 @@ export function ContributorTrendsChart() {
             </ResponsiveContainer>
           )}
         </div>
+        {[...selected].some((id) => id.startsWith("cat:")) && (
+          <p className="mt-2 text-sm text-slate-600">
+            Category lines have a gap where the category has no reported
+            contributor. From {CONTRIBUTOR_CATEGORY_BREAK_YEAR}, category totals
+            also contain amounts that CEB reports by contributor type but does
+            not itemize, and Revenue from activities starts. Earlier category
+            totals contain only itemized contributors.
+          </p>
+        )}
       </div>
 
       <div className="flex min-w-0 flex-col">

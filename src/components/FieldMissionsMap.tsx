@@ -25,6 +25,12 @@ import { useGlobalYear } from "@/lib/globalYear";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
+import {
+  peacekeepingPeriod,
+  recordsMeasure,
+} from "@/lib/secretariatAmountBasis";
+
+const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
 import { useYearRanges } from "@/lib/useYearRanges";
 import {
   buildFieldMissionModel,
@@ -220,6 +226,24 @@ export function FieldMissionsMap({
     hasSelectedYear && model
       ? model.points.find((point) => point.label === selectedMission)
       : undefined;
+  // The records of a map location say what its amount measures and, for
+  // peacekeeping, the July–June period.
+  const locationRecords = (code: string) =>
+    current && entitiesData
+      ? current.records.filter(
+          (record) =>
+            (entitiesData.aliases[record.code] ?? record.code) === code,
+        )
+      : [];
+  const mapMeasure =
+    model && current
+      ? recordsMeasure(
+          model.points.flatMap((point) => locationRecords(point.label)),
+        )
+      : "expenditure";
+  const hasPeacekeeping = !!model?.points.some(
+    (point) => point.data.group === "pko",
+  );
   const selectedLocation = entitiesData?.locations.find(
     (location) => location.code === selectedMission,
   );
@@ -242,11 +266,26 @@ export function FieldMissionsMap({
             {missionLocationLabel(selectedPoint.data.location)}
           </p>
           <dl className="mt-4">
-            <dt>Expenditure in {overview.meta.year}</dt>
+            <dt>
+              {capitalize(recordsMeasure(locationRecords(selectedPoint.label)))}{" "}
+              in {overview.meta.year}
+            </dt>
             <dd className="text-xl font-bold tabular-nums">
               {formatBudget(selectedPoint.data.amount)}
             </dd>
           </dl>
+          {selectedPoint.data.group === "pko" && (
+            <p className="mt-2 text-sm text-gray-600">
+              Peacekeeping amounts cover{" "}
+              {peacekeepingPeriod(
+                overview.meta.year,
+                locationRecords(selectedPoint.label).filter(
+                  (record) => record.funding_source === "other_assessed",
+                ),
+              )}
+              .
+            </p>
+          )}
         </>
       );
     const error = missionYearsError ?? locationsError ?? overviewError;
@@ -483,9 +522,12 @@ export function FieldMissionsMap({
 
       <div className="mt-3 text-xs leading-relaxed text-gray-500">
         <p className="mb-2 max-w-2xl">
-          Groups cover all Secretariat expenditure. The map shows positive
-          expenditure for mission entities with geographic locations. Support
-          offices and bodies without a geographic location are outside this map.
+          Groups cover all Secretariat expenditure. The map shows positive{" "}
+          {mapMeasure} for mission entities with geographic locations.
+          {hasPeacekeeping &&
+            ` Peacekeeping amounts cover ${peacekeepingPeriod(year, [])}.`}{" "}
+          Support offices and bodies without a geographic location are outside
+          this map.
         </p>
         <div className="max-w-2xl space-y-2" data-map-notes>
           <p>{entitiesData.map_notes.placement}</p>

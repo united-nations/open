@@ -369,7 +369,9 @@ function TrustFundContributorDetails({
                 );
                 const bar = (amount: number) => (
                   <FinancialPanelBar
-                    percent={maximum > 0 ? (amount / maximum) * 100 : 0}
+                    percent={
+                      maximum > 0 ? (Math.max(0, amount) / maximum) * 100 : 0
+                    }
                     color="var(--color-un-blue)"
                   />
                 );

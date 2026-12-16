@@ -1,5 +1,6 @@
 import { SHOW_ADDITIONAL_TRUST_FUNDS } from "@/lib/featureFlags";
 import type { BudgetData, BudgetNode, TrustFundFlow } from "@/types";
+import { isSeparateEntityTrustFundId } from "@/lib/trustFundIds";
 
 export const TRUST_FUND_CONTRIBUTOR_GROUP_STYLES: Record<
   TrustFundFlow["group"],
@@ -101,6 +102,14 @@ export function trustFundReportingData(
     (node) => node.sourceGroup === "volume_i" && node.tier === "whole",
   );
   if (!root) throw new Error("Missing UN Secretariat trust-fund schedule root");
+
+  // Search drops the same funds by id (isDrawerEnabled); the two rules agree.
+  for (const node of data.nodes)
+    if (
+      (node.sourceGroup === "separate_entities") !==
+      isSeparateEntityTrustFundId(node.id)
+    )
+      throw new Error(`Trust-fund id rule does not fit node ${node.id}`);
 
   return {
     ...data,

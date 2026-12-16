@@ -1,4 +1,6 @@
 "use client";
+import { withStaffOrganizations } from "@/lib/personnel";
+import { createUncategorizedEntity } from "@/lib/entities";
 
 import {
   useCallback,
@@ -85,7 +87,7 @@ export function LocationStaffMap({
     () =>
       organizationHierarchyGroups(
         data?.dutyStations.map(({ org }) => org) ?? [],
-        metadata ?? [],
+        withStaffOrganizations(metadata ?? [], createUncategorizedEntity),
       ),
     [data, metadata],
   );

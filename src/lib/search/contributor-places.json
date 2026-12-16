@@ -1,0 +1,11 @@
+{
+  "note": "Contributor names, exactly as the donors and trust-fund-contributors files spell them, of countries and areas that are not Member States, with the ISO3 code of their country record (country-expenses, personnel). Names equal to a country name join without an entry. Search only: one result for the place; never a data join of amounts.",
+  "contributors": {
+    "China, Hong Kong Special Administrative Region": "HKG",
+    "China, Macao Special Administrative Region": "MAC",
+    "Holy See": "VAT",
+    "Saint Martin (French part)": "MAF",
+    "Sint Maarten (Dutch part)": "SXM",
+    "State of Palestine": "PSE"
+  }
+}

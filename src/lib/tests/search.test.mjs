@@ -460,3 +460,49 @@ test("initials name one record only", () => {
     for (const name of record.exactAliases ?? [])
       assert.deepEqual([...names.get(fold(name))], [record.id], name);
 });
+
+test("staff-only organizations open the staff drawer in the full profile", () => {
+  for (const code of [
+    "CEB",
+    "ICJ",
+    "ICSC",
+    "ITCILO",
+    "JIU",
+    "UNICC",
+    "UNJSPF",
+  ]) {
+    const record = index.records.find(
+      (item) =>
+        (item.id === `org:${code}` || item.id === `sec:${code}`) &&
+        item.targets.some(
+          (target) =>
+            target[0] === "personnel" && target[1] === `org|${code}|all`,
+        ),
+    );
+    assert.ok(record, code);
+  }
+  const jiu = top("JIU");
+  assert.ok(
+    jiu.targets.some((target) => target[0] === "personnel"),
+    JSON.stringify(jiu),
+  );
+});
+
+test("one record per place: no country and contributor share a name or ISO3", () => {
+  const places = index.records.filter((record) =>
+    ["memberState", "country", "contributor"].includes(record.type),
+  );
+  const seen = new Map();
+  for (const record of places) {
+    const keys = [record.label, ...(record.aliases ?? [])].map(
+      (name) => `name:${fold(name)}`,
+    );
+    if (/^[A-Z]{3}$/.test(record.code ?? "")) keys.push(`iso3:${record.code}`);
+    for (const key of new Set(keys)) {
+      assert.ok(!seen.has(key), `${key}: ${seen.get(key)} and ${record.id}`);
+      seen.set(key, record.id);
+    }
+  }
+  const vatican = index.records.find((record) => record.id === "country:VAT");
+  assert.ok(vatican.targets.some((target) => target[1] === "Holy See"));
+});

@@ -1,0 +1,101 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { test } from "node:test";
+import { moduleAt } from "./moduleAt.mjs";
+
+const { budgetMeasureLabel } = await moduleAt("src/lib/budgetMeasure.ts");
+const { budgetFundingPoint } = await moduleAt("src/lib/budgetFunding.ts");
+const { hasReportingGaps } = await moduleAt(
+  "src/components/charts/trendCoverage.ts",
+);
+const manifest = JSON.parse(
+  fs.readFileSync("public/data/manifest.json", "utf8"),
+);
+const KEYS = ["regular_budget", "other_assessed", "extrabudgetary"];
+
+test("measure labels: approved and proposed never say expenditure", () => {
+  assert.equal(
+    budgetMeasureLabel({ measure: "approved" }),
+    "Approved regular budget",
+  );
+  assert.equal(
+    budgetMeasureLabel({
+      measure: "proposed",
+      basis: { recosting: "estimate_before_recosting" },
+    }),
+    "Proposed regular budget, before recosting",
+  );
+  assert.throws(() =>
+    budgetMeasureLabel({ measure: "proposed", basis: { recosting: "x" } }),
+  );
+  assert.throws(() => budgetMeasureLabel({ measure: "planned" }));
+  for (const [key, stem] of [
+    ["budgetPpbApproved", "budget-ppb-approved"],
+    ["budgetPpbProposed", "budget-ppb-proposed"],
+  ])
+    for (const year of manifest[key].years) {
+      const meta = JSON.parse(
+        fs.readFileSync(`public/data/${stem}-${year}.json`, "utf8"),
+      ).meta;
+      assert.doesNotMatch(budgetMeasureLabel(meta), /xpenditure/, stem);
+    }
+});
+
+test("gaps note: a series never reported is not a gap; a missing year is", () => {
+  const full = [
+    {
+      year: "2024",
+      regular_budget: 1,
+      other_assessed: null,
+      extrabudgetary: null,
+    },
+    {
+      year: "2025",
+      regular_budget: 2,
+      other_assessed: null,
+      extrabudgetary: null,
+    },
+  ];
+  assert.equal(hasReportingGaps(full, KEYS), false);
+  assert.equal(
+    hasReportingGaps([...full, budgetFundingPoint(2026)], KEYS),
+    true,
+  );
+});
+
+test("approved and proposed nodes in every year have no gaps note", () => {
+  for (const [key, stem] of [
+    ["budgetPpbApproved", "budget-ppb-approved"],
+    ["budgetPpbProposed", "budget-ppb-proposed"],
+  ]) {
+    const files = manifest[key].years.map((year) =>
+      JSON.parse(fs.readFileSync(`public/data/${stem}-${year}.json`, "utf8")),
+    );
+    const byId = files.map((file) => new Map(file.nodes.map((n) => [n.id, n])));
+    let checked = 0;
+    for (const node of files.at(-1).nodes) {
+      const nodes = byId.map((map) => map.get(node.id));
+      if (nodes.some((item) => !item)) continue;
+      const points = nodes.map((item, index) =>
+        budgetFundingPoint(manifest[key].years[index], item),
+      );
+      // Every year has the node: a note would be false.
+      if (points.every((point) => KEYS.some((k) => point[k] !== null))) {
+        assert.equal(
+          hasReportingGaps(points, KEYS),
+          false,
+          `${stem} ${node.id}`,
+        );
+        checked += 1;
+      }
+    }
+    assert.ok(checked > 100, `${stem}: ${checked}`);
+  }
+});
+
+test("a node without a published value is 'Not published', never $0", async () => {
+  const { formatBudgetNode } = await moduleAt("src/lib/budgetFunding.ts");
+  const node = { id: "x", amount: 0, values: {}, notPublished: true };
+  assert.equal(formatBudgetNode(node), "Not published");
+  assert.equal(formatBudgetNode({ ...node, notPublished: false }), "$0");
+});

@@ -51,6 +51,8 @@ import type { YearKind } from "@/lib/pageYears";
 import { BUDGET_FUNDING_SOURCES, FUNDING_SOURCES } from "@/lib/budgetGroupings";
 import { TrustFundSidebar } from "@/components/TrustFundSidebar";
 import { ProgrammeBudgetNodeTrend } from "@/components/ProgrammeBudgetNodeTrend";
+import { budgetMeasureLabel } from "@/lib/budgetMeasure";
+import { notFinalReference } from "@/lib/provisionalExpenditure";
 
 interface BudgetSidebarProps {
   /** The node id from the panel hash; the same in every year. */
@@ -454,13 +456,18 @@ function BudgetDetailSidebar({
   meta: BudgetMeta;
   yearControl: React.ReactNode;
 }) {
+  // Programme budget approved and proposed files hold the regular budget
+  // only; the proposed label names the recosting basis (meta.basis).
   const metricLabel =
-    meta.measure === "approved"
-      ? "Approved budget"
-      : meta.measure === "proposed"
-        ? "Proposed budget"
-        : (meta.metrics?.[meta.measure as BudgetMetricKey]?.label ??
-          "Expenditure");
+    meta.stream === "ppb" &&
+    (meta.measure === "approved" || meta.measure === "proposed")
+      ? budgetMeasureLabel(meta)
+      : meta.measure === "approved"
+        ? "Approved budget"
+        : meta.measure === "proposed"
+          ? "Proposed budget"
+          : (meta.metrics?.[meta.measure as BudgetMetricKey]?.label ??
+            "Expenditure");
 
   const childNodes = childrenByParent[node.id] ?? [];
   let breakdownNodes = childNodes;
@@ -604,25 +611,9 @@ function BudgetDetailSidebar({
                     (sourceMetric === "expenditure" && node.sources?.[key]
                       ? [node.sources[key]!]
                       : []);
-                  const provisionalPages =
-                    node.entity?.acronym === "OCHA"
-                      ? { first: 26, last: 28 }
-                      : node.entity?.acronym === "UNDRR"
-                        ? { first: 47, last: 48 }
-                        : undefined;
                   const provisionalSource =
-                    meta.year === 2025 &&
-                    sourceMetric === "expenditure" &&
-                    provisionalPages
-                      ? references.find(
-                          (source) =>
-                            source.symbol === "A/81/6 (Sect. 27)" &&
-                            sourcePages(source).some(
-                              (page) =>
-                                page >= provisionalPages.first &&
-                                page <= provisionalPages.last,
-                            ),
-                        )
+                    meta.stream === "ppb" && sourceMetric === "expenditure"
+                      ? notFinalReference(meta.year, references)
                       : undefined;
                   const chf = key === "extrabudgetary" ? node.chf : undefined;
                   return (
@@ -682,17 +673,18 @@ function BudgetDetailSidebar({
                               {formatBudgetFunding(node, key)}
                             </InfoHint>
                           </Tooltip>
-                          {provisionalSource && provisionalPages && (
+                          {provisionalSource && (
                             <a
                               href={sourcePageUrl(
                                 provisionalSource.url,
-                                provisionalPages.first,
+                                sourcePages(provisionalSource)[0] ?? 1,
                               )}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="mt-1 block text-xs font-normal text-gray-600 underline"
                             >
-                              The source reports this figure as provisional
+                              The source section says that this expenditure is
+                              not final
                             </a>
                           )}
                         </div>

@@ -1,4 +1,6 @@
 "use client";
+import { negativeAmounts } from "@/lib/negativeAmounts";
+import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import { MapBoundaryDisclaimer } from "@/components/MapBoundaryDisclaimer";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
@@ -542,6 +544,14 @@ export function CountryMap({
           </>
         )}
       </ChartFrame>
+      <NegativeAmountsNote
+        noun="locations"
+        negatives={negativeAmounts(
+          filteredData,
+          (country) => country.total,
+          (country) => country.name,
+        )}
+      />
       {showMap && mapData.length > 0 && <MapBoundaryDisclaimer />}
 
       {active && selectedGeography && (

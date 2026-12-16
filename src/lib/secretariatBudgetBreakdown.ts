@@ -66,9 +66,33 @@ export function selectedAmount(
   return sources.reduce((sum, source) => sum + (values[source] ?? 0), 0);
 }
 
-/** Printed footnote letters ("managementa") and spaces do not split a row. */
 function rowKey(node: BudgetNode) {
   return `${node.parentId}|${node.kind}|${node.code}`;
+}
+
+function normalizedLabel(label: string) {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/**
+ * True when two labels with the same parent, kind and code name one row:
+ * the same words, also in a different order ("Executive management and
+ * direction"), or one label with a printed footnote letter ("managementa").
+ * Different components with the same letter (A: "Programme of work" and
+ * "Executive direction and management") stay separate rows.
+ */
+export function sameRowLabel(a: string, b: string): boolean {
+  const left = normalizedLabel(a);
+  const right = normalizedLabel(b);
+  if (left === right) return true;
+  const [long, short] =
+    left.length > right.length ? [left, right] : [right, left];
+  if (long.length === short.length + 1 && long.startsWith(short)) return true;
+  const words = (text: string) => text.split(" ").sort().join(" ");
+  return words(left) === words(right);
 }
 
 /**
@@ -102,17 +126,21 @@ export function breakdownRows(
       ) < 1;
     return covered ? below : [child];
   });
-  const rows = new Map<string, BreakdownRow>();
+  const rows: (BreakdownRow & { key: string })[] = [];
   for (const node of picked) {
     const key = node.code ? rowKey(node) : node.id;
     const amount = selectedAmount(node, sources);
-    const row = rows.get(key);
+    const row = rows.find(
+      (candidate) =>
+        candidate.key === key && sameRowLabel(candidate.label, node.label),
+    );
     if (row) {
       row.ids.push(node.id);
       row.amount += amount;
       if (node.label.length < row.label.length) row.label = node.label;
     } else {
-      rows.set(key, {
+      rows.push({
+        key,
         ids: [node.id],
         code: node.code,
         label: node.label,
@@ -120,7 +148,9 @@ export function breakdownRows(
       });
     }
   }
-  return [...rows.values()].filter((row) => Math.abs(row.amount) >= 0.5);
+  return rows
+    .filter((row) => Math.abs(row.amount) >= 0.5)
+    .map(({ ids, code, label, amount }) => ({ ids, code, label, amount }));
 }
 
 export function budgetBreakdown(

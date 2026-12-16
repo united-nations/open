@@ -5,6 +5,8 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
+import { negativeAmounts } from "@/lib/negativeAmounts";
+import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -608,6 +610,19 @@ export function ContributorsTreemap() {
               </div>
             }
           />
+          {!organizationUnavailable && (
+            <NegativeAmountsNote
+              noun="contributors"
+              negatives={negativeAmounts(
+                signedContributors,
+                (item) => getTotalContributions(item.contributions),
+                (item) =>
+                  item.category && item.category !== item.name
+                    ? `${item.name} (${item.category})`
+                    : item.name,
+              )}
+            />
+          )}
         </>
       )}
 

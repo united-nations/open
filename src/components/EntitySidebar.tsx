@@ -53,7 +53,8 @@ import {
   FinancingInstrumentDataPoint,
 } from "@/components/charts/FinancingInstrumentChart";
 import cebSource from "../../public/data/ceb-source.json";
-import { loadYearData } from "@/lib/data";
+import { loadStaticData, loadYearData } from "@/lib/data";
+import { financingTypePoint } from "@/lib/financingTypeTrend";
 import { EntityFunctions } from "@/components/EntityFunctions";
 import { getSDGNumber, getSDGLabel, getSDGColor } from "@/lib/sdgs";
 import {
@@ -91,8 +92,6 @@ import { Src, SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, entityRevenueAggregate } from "@/lib/sources/cebSrc";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 const formatBudgetFixed = sharedFormatBudget;
 
 export function EntitySidebar({
@@ -111,8 +110,25 @@ export function EntitySidebar({
     SHOW_ENTITY_IMPACTS && impactResult?.entity === entity?.entity
       ? (impactResult?.data ?? [])
       : [];
+  // Failed loads are shown in the panel; they never become empty data.
+  const [loadErrors, setLoadErrors] = useState<
+    { entity: string; part: string }[]
+  >([]);
+  const reportLoadError = useCallback(
+    (entityName: string, part: string, error: unknown) => {
+      console.error(`Failed to load ${part} data for ${entityName}:`, error);
+      setLoadErrors((current) => [...current, { entity: entityName, part }]);
+    },
+    [],
+  );
+  const failedParts = loadErrors
+    .filter((item) => item.entity === entity?.entity)
+    .map((item) => item.part);
   const loadingImpacts =
-    SHOW_ENTITY_IMPACTS && !!entity && impactResult?.entity !== entity.entity;
+    SHOW_ENTITY_IMPACTS &&
+    !!entity &&
+    impactResult?.entity !== entity.entity &&
+    !failedParts.includes("impacts");
   const [showAllDonors, setShowAllDonors] = useState(false);
   const [showAllCountries, setShowAllCountries] = useState(false);
   const [breakdownResult, setBreakdownResult] = useState<{
@@ -211,9 +227,8 @@ export function EntitySidebar({
   // Fetch entity trends data on mount
   useEffect(() => {
     if (!entity?.entity) return;
-    fetch(`${basePath}/data/entity-trends.json`)
-      .then((res) => res.json())
-      .then((data: EntityTrendsData) => {
+    loadStaticData<EntityTrendsData>("entity-trends.json")
+      .then((data) => {
         const entityData = data.entities[entity.entity];
         if (entityData) {
           setTrendData(
@@ -225,8 +240,10 @@ export function EntitySidebar({
           );
         }
       })
-      .catch(() => setTrendData([]));
-  }, [entity?.entity]);
+      .catch((error: unknown) =>
+        reportLoadError(entity.entity, "revenue and expenditure trend", error),
+      );
+  }, [entity?.entity, reportLoadError]);
 
   // Fetch financing instrument timeline data (from multiple entity-revenue files)
   useEffect(() => {
@@ -237,25 +254,25 @@ export function EntitySidebar({
     );
     Promise.all(
       years.map((year) =>
-        fetch(`${basePath}/data/entity-revenue-${year}.json`)
-          .then((r) => r.json())
-          .then((data) => ({ year, data: data[entity.entity] }))
-          .catch(() => ({ year, data: null })),
+        loadYearData<Record<string, EntityRevenue>>(
+          "entity-revenue",
+          year,
+        ).then((data) => ({ year, data: data[entity.entity] })),
       ),
-    ).then((results) => {
-      const fiData: FinancingInstrumentDataPoint[] = results
-        .filter((r) => r.data?.by_type)
-        .map((r) => ({
-          year: r.year.toString(),
-          Assessed: r.data.by_type["Assessed"] || 0,
-          "Voluntary un-earmarked":
-            r.data.by_type["Voluntary un-earmarked"] || 0,
-          "Voluntary earmarked": r.data.by_type["Voluntary earmarked"] || 0,
-          Other: r.data.by_type["Other"] || 0,
-        }));
-      setFinancingTrendData(fiData);
-    });
+    )
+      .then((results) => {
+        // A financing type that the source does not report stays a gap.
+        const fiData: FinancingInstrumentDataPoint[] = results.flatMap(
+          ({ year, data }) =>
+            data?.by_type ? [financingTypePoint(year, data.by_type)] : [],
+        );
+        setFinancingTrendData(fiData);
+      })
+      .catch((error: unknown) =>
+        reportLoadError(entity.entity, "financing instrument trend", error),
+      );
   }, [
+    reportLoadError,
     entity?.entity,
     yearRanges.entityRevenue.min,
     yearRanges.entityRevenue.max,
@@ -264,42 +281,41 @@ export function EntitySidebar({
   useEffect(() => {
     if (!SHOW_ENTITY_IMPACTS || !entity?.entity) return;
     let active = true;
-    fetch(`${basePath}/data/impact.json`)
-      .then((res) => res.json())
-      .then((data: Impact[]) => {
+    loadStaticData<Impact[]>("impact.json")
+      .then((data) => {
         if (active)
           setImpactResult({
             entity: entity.entity,
             data: data.filter((impact) => impact.entity === entity.entity),
           });
       })
-      .catch(() => {
-        if (active) setImpactResult({ entity: entity.entity, data: [] });
+      .catch((error: unknown) => {
+        if (active) reportLoadError(entity.entity, "impacts", error);
       });
     return () => {
       active = false;
     };
-  }, [entity?.entity]);
+  }, [entity?.entity, reportLoadError]);
 
   const breakdownKey = `${entity?.entity}-${selectedYear}`;
   const spendingBreakdown =
     breakdownResult?.key === breakdownKey ? breakdownResult.data : null;
-  const loadingSpending = !!entity && breakdownResult?.key !== breakdownKey;
+  const loadingSpending =
+    !!entity &&
+    breakdownResult?.key !== breakdownKey &&
+    !failedParts.includes(`expenditure breakdown ${selectedYear}`);
   // Fetch spending breakdown by country and SDG
   useEffect(() => {
     if (!entity?.entity) return;
     let active = true;
     Promise.all([
       yearRanges.countryExpenses.years.includes(selectedYear)
-        ? loadYearData<CountryExpense[]>(
-            "country-expenses",
-            selectedYear,
-          ).catch(() => [])
+        ? loadYearData<CountryExpense[]>("country-expenses", selectedYear)
         : Promise.resolve([]),
       sdgYearAvailable
         ? loadYearData<
             Record<string, { total: number; entities: Record<string, number> }>
-          >("sdg-expenses", selectedYear).catch(() => ({}))
+          >("sdg-expenses", selectedYear)
         : Promise.resolve({}),
     ])
       .then(
@@ -335,17 +351,19 @@ export function EntitySidebar({
             });
         },
       )
-      .catch(() => {
+      .catch((error: unknown) => {
         if (active)
-          setBreakdownResult({
-            key: breakdownKey,
-            data: { byCountry: [], bySDG: [] },
-          });
+          reportLoadError(
+            entity.entity,
+            `expenditure breakdown ${selectedYear}`,
+            error,
+          );
       });
     return () => {
       active = false;
     };
   }, [
+    reportLoadError,
     entity?.entity,
     selectedYear,
     breakdownKey,
@@ -428,6 +446,12 @@ export function EntitySidebar({
             pending={loadingYear && !initialSection}
             requestKey={selectedYear}
           />
+          {failedParts.length > 0 && (
+            <p role="alert" className="text-sm text-red-700">
+              Some data could not be loaded (
+              {[...new Set(failedParts)].join(", ")}).
+            </p>
+          )}
           {yearError && (
             <p role="status" className="text-sm text-gray-500">
               Data could not be loaded for {selectedYear}.

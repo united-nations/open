@@ -21,6 +21,10 @@ import {
 
 interface OverviewRecord {
   id: string;
+  input: string;
+  ordinal: number;
+  /** Programme budget section of the source row; in newer exports only. */
+  section_id?: string | null;
   year: number;
   financial_year: string;
   original_code: string;
@@ -116,7 +120,32 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
     description:
       "Source of the figure: a document symbol (for example A/80/6) or Financial Statement.",
   },
+  {
+    key: "section_id",
+    type: "text",
+    description:
+      "Programme budget section that the source row gives. Empty when the data does not give it.",
+  },
+  {
+    key: "source_file",
+    type: "text",
+    description: "Source data file of the row.",
+  },
+  {
+    key: "source_row",
+    type: "integer",
+    description:
+      "Row number in the source data file (1 is the first row after the header). Rows with the same other values are different source rows.",
+  },
 ];
+
+function sectionId(record: OverviewRecord): string | null {
+  const value = record.section_id;
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "string" || !value)
+    throw new Error(`Unknown section_id in record ${record.id}`);
+  return value;
+}
 
 const overview: DownloadBuilder = {
   route: "/secretariat",
@@ -166,6 +195,9 @@ const overview: DownloadBuilder = {
               ? "reported_aggregate"
               : "reported_named",
           source_reference: record.reference,
+          section_id: sectionId(record),
+          source_file: record.input,
+          source_row: record.ordinal,
         });
       }
       if (Math.abs(sum - data.meta.total) > 0.5)

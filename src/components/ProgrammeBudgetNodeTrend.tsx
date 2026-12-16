@@ -9,6 +9,7 @@ import {
 import { budgetFundingPoint } from "@/lib/budgetFunding";
 import { budgetTrendSources } from "@/lib/budgetTrendSources";
 import { loadYearData } from "@/lib/data";
+import { budgetMeasureLabel } from "@/lib/budgetMeasure";
 import type { BudgetData, BudgetNode } from "@/types";
 
 function matchBudgetNode(
@@ -68,6 +69,8 @@ export function ProgrammeBudgetNodeTrend({
   years: number[];
 }) {
   const [data, setData] = useState<FinancingInstrumentDataPoint[] | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [measureLabel, setMeasureLabel] = useState("Expenditure");
   const [sourceFiles, setSourceFiles] = useState<
     Record<string, { file: BudgetData; node: BudgetNode }>
   >({});
@@ -77,25 +80,40 @@ export function ProgrammeBudgetNodeTrend({
     let active = true;
     Promise.all(
       years.map((year) =>
-        loadYearData<BudgetData>(dataset, year)
-          .then((file) => ({ year, file }))
-          .catch(() => ({ year, file: null })),
+        loadYearData<BudgetData>(dataset, year).then((file) => ({
+          year,
+          file,
+        })),
       ),
-    ).then((rows) => {
-      if (!active) return;
-      const sources: Record<string, { file: BudgetData; node: BudgetNode }> =
-        {};
-      setData(
-        rows.flatMap(({ year, file }) => {
-          if (!file) return [budgetFundingPoint(year)];
-          const match = matchBudgetNode(file.nodes, node);
-          if (!match) return [budgetFundingPoint(year)];
-          sources[String(year)] = { file, node: match };
-          return [budgetFundingPoint(year, match)];
-        }),
-      );
-      setSourceFiles(sources);
-    });
+    )
+      .then((rows) => {
+        if (!active) return;
+        const sources: Record<string, { file: BudgetData; node: BudgetNode }> =
+          {};
+        // One measure per stage; the recosting basis of proposed files can
+        // differ between editions, so the note names the measure only.
+        const measures = new Set(
+          rows.map(({ file }) => budgetMeasureLabel(file.meta).split(",")[0]),
+        );
+        if (measures.size !== 1)
+          throw new Error(
+            `${dataset}: mixed measures ${[...measures].join("; ")}`,
+          );
+        setMeasureLabel([...measures][0]);
+        setData(
+          rows.flatMap(({ year, file }) => {
+            const match = matchBudgetNode(file.nodes, node);
+            if (!match) return [budgetFundingPoint(year)];
+            sources[String(year)] = { file, node: match };
+            return [budgetFundingPoint(year, match)];
+          }),
+        );
+        setSourceFiles(sources);
+      })
+      .catch((error: unknown) => {
+        console.error(`Failed to load the ${dataset} trend:`, error);
+        if (active) setFailed(`${dataset}:${node.id}`);
+      });
     return () => {
       active = false;
     };
@@ -111,8 +129,15 @@ export function ProgrammeBudgetNodeTrend({
     yearKey,
   ]);
 
+  if (failed === `${dataset}:${node.id}`)
+    return (
+      <p role="alert" className="text-sm text-red-700">
+        The trend could not be loaded.
+      </p>
+    );
   return (
     <SidebarStackedTrend
+      measureLabel={measureLabel}
       key={`${dataset}-${node.id}`}
       tooltipSources={(year, keys) => {
         const row = sourceFiles[year];

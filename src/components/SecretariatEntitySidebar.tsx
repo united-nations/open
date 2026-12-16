@@ -34,9 +34,13 @@ import {
 import {
   convertedAmount,
   cebPerimeterLine,
+  reportedFundingAmounts,
   type AmountRecord,
 } from "@/lib/secretariatPerimeter";
-import { fiscalYearFromEnd } from "@/lib/fiscalYears";
+import {
+  peacekeepingPeriod,
+  recordsMeasure,
+} from "@/lib/secretariatAmountBasis";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type {
   SecretariatFundingSource,
@@ -86,16 +90,6 @@ function amountRows(
     values.set(label, (values.get(label) ?? 0) + cell.amount);
   }
   return [...values.entries()].sort((a, b) => b[1] - a[1]);
-}
-
-function fundingAmounts(entity: SecretariatOverviewEntity) {
-  const amounts: Record<SecretariatFundingSource, number> = {
-    regular_budget: 0,
-    other_assessed: 0,
-    extrabudgetary: 0,
-  };
-  for (const cell of entity.cells) amounts[cell.funding_source] += cell.amount;
-  return amounts;
 }
 
 export function SecretariatEntitySidebar({
@@ -228,7 +222,7 @@ function SecretariatEntityDetails({
       return {
         year: String(key),
         ...(match
-          ? fundingAmounts(match)
+          ? reportedFundingAmounts(match.cells)
           : {
               regular_budget: null,
               other_assessed: null,
@@ -259,11 +253,11 @@ function SecretariatEntityDetails({
     ...priorities.map(([, amount]) => amount),
   );
   const amounts = useMemo(
-    () => fundingAmounts(displayed.entity),
+    () => reportedFundingAmounts(displayed.entity.cells),
     [displayed.entity],
   );
   const breakdownTotal = FUNDING_SOURCES.reduce(
-    (sum, fundingSource) => sum + amounts[fundingSource],
+    (sum, fundingSource) => sum + (amounts[fundingSource] ?? 0),
     0,
   );
   const breakdownDifference = displayed.entity.total - breakdownTotal;
@@ -311,14 +305,18 @@ function SecretariatEntityDetails({
           showMarker={false}
         />
       ),
-      value: formatBudget(amounts[fundingSource]),
+      // No cell for this source: not reported, not zero.
+      value:
+        amounts[fundingSource] === null
+          ? "Not reported"
+          : formatBudget(amounts[fundingSource]),
       marker: null,
       color: fundingSources[fundingSource].color,
       percent:
-        (Math.max(0, amounts[fundingSource]) /
+        (Math.max(0, amounts[fundingSource] ?? 0) /
           Math.max(
             1,
-            ...Object.values(amounts).map((amount) => Math.max(0, amount)),
+            ...Object.values(amounts).map((amount) => Math.max(0, amount ?? 0)),
           )) *
         100,
     })),
@@ -361,10 +359,22 @@ function SecretariatEntityDetails({
   };
 
   const perimeter = cebPerimeterLine(displayed.entity.code);
+  // Period and measure from the records: 2025 peacekeeping rows can be
+  // approved budgets, not expenditure (amountBasis).
+  const peacekeepingRecords = displayed.records.filter(
+    (record) => record.funding_source === "other_assessed",
+  );
   const fiscalYear =
     displayed.entity.group === "pko"
-      ? `Peacekeeping fiscal year ${fiscalYearFromEnd(displayed.year).label} (July to June).`
+      ? `Peacekeeping ${recordsMeasure(peacekeepingRecords)} for ${peacekeepingPeriod(displayed.year, peacekeepingRecords)}.`
       : undefined;
+  const measure = recordsMeasure(displayed.records);
+  const totalLabel =
+    measure === "expenditure"
+      ? selectionScope
+        ? "Selected expenditure"
+        : "Total expenditure"
+      : `${selectionScope ? "Selected" : "Total"} (${measure})`;
   const estimate = activeFundingSources.includes("extrabudgetary")
     ? convertedAmount(displayed.records, displayed.entity.code)
     : null;
@@ -381,7 +391,7 @@ function SecretariatEntityDetails({
         subtitle={showFundingBreakdown ? undefined : selectionScope}
         controls={controls}
         total={{
-          label: selectionScope ? "Selected expenditure" : "Total expenditure",
+          label: totalLabel,
           value: formatBudget(displayed.entity.total),
           details:
             selectedPriority && selectedAmount !== null ? (
@@ -411,13 +421,14 @@ function SecretariatEntityDetails({
                 the extrabudgetary amount,{" "}
                 <Src
                   kind="data"
-                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · A/80/6 (Sect. 13) table 13.4`}
+                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · ${estimate.reference}`}
                 >
                   {formatBudget(estimate.amount)}
                 </Src>
-                , is the expenditure that the budget document reports in Swiss
-                francs, converted at the budget exchange rate. The
-                organization’s own report in US dollars can differ.
+                {/^A\/\d+\/6\b/.test(estimate.reference)
+                  ? `, is the expenditure that ${estimate.reference} reports in Swiss francs, converted at the budget exchange rate.`
+                  : `, is an estimate (${estimate.reference}).`}{" "}
+                The organization’s own report in US dollars can differ.
               </li>
             )}
           </ul>

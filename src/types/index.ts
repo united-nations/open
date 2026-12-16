@@ -680,6 +680,11 @@ export interface BudgetNode {
   label: string;
   /** USD amount, including budget-rate equivalents of any CHF source amounts. */
   amount: number;
+  /**
+   * Set by the page: the source publishes no value for the selected stage
+   * (the amount is 0 for layout only and is shown as "Not published").
+   */
+  notPublished?: boolean;
   chf?: BudgetChfConversion;
   /** Source USD amount before adding the explicitly identified CHF conversion. */
   publishedUsdAmount?: number;
@@ -841,6 +846,8 @@ export interface BudgetMeta {
   title: string;
   label: string;
   measure: string;
+  /** Proposed programme budget files: the recosting basis of the edition. */
+  basis?: { recosting: string; label: string };
   /** Expenditure year (PPB), or the first year of the July-June cycle (PKO). */
   year: number;
   /** How the year is written: "2023", or "2024/25" for peacekeeping. */
