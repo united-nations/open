@@ -19,7 +19,7 @@ row per Member State.
   Section I identifies states that paid in full within the published 30-day due
   period; section II identifies states that paid in full later.
 - **Rate validation:** the Committee's historical [scale of
-  assessments](https://www.un.org/en/ga/contributions/scale.shtml) workbook.
+  assessments](https://www.un.org/en/ga/contributions/scale.shtml) data file.
 
 The treemap uses the annual assessment circular amount for every tile. Honour
 roll amounts are checked against that amount but are not used as a substitute.
@@ -180,7 +180,7 @@ https://www.un.org/en/ga/contributions/financial.shtml. Cutoffs are 4 October 20
 8 October 2021, and 30 September otherwise. The 2019 PowerPoint's embedded
 `Microsoft_Excel_Worksheet2.xlsx`, `Table4`, backs slide 6. Other sheets contain
 stale April 2018 observations: they must not be attributed to October 2019.
-Workbook amounts are rounded to whole dollars to match the published tables.
+Amounts from that embedded table are rounded to whole dollars to match the published tables.
 Later PDFs are parsed from the complete debtor slide (PDF page 6 in 2020,
 page 8 in 2021–2026). Footnotes recording payments after the cutoff do not alter
 the snapshot balance.
@@ -291,7 +291,7 @@ cash payments. A scanned country ledger also exists for 30 September 1990 in
 partial data unless all of the following hold:
 
 - the assessment circular contains 193 unique Member States;
-- assessment rates total 100 percent and match the historical scale workbook;
+- assessment rates total 100 percent and match the historical scale of assessments;
 - every honour-roll state matches an assessed Member State;
 - the number of honour-roll rows matches the total stated on the page; and
 - payment dates and annual source metadata parse successfully.
