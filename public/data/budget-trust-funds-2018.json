@@ -21,10 +21,10 @@
     "documentUrl": "https://digitallibrary.un.org/record/3930166",
     "verification": {
       "schedule_total_usd": "2615321382",
-      "mapped_total_usd": "2615184070",
-      "mapped_funds": "135",
-      "unresolved_funds": "5",
-      "unresolved_fund_codes": "ANC, DVA, EER, GNA, SWE",
+      "mapped_total_usd": "2615321382",
+      "mapped_funds": "137",
+      "unresolved_funds": "3",
+      "unresolved_fund_codes": "DVA, EER, GNA",
       "coded_fund_total_usd": "2132994935",
       "mptf_total_usd": "482326447",
       "mptf_funds": "4"
@@ -1303,7 +1303,7 @@
       "tier": "budget_unit",
       "kind": "entity",
       "code": "CEB",
-      "label": "United Nations System Chief Executives Board for Coordination",
+      "label": "Secretariat of the UN System Chief Executives Board for Coordination",
       "amount": 173423,
       "basis": "derived_from_printed_fund_totals",
       "values": {
@@ -1312,7 +1312,7 @@
       "unitType": "entity",
       "role": "source_node",
       "entity": {
-        "name": "United Nations System Chief Executives Board for Coordination",
+        "name": "Secretariat of the UN System Chief Executives Board for Coordination",
         "acronym": "CEB",
         "relationship": "trust_fund_crosswalk"
       },
@@ -3061,7 +3061,7 @@
       "tier": "budget_unit",
       "kind": "entity",
       "code": "DCO",
-      "label": "Resident coordinator system",
+      "label": "Development Coordination Office",
       "amount": 587178,
       "basis": "derived_from_printed_fund_totals",
       "values": {
@@ -3070,8 +3070,8 @@
       "unitType": "entity",
       "role": "source_node",
       "entity": {
-        "name": "Resident coordinator system",
-        "acronym": "RC system",
+        "name": "Development Coordination Office",
+        "acronym": "DCO",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -29394,6 +29394,592 @@
       "sourceGroup": "volume_i"
     },
     {
+      "id": "trust-fund-entity:JIU",
+      "parentId": "trust-funds~entities",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "JIU",
+      "label": "Joint Inspection Unit",
+      "amount": 114843,
+      "basis": "derived_from_printed_fund_totals",
+      "values": {
+        "extrabudgetary": 114843
+      },
+      "unitType": "entity",
+      "role": "source_node",
+      "entity": {
+        "name": "Joint Inspection Unit",
+        "acronym": "JIU",
+        "relationship": "trust_fund_crosswalk"
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+        "url": "https://digitallibrary.un.org/record/3930166",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2018"
+      },
+      "financialPosition": {
+        "asOf": "2018-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 3896,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 3896,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 35996,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 33409,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 2587,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 33409
+              },
+              {
+                "label": "Non-current",
+                "amount": 2587
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 39892,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 39892,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 39892,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 39892,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:JIU:fund:SWE",
+      "parentId": "trust-fund-entity:JIU",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "SWE",
+      "label": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
+      "note": null,
+      "amount": 114843,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 114843
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+        "url": "https://digitallibrary.un.org/record/3930166",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2018"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+          "label": "SWE — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2018",
+          "tableTitle": "Schedule 3.33 — Financial performance",
+          "pdfPage": 252,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 114843,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "3",
+        "label": "Economic and social development",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+          "pdfPage": 6,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Economic and social development"
+        }
+      },
+      "description": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+          "label": "SWE — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 442,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2018-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 3896,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 3896,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 35996,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 33409,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 2587,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 33409
+              },
+              {
+                "label": "Non-current",
+                "amount": 2587
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 39892,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 39892,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 39892,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "SWE — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 251,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 39892,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
       "id": "trust-fund-entity:JPO",
       "parentId": "trust-funds~entities",
       "tier": "budget_unit",
@@ -35312,7 +35898,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of Counter-Terrorism",
-        "acronym": "UNOCT",
+        "acronym": "OCT",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -49620,7 +50206,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-        "acronym": "SRSG-CAAC",
+        "acronym": "OSRSG-CAAC",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -50205,7 +50791,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict",
-        "acronym": "SRSG-SVC",
+        "acronym": "OSRSG-SVC",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -50791,7 +51377,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-        "acronym": "SRSG-VAC",
+        "acronym": "OSRSG-VAC",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -54498,6 +55084,592 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 8419529,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNAMA",
+      "parentId": "trust-funds~entities",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "UNAMA",
+      "label": "United Nations Assistance Mission in Afghanistan",
+      "amount": 22469,
+      "basis": "derived_from_printed_fund_totals",
+      "values": {
+        "extrabudgetary": 22469
+      },
+      "unitType": "entity",
+      "role": "source_node",
+      "entity": {
+        "name": "United Nations Assistance Mission in Afghanistan",
+        "acronym": "UNAMA",
+        "relationship": "trust_fund_crosswalk"
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+        "url": "https://digitallibrary.un.org/record/3930166",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2018"
+      },
+      "financialPosition": {
+        "asOf": "2018-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 149150,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 149150,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 1378075,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1279009,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 99066,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 1279009
+              },
+              {
+                "label": "Non-current",
+                "amount": 99066
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 1527225,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1527225,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 1527225,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1527225,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNAMA:fund:ANC",
+      "parentId": "trust-fund-entity:UNAMA",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "ANC",
+      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
+      "note": null,
+      "amount": 22469,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 22469
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+        "url": "https://digitallibrary.un.org/record/3930166",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2018"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+          "label": "ANC — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2018",
+          "tableTitle": "Schedule 1.1 — Financial performance",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 22469,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "1",
+        "label": "Political affairs",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+          "pdfPage": 3,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Political affairs"
+        }
+      },
+      "description": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+          "label": "ANC — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 417,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2018-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 149150,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 149150,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 1378075,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1279009,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 99066,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 1279009
+              },
+              {
+                "label": "Non-current",
+                "amount": 99066
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 1527225,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1527225,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 1527225,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
+                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
+                "label": "ANC — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2018",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1527225,
                   "currency": "USD"
                 }
               }
@@ -61137,10 +62309,10 @@
       "kind": "entity",
       "code": "UNMAPPED",
       "label": "Unmapped Trust Funds",
-      "amount": 137312,
+      "amount": 0,
       "basis": "derived_from_printed_fund_totals",
       "values": {
-        "extrabudgetary": 137312
+        "extrabudgetary": 0
       },
       "unitType": "entity",
       "role": "source_node",
@@ -61157,29 +62329,14 @@
       },
       "financialPosition": {
         "asOf": "2018-12-31",
-        "fundCount": 5,
+        "fundCount": 3,
         "metrics": [
           {
             "key": "cash",
             "label": "Cash and cash equivalents",
-            "amount": 153109,
-            "fundsCovered": 5,
+            "amount": 63,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 149150,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                 "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
@@ -61224,21 +62381,6 @@
                   "amount": 63,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 3896,
-                  "currency": "USD"
-                }
               }
             ],
             "components": []
@@ -61246,39 +62388,9 @@
           {
             "key": "investments",
             "label": "Investments",
-            "amount": 1414655,
-            "fundsCovered": 5,
+            "amount": 584,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1279009,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 99066,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                 "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
@@ -61368,46 +62480,16 @@
                   "amount": 41,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 33409,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 2587,
-                  "currency": "USD"
-                }
               }
             ],
             "components": [
               {
                 "label": "Current",
-                "amount": 1312960
+                "amount": 542
               },
               {
                 "label": "Non-current",
-                "amount": 101695
+                "amount": 42
               }
             ]
           },
@@ -61415,41 +62497,11 @@
             "key": "contributionsReceivable",
             "label": "Contributions receivable",
             "amount": 0,
-            "fundsCovered": 5,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                 "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
                 "label": "DVA — Contributions receivable",
                 "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
                 "columnHeader": "2018",
@@ -61530,36 +62582,6 @@
                 "columnHeader": "2018",
                 "tableTitle": "Schedule 2.3 — Financial position",
                 "pdfPage": 132,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
                 "pdfPageScope": "row",
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
@@ -61583,41 +62605,11 @@
             "key": "otherReceivables",
             "label": "Other receivables",
             "amount": 0,
-            "fundsCovered": 5,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                 "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
                 "label": "DVA — Other receivables",
                 "rowLabel": "Assets > Current assets — Other receivables",
                 "columnHeader": "2018",
@@ -61698,36 +62690,6 @@
                 "columnHeader": "2018",
                 "tableTitle": "Schedule 2.3 — Financial position",
                 "pdfPage": 132,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
                 "pdfPageScope": "row",
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
@@ -61750,24 +62712,9 @@
           {
             "key": "totalAssets",
             "label": "Total assets",
-            "amount": 1567764,
-            "fundsCovered": 5,
+            "amount": 647,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1527225,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                 "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
@@ -61812,21 +62759,6 @@
                   "amount": 643,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 39892,
-                  "currency": "USD"
-                }
               }
             ],
             "components": []
@@ -61835,23 +62767,8 @@
             "key": "totalLiabilities",
             "label": "Total liabilities",
             "amount": 0,
-            "fundsCovered": 5,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                 "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
@@ -61896,21 +62813,6 @@
                   "amount": 0,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
               }
             ],
             "components": []
@@ -61918,24 +62820,9 @@
           {
             "key": "netAssets",
             "label": "Net assets",
-            "amount": 1567764,
-            "fundsCovered": 5,
+            "amount": 647,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1527225,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
                 "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
@@ -61978,647 +62865,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 643,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 39892,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:UNMAPPED:fund:SWE",
-      "parentId": "trust-fund-entity:UNMAPPED",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "SWE",
-      "label": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-      "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
-      "amount": 114843,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 114843
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-        "url": "https://digitallibrary.un.org/record/3930166",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2018"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-          "label": "SWE — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2018",
-          "tableTitle": "Schedule 3.33 — Financial performance",
-          "pdfPage": 252,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 114843,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "3",
-        "label": "Economic and social development",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-          "pdfPage": 6,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Economic and social development"
-        }
-      },
-      "description": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-          "label": "SWE — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 442,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2018-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 3896,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 3896,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 35996,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 33409,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 2587,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 33409
-              },
-              {
-                "label": "Non-current",
-                "amount": 2587
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 39892,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 39892,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 39892,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "SWE — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 251,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 39892,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:UNMAPPED:fund:ANC",
-      "parentId": "trust-fund-entity:UNMAPPED",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "ANC",
-      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
-      "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
-      "amount": 22469,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 22469
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-        "url": "https://digitallibrary.un.org/record/3930166",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2018"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-          "label": "ANC — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2018",
-          "tableTitle": "Schedule 1.1 — Financial performance",
-          "pdfPage": 13,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 22469,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "1",
-        "label": "Political affairs",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-          "pdfPage": 3,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Political affairs"
-        }
-      },
-      "description": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-          "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-          "label": "ANC — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 417,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2018-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 149150,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 149150,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 1378075,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1279009,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 99066,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 1279009
-              },
-              {
-                "label": "Non-current",
-                "amount": 99066
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 1527225,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1527225,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 1527225,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2018",
-                "url": "https://digitallibrary.un.org/record/3930166/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2018-EN.pdf",
-                "label": "ANC — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2018",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1527225,
                   "currency": "USD"
                 }
               }
@@ -70786,7 +71032,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Victims' Rights Advocate",
-        "acronym": "OVRA",
+        "acronym": "VRA",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {

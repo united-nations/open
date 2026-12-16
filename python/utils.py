@@ -139,16 +139,28 @@ for _alias, _canonical in MEMBER_STATE_NAME_ALIASES.items():
     _MEMBER_STATE_KEYS.setdefault(name_key(_alias), _canonical)
 
 
+def _ascii_key(key: str) -> str:
+    return unicodedata.normalize("NFKD", key).encode("ascii", "ignore").decode()
+
+
+# Accents are not a different name ("São Tomé and Príncipe", "Sao Tome and
+# Principe"); a folded key must still name one Member State.
+_MEMBER_STATE_ASCII_KEYS: dict[str, str] = {}
+for _key, _canonical in _MEMBER_STATE_KEYS.items():
+    if _MEMBER_STATE_ASCII_KEYS.setdefault(_ascii_key(_key), _canonical) != _canonical:
+        raise ValueError(f"Accent-folded Member State spelling is ambiguous: {_key}")
+
+
 def member_state_name(name: str) -> str | None:
     """Roster name of a Member State spelling, or None for any other name.
 
     ISO 3166 short names add " (the)" (MPTF: "Niger (the)"); that suffix is
-    dropped when the rest is a Member State spelling.
+    dropped when the rest is a Member State spelling. Accents are ignored.
     """
-    key = name_key(name)
-    if key not in _MEMBER_STATE_KEYS and key.endswith(" (the)"):
+    key = _ascii_key(name_key(name))
+    if key not in _MEMBER_STATE_ASCII_KEYS and key.endswith(" (the)"):
         key = key[: -len(" (the)")]
-    return _MEMBER_STATE_KEYS.get(key)
+    return _MEMBER_STATE_ASCII_KEYS.get(key)
 
 
 def canonical_member_state_name(name: str) -> str:

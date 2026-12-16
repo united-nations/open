@@ -109,7 +109,7 @@ class AuditRemediationTests(unittest.TestCase):
     def test_repaired_trust_fund_source_columns(self):
         samples = [(2022, 'DDN', 'UNDP Multi-Partner Trust Fund Office', 461663168),
                    (2024, 'MNA', 'UNDP Multi-Partner Trust Fund Office', 5860258),
-                   (2024, 'GLA', 'Trust Fund for the United Nations Peace and Development (PDF)', 1944014)]
+                   (2024, 'GLA', 'Trust Fund for United Nations Peace and Development (PDF)', 1944014)]
         for year, fund, name, amount in samples:
             data = read(f'trust-fund-contributors-{year}.json')
             donor = next(d for d in data['contributors'] if d['name'] == name)

@@ -21,10 +21,10 @@
     "documentUrl": "https://digitallibrary.un.org/record/1644706",
     "verification": {
       "schedule_total_usd": "2182389887",
-      "mapped_total_usd": "2181838749",
-      "mapped_funds": "130",
-      "unresolved_funds": "5",
-      "unresolved_fund_codes": "ANC, DVA, EER, GNA, SWE",
+      "mapped_total_usd": "2182382974",
+      "mapped_funds": "132",
+      "unresolved_funds": "3",
+      "unresolved_fund_codes": "DVA, EER, GNA",
       "coded_fund_total_usd": "1830924497",
       "mptf_total_usd": "351465390",
       "mptf_funds": "4"
@@ -1303,7 +1303,7 @@
       "tier": "budget_unit",
       "kind": "entity",
       "code": "CEB",
-      "label": "United Nations System Chief Executives Board for Coordination",
+      "label": "Secretariat of the UN System Chief Executives Board for Coordination",
       "amount": 643837,
       "basis": "derived_from_printed_fund_totals",
       "values": {
@@ -1312,7 +1312,7 @@
       "unitType": "entity",
       "role": "source_node",
       "entity": {
-        "name": "United Nations System Chief Executives Board for Coordination",
+        "name": "Secretariat of the UN System Chief Executives Board for Coordination",
         "acronym": "CEB",
         "relationship": "trust_fund_crosswalk"
       },
@@ -27251,6 +27251,592 @@
       "sourceGroup": "volume_i"
     },
     {
+      "id": "trust-fund-entity:JIU",
+      "parentId": "trust-funds~entities",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "JIU",
+      "label": "Joint Inspection Unit",
+      "amount": 128104,
+      "basis": "derived_from_printed_fund_totals",
+      "values": {
+        "extrabudgetary": 128104
+      },
+      "unitType": "entity",
+      "role": "source_node",
+      "entity": {
+        "name": "Joint Inspection Unit",
+        "acronym": "JIU",
+        "relationship": "trust_fund_crosswalk"
+      },
+      "source": {
+        "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+        "url": "https://digitallibrary.un.org/record/1644706",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2017"
+      },
+      "financialPosition": {
+        "asOf": "2017-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 14135,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 14135,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 165384,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 125874,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 39510,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 125874
+              },
+              {
+                "label": "Non-current",
+                "amount": 39510
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 5000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 5000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 5000
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 184519,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 184519,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 31815,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Total liabilities",
+                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 31815,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 152704,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Net assets",
+                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 152704,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:JIU:fund:SWE",
+      "parentId": "trust-fund-entity:JIU",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "SWE",
+      "label": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
+      "note": null,
+      "amount": 128104,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 128104
+      },
+      "source": {
+        "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+        "url": "https://digitallibrary.un.org/record/1644706",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2017"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+          "label": "SWE — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2017",
+          "tableTitle": "Schedule 3.33 — Financial performance",
+          "pdfPage": 253,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 128104,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "3",
+        "label": "Economic and social development",
+        "source": {
+          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+          "pdfPage": 6,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Economic and social development"
+        }
+      },
+      "description": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+          "label": "SWE — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 430,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2017-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 14135,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 14135,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 165384,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 125874,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 39510,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 125874
+              },
+              {
+                "label": "Non-current",
+                "amount": 39510
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 5000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 5000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 5000
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 184519,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 184519,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 31815,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Total liabilities",
+                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 31815,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 152704,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "SWE — Net assets",
+                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 3.33 — Financial position",
+                "pdfPage": 252,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 152704,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
       "id": "trust-fund-entity:JPO",
       "parentId": "trust-funds~entities",
       "tier": "budget_unit",
@@ -33146,7 +33732,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of Counter-Terrorism",
-        "acronym": "UNOCT",
+        "acronym": "OCT",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -46851,7 +47437,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-        "acronym": "SRSG-CAAC",
+        "acronym": "OSRSG-CAAC",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -47436,7 +48022,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict",
-        "acronym": "SRSG-SVC",
+        "acronym": "OSRSG-SVC",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -48022,7 +48608,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-        "acronym": "SRSG-VAC",
+        "acronym": "OSRSG-VAC",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {
@@ -51729,6 +52315,592 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 4936024,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNAMA",
+      "parentId": "trust-funds~entities",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "UNAMA",
+      "label": "United Nations Assistance Mission in Afghanistan",
+      "amount": 416121,
+      "basis": "derived_from_printed_fund_totals",
+      "values": {
+        "extrabudgetary": 416121
+      },
+      "unitType": "entity",
+      "role": "source_node",
+      "entity": {
+        "name": "United Nations Assistance Mission in Afghanistan",
+        "acronym": "UNAMA",
+        "relationship": "trust_fund_crosswalk"
+      },
+      "source": {
+        "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+        "url": "https://digitallibrary.un.org/record/1644706",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2017"
+      },
+      "financialPosition": {
+        "asOf": "2017-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 119625,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 119625,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 1399669,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1065291,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 334378,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 1065291
+              },
+              {
+                "label": "Non-current",
+                "amount": 334378
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 1519294,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1519294,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 20000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Total liabilities",
+                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 20000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 1499294,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Net assets",
+                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1499294,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNAMA:fund:ANC",
+      "parentId": "trust-fund-entity:UNAMA",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "ANC",
+      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
+      "note": null,
+      "amount": 416121,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 416121
+      },
+      "source": {
+        "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+        "url": "https://digitallibrary.un.org/record/1644706",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2017"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+          "label": "ANC — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2017",
+          "tableTitle": "Schedule 1.1 — Financial performance",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 416121,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "1",
+        "label": "Political affairs",
+        "source": {
+          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+          "pdfPage": 3,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Political affairs"
+        }
+      },
+      "description": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+          "label": "ANC — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 404,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2017-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 119625,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 119625,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 1399669,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1065291,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 334378,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 1065291
+              },
+              {
+                "label": "Non-current",
+                "amount": 334378
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 1519294,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1519294,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 20000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Total liabilities",
+                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 20000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 1499294,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                "label": "ANC — Net assets",
+                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2017",
+                "tableTitle": "Schedule 1.1 — Financial position",
+                "pdfPage": 12,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1499294,
                   "currency": "USD"
                 }
               }
@@ -58368,10 +59540,10 @@
       "kind": "entity",
       "code": "UNMAPPED",
       "label": "Unmapped Trust Funds",
-      "amount": 551138,
+      "amount": 6913,
       "basis": "derived_from_printed_fund_totals",
       "values": {
-        "extrabudgetary": 551138
+        "extrabudgetary": 6913
       },
       "unitType": "entity",
       "role": "source_node",
@@ -58388,29 +59560,14 @@
       },
       "financialPosition": {
         "asOf": "2017-12-31",
-        "fundCount": 5,
+        "fundCount": 3,
         "metrics": [
           {
             "key": "cash",
             "label": "Cash and cash equivalents",
-            "amount": 133813,
-            "fundsCovered": 5,
+            "amount": 53,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 119625,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
                 "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
@@ -58455,21 +59612,6 @@
                   "amount": 50,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 14135,
-                  "currency": "USD"
-                }
               }
             ],
             "components": []
@@ -58477,39 +59619,9 @@
           {
             "key": "investments",
             "label": "Investments",
-            "amount": 1565681,
-            "fundsCovered": 5,
+            "amount": 628,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1065291,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 334378,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
                 "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
@@ -58599,88 +59711,28 @@
                   "amount": 140,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 125874,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 39510,
-                  "currency": "USD"
-                }
               }
             ],
             "components": [
               {
                 "label": "Current",
-                "amount": 1191642
+                "amount": 477
               },
               {
                 "label": "Non-current",
-                "amount": 374039
+                "amount": 151
               }
             ]
           },
           {
             "key": "contributionsReceivable",
             "label": "Contributions receivable",
-            "amount": 5000,
-            "fundsCovered": 5,
+            "amount": 0,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
                 "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
                 "label": "DVA — Contributions receivable",
                 "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
                 "columnHeader": "2017",
@@ -58761,36 +59813,6 @@
                 "columnHeader": "2017",
                 "tableTitle": "Schedule 2.3 — Financial position",
                 "pdfPage": 131,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 5000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
                 "pdfPageScope": "row",
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
@@ -58802,7 +59824,7 @@
             "components": [
               {
                 "label": "Current",
-                "amount": 5000
+                "amount": 0
               },
               {
                 "label": "Non-current",
@@ -58814,41 +59836,11 @@
             "key": "otherReceivables",
             "label": "Other receivables",
             "amount": 0,
-            "fundsCovered": 5,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
                 "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
                 "label": "DVA — Other receivables",
                 "rowLabel": "Assets > Current assets — Other receivables",
                 "columnHeader": "2017",
@@ -58929,36 +59921,6 @@
                 "columnHeader": "2017",
                 "tableTitle": "Schedule 2.3 — Financial position",
                 "pdfPage": 131,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
                 "pdfPageScope": "row",
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
@@ -58981,24 +59943,9 @@
           {
             "key": "totalAssets",
             "label": "Total assets",
-            "amount": 1704494,
-            "fundsCovered": 5,
+            "amount": 681,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1519294,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
                 "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
@@ -59043,21 +59990,6 @@
                   "amount": 634,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 184519,
-                  "currency": "USD"
-                }
               }
             ],
             "components": []
@@ -59065,24 +59997,9 @@
           {
             "key": "totalLiabilities",
             "label": "Total liabilities",
-            "amount": 51815,
-            "fundsCovered": 5,
+            "amount": 0,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Total liabilities",
-                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 20000,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
                 "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
@@ -59127,21 +60044,6 @@
                   "amount": 0,
                   "currency": "USD"
                 }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Total liabilities",
-                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 31815,
-                  "currency": "USD"
-                }
               }
             ],
             "components": []
@@ -59149,24 +60051,9 @@
           {
             "key": "netAssets",
             "label": "Net assets",
-            "amount": 1652679,
-            "fundsCovered": 5,
+            "amount": 681,
+            "fundsCovered": 3,
             "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Net assets",
-                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1499294,
-                  "currency": "USD"
-                }
-              },
               {
                 "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
                 "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
@@ -59209,647 +60096,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 634,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Net assets",
-                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 152704,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:UNMAPPED:fund:ANC",
-      "parentId": "trust-fund-entity:UNMAPPED",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "ANC",
-      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
-      "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
-      "amount": 416121,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 416121
-      },
-      "source": {
-        "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-        "url": "https://digitallibrary.un.org/record/1644706",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2017"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-          "label": "ANC — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2017",
-          "tableTitle": "Schedule 1.1 — Financial performance",
-          "pdfPage": 13,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 416121,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "1",
-        "label": "Political affairs",
-        "source": {
-          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-          "pdfPage": 3,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Political affairs"
-        }
-      },
-      "description": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This trust fund was established by the Secretary-General on 12 June 2003 to promote the goals of the Bonn Agreement dated 5 December 2001 and the social and economic development of Afghanistan."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-          "label": "ANC — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 404,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2017-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 119625,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 119625,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 1399669,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1065291,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 334378,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 1065291
-              },
-              {
-                "label": "Non-current",
-                "amount": 334378
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 1519294,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1519294,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 20000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Total liabilities",
-                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 20000,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 1499294,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "ANC — Net assets",
-                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 1.1 — Financial position",
-                "pdfPage": 12,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1499294,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:UNMAPPED:fund:SWE",
-      "parentId": "trust-fund-entity:UNMAPPED",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "SWE",
-      "label": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-      "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
-      "amount": 128104,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 128104
-      },
-      "source": {
-        "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-        "url": "https://digitallibrary.un.org/record/1644706",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2017"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-          "label": "SWE — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2017",
-          "tableTitle": "Schedule 3.33 — Financial performance",
-          "pdfPage": 253,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 128104,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "3",
-        "label": "Economic and social development",
-        "source": {
-          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-          "pdfPage": 6,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Economic and social development"
-        }
-      },
-      "description": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "The Trust Fund for Support of Joint Inspection Unit (JIU) Activities was established by the Secretary-General in June 2008 to receive contributions and provide financial support for various activities of the JIU, such as seminars, workshops, conferences, and reports."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-          "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-          "label": "SWE — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 430,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2017-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 14135,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 14135,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 165384,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 125874,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 39510,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 125874
-              },
-              {
-                "label": "Non-current",
-                "amount": 39510
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 5000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 5000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 5000
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 184519,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 184519,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 31815,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Total liabilities",
-                "rowLabel": "Assets > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 31815,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 152704,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                "label": "SWE — Net assets",
-                "rowLabel": "Assets > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2017",
-                "tableTitle": "Schedule 3.33 — Financial position",
-                "pdfPage": 252,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 152704,
                   "currency": "USD"
                 }
               }
@@ -68035,7 +68281,7 @@
       "role": "source_node",
       "entity": {
         "name": "Office of the Victims' Rights Advocate",
-        "acronym": "OVRA",
+        "acronym": "VRA",
         "relationship": "trust_fund_crosswalk"
       },
       "source": {

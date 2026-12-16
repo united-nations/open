@@ -9,7 +9,7 @@
     "adjustment_total_usd": 26947192,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 288385,
+    "unresolved_entity_amount_usd": 0,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
       "url": "https://digitallibrary.un.org/record/4060617"
@@ -1183,7 +1183,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -3260,7 +3260,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -4638,7 +4638,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -6997,7 +6997,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -7150,7 +7150,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -10895,7 +10895,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -11456,7 +11456,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -13083,7 +13083,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -13338,7 +13338,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -14260,7 +14260,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -15002,7 +15002,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -15512,7 +15512,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -17607,7 +17607,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -17913,7 +17913,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -18823,7 +18823,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -20777,7 +20777,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -21644,7 +21644,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -22317,7 +22317,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -22368,7 +22368,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -23986,7 +23986,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -26060,7 +26060,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -27891,7 +27891,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -28146,7 +28146,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -29446,7 +29446,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -31109,7 +31109,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -32514,7 +32514,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -34522,7 +34522,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -37146,7 +37146,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -37197,7 +37197,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -37706,10 +37706,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",
@@ -38851,7 +38851,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -39601,7 +39601,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -41677,7 +41677,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -43013,7 +43013,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -43305,7 +43305,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -45379,7 +45379,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -46415,7 +46415,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -46466,7 +46466,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -46869,7 +46869,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -46957,7 +46957,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -47457,7 +47457,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -49221,7 +49221,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -49463,7 +49463,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -49996,7 +49996,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -50353,7 +50353,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -50403,10 +50403,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",
@@ -51002,7 +51002,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -51915,7 +51915,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -52068,7 +52068,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -53131,7 +53131,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -53324,7 +53324,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -53426,7 +53426,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -53953,7 +53953,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -54308,7 +54308,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -54614,7 +54614,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -54664,10 +54664,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",
@@ -55632,7 +55632,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -55892,7 +55892,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -55943,7 +55943,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -56248,10 +56248,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",
@@ -56448,7 +56448,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -56550,7 +56550,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -56880,7 +56880,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -58033,7 +58033,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -58641,7 +58641,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -58825,7 +58825,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -58876,7 +58876,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -61267,7 +61267,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -61596,7 +61596,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -62029,7 +62029,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -62080,7 +62080,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -63026,7 +63026,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -63291,7 +63291,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -63444,7 +63444,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -63774,7 +63774,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -64355,7 +64355,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -64558,10 +64558,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",
@@ -64971,7 +64971,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -65644,7 +65644,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -67969,7 +67969,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -68240,7 +68240,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -68460,7 +68460,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -69159,7 +69159,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -70912,7 +70912,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -73969,7 +73969,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -74840,7 +74840,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -75090,7 +75090,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -75500,7 +75500,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -76388,7 +76388,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -77657,7 +77657,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -77964,7 +77964,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -78272,7 +78272,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -78580,7 +78580,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -79703,7 +79703,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -80274,7 +80274,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -80604,7 +80604,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -81732,7 +81732,7 @@
       ]
     },
     {
-      "name": "The Tides Foundation",
+      "name": "Tides Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -81858,7 +81858,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -83514,6 +83514,293 @@
       ]
     },
     {
+      "name": "International Trade Centre - ITC",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 252445,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "COC — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Centre - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 359,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Center - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 200000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Centre - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 3000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "TXB — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Centre - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+              "pdfPage": 265,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 44445,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 252445,
+      "positive_amount_usd": 252445,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "International Trade Center - ITC",
+        "International Trade Centre - ITC"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 200000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "International Trade Center - ITC",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 403,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 200000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 200000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Center - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 403,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 200000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 44445,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "TXB — Inter-agency contributions and transfers",
+                  "rowLabel": "International Trade Centre - ITC",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 265,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 44445,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 44445,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "TXB — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Centre - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
+              "pdfPage": 265,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 44445,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "COC",
+          "fund_name": "Trust Fund to Support Management and Reform Activities",
+          "entity_code": "EOSG",
+          "entity_name": "Executive Office of the Secretary-General",
+          "entity_id": "trust-fund-entity:EOSG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 5000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "COC — Inter-agency contributions and transfers",
+                  "rowLabel": "International Trade Centre - ITC",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 359,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 5000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 5000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "COC — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Centre - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
+              "pdfPage": 359,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 3000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "LMR — Inter-agency contributions and transfers",
+                  "rowLabel": "International Trade Centre - ITC",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 410,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 3000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 3000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "LMR — Inter-agency contributions and transfers",
+              "rowLabel": "International Trade Centre - ITC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
+              "pdfPage": 410,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 3000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Latvia",
       "flows": [
         {
@@ -84630,7 +84917,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -84748,7 +85035,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -85936,7 +86223,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -86933,7 +87220,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -87688,7 +87975,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -87723,94 +88010,6 @@
               "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
               "label": "DSA — Inter-agency contributions and transfers",
               "rowLabel": "International Telecommunication Union - ITU",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 200000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "International Trade Center - ITC",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 200000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Center - ITC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 403,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 200000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 200000,
-      "positive_amount_usd": 200000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "International Trade Center - ITC"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 200000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "International Trade Center - ITC",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 403,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 200000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 200000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Center - ITC",
               "columnHeader": "Total",
               "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
               "pdfPage": 403,
@@ -87864,7 +88063,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -88142,10 +88341,10 @@
         {
           "fund_code": "ANC",
           "fund_name": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "UNAMA",
+          "entity_name": "United Nations Assistance Mission in Afghanistan",
+          "entity_id": "trust-fund-entity:UNAMA",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_internal_transfers",
@@ -89507,7 +89706,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -90174,7 +90373,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -97484,226 +97683,6 @@
       ]
     },
     {
-      "name": "International Trade Centre - ITC",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 52445,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "COC — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Centre - ITC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 359,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Centre - ITC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 3000,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "TXB — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Centre - ITC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-              "pdfPage": 265,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 44445,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 52445,
-      "positive_amount_usd": 52445,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "International Trade Centre - ITC"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 44445,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "TXB — Inter-agency contributions and transfers",
-                  "rowLabel": "International Trade Centre - ITC",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 265,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 44445,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 44445,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "TXB — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Centre - ITC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Inter-agency contributions and transfers",
-              "pdfPage": 265,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 44445,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "COC",
-          "fund_name": "Trust Fund to Support Management and Reform Activities",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 5000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "COC — Inter-agency contributions and transfers",
-                  "rowLabel": "International Trade Centre - ITC",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 359,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 5000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 5000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "COC — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Centre - ITC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.4.1 — Inter-agency contributions and transfers",
-              "pdfPage": 359,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 3000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "LMR — Inter-agency contributions and transfers",
-                  "rowLabel": "International Trade Centre - ITC",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 410,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 3000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 3000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "LMR — Inter-agency contributions and transfers",
-              "rowLabel": "International Trade Centre - ITC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Inter-agency contributions and transfers",
-              "pdfPage": 410,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 3000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Korea Ports and Harbours Association",
       "flows": [
         {
@@ -103440,7 +103419,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -105046,7 +105025,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -105712,6 +105691,94 @@
       ]
     },
     {
+      "name": "Sao Tome and Principe",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 10000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "São Tomé and Príncipe",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 287,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 10000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 10000,
+      "positive_amount_usd": 10000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "São Tomé and Príncipe"
+      ],
+      "destinations": [
+        {
+          "fund_code": "IDP",
+          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 10000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+                  "label": "IDP — Voluntary contributions",
+                  "rowLabel": "São Tomé and Príncipe",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+                  "pdfPage": 287,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 10000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 10000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
+              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "São Tomé and Príncipe",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 287,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 10000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Seychelles",
       "flows": [
         {
@@ -105961,94 +106028,6 @@
               "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
               "label": "IDP — Voluntary contributions",
               "rowLabel": "Somalia",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 287,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "São Tomé and Príncipe",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 10000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "São Tomé and Príncipe",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 287,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 10000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 10000,
-      "positive_amount_usd": 10000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "São Tomé and Príncipe"
-      ],
-      "destinations": [
-        {
-          "fund_code": "IDP",
-          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 10000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-                  "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-                  "label": "IDP — Voluntary contributions",
-                  "rowLabel": "São Tomé and Príncipe",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-                  "pdfPage": 287,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 10000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 10000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
-              "url": "https://digitallibrary.un.org/record/4060617/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2023-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "São Tomé and Príncipe",
               "columnHeader": "Total",
               "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
               "pdfPage": 287,
@@ -106586,7 +106565,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -108368,7 +108347,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -108852,7 +108831,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -109747,7 +109726,7 @@
           "fund_code": "LMR",
           "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [
@@ -110546,7 +110525,7 @@
           "fund_code": "DSA",
           "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
           "entity_code": "DCO",
-          "entity_name": "Resident coordinator system",
+          "entity_name": "Development Coordination Office",
           "entity_id": "trust-fund-entity:DCO",
           "mapping_status": "mapped",
           "flows": [

@@ -9,7 +9,7 @@
     "adjustment_total_usd": -1639303,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 68223,
+    "unresolved_entity_amount_usd": -1686,
     "source": {
       "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
       "url": "https://digitallibrary.un.org/record/1644706"
@@ -11237,10 +11237,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -21361,10 +21361,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -25170,10 +25170,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -44252,10 +44252,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",
@@ -58721,8 +58721,23 @@
           "type": "voluntary_contribution",
           "group": "other",
           "label": "Other voluntary contributions",
-          "amount_usd": 275436,
+          "amount_usd": 274599,
           "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "International Development Research Centre - IDRC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 164,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -837,
+                "currency": "USD"
+              }
+            },
             {
               "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
               "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
@@ -58772,11 +58787,12 @@
         }
       ],
       "counterparty_group": "Others",
-      "amount_usd": 275436,
+      "amount_usd": 274599,
       "positive_amount_usd": 310420,
-      "negative_amount_usd": -34984,
+      "negative_amount_usd": -35821,
       "reported_names": [
-        "International Development Research Center - IDRC"
+        "International Development Research Center - IDRC",
+        "International Development Research Centre - IDRC"
       ],
       "destinations": [
         {
@@ -58825,6 +58841,57 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 310420,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": -837,
+              "supportingSources": [
+                {
+                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+                  "label": "BKT — Voluntary contributions",
+                  "rowLabel": "International Development Research Centre - IDRC",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+                  "pdfPage": 164,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": -837,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": -837,
+          "supportingSources": [
+            {
+              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "International Development Research Centre - IDRC",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 164,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -837,
                 "currency": "USD"
               }
             }
@@ -64370,10 +64437,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -71338,10 +71405,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",
@@ -88007,94 +88074,6 @@
       ]
     },
     {
-      "name": "International Development Research Centre - IDRC",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": -837,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "International Development Research Centre - IDRC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 164,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -837,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": -837,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -837,
-      "reported_names": [
-        "International Development Research Centre - IDRC"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": -837,
-              "supportingSources": [
-                {
-                  "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-                  "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-                  "label": "BKT — Voluntary contributions",
-                  "rowLabel": "International Development Research Centre - IDRC",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-                  "pdfPage": 164,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -837,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -837,
-          "supportingSources": [
-            {
-              "symbol": "(DM/OPPBA) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2017",
-              "url": "https://digitallibrary.un.org/record/1644706/files/%28DM_OPPBA%29FINANCIALSTATEMENTSFORTHEYEARENDED31DECEMBER2017-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "International Development Research Centre - IDRC",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 164,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -837,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Iseal Alliance",
       "flows": [
         {
@@ -89327,7 +89306,7 @@
       ]
     },
     {
-      "name": "International Trade Center - ITC",
+      "name": "International Trade Centre - ITC",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
@@ -90229,7 +90208,7 @@
       ]
     },
     {
-      "name": "Sub-account for supporting the implementation of the Arms Trade Treaty and Programme of Action DGT",
+      "name": "Sub-account for supporting the implementation of the Arms Trade Treaty and Programme of Action (DGT)",
       "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
@@ -92465,10 +92444,10 @@
         {
           "fund_code": "SWE",
           "fund_name": "Trust Fund for Support of Joint Inspection Unit (JIU) Activities",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "JIU",
+          "entity_name": "Joint Inspection Unit",
+          "entity_id": "trust-fund-entity:JIU",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "other_transfer_allocation_contributions",

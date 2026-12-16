@@ -15,12 +15,12 @@ PIA,map,Trust fund for Public Awareness on Disarm Affair,ODA,high,The old extrac
 SEA,map,Trust Fund in Support of the Office of the Special Coordinator on Improving United Nations Response to Sexual Exploitation and Abuse,OSC-SEA,high,The schedule shortens the office title; both titles identify the same Special Coordinator.
 SVB,map,Trust Fund in Support of Victims of Sexual Exploitation and Abuse,VRA,high,The schedule misspells Exploitation; the title and expense pattern identify the same fund.
 VTA,map,Voluntary Technical Assistance Trust Fund to Support the Participation of Least Developed Countries & Small Island Developing States in the work of the Human Rights Council,OHCHR,high,The schedule misspells Participation; the corrected title and expense pattern identify the old-open row.
-ANC,unresolved,Trust Fund for the Promotion of Social and Economic Development in Afghanistan,UNAMA,medium,The schedule title names UNAMA and the expense pattern is close but the only old-open UNAMA fund has a materially different title; an authoritative fund-code bridge is needed.
+ANC,schedule_entity,,UNAMA,high,"The schedule title names the United Nations Mission in Afghanistan (UNAMA), the entity the fund supports. The annual-report rows under another title are also UNAMA (overview, review S3-10)."
 DVA,unresolved,,DESA,low,Development planning and projections suggests DESA but the fund is effectively dormant and has no named row in the old extract.
 EER,unresolved,,,none,The Ebola-response fund is dormant in the overlap and has no named row in the old extract; its administering entity cannot be established from these sources.
 GNA,unresolved,,MICT,low,The Rwanda Tribunal title suggests the residual mechanism but the fund is dormant in the overlap and has no named row in the old extract.
 MWF,unresolved,,DPO,low,The memorial for fallen peacekeepers suggests DPO but the fund has no old-open row or useful overlapping expense fingerprint.
-SWE,unresolved,General Trust Fund for Independent System-wide Evaluations,,none,The five-year expense pattern points to the SWEO row while the schedule title says Joint Inspection Unit; the conflicting institutional labels require authoritative review.
+SWE,schedule_entity,,JIU,high,"The schedule title names the Joint Inspection Unit (JIU); the annual-report rows with the same expenses are now JIU in the overview (review S3-10)."
 YEA,unresolved,,OSESG-Yemen,low,The title explicitly names the Yemen Special Envoy but that entity and fund are absent from the old extract and from the PPB entity dimension.
 MPS,schedule_entity,,IIMP,high,The 2025 schedule annex (PDF p. 470) identifies the Independent Institution on Missing Persons in the Syrian Arab Republic as the entity supported by this fund.
 TSO,schedule_entity,,UNTSO,high,The 2025 schedule annex (PDF p. 452) states that the United Nations Truce Supervision Organization established this fund in December 2025.

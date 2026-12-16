@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import re
 import sys
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -342,6 +344,20 @@ class TrustFundFrontendExportTests(unittest.TestCase):
                      ("The Tides Foundation", "Tides Foundation")]:
             self.assertEqual(name_key(a), name_key(b))
         self.assertNotEqual(name_key("National Port Authority - Peru"), name_key("National Port Authority - Haiti"))
+        # Final review: accents, Center/Centre, "the", repeated codes and a
+        # leading "Trust Fund" before a fund name are not a second counterparty.
+        for a, b in [("Trust Fund for the United Nations Peace and Development (PDF)",
+                      "Trust Fund for United Nations Peace and Development (PDF)"),
+                     ("Trust Fund Central Emergency Response Fund (CER)", "Central Emergency Response Fund (CERF)"),
+                     ("United Nations Fund for International Partnership (UNFIP) (QGA)",
+                      "United Nations Fund for International Partnership (UNFIP)"),
+                     ("International Trade Center - ITC", "International Trade Centre - ITC"),
+                     ("International Development Research Center - IDRC", "International Development Research Centre"),
+                     ("São Tomé and Príncipe", "Sao Tome and Principe")]:
+            self.assertEqual(name_key(a), name_key(b), (a, b))
+        # EPFL is a separate institution from the University of Lausanne.
+        self.assertNotEqual(name_key("University of Lausanne - EPFL"), name_key("University of Lausanne"))
+        self.assertEqual(canonical_counterparty("Education Above All"), "Education Above All Foundation")
         # An all-year universe gives one name in every year.
         universe = pd.Series(["World Bank - WB", "World Bank - WB", "World Bank - WB", "World Bank"])
         self.assertEqual(merge_spelling_variants(pd.Series(["World Bank"]), pd.Series([1]), universe).tolist(),
@@ -377,6 +393,13 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         # Review S3-08: one name per counterparty in all years, so the
         # contributor sidebar (exact name match) shows one trend.
         self.assertEqual({k: v for k, v in every_year.items() if len(v) > 1}, {})
+        loose: dict[str, set[str]] = {}
+        for names in every_year.values():
+            for name in names:
+                text = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().casefold()
+                text = re.sub(r"\bcentre\b", "center", text)
+                loose.setdefault(re.sub(r"[^a-z0-9]+", "", text), set()).add(name)
+        self.assertEqual({k: v for k, v in loose.items() if len(v) > 1}, {})
 
 
     def test_published_fund_labels_are_current(self) -> None:

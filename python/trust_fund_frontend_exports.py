@@ -68,7 +68,13 @@ COUNTERPARTY_ALIASES = {
     "europena union": "European Union",
     "republic of korea": "Republic of Korea",
     "united states of america": "United States of America",
+    # Review S3-08: the foundation's full name; schedules also print the short form.
+    "education above all": "Education Above All Foundation",
 }
+
+# Trailing acronyms that name a second institution, not the first one
+# ("University of Lausanne - EPFL": EPFL is a separate school).
+SEPARATE_INSTITUTION_SUFFIXES = {"EPFL"}
 
 TRANSFER_PREFIX = r"(?:from/\(to\)|\(to\)/from|to/from)"
 # Row labels that are adjustments in every printed subsection.
@@ -107,13 +113,21 @@ def name_key(name: str) -> str:
     if member:
         return "member-state:" + member
     text = compact(name)
-    text = re.sub(r"\s*\([A-Za-z0-9]{2,6}\)$", "", text)
+    # Repeated codes: "... (UNFIP) (QGA)".
+    while re.search(r"\s*\([A-Za-z0-9]{2,6}\)$", text):
+        text = re.sub(r"\s*\([A-Za-z0-9]{2,6}\)$", "", text)
+    # A fund code printed without brackets after a long title ("... Action DGT").
+    if len(text.split()) > 5:
+        text = re.sub(r"\s+[A-Z]{3}$", "", text)
     suffix = re.search(r"\s*-\s*([A-Za-z]{2,6})$", text)
-    if suffix and not member_state_name(suffix[1]):
+    if suffix and not member_state_name(suffix[1]) and suffix[1] not in SEPARATE_INSTITUTION_SUFFIXES:
         text = text[: suffix.start()]
-    text = re.sub(r"^the\s+", "", text, flags=re.I)
-    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "", plain.casefold())
+    # "Trust Fund Central Emergency Response Fund" is the Fund itself.
+    text = re.sub(r"^trust fund\s+(?!for\b|in\b|to\b|of\b)", "", text, flags=re.I)
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().casefold()
+    plain = re.sub(r"\bcentre\b", "center", plain)
+    plain = re.sub(r"\bthe\b", " ", plain)
+    return re.sub(r"[^a-z0-9]+", "", plain)
 
 
 # The subsection heading "Internal Transfers" can join the first row label.
@@ -803,7 +817,11 @@ def build_contributor_export(
     contributor_rows["name"] = contributor_rows["source_counterparty"].map(
         canonical_counterparty
     )
-    universe = flows["counterparty"].dropna().map(compact).map(canonical_counterparty)
+    # All years, with the reviewed printed labels, so a reviewed label also
+    # takes the name that every year uses.
+    reviewed_labels = pd.Series([r["printedLabel"] for r in REVIEWED_SOURCE_ROW_LABELS if r["printedLabel"]])
+    universe = pd.concat([flows["counterparty"].dropna(), reviewed_labels], ignore_index=True).map(
+        lambda label: canonical_counterparty(compact(label)))
     contributor_rows["name"] = merge_spelling_variants(
         contributor_rows["name"], contributor_rows["effective_amount_usd"], universe)
     # In the same WKA schedule, receivables prints Norway and the
