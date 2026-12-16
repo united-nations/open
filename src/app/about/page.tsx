@@ -118,7 +118,7 @@ export default function AboutPage() {
             id="secretariat-programme-budget-contributors"
             className="scroll-mt-20"
           >
-            The Committee on Contributions publishes{" "}
+            The website of the Committee on Contributions publishes{" "}
             <PageSourceLink
               source="regularAssessments"
               label="regular-budget"

@@ -109,7 +109,7 @@
   },
   "data-currency": {
     "kind": "faq",
-    "short": "Each source covers its own years, for example {{years.entitySpending}} for the UN System organizations, and not every organization reports every year.",
+    "short": "Each source covers its own years, for example 2011–2025 for the UN System organizations, and not every organization reports every year.",
     "question": "Which years and reporting dates do the figures cover?",
     "group": "using-data",
     "rank": 5,
@@ -277,7 +277,7 @@
   },
   "official-source": {
     "kind": "faq",
-    "short": "No: the figures come from data that UN bodies publish, but the original datasets and documents are the official record.",
+    "short": "The figures come from data that UN bodies publish, but this site is not an official record: the source datasets and documents are.",
     "question": "Are the figures on Open UN official?",
     "group": "using-data",
     "rank": 8,
@@ -293,7 +293,7 @@
   },
   "outstanding-over-100": {
     "kind": "faq",
-    "short": "It is everything that a Member State still owed to the regular budget on the reporting date, for the current year and earlier years, so it can be more than one year’s assessment.",
+    "short": "It is the assessed contributions that a Member State had not yet paid to the regular budget on the reporting date, for the current and earlier years, so it can exceed one year’s assessment.",
     "question": "What does a regular-budget outstanding balance include?",
     "group": "payments",
     "rank": 3,
@@ -353,7 +353,7 @@
   },
   "rb-outstanding-snapshot": {
     "kind": "definition",
-    "short": "The Committee on Contributions shows the amount outstanding on 30 September, including earlier years.",
+    "short": "The presentations on the financial situation show the amount outstanding on 30 September, including earlier years.",
     "charts": ["rb-contributors"]
   },
   "regular-budget-definition": {

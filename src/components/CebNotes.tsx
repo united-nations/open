@@ -6,10 +6,14 @@ const CEB_NOTES_SOURCE =
 
 const linkClass = "break-all underline underline-offset-2";
 
+/** CEB's note on Kosovo, also shown in the Kosovo panel. */
+export const KOSOVO_NOTE =
+  "References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).";
+
 /**
  * The notes that CEB publishes with its financial statistics, in CEB's own
- * words (see docs/methodology/ceb.md, "Notes published by CEB"). Open UN
- * adds only the bracketed remark after the Taiwan note.
+ * words (see docs/methodology/ceb.md, "Notes published by CEB"). The
+ * remark on the name this site uses follows the list, outside the quote.
  */
 const CEB_NOTES: readonly ReactNode[] = [
   "The revenue and expenses amounts reflect data as reported by organizations in their respective financial statements, without adjustments for revenue and/or expenses associated with transfers of funding between UN organizations.",
@@ -29,12 +33,9 @@ const CEB_NOTES: readonly ReactNode[] = [
     >
       https://www.wto.org/english/news_e/pres01_e/pr253_e.htm
     </a>
-    .{" "}
-    <span className="text-gray-500">
-      [Open UN uses the United Nations name, Taiwan Province of China.]
-    </span>
+    .
   </>,
-  "References to Kosovo shall be understood to be in the context of Security Council resolution 1244 (1999).",
+  KOSOVO_NOTE,
 ];
 
 function CebNotesList() {
@@ -45,6 +46,9 @@ function CebNotesList() {
           <li key={index}>{note}</li>
         ))}
       </ol>
+      <p className="text-gray-500">
+        This site uses the United Nations name, Taiwan Province of China.
+      </p>
       <p>
         Source:{" "}
         <a

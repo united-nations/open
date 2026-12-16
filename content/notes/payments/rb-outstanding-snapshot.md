@@ -6,7 +6,7 @@ audience: public
 datasets: [rb-outstanding]
 charts: [rb-contributors]
 aliases: [arrears, unpaid, debt, balance]
-short: "The Committee on Contributions shows the amount outstanding on 30 September, including earlier years."
+short: "The presentations on the financial situation show the amount outstanding on 30 September, including earlier years."
 owner: open-data
 last_checked: 2026-12-10
 status: current

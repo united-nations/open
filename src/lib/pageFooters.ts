@@ -164,11 +164,11 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "programme-budget-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The Committee on Contributions publishes the assessment circulars and the honour roll" +
+      "The assessment circulars and the honour roll" +
       (SHOW_REGULAR_BUDGET_OUTSTANDING
-        ? ", and presentations on the financial situation"
+        ? ", and presentations on the financial situation,"
         : "") +
-      ".",
+      " are published on the website of the Committee on Contributions.",
     explore: [
       link("regularAssessments", "Explore the assessment circulars"),
       link("honourRoll", "See the honour roll"),
@@ -189,7 +189,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "peacekeeping-budget": {
     anchor: "secretariat-peacekeeping-budget",
     credit:
-      "The Fifth Committee considers the peacekeeping budgets and performance reports.",
+      "The General Assembly approves the peacekeeping budgets, on the recommendation of its Fifth Committee, which considers the budgets and performance reports.",
     explore: [
       link("peacekeepingSession", "Explore the Fifth Committee documents"),
       link("peacekeepingDocuments", "Open the UN Library peacekeeping guide"),
@@ -202,7 +202,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "peacekeeping-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The Committee on Contributions publishes peacekeeping assessments by mission and Member State.",
+      "Peacekeeping assessments by mission and Member State are published on the website of the Committee on Contributions.",
     explore: [
       link(
         "peacekeepingAssessments",

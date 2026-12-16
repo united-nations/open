@@ -23,4 +23,4 @@ UN organizations get their money in four main ways:
 - **Voluntary earmarked contributions** (also called non-core, or other resources): voluntary money for a specific purpose, place, project or fund. Contributions to pooled funds and thematic funds count as earmarked.
 - **Revenue from other activities:** for example, sales of goods and services and investment income.
 
-The charts use these categories as the organizations report them to CEB. Assessed revenue is what an organization recorded as due in the year, not what was paid.
+The charts use these categories as the organizations report them to CEB. Assessed revenue is what an organization recorded as due in the year, not what was paid. In the percentage view of the trend charts, each share is a share of total revenue, including revenue from other activities.

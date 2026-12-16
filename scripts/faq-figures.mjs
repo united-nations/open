@@ -180,13 +180,16 @@ export function loadFaqFigures(root) {
   return figures;
 }
 
-const TOKEN = /\{\{\s*([a-z0-9.-]+)\s*\}\}/g;
+const TOKEN = /\{\{\s*([A-Za-z0-9.-]+)\s*\}\}/g;
 
 /** Replace each `{{name}}` in `text`. `where` names the note for errors. */
 export function fillFigures(text, figures, where) {
-  return text.replace(TOKEN, (_, name) => {
+  const filled = text.replace(TOKEN, (_, name) => {
     if (!(name in figures))
       throw new Error(`${where}: unknown figure {{${name}}}`);
     return figures[name];
   });
+  if (filled.includes("{{") || filled.includes("}}"))
+    throw new Error(`${where}: a {{figure}} name is not filled: ${filled}`);
+  return filled;
 }

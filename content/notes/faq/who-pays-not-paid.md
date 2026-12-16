@@ -24,6 +24,7 @@ Some points to keep in mind:
 
 - **Partial payments are not on it.** A Member State that is not on the list may have paid part of its assessment.
 - **The list grows during the year.** Many Member States pay according to their own budget calendars, so a Member State can be missing early in the year and appear later.
+- **Within or after 30 days.** The honour roll states the end of the 30-day due period under the Financial Regulations. The regular-budget contributors page groups the Member States on the list by whether their date of payment falls within that period. This grouping is not a finding of the Committee on Contributions.
 - **It covers the regular budget only.** Peacekeeping and the international tribunals are assessed separately.
 
-An accurate way to describe a Member State that is not on the list is “had not paid its regular-budget assessment in full by [date]”. For amounts still owed, including earlier years, see the outstanding balances on the same page.
+Neutral wording for a Member State that is not on the list is “had not paid its regular-budget assessment in full by [date]”. For amounts still owed, including earlier years, see the outstanding balances on the same page.

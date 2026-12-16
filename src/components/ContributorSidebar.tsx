@@ -112,8 +112,11 @@ const formatBudgetFixed = sharedFormatBudget;
 interface ContributorStanding {
   /** 1 for the largest named contributor of the year. */
   rank: number;
-  /** Named contributors of the year (no aggregates or calculated balances). */
+  /** Named contributors of the year (no aggregates or calculated balances),
+   * of the same kind: governments are ranked among governments. */
   named: number;
+  /** Plural label of the compared group. */
+  group: string;
   /** All revenue rows of the year, as the Total revenue of the page. */
   totalRevenue: number;
 }
@@ -131,6 +134,7 @@ function contributorStanding(
 ): ContributorStanding | null {
   if (data[name].record_kind !== "reported_named") return null;
   const own = getTotalContributions(data[name].contributions);
+  const government = data[name].category === "Government";
   let named = 0;
   let larger = 0;
   let totalRevenue = 0;
@@ -138,10 +142,16 @@ function contributorStanding(
     const total = getTotalContributions(row.contributions);
     totalRevenue += total;
     if (row.record_kind !== "reported_named") continue;
+    if (government && row.category !== "Government") continue;
     named += 1;
     if (total > own) larger += 1;
   }
-  return { rank: larger + 1, named, totalRevenue };
+  return {
+    rank: larger + 1,
+    named,
+    group: government ? "governments" : "named contributors",
+    totalRevenue,
+  };
 }
 
 /**
@@ -451,9 +461,9 @@ export function ContributorSidebar({
                 </p>
                 {standing && (
                   <p className="mt-2 text-sm text-gray-700">
-                    Rank {standing.rank} of {standing.named} named contributors
-                    · {formatShare(totalContributions / standing.totalRevenue)}{" "}
-                    of total revenue ({formatBudget(standing.totalRevenue)})
+                    Rank {standing.rank} of {standing.named} {standing.group}·{" "}
+                    {formatShare(totalContributions / standing.totalRevenue)} of
+                    total revenue ({formatBudget(standing.totalRevenue)})
                   </p>
                 )}
 

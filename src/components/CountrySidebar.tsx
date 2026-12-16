@@ -10,6 +10,7 @@ import { ExternalLink } from "lucide-react";
 import { SidebarControls } from "@/components/SidebarControls";
 import { useCallback, useEffect, useState } from "react";
 import { formatBudget } from "@/lib/entities";
+import { KOSOVO_NOTE } from "@/components/CebNotes";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
 import memberStates from "@/lib/search/member-states.json";
@@ -250,6 +251,9 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
         }
       >
         <div className="relative space-y-6">
+          {country.iso3 === "XKX" && (
+            <p className="text-xs text-gray-500">{KOSOVO_NOTE}</p>
+          )}
           <DelayedChartLoading
             pending={loadingYear}
             requestKey={selectedYear}
