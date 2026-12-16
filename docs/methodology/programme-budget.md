@@ -304,6 +304,18 @@ Other assessed and extrabudgetary resources are shown for context and are outsid
 
 Extrabudgetary expenditure on this page comes from those budget tables. Some figures are published before the financial statements are final. A footnote to the resource tables says that the expenditure is not final in 13 sections of the [2026 documents](<https://www.un.org/en/ga/fifth/80/ppb2026.shtml>) for 2024 (Sections 6, 14, 17, 19, 20, 21, 22, 25, 27, 29D, 29E, 29F and 30) and in 12 sections of the [2027 documents](<https://www.un.org/en/ga/fifth/81/ppb2027.shtml>) for 2025 (Sections 4, 6, 10, 11, 12, 13, 19, 20, 21, 25, 27 and 30). Coverage and accounting treatment differ from the fund accounts on the Extrabudgetary page and the compilation used in the Overview.
 
+### Reviewed source corrections
+
+The budget release is never edited. `python/budget_source_exceptions.py` applies a short list of reviewed exceptions during the export; each one checks the printed evidence and stops the export if the release changes:
+
+- Printed programme-of-work subtotals that differ from the sum of their printed rows, while the printed parent agrees with that sum (`REVIEWED_SUBTOTAL_ERRORS`: section 29G proposed 2022, section 29D proposed 2025, section 5 proposed 2027). The row shows the sum of its rows (basis `derived`) and a note cites the printed subtotal.
+- A/76/6 (Sect. 8), table 8.32: the header of the 2022 estimate column says 2021. Table 8.34 (page 57) and the adjacent headers give 2022; the column is read as 2022, and the citation keeps the printed header (`correct_ola_year`).
+- Section 8, approved 2019 and proposed 2020: the exported section total is the Office of Legal Affairs table total only. The section shows the sum of its three units (basis `derived`), with a note on the printed totals.
+- Section 31, proposed 2021: the grant tables print the United Nations share only before recosting; the values after recosting come from annex table A.1 of A/75/6 (Sect. 31), pages 42–43.
+- Reviewed physical PDF pages of citations in A/81/6 (Sect. 1).
+
+The detail panel shows the note of each corrected row (for the year header and section 31, the corrected source reference). The download gives the notes in the column `notes` for the years that it covers.
+
 ### Entities with separate budgets
 
 The programme-budget documents also cover UNHCR, UNRWA, UN-Women, UNEP, UN-Habitat and UNODC. These entities publish their own financial statements and receive regular-budget allocations for specified work. In the [UN accounts, Volume I, Note 1](<https://documents.un.org/doc/undoc/gen/n24/219/52/pdf/n2421952.pdf#page=243>), these allocations are recorded as grants. Their wider operations, largely financed by voluntary contributions, are also described in the programme-budget documents. The extrabudgetary columns therefore extend beyond departments and offices financed through the regular budget.

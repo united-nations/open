@@ -140,7 +140,7 @@
   },
   "extraction-notice": {
     "kind": "disclaimer",
-    "short": "Open UN extracts some figures from source documents automatically.",
+    "short": "Some figures are extracted from source documents automatically.",
     "charts": []
   },
   "find-organization": {
@@ -184,7 +184,7 @@
   },
   "goals-not-specified": {
     "kind": "faq",
-    "short": "Organizations report expenditure outside the goals, and Open UN calculates the amount left without a classification.",
+    "short": "Organizations report some expenditure as outside the goals, and the amount left without a classification is calculated.",
     "question": "What do “Non-SDG” and “Not specified” mean on the Goals page?",
     "group": "which-number",
     "rank": 7,
@@ -212,7 +212,7 @@
   },
   "itc-estimate": {
     "kind": "limitation",
-    "short": "From 2022, the overview converts International Trade Centre expenditure from Swiss francs to US dollars at the next year’s budget rate. Earlier figures are US-dollar amounts.",
+    "short": "From 2022, International Trade Centre expenditure is converted from Swiss francs at the UN budget rate of the following year. The 2021 figure is an estimate.",
     "charts": ["secretariat-overview"]
   },
   "latest-year": {

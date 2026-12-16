@@ -110,7 +110,7 @@ for (const variant of ["preview", "full"]) {
     // Extracted data carries the extraction notice; CEB financial data does not.
     assert.match(
       result["/secretariat/programme-budget"].text,
-      /extracts some figures/,
+      /figures are extracted from source documents/,
     );
     assert.doesNotMatch(
       result["/system/contributors"].text,
@@ -153,4 +153,45 @@ console.log(JSON.stringify({ rows: table.rows.length, duplicates }));
   );
   assert.ok(result.rows > 2000);
   assert.equal(result.duplicates, 0);
+});
+
+test("downloads mark amounts that are not reported expenditure and corrected rows", () => {
+  const result = inVariant(
+    "full",
+    `
+import fs from "node:fs";
+import path from "node:path";
+import { moduleAt } from "./src/lib/tests/moduleAt.mjs";
+const { downloadBuilder } = await moduleAt("src/lib/downloads/registry.ts");
+const reader = { json: (file) => JSON.parse(fs.readFileSync(path.join("public/data", file), "utf8")) };
+const [overview] = downloadBuilder("/secretariat").build(reader).tables;
+const special = overview.rows
+  .filter((row) => !row.amount_basis.endsWith("_expenditure") && row.amount_basis !== "financial_statement_expenses")
+  .map((row) => [row.year, row.entity_code, row.amount_basis].join(" "));
+const converted = overview.rows
+  .filter((row) => row.amount_basis === "converted_expenditure")
+  .map((row) => [row.year, row.entity_code].join(" "));
+const [assessments] = downloadBuilder("/secretariat/peacekeeping-budget/contributors").build(reader).tables;
+const corrected = assessments.rows.filter((row) => row.source_correction);
+console.log(JSON.stringify({
+  special: special.sort(),
+  converted: converted.sort(),
+  corrected: corrected.map((row) => [row.cycle, row.mission_code].join(" ")),
+  parts: corrected.reduce((n, row) => n + (row.source_correction.match(/printed as/g) ?? []).length, 0),
+}));
+`,
+  );
+  assert.deepEqual(result.special, [
+    "2021 ITC estimate",
+    "2025 MICT approved_budget",
+  ]);
+  assert.deepEqual(result.converted, [
+    "2022 ITC",
+    "2023 ITC",
+    "2024 ITC",
+    "2025 ITC",
+  ]);
+  assert.ok(result.corrected.every((row) => row.startsWith("2023/24 ")));
+  // data/peacekeeping-source-corrections.json lists 18 reviewed rows.
+  assert.equal(result.parts, 18);
 });

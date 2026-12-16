@@ -464,6 +464,12 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     description: "Note on amounts that the source does not itemize.",
   },
   {
+    key: "source_correction",
+    type: "text",
+    description:
+      "Reviewed correction of the source: the section, page and Member State name that the source prints for a part of this row, and why the row is under another Member State. Empty for rows without a correction.",
+  },
+  {
     key: "source_document",
     type: "text",
     description: "Symbol of the assessment document.",
@@ -533,6 +539,13 @@ function assessmentRows(data: PeacekeepingContributorsData, key: number) {
         notes: mission.sections_without_row?.length
           ? `The source has no row for this Member State in section ${mission.sections_without_row.join(", ")}; that amount is in the row with an empty member_state.`
           : null,
+        source_correction:
+          mission.source_corrections
+            ?.map(
+              (item) =>
+                `Section ${item.section}, page ${item.pdf_page}: printed as ${item.printed_name}. ${item.note}`,
+            )
+            .join(" ") || null,
         source_document: mission.source_symbol,
         source_url: mission.source_url,
         statement_urls: mission.source_statement_urls?.join("; ") || null,
@@ -550,6 +563,7 @@ function assessmentRows(data: PeacekeepingContributorsData, key: number) {
       tax_equalization_usd: cents(item.net - item.gross),
       row_type: "reported_aggregate",
       notes: `Included in the printed total of section ${item.section} (pages ${item.pages.join(", ")}) but not shown as a row. Member States without a row: ${item.member_states_without_row.join(", ")}.`,
+      source_correction: null,
       source_document: item.symbol,
       source_url: null,
       statement_urls: null,
@@ -579,6 +593,7 @@ export const peacekeepingAssessments: DownloadBuilder = {
     "The page shows net assessments (net_usd), and its total is the sum of the Member State rows.",
     "For the United States, the net amount keeps the country’s share of the staff assessment credits, which the UN holds for tax refunds. Its net amount therefore equals its gross amount, and the sum of net amounts can be higher than the net total in the summary of a circular.",
     "The 2024/25 financial year uses two scales of assessment: the 2022–2024 rates for periods in 2024 and the 2025–2027 rates for periods in 2025. This is why the file gives amounts rather than rates.",
+    "In two 2023/24 circulars (ST/ADM/SER.B/1058 for UNFICYP and ST/ADM/SER.B/1064 for MINUSMA), some Member State names are printed against the rates and amounts of another Member State. The file gives these amounts under the Member State whose rates they carry, as the page does, and keeps the printed amounts. The column source_correction marks these rows and gives the printed name.",
     "Rows with an empty member_state are amounts that the source includes in a section total without showing a row for them (row_type reported_aggregate). Without them the rows would not add up to the published total.",
   ],
   build(reader: DataReader) {

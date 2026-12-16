@@ -129,19 +129,20 @@ export function UninfoFundingBar({
   return (
     <div className="space-y-2">
       <p className="text-xs text-gray-500">
-        Funding gap is required resources less available resources. Open UN also
-        shows the difference between available resources and reported
-        expenditure.
+        Funding gap is required resources less available resources. The
+        difference between available resources and reported expenditure is also
+        shown.
       </p>
       {missing.size === 0 &&
         (available > required ||
           spent > available ||
           Math.min(required, available, spent) < 0) && (
-        <p className="text-xs text-gray-500">
-          The source can show expenditure above available resources or available
-          resources above requirements. Negative amounts have no bar area.
-        </p>
-      )}
+          <p className="text-xs text-gray-500">
+            The source can show expenditure above available resources or
+            available resources above requirements. Negative amounts have no bar
+            area.
+          </p>
+        )}
       {bars.map((b) => (
         <div key={b.label} className="flex items-center gap-2">
           <span className="w-24 flex-shrink-0 text-xs text-gray-600">
