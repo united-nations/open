@@ -19,7 +19,7 @@ Dated findings are in [audits](../audits/). Integration and remediation work is 
 ## Public writing
 
 - Name the data owner and link to the original document. Use the source’s measure, reporting period and units.
-- Use the source figures as printed. Identify portal sums and calculated balances. Describe differences in coverage and accounting basis only to the extent needed to read the chart.
+- Use the source figures as printed. The exceptions are labelled currency conversions and clear source errors that a reviewed correction file records with its printed evidence (peacekeeping circular rows in [peacekeeping.md](peacekeeping.md); CEB data-file errors in [ceb.md](ceb.md); Secretariat overview input rows in [secretariat-overview.md](secretariat-overview.md)). Identify portal sums and calculated balances. Describe differences in coverage and accounting basis only to the extent needed to read the chart.
 - Attribute outstanding balances to the reporting source and give its date. Use the honour roll for the date of full payment.
 - Refer readers to the relevant document for legal status, powers and obligations. Avoid interpreting statutes or resolutions and evaluating source figures.
 - Keep FAQ answers to a definition, the necessary facts and the source. Keep detailed processing and historical reviews in these guides.

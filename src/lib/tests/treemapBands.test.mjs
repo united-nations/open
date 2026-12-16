@@ -219,7 +219,8 @@ const pilots = {
       ([, item]) =>
         item.record_kind === "calculated_balance"
           ? "unattributed"
-          : ["member", "observer", "nonmember"].includes(item.status)
+          : ["member", "observer", "nonmember"].includes(item.status) ||
+              (item.status === "other" && item.category === "Government")
             ? "government"
             : "non-government",
       ([, item]) => sum(item.contributions),

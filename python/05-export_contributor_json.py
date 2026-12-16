@@ -11,7 +11,8 @@ from pathlib import Path
 import pandas as pd
 
 from revenue_categories import rev_category
-from utils import MEMBERSHIP_NAME_ALIASES, normalize_entity
+from utils import (NON_MEMBER_GOVERNMENT_NAMES, NON_STATE_GOVERNMENT_NAMES, MEMBER_STATE_NAMES,
+                   canonical_member_state_name, member_state_name, normalize_entity)
 from ceb_data import revenue_controls, revenue_control_source_codes, split_source_codes
 
 YEARS = []
@@ -29,8 +30,37 @@ def load_data():
     fused["entity"] = fused.entity.map(normalize_entity)
     fused["rev_cat"] = fused.rev_type.map(lambda value: rev_category(value) if pd.notna(value) else "Unresolved")
     states = pd.read_csv("data/ceb/member_states.csv")
-    state_info = {row.country: {"status": row.status} for _, row in states.iterrows()}
+    state_info = {}
+    for _, row in states.iterrows():
+        name = canonical_member_state_name(row.country) if row.status == "member" else row.country
+        state_info[name] = {"status": row.status}
+    members = {name for name, info in state_info.items() if info["status"] == "member"}
+    if members != MEMBER_STATE_NAMES:
+        raise ValueError(f"Membership list differs from the roster: {sorted(members ^ MEMBER_STATE_NAMES)}")
     return fused, state_info
+
+
+def contributor_status(name, categories, kind, state_info):
+    """Reviewed status; every Government-category name must be classified.
+
+    Calculated balances are not contributors ("balance"). Government-category
+    names that are not a State or territory are "other" (DECISIONS C3); their
+    source category stays Government.
+    """
+    if kind == "calculated_balance":
+        return "balance"
+    if categories != ["Government"]:
+        return "organization"
+    if name in NON_STATE_GOVERNMENT_NAMES:
+        return "other"
+    state = member_state_name(name)
+    if state is not None:
+        return state_info[state]["status"]
+    if name in state_info:
+        return state_info[name]["status"]
+    if name in NON_MEMBER_GOVERNMENT_NAMES:
+        return "nonmember"
+    raise ValueError(f"Unreviewed Government contributor name: {name!r}; classify it in python/utils.py")
 
 
 def _kind(row):
@@ -76,6 +106,14 @@ def _source_names(rows):
     return sorted({str(name) for name in rows.source_donor_name if pd.notna(name)})
 
 
+def _missing_cells(rows):
+    """Blank source cells per organization behind calculated figures."""
+    if "missing_source_cells" not in rows:
+        return {}
+    counts = rows.groupby("entity").missing_source_cells.sum()
+    return {str(entity): int(count) for entity, count in counts.items() if count > 0}
+
+
 def export_donors_json(df, state_info):
     for path in OUT.glob("donors-*.json"):
         suffix = path.stem.removeprefix("donors-")
@@ -87,9 +125,7 @@ def export_donors_json(df, state_info):
             categories = sorted(rows.donor_type.unique().tolist())
             kinds = set(rows.apply(_kind, axis=1))
             kind = "calculated_balance" if kinds == {"calculated_balance"} else "reported_aggregate" if "reported_aggregate" in kinds else "reported_named"
-            government = categories == ["Government"]
-            membership_key = MEMBERSHIP_NAME_ALIASES.get(name, name)
-            donor = {"status": state_info.get(membership_key, {}).get("status", "nonmember") if government else "organization",
+            donor = {"status": contributor_status(name, categories, kind, state_info),
                      "category": categories[0] if len(categories) == 1 else "Multiple categories",
                      "categories": categories, "record_kind": kind,
                      "is_other": kind == "calculated_balance", "contributions": {}, "categoryContributions": {},
@@ -108,6 +144,11 @@ def export_donors_json(df, state_info):
             donor["financingIncomplete"] = bool(donor["unresolvedContributions"])
             donor["sourceCodes"] = {entity: _source_codes(group) for entity, group in rows.groupby("entity", sort=True)}
             donor["sourceNames"] = {entity: _source_names(group) for entity, group in rows.groupby("entity", sort=True)}
+            missing = _missing_cells(rows)
+            if missing:
+                # Blank source cells behind this figure: the amount is partial.
+                donor["partial"] = True
+                donor["missingSourceCells"] = missing
             donors[name] = donor
         (OUT / f"donors-{year}.json").write_text(json.dumps(donors, indent=2, allow_nan=False) + "\n")
         print(f"donors-{year}.json: {len(donors)} contributors")
@@ -145,10 +186,17 @@ def export_entity_revenue_json(df):
                          **{key: float(value) for key, value in observed.groupby("rev_cat").amount.sum().items()},
                          "unresolvedTotal": float(unresolved.amount.sum()), "financingIncomplete": not unresolved.empty,
                          "source_codes": _source_codes(observations), "source_names": _source_names(observations)}
+                missing = sum(_missing_cells(observations).values())
+                if missing:
+                    entry.update(partial=True, missingSourceCells=missing)
                 by_donor.append(entry)
             entities[entity] = {"total": float(rows.amount.sum()), "year": int(year),
                                 "by_type": by_type, "by_donor": sorted(by_donor, key=lambda row: (-row["total"], row["donor"])),
                                 "source_codes": sorted(set(_source_codes(rows)) | control_codes.get((int(year), entity), set()))}
+            blanks = entity_controls.groupby("rev_cat")["missing_cells"].sum() if "missing_cells" in entity_controls else pd.Series(dtype=int)
+            if (blanks > 0).any():
+                # The financing control sums the reported cells; blanks are unknown.
+                entities[entity]["partialControls"] = {str(k): int(v) for k, v in blanks.items() if v > 0}
         (OUT / f"entity-revenue-{year}.json").write_text(json.dumps(entities, indent=2, allow_nan=False) + "\n")
         print(f"entity-revenue-{year}.json: {len(entities)} organizations")
 
@@ -206,12 +254,20 @@ def export_contributor_trends_json(df):
         groups.update({f"cat:{category}": rows[(rows.donor_type == category) & ~year_balance] for category in categories})
         for key, group in groups.items():
             point = _point(group, year)
+            if key.startswith("cat:") and group.empty:
+                # No observation of this source category in this year (the CEB
+                # category scheme changed in 2018 and 2021): unknown, not zero.
+                point = {**dict.fromkeys(point, None), "year": int(year), "available": False}
             if key == "all":
                 # Overall instrument totals come directly from the main revenue
                 # file, independent of missing contributor financing attribution.
                 attribution_incomplete = point["financingIncomplete"]
-                point = _point(controls[controls.calendar_year == year], year)
+                year_controls = controls[controls.calendar_year == year]
+                point = _point(year_controls, year)
                 point["attributionIncomplete"] = attribution_incomplete
+                blanks = int(year_controls["missing_cells"].sum()) if "missing_cells" in year_controls else 0
+                if blanks:
+                    point.update(partial=True, missingControlCells=blanks)
             aggregates[key].append(point)
     contributors = {}
     for name, rows in df.groupby("donor_name", sort=True):

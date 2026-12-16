@@ -24,19 +24,18 @@
         ]
       },
       {
-        "donor": "Ecuador",
-        "total": 131723077.94999999,
-        "record_kind": "reported_named",
-        "Assessed": 212595.22,
-        "Voluntary earmarked": 131510482.72999999,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
+        "donor": "Unattributed",
+        "total": 162548321.90999985,
+        "record_kind": "calculated_balance",
+        "Unresolved": 162548321.90999985,
+        "unresolvedTotal": 162548321.90999985,
+        "financingIncomplete": true,
         "source_codes": [
           "FAO"
         ],
-        "source_names": [
-          "Ecuador"
-        ]
+        "source_names": [],
+        "partial": true,
+        "missingSourceCells": 1
       },
       {
         "donor": "European Union",
@@ -126,7 +125,7 @@
         ]
       },
       {
-        "donor": "Global Environment Facility (thru UNDP or UNEP)",
+        "donor": "Global Environment Facility",
         "total": 37165717.980000004,
         "record_kind": "reported_named",
         "Unresolved": 37165717.980000004,
@@ -153,18 +152,6 @@
         "source_names": [
           "Italy"
         ]
-      },
-      {
-        "donor": "Unattributed",
-        "total": 31601631.309999943,
-        "record_kind": "calculated_balance",
-        "Unresolved": 31601631.309999943,
-        "unresolvedTotal": 31601631.309999943,
-        "financingIncomplete": true,
-        "source_codes": [
-          "FAO"
-        ],
-        "source_names": []
       },
       {
         "donor": "France",
@@ -1025,6 +1012,21 @@
         ],
         "source_names": [
           "Bangladesh"
+        ]
+      },
+      {
+        "donor": "Ecuador",
+        "total": 776387.35,
+        "record_kind": "reported_named",
+        "Assessed": 212595.22,
+        "Voluntary earmarked": 563792.13,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "FAO"
+        ],
+        "source_names": [
+          "Ecuador"
         ]
       },
       {
@@ -6346,7 +6348,7 @@
         ]
       },
       {
-        "donor": "Global Environment Facility (thru UNDP or UNEP)",
+        "donor": "Global Environment Facility",
         "total": 283825.7,
         "record_kind": "reported_named",
         "Unresolved": 283825.7,
@@ -24183,7 +24185,7 @@
         ]
       },
       {
-        "donor": "Global Environment Facility (thru UNDP or UNEP)",
+        "donor": "Global Environment Facility",
         "total": 4817584.0,
         "record_kind": "reported_named",
         "Unresolved": 4817584.0,
@@ -31558,7 +31560,7 @@
         "source_names": []
       },
       {
-        "donor": "Global Environment Facility (thru UNDP or UNEP)",
+        "donor": "Global Environment Facility",
         "total": 449004728.0,
         "record_kind": "reported_named",
         "Unresolved": 449004728.0,
@@ -45525,7 +45527,7 @@
         "source_names": []
       },
       {
-        "donor": "Global Environment Facility (thru UNDP or UNEP)",
+        "donor": "Global Environment Facility",
         "total": 61517337.870000005,
         "record_kind": "reported_named",
         "Unresolved": 61517337.870000005,

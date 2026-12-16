@@ -31,12 +31,16 @@ import hashlib
 import importlib.util
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
 import pymupdf
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from utils import parse_accounting_amount
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/data"
@@ -98,9 +102,10 @@ def merge_dates(row: list[tuple[float, str]]) -> list[tuple[float, str]]:
 
 
 def to_number(token: str) -> float | None:
-    if token in DASHES:
-        return None
-    return float(token.strip("()").replace(",", ""))
+    # Shared parser: parentheses are negative (they were dropped before, C-29);
+    # a dash in these presentations is no figure.
+    value = parse_accounting_amount(token, dash="unknown")
+    return None if value is None else float(value)
 
 
 def positioned_rows(page: pymupdf.Page, tolerance: float = 3.0
@@ -170,10 +175,8 @@ def find_page(document: pymupdf.Document, pattern: str) -> tuple[int, str]:
 def name_matcher(year: int):
     roster_file = OUT / f"regular-budget-contributors-{min(year, 2026)}.json"
     roster = [row["name"] for row in json.loads(roster_file.read_text())["contributors"]]
+    # Shared Member State spellings (python/utils.py) through step 24.
     aliases = outstanding.country_aliases(roster)
-    for alias, canonical in {"Czech Republic": "Czechia",
-                             "United States": "United States of America"}.items():
-        aliases.setdefault(normalize(alias), canonical)
     return roster, aliases
 
 

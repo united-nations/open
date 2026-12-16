@@ -60,7 +60,8 @@ class CebPartsTotalsTests(unittest.TestCase):
                     self.equal_money(donor["total"], [donor.get(k, 0) for k in FINANCING], f"{context} {donor['donor']}")
 
     def test_expenses_and_functions_match_raw_controls_at_entity_level(self):
-        raw = normalize_frame(pd.read_csv(ROOT / "data/ceb/raw/expenses_sub_agency.csv"))
+        # The clean file is the raw file with the reviewed corrections of step 02.
+        raw = normalize_frame(pd.read_csv(ROOT / "data/ceb/clean/expenses_sub_agency.csv"))
         raw["agency"] = raw.agency.map(normalize_entity)
         controls = raw.groupby(["calendar_year", "agency"]).amount.sum()
         functions = read("function-expenses.json")
@@ -103,6 +104,10 @@ class CebPartsTotalsTests(unittest.TestCase):
         for family in ("contributors", "aggregates"):
             for name, rows in trends[family].items():
                 for row in rows:
+                    if row.get("available") is False and row["total"] is None:
+                        # A category outside that year's scheme: unknown, not zero.
+                        self.assertTrue(all(row[k] is None for k in ("assessed", "voluntary_unearmarked", "voluntary_earmarked", "other")))
+                        continue
                     self.equal_money(row["total"], [row.get(k, 0) for k in ("assessed", "voluntary_unearmarked", "voluntary_earmarked", "other", "unresolved")], f"{family} {name} {row['year']}")
 
     def test_published_flow_dimensions_preserve_raw_sources_before_residuals(self):

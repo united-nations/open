@@ -154,6 +154,9 @@ function PeacekeepingContributorDetails({
   const incompleteMissions = missions.filter(
     (mission) => mission.sections_without_row?.length,
   );
+  const correctedMissions = missions.filter(
+    (mission) => mission.source_corrections?.length,
+  );
   const references = peacekeepingContributorSources(
     missions,
     meta,
@@ -269,6 +272,31 @@ function PeacekeepingContributorDetails({
                 {mission.sections_without_row!.length > 1 ? "s" : ""}{" "}
                 {mission.sections_without_row!.join(", ")}. The {mission.code}{" "}
                 amount covers the other sections.
+              </p>
+            ))}
+            {correctedMissions.map((mission) => (
+              <p
+                key={`${mission.code}-corrected`}
+                className="mt-2 text-xs text-gray-600"
+              >
+                <a
+                  href={mission.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  {mission.source_symbol}
+                </a>{" "}
+                prints the row for {contributor.name} under another name on{" "}
+                {mission
+                  .source_corrections!.map(
+                    (item) =>
+                      `page ${item.pdf_page} (section ${item.section}, printed as ${item.printed_name})`,
+                  )
+                  .join(" and ")}
+                . The row&apos;s rates identify {contributor.name}, so the{" "}
+                {mission.code} amount includes it. This is a reviewed source
+                correction.
               </p>
             ))}
           </FinancialPanelSection>

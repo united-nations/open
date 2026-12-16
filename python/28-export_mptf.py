@@ -17,7 +17,7 @@ from pathlib import Path
 import urllib.parse
 import urllib.request
 
-from utils import clean_donor_name, normalize_entity, normalize_country_name
+from utils import clean_donor_name, normalize_entity, canonical_country_name, member_state_name, name_key
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/mptf"
@@ -93,6 +93,7 @@ def verify_control(response, field):
 
 def build_year(year, responses, registry, entity_names, donor_names, aliases):
     funds = {}
+    donor_keys = {name_key(name): name for name in donor_names}
     for kind, response in responses.items():
         seen = set()
         for row in response["data"]:
@@ -121,7 +122,10 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
                 fund.update({key: amount(row.get(source)) for key, source in SOURCE_METRICS.items() if source in row})
             elif kind == "contributors":
                 source_name = row.get("donor_group_description") or "Unidentified contributor"
-                canonical = clean_donor_name(aliases.get("contributors", {}).get(row.get("donor_group_code"), source_name))
+                canonical = clean_donor_name(aliases.get("contributors", {}).get(row.get("donor_group_code"))
+                                             or member_state_name(source_name) or source_name)
+                # Spelling variants (curly apostrophes, case) match the CEB name.
+                canonical = donor_keys.get(name_key(canonical), canonical)
                 fund["contributors"].append({"id": row.get("donor_group_code"), "name": source_name, "portalName": canonical if canonical in donor_names and row.get("contributor_type") != FEEDER_TYPE else None, "sourceType": row.get("contributor_type") or None, "deposit": amount(row.get("DEPOSIT")), "refund": amount(row.get("donor_refund")), "commitment": amount(row.get("COMMITMENT"))})
             else:
                 code_org = row.get("ORGANIZATION") or ""
@@ -131,7 +135,7 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
                 if code_org in {"NGO/UNDP", "NGO/OCHA", "UNWOMN NGO"}:
                     source_name = f"{source_name} — {code_org}"
                 fund["organizations"].append({"id": row.get("agency_code"), "groupId": row.get("implementing_group_code"), "name": source_name, "portalName": canonical if canonical in entity_names else None, "netTransfers": amount(row.get("NET_FUNDED")), "expenditure": amount(row.get("EXPENDITURE")), "budget": amount(row.get("BUDGET"))})
-                fund["countries"].append({"id": row.get("country_code"), "name": normalize_country_name(row.get("Country") or "Not specified"), "netTransfers": amount(row.get("NET_FUNDED")), "expenditure": amount(row.get("EXPENDITURE"))})
+                fund["countries"].append({"id": row.get("country_code"), "name": canonical_country_name(row.get("Country") or "Not specified"), "netTransfers": amount(row.get("NET_FUNDED")), "expenditure": amount(row.get("EXPENDITURE"))})
 
     controls = {}
     for kind, fields in {"funds": ["DEPOSIT", "COMMITMENT", "NET_FUNDED", "EXPENDITURE", "BUDGET"], "contributors": ["DEPOSIT", "COMMITMENT", "donor_refund"], "organizations": ["NET_FUNDED", "EXPENDITURE", "BUDGET"]}.items():
@@ -154,8 +158,11 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
             if key in fund and detail is not None and fund[key] != detail:
                 raise ValueError(f"Fund recipient reconciliation failed {year}/{code}/{key}")
             fund.setdefault(key, detail)
-        fund["routedDeposits"] = total(row["deposit"] for row in fund["contributors"] if row["sourceType"] == FEEDER_TYPE) or Decimal(0)
-        fund["deposits"] = None if fund["grossDeposits"] is None else fund["grossDeposits"] - fund["routedDeposits"]
+        # No feeder rows: nothing routed. A blank feeder deposit stays unknown
+        # (None), so the main deposit measure is unknown too, never inflated.
+        feeders = [row["deposit"] for row in fund["contributors"] if row["sourceType"] == FEEDER_TYPE]
+        fund["routedDeposits"] = total(feeders) if feeders else Decimal(0)
+        fund["deposits"] = None if fund["grossDeposits"] is None or fund["routedDeposits"] is None else fund["grossDeposits"] - fund["routedDeposits"]
         fund["refunds"] = total(row["refund"] for row in fund["contributors"])
         # Retain source agency identities; aggregate duplicate country rows explicitly.
         countries = defaultdict(list)
@@ -234,6 +241,12 @@ def main():
     for row in annual:
         row["snapshotAt"] = max(source_records[(row["year"], kind)]["retrievedAt"] for kind in QUERIES)
         write_json(OUT / f"pooled-funds-{row['year']}.json", row)
+    # Remove year files that no retained, validated snapshot supports.
+    for path in OUT.glob("pooled-funds-*.json"):
+        suffix = path.stem.removeprefix("pooled-funds-")
+        if suffix.isdigit() and int(suffix) not in years:
+            path.unlink()
+            print(f"Removed stale {path.name}")
     metrics = list(SOURCE_METRICS) + ["deposits", "routedDeposits"]
     write_json(OUT / "pooled-funds.json", {"meta": {"years": years, "snapshotAt": snapshot_at, "source": GATEWAY}, "funds": registry, "annual": [{"year": row["year"], "snapshotAt": row["snapshotAt"], "totals": row["totals"], "funds": {code: {key: fund.get(key) for key in [*metrics, "category", "typology", "scope"]} for code, fund in row["funds"].items()}} for row in annual]})
     print(f"Exported {len(registry)} fund identities across {len(years)} validated annual snapshots")

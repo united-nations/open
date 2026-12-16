@@ -39,7 +39,9 @@ class CebRefreshTests(unittest.TestCase):
                 frame = main if filename == 'revenue.csv' else detail if filename == 'revenue_sub_agency.csv' else main.assign(amount=0.0)
                 frame.to_csv(raw / filename, index=False)
             register = base / 'ceb-source.json'
-            with patch.object(source, 'raw', raw), patch.object(source, 'clean', clean), \
+            corrections = base / 'corrections.json'
+            corrections.write_text('{"corrections": []}')
+            with patch.object(source, 'CORRECTIONS', corrections), patch.object(source, 'raw', raw), patch.object(source, 'clean', clean), \
                     patch.object(source, 'FIRST_YEARS', dict.fromkeys(source.ceb_files, 2025)), \
                     patch.object(source, 'Path', return_value=register):
                 source.clean_and_validate(raw)
@@ -147,8 +149,12 @@ class CebRefreshTests(unittest.TestCase):
         self.assertFalse(read('donors-2025.json')['MISC']['is_other'])
         # Austria/UNDP is blank in both government-detail presentations.
         self.assertEqual(sum(len(f['missingAmounts']) for f in read('ceb-source.json')['files']),5)
-        # Raw source unknowns remain unknown, rather than ad hoc zero replacements.
-        self.assertEqual(pd.read_csv(ROOT/'data/ceb/clean/revenue_government_donors.csv').amount.isna().sum(),1)
+        # Raw source unknowns remain unknown, rather than ad hoc zero replacements;
+        # the reviewed withheld local-currency rows are unknown too.
+        withheld = sum(item['rows'] for item in read('ceb-source.json')['reviewedCorrections']
+                       if item['action'] in {'withhold_detail', 'withhold_row'})
+        self.assertEqual(withheld, 392)
+        self.assertEqual(pd.read_csv(ROOT/'data/ceb/clean/revenue_government_donors.csv').amount.isna().sum(),1 + withheld)
 
 
 if __name__ == '__main__':

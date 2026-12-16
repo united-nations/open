@@ -89,10 +89,14 @@ def revenue_controls(revenue: pd.DataFrame) -> pd.DataFrame:
     revenue = revenue.copy()
     revenue['agency'] = revenue.agency.map(normalize_entity)
     keys = ['calendar_year', 'agency', 'rev_type']
-    values = revenue.groupby(keys).amount.sum(min_count=1)
+    groups = revenue.groupby(keys).amount
+    values = groups.sum(min_count=1)
     if values.isna().any():
         raise ValueError('Unresolved missing revenue control')
-    return values.rename('amount').reset_index()
+    # A blank cell inside a reported group is unknown. The control is the sum
+    # of the reported cells and carries the count of blanks as a partial flag.
+    missing = groups.apply(lambda amounts: int(amounts.isna().sum())).rename('missing_cells')
+    return pd.concat([values.rename('amount'), missing], axis=1).reset_index()
 
 
 def select_contributor_reporting_entities(frame, entity_column, controls):

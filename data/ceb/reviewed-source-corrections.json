@@ -1,0 +1,95 @@
+{
+  "description": "Reviewed corrections of clear errors in the CEB raw CSV files (DECISIONS C7, option c). python/02-fetch_ceb_data.py applies them when it writes data/ceb/clean/ and records them in public/data/ceb-source.json. Each entry must match the raw rows exactly, or the step fails. All other differences from the printed reports stay as the raw files give them and are listed in data/ceb/printed-control-differences.csv.",
+  "reviewed": "2026-12-16",
+  "corrections": [
+    {
+      "id": "unops-2011-expenses",
+      "action": "set_amount",
+      "file": "expenses_sub_agency.csv",
+      "match": {
+        "calendar_year": 2011,
+        "agency": "UNOPS",
+        "sub_agency": "UNOPS",
+        "transaction_type": "Development Assistance"
+      },
+      "raw_amount": 76042471.0,
+      "corrected_amount": 760420000.0,
+      "source": "A/69/305 and A/71/583, Table 3A (latest printing A/71/583, page 50): UNOPS 2011 expenses 760,420 thousand. The raw file copies the A/67/215 value 76,042 thousand, which the later reports correct.",
+      "note": "The function of the raw row (Development Assistance) is kept; the amount is the printed total in thousands."
+    },
+    {
+      "id": "fao-2016-ecuador-extra-row",
+      "action": "withhold_row",
+      "file": "revenue_government_donors.csv",
+      "match": {
+        "calendar_year": 2016,
+        "entity": "FAO",
+        "government_donor": "Ecuador",
+        "rev_type": "Voluntary non-core (earmarked) contributions"
+      },
+      "raw_amount": 130946690.6,
+      "source": "A/73/460, Table 2A, page 21: FAO 2016 earmarked contributions from Ecuador 564 thousand, which equals the other raw row (563,792). The second raw row of 130.9 million has no printed counterpart.",
+      "note": "The organization-level earmarked control is not changed; the amount stays in the Unattributed balance."
+    },
+    {
+      "id": "local-currency-government-detail-2015",
+      "action": "withhold_detail",
+      "file": "revenue_government_donors.csv",
+      "match": {
+        "calendar_year": 2015,
+        "entity": [
+          "IAEA",
+          "UNIDO",
+          "UN Tourism",
+          "ICAO",
+          "IMO",
+          "ITU",
+          "WIPO",
+          "WMO",
+          "WTO"
+        ],
+        "rev_type_not": "Assessed contributions"
+      },
+      "expected": {
+        "IAEA": {
+          "rows": 131,
+          "sum": 195113838.0
+        },
+        "ICAO": {
+          "rows": 107,
+          "sum": 131016973.0
+        },
+        "IMO": {
+          "rows": 21,
+          "sum": 4050112.0
+        },
+        "ITU": {
+          "rows": 10,
+          "sum": 3178602.0
+        },
+        "UN Tourism": {
+          "rows": 15,
+          "sum": 1367703.43
+        },
+        "UNIDO": {
+          "rows": 40,
+          "sum": 62384378.32
+        },
+        "WIPO": {
+          "rows": 12,
+          "sum": 9426946.0
+        },
+        "WMO": {
+          "rows": 35,
+          "sum": 9711651.87
+        },
+        "WTO": {
+          "rows": 20,
+          "sum": 17292516.0
+        }
+      },
+      "source": "A/71/583, Table 2A (pages 15-42): for these organizations the 2015 raw rows equal the printed USD values times one constant per organization (EUR about 0.914 for IAEA, UNIDO and UN Tourism; CAD 1.385 for ICAO; GBP 0.675 for IMO; CHF about 0.991 for ITU, WIPO, WMO and WTO). The rows are in local currency although labelled USD.",
+      "note": "No citable year-end exchange rate per organization is available in this repository, so the rows are withheld (unknown), not converted. The organization controls stay; the amounts stay in the Unattributed balance, which is flagged partial. Assessed rows equal the controls and are kept."
+    }
+  ]
+}

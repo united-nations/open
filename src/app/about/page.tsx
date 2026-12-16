@@ -164,8 +164,11 @@ export default function AboutPage() {
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               Figures are shown as the source publishes them. The exceptions are
-              currency conversions, labelled balances and reviewed corrections,
-              which the methodology describes.
+              currency conversions, labelled balances and reviewed corrections.
+              A few clear source errors, such as rows printed against the wrong
+              Member State, are corrected from the same or a later official
+              document: in CEB statistics, peacekeeping assessment circulars and
+              the Secretariat overview. The methodology lists each correction.
             </li>
             <li>
               Totals are sums of the source figures. Where the parts and the

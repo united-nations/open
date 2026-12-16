@@ -1,4 +1,6 @@
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 # CEB Standard I, March 2024, printed pp.6–7, footnote 6: these units
@@ -54,6 +56,8 @@ DONOR_MAPPING = {
     "Private Sector": PRIVATE_DONOR_LABEL,
     "UNDP": "United Nations Development Programme",
     "BLOOMBERG PHILANTHROPIES": "Bloomberg Philanthropies",
+    # Same contributor; CEB dropped the channel note from 2019.
+    "Global Environment Facility (thru UNDP or UNEP)": "Global Environment Facility",
 }
 
 # These are source-reported aggregates, distinct from calculated balances.
@@ -63,16 +67,165 @@ GENERIC_DONORS = {
     "Miscellaneous", "Refunds to donors/Miscellaneous",
 }
 
-# Used only to match UN membership metadata, never to relabel CEB contributors.
-MEMBERSHIP_NAME_ALIASES = {
-    "Côte d'Ivoire": "Côte D'Ivoire",
-    "Venezuela (Bolivarian Republic of)": "Venezuela, Bolivarian Republic of",
-    "Bolivia (Plurinational State of)": "Bolivia, Plurinational State of",
-    "Iran (Islamic Republic of)": "Iran, Islamic Republic of",
-    "Micronesia (Federated States of)": "Micronesia, Federated States of",
-    "Moldova (Republic of)": "Moldova, Republic of",
-    "Tanzania (United Republic of)": "Tanzania, United Republic of",
+# One reviewed UN name per ISO3 code (data/un-country-names.json): Member
+# States as the regular-budget scale roster prints them; other areas by M49.
+UN_COUNTRY_NAMES_PATH = Path(__file__).resolve().parents[1] / "data/un-country-names.json"
+_UN_COUNTRY_NAMES = json.loads(UN_COUNTRY_NAMES_PATH.read_text(encoding="utf-8"))
+MEMBER_STATE_NAMES_BY_ISO3: dict[str, str] = _UN_COUNTRY_NAMES["memberStates"]
+OTHER_AREA_NAMES_BY_ISO3: dict[str, str] = _UN_COUNTRY_NAMES["otherAreas"]
+UN_COUNTRY_NAMES_BY_ISO3 = {**MEMBER_STATE_NAMES_BY_ISO3, **OTHER_AREA_NAMES_BY_ISO3}
+MEMBER_STATE_NAMES = frozenset(MEMBER_STATE_NAMES_BY_ISO3.values())
+if len(MEMBER_STATE_NAMES) != 193 or set(MEMBER_STATE_NAMES_BY_ISO3) & set(OTHER_AREA_NAMES_BY_ISO3):
+    raise ValueError(f"{UN_COUNTRY_NAMES_PATH} must list 193 distinct Member States apart from other areas")
+
+
+def name_key(name: str) -> str:
+    """Comparison key: Unicode NFC, straight apostrophes, single spaces, no case."""
+    text = unicodedata.normalize("NFC", str(name)).replace("\u2019", "'").replace("\u2018", "'")
+    return " ".join(text.replace("*", " ").split()).casefold()
+
+
+# Source spellings of Member State names (scale circulars, peacekeeping
+# circulars, CEB, the UN membership page, MPTF, OCHA). Values must be roster
+# names. Only unambiguous spellings belong here; source-specific short forms
+# (for example OCHA "Korea") stay in that source's reviewed alias file.
+MEMBER_STATE_NAME_ALIASES = {
+    "Bahamas (The)": "Bahamas",
+    "Bolivia": "Bolivia (Plurinational State of)",
+    "Bolivia, Plurinational State of": "Bolivia (Plurinational State of)",
+    "Cote d'Ivoire": "Côte d'Ivoire",
+    "Czech Republic": "Czechia",
+    "Democratic Republic of Congo": "Democratic Republic of the Congo",
+    "Congo (the Democratic Republic of the)": "Democratic Republic of the Congo",
+    "Congo, The Democratic Republic of the": "Democratic Republic of the Congo",
+    "Gambia (Republic of The)": "Gambia",
+    "Guinea Bissau": "Guinea-Bissau",
+    "China (the People's Republic of)": "China",
+    "Iran, Islamic Republic of": "Iran (Islamic Republic of)",
+    "Iran (Islamic Rep. of)": "Iran (Islamic Republic of)",
+    "Islamic Republic of Iran": "Iran (Islamic Republic of)",
+    "Iran": "Iran (Islamic Republic of)",
+    "Lao PDR": "Lao People's Democratic Republic",
+    "Micronesia": "Micronesia (Federated States of)",
+    "Micronesia, Federated States of": "Micronesia (Federated States of)",
+    "Moldova (Republic of)": "Republic of Moldova",
+    "Moldova, Republic of": "Republic of Moldova",
+    "Moldova (the Republic of)": "Republic of Moldova",
+    "Korea (the Democratic People's Republic of)": "Democratic People's Republic of Korea",
+    "Korea (the Republic of)": "Republic of Korea",
+    "Naoero": "Nauru",
+    "Netherlands (Kingdom of the)": "Netherlands",
+    "Republic of Congo": "Congo",
+    "Republic of the Sudan": "Sudan",
+    "Sudan (the)": "Sudan",
+    "Syria": "Syrian Arab Republic",
+    "Tanzania (United Republic of)": "United Republic of Tanzania",
+    "Tanzania, United Republic of": "United Republic of Tanzania",
+    "The former Yugoslav Republic of Macedonia": "North Macedonia",
+    "Timor - Leste": "Timor-Leste",
+    "Turkey": "Türkiye",
+    "United Kingdom": "United Kingdom of Great Britain and Northern Ireland",
+    "United Kingdom of Great Britain and Northern Ireland (the)": "United Kingdom of Great Britain and Northern Ireland",
+    "United States": "United States of America",
+    "United States of America (the)": "United States of America",
+    "Venezuela": "Venezuela (Bolivarian Republic of)",
+    "Venezuela, Bolivarian Republic of": "Venezuela (Bolivarian Republic of)",
+    "Vietnam": "Viet Nam",
 }
+_MEMBER_STATE_KEYS = {name_key(name): name for name in MEMBER_STATE_NAMES}
+for _alias, _canonical in MEMBER_STATE_NAME_ALIASES.items():
+    if _canonical not in MEMBER_STATE_NAMES:
+        raise ValueError(f"Member State alias target is not a roster name: {_canonical}")
+    _MEMBER_STATE_KEYS.setdefault(name_key(_alias), _canonical)
+
+
+def member_state_name(name: str) -> str | None:
+    """Roster name of a Member State spelling, or None for any other name.
+
+    ISO 3166 short names add " (the)" (MPTF: "Niger (the)"); that suffix is
+    dropped when the rest is a Member State spelling.
+    """
+    key = name_key(name)
+    if key not in _MEMBER_STATE_KEYS and key.endswith(" (the)"):
+        key = key[: -len(" (the)")]
+    return _MEMBER_STATE_KEYS.get(key)
+
+
+def canonical_member_state_name(name: str) -> str:
+    """Roster name of a Member State spelling; fail loudly on any other name."""
+    canonical = member_state_name(name)
+    if canonical is None:
+        raise ValueError(f"Not a reviewed Member State name: {name!r}")
+    return canonical
+
+
+# Reviewed CEB Government-category names (DECISIONS C3, option c).
+# Territories and other non-member governments keep "Non-Member State".
+NON_MEMBER_GOVERNMENT_NAMES = frozenset(OTHER_AREA_NAMES_BY_ISO3.values()) - {"State of Palestine", "Holy See"}
+# Source names in the Government category that are not a State or territory.
+# Their source category stays Government; only the status label differs.
+NON_STATE_GOVERNMENT_NAMES = frozenset({
+    "JUNIOR PROFESSIONAL OFFICERS PROGRAMME", "The Chinese Academy of Engineering",
+    "MISC", "Miscellaneous", "Refunds to donors/Miscellaneous",
+})
+
+
+def un_country_name(iso3: str) -> str:
+    """Reviewed UN name for an ISO3 code; fail loudly when it is not listed."""
+    if iso3 not in UN_COUNTRY_NAMES_BY_ISO3:
+        raise ValueError(f"No reviewed UN name for ISO3 {iso3!r}; add it to {UN_COUNTRY_NAMES_PATH}")
+    return UN_COUNTRY_NAMES_BY_ISO3[iso3]
+
+
+_UN_COUNTRY_KEYS = {name_key(name): iso3 for iso3, name in UN_COUNTRY_NAMES_BY_ISO3.items()}
+
+
+def canonical_country_name(name: str) -> str:
+    """UN name for a Member State or listed area spelling; others unchanged."""
+    state = member_state_name(name)
+    if state is not None:
+        return state
+    iso3 = _UN_COUNTRY_KEYS.get(name_key(COUNTRY_NAME_OVERRIDES.get(name, name)))
+    return UN_COUNTRY_NAMES_BY_ISO3[iso3] if iso3 else COUNTRY_NAME_OVERRIDES.get(name, name)
+
+AMOUNT_DASHES = frozenset({"-", "–", "—"})
+_ZERO_DASH = object()
+
+
+def parse_accounting_amount(token: str, *, dash: str):
+    """Parse a printed amount: thousands commas, accounting parentheses = negative.
+
+    dash says what a printed dash means in the caller's table: "zero" (an
+    explicit nil entry) or "unknown" (no figure). Any other text raises.
+    Returns an int for whole numbers, else a float; None for an unknown dash.
+    """
+    if dash not in {"zero", "unknown"}:
+        raise ValueError(f"Unknown dash policy: {dash!r}")
+    text = token.replace(",", "").replace(" ", "").strip()
+    if text in AMOUNT_DASHES:
+        return 0 if dash == "zero" else None
+    match = re.fullmatch(r"(\()?(-)?(\d+(?:\.\d+)?)(\))?", text)
+    if not match or bool(match[1]) != bool(match[4]):
+        raise ValueError(f"Not a printed amount: {token!r}")
+    value = float(match[3]) if "." in match[3] else int(match[3])
+    return -value if (match[1] or match[2]) else value
+
+
+def repair_mojibake(text: str) -> str:
+    """Undo UTF-8 text that was decoded as Latin-1/cp1252 ("CÃ´te" -> "Côte").
+
+    Applied only when the text has the typical marker and the round trip
+    decodes cleanly; other text is returned unchanged.
+    """
+    if "Ã" not in text and "Â" not in text:
+        return text
+    for encoding in ("cp1252", "latin-1"):
+        try:
+            return text.encode(encoding).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+    return text
+
 
 def clean_donor_name(name: str) -> str:
     """Clean and normalize donor name."""
@@ -111,7 +264,12 @@ def include_ceb_aggregate_entities(entities: list[dict]) -> list[dict]:
 
 
 # Observed encoding variants and the shared UN terminology aliases.
-COUNTRY_NAME_OVERRIDES = {"Cura├ºao": "Curaçao", **TAIWAN_NAME_ALIASES}
+COUNTRY_NAME_OVERRIDES = {"Cura├ºao": "Curaçao", **TAIWAN_NAME_ALIASES,
+                          # OCHA CERF label; CEB and M49 print the State of Palestine.
+                          "occupied Palestinian territory": "State of Palestine",
+                          # ISO-style MPTF labels for areas that are not Member States.
+                          "Palestine, State of": "State of Palestine",
+                          "Kosovo (As per UNSCR 1244)": "Kosovo", "Cook Islands (the)": "Cook Islands"}
 
 def normalize_country_name(name: str) -> str:
     return COUNTRY_NAME_OVERRIDES.get(name, name)
@@ -139,3 +297,34 @@ _GEOGRAPHIC_AREA_NAMES = {name.casefold(): name for name in GEOGRAPHIC_AREA_TYPE
 def canonical_geographic_area(name: str) -> str | None:
     """Conservative whitelist lookup; whitespace/case variants only."""
     return _GEOGRAPHIC_AREA_NAMES.get(" ".join(name.split()).casefold())
+
+
+# M49 display grouping (data/m49-subregions.json): region of each country and
+# parent region of each named area. CEB parents are kept as source notes.
+_M49 = json.loads((Path(__file__).resolve().parents[1] / "data/m49-subregions.json").read_text(encoding="utf-8"))
+M49_REGION_BY_ISO3 = {iso3: group["region"] for group in _M49["subregions"].values() for iso3 in group["countries"]}
+# Kosovo has no own M49 code; CEB reports it in Europe (2022 also once under Asia).
+M49_REGION_BY_ISO3.setdefault("XKX", "Europe")
+M49_AREA_PARENTS = {
+    **{name: group["region"] for name, group in _M49["subregions"].items()},
+    # M49 subregions above the intermediate regions listed in the file.
+    "Latin America and the Caribbean": "Americas", "Sub-Saharan Africa": "Africa",
+    **{name: name for name, kind in GEOGRAPHIC_AREA_TYPES.items() if kind == "REG"},
+}
+if set(GEOGRAPHIC_AREA_TYPES) - set(M49_AREA_PARENTS):
+    raise ValueError(f"Geographic areas without an M49 parent: {sorted(set(GEOGRAPHIC_AREA_TYPES) - set(M49_AREA_PARENTS))}")
+
+
+# CEB's geographic "UN" code changed scope (DECISIONS C4; review C-09):
+# 2011-2017 it includes UN-Habitat; in 2018-2019 it includes peacekeeping.
+GEOGRAPHIC_UN_SCOPE_LABELS = {
+    **dict.fromkeys(range(2011, 2018), "UN Secretariat incl. UN-Habitat"),
+    **dict.fromkeys((2018, 2019), "UN Secretariat incl. peacekeeping"),
+}
+
+
+def geographic_entity_label(entity: str, year: int) -> str:
+    """Year-scoped display name of a CEB geographic reporting entity."""
+    if entity == normalize_entity("UN"):
+        return GEOGRAPHIC_UN_SCOPE_LABELS.get(int(year), entity)
+    return entity

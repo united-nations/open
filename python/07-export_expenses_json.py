@@ -4,7 +4,7 @@ import pandas as pd
 from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_reporting_entities, resolve_geographic_reporting_entities, source_codes_by_entity, split_source_codes
 from pathlib import Path
 import country_converter as coco
-from utils import normalize_entity, normalize_country_name
+from utils import normalize_entity, normalize_country_name, un_country_name, M49_REGION_BY_ISO3, geographic_entity_label
 from country_coordinates import COUNTRY_CENTROIDS
 
 OUT = Path("public/data")
@@ -35,7 +35,7 @@ def load_country_expenses() -> pd.DataFrame:
     df = select_geographic_totals(pd.read_csv("data/ceb/clean/expenses_by_country_region_sub_agency.csv"))
     df = resolve_geographic_reporting_entities(df, pd.read_csv("data/ceb/clean/expenses_sub_agency.csv"))
     df = df.rename(columns={"calendar_year": "year", "agency": "entity", "country/territory": "country"})
-    df["entity"] = df["entity"].apply(normalize_entity)
+    df["entity"] = [geographic_entity_label(normalize_entity(entity), year) for entity, year in zip(df["entity"], df["year"])]
     df = df[df["location_type"] == "COU"]
     # Resolve each source label once. Preserve unrecognized country-level rows
     # rather than silently dropping their money; map positions are illustrative.
@@ -140,9 +140,10 @@ def export_country_expenses(country: pd.DataFrame):
             coords = COUNTRY_CENTROIDS.get(iso3, (-52, -135))
             entities = group.groupby("entity")["amount"].sum().to_dict()
             entities = dict(sorted(entities.items(), key=lambda x: -x[1]))
-            name = cc.convert(iso3, to="name_short", not_found=iso3) if len(iso3) == 3 else normalize_country_name(group["country"].iloc[0])
-            name = normalize_country_name(name)
-            region = group["region"].mode().iloc[0] if len(group["region"].mode()) else "Unknown"
+            # One reviewed UN name per ISO3; the region follows M49 by ISO3,
+            # as in geographic-expenses (CEB source parents can conflict).
+            name = un_country_name(iso3) if len(iso3) == 3 else normalize_country_name(group["country"].iloc[0])
+            region = M49_REGION_BY_ISO3.get(iso3) or (group["region"].mode().iloc[0] if len(group["region"].mode()) else "Unknown")
             data.append({
                 "iso3": iso3, "name": name, "region": region,
                 "lat": coords[0], "long": coords[1],
@@ -170,5 +171,11 @@ if __name__ == "__main__":
     
     print(f"\nExporting country expenses ({country['year'].nunique()} years)...")
     export_country_expenses(country)
-    
+
+    # Revenue (step 05) and expenses are written now: compare with the printed
+    # CEB report. An unreviewed difference stops the pipeline.
+    import ceb_printed_controls
+    differences = ceb_printed_controls.check()
+    print(f"\nCEB printed-control check: {len(differences)} reviewed differences, none unlisted")
+
     print("\nDone.")

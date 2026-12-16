@@ -6358,7 +6358,7 @@
     }
   },
   "Bolivia (Plurinational State of)": {
-    "status": "nonmember",
+    "status": "member",
     "category": "Government",
     "categories": [
       "Government"
@@ -16122,7 +16122,7 @@
     "contributions": {
       "FAO": {
         "Assessed": 212595.22,
-        "Voluntary earmarked": 131510482.72999999
+        "Voluntary earmarked": 563792.13
       },
       "IAEA": {
         "Assessed": 141946.54,
@@ -16205,7 +16205,7 @@
       "Government": {
         "FAO": {
           "Assessed": 212595.22,
-          "Voluntary earmarked": 131510482.72999999
+          "Voluntary earmarked": 563792.13
         },
         "IAEA": {
           "Assessed": 141946.54,
@@ -16287,7 +16287,7 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 146100696.67999998,
+    "total": 15154006.08,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -22311,7 +22311,7 @@
       ]
     }
   },
-  "Global Environment Facility (thru UNDP or UNEP)": {
+  "Global Environment Facility": {
     "status": "organization",
     "category": "Non-Government",
     "categories": [
@@ -26207,7 +26207,7 @@
     }
   },
   "Iran (Islamic Republic of)": {
-    "status": "nonmember",
+    "status": "member",
     "category": "Government",
     "categories": [
       "Government"
@@ -28005,7 +28005,7 @@
     }
   },
   "JUNIOR PROFESSIONAL OFFICERS PROGRAMME": {
-    "status": "nonmember",
+    "status": "other",
     "category": "Government",
     "categories": [
       "Government"
@@ -36299,7 +36299,7 @@
     }
   },
   "Micronesia (Federated States of)": {
-    "status": "nonmember",
+    "status": "member",
     "category": "Government",
     "categories": [
       "Government"
@@ -60698,7 +60698,7 @@
     }
   },
   "Unattributed": {
-    "status": "organization",
+    "status": "balance",
     "category": "Unattributed",
     "categories": [
       "Unattributed"
@@ -60707,7 +60707,7 @@
     "is_other": true,
     "contributions": {
       "FAO": {
-        "Unresolved": 31601631.309999943
+        "Unresolved": 162548321.90999985
       },
       "IAEA": {
         "Assessed": 37176.76999998093,
@@ -60832,7 +60832,7 @@
     "categoryContributions": {
       "Unattributed": {
         "FAO": {
-          "Unresolved": 31601631.309999943
+          "Unresolved": 162548321.90999985
         },
         "IAEA": {
           "Assessed": 37176.76999998093,
@@ -60956,7 +60956,7 @@
       }
     },
     "unresolvedContributions": {
-      "FAO": 31601631.309999943,
+      "FAO": 162548321.90999985,
       "ICAO": 36409367.22000003,
       "IFAD": 9723000.0,
       "ILO": 78986196.44999993,
@@ -60983,8 +60983,8 @@
       "WHO": 531336338.0
     },
     "unresolvedFinancingRecords": [],
-    "total": 6033128087.03,
-    "unresolvedTotal": 4517059950.28,
+    "total": 6164074777.63,
+    "unresolvedTotal": 4648006640.88,
     "financingIncomplete": true,
     "sourceCodes": {
       "FAO": [
@@ -61126,6 +61126,10 @@
       "WIPO": [],
       "WMO": [],
       "WTO": []
+    },
+    "partial": true,
+    "missingSourceCells": {
+      "FAO": 1
     }
   },
   "United Arab Emirates": {

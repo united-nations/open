@@ -104,6 +104,7 @@ function FrameworkNodeItem({ node, level, maxRequired }: FrameworkNodeProps) {
                     required={node.required}
                     available={node.available}
                     spent={node.spent}
+                    notReported={node.notReported}
                     showLabels={false}
                   />
                 </div>
@@ -129,6 +130,7 @@ function FrameworkNodeItem({ node, level, maxRequired }: FrameworkNodeProps) {
             required={node.required}
             available={node.available}
             spent={node.spent}
+            notReported={node.notReported}
             compact
           />
         </TooltipContent>

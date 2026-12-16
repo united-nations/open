@@ -10,7 +10,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 import requests
 
-from utils import clean_donor_name, normalize_entity
+from utils import clean_donor_name, normalize_entity, repair_mojibake
 
 OUT = Path("public/data")
 SOURCE = (
@@ -48,7 +48,8 @@ def export(workbook_bytes: bytes) -> None:
                 raise ValueError(f"Unexpected assessment amount at row {row_number}")
             key = (category, identifier or name)
             if name:
-                names[key][year] = clean_donor_name(name)
+                # Older workbook rows carry mis-decoded names ("TÃ¼rkiye").
+                names[key][year] = clean_donor_name(repair_mojibake(name))
             observations.append((year, key, entity, amounts))
     finally:
         workbook.close()

@@ -369,6 +369,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                               required={uninfoData.totals.required}
                               available={uninfoData.totals.available}
                               spent={uninfoData.totals.spent}
+                              notReported={uninfoData.totals.notReported}
                             />
                           </div>
                         </div>
@@ -480,6 +481,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                                               required={metrics.required}
                                               available={metrics.available}
                                               spent={metrics.spent}
+                                              notReported={metrics.notReported}
                                               showLabels={false}
                                               color={color}
                                             />
@@ -500,6 +502,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                                         required={metrics.required}
                                         available={metrics.available}
                                         spent={metrics.spent}
+                                        notReported={metrics.notReported}
                                         color={color}
                                         compact
                                       />

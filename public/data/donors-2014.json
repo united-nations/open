@@ -6366,7 +6366,7 @@
     }
   },
   "Bolivia (Plurinational State of)": {
-    "status": "nonmember",
+    "status": "member",
     "category": "Government",
     "categories": [
       "Government"
@@ -21911,7 +21911,7 @@
       ]
     }
   },
-  "Global Environment Facility (thru UNDP or UNEP)": {
+  "Global Environment Facility": {
     "status": "organization",
     "category": "Non-Government",
     "categories": [
@@ -25774,7 +25774,7 @@
     }
   },
   "Iran (Islamic Republic of)": {
-    "status": "nonmember",
+    "status": "member",
     "category": "Government",
     "categories": [
       "Government"
@@ -27498,7 +27498,7 @@
     }
   },
   "JUNIOR PROFESSIONAL OFFICERS PROGRAMME": {
-    "status": "nonmember",
+    "status": "other",
     "category": "Government",
     "categories": [
       "Government"
@@ -35652,7 +35652,7 @@
     }
   },
   "Micronesia (Federated States of)": {
-    "status": "nonmember",
+    "status": "member",
     "category": "Government",
     "categories": [
       "Government"
@@ -35836,7 +35836,7 @@
     }
   },
   "Miscellaneous": {
-    "status": "nonmember",
+    "status": "other",
     "category": "Government",
     "categories": [
       "Government"
@@ -57802,7 +57802,7 @@
     }
   },
   "Unattributed": {
-    "status": "organization",
+    "status": "balance",
     "category": "Unattributed",
     "categories": [
       "Unattributed"

@@ -267,6 +267,15 @@ export interface PeacekeepingMissionAssessment {
   source_statement_urls?: string[];
   /** Sections whose printed total includes this Member State without a row. */
   sections_without_row?: string[];
+  /** Reviewed rows printed under another name; rates identify this state. */
+  source_corrections?: {
+    section: string;
+    pdf_page: number;
+    printed_name: string;
+    gross: number;
+    net: number;
+    note: string;
+  }[];
 }
 
 export interface PeacekeepingContributor {
@@ -318,6 +327,7 @@ export interface PeacekeepingContributorsData {
       country_sets_consistent: boolean;
       rates_total_100_percent: boolean;
       gross_rows_match_source_summary: boolean;
+      row_rates_match_member_state?: boolean;
       mission_documents: number;
       source_rate_anomalies: {
         mission_code: string;

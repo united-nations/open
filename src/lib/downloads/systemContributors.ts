@@ -3,7 +3,7 @@ import manifest from "../../../public/data/manifest.json";
 import {
   contributorCategoryViews,
   getStatusStyle,
-  isGovernmentDonor,
+  isGovernmentBand,
   isUnattributed,
   type ContributorData,
   type UnresolvedFinancingRecord,
@@ -162,7 +162,7 @@ const contributors: DownloadBuilder = {
         for (const view of contributorCategoryViews({ ...info, name })) {
           const band = isUnattributed(view)
             ? "Unattributed"
-            : isGovernmentDonor(view.status)
+            : isGovernmentBand(view)
               ? "Government"
               : "Non-Government";
           const status = getStatusStyle(view.status);

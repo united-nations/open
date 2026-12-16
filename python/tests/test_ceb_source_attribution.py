@@ -23,6 +23,8 @@ def module(name, filename):
 
 
 fusion = module("source_fusion", "03-fuse_ceb_revenue.py")
+cleaning = module("source_cleaning", "02-fetch_ceb_data.py")
+REVIEWED_CORRECTIONS = json.loads((ROOT / "data/ceb/reviewed-source-corrections.json").read_text())["corrections"]
 export = module("source_export", "05-export_contributor_json.py")
 
 
@@ -49,7 +51,8 @@ class SourceAttributionTests(unittest.TestCase):
         ])
         sources = {"revenue.csv": controls,
                    "revenue_government_donors.csv": gov, "revenue_non_gov_donors.csv": nongov,
-                   "revenue_contrib_type.csv": categories}
+                   "revenue_contrib_type.csv": categories,
+                   "revenue_by_financing_instruments_and_government_contributors.csv": pd.DataFrame()}
         with patch.object(fusion, "load", side_effect=lambda name: sources[name].copy()), \
                 patch.object(pd.DataFrame, "to_csv"):
             frame = fusion.fuse_revenue()
@@ -208,6 +211,8 @@ class SourceAttributionTests(unittest.TestCase):
                                        ("revenue_non_gov_donors.csv", "donor")]:
             raw = pd.read_csv(ROOT / "data/ceb/raw" / filename)
             raw["source_row"] = raw.index + 2
+            # Reviewed clear-error corrections (step 02) remove or withhold rows.
+            raw, _ = cleaning.apply_reviewed_corrections(filename, raw, REVIEWED_CORRECTIONS)
             source_entities = raw.entity.map(normalize_entity).replace({"DPO": normalize_entity("UN-DPO")})
             eligible = pd.Series([
                 (year, entity) in reporting or

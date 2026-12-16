@@ -134,7 +134,9 @@ test("real exports reconcile for every supported year and all selectors", () => 
       contributor.group =
         name === "Unattributed"
           ? "Unattributed"
-          : ["member", "observer", "nonmember"].includes(contributor.status)
+          : ["member", "observer", "nonmember"].includes(contributor.status) ||
+              (["other", "balance"].includes(contributor.status) &&
+                contributor.category === "Government")
             ? "Government"
             : "Non-Government";
     const input = {

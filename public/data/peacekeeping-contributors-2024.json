@@ -22,6 +22,8 @@
       "country_sets_consistent": true,
       "rates_total_100_percent": true,
       "gross_rows_match_source_summary": true,
+      "row_rates_match_member_state": true,
+      "source_corrections": [],
       "mission_documents": 11,
       "source_rate_anomalies": [],
       "unitemized_in_source": []
@@ -67,7 +69,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -295,7 +297,7 @@
                 "gross": 1507,
                 "net": 1439
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 4414,
                 "net": 4214
               },
@@ -1065,7 +1067,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -1293,7 +1295,7 @@
                 "gross": 219,
                 "net": 210
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 643,
                 "net": 616
               },
@@ -2063,7 +2065,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -2291,7 +2293,7 @@
                 "gross": 753,
                 "net": 719
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 2207,
                 "net": 2107
               },
@@ -3061,7 +3063,7 @@
               "Australia": 19,
               "Austria": 19,
               "Azerbaijan": 19,
-              "Bahamas (The)": 19,
+              "Bahamas": 19,
               "Bahrain": 19,
               "Bangladesh": 19,
               "Barbados": 19,
@@ -3289,7 +3291,7 @@
                 "gross": 2562,
                 "net": 2446
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5227,
                 "net": 4990
               },
@@ -4072,7 +4074,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -4300,7 +4302,7 @@
                 "gross": 28875,
                 "net": 28247
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 84578,
                 "net": 82738
               },
@@ -5070,7 +5072,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -5298,7 +5300,7 @@
                 "gross": 2114,
                 "net": 2210
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 6192,
                 "net": 6473
               },
@@ -6068,7 +6070,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -6296,7 +6298,7 @@
                 "gross": 9625,
                 "net": 9415
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 28193,
                 "net": 27580
               },
@@ -7066,7 +7068,7 @@
               "Australia": 19,
               "Austria": 19,
               "Azerbaijan": 19,
-              "Bahamas (The)": 19,
+              "Bahamas": 19,
               "Bahrain": 19,
               "Bangladesh": 19,
               "Barbados": 19,
@@ -7294,7 +7296,7 @@
                 "gross": 43633,
                 "net": 42684
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 89030,
                 "net": 87093
               },
@@ -8077,7 +8079,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -8305,7 +8307,7 @@
                 "gross": 6664,
                 "net": 6381
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 19518,
                 "net": 18689
               },
@@ -9075,7 +9077,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -9303,7 +9305,7 @@
                 "gross": 6557,
                 "net": 6532
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 19207,
                 "net": 19133
               },
@@ -10073,7 +10075,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -10301,7 +10303,7 @@
                 "gross": 7552,
                 "net": 7231
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 15409,
                 "net": 14754
               },
@@ -11084,7 +11086,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -11312,7 +11314,7 @@
                 "gross": 28053,
                 "net": 27163
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 82171,
                 "net": 79563
               },
@@ -12082,7 +12084,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -12310,7 +12312,7 @@
                 "gross": 3340,
                 "net": 3306
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 9782,
                 "net": 9684
               },
@@ -13080,7 +13082,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -13308,7 +13310,7 @@
                 "gross": 1784,
                 "net": 1727
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5225,
                 "net": 5059
               },
@@ -14078,7 +14080,7 @@
               "Australia": 19,
               "Austria": 19,
               "Azerbaijan": 19,
-              "Bahamas (The)": 19,
+              "Bahamas": 19,
               "Bahrain": 19,
               "Bangladesh": 19,
               "Barbados": 19,
@@ -14306,7 +14308,7 @@
                 "gross": 33814,
                 "net": 32741
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 68997,
                 "net": 66807
               },
@@ -15089,7 +15091,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -15317,7 +15319,7 @@
                 "gross": 2238,
                 "net": 2174
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 6557,
                 "net": 6370
               },
@@ -16087,7 +16089,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -16315,7 +16317,7 @@
                 "gross": 142,
                 "net": 151
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 417,
                 "net": 443
               },
@@ -17085,7 +17087,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -17313,7 +17315,7 @@
                 "gross": 2537,
                 "net": 2465
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 5176,
                 "net": 5029
               },
@@ -18096,7 +18098,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -18324,7 +18326,7 @@
                 "gross": 1060,
                 "net": 971
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 3104,
                 "net": 2844
               },
@@ -19094,7 +19096,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -19322,7 +19324,7 @@
                 "gross": 75,
                 "net": 68
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 221,
                 "net": 198
               },
@@ -20092,7 +20094,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -20320,7 +20322,7 @@
                 "gross": 1201,
                 "net": 1100
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 2451,
                 "net": 2245
               },
@@ -21103,7 +21105,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -21331,7 +21333,7 @@
                 "gross": 5826,
                 "net": 5607
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 17066,
                 "net": 16424
               },
@@ -22101,7 +22103,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -22329,7 +22331,7 @@
                 "gross": 562,
                 "net": 660
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 1647,
                 "net": 1932
               },
@@ -23099,7 +23101,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -23327,7 +23329,7 @@
                 "gross": 11652,
                 "net": 11214
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 34132,
                 "net": 32848
               },
@@ -24097,7 +24099,7 @@
               "Australia": 19,
               "Austria": 19,
               "Azerbaijan": 19,
-              "Bahamas (The)": 19,
+              "Bahamas": 19,
               "Bahrain": 19,
               "Bangladesh": 19,
               "Barbados": 19,
@@ -24325,7 +24327,7 @@
                 "gross": 19809,
                 "net": 19064
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 40420,
                 "net": 38899
               },
@@ -25108,7 +25110,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -25336,7 +25338,7 @@
                 "gross": 7339,
                 "net": 7185
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 21496,
                 "net": 21045
               },
@@ -26106,7 +26108,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -26334,7 +26336,7 @@
                 "gross": 406,
                 "net": 428
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 1190,
                 "net": 1254
               },
@@ -27104,7 +27106,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -27332,7 +27334,7 @@
                 "gross": 2446,
                 "net": 2395
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 7165,
                 "net": 7015
               },
@@ -28102,7 +28104,7 @@
               "Australia": 19,
               "Austria": 19,
               "Azerbaijan": 19,
-              "Bahamas (The)": 19,
+              "Bahamas": 19,
               "Bahrain": 19,
               "Bangladesh": 19,
               "Barbados": 19,
@@ -28330,7 +28332,7 @@
                 "gross": 11090,
                 "net": 10857
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 22628,
                 "net": 22153
               },
@@ -29113,7 +29115,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -29341,7 +29343,7 @@
                 "gross": 1422,
                 "net": 1284
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 4166,
                 "net": 3760
               },
@@ -30111,7 +30113,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -30339,7 +30341,7 @@
                 "gross": 87,
                 "net": 82
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 254,
                 "net": 239
               },
@@ -31109,7 +31111,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -31337,7 +31339,7 @@
                 "gross": 1612,
                 "net": 1455
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 3289,
                 "net": 2969
               },
@@ -32120,7 +32122,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -32348,7 +32350,7 @@
                 "gross": 40677,
                 "net": 39414
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 119150,
                 "net": 115450
               },
@@ -33118,7 +33120,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -33346,7 +33348,7 @@
                 "gross": 1409,
                 "net": 1549
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 4128,
                 "net": 4537
               },
@@ -34116,7 +34118,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -34344,7 +34346,7 @@
                 "gross": 30734,
                 "net": 29780
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 62710,
                 "net": 60763
               },
@@ -35114,7 +35116,7 @@
               "Australia": 19,
               "Austria": 19,
               "Azerbaijan": 19,
-              "Bahamas (The)": 19,
+              "Bahamas": 19,
               "Bahrain": 19,
               "Bangladesh": 19,
               "Barbados": 19,
@@ -35342,7 +35344,7 @@
                 "gross": 15367,
                 "net": 14890
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 31355,
                 "net": 30381
               },
@@ -36125,7 +36127,7 @@
               "Australia": 4,
               "Austria": 4,
               "Azerbaijan": 4,
-              "Bahamas (The)": 4,
+              "Bahamas": 4,
               "Bahrain": 4,
               "Bangladesh": 4,
               "Barbados": 4,
@@ -36353,7 +36355,7 @@
                 "gross": 3838,
                 "net": 3751
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 11241,
                 "net": 10988
               },
@@ -37123,7 +37125,7 @@
               "Australia": 9,
               "Austria": 9,
               "Azerbaijan": 9,
-              "Bahamas (The)": 9,
+              "Bahamas": 9,
               "Bahrain": 9,
               "Bangladesh": 9,
               "Barbados": 9,
@@ -37351,7 +37353,7 @@
                 "gross": 1484,
                 "net": 1499
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 4348,
                 "net": 4392
               },
@@ -38121,7 +38123,7 @@
               "Australia": 14,
               "Austria": 14,
               "Azerbaijan": 14,
-              "Bahamas (The)": 14,
+              "Bahamas": 14,
               "Bahrain": 14,
               "Bangladesh": 14,
               "Barbados": 14,
@@ -38349,7 +38351,7 @@
                 "gross": 12585,
                 "net": 12301
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 36862,
                 "net": 36031
               },
@@ -39119,7 +39121,7 @@
               "Australia": 19,
               "Austria": 19,
               "Azerbaijan": 19,
-              "Bahamas (The)": 19,
+              "Bahamas": 19,
               "Bahrain": 19,
               "Bangladesh": 19,
               "Barbados": 19,
@@ -39347,7 +39349,7 @@
                 "gross": 18612,
                 "net": 18192
               },
-              "Bahamas (The)": {
+              "Bahamas": {
                 "gross": 37977,
                 "net": 37121
               },
@@ -47102,7 +47104,7 @@
       ]
     },
     {
-      "name": "Bahamas (The)",
+      "name": "Bahamas",
       "gross_assessment": 823885,
       "net_assessment": 797028,
       "tax_equalization_adjustment": -26857,

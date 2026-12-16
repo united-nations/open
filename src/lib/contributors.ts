@@ -5,6 +5,8 @@ export type ContributorStatus =
   | "member"
   | "observer"
   | "nonmember"
+  | "other"
+  | "balance"
   | "organization";
 
 export type ContributorRecordKind =
@@ -88,11 +90,13 @@ export function contributorCategoryViews(
     category,
     contributions,
     status:
-      category === "Government"
-        ? isGovernmentDonor(contributor.status)
-          ? contributor.status
-          : "nonmember"
-        : "organization",
+      contributor.status === "balance" || contributor.status === "other"
+        ? contributor.status
+        : category === "Government"
+          ? isGovernmentDonor(contributor.status)
+            ? contributor.status
+            : "nonmember"
+          : "organization",
   }));
 }
 
@@ -110,6 +114,8 @@ const contributorStatusVisuals: Record<
   member: { bgColor: "bg-un-blue", textColor: "text-white" },
   observer: { bgColor: "bg-[#4db8e8]", textColor: "text-white" },
   nonmember: { bgColor: "bg-[#99d6f2]", textColor: "text-gray-800" },
+  other: { bgColor: "bg-gray-400", textColor: "text-white" },
+  balance: { bgColor: "bg-gray-300", textColor: "text-gray-800" },
   organization: { bgColor: "bg-smoky", textColor: "text-white" },
 };
 
@@ -134,6 +140,18 @@ export const getStatusStyle = (status: string) => {
 export const isGovernmentDonor = (status: ContributorStatus): boolean => {
   return status === "member" || status === "observer" || status === "nonmember";
 };
+
+/**
+ * Treemap and download band. Calculated balances and non-State names keep
+ * their source category: "Government (not itemized)" stays in Government.
+ */
+export const isGovernmentBand = (contributor: {
+  status: ContributorStatus;
+  category?: string;
+}): boolean =>
+  isGovernmentDonor(contributor.status) ||
+  ((contributor.status === "balance" || contributor.status === "other") &&
+    contributor.category === "Government");
 
 export const getTotalContributions = (
   contributions: Record<string, Record<string, number>>,

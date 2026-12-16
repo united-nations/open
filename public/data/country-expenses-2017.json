@@ -7,7 +7,7 @@
     "long": 43.6793,
     "total": 1430151125.18,
     "entities": {
-      "UN Secretariat": 294204841.23,
+      "UN Secretariat incl. UN-Habitat": 294204841.23,
       "UNHCR": 270174881.7,
       "UNDP": 217876899.0,
       "UNICEF": 186627366.0,
@@ -21,7 +21,7 @@
       "FAO": 2853407.87
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNHCR": [
@@ -69,7 +69,7 @@
     "entities": {
       "WFP": 591631260.1,
       "UNICEF": 314636760.0,
-      "UN Secretariat": 176491095.38,
+      "UN Secretariat incl. UN-Habitat": 176491095.38,
       "UNDP": 114375512.0,
       "WHO": 94555588.0,
       "UNHCR": 64418728.4,
@@ -89,7 +89,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -136,7 +136,7 @@
     "total": 1400767418.65,
     "entities": {
       "UNDP": 526437535.0,
-      "UN Secretariat": 328170442.52,
+      "UN Secretariat incl. UN-Habitat": 328170442.52,
       "UNICEF": 187356751.0,
       "WFP": 103192533.6,
       "UNHCR": 70509022.75,
@@ -155,7 +155,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -211,7 +211,7 @@
       "UNICEF": 170505758.0,
       "UNHCR": 127332817.5,
       "UNDP": 103205627.0,
-      "UN Secretariat": 94679089.55,
+      "UN Secretariat incl. UN-Habitat": 94679089.55,
       "IOM": 70464738.0,
       "UNOPS": 67315308.0,
       "FAO": 56354175.66,
@@ -235,7 +235,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -279,7 +279,7 @@
       "UNHCR": 311912143.8,
       "WFP": 267714423.6,
       "UNRWA": 184207535.0,
-      "UN Secretariat": 93348516.71,
+      "UN Secretariat incl. UN-Habitat": 93348516.71,
       "UNDP": 70286121.0,
       "IOM": 24386280.0,
       "ILO": 7605199.0,
@@ -304,7 +304,7 @@
       "UNRWA": [
         "UNRWA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -348,7 +348,7 @@
     "total": 1262708145.79,
     "entities": {
       "WFP": 334336693.7,
-      "UN Secretariat": 262609564.87,
+      "UN Secretariat incl. UN-Habitat": 262609564.87,
       "UNICEF": 188696179.0,
       "FAO": 159242024.9,
       "UNHCR": 74515978.29,
@@ -369,7 +369,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -421,7 +421,7 @@
   },
   {
     "iso3": "SYR",
-    "name": "Syria",
+    "name": "Syrian Arab Republic",
     "region": "Asia",
     "lat": 34.8021,
     "long": 38.9968,
@@ -431,7 +431,7 @@
       "UNRWA": 206942627.0,
       "UNHCR": 203387502.86,
       "UNICEF": 172568596.0,
-      "UN Secretariat": 84803191.49,
+      "UN Secretariat incl. UN-Habitat": 84803191.49,
       "UNDP": 56817232.0,
       "WHO": 36165151.0,
       "UNFPA": 19662883.87,
@@ -454,7 +454,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -492,7 +492,7 @@
     "total": 1045055150.9,
     "entities": {
       "WFP": 322403830.3,
-      "UN Secretariat": 241024092.79,
+      "UN Secretariat incl. UN-Habitat": 241024092.79,
       "UNICEF": 208951889.0,
       "UNHCR": 138943278.48,
       "UNDP": 27475003.0,
@@ -514,7 +514,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -575,13 +575,13 @@
     "long": 8.2275,
     "total": 1036325645.09,
     "entities": {
-      "UN Secretariat": 806474881.39,
+      "UN Secretariat incl. UN-Habitat": 806474881.39,
       "ITU": 187753076.7,
       "UNOPS": 40111325.0,
       "UNRISD": 1986362.0
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ITU": [
@@ -611,7 +611,7 @@
       "UNDP": 22842228.0,
       "UNFPA": 15519126.85,
       "ILO": 14029102.0,
-      "UN Secretariat": 12638698.85,
+      "UN Secretariat incl. UN-Habitat": 12638698.85,
       "UN Women": 4871821.54,
       "UNOPS": 3321555.0,
       "WHO": 3051924.0,
@@ -645,7 +645,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UN Women": [
@@ -673,7 +673,7 @@
   },
   {
     "iso3": "PSE",
-    "name": "Palestine",
+    "name": "State of Palestine",
     "region": "Asia",
     "lat": 31.9522,
     "long": 35.2332,
@@ -682,7 +682,7 @@
       "UNRWA": 700462745.0,
       "UNDP": 111945703.0,
       "WFP": 52226903.22,
-      "UN Secretariat": 30318600.37,
+      "UN Secretariat incl. UN-Habitat": 30318600.37,
       "UNICEF": 27124071.0,
       "UNOPS": 7892481.0,
       "WHO": 6952091.0,
@@ -702,7 +702,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -743,7 +743,7 @@
       "UNICEF": 153061948.0,
       "UNHCR": 147742363.8,
       "IOM": 71927440.0,
-      "UN Secretariat": 69007026.49,
+      "UN Secretariat incl. UN-Habitat": 69007026.49,
       "UNDP": 41546591.0,
       "WHO": 29933726.0,
       "UNFPA": 22625099.93,
@@ -767,7 +767,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -810,7 +810,7 @@
       "UNICEF": 288890205.0,
       "WFP": 278816329.0,
       "WHO": 136881383.0,
-      "UN Secretariat": 55073477.9,
+      "UN Secretariat incl. UN-Habitat": 55073477.9,
       "UNDP": 31124368.0,
       "UNHCR": 30779814.76,
       "IOM": 26571583.0,
@@ -832,7 +832,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -869,7 +869,7 @@
   },
   {
     "iso3": "COD",
-    "name": "DR Congo",
+    "name": "Democratic Republic of the Congo",
     "region": "Africa",
     "lat": -4.0383,
     "long": 21.7587,
@@ -877,7 +877,7 @@
     "entities": {
       "UNICEF": 208317210.0,
       "WFP": 123495752.0,
-      "UN Secretariat": 97456980.75,
+      "UN Secretariat incl. UN-Habitat": 97456980.75,
       "UNDP": 90136669.0,
       "UNHCR": 78591440.22,
       "WHO": 41142637.0,
@@ -900,7 +900,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -958,7 +958,7 @@
       "WFP": 175882068.5,
       "UNDP": 151811379.0,
       "UNICEF": 92439680.0,
-      "UN Secretariat": 83888151.78,
+      "UN Secretariat incl. UN-Habitat": 83888151.78,
       "UNHCR": 78114593.28,
       "UNOPS": 25272621.0,
       "WHO": 25042114.0,
@@ -982,7 +982,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNHCR": [
@@ -1032,7 +1032,7 @@
     "total": 643878111.66,
     "entities": {
       "WFP": 169538166.6,
-      "UN Secretariat": 145609516.93,
+      "UN Secretariat incl. UN-Habitat": 145609516.93,
       "UNHCR": 128703535.37,
       "UNICEF": 72032984.0,
       "IOM": 35396784.0,
@@ -1053,7 +1053,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNHCR": [
@@ -1117,7 +1117,7 @@
       "UNDP": 52560207.0,
       "UNHCR": 49098205.88,
       "IOM": 32511341.0,
-      "UN Secretariat": 24655039.84,
+      "UN Secretariat incl. UN-Habitat": 24655039.84,
       "FAO": 20504007.62,
       "UNFPA": 6909000.8,
       "UNIDO": 3338873.27,
@@ -1145,7 +1145,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -1182,7 +1182,7 @@
       "UNHCR": 196033417.9,
       "WFP": 157379129.1,
       "UNICEF": 67482150.0,
-      "UN Secretariat": 19299213.79,
+      "UN Secretariat incl. UN-Habitat": 19299213.79,
       "UNDP": 16653465.0,
       "UNFPA": 13893072.84,
       "WHO": 11190642.0,
@@ -1208,7 +1208,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -1272,7 +1272,7 @@
       "WHO": 4900913.0,
       "UN Women": 2783114.9,
       "IOM": 2524500.0,
-      "UN Secretariat": 1919358.32,
+      "UN Secretariat incl. UN-Habitat": 1919358.32,
       "UNAIDS": 1224308.0,
       "ILO": 359669.0,
       "UNIDO": 315260.09,
@@ -1307,7 +1307,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -1339,7 +1339,7 @@
       "UNICEF": 79870567.0,
       "UNHCR": 74333601.89,
       "UNDP": 47834638.0,
-      "UN Secretariat": 21059865.45,
+      "UN Secretariat incl. UN-Habitat": 21059865.45,
       "WHO": 17129267.0,
       "UNFPA": 6960682.1,
       "FAO": 5254800.24,
@@ -1362,7 +1362,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -1401,7 +1401,7 @@
     "entities": {
       "WFP": 66841302.58,
       "UNICEF": 58499467.0,
-      "UN Secretariat": 51921563.92,
+      "UN Secretariat incl. UN-Habitat": 51921563.92,
       "UNDP": 38917635.0,
       "UNHCR": 31557820.2,
       "UNOPS": 20058372.0,
@@ -1422,7 +1422,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -1475,7 +1475,7 @@
       "WFP": 60903841.51,
       "UNOPS": 54362419.0,
       "UNDP": 49527020.0,
-      "UN Secretariat": 23340382.79,
+      "UN Secretariat incl. UN-Habitat": 23340382.79,
       "UNHCR": 13060643.33,
       "WHO": 10498979.0,
       "FAO": 7030303.58,
@@ -1502,7 +1502,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNHCR": [
@@ -1556,7 +1556,7 @@
       "WHO": 1617744.0,
       "ILO": 1113682.0,
       "ICAO": 200526.92,
-      "UN Secretariat": 88200.0,
+      "UN Secretariat incl. UN-Habitat": 88200.0,
       "WMO": 30158.49,
       "UN Tourism": 7765.83
     },
@@ -1576,7 +1576,7 @@
       "ICAO": [
         "ICAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -1600,7 +1600,7 @@
       "UNHCR": 33524917.47,
       "IOM": 23077855.0,
       "UNDP": 19772931.0,
-      "UN Secretariat": 13468537.02,
+      "UN Secretariat incl. UN-Habitat": 13468537.02,
       "UNFPA": 13051396.4,
       "WHO": 12050313.0,
       "FAO": 5633522.22,
@@ -1628,7 +1628,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNFPA": [
@@ -1676,7 +1676,7 @@
       "UNDP": 38554181.0,
       "UNHCR": 33944219.76,
       "IOM": 29263387.0,
-      "UN Secretariat": 25805692.18,
+      "UN Secretariat incl. UN-Habitat": 25805692.18,
       "WHO": 21313117.0,
       "ILO": 17642335.0,
       "UNFPA": 14688625.15,
@@ -1707,7 +1707,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -1760,7 +1760,7 @@
     "total": 305073893.72,
     "entities": {
       "UNDP": 97997003.0,
-      "UN Secretariat": 73516000.9,
+      "UN Secretariat incl. UN-Habitat": 73516000.9,
       "IOM": 51420800.0,
       "WFP": 16775545.68,
       "UNHCR": 15873431.95,
@@ -1780,7 +1780,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -1843,7 +1843,7 @@
       "UNHCR": 4360400.62,
       "FAO": 2946269.05,
       "UNIDO": 1878435.67,
-      "UN Secretariat": 825956.43,
+      "UN Secretariat incl. UN-Habitat": 825956.43,
       "UNAIDS": 625585.0,
       "UNFPA": 113814.8,
       "WMO": 100019.43,
@@ -1874,7 +1874,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -1909,7 +1909,7 @@
       "UN Women": 2684202.2,
       "UNAIDS": 1146302.0,
       "IOM": 935741.0,
-      "UN Secretariat": 614495.88,
+      "UN Secretariat incl. UN-Habitat": 614495.88,
       "UNIDO": 478421.77,
       "UNCDF": 64208.0
     },
@@ -1944,7 +1944,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -1976,7 +1976,7 @@
       "ILO": 1125140.0,
       "IOM": 448782.0,
       "ICAO": 389636.04,
-      "UN Secretariat": 334043.74,
+      "UN Secretariat incl. UN-Habitat": 334043.74,
       "WMO": 23079.75,
       "UNOPS": 885.0
     },
@@ -2020,7 +2020,7 @@
       "ICAO": [
         "ICAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -2041,7 +2041,7 @@
     "entities": {
       "UNICEF": 55391706.0,
       "WFP": 41330858.19,
-      "UN Secretariat": 33270949.29,
+      "UN Secretariat incl. UN-Habitat": 33270949.29,
       "UNDP": 28448408.0,
       "WHO": 23427567.0,
       "UNOPS": 23229977.0,
@@ -2062,7 +2062,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -2105,7 +2105,7 @@
   },
   {
     "iso3": "TZA",
-    "name": "Tanzania",
+    "name": "United Republic of Tanzania",
     "region": "Africa",
     "lat": -6.369,
     "long": 34.8888,
@@ -2125,7 +2125,7 @@
       "UNAIDS": 1652994.0,
       "ILO": 1462843.0,
       "UNCDF": 992651.0,
-      "UN Secretariat": 368300.48,
+      "UN Secretariat incl. UN-Habitat": 368300.48,
       "WMO": 21620.65,
       "ICAO": -181.69
     },
@@ -2172,7 +2172,7 @@
       "UNCDF": [
         "UNCDF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -2197,7 +2197,7 @@
       "UNHCR": 21955450.3,
       "WFP": 8300849.85,
       "WHO": 7644920.0,
-      "UN Secretariat": 7361911.58,
+      "UN Secretariat incl. UN-Habitat": 7361911.58,
       "UNFPA": 3678402.72,
       "UNIDO": 3626367.14,
       "UNOPS": 1553191.0,
@@ -2225,7 +2225,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNFPA": [
@@ -2267,7 +2267,7 @@
       "UN Women": 7145287.82,
       "UNIDO": 6680454.44,
       "ILO": 4291215.0,
-      "UN Secretariat": 4146270.37,
+      "UN Secretariat incl. UN-Habitat": 4146270.37,
       "UNFPA": 3794163.19,
       "WHO": 3195355.0,
       "FAO": 2337200.6,
@@ -2299,7 +2299,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNFPA": [
@@ -2330,7 +2330,7 @@
       "WFP": 62958243.13,
       "UNHCR": 48035216.94,
       "UNICEF": 38661695.0,
-      "UN Secretariat": 13675514.86,
+      "UN Secretariat incl. UN-Habitat": 13675514.86,
       "WHO": 12880730.0,
       "UNDP": 9739470.0,
       "UNFPA": 6561151.33,
@@ -2354,7 +2354,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -2410,7 +2410,7 @@
       "UNOPS": 12209494.0,
       "FAO": 10518309.89,
       "UNFPA": 5489398.36,
-      "UN Secretariat": 5213936.25,
+      "UN Secretariat incl. UN-Habitat": 5213936.25,
       "ILO": 4659119.0,
       "UN Women": 2151302.41,
       "UNAIDS": 1113154.0,
@@ -2439,7 +2439,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ILO": [
@@ -2475,7 +2475,7 @@
       "WHO": 8146942.0,
       "UNHCR": 6797798.89,
       "UNFPA": 6738044.74,
-      "UN Secretariat": 5403748.58,
+      "UN Secretariat incl. UN-Habitat": 5403748.58,
       "FAO": 4783945.29,
       "UN Women": 3824379.32,
       "ILO": 2990031.0,
@@ -2511,7 +2511,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -2557,7 +2557,7 @@
       "UNDP": 11489597.0,
       "WHO": 6684417.0,
       "FAO": 5167983.39,
-      "UN Secretariat": 3842953.83,
+      "UN Secretariat incl. UN-Habitat": 3842953.83,
       "UNHCR": 3312704.81,
       "IOM": 2751094.0,
       "ILO": 2705034.0,
@@ -2587,7 +2587,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNHCR": [
@@ -2639,7 +2639,7 @@
       "UNAIDS": 708593.0,
       "UNIDO": 492351.08,
       "UNCDF": 311130.0,
-      "UN Secretariat": 191940.94
+      "UN Secretariat incl. UN-Habitat": 191940.94
     },
     "sourceCodes": {
       "UNICEF": [
@@ -2678,7 +2678,7 @@
       "UNCDF": [
         "UNCDF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -2691,7 +2691,7 @@
     "long": 100.9925,
     "total": 181988565.93,
     "entities": {
-      "UN Secretariat": 89797722.14,
+      "UN Secretariat incl. UN-Habitat": 89797722.14,
       "IOM": 27130986.0,
       "UNHCR": 16495475.31,
       "WFP": 14912426.91,
@@ -2710,7 +2710,7 @@
       "ICAO": 25595.78
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -2771,7 +2771,7 @@
     "long": -9.4295,
     "total": 179992957.07,
     "entities": {
-      "UN Secretariat": 49043619.85,
+      "UN Secretariat incl. UN-Habitat": 49043619.85,
       "UNICEF": 38276903.0,
       "UNDP": 31318668.0,
       "WHO": 15314555.0,
@@ -2789,7 +2789,7 @@
       "ICAO": 25.81
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -2852,7 +2852,7 @@
       "UNHCR": 19439692.33,
       "UNICEF": 15670659.0,
       "IOM": 9150202.0,
-      "UN Secretariat": 5425041.24,
+      "UN Secretariat incl. UN-Habitat": 5425041.24,
       "UNFPA": 4450428.02,
       "FAO": 3664359.11,
       "WHO": 2793597.0,
@@ -2880,7 +2880,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNFPA": [
@@ -2927,7 +2927,7 @@
       "WFP": 34273280.76,
       "UNHCR": 19081254.18,
       "UNDP": 17706576.0,
-      "UN Secretariat": 13934778.88,
+      "UN Secretariat incl. UN-Habitat": 13934778.88,
       "IOM": 7654021.0,
       "FAO": 7075662.17,
       "UNFPA": 6459161.19,
@@ -2953,7 +2953,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -3012,7 +3012,7 @@
       "UN Women": 1127457.27,
       "ILO": 947234.0,
       "UN Tourism": 575438.11,
-      "UN Secretariat": 400779.89,
+      "UN Secretariat incl. UN-Habitat": 400779.89,
       "WMO": 211570.55,
       "ITU": 64549.08
     },
@@ -3056,7 +3056,7 @@
       "UN Tourism": [
         "UNWTO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -3089,7 +3089,7 @@
       "ICAO": 784319.27,
       "WMO": 570414.11,
       "UN Women": 548901.89,
-      "UN Secretariat": 510002.55,
+      "UN Secretariat incl. UN-Habitat": 510002.55,
       "UNOPS": 491342.0
     },
     "sourceCodes": {
@@ -3135,7 +3135,7 @@
       "UN Women": [
         "UNWOMEN"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNOPS": [
@@ -3154,7 +3154,7 @@
       "UNICEF": 47025351.0,
       "WFP": 39512045.92,
       "UNDP": 12973737.0,
-      "UN Secretariat": 12520912.09,
+      "UN Secretariat incl. UN-Habitat": 12520912.09,
       "WHO": 8760843.0,
       "UNFPA": 6499438.05,
       "FAO": 4729700.87,
@@ -3175,7 +3175,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -3225,7 +3225,7 @@
       "FAO": 2226317.5,
       "ITU": 1684672.8,
       "UNIDO": 1453315.29,
-      "UN Secretariat": 636409.4,
+      "UN Secretariat incl. UN-Habitat": 636409.4,
       "UNAIDS": 629602.0,
       "ILO": 178684.0,
       "UNCDF": 10982.0,
@@ -3262,7 +3262,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -3299,7 +3299,7 @@
       "UNAIDS": 1786895.0,
       "UNIDO": 1179409.84,
       "UNCDF": 1038292.0,
-      "UN Secretariat": 968072.03,
+      "UN Secretariat incl. UN-Habitat": 968072.03,
       "ITU": 101686.09,
       "UNOPS": 64190.0,
       "UN Tourism": 13679.81
@@ -3341,7 +3341,7 @@
       "UNCDF": [
         "UNCDF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ITU": [
@@ -3368,7 +3368,7 @@
       "IOM": 14485315.0,
       "ICAO": 9719141.01,
       "UNICEF": 8701631.0,
-      "UN Secretariat": 5780837.63,
+      "UN Secretariat incl. UN-Habitat": 5780837.63,
       "WFP": 3290699.87,
       "UNIDO": 2229468.68,
       "UNFPA": 2197760.37,
@@ -3394,7 +3394,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WFP": [
@@ -3434,7 +3434,7 @@
       "IOM": 29798304.0,
       "UNHCR": 27426575.32,
       "UNDP": 24988094.0,
-      "UN Secretariat": 12378453.3,
+      "UN Secretariat incl. UN-Habitat": 12378453.3,
       "UNICEF": 10943035.0,
       "WHO": 6878723.0,
       "WFP": 6712505.52,
@@ -3454,7 +3454,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -3496,7 +3496,7 @@
       "UNICEF": 20611411.0,
       "WFP": 12183028.49,
       "WHO": 6478717.0,
-      "UN Secretariat": 6016633.97,
+      "UN Secretariat incl. UN-Habitat": 6016633.97,
       "UNFPA": 4499773.49,
       "FAO": 2821888.75,
       "UNHCR": 2734450.22,
@@ -3524,7 +3524,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNFPA": [
@@ -3567,7 +3567,7 @@
     "long": -71.543,
     "total": 121228913.03,
     "entities": {
-      "UN Secretariat": 84580129.78,
+      "UN Secretariat incl. UN-Habitat": 84580129.78,
       "UNDP": 25458135.0,
       "IOM": 5259873.0,
       "UNICEF": 2574648.0,
@@ -3580,7 +3580,7 @@
       "UNAIDS": 1482.0
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -3623,14 +3623,14 @@
     "long": 14.5501,
     "total": 116981522.14,
     "entities": {
-      "UN Secretariat": 106665429.91,
+      "UN Secretariat incl. UN-Habitat": 106665429.91,
       "IOM": 8484836.0,
       "UNOPS": 1005614.0,
       "UNIDO": 795385.58,
       "WMO": 30256.65
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -3660,7 +3660,7 @@
       "WFP": 13084972.32,
       "UNOPS": 11735351.0,
       "UNICEF": 8655229.0,
-      "UN Secretariat": 4101693.79,
+      "UN Secretariat incl. UN-Habitat": 4101693.79,
       "FAO": 3853511.95,
       "UN Women": 2102417.36,
       "IOM": 1273108.0,
@@ -3685,7 +3685,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -3723,7 +3723,7 @@
       "UNDP": 24863854.0,
       "WHO": 15389439.0,
       "UNHCR": 12974893.41,
-      "UN Secretariat": 12385016.31,
+      "UN Secretariat incl. UN-Habitat": 12385016.31,
       "FAO": 4966676.35,
       "WFP": 4619465.42,
       "UNFPA": 4300398.11,
@@ -3746,7 +3746,7 @@
       "UNHCR": [
         "UNHCR"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -3797,7 +3797,7 @@
       "FAO": 1150857.63,
       "UNAIDS": 984392.0,
       "ILO": 963762.0,
-      "UN Secretariat": 142026.43,
+      "UN Secretariat incl. UN-Habitat": 142026.43,
       "WMO": 33038.85
     },
     "sourceCodes": {
@@ -3843,7 +3843,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -3861,7 +3861,7 @@
     "entities": {
       "UNICEF": 23392310.0,
       "UNDP": 21938993.0,
-      "UN Secretariat": 20722715.81,
+      "UN Secretariat incl. UN-Habitat": 20722715.81,
       "WFP": 12421518.4,
       "WHO": 8834646.0,
       "ILO": 4199059.0,
@@ -3882,7 +3882,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WFP": [
@@ -3938,7 +3938,7 @@
       "UNFPA": 6554561.97,
       "IOM": 5267938.0,
       "UNOPS": 3368084.0,
-      "UN Secretariat": 2425285.04,
+      "UN Secretariat incl. UN-Habitat": 2425285.04,
       "UNHCR": 2203946.45,
       "FAO": 1181212.18,
       "UNIDO": 996067.64,
@@ -3967,7 +3967,7 @@
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNHCR": [
@@ -4004,7 +4004,7 @@
       "UNOPS": 2266834.0,
       "UN Women": 2254752.42,
       "ILO": 1937590.0,
-      "UN Secretariat": 1002203.66,
+      "UN Secretariat incl. UN-Habitat": 1002203.66,
       "UNIDO": 944559.41,
       "UNAIDS": 842089.0,
       "IOM": 475453.0,
@@ -4039,7 +4039,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -4071,7 +4071,7 @@
       "UNHCR": 1721302.17,
       "UNU": 1585080.0,
       "IOM": 1125135.0,
-      "UN Secretariat": 145773.37,
+      "UN Secretariat incl. UN-Habitat": 145773.37,
       "WMO": 19117.59
     },
     "sourceCodes": {
@@ -4087,7 +4087,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -4109,7 +4109,7 @@
       "UNHCR": 12613153.01,
       "UNOPS": 7476762.0,
       "IOM": 4590709.0,
-      "UN Secretariat": 3729814.54,
+      "UN Secretariat incl. UN-Habitat": 3729814.54,
       "UNICEF": 2190261.0,
       "UNFPA": 563802.6,
       "FAO": 229776.5,
@@ -4135,7 +4135,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -4171,7 +4171,7 @@
       "WHO": 3879813.0,
       "FAO": 2812926.41,
       "IOM": 1416514.0,
-      "UN Secretariat": 838747.8,
+      "UN Secretariat incl. UN-Habitat": 838747.8,
       "UNAIDS": 458313.0,
       "UNOPS": 281654.0,
       "UNIDO": 217302.46,
@@ -4204,7 +4204,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -4248,7 +4248,7 @@
       "ILO": 734258.0,
       "UNAIDS": 712826.0,
       "FAO": 568290.14,
-      "UN Secretariat": 114189.47,
+      "UN Secretariat incl. UN-Habitat": 114189.47,
       "UNCDF": 78335.0,
       "UN Women": 25738.36
     },
@@ -4292,7 +4292,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNCDF": [
@@ -4322,7 +4322,7 @@
       "UN Women": 689901.45,
       "UNIDO": 260062.93,
       "FAO": 225841.21,
-      "UN Secretariat": 224506.87,
+      "UN Secretariat incl. UN-Habitat": 224506.87,
       "IOM": 188825.0,
       "UNAIDS": 166495.0,
       "UN Tourism": 11192.35
@@ -4361,7 +4361,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -4393,7 +4393,7 @@
       "ILO": 3583112.0,
       "UNAIDS": 2258364.0,
       "UNFPA": 2257682.55,
-      "UN Secretariat": 1899387.27,
+      "UN Secretariat incl. UN-Habitat": 1899387.27,
       "FAO": 915113.22,
       "UNCDF": 164509.0,
       "WMO": 60991.82
@@ -4429,7 +4429,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -4445,7 +4445,7 @@
   },
   {
     "iso3": "PRK",
-    "name": "North Korea",
+    "name": "Democratic People's Republic of Korea",
     "region": "Asia",
     "lat": 40.3399,
     "long": 127.5101,
@@ -4453,7 +4453,7 @@
     "entities": {
       "UNICEF": 30796464.0,
       "WFP": 19422117.74,
-      "UN Secretariat": 12540627.97,
+      "UN Secretariat incl. UN-Habitat": 12540627.97,
       "WHO": 10167562.0,
       "UNDP": 5275422.0,
       "UNFPA": 2521284.7,
@@ -4467,7 +4467,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -4489,7 +4489,7 @@
   },
   {
     "iso3": "USA",
-    "name": "United States",
+    "name": "United States of America",
     "region": "Americas",
     "lat": 37.0902,
     "long": -95.7129,
@@ -4544,7 +4544,7 @@
     "total": 77457237.49,
     "entities": {
       "UNDP": 15816507.0,
-      "UN Secretariat": 13873845.52,
+      "UN Secretariat incl. UN-Habitat": 13873845.52,
       "UNICEF": 11535804.0,
       "WFP": 11050122.96,
       "IOM": 7049490.0,
@@ -4562,7 +4562,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -4620,7 +4620,7 @@
       "UNFPA": 991472.38,
       "ILO": 352823.0,
       "UNIDO": 292763.75,
-      "UN Secretariat": 283234.75,
+      "UN Secretariat incl. UN-Habitat": 283234.75,
       "FAO": 73354.09
     },
     "sourceCodes": {
@@ -4651,7 +4651,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -4661,7 +4661,7 @@
   },
   {
     "iso3": "VNM",
-    "name": "Vietnam",
+    "name": "Viet Nam",
     "region": "Asia",
     "lat": 14.0583,
     "long": 108.2772,
@@ -4673,7 +4673,7 @@
       "FAO": 8365123.89,
       "ILO": 7047180.0,
       "IOM": 6638266.0,
-      "UN Secretariat": 4460211.27,
+      "UN Secretariat incl. UN-Habitat": 4460211.27,
       "UNIDO": 4003397.54,
       "UNFPA": 2633194.11,
       "UN Women": 1871800.09,
@@ -4700,7 +4700,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -4740,7 +4740,7 @@
       "UNFPA": 2878814.19,
       "FAO": 2144753.96,
       "ILO": 1729810.0,
-      "UN Secretariat": 1135986.73,
+      "UN Secretariat incl. UN-Habitat": 1135986.73,
       "UNIDO": 197480.7,
       "UNAIDS": 136011.0,
       "UNOPS": 16320.0,
@@ -4775,7 +4775,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -4804,7 +4804,7 @@
     "total": 71643137.2,
     "entities": {
       "UNDP": 21019004.0,
-      "UN Secretariat": 18531534.3,
+      "UN Secretariat incl. UN-Habitat": 18531534.3,
       "UNICEF": 17024708.0,
       "WFP": 7280239.62,
       "UNFPA": 2281225.65,
@@ -4821,7 +4821,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -4872,7 +4872,7 @@
       "UNHCR": 9682943.73,
       "FAO": 8174916.26,
       "UNIDO": 6310721.79,
-      "UN Secretariat": 3606433.75,
+      "UN Secretariat incl. UN-Habitat": 3606433.75,
       "UN Women": 2774239.82,
       "IOM": 2620224.0,
       "UNFPA": 2068531.93,
@@ -4897,7 +4897,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UN Women": [
@@ -4937,7 +4937,7 @@
       "UNFPA": 3633885.1,
       "IOM": 3598071.0,
       "UNOPS": 3000453.0,
-      "UN Secretariat": 2145561.94,
+      "UN Secretariat incl. UN-Habitat": 2145561.94,
       "FAO": 1060958.7,
       "UN Women": 677207.75,
       "UNAIDS": 245943.0,
@@ -4962,7 +4962,7 @@
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -4981,7 +4981,7 @@
   },
   {
     "iso3": "IRN",
-    "name": "Iran",
+    "name": "Iran (Islamic Republic of)",
     "region": "Asia",
     "lat": 32.4279,
     "long": 53.688,
@@ -4995,7 +4995,7 @@
       "UNIDO": 2371078.04,
       "UNFPA": 1932143.73,
       "IOM": 1805831.0,
-      "UN Secretariat": 1359050.52,
+      "UN Secretariat incl. UN-Habitat": 1359050.52,
       "FAO": 1234668.49,
       "UNAIDS": 365572.0,
       "ILO": 145874.0,
@@ -5026,7 +5026,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -5058,7 +5058,7 @@
       "UNICEF": 3467409.0,
       "FAO": 2059619.8,
       "UNFPA": 1925292.13,
-      "UN Secretariat": 1091112.21,
+      "UN Secretariat incl. UN-Habitat": 1091112.21,
       "UN Women": 1001961.46,
       "UNAIDS": 120942.0,
       "UNIDO": 38262.85,
@@ -5088,7 +5088,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UN Women": [
@@ -5130,7 +5130,7 @@
       "FAO": 914294.29,
       "UN Women": 342296.33,
       "UNAIDS": 76366.0,
-      "UN Secretariat": -64547.75
+      "UN Secretariat incl. UN-Habitat": -64547.75
     },
     "sourceCodes": {
       "UNDP": [
@@ -5166,7 +5166,7 @@
       "UNAIDS": [
         "UNAIDS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -5189,7 +5189,7 @@
       "UNIDO": 1034979.06,
       "UNFPA": 1026786.96,
       "UNHCR": 926907.54,
-      "UN Secretariat": 93865.66,
+      "UN Secretariat incl. UN-Habitat": 93865.66,
       "UNAIDS": 88840.0
     },
     "sourceCodes": {
@@ -5223,7 +5223,7 @@
       "UNHCR": [
         "UNHCR"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -5248,7 +5248,7 @@
       "UNAIDS": 800292.0,
       "FAO": 699240.85,
       "WFP": 268198.52,
-      "UN Secretariat": 254055.14,
+      "UN Secretariat incl. UN-Habitat": 254055.14,
       "ILO": 79150.0,
       "UNIDO": 34342.43,
       "UN Tourism": 5633.21,
@@ -5282,7 +5282,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ILO": [
@@ -5307,11 +5307,11 @@
     "long": 34.8516,
     "total": 57434041.55,
     "entities": {
-      "UN Secretariat": 54502703.8,
+      "UN Secretariat incl. UN-Habitat": 54502703.8,
       "UNHCR": 2931337.75
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNHCR": [
@@ -5321,7 +5321,7 @@
   },
   {
     "iso3": "LAO",
-    "name": "Laos",
+    "name": "Lao People's Democratic Republic",
     "region": "Asia",
     "lat": 19.8563,
     "long": 102.4955,
@@ -5333,7 +5333,7 @@
       "WHO": 8411895.0,
       "UNFPA": 2774329.1,
       "FAO": 2291236.8,
-      "UN Secretariat": 1006641.98,
+      "UN Secretariat incl. UN-Habitat": 1006641.98,
       "UNCDF": 765905.0,
       "UNIDO": 748552.21,
       "IOM": 559534.0,
@@ -5361,7 +5361,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNCDF": [
@@ -5399,7 +5399,7 @@
       "UNICEF": 14253987.0,
       "UNFPA": 2944322.78,
       "WHO": 2445563.0,
-      "UN Secretariat": 1058109.84,
+      "UN Secretariat incl. UN-Habitat": 1058109.84,
       "FAO": 939257.4,
       "UNAIDS": 441353.0,
       "WFP": 422785.58,
@@ -5421,7 +5421,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -5464,7 +5464,7 @@
       "UN Women": 1846886.53,
       "UNFPA": 1239459.94,
       "UNIDO": 377912.77,
-      "UN Secretariat": 293013.09,
+      "UN Secretariat incl. UN-Habitat": 293013.09,
       "UNOPS": 242335.0,
       "WMO": 112642.13,
       "ICAO": 76627.48,
@@ -5499,7 +5499,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNOPS": [
@@ -5532,7 +5532,7 @@
       "UN Women": 6211969.03,
       "UNCDF": 2243257.0,
       "WHO": 2003854.0,
-      "UN Secretariat": 684940.7,
+      "UN Secretariat incl. UN-Habitat": 684940.7,
       "WFP": 590671.61,
       "FAO": 317256.14,
       "ILO": 283340.0,
@@ -5557,7 +5557,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WFP": [
@@ -5593,7 +5593,7 @@
     "entities": {
       "UNDP": 27954133.0,
       "WFP": 8370548.07,
-      "UN Secretariat": 8346043.01,
+      "UN Secretariat incl. UN-Habitat": 8346043.01,
       "UNICEF": 5227549.0,
       "FAO": 2109050.38,
       "UNIDO": 1318688.84,
@@ -5607,7 +5607,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -5643,7 +5643,7 @@
       "UNFPA": 1021717.93,
       "UN Women": 913346.62,
       "ICAO": 641360.04,
-      "UN Secretariat": 337149.68,
+      "UN Secretariat incl. UN-Habitat": 337149.68,
       "ILO": 328011.0,
       "WFP": 307573.76,
       "UNIDO": 276482.45,
@@ -5676,7 +5676,7 @@
       "ICAO": [
         "ICAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ILO": [
@@ -5715,7 +5715,7 @@
       "FAO": 1154506.98,
       "UNCDF": 996520.0,
       "UNAIDS": 471251.0,
-      "UN Secretariat": 441982.71,
+      "UN Secretariat incl. UN-Habitat": 441982.71,
       "UNIDO": 268320.57,
       "IOM": 119977.0
     },
@@ -5744,7 +5744,7 @@
       "UNAIDS": [
         "UNAIDS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -5773,7 +5773,7 @@
       "UNFPA": 1041964.18,
       "UNAIDS": 493134.0,
       "ITU": 83898.77,
-      "UN Secretariat": 48025.45,
+      "UN Secretariat incl. UN-Habitat": 48025.45,
       "UNIDO": 12738.83,
       "UPU": 10803.68,
       "UNOPS": 2484.0
@@ -5809,7 +5809,7 @@
       "ITU": [
         "ITU"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -5841,7 +5841,7 @@
       "WHO": 897819.0,
       "ILO": 690601.0,
       "UNIDO": 432123.24,
-      "UN Secretariat": 284555.72,
+      "UN Secretariat incl. UN-Habitat": 284555.72,
       "ICC": 94023.89,
       "UN Tourism": 11947.43
     },
@@ -5876,7 +5876,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ICC": [
@@ -5898,7 +5898,7 @@
       "UNDP": 27846732.0,
       "UNHCR": 4496199.11,
       "ICAO": 4253695.52,
-      "UN Secretariat": 3232448.66,
+      "UN Secretariat incl. UN-Habitat": 3232448.66,
       "FAO": 2906177.51,
       "UNICEF": 2828095.0,
       "WHO": 971806.0,
@@ -5919,7 +5919,7 @@
       "ICAO": [
         "ICAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -5966,7 +5966,7 @@
       "UNFPA": 1403394.65,
       "FAO": 858424.43,
       "ILO": 287377.0,
-      "UN Secretariat": 232312.22,
+      "UN Secretariat incl. UN-Habitat": 232312.22,
       "UN Women": 196917.08,
       "UNIDO": 176290.45
     },
@@ -5992,7 +5992,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UN Women": [
@@ -6025,7 +6025,7 @@
       "UNAIDS": 580552.0,
       "WFP": 75190.83,
       "UNOPS": -67170.0,
-      "UN Secretariat": -69593.49
+      "UN Secretariat incl. UN-Habitat": -69593.49
     },
     "sourceCodes": {
       "UNDP": [
@@ -6070,7 +6070,7 @@
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -6083,13 +6083,13 @@
     "long": 5.2913,
     "total": 46043990.45,
     "entities": {
-      "UN Secretariat": 27576290.45,
+      "UN Secretariat incl. UN-Habitat": 27576290.45,
       "IOM": 13800909.0,
       "UNU": 4571285.0,
       "UNOPS": 95506.0
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -6114,7 +6114,7 @@
       "IOM": 35575764.0,
       "UNU": 7767441.0,
       "UNSSC": 1467965.32,
-      "UN Secretariat": 356741.59,
+      "UN Secretariat incl. UN-Habitat": 356741.59,
       "WMO": 261784.25
     },
     "sourceCodes": {
@@ -6127,7 +6127,7 @@
       "UNSSC": [
         "UNSSC"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -6150,7 +6150,7 @@
       "UNHCR": 3842094.45,
       "ILO": 3491585.0,
       "IOM": 1913741.0,
-      "UN Secretariat": 1781411.71,
+      "UN Secretariat incl. UN-Habitat": 1781411.71,
       "UNFPA": 1412047.24,
       "WHO": 1262415.0,
       "FAO": 888146.76,
@@ -6182,7 +6182,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNFPA": [
@@ -6228,7 +6228,7 @@
       "UNFPA": 2685651.66,
       "UN Women": 1526955.89,
       "IOM": 1271429.0,
-      "UN Secretariat": 187875.64,
+      "UN Secretariat incl. UN-Habitat": 187875.64,
       "ICAO": 8029.27
     },
     "sourceCodes": {
@@ -6259,7 +6259,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ICAO": [
@@ -6278,7 +6278,7 @@
       "IOM": 27503532.0,
       "UNHCR": 14968038.56,
       "UNU": 868364.0,
-      "UN Secretariat": 773997.41,
+      "UN Secretariat incl. UN-Habitat": 773997.41,
       "ICAO": 265349.97,
       "UNOPS": 117336.0
     },
@@ -6292,7 +6292,7 @@
       "UNU": [
         "UNU"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ICAO": [
@@ -6321,7 +6321,7 @@
       "WHO": 977012.0,
       "UNFPA": 692083.83,
       "ILO": 625027.0,
-      "UN Secretariat": 183750.0,
+      "UN Secretariat incl. UN-Habitat": 183750.0,
       "UN Tourism": 15821.98,
       "UNAIDS": 13030.0
     },
@@ -6356,7 +6356,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UN Tourism": [
@@ -6386,7 +6386,7 @@
       "ILO": 227281.0,
       "IOM": 170277.0,
       "UNIDO": 4941.64,
-      "UN Secretariat": -57945.75
+      "UN Secretariat incl. UN-Habitat": -57945.75
     },
     "sourceCodes": {
       "WFP": [
@@ -6422,7 +6422,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -6469,7 +6469,7 @@
     "entities": {
       "UNU": 33648599.0,
       "UNHCR": 3089421.19,
-      "UN Secretariat": 1213740.16,
+      "UN Secretariat incl. UN-Habitat": 1213740.16,
       "ILO": 1202580.0,
       "IOM": 953227.0,
       "FAO": 864735.37,
@@ -6485,7 +6485,7 @@
       "UNHCR": [
         "UNHCR"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ILO": [
@@ -6528,7 +6528,7 @@
       "UNIDO": 792139.72,
       "UN Women": 475830.27,
       "FAO": 446969.24,
-      "UN Secretariat": 413478.6,
+      "UN Secretariat incl. UN-Habitat": 413478.6,
       "ILO": 69816.0,
       "WMO": 4773.01
     },
@@ -6560,7 +6560,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ILO": [
@@ -6573,7 +6573,7 @@
   },
   {
     "iso3": "COG",
-    "name": "Congo Republic",
+    "name": "Congo",
     "region": "Africa",
     "lat": -0.228,
     "long": 15.8277,
@@ -6592,7 +6592,7 @@
       "UN Tourism": 23869.27,
       "ICAO": 25.81,
       "UNOPS": -2510.0,
-      "UN Secretariat": -22401.28
+      "UN Secretariat incl. UN-Habitat": -22401.28
     },
     "sourceCodes": {
       "UNHCR": [
@@ -6634,7 +6634,7 @@
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -6658,7 +6658,7 @@
       "ILO": 672868.0,
       "UN Women": 440579.13,
       "WMO": 20246.42,
-      "UN Secretariat": 5245.0,
+      "UN Secretariat incl. UN-Habitat": 5245.0,
       "UNAIDS": 1368.0
     },
     "sourceCodes": {
@@ -6695,7 +6695,7 @@
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -6705,7 +6705,7 @@
   },
   {
     "iso3": "BOL",
-    "name": "Bolivia",
+    "name": "Bolivia (Plurinational State of)",
     "region": "Americas",
     "lat": -16.2902,
     "long": -63.5887,
@@ -6716,7 +6716,7 @@
       "UNFPA": 3389546.66,
       "FAO": 2253294.23,
       "WFP": 1998294.06,
-      "UN Secretariat": 1877782.95,
+      "UN Secretariat incl. UN-Habitat": 1877782.95,
       "UN Women": 1421298.35,
       "UNIDO": 861851.01,
       "ICAO": 739019.06,
@@ -6742,7 +6742,7 @@
       "WFP": [
         "WFP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UN Women": [
@@ -6773,7 +6773,7 @@
   },
   {
     "iso3": "MDA",
-    "name": "Moldova",
+    "name": "Republic of Moldova",
     "region": "Europe",
     "lat": 47.4116,
     "long": 28.3699,
@@ -6785,7 +6785,7 @@
       "WHO": 2673392.0,
       "UN Women": 1850462.82,
       "UNFPA": 1036748.99,
-      "UN Secretariat": 863654.13,
+      "UN Secretariat incl. UN-Habitat": 863654.13,
       "FAO": 431658.64,
       "ILO": 355842.0,
       "UNIDO": 211628.56,
@@ -6811,7 +6811,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -6843,7 +6843,7 @@
       "UNICEF": 4500847.0,
       "UNHCR": 2970349.59,
       "IOM": 2799769.0,
-      "UN Secretariat": 2551256.26,
+      "UN Secretariat incl. UN-Habitat": 2551256.26,
       "UNFPA": 1170349.16,
       "WHO": 1110000.0,
       "UNAIDS": 648186.0,
@@ -6867,7 +6867,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNFPA": [
@@ -6914,7 +6914,7 @@
       "FAO": 1049430.14,
       "WHO": 1035914.0,
       "UNFPA": 805388.08,
-      "UN Secretariat": 199763.61,
+      "UN Secretariat incl. UN-Habitat": 199763.61,
       "UNAIDS": 50143.0,
       "ILO": 40418.0,
       "IOM": 32038.0
@@ -6941,7 +6941,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -6969,7 +6969,7 @@
       "UNFPA": 2340321.81,
       "WHO": 2040712.0,
       "FAO": 1403284.25,
-      "UN Secretariat": 734102.12,
+      "UN Secretariat incl. UN-Habitat": 734102.12,
       "WFP": 184723.6,
       "UNIDO": 153176.65,
       "UNAIDS": 51318.0
@@ -6993,7 +6993,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WFP": [
@@ -7009,7 +7009,7 @@
   },
   {
     "iso3": "RUS",
-    "name": "Russia",
+    "name": "Russian Federation",
     "region": "Europe",
     "lat": 61.524,
     "long": 105.3188,
@@ -7021,7 +7021,7 @@
       "UNHCR": 4564256.47,
       "WHO": 2766788.0,
       "FAO": 1415239.43,
-      "UN Secretariat": 779513.19,
+      "UN Secretariat incl. UN-Habitat": 779513.19,
       "WMO": 22962.17
     },
     "sourceCodes": {
@@ -7043,7 +7043,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -7068,7 +7068,7 @@
       "IOM": 670879.0,
       "UNIDO": 605992.99,
       "UNOPS": 410193.0,
-      "UN Secretariat": 325781.86,
+      "UN Secretariat incl. UN-Habitat": 325781.86,
       "UNAIDS": 75079.0,
       "UNCDF": 5490.0
     },
@@ -7100,7 +7100,7 @@
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -7129,7 +7129,7 @@
       "ILO": 234117.0,
       "FAO": 232510.78,
       "WMO": 64017.38,
-      "UN Secretariat": 14529.57
+      "UN Secretariat incl. UN-Habitat": 14529.57
     },
     "sourceCodes": {
       "UNDP": [
@@ -7162,7 +7162,7 @@
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -7180,7 +7180,7 @@
       "WHO": 2822231.0,
       "ILO": 2103444.0,
       "UNFPA": 1291201.72,
-      "UN Secretariat": 687322.84,
+      "UN Secretariat incl. UN-Habitat": 687322.84,
       "FAO": 542106.78,
       "IOM": 385518.0,
       "UNAIDS": 66348.0
@@ -7201,7 +7201,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -7232,7 +7232,7 @@
       "FAO": 417591.56,
       "WMO": 165349.69,
       "ILO": 141953.0,
-      "UN Secretariat": 94408.24,
+      "UN Secretariat incl. UN-Habitat": 94408.24,
       "UNIDO": 2934.81,
       "UNAIDS": 1155.0,
       "ICAO": -3136224.27
@@ -7265,7 +7265,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -7298,7 +7298,7 @@
       "IOM": 573923.0,
       "UNHCR": 542406.77,
       "UNIDO": 419363.69,
-      "UN Secretariat": 115830.71
+      "UN Secretariat incl. UN-Habitat": 115830.71
     },
     "sourceCodes": {
       "UNDP": [
@@ -7334,7 +7334,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -7351,7 +7351,7 @@
       "UNDP": 11519794.0,
       "WHO": 1588487.0,
       "UN Women": 91696.21,
-      "UN Secretariat": 29199.76
+      "UN Secretariat incl. UN-Habitat": 29199.76
     },
     "sourceCodes": {
       "FAO": [
@@ -7366,7 +7366,7 @@
       "UN Women": [
         "UNWOMEN"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -7389,7 +7389,7 @@
       "FAO": 538052.22,
       "IOM": 194679.0,
       "WMO": 36002.04,
-      "UN Secretariat": 2587.71
+      "UN Secretariat incl. UN-Habitat": 2587.71
     },
     "sourceCodes": {
       "WFP": [
@@ -7422,7 +7422,7 @@
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -7440,7 +7440,7 @@
       "UNICEF": 4624088.0,
       "UNFPA": 3483725.72,
       "WHO": 3012590.0,
-      "UN Secretariat": 1400689.31,
+      "UN Secretariat incl. UN-Habitat": 1400689.31,
       "UNIDO": 438221.31,
       "IOM": 269854.0,
       "ILO": 188536.0,
@@ -7463,7 +7463,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -7494,7 +7494,7 @@
       "FAO": 20938079.34,
       "UNDP": 2918385.0,
       "UNIDO": 167187.67,
-      "UN Secretariat": 73988.13,
+      "UN Secretariat incl. UN-Habitat": 73988.13,
       "WHO": 18030.0,
       "WMO": 6089.98
     },
@@ -7508,7 +7508,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -7577,7 +7577,7 @@
   },
   {
     "iso3": "FSM",
-    "name": "Micronesia, Fed. Sts.",
+    "name": "Micronesia (Federated States of)",
     "region": "Oceania",
     "lat": 7.4256,
     "long": 150.5508,
@@ -7614,7 +7614,7 @@
       "FAO": 1041734.62,
       "UNFPA": 1028962.45,
       "WHO": 463841.0,
-      "UN Secretariat": 3781.63
+      "UN Secretariat incl. UN-Habitat": 3781.63
     },
     "sourceCodes": {
       "UNDP": [
@@ -7638,14 +7638,14 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
   },
   {
     "iso3": "VEN",
-    "name": "Venezuela",
+    "name": "Venezuela (Bolivarian Republic of)",
     "region": "Americas",
     "lat": 6.4238,
     "long": -66.5897,
@@ -7659,7 +7659,7 @@
       "UNFPA": 828575.1,
       "UNU": 637202.0,
       "UNIDO": 625185.77,
-      "UN Secretariat": 160769.21,
+      "UN Secretariat incl. UN-Habitat": 160769.21,
       "UNAIDS": 119931.0
     },
     "sourceCodes": {
@@ -7687,7 +7687,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -7714,7 +7714,7 @@
       "UNIDO": 35293.29,
       "WMO": 34316.97,
       "UNAIDS": 1000.0,
-      "UN Secretariat": -3.35
+      "UN Secretariat incl. UN-Habitat": -3.35
     },
     "sourceCodes": {
       "UNDP": [
@@ -7750,7 +7750,7 @@
       "UNAIDS": [
         "UNAIDS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -7771,7 +7771,7 @@
       "IOM": 966178.0,
       "UNDP": 871436.0,
       "ILO": 720519.0,
-      "UN Secretariat": 19551.48,
+      "UN Secretariat incl. UN-Habitat": 19551.48,
       "UNAIDS": 2237.0,
       "ICAO": 25.81,
       "UNOPS": -6001.0
@@ -7801,7 +7801,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNAIDS": [
@@ -7823,7 +7823,7 @@
     "long": 11.6094,
     "total": 19251286.18,
     "entities": {
-      "UN Secretariat": 8742328.59,
+      "UN Secretariat incl. UN-Habitat": 8742328.59,
       "UNICEF": 3062335.0,
       "UNDP": 2306138.0,
       "WHO": 2228286.0,
@@ -7835,7 +7835,7 @@
       "UNOPS": -5573.0
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -7881,7 +7881,7 @@
       "UNFPA": 1424665.87,
       "IOM": 805463.0,
       "WHO": 566929.0,
-      "UN Secretariat": 351605.1,
+      "UN Secretariat incl. UN-Habitat": 351605.1,
       "FAO": 251245.37,
       "UNIDO": 177402.5,
       "ILO": 4696.0
@@ -7905,7 +7905,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -7933,7 +7933,7 @@
       "UNFPA": 984690.01,
       "FAO": 280718.35,
       "ICAO": 209751.13,
-      "UN Secretariat": 187337.82,
+      "UN Secretariat incl. UN-Habitat": 187337.82,
       "UNIDO": 95408.75,
       "WMO": 10971.37
     },
@@ -7956,7 +7956,7 @@
       "ICAO": [
         "ICAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -7979,7 +7979,7 @@
       "UNICEF": 3388741.0,
       "IOM": 2835766.0,
       "UNOPS": 2225714.0,
-      "UN Secretariat": 736289.13,
+      "UN Secretariat incl. UN-Habitat": 736289.13,
       "WHO": 330644.0,
       "UN Women": 198195.72,
       "FAO": 50218.59
@@ -7997,7 +7997,7 @@
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -8020,7 +8020,7 @@
     "total": 17869301.2,
     "entities": {
       "UNDP": 9829090.0,
-      "UN Secretariat": 3665231.79,
+      "UN Secretariat incl. UN-Habitat": 3665231.79,
       "UNICEF": 2069192.0,
       "WHO": 1019492.0,
       "UNFPA": 772105.42,
@@ -8033,7 +8033,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNICEF": [
@@ -8071,7 +8071,7 @@
       "IOM": 874956.0,
       "ICAO": 621161.71,
       "ILO": 439953.0,
-      "UN Secretariat": 422815.06,
+      "UN Secretariat incl. UN-Habitat": 422815.06,
       "WHO": 17816.0,
       "UNHCR": 6570.61,
       "UNIDO": -135270.54
@@ -8089,7 +8089,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WHO": [
@@ -8139,7 +8139,7 @@
       "UNICEF": 3999306.0,
       "WHO": 2500731.0,
       "UNFPA": 1997286.65,
-      "UN Secretariat": 1069111.57,
+      "UN Secretariat incl. UN-Habitat": 1069111.57,
       "FAO": 817711.93,
       "UNAIDS": 226319.0,
       "ICAO": 184669.9,
@@ -8158,7 +8158,7 @@
       "UNFPA": [
         "UNFPA"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -8191,7 +8191,7 @@
       "UNIDO": 566724.0,
       "UN Women": 326020.31,
       "ILO": 287029.0,
-      "UN Secretariat": 65706.92,
+      "UN Secretariat incl. UN-Habitat": 65706.92,
       "ICAO": 34541.56,
       "IOM": 20942.0
     },
@@ -8220,7 +8220,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ICAO": [
@@ -8244,7 +8244,7 @@
       "IOM": 576166.0,
       "UNIDO": 260742.42,
       "WMO": 97593.05,
-      "UN Secretariat": 91630.58
+      "UN Secretariat incl. UN-Habitat": 91630.58
     },
     "sourceCodes": {
       "UNHCR": [
@@ -8262,7 +8262,7 @@
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -8286,7 +8286,7 @@
       "UN Tourism": 46654.54,
       "UNIDO": 2170.35,
       "ICAO": 51.62,
-      "UN Secretariat": -13908.66
+      "UN Secretariat incl. UN-Habitat": -13908.66
     },
     "sourceCodes": {
       "UNDP": [
@@ -8322,7 +8322,7 @@
       "ICAO": [
         "ICAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -8336,7 +8336,7 @@
     "total": 13632088.84,
     "entities": {
       "UNDP": 7546858.0,
-      "UN Secretariat": 3776119.09,
+      "UN Secretariat incl. UN-Habitat": 3776119.09,
       "UNOPS": 1473114.0,
       "IOM": 721392.0,
       "ITU": 120215.75,
@@ -8347,7 +8347,7 @@
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNOPS": [
@@ -8377,7 +8377,7 @@
     "entities": {
       "UNDP": 6249896.0,
       "UNICEF": 2552909.0,
-      "UN Secretariat": 1513946.68,
+      "UN Secretariat incl. UN-Habitat": 1513946.68,
       "IOM": 1191801.0,
       "UNAIDS": 949060.0,
       "FAO": 644533.42,
@@ -8392,7 +8392,7 @@
       "UNICEF": [
         "UNICEF"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -8426,7 +8426,7 @@
       "UNICEF": 8321878.0,
       "UNDP": 4007620.0,
       "FAO": 226426.99,
-      "UN Secretariat": 193230.58,
+      "UN Secretariat incl. UN-Habitat": 193230.58,
       "WMO": 49160.53,
       "UNIDO": 15091.81
     },
@@ -8440,7 +8440,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -8466,7 +8466,7 @@
       "WMO": 55339.47,
       "IOM": 51265.0,
       "UPU": 34866.05,
-      "UN Secretariat": -10710.74
+      "UN Secretariat incl. UN-Habitat": -10710.74
     },
     "sourceCodes": {
       "UNDP": [
@@ -8490,7 +8490,7 @@
       "UPU": [
         "UPU"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -8508,7 +8508,7 @@
       "IOM": 1893927.0,
       "FAO": 1147281.52,
       "UNAIDS": 538726.0,
-      "UN Secretariat": 91282.32
+      "UN Secretariat incl. UN-Habitat": 91282.32
     },
     "sourceCodes": {
       "UNDP": [
@@ -8526,7 +8526,7 @@
       "UNAIDS": [
         "UNAIDS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -8546,7 +8546,7 @@
       "WFP": 585857.43,
       "FAO": 498771.89,
       "UNIDO": 82765.72,
-      "UN Secretariat": 39429.84
+      "UN Secretariat incl. UN-Habitat": 39429.84
     },
     "sourceCodes": {
       "UNDP": [
@@ -8570,7 +8570,7 @@
       "UNIDO": [
         "UNIDO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -8591,7 +8591,7 @@
       "UN Women": 103328.98,
       "IOM": 98173.0,
       "FAO": 77384.31,
-      "UN Secretariat": 32534.59,
+      "UN Secretariat incl. UN-Habitat": 32534.59,
       "WMO": 29985.69,
       "UNIDO": 24998.4
     },
@@ -8620,7 +8620,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -8644,7 +8644,7 @@
       "UNIDO": 509390.07,
       "WHO": 508281.0,
       "IOM": 371830.0,
-      "UN Secretariat": 202202.67,
+      "UN Secretariat incl. UN-Habitat": 202202.67,
       "ILO": 99425.0,
       "WMO": 23845.6,
       "FAO": 2987.37
@@ -8665,7 +8665,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ILO": [
@@ -8721,7 +8721,7 @@
     "entities": {
       "UNDP": 5527414.0,
       "UNHCR": 3273390.14,
-      "UN Secretariat": 1457946.82,
+      "UN Secretariat incl. UN-Habitat": 1457946.82,
       "ILO": 511428.0,
       "WMO": 196611.45,
       "ITU": 116756.65,
@@ -8735,7 +8735,7 @@
       "UNHCR": [
         "UNHCR"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ILO": [
@@ -8801,7 +8801,7 @@
     "entities": {
       "UNDP": 6550582.0,
       "FAO": 1388984.07,
-      "UN Secretariat": 327073.16,
+      "UN Secretariat incl. UN-Habitat": 327073.16,
       "IOM": 86062.0,
       "ILO": 34028.0,
       "ICAO": 20159.4,
@@ -8815,7 +8815,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "IOM": [
@@ -8845,7 +8845,7 @@
     "entities": {
       "IOM": 5319578.0,
       "UNHCR": 2361587.49,
-      "UN Secretariat": 139925.52,
+      "UN Secretariat incl. UN-Habitat": 139925.52,
       "WMO": 110058.28
     },
     "sourceCodes": {
@@ -8855,7 +8855,7 @@
       "UNHCR": [
         "UNHCR"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -8936,7 +8936,7 @@
       "UNOPS": 571714.0,
       "FAO": 423908.23,
       "IOM": 146258.0,
-      "UN Secretariat": 47747.8
+      "UN Secretariat incl. UN-Habitat": 47747.8
     },
     "sourceCodes": {
       "UNDP": [
@@ -8954,7 +8954,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -8993,7 +8993,7 @@
   },
   {
     "iso3": "LCA",
-    "name": "St. Lucia",
+    "name": "Saint Lucia",
     "region": "Americas",
     "lat": 13.9094,
     "long": -60.9789,
@@ -9033,7 +9033,7 @@
     "entities": {
       "UNOPS": 4565612.0,
       "UNHCR": 1783423.24,
-      "UN Secretariat": -192566.25
+      "UN Secretariat incl. UN-Habitat": -192566.25
     },
     "sourceCodes": {
       "UNOPS": [
@@ -9042,7 +9042,7 @@
       "UNHCR": [
         "UNHCR"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -9059,7 +9059,7 @@
       "IOM": 2092761.0,
       "UNU": 1138124.0,
       "UN Tourism": 322124.55,
-      "UN Secretariat": 77411.49,
+      "UN Secretariat incl. UN-Habitat": 77411.49,
       "ICAO": 38785.77,
       "WMO": 4535.79
     },
@@ -9076,7 +9076,7 @@
       "UN Tourism": [
         "UNWTO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ICAO": [
@@ -9133,21 +9133,21 @@
   },
   {
     "iso3": "GBR",
-    "name": "United Kingdom",
+    "name": "United Kingdom of Great Britain and Northern Ireland",
     "region": "Europe",
     "lat": 55.3781,
     "long": -3.436,
     "total": 5274611.21,
     "entities": {
       "IOM": 3850970.0,
-      "UN Secretariat": 1269343.66,
+      "UN Secretariat incl. UN-Habitat": 1269343.66,
       "WMO": 154297.55
     },
     "sourceCodes": {
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -9193,7 +9193,7 @@
   },
   {
     "iso3": "MAC",
-    "name": "Macau",
+    "name": "China, Macao Special Administrative Region",
     "region": "Asia",
     "lat": 22.1987,
     "long": 113.5439,
@@ -9223,14 +9223,14 @@
     "long": -61.371,
     "total": 4425167.93,
     "entities": {
-      "UN Secretariat": 3068134.05,
+      "UN Secretariat incl. UN-Habitat": 3068134.05,
       "UNDP": 750015.0,
       "UNAIDS": 494185.0,
       "FAO": 124276.67,
       "UN Women": -11442.79
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -9258,7 +9258,7 @@
       "WHO": 2153513.0,
       "UN Women": 750378.34,
       "IOM": 547355.0,
-      "UN Secretariat": 342386.62,
+      "UN Secretariat incl. UN-Habitat": 342386.62,
       "FAO": 180953.1,
       "UNIDO": 100989.63
     },
@@ -9272,7 +9272,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -9300,7 +9300,7 @@
       "ITU": 7235.17,
       "ILO": 3436.0,
       "ICAO": 42.56,
-      "UN Secretariat": -4.89
+      "UN Secretariat incl. UN-Habitat": -4.89
     },
     "sourceCodes": {
       "UNICEF": [
@@ -9330,14 +9330,14 @@
       "ICAO": [
         "ICAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
   },
   {
     "iso3": "VCT",
-    "name": "St. Vincent and the Grenadines",
+    "name": "Saint Vincent and the Grenadines",
     "region": "Americas",
     "lat": 12.9843,
     "long": -61.2872,
@@ -9346,7 +9346,7 @@
       "UNOPS": 2998023.0,
       "UNDP": 753130.0,
       "FAO": 15578.95,
-      "UN Secretariat": 10500.0,
+      "UN Secretariat incl. UN-Habitat": 10500.0,
       "UNIDO": 1030.18
     },
     "sourceCodes": {
@@ -9359,7 +9359,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -9376,14 +9376,14 @@
     "total": 3770107.52,
     "entities": {
       "UNHCR": 3591562.66,
-      "UN Secretariat": 125751.76,
+      "UN Secretariat incl. UN-Habitat": 125751.76,
       "ICAO": 52793.1
     },
     "sourceCodes": {
       "UNHCR": [
         "UNHCR"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ICAO": [
@@ -9400,14 +9400,14 @@
     "total": 3661178.47,
     "entities": {
       "UNDP": 3566798.0,
-      "UN Secretariat": 58382.06,
+      "UN Secretariat incl. UN-Habitat": 58382.06,
       "FAO": 35998.41
     },
     "sourceCodes": {
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "FAO": [
@@ -9417,7 +9417,7 @@
   },
   {
     "iso3": "KOR",
-    "name": "South Korea",
+    "name": "Republic of Korea",
     "region": "Asia",
     "lat": 35.9078,
     "long": 127.7669,
@@ -9427,7 +9427,7 @@
       "IOM": 834455.0,
       "ITU": 618386.5,
       "UNOPS": 403457.0,
-      "UN Secretariat": 217840.28,
+      "UN Secretariat incl. UN-Habitat": 217840.28,
       "WMO": 30095.09,
       "ICAO": 63.54,
       "UNDP": 53.0
@@ -9445,7 +9445,7 @@
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "WMO": [
@@ -9467,13 +9467,13 @@
     "long": -61.7964,
     "total": 2480083.41,
     "entities": {
-      "UN Secretariat": 2312810.92,
+      "UN Secretariat incl. UN-Habitat": 2312810.92,
       "UNDP": 130258.0,
       "FAO": 21390.49,
       "UNOPS": 15624.0
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNDP": [
@@ -9523,7 +9523,7 @@
       "IOM": 788301.0,
       "WHO": 127972.0,
       "ILO": 97604.0,
-      "UN Secretariat": 1847.48
+      "UN Secretariat incl. UN-Habitat": 1847.48
     },
     "sourceCodes": {
       "UNU": [
@@ -9538,7 +9538,7 @@
       "ILO": [
         "ILO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -9570,7 +9570,7 @@
       "WHO": 768223.0,
       "FAO": 624344.75,
       "UN Women": 233757.26,
-      "UN Secretariat": -0.16
+      "UN Secretariat incl. UN-Habitat": -0.16
     },
     "sourceCodes": {
       "WHO": [
@@ -9582,7 +9582,7 @@
       "UN Women": [
         "UNWOMEN"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -9597,7 +9597,7 @@
     "entities": {
       "IOM": 1547770.0,
       "WMO": 18551.12,
-      "UN Secretariat": -2339.39
+      "UN Secretariat incl. UN-Habitat": -2339.39
     },
     "sourceCodes": {
       "IOM": [
@@ -9606,7 +9606,7 @@
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -9624,7 +9624,7 @@
       "FAO": 291753.84,
       "UNOPS": 202171.0,
       "WMO": 112275.05,
-      "UN Secretariat": 4516.46
+      "UN Secretariat incl. UN-Habitat": 4516.46
     },
     "sourceCodes": {
       "WHO": [
@@ -9642,7 +9642,7 @@
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -9685,7 +9685,7 @@
     "entities": {
       "IOM": 845951.0,
       "WHO": 446413.0,
-      "UN Secretariat": 130026.17,
+      "UN Secretariat incl. UN-Habitat": 130026.17,
       "UN Tourism": 18867.07,
       "UNDP": 492.0
     },
@@ -9696,7 +9696,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UN Tourism": [
@@ -9717,7 +9717,7 @@
     "entities": {
       "IOM": 726108.0,
       "WMO": 176947.85,
-      "UN Secretariat": 4052.75
+      "UN Secretariat incl. UN-Habitat": 4052.75
     },
     "sourceCodes": {
       "IOM": [
@@ -9726,14 +9726,14 @@
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
   },
   {
     "iso3": "KNA",
-    "name": "St. Kitts and Nevis",
+    "name": "Saint Kitts and Nevis",
     "region": "Americas",
     "lat": 17.3578,
     "long": -62.783,
@@ -9741,7 +9741,7 @@
     "entities": {
       "UNDP": 806965.0,
       "FAO": 66478.57,
-      "UN Secretariat": 29929.11
+      "UN Secretariat incl. UN-Habitat": 29929.11
     },
     "sourceCodes": {
       "UNDP": [
@@ -9750,7 +9750,7 @@
       "FAO": [
         "FAO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -9956,13 +9956,13 @@
     "total": 413232.3,
     "entities": {
       "UNOPS": 214618.0,
-      "UN Secretariat": 198614.3
+      "UN Secretariat incl. UN-Habitat": 198614.3
     },
     "sourceCodes": {
       "UNOPS": [
         "UNOPS"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -10001,7 +10001,7 @@
     "entities": {
       "WHO": 192503.0,
       "IOM": 178802.0,
-      "UN Secretariat": 2146.8,
+      "UN Secretariat incl. UN-Habitat": 2146.8,
       "ICAO": 13.83
     },
     "sourceCodes": {
@@ -10011,7 +10011,7 @@
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "ICAO": [
@@ -10027,10 +10027,10 @@
     "long": -66.5901,
     "total": 349599.74,
     "entities": {
-      "UN Secretariat": 349599.74
+      "UN Secretariat incl. UN-Habitat": 349599.74
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -10073,7 +10073,7 @@
     "entities": {
       "UN Tourism": 120867.06,
       "WHO": 114000.0,
-      "UN Secretariat": 29317.88,
+      "UN Secretariat incl. UN-Habitat": 29317.88,
       "UNIDO": 17909.55,
       "ICAO": 25.81,
       "UNDP": -12.0
@@ -10085,7 +10085,7 @@
       "WHO": [
         "WHO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ],
       "UNIDO": [
@@ -10156,20 +10156,20 @@
     "total": 238939.59,
     "entities": {
       "IOM": 240028.0,
-      "UN Secretariat": -1088.41
+      "UN Secretariat incl. UN-Habitat": -1088.41
     },
     "sourceCodes": {
       "IOM": [
         "IOM"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
   },
   {
     "iso3": "SHN",
-    "name": "St. Helena",
+    "name": "Saint Helena",
     "region": "Africa",
     "lat": -15.965,
     "long": -5.7089,
@@ -10225,16 +10225,16 @@
   },
   {
     "iso3": "HKG",
-    "name": "Hong Kong",
+    "name": "China, Hong Kong Special Administrative Region",
     "region": "Asia",
     "lat": 22.3193,
     "long": 114.1694,
     "total": 67800.0,
     "entities": {
-      "UN Secretariat": 67800.0
+      "UN Secretariat incl. UN-Habitat": 67800.0
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -10248,13 +10248,13 @@
     "total": 53181.77,
     "entities": {
       "UNDP": 50000.0,
-      "UN Secretariat": 3181.77
+      "UN Secretariat incl. UN-Habitat": 3181.77
     },
     "sourceCodes": {
       "UNDP": [
         "UNDP"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -10320,13 +10320,13 @@
     "total": 20900.2,
     "entities": {
       "WMO": 13100.2,
-      "UN Secretariat": 7800.0
+      "UN Secretariat incl. UN-Habitat": 7800.0
     },
     "sourceCodes": {
       "WMO": [
         "WMO"
       ],
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -10391,10 +10391,10 @@
     "long": -5.3536,
     "total": 2390.46,
     "entities": {
-      "UN Secretariat": 2390.46
+      "UN Secretariat incl. UN-Habitat": 2390.46
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
@@ -10407,26 +10407,26 @@
     "long": 7.4246,
     "total": 697.84,
     "entities": {
-      "UN Secretariat": 697.84
+      "UN Secretariat incl. UN-Habitat": 697.84
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }
   },
   {
     "iso3": "SPM",
-    "name": "St. Pierre and Miquelon",
+    "name": "Saint Pierre and Miquelon",
     "region": "Americas",
     "lat": 46.8852,
     "long": -56.3159,
     "total": -17091.68,
     "entities": {
-      "UN Secretariat": -17091.68
+      "UN Secretariat incl. UN-Habitat": -17091.68
     },
     "sourceCodes": {
-      "UN Secretariat": [
+      "UN Secretariat incl. UN-Habitat": [
         "UN"
       ]
     }

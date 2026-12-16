@@ -82,7 +82,9 @@
     { "key": "member", "label": "Member State", "order": 1 },
     { "key": "observer", "label": "Observer State", "order": 2 },
     { "key": "nonmember", "label": "Non-Member State", "order": 3 },
-    { "key": "organization", "label": "Non-Government", "order": 4 }
+    { "key": "organization", "label": "Non-Government", "order": 4 },
+    { "key": "other", "label": "Other (not a State)", "order": 5 },
+    { "key": "balance", "label": "Calculated balance", "order": 6 }
   ],
   "financing_instruments": [
     {

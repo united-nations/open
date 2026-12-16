@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'python'))
 from ceb_data import normalize_frame, normalize_geographic_locations, select_geographic_totals, select_sdg_expenses
-from utils import GEOGRAPHIC_AREA_TYPES, canonical_geographic_area, normalize_entity
+from utils import GEOGRAPHIC_AREA_TYPES, M49_AREA_PARENTS, M49_REGION_BY_ISO3, canonical_geographic_area, geographic_entity_label, normalize_entity
 spec = importlib.util.spec_from_file_location('geographic_export', ROOT / 'python/20-export_geographic_expenses.py')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -63,7 +63,7 @@ class GeographicTests(unittest.TestCase):
             # these geographic reporting aliases. 2017 UNRISD stays separate:
             # that year's source does not establish a parent.
             parent_rollups = {(2018, 'UNRISD'): 'UN Secretariat', (2020, 'Tech Bank'): 'UN Secretariat'}
-            identities = raw_year.agency.map(lambda name: parent_rollups.get((year, name), normalize_entity(name)))
+            identities = raw_year.agency.map(lambda name: geographic_entity_label(parent_rollups.get((year, name), normalize_entity(name)), year))
             expected = raw_year.groupby(identities).amount.sum()
             actual = {}
             for row in rows:
@@ -92,8 +92,17 @@ class GeographicTests(unittest.TestCase):
             self.assertAlmostEqual(sum(r['total'] for r in rows), frame.amount.sum(), places=3)
             for row in rows:
                 self.assertAlmostEqual(row['total'], sum(row['entities'].values()), places=4)
+            # Named areas take their level from the reviewed crosswalk (one node per area).
+            kinds = [GEOGRAPHIC_AREA_TYPES.get(canonical_geographic_area(name) or '', kind)
+                     for name, kind in zip(frame['country/territory'].fillna(''), frame.location_type)]
             for kind, level in [('COU', 'country'), ('SUB', 'subregion')]:
-                self.assertAlmostEqual(sum(r['total'] for r in rows if r['level'] == level), frame.loc[frame.location_type == kind, 'amount'].sum(), places=3)
+                self.assertAlmostEqual(sum(r['total'] for r in rows if r['level'] == level), frame.loc[[k == kind for k in kinds], 'amount'].sum(), places=3)
+            # C-08: one node per named area and year.
+            areas = [r['name'] for r in rows if r['level'] in ('region', 'subregion')]
+            self.assertEqual(len(areas), len(set(areas)), year)
+            for row in rows:
+                if canonical_geographic_area(row['name']) and row['level'] != 'country':
+                    self.assertEqual(row['region'], M49_AREA_PARENTS[row['name']])
             self.assertTrue(all(r['notes'] for r in rows if r['level'] != 'country'))
 
     def test_unknown_countries_stay_distinct_and_corrections_are_flagged(self):
@@ -111,7 +120,7 @@ class GeographicTests(unittest.TestCase):
                 self.assertNotEqual(row['region'], 'Africa')
                 self.assertTrue(any('conflict' in note for note in row['notes']))
 
-    def test_conflicting_country_parents_preserve_signed_entity_amounts(self):
+    def test_conflicting_country_parents_preserve_signed_entity_amounts_and_use_m49(self):
         source = pd.DataFrame([
             {'calendar_year': 2024, 'agency': entity, 'country/territory': label,
              'region': parent, 'location_type': 'COU', 'amount': amount}
@@ -127,7 +136,8 @@ class GeographicTests(unittest.TestCase):
         row = rows[0]
         self.assertEqual(row['total'], 100)
         self.assertEqual(row['entities'], {'UN Secretariat': 95, 'UNICEF': 5})
-        self.assertEqual(row['region'], 'Unresolved geographic classification')
+        self.assertEqual(row['region'], 'Europe')  # M49 region of UKR (review C-07)
+        self.assertEqual(row['name'], 'Ukraine')
         self.assertIsNone(row['sourceRegion'])
         # A net-zero parent is still a reported, conflicting classification.
         self.assertEqual(row['sourceRegions'], [
@@ -140,11 +150,11 @@ class GeographicTests(unittest.TestCase):
     def test_all_country_exports_preserve_each_source_parent_and_entity(self):
         source = select_geographic_totals(pd.read_csv(ROOT / 'data/ceb/raw/expenses_by_country_region_sub_agency.csv'))
         source = source[source.location_type == 'COU'].copy()
-        source['entity'] = source.agency.map(normalize_entity)
+        source['entity'] = [geographic_entity_label(normalize_entity(agency), year) for agency, year in zip(source.agency, source.calendar_year)]
         # These same-year reporting parents are explicitly established by the
         # expense source (also checked independently above).
         for year, child in [(2018, 'UNRISD'), (2020, 'Tech Bank')]:
-            source.loc[(source.calendar_year == year) & (source.agency == child), 'entity'] = 'UN Secretariat'
+            source.loc[(source.calendar_year == year) & (source.agency == child), 'entity'] = geographic_entity_label('UN Secretariat', year)
         conflicts = []
         for year, frame in source.groupby('calendar_year'):
             rows = json.loads((ROOT / f'public/data/geographic-expenses-{year}.json').read_text())
@@ -165,7 +175,7 @@ class GeographicTests(unittest.TestCase):
                 parents = set(country.region)
                 if len(parents) > 1:
                     conflicts.append((int(year), row['iso3']))
-                    self.assertEqual(row['region'], 'Unresolved geographic classification')
+                    self.assertEqual(row['region'], M49_REGION_BY_ISO3.get(row['iso3'], 'Unresolved geographic classification'))
                     self.assertIsNone(row['sourceRegion'])
                     self.assertTrue(any('multiple parent regions' in note for note in row['notes']))
                 else:
@@ -184,6 +194,29 @@ class GeographicTests(unittest.TestCase):
             control = json.loads((ROOT / f'public/data/entity-spending-{year}.json').read_text())
             self.assertAlmostEqual(sum(r['total'] for r in exported.values()), sum(row['amount'] for row in control), places=3)
             self.assertNotIn('unallocated', exported)
+
+    def test_country_names_and_regions_agree_across_exports(self):
+        # C-07 / C-10: one UN name and one M49 region per ISO3 in both exports.
+        for path in sorted(ROOT.glob('public/data/country-expenses-*.json')):
+            year = path.stem.rsplit('-', 1)[1]
+            countries = {row['iso3']: row for row in json.loads(path.read_text())}
+            geo = {row['iso3']: row for row in json.loads((ROOT / f'public/data/geographic-expenses-{year}.json').read_text()) if row['level'] == 'country'}
+            self.assertEqual(set(countries), set(geo))
+            for iso3, row in countries.items():
+                self.assertEqual(row['name'], geo[iso3]['name'], (year, iso3))
+                self.assertEqual(row['region'], geo[iso3]['region'], (year, iso3))
+                self.assertNotEqual(row['region'], 'Unresolved geographic classification', (year, iso3))
+
+    def test_un_code_scope_is_labelled_by_year(self):
+        # C-09: the CEB "UN" geographic code includes UN-Habitat 2011-2017 and peacekeeping 2018-2019.
+        for year in range(2011, 2026):
+            rows = json.loads((ROOT / f'public/data/geographic-expenses-{year}.json').read_text())
+            names = {entity for row in rows for entity in row['entities']}
+            if year <= 2019:
+                self.assertNotIn('UN Secretariat', names, year)
+            else:
+                self.assertIn('UN Secretariat', names, year)
+
 
 if __name__ == '__main__':
     unittest.main()

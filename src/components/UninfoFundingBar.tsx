@@ -1,14 +1,17 @@
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
+import type { UninfoMetricKey } from "@/lib/data";
 interface UninfoFundingBarProps {
   required: number;
   available: number;
   spent: number;
+  /** Metrics the source did not report: shown as "Not reported", no bar. */
+  notReported?: UninfoMetricKey[];
   showLabels?: boolean;
   color?: string;
   compact?: boolean; // Use fixed width (for tooltips)
 }
 
-const formatAmount = sharedFormatBudget;
+const NOT_REPORTED = "Not reported";
 
 // Convert hex to rgba for opacity
 const hexToRgba = (hex: string, alpha: number): string => {
@@ -25,14 +28,20 @@ export function UninfoFundingBar({
   required,
   available,
   spent,
+  notReported = [],
   showLabels = true,
   color,
   compact = false,
 }: UninfoFundingBarProps) {
+  const missing = new Set(notReported);
+  const formatAmount = (value: number, key: UninfoMetricKey) =>
+    missing.has(key) ? NOT_REPORTED : sharedFormatBudget(value);
   const max = Math.max(1, required, available, spent);
-  const requiredPct = Math.max(0, (required / max) * 100);
-  const availablePct = Math.max(0, (available / max) * 100);
-  const spentPct = Math.max(0, (spent / max) * 100);
+  const pct = (value: number, key: UninfoMetricKey) =>
+    missing.has(key) ? 0 : Math.max(0, (value / max) * 100);
+  const requiredPct = pct(required, "required");
+  const availablePct = pct(available, "available");
+  const spentPct = pct(spent, "spent");
 
   const baseColor = color || UN_BLUE;
   const spentColor = baseColor;
@@ -42,6 +51,7 @@ export function UninfoFundingBar({
     {
       label: "Required",
       fullLabel: "Required resources",
+      key: "required" as const,
       pct: requiredPct,
       value: required,
       bgColor: "#e5e7eb",
@@ -49,6 +59,7 @@ export function UninfoFundingBar({
     {
       label: "Available",
       fullLabel: "Available resources",
+      key: "available" as const,
       pct: availablePct,
       value: available,
       bgColor: availColor,
@@ -56,6 +67,7 @@ export function UninfoFundingBar({
     {
       label: "Spent",
       fullLabel: "Expenditure",
+      key: "spent" as const,
       pct: spentPct,
       value: spent,
       bgColor: spentColor,
@@ -67,7 +79,7 @@ export function UninfoFundingBar({
       <div
         className="relative h-2 overflow-hidden rounded-sm bg-gray-100"
         role="img"
-        aria-label={`Required resources ${formatAmount(required)}, available resources ${formatAmount(available)}, expenditure ${formatAmount(spent)}`}
+        aria-label={`Required resources ${formatAmount(required, "required")}, available resources ${formatAmount(available, "available")}, expenditure ${formatAmount(spent, "spent")}`}
       >
         {/* Share one origin and scale. Largest first keeps smaller reported
             amounts visible even when the source violates the usual ordering. */}
@@ -105,7 +117,7 @@ export function UninfoFundingBar({
               />
             </div>
             <span className="w-16 flex-shrink-0 text-right text-xs text-gray-500">
-              {formatAmount(b.value)}
+              {formatAmount(b.value, b.key)}
             </span>
           </div>
         ))}
@@ -121,9 +133,10 @@ export function UninfoFundingBar({
         shows the difference between available resources and reported
         expenditure.
       </p>
-      {(available > required ||
-        spent > available ||
-        Math.min(required, available, spent) < 0) && (
+      {missing.size === 0 &&
+        (available > required ||
+          spent > available ||
+          Math.min(required, available, spent) < 0) && (
         <p className="text-xs text-gray-500">
           The source can show expenditure above available resources or available
           resources above requirements. Negative amounts have no bar area.
@@ -141,7 +154,7 @@ export function UninfoFundingBar({
             />
           </div>
           <span className="w-20 flex-shrink-0 text-right text-xs text-gray-500">
-            {formatAmount(b.value)}
+            {formatAmount(b.value, b.key)}
           </span>
         </div>
       ))}
