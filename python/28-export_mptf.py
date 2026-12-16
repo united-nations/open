@@ -17,7 +17,7 @@ from pathlib import Path
 import urllib.parse
 import urllib.request
 
-from utils import clean_donor_name, normalize_entity, canonical_country_name, member_state_name, name_key
+from utils import clean_donor_name, normalize_entity, canonical_country_name, member_state_name, name_key, MEMBER_STATE_NAMES
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/mptf"
@@ -125,8 +125,10 @@ def build_year(year, responses, registry, entity_names, donor_names, aliases):
                 canonical = clean_donor_name(aliases.get("contributors", {}).get(row.get("donor_group_code"))
                                              or member_state_name(source_name) or source_name)
                 # Spelling variants (curly apostrophes, case) match the CEB name.
+                # A Member State links to its contributor panel even in a year
+                # without CEB detail for it (C-25: Côte d'Ivoire 2017).
                 canonical = donor_keys.get(name_key(canonical), canonical)
-                fund["contributors"].append({"id": row.get("donor_group_code"), "name": source_name, "portalName": canonical if canonical in donor_names and row.get("contributor_type") != FEEDER_TYPE else None, "sourceType": row.get("contributor_type") or None, "deposit": amount(row.get("DEPOSIT")), "refund": amount(row.get("donor_refund")), "commitment": amount(row.get("COMMITMENT"))})
+                fund["contributors"].append({"id": row.get("donor_group_code"), "name": source_name, "portalName": canonical if (canonical in donor_names or canonical in MEMBER_STATE_NAMES) and row.get("contributor_type") != FEEDER_TYPE else None, "sourceType": row.get("contributor_type") or None, "deposit": amount(row.get("DEPOSIT")), "refund": amount(row.get("donor_refund")), "commitment": amount(row.get("COMMITMENT"))})
             else:
                 code_org = row.get("ORGANIZATION") or ""
                 # Only independently matching reporting units link to CEB profiles.

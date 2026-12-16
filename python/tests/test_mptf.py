@@ -12,6 +12,7 @@ from decimal import Decimal
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
+from utils import MEMBER_STATE_NAMES  # noqa: E402
 spec = importlib.util.spec_from_file_location("mptf_export", ROOT / "python/28-export_mptf.py")
 mptf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mptf)
@@ -107,7 +108,10 @@ class MptfTests(unittest.TestCase):
             for fund in annual["funds"].values():
                 for row in fund["contributors"]:
                     if row["portalName"]:
-                        self.assertIn(row["portalName"], donors)
+                        # Member States link to their panel (which also has the
+                        # assessments) even in a year without CEB detail (C-25).
+                        if row["portalName"] not in MEMBER_STATE_NAMES:
+                            self.assertIn(row["portalName"], donors)
                 for row in fund["organizations"]:
                     if row["portalName"]:
                         self.assertIn(row["portalName"], organizations)
