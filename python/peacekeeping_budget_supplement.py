@@ -1,6 +1,7 @@
 """Add verified UN budget tables alongside the versioned mission detail."""
 
 import json
+import re
 from pathlib import Path
 
 SOURCE = Path("data/peacekeeping-budget-supplement.json")
@@ -79,6 +80,7 @@ def attach_supplement(payload: dict, view: dict, documents: dict) -> None:
     assert total == control["amount"] + sum(row["amount"] for row in adjustments), (
         payload["meta"]["fiscalYear"], payload["meta"]["measure"], total, control, adjustments
     )
+    add_account_nodes(payload, view, accounts, total)
     payload["peacekeepingSupplement"] = {
         "accounts": list(accounts.values()),
         "publishedTotal": control,
@@ -107,6 +109,64 @@ def attach_supplement(payload: dict, view: dict, documents: dict) -> None:
         "noPublishedValueForLens": sorted(unavailable),
         "completeness": "complete_for_published_lens",
     })
+
+
+def add_account_nodes(payload: dict, view: dict, accounts: dict, total: int) -> None:
+    """Make the tree add to the stage total (meta.total).
+
+    A separately published account (support account, support office, a
+    mission without release detail) becomes a node of tier "account" below
+    the root. An account that replaces a mission total (UNMISS approved
+    2023/24) sets that mission's amount; a breakdown row that is not one of
+    the three cost classes (the additional commitment authority) becomes a
+    class node of its own. The root then equals the stage total.
+    """
+    nodes = payload["nodes"]
+    root = next(node for node in nodes if node["parentId"] is None)
+    ids = {node["id"] for node in nodes}
+    source_accounts = {account["code"]: account for account in view["accounts"]}
+    for code, account in accounts.items():
+        if source_accounts[code].get("replacesAmount") is None:
+            assert code not in ids, f"account {code} repeats a node id"
+            nodes.append({
+                "id": code, "parentId": root["id"], "tier": "account", "kind": "account",
+                "code": code, "label": account["label"], "amount": account["amount"],
+                "basis": "directly_printed", "category": account["category"],
+                "source": account["source"],
+                **({"note": account["note"]} if "note" in account else {}),
+            })
+            continue
+        mission = next(
+            node for node in nodes
+            if node["tier"] == "mission" and node.get("code") == code
+        )
+        classes = {
+            node["costClass"]: node for node in nodes
+            if node["parentId"] == mission["id"] and node["tier"] == "class"
+        }
+        for row in account["breakdown"]:
+            key = MISSION_CLASSES.get(row["label"])
+            if key:
+                assert classes[key]["amount"] == row["amount"], (code, row["label"])
+                continue
+            key = re.sub(r"[^a-z0-9]+", "_", row["label"].lower()).strip("_")
+            node_id = f"{mission['id']}~{key}"
+            assert node_id not in ids, node_id
+            nodes.append({
+                "id": node_id, "parentId": mission["id"], "tier": "class", "kind": "class",
+                "code": key, "label": row["label"], "amount": row["amount"],
+                "basis": "directly_printed", "mission": code, "costClass": key,
+                "source": row["source"],
+            })
+        mission["amount"] = account["amount"]
+        mission["source"] = account["source"]
+        if "note" in account:
+            mission["note"] = account["note"]
+    root["amount"] = total
+    root["label"] = "Peacekeeping missions and accounts"
+    assert sum(node["amount"] for node in nodes if node["parentId"] == root["id"]) == total, (
+        payload["meta"]["fiscalYear"], payload["meta"]["measure"]
+    )
 
 
 def build_approved_summary(year: int, view: dict, documents: dict) -> dict:

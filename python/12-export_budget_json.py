@@ -1684,18 +1684,19 @@ def export(*, pdf_page_index: bool = True) -> None:
         for edition in PPB_EDITIONS_DRAWN
         for metric, definition in PPB_METRICS.items()
         if metric != "expenditure" or edition + definition["yearOffset"] >= 2018
-    } | {
-        f"budget-ppb-{edition - 2}.json"
-        for edition in PPB_EDITIONS_DRAWN
-        if edition - 2 >= 2018
     }
+    # Only the stage files are written: no unprefixed compatibility copies
+    # (budget-ppb-YYYY.json, budget-pko-YYYY.json).
     stale = sorted(
         path for path in OUT.glob("budget-ppb-*.json")
         if path.name not in expected_ppb_files
+    ) + sorted(
+        path for path in OUT.glob("budget-pko-*.json")
+        if not re.fullmatch(r"budget-pko-(expenditure|approved|proposed)-\d{4}\.json", path.name)
     )
     for path in stale:
         path.unlink()
-        print(f"removed {path.name} (its edition is not drawn)")
+        print(f"removed {path.name} (not a stage file of a drawn edition or cycle)")
 
     for edition in PPB_EDITIONS_DRAWN:
         source_path = SRC / "ppb" / f"{edition}.json"
@@ -1720,12 +1721,6 @@ def export(*, pdf_page_index: bool = True) -> None:
                 continue
             name = f"budget-ppb-{metric}-{year}"
             check_tree(annual, name)
-            if metric == "expenditure":
-                # Keep the historical expenditure filename as a compatibility
-                # alias for existing links and downstream consumers.
-                (OUT / f"budget-ppb-{year}.json").write_text(
-                    json.dumps(annual, indent=2)
-                )
             (OUT / f"{name}.json").write_text(json.dumps(annual, indent=2))
             print(
                 f"{name}.json: {len(annual['nodes'])} nodes, "
@@ -1753,8 +1748,6 @@ def export(*, pdf_page_index: bool = True) -> None:
             name = f"budget-pko-{metric}-{payload['meta']['year']}"
             check_tree(payload, name)
             pko_payloads[f"{metric}-{payload['meta']['year']}"] = payload
-            if metric == "expenditure":
-                (OUT / f"budget-pko-{payload['meta']['year']}.json").write_text(json.dumps(payload, indent=2))
 
     for key, view in supplement["views"].items():
         if view.get("standalone"):
@@ -1767,6 +1760,7 @@ def export(*, pdf_page_index: bool = True) -> None:
     assert set(pko_payloads) == set(supplement["views"]), "Missing peacekeeping reconciliation controls"
     for key, payload in pko_payloads.items():
         name = f"budget-pko-{key}"
+        check_tree(payload, name)
         (OUT / f"{name}.json").write_text(json.dumps(payload, indent=2))
         print(f"{name}: {len(payload['nodes'])} nodes, ${payload['meta']['total'] / 1e9:.2f}B")
 

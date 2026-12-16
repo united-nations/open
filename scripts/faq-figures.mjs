@@ -104,9 +104,9 @@ export function loadFaqFigures(root) {
     bn(sum(records.map((row) => need(row.amount, "overview expenditure")))),
   );
 
-  const ppb = data(`budget-ppb-${year}.json`);
+  const ppb = data(`budget-ppb-expenditure-${year}.json`);
   if (ppb.meta?.measure !== "expenditure")
-    throw new Error(`FAQ figures: budget-ppb-${year} is not expenditure`);
+    throw new Error(`FAQ figures: budget-ppb-expenditure-${year} is not expenditure`);
   const budget = ppb.nodes.find((node) => node.id === "whole");
   add(
     `ppb.${year}.regular-budget`,

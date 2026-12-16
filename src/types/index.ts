@@ -551,7 +551,10 @@ export type BudgetNodeTier =
   | "detail"
   | "mission"
   | "class"
-  | "item";
+  | "item"
+  // Peacekeeping: a separately published account below the root (support
+  // account, support office, a mission without release detail).
+  | "account";
 
 export type BudgetNodeKind =
   // Programme budget: the whole, its parts and sections, then what the fascicle
@@ -564,10 +567,11 @@ export type BudgetNodeKind =
   | "component"
   | "subprogramme"
   | "allocation"
-  // Peacekeeping: mission, cost class, cost item.
+  // Peacekeeping: mission, cost class, cost item, separately published account.
   | "mission"
   | "class"
-  | "item";
+  | "item"
+  | "account";
 
 /** What a budget unit is: a heading the fascicle prints, or a generated wrapper. */
 export type BudgetUnitType =
@@ -749,6 +753,8 @@ export interface BudgetNode {
   /** PKO only. */
   mission?: string;
   costClass?: string;
+  /** PKO account nodes only: the kind of account, as in peacekeepingSupplement.accounts. */
+  category?: PeacekeepingBudgetAccount["category"];
   /** Producer-designated source for each numeric PPB funding lens. */
   sources?: Partial<Record<BudgetSourceLens, BudgetNodeSource>>;
   source?: BudgetNodeSource;

@@ -75,8 +75,8 @@
       "tier": "whole",
       "kind": "whole",
       "code": null,
-      "label": "Peacekeeping missions",
-      "amount": 6014239400,
+      "label": "Peacekeeping missions and accounts",
+      "amount": 6382792300,
       "basis": "derived_sum_of_included_missions"
     },
     {
@@ -7005,6 +7005,27 @@
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
       }
+    },
+    {
+      "id": "PK-SUPPORT",
+      "parentId": "all-missions",
+      "tier": "account",
+      "kind": "account",
+      "code": "PK-SUPPORT",
+      "label": "Peacekeeping support account",
+      "amount": 368552900,
+      "basis": "directly_printed",
+      "category": "support_account",
+      "source": {
+        "symbol": "A/78/638",
+        "pdfPage": 3,
+        "tableTitle": "Performance of financial resources",
+        "columnHeader": "Expenditure",
+        "rowLabel": "Gross requirements",
+        "url": "https://documents.un.org/doc/undoc/gen/n23/394/10/pdf/n2339410.pdf",
+        "pdfPageScope": "table"
+      },
+      "note": "Shared support for United Nations peacekeeping operations."
     }
   ],
   "peacekeepingSupplement": {

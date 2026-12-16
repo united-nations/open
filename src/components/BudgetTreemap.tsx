@@ -778,11 +778,9 @@ function percentChange(
 interface BudgetTreemapProps {
   /** Dataset in public/data: one file per year, `{dataset}-{year}.json`. */
   dataset:
-    | "budget-ppb"
     | "budget-ppb-proposed"
     | "budget-ppb-approved"
     | "budget-ppb-expenditure"
-    | "budget-pko"
     | "budget-audited-ppb"
     | "budget-audited-pko"
     | "budget-trust-funds";

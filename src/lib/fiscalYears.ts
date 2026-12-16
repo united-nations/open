@@ -2,7 +2,7 @@
  * Peacekeeping fiscal years run from 1 July to 30 June. The data files use two
  * different year keys for the same cycle, and the keys stay as they are:
  *
- * - "start": budget-pko-*, budget-pko-{approved,proposed,expenditure}-* and
+ * - "start": budget-pko-{approved,proposed,expenditure}-* and
  *   peacekeeping-contributors-* are keyed by the year in which the cycle
  *   starts (budget-pko-expenditure-2024.json = 2024/25).
  * - "end": budget-audited-pko-* is keyed by the year in which the cycle ends
@@ -17,7 +17,6 @@
 export type PkoYearKeyConvention = "start" | "end";
 
 export const PKO_YEAR_KEY_CONVENTION = {
-  "budget-pko": "start",
   "budget-pko-approved": "start",
   "budget-pko-proposed": "start",
   "budget-pko-expenditure": "start",

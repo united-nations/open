@@ -45,7 +45,7 @@ class HistoricalCoverageTests(unittest.TestCase):
         self.assertTrue(all(row['total'] is None for row in flows[2010]['entities'].values()))
 
     def test_ppb_2018_keeps_partial_scope_and_only_published_funding(self):
-        data = read('budget-ppb-2018.json')
+        data = read('budget-ppb-expenditure-2018.json')
         self.assertTrue(data['meta']['partial'])
         self.assertEqual(data['meta']['fundingSources'], ['regular_budget'])
         self.assertEqual(read('manifest.json')['budgetPpb']['fundingSourcesByYear']['2018'], ['regular_budget'])

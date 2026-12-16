@@ -35,12 +35,12 @@ def generate_manifest():
         # proposed, approved and expenditure files cover different subsets.
         # PKO is keyed by the first year and starts at 2022, which is its
         # 2022/23 cycle and matches audited PKO file 2023 (keyed by ending year).
-        "budgetPpb": {"years": detect_years("budget-ppb"), "default": "latest"},
+        "budgetPpb": {"years": detect_years("budget-ppb-expenditure"), "default": "latest"},
         "budgetPpbApproved": {"years": detect_years("budget-ppb-approved"), "default": "latest"},
         "budgetPpbProposed": {"years": detect_years("budget-ppb-proposed"), "default": "latest"},
         "uninfoCountries": {"years": [2024], "default": 2024},
         "uninfoSdgs": {"years": [2024], "default": 2024},
-        "budgetPko": {"years": detect_years("budget-pko"), "default": 2024},
+        "budgetPko": {"years": detect_years("budget-pko-expenditure"), "default": 2024},
         "budgetPkoApproved": {"years": detect_years("budget-pko-approved"), "default": "latest"},
         "budgetPkoProposed": {"years": detect_years("budget-pko-proposed"), "default": "latest"},
     }
@@ -57,7 +57,7 @@ def generate_manifest():
     # Funding-stream availability is independent of year availability (PPB 2018
     # publishes regular-budget expenditure only).
     manifest["budgetPpb"]["fundingSourcesByYear"] = {
-        str(year): json.loads((OUT / f"budget-ppb-{year}.json").read_text())["meta"]["fundingSources"]
+        str(year): json.loads((OUT / f"budget-ppb-expenditure-{year}.json").read_text())["meta"]["fundingSources"]
         for year in [*manifest["budgetPpb"]["earlierPartialYears"], *manifest["budgetPpb"]["years"]]
     }
 

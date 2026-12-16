@@ -27,7 +27,7 @@ test("fiscal year labels parse and reject non-cycles", () => {
 test("start-keyed and end-keyed PKO files map to the same cycle", () => {
   assert.equal(pkoFiscalYear("budget-pko-expenditure", 2024).label, "2024/25");
   assert.equal(pkoFiscalYear("budget-audited-pko", 2024).label, "2023/24");
-  assert.equal(pkoFileKey("budget-pko", 2025), 2024);
+  assert.equal(pkoFileKey("budget-pko-expenditure", 2025), 2024);
   assert.equal(pkoFileKey("budget-audited-pko", 2025), 2025);
 });
 

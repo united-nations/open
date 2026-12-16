@@ -77,8 +77,8 @@
       "tier": "whole",
       "kind": "whole",
       "code": null,
-      "label": "Peacekeeping missions",
-      "amount": 5005435200,
+      "label": "Peacekeeping missions and accounts",
+      "amount": 5592448300,
       "basis": "derived_sum_of_included_missions"
     },
     {
@@ -6269,6 +6269,48 @@
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
       }
+    },
+    {
+      "id": "PK-SUPPORT",
+      "parentId": "all-missions",
+      "tier": "account",
+      "kind": "account",
+      "code": "PK-SUPPORT",
+      "label": "Peacekeeping support account",
+      "amount": 384229600,
+      "basis": "directly_printed",
+      "category": "support_account",
+      "source": {
+        "symbol": "A/80/631",
+        "pdfPage": 4,
+        "tableTitle": "Financial resources",
+        "columnHeader": "Apportionment (2024/25)",
+        "rowLabel": "Gross requirements",
+        "url": "https://digitallibrary.un.org/nanna/record/4109170/files/A_80_631-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+        "pdfPageScope": "table"
+      },
+      "note": "Shared support for United Nations peacekeeping operations."
+    },
+    {
+      "id": "MINUSMA",
+      "parentId": "all-missions",
+      "tier": "account",
+      "kind": "account",
+      "code": "MINUSMA",
+      "label": "United Nations Multidimensional Integrated Stabilization Mission in Mali",
+      "amount": 202783500,
+      "basis": "directly_printed",
+      "category": "pko",
+      "source": {
+        "symbol": "A/80/590",
+        "pdfPage": 3,
+        "tableTitle": "Financial resources",
+        "columnHeader": "Apportionment",
+        "rowLabel": "Gross requirements",
+        "url": "https://digitallibrary.un.org/nanna/record/4100963/files/A_80_590-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+        "pdfPageScope": "table"
+      },
+      "note": "Appropriation for liquidation of the closed mission."
     }
   ],
   "peacekeepingSupplement": {
