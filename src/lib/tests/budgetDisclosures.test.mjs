@@ -8,6 +8,9 @@ const {
   budgetNodeDisclosures,
   budgetBreakdownOutcome,
   formatPrintedUsd,
+  isPrintedNilNode,
+  isPrintedNilFunding,
+  PRINTED_NIL_LABEL,
 } = await moduleAt("src/lib/budgetDisclosures.ts");
 
 const files = fs
@@ -126,4 +129,39 @@ test("exporter outcomes follow the same rule", () => {
 test("printed amounts keep every dollar", () => {
   assert.equal(formatPrintedUsd(64331100), "$64,331,100");
   assert.equal(formatPrintedUsd(-861200), "−$861,200");
+});
+
+test("a dash printed in the source is nil, not $0", () => {
+  const node = {
+    id: "n",
+    amount: 0,
+    values: { regular_budget: 0 },
+    printedNil: ["regular_budget"],
+  };
+  assert.equal(isPrintedNilNode(node), true);
+  assert.equal(isPrintedNilFunding(node, "regular_budget"), true);
+  assert.equal(PRINTED_NIL_LABEL, "– (nil in the source)");
+  // A printed or computed zero is not nil.
+  assert.equal(isPrintedNilNode({ ...node, printedNil: undefined }), false);
+  // Mixed: one funding source has money.
+  const mixed = {
+    ...node,
+    amount: 5,
+    values: { regular_budget: 0, extrabudgetary: 5 },
+  };
+  assert.equal(isPrintedNilNode(mixed), false);
+  assert.equal(isPrintedNilFunding(mixed, "regular_budget"), true);
+});
+
+test("every printedNil funding source holds 0 in the export", () => {
+  let flagged = 0;
+  for (const name of files.filter((f) => f.startsWith("budget-ppb-"))) {
+    const data = JSON.parse(fs.readFileSync(`public/data/${name}`, "utf8"));
+    for (const node of data.nodes)
+      for (const source of node.printedNil ?? []) {
+        flagged += 1;
+        assert.equal(node.values[source], 0, `${name} ${node.id} ${source}`);
+      }
+  }
+  assert.ok(flagged > 0);
 });

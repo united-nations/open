@@ -755,6 +755,8 @@ export interface BudgetNode {
   completeness?: string;
   /** The document prints this row as a lump, without itemizing it. */
   isRemainder?: boolean;
+  /** Funding sources whose 0 the document prints as a dash ("–", nil). */
+  printedNil?: BudgetFundingSource[];
   /** What the release says about how this figure was arrived at. */
   note?: string;
   /** Reviewed note on what this printed figure includes (e.g. commitment authority), with its source. */

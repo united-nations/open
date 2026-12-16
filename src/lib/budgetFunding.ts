@@ -6,6 +6,11 @@ import type {
 } from "@/types";
 import { formatBudget } from "@/lib/entities";
 import { BUDGET_FUNDING_SOURCES } from "@/lib/budgetGroupings";
+import {
+  PRINTED_NIL_LABEL,
+  isPrintedNilFunding,
+  isPrintedNilNode,
+} from "@/lib/budgetDisclosures";
 
 /** Retain printed zeros and signed adjustments; an absent field is unavailable. */
 export function budgetFundingEntries(node: BudgetNode) {
@@ -48,6 +53,7 @@ function onlyChf(node: BudgetNode, usd: number | undefined): boolean {
 
 export function formatBudgetNode(node: BudgetNode): string {
   if (node.notPublished) return "Not published";
+  if (isPrintedNilNode(node)) return PRINTED_NIL_LABEL;
   return onlyChf(node, node.amount)
     ? formatChf(node.chf!.amount)
     : formatBudget(node.amount);
@@ -58,6 +64,7 @@ export function formatBudgetFunding(
   source: BudgetFundingSource,
 ): string {
   const usd = node.values?.[source];
+  if (isPrintedNilFunding(node, source)) return PRINTED_NIL_LABEL;
   return source === "extrabudgetary" && onlyChf(node, usd)
     ? formatChf(node.chf!.amount)
     : formatBudget(usd ?? 0);

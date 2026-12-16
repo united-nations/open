@@ -1441,6 +1441,37 @@ def reconcile_omissions(omitted: list[dict], nodes: list[dict], edition: int) ->
         )
 
 
+def mark_printed_nil(payload: dict, financial: dict) -> None:
+    """Flag zero values that the source prints as a dash ("–", nil).
+
+    The release turns a printed dash into an arithmetic zero
+    (valueState printed_dash_to_arithmetic_zero). The value stays 0, so sums
+    stay correct; `printedNil` lists the funding sources whose 0 comes only
+    from dashes, so the page can show the dash instead of "$0".
+    """
+    states = {o["observationId"]: o.get("valueState") for o in financial["observations"]}
+    cell_state = {
+        c["sourceCellId"]: states.get(c["observationId"])
+        for c in financial["sourceCells"] if c.get("observationId")
+    }
+    metric = payload["meta"]["measure"]
+    for node in payload["nodes"]:
+        nil = []
+        for funding, amount in node["values"].items():
+            if amount != 0:
+                continue
+            cells = [
+                source.get("sourceCellId")
+                for source in node.get("metricSources", {}).get(metric, {}).get(funding, [])
+            ]
+            if cells and all(cell_state.get(cell) == "printed_dash_to_arithmetic_zero" for cell in cells):
+                nil.append(funding)
+        if nil:
+            node["printedNil"] = nil
+        else:
+            node.pop("printedNil", None)
+
+
 def prune_unpriced_nodes(payload: dict) -> None:
     """Remove nodes with no value for an approved or proposed stage.
 
@@ -1851,6 +1882,7 @@ def export(*, pdf_page_index: bool = True) -> None:
             if metric != "expenditure":
                 prune_unpriced_nodes(annual)
             inherit_metric_sources(annual["nodes"])
+            mark_printed_nil(annual, financial)
             if edition >= 2021:
                 add_chf_layout(annual, financial, citation_source)
             year = annual["meta"]["year"]
