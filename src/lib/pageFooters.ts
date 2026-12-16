@@ -29,7 +29,7 @@ export interface PageFooter {
   explore: readonly PageFooterLink[];
   /** Reading notes, one sentence each. */
   bullets: readonly string[];
-  /** Open UN extracts some figures from source documents automatically. */
+  /** Some figures are extracted from source documents automatically. */
   extracted: boolean;
   /** Show the notes that CEB publishes with its financial statistics. */
   cebNotes?: boolean;
@@ -64,7 +64,7 @@ export function cebPageFooter(
     bullets.push("Regional and global amounts stay at the level reported.");
   if (tab === "goals")
     bullets.push(
-      "Organizations report Non-SDG expenditure. Open UN calculates the balance shown as Not specified.",
+      "Organizations report Non-SDG expenditure. Not specified is a calculated balance.",
     );
   const staff =
     !financialOnly &&

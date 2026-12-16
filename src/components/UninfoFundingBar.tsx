@@ -129,9 +129,9 @@ export function UninfoFundingBar({
   return (
     <div className="space-y-2">
       <p className="text-xs text-gray-500">
-        Funding gap is required resources less available resources. Open UN also
-        shows the difference between available resources and reported
-        expenditure.
+        Funding gap is required resources less available resources. The
+        difference between available resources and reported expenditure is
+        also shown.
       </p>
       {missing.size === 0 &&
         (available > required ||

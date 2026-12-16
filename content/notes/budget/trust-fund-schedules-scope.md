@@ -14,4 +14,4 @@ status: current
 
 Transfers between funds can make the same money appear more than once.
 
-For 2023 and 2024 only, the figures also include the expenditure that four entities report separately: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Other years show the trust-fund schedules only. Thus the year totals for 2023 and 2024 are not comparable with the other years.
+For 2023 and 2024 only, the data also give the expenditure of four entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Where the page includes these four entities, its year totals for 2023 and 2024 are not comparable with the other years, which show the trust-fund schedules only.

@@ -13,6 +13,6 @@ last_checked: 2026-12-11
 status: current
 ---
 
-Expenditure data for 2026 is not available yet. UN organizations report their expenditure after the financial year ends and their accounts are closed. Thus, financial data is always some months behind. Open UN shows the latest year that each source publishes, and adds new years when the sources make them available.
+Expenditure data for 2026 is not available yet. UN organizations report their expenditure after the financial year ends and their accounts are closed. Thus, financial data is always some months behind. The pages show the latest year that each source publishes. New years are added when the sources make them available.
 
 For 2026, you can already see some budget figures of the UN Secretariat, for example the approved programme budget and the Member State assessments.

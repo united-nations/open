@@ -17,6 +17,6 @@ status: current
 Yes. Each data page has a “Download data” button in “About the data”. It gives two choices:
 
 - **From the source:** a link to the organization that publishes the data. Use the source for authoritative figures.
-- **Open UN files:** the figures that the page shows, for all its years, in Excel, CSV (in a ZIP file) or JSON. Each file includes the sources, the reading notes and the [disclaimer](/about/#disclaimer). A column marks the figures that Open UN calculates.
+- **Open UN files:** the figures that the page shows, for all its years, in Excel, CSV (in a ZIP file) or JSON. Each file includes the sources, the reading notes and the [disclaimer](/about/#disclaimer). A column marks the calculated figures.
 
 For a figure taken from a document, follow the source link next to the figure.
