@@ -369,57 +369,6 @@
               }
             },
             {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=41",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0039|r0016|c0001",
-              "pdfPage": 41,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 24733900,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=73",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0063|r0011|c0001",
-              "pdfPage": 73,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Table 8.45 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 12330600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=86",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0074|r0015|c0001",
-              "pdfPage": 86,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Table 8.53 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 12818700,
-                "currency": "USD"
-              }
-            },
-            {
               "symbol": "A/77/6 (Sect. 9)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%209%29&l=en&t=pdf#page=73",
               "sourceCellId": "ppb2023:A_77_6 (SECT. 9)|word/document.xml|t0061|r0015|c0001",
@@ -2422,7 +2371,8 @@
               "rowLabel": "Total",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Overview of resources of the resident coordinator system \u2013 Table 1.155 \u2013 Financial resources by component",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund and locally mobilized resources",
+              "budgetItem": "Special purpose trust fund and locally mobilized resources",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 206670000,
                 "currency": "USD"
@@ -2439,7 +2389,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Table 1.154 \u2013 Evolution of financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -7392,7 +7343,8 @@
               "rowLabel": "Total",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Overview of resources of the resident coordinator system \u2013 Table 1.155 \u2013 Financial resources by component",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund and locally mobilized resources",
+              "budgetItem": "Special purpose trust fund and locally mobilized resources",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 206670000,
                 "currency": "USD"
@@ -7409,7 +7361,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Table 1.154 \u2013 Evolution of financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -7891,7 +7844,8 @@
               "rowLabel": "Total",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Overview of resources of the resident coordinator system \u2013 Table 1.155 \u2013 Financial resources by component",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund and locally mobilized resources",
+              "budgetItem": "Special purpose trust fund and locally mobilized resources",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 206670000,
                 "currency": "USD"
@@ -7908,7 +7862,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Table 1.154 \u2013 Evolution of financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -12928,7 +12883,8 @@
               "rowLabel": "Total",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Overview of resources of the resident coordinator system \u2013 Table 1.155 \u2013 Financial resources by component",
-              "label": "Extrabudgetary: special purpose trust fund and locally mobilized resources",
+              "budgetItem": "Special purpose trust fund and locally mobilized resources",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 206670000,
                 "currency": "USD"
@@ -12945,7 +12901,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Table 1.154 \u2013 Evolution of financial resources by object of expenditure",
-              "label": "Less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -28474,57 +28431,6 @@
               }
             },
             {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=41",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0039|r0016|c0001",
-              "pdfPage": 41,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 24733900,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=73",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0063|r0011|c0001",
-              "pdfPage": 73,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Table 8.45 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 12330600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=86",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0074|r0015|c0001",
-              "pdfPage": 86,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Table 8.53 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 12818700,
-                "currency": "USD"
-              }
-            },
-            {
               "symbol": "A/77/6 (Introduction)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
               "pdfPage": 11,
@@ -28932,7 +28838,7 @@
               "rowLabel": "8. Legal affairs",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Table 2",
-              "label": "Regular budget",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": 74552400,
                 "currency": "USD"
@@ -28949,7 +28855,7 @@
               "rowLabel": "Total",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -24733900,
                 "currency": "USD"
@@ -28966,7 +28872,7 @@
               "rowLabel": "Total",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Table 8.45 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -12330600,
                 "currency": "USD"
@@ -28983,7 +28889,7 @@
               "rowLabel": "Total",
               "columnHeader": "2021 expenditure",
               "tableTitle": "Table 8.53 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -12818700,
                 "currency": "USD"

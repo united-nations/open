@@ -369,57 +369,6 @@
               }
             },
             {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0037|r0017|c0001",
-              "pdfPage": 47,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 24967600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=74",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0064|r0012|c0001",
-              "pdfPage": 74,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Table 8.43 \u2013 Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 5123600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=88",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0071|r0015|c0001",
-              "pdfPage": 88,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              }
-            },
-            {
               "symbol": "A/75/6 (Sect. 9)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%209%29&l=en&t=pdf#page=77",
               "sourceCellId": "ppb2021:A_75_6 (SECT. 9)|word/document.xml|t0052|r0015|c0001",
@@ -2218,7 +2167,8 @@
               "rowLabel": "Total",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Evolution of financial resources by component",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 149811700,
                 "currency": "USD"
@@ -2235,7 +2185,8 @@
               "rowLabel": "Fellowships, grants and contributionsa",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Financial resources",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -7345,7 +7296,8 @@
               "rowLabel": "Total",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Evolution of financial resources by component",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 149811700,
                 "currency": "USD"
@@ -7362,7 +7314,8 @@
               "rowLabel": "Fellowships, grants and contributionsa",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Financial resources",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -7827,7 +7780,8 @@
               "rowLabel": "Total",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Evolution of financial resources by component",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 149811700,
                 "currency": "USD"
@@ -7844,7 +7798,8 @@
               "rowLabel": "Fellowships, grants and contributionsa",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Financial resources",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -12602,7 +12557,8 @@
               "rowLabel": "Total",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Evolution of financial resources by component",
-              "label": "Extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 149811700,
                 "currency": "USD"
@@ -12619,7 +12575,8 @@
               "rowLabel": "Fellowships, grants and contributionsa",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Financial resources",
-              "label": "Less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -26350,57 +26307,6 @@
               }
             },
             {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0037|r0017|c0001",
-              "pdfPage": 47,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 24967600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=74",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0064|r0012|c0001",
-              "pdfPage": 74,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Table 8.43 \u2013 Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 5123600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=88",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0071|r0015|c0001",
-              "pdfPage": 88,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              }
-            },
-            {
               "symbol": "A/75/6 (Introduction)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Introduction%29&l=en&t=pdf#page=63",
               "pdfPage": 63,
@@ -26774,7 +26680,7 @@
               "rowLabel": "8. Legal affairs",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Schedule 2",
-              "label": "Regular budget",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": 38801200,
                 "currency": "USD"
@@ -26791,7 +26697,7 @@
               "rowLabel": "Total",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Financial resources",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -24967600,
                 "currency": "USD"
@@ -26808,7 +26714,7 @@
               "rowLabel": "Total",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Table 8.43 \u2013 Financial resources",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -5123600,
                 "currency": "USD"
@@ -26825,7 +26731,7 @@
               "rowLabel": "Total",
               "columnHeader": "2019 expenditure",
               "tableTitle": "Financial resources",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": 0,
                 "currency": "USD"

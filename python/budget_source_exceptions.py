@@ -219,11 +219,13 @@ def add_not_itemized_child(payload, metric, section_id, printed, intro_source):
         raise ValueError(f'{metric} {section_id}: the section regular budget is not its cited rows')
     intro_ref = {**intro_source, 'label': 'Regular budget',
                  'operand': {'amount': printed, 'currency': 'USD'}}
-    child_refs = [intro_ref] + [
-        {**ref, 'label': 'Less the amounts itemized in the section document',
+    remainder = 'Regular budget — supporting reference for calculated remainder'
+    child_refs = [{**intro_ref, 'label': remainder}] + [
+        {**ref, 'label': remainder,
          'operand': {'amount': -ref['operand']['amount'], 'currency': 'USD'}}
         for ref in previous
     ]
+    replaced = {(ref.get('sourceCellId'), ref['operand']['amount']) for ref in previous}
     child_id = f'{section_id}~not-itemized-in-the-section-document'
     if child_id in nodes:
         raise ValueError(f'{child_id} already exists')
@@ -263,8 +265,15 @@ def add_not_itemized_child(payload, metric, section_id, printed, intro_source):
             node.setdefault('sources', {})['regular_budget'] = child['sources']['regular_budget']
             node['basis'] = 'printed'
         elif node['metricSources'].get(metric, {}).get('regular_budget'):
-            node['metricSources'][metric]['regular_budget'].append(
-                {**intro_ref, 'label': 'Regular budget — supporting row for calculated total'})
+            # The roll-up cites the Introduction row instead of the section
+            # document rows it replaces.
+            listed = node['metricSources'][metric]['regular_budget']
+            kept = [ref for ref in listed
+                    if (ref.get('sourceCellId'), (ref.get('operand') or {}).get('amount')) not in replaced]
+            if len(listed) - len(kept) != len(previous):
+                raise ValueError(f"{metric} {node['id']}: the roll-up does not cite the rows of {section_id}")
+            node['metricSources'][metric]['regular_budget'] = kept + [
+                {**intro_ref, 'label': 'Regular budget — supporting row for calculated total'}]
         # A printed all-source control of the section document no longer
         # cites the amount shown.
         node.get('sources', {}).pop('total_all_sources', None)
@@ -563,11 +572,12 @@ RC_XB_REVIEWED_CELLS = {
             'ppb2026:A_80_6 (SECT. 1)|word/document.xml|t0202|r0004|c0001')],
 }
 RC_XB_LABELS = {
-    'sptf': 'Extrabudgetary: special purpose trust fund',
-    'lmr': 'Extrabudgetary: locally mobilized resources',
-    'sptf_lmr': 'Extrabudgetary: special purpose trust fund and locally mobilized resources',
-    'grant': 'Less the regular-budget grant to the special purpose trust fund',
+    'sptf': 'Special purpose trust fund',
+    'lmr': 'Locally mobilized resources',
+    'sptf_lmr': 'Special purpose trust fund and locally mobilized resources',
+    'grant': 'Regular-budget grant, deducted',
 }
+RC_XB_ROLE = 'Extrabudgetary — supporting row for calculated total'
 # Section 1 annex net estimates (resident coordinator system, extrabudgetary)
 # printed as SPTF + LMR - grant: edition -> (year, annex cell, grant cell,
 # SPTF cell, LMR cell). Checked at each export, so the formula stays the one
@@ -641,13 +651,13 @@ def add_resident_coordinator_extrabudgetary(payload, financial, citation_source)
             'pageLocatedBy': citation.get('pageLocatedBy') or 'reviewed_final_pdf_row',
         })
         sign = -1 if part == 'grant' else 1
-        references.append({**source, 'label': RC_XB_LABELS[part],
+        references.append({**source, 'budgetItem': RC_XB_LABELS[part], 'label': RC_XB_ROLE,
                            'operand': {'amount': sign * amount, 'currency': 'USD'}})
         net += sign * amount
     for part, symbol, table, row_label, column, amount, page, cell in RC_XB_REVIEWED_CELLS.get(year, []):
         source = reference(symbol, page, row_label, year, table)
-        source.update(columnHeader=column, sourceCellId=cell, label=RC_XB_LABELS[part],
-                      operand={'amount': amount, 'currency': 'USD'})
+        source.update(columnHeader=column, sourceCellId=cell, budgetItem=RC_XB_LABELS[part],
+                      label=RC_XB_ROLE, operand={'amount': amount, 'currency': 'USD'})
         references.append(source)
         net += amount
 
@@ -658,11 +668,9 @@ def add_resident_coordinator_extrabudgetary(payload, financial, citation_source)
     unit['values']['extrabudgetary'] = net
     unit['metricSources'].setdefault('expenditure', {})['extrabudgetary'] = references
     unit.setdefault('sources', {})['extrabudgetary'] = {
-        k: v for k, v in references[0].items() if k not in ('label', 'operand')
+        k: v for k, v in references[0].items() if k not in ('label', 'operand', 'budgetItem')
     }
     unit['breakdowns'].pop('selected_funding_sources', None)
-    supporting = [{**ref, 'label': f'Extrabudgetary — {ref["label"][0].lower()}{ref["label"][1:]}'}
-                  for ref in references]
     node = unit
     while node:
         if node is not unit:
@@ -673,7 +681,7 @@ def add_resident_coordinator_extrabudgetary(payload, financial, citation_source)
                     record['childAmount'] += net
             listed = node['metricSources'].get('expenditure', {}).get('extrabudgetary')
             if listed:
-                listed.extend(supporting)
+                listed.extend(references)
             # The printed all-source control of the node excludes the RC
             # trust fund; it no longer cites the amount shown.
             node.get('sources', {}).pop('total_all_sources', None)

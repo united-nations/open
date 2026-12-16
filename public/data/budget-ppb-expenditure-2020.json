@@ -369,57 +369,6 @@
               }
             },
             {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0043|r0018|c0001",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 23443300,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0068|r0014|c0001",
-              "pdfPage": 84,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 11019600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=97",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0076|r0015|c0001",
-              "pdfPage": 97,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 14417200,
-                "currency": "USD"
-              }
-            },
-            {
               "symbol": "A/76/6 (Sect. 9)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%209%29&l=en&t=pdf#page=93",
               "sourceCellId": "ppb2022:A_76_6 (SECT. 9)|word/document.xml|t0059|r0015|c0001",
@@ -2388,7 +2337,8 @@
               "rowLabel": "Total",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 191884300,
                 "currency": "USD"
@@ -2405,7 +2355,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Evolution of financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -7807,7 +7758,8 @@
               "rowLabel": "Total",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 191884300,
                 "currency": "USD"
@@ -7824,7 +7776,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Evolution of financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -8289,7 +8242,8 @@
               "rowLabel": "Total",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 191884300,
                 "currency": "USD"
@@ -8306,7 +8260,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Evolution of financial resources by object of expenditure",
-              "label": "Extrabudgetary \u2014 less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -13064,7 +13019,8 @@
               "rowLabel": "Total",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Financial resources by object of expenditure",
-              "label": "Extrabudgetary: special purpose trust fund",
+              "budgetItem": "Special purpose trust fund",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 191884300,
                 "currency": "USD"
@@ -13081,7 +13037,8 @@
               "rowLabel": "Grants and contributionsa",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Evolution of financial resources by object of expenditure",
-              "label": "Less the regular-budget grant to the special purpose trust fund",
+              "budgetItem": "Regular-budget grant, deducted",
+              "label": "Extrabudgetary \u2014 supporting row for calculated total",
               "operand": {
                 "amount": -13571800,
                 "currency": "USD"
@@ -28079,57 +28036,6 @@
               }
             },
             {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0043|r0018|c0001",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 23443300,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0068|r0014|c0001",
-              "pdfPage": 84,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 11019600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=97",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0076|r0015|c0001",
-              "pdfPage": 97,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 14417200,
-                "currency": "USD"
-              }
-            },
-            {
               "symbol": "A/76/6 (Introduction)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Introduction%29&l=en&t=pdf#page=20",
               "pdfPage": 20,
@@ -28503,7 +28409,7 @@
               "rowLabel": "8. Legal affairs",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Table 2",
-              "label": "Regular budget",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": 58277400,
                 "currency": "USD"
@@ -28520,7 +28426,7 @@
               "rowLabel": "Total",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -23443300,
                 "currency": "USD"
@@ -28537,7 +28443,7 @@
               "rowLabel": "Total",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -11019600,
                 "currency": "USD"
@@ -28554,7 +28460,7 @@
               "rowLabel": "Total",
               "columnHeader": "2020 expenditure",
               "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "Less the amounts itemized in the section document",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": -14417200,
                 "currency": "USD"

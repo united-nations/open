@@ -1189,57 +1189,6 @@
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=40",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0042|r0016|c0002",
-              "pdfPage": 40,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2023 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 31200400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=71",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0067|r0011|c0002",
-              "pdfPage": 71,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2023 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 12590300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0079|r0013|c0002",
-              "pdfPage": 84,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2023 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 17048000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
               "symbol": "A/78/6 (Sect. 9)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%209%29&l=en&t=pdf#page=66",
               "sourceCellId": "ppb2024:A_78_6 (SECT. 9)|word/document.xml|t0063|r0015|c0002",
@@ -12485,57 +12434,6 @@
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=40",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0042|r0016|c0002",
-              "pdfPage": 40,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2023 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 31200400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=71",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0067|r0011|c0002",
-              "pdfPage": 71,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2023 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 12590300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0079|r0013|c0002",
-              "pdfPage": 84,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2023 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 17048000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
               "symbol": "A/78/6 (Introduction)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
               "pdfPage": 13,
@@ -12669,7 +12567,7 @@
               "rowLabel": "8. Legal affairs",
               "columnHeader": "2023 appropriation",
               "tableTitle": "Table 2",
-              "label": "Regular budget",
+              "label": "Regular budget \u2014 supporting reference for calculated remainder",
               "operand": {
                 "amount": 63806700,
                 "currency": "USD"
@@ -12690,7 +12588,7 @@
                 "amount": -31200400,
                 "currency": "USD"
               },
-              "label": "Less the amounts itemized in the section document"
+              "label": "Regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/78/6 (Sect. 8)",
@@ -12707,7 +12605,7 @@
                 "amount": -12590300,
                 "currency": "USD"
               },
-              "label": "Less the amounts itemized in the section document"
+              "label": "Regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/78/6 (Sect. 8)",
@@ -12724,7 +12622,7 @@
                 "amount": -17048000,
                 "currency": "USD"
               },
-              "label": "Less the amounts itemized in the section document"
+              "label": "Regular budget \u2014 supporting reference for calculated remainder"
             }
           ]
         }
