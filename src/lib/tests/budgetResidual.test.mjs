@@ -69,12 +69,67 @@ test("programme budget: tile areas add up to each part and section", () => {
   assert.ok(views > 0);
 });
 
-test("approved 2019: sections whose items exceed the published total are listed", () => {
+test("parents whose items exceed the published total are listed", () => {
+  const nodes = [
+    {
+      id: "root",
+      parentId: null,
+      tier: "part",
+      code: "I",
+      label: "Part I",
+      amount: 300_000_000,
+    },
+    {
+      id: "s3",
+      parentId: "root",
+      tier: "section",
+      code: "3",
+      label: "Political affairs",
+      amount: 200_000_000,
+    },
+    {
+      id: "s3a",
+      parentId: "s3",
+      tier: "budget_unit",
+      code: null,
+      label: "A",
+      amount: 160_000_000,
+    },
+    {
+      id: "s3b",
+      parentId: "s3",
+      tier: "budget_unit",
+      code: null,
+      label: "B",
+      amount: 140_000_000,
+    },
+    {
+      id: "s4",
+      parentId: "root",
+      tier: "section",
+      code: "4",
+      label: "Disarmament",
+      amount: 100_000_000,
+    },
+    {
+      id: "s4a",
+      parentId: "s4",
+      tier: "budget_unit",
+      code: null,
+      label: "A",
+      amount: 60_000_000,
+    },
+  ];
+  const listed = exceedingParents(nodes);
+  assert.deepEqual(
+    listed.map((item) => [item.label, item.excess]),
+    [["Section 3: Political affairs", 100_000_000]],
+  );
+});
+
+test("approved 2019: no section exceeds its published total (doubled remainders fixed)", () => {
   const { nodes } = JSON.parse(
     fs.readFileSync("public/data/budget-ppb-approved-2019.json", "utf8"),
   );
-  const listed = exceedingParents(nodes);
-  const section3 = listed.find((item) => item.label.startsWith("Section 3:"));
-  assert.ok(section3);
-  assert.ok(Math.abs(section3.excess / 1e6 - 98.01) < 0.01);
+  assert.deepEqual(exceedingParents(nodes), []);
 });
