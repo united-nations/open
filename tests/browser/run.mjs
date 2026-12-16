@@ -34,6 +34,7 @@ const portalChecks = [
   "secretariat-flows",
   "sidebar-years",
   "sidebar-text",
+  "panel-title-layout",
   "data-integrity-fixes",
   "secretariat-sidebar-years",
   ...(profiles[process.env.SITE_VARIANT ?? "public"].regularBudgetOutstanding

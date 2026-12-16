@@ -41,7 +41,8 @@ import {
   uniqueBudgetSources,
 } from "@/lib/budgetSourceCollection";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
-import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
+import { DetailDrawer } from "@/components/DetailDrawer";
+import { PanelTitleRow } from "@/components/PanelTitleRow";
 import { SidebarControls } from "@/components/SidebarControls";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
@@ -466,24 +467,21 @@ export function BudgetPanelShell({
       className="overflow-y-auto sm:w-2/3 sm:min-w-[400px] md:w-1/2 lg:w-1/3 lg:min-w-[500px]"
     >
       <div className="sticky top-0 z-10 border-b border-gray-300 bg-white px-6 pt-4 pb-2 sm:px-8 sm:pt-6 sm:pb-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <h2
-              id={titleId}
-              className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
-            >
-              <DrawerTitle>{title}</DrawerTitle>
-            </h2>
-          </div>
-          <div className="flex items-center gap-2">
-            {yearControl}
-            <SidebarControls
-              shareHash={`${hashPrefix}=${encodeURIComponent(id)}`}
-              onClose={onClose}
-              closeLabel="Close sidebar"
-            />
-          </div>
-        </div>
+        <PanelTitleRow
+          titleId={titleId}
+          title={title}
+          className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
+          controls={
+            <>
+              {yearControl}
+              <SidebarControls
+                shareHash={`${hashPrefix}=${encodeURIComponent(id)}`}
+                onClose={onClose}
+                closeLabel="Close sidebar"
+              />
+            </>
+          }
+        />
       </div>
       <div className="px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8">{children}</div>
     </DetailDrawer>
@@ -650,30 +648,25 @@ function BudgetDetailSidebar({
     >
       {/* Header */}
       <div className="sticky top-0 z-10 border-b border-gray-300 bg-white px-6 pt-4 pb-2 sm:px-8 sm:pt-6 sm:pb-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <h2
-              id={titleId}
-              className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
-            >
-              <DrawerTitle>
-                {node.tier === "mission" ? (node.code ?? node.label) : heading}
-              </DrawerTitle>
-            </h2>
-            <p className="mt-1 text-sm text-gray-600">
-              {node.entity?.acronym ? `${node.entity.acronym} · ` : ""}
-              {subtitle()} · {meta.fiscalYear}
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            {yearControl}
-            <SidebarControls
-              shareHash={`${hashPrefix}=${encodeURIComponent(node.id)}`}
-              onClose={onClose}
-              closeLabel="Close sidebar"
-            />
-          </div>
-        </div>
+        <PanelTitleRow
+          titleId={titleId}
+          title={node.tier === "mission" ? (node.code ?? node.label) : heading}
+          className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
+          controls={
+            <>
+              {yearControl}
+              <SidebarControls
+                shareHash={`${hashPrefix}=${encodeURIComponent(node.id)}`}
+                onClose={onClose}
+                closeLabel="Close sidebar"
+              />
+            </>
+          }
+        />
+        <p className="mt-1 text-sm text-gray-600">
+          {node.entity?.acronym ? `${node.entity.acronym} · ` : ""}
+          {subtitle()} · {meta.fiscalYear}
+        </p>
       </div>
 
       {/* Content */}
