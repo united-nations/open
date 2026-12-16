@@ -2,6 +2,9 @@ import type { CSSProperties } from "react";
 import { HomeChartCards } from "@/components/HomeChartCards";
 import { HomeSearchField } from "@/components/search/SearchTriggers";
 import { visibleSecretariatNav, visibleSystemNav } from "@/lib/navigation";
+import Link from "next/link";
+import { FEATURES } from "@/lib/featureFlags";
+import { HomeKeyFigures } from "./HomeKeyFigures";
 import { HomeQuestions } from "./HomeQuestions";
 
 /**
@@ -39,7 +42,24 @@ export function PortalHome() {
         See where the money comes from and where it goes, for the UN System and
         for the budgets of the UN Secretariat.
       </p>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-600">
+        This site brings together financial data that the UN publishes: CEB
+        Financial Statistics for the UN System, and the budget documents and
+        financial reports of the UN Secretariat
+        {FEATURES.pooledFunds
+          ? ", with pooled-fund data from the MPTF Office Gateway and the OCHA Pooled Funds Data Hub"
+          : ""}
+        . The original sources are the{" "}
+        <Link
+          href="/about/#disclaimer"
+          className="underline underline-offset-2 hover:text-un-blue-text"
+        >
+          official record
+        </Link>
+        .
+      </p>
       <HomeSearchField className="mt-6" />
+      <HomeKeyFigures />
 
       <div
         className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-y-0"

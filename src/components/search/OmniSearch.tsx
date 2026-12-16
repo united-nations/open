@@ -100,7 +100,18 @@ interface HitTarget {
 interface Hit {
   record: SearchRecord;
   targets: HitTarget[];
+  /**
+   * True if Enter shows the data views instead of opening the first: a
+   * country with both contributions and expenditure in the country, read
+   * from a page that shows neither. The two are different questions, so
+   * neither is a silent default.
+   */
+  choose: boolean;
 }
+
+/** Drawers of a country: money from it, and money used in it. */
+const CONTRIBUTOR_DRAWER = "donor";
+const LOCATION_DRAWER = "country";
 
 const GATES = {
   route: isRouteEnabled,
@@ -153,7 +164,24 @@ function hitOf(record: SearchRecord, year: number, route: string): Hit {
   }));
   // Stable: the index order stays within each group.
   targets.sort((a, b) => Number(b.onPage) - Number(a.onPage));
-  return { record, targets };
+  const drawerOf = (item: HitTarget) =>
+    "drawer" in item.target ? item.target.drawer : undefined;
+  const location = targets.findIndex(
+    (item) => drawerOf(item) === LOCATION_DRAWER,
+  );
+  const both =
+    location >= 0 &&
+    targets.some((item) => drawerOf(item) === CONTRIBUTOR_DRAWER);
+  const choose = both && !targets.some((item) => item.onPage);
+  if (choose) {
+    // The two main views of a country first: contributions, expenditure.
+    const [item] = targets.splice(location, 1);
+    const contributor = targets.findIndex(
+      (target) => drawerOf(target) === CONTRIBUTOR_DRAWER,
+    );
+    targets.splice(contributor + 1, 0, item);
+  }
+  return { record, targets, choose };
 }
 
 /** "No data for 2025 · opens 2023". */
@@ -457,7 +485,11 @@ export function OmniSearch() {
                     <div key={record.id} className="contents">
                       <CommandItem
                         value={`hit:${record.id}`}
-                        onSelect={() => go(single)}
+                        onSelect={() => {
+                          if (!hit.choose) return go(single);
+                          setExpanded(record.id);
+                          setValue(`sub:${record.id}:0`);
+                        }}
                         className="min-h-11 gap-3 px-3 py-2"
                       >
                         <Icon aria-hidden className="size-4" />
@@ -483,7 +515,9 @@ export function OmniSearch() {
                         </span>
                         {more && (
                           <span className="sr-only">
-                            {`Opens ${single.label}. Right arrow: ${hit.targets.length} data views.`}
+                            {hit.choose
+                              ? `${hit.targets.length} data views. Enter: choose one.`
+                              : `Opens ${single.label}. Right arrow: ${hit.targets.length} data views.`}
                           </span>
                         )}
                       </CommandItem>
@@ -536,7 +570,8 @@ export function OmniSearch() {
                                 </span>
                               )}
                             </span>
-                            {(item.onPage || position === 0) && (
+                            {(item.onPage ||
+                              (position === 0 && !hit.choose)) && (
                               <span className="text-xs text-muted-foreground">
                                 {item.onPage ? "this page" : "default"}
                               </span>

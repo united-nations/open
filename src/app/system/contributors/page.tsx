@@ -28,6 +28,10 @@ export default function SystemContributorsPage() {
         <ContributorsTreemap />
         <CebAssessmentRevenueNote />
         <div className="mt-12">
+          <p className="mb-4 text-sm text-gray-600">
+            The trend charts below show all UN System organizations. The
+            organization filter of the chart above does not apply to them.
+          </p>
           <DeferredChart
             id="contributor-trends"
             label="Load contribution trends"

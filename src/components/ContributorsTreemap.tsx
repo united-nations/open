@@ -20,6 +20,7 @@ import {
 import { useYearResource } from "@/hooks/useYearResource";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import type { Entity } from "@/types";
+import { withQueryParam } from "@/lib/urlParams";
 
 import {
   GroupedTreemap,
@@ -110,6 +111,8 @@ function describeSignedBreakdown(
   return `Revenue including signed adjustments: ${formatBudget(netTotal)}. Financing instruments: ${instruments}.`;
 }
 
+const ORGANIZATION_PARAM = "organization";
+
 export function ContributorsTreemap() {
   const chartSearch = useChartSearch("contributors");
   const listOptions = useListOptions();
@@ -119,7 +122,28 @@ export function ContributorsTreemap() {
   const [selectedContributor, setSelectedContributor] =
     useState<Contributor | null>(null);
   const [loading, setLoading] = useState(true);
-  const [organization, setOrganization] = useState("all");
+  // The organization filter is kept in `?organization=` (replaceState, so
+  // Back still leaves the page or closes the panel). The treemap draws
+  // nothing before its data loads, so reading the URL on the first client
+  // render gives the same hydrated HTML.
+  const [organization, setOrganizationState] = useState(() =>
+    typeof window === "undefined"
+      ? "all"
+      : (new URLSearchParams(window.location.search)
+          .get(ORGANIZATION_PARAM)
+          ?.trim() ??
+          "all") ||
+        "all",
+  );
+  const setOrganization = useCallback((next: string) => {
+    setOrganizationState(next);
+    const href = withQueryParam(
+      window.location.href,
+      ORGANIZATION_PARAM,
+      next === "all" ? null : next,
+    );
+    window.history.replaceState(window.history.state, "", href);
+  }, []);
   // While the financing key is open (or previewed), tiles are colored by
   // financing instrument instead of by contributor group.
   const [byFunding, setByFunding] = useState(false);

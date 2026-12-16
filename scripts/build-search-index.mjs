@@ -64,6 +64,8 @@ const PAGE_ALIASES = {
     "assessed contributions",
     "outstanding assessments",
     "arrears",
+    "unpaid assessments",
+    "liquidity",
   ],
   "/system/pooled-funds": [
     "pooled funds",
@@ -84,6 +86,8 @@ const PAGE_ALIASES = {
     "honor roll",
     "outstanding contributions",
     "arrears",
+    "unpaid assessments",
+    "liquidity",
     "scale of assessments",
   ],
   "/secretariat/peacekeeping-budget/contributors": [
@@ -92,6 +96,8 @@ const PAGE_ALIASES = {
     "arrears",
   ],
   "/secretariat/trust-funds": ["extrabudgetary", "XB"],
+  // The menu calls this page "Methodology".
+  "/about": ["methodology", "sources", "data sources", "disclaimer"],
 };
 
 function uniq(values) {
