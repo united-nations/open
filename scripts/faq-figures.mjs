@@ -116,6 +116,18 @@ export function loadFaqFigures(root) {
     `ppb.${year}.extrabudgetary`,
     bn(need(budget?.values.extrabudgetary, "extrabudgetary expenditure")),
   );
+  // UNHCR (Sect. 25), UNRWA (Sect. 26) and UN-Women (Sect. 17): their
+  // extrabudgetary expenditure is part of the programme-budget figure.
+  const separateBudgets = ["section-17", "section-25", "section-26"].map(
+    (id) => {
+      const node = ppb.nodes.find((item) => item.id === id);
+      return need(node?.values.extrabudgetary, `${id} extrabudgetary`);
+    },
+  );
+  add(
+    `ppb.${year}.extrabudgetary-unhcr-unrwa-unwomen`,
+    bn(sum(separateBudgets)),
+  );
 
   // Source dates. The latest year in the manifest gives the current snapshot.
   add(

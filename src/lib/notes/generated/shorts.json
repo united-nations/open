@@ -231,6 +231,14 @@
     "rank": 5,
     "charts": ["locations-map"]
   },
+  "location-coverage-by-year": {
+    "kind": "faq",
+    "short": "The location data reports peacekeeping by country from 2019, and under its own name from 2020; earlier years show one global amount or none.",
+    "question": "Why does peacekeeping appear differently on the Locations page in some years?",
+    "group": "which-number",
+    "rank": 8,
+    "charts": ["locations-map"]
+  },
   "location-totals": {
     "kind": "faq",
     "short": "Country totals exclude amounts that organizations report for regions or for global work.",
@@ -269,7 +277,7 @@
   },
   "overview-2025-apportionments": {
     "kind": "limitation",
-    "short": "For 2025, peacekeeping in the overview shows approved budgets for July 2024 to June 2025, not expenditure.",
+    "short": "For 2025, the Residual Mechanism’s assessed figure is its approved budget. Peacekeeping, including support in Headquarters departments, shows expenditure for July 2024 to June 2025.",
     "charts": ["secretariat-overview"]
   },
   "pooled-funds-not-additive": {
@@ -287,7 +295,7 @@
   },
   "ppb-provisional": {
     "kind": "limitation",
-    "short": "The 2026 budget documents for UNHCR and UN-Women call their 2024 expenditure provisional.",
+    "short": "Some budget sections say that their expenditure is not final: 13 sections for 2024 and 12 sections for 2025.",
     "charts": ["programme-budget"]
   },
   "programme-vs-regular-budget": {
@@ -300,12 +308,12 @@
   },
   "rb-grants-to-entities": {
     "kind": "definition",
-    "short": "The programme budget shows regular-budget grants for UNHCR, UNRWA and UN-Women.",
+    "short": "The programme budget shows regular-budget grants for UNHCR, UNRWA and UN-Women. The expenditure view also includes their extrabudgetary expenditure.",
     "charts": ["programme-budget"]
   },
   "rb-outstanding-snapshot": {
     "kind": "definition",
-    "short": "The Committee on Contributions shows the amount outstanding on 30 September, including earlier years.",
+    "short": "The Committee on Contributions shows the amount outstanding at the end of September (4 October in 2019, 8 October in 2021), including earlier years.",
     "charts": ["rb-contributors"]
   },
   "regular-budget-definition": {
@@ -383,7 +391,7 @@
   },
   "unhcr-unrwa-unwomen": {
     "kind": "faq",
-    "short": "The programme budget shows a regular-budget grant for each of these organizations.",
+    "short": "Each of these organizations receives a regular-budget grant, and the programme budget documents also report their extrabudgetary expenditure.",
     "question": "Why do UNHCR, UNRWA and UN-Women appear in the Secretariat’s budget?",
     "group": "who-is-counted",
     "rank": 2,

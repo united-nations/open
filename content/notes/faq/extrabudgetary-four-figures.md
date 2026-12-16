@@ -19,7 +19,7 @@ sources:
   - { label: "Report of the Secretary-General on the Work of the Organization", url: "https://www.un.org/en/annualreport" }
 uses: [extrabudgetary-definition, ceb-revenue-not-cash, trust-fund-schedules-scope]
 owner: open-data
-last_checked: 2026-12-13
+last_checked: 2026-12-16
 status: current
 ---
 The pages use different measures. For 2025:
@@ -27,4 +27,4 @@ The pages use different measures. For 2025:
 - **UN System pages.** CEB reports {{ceb.2025.voluntary}} in voluntary revenue for the UN Secretariat.
 - **Extrabudgetary page.** The audited trust fund schedules show {{trust-funds.2025.expenditure}} in expenditure.
 - **Secretariat overview.** The annual report data shows {{overview.2025.extrabudgetary}} in extrabudgetary expenditure.
-- **Programme budget.** The budget documents show {{ppb.2025.extrabudgetary}} in extrabudgetary expenditure.
+- **Programme budget.** The budget documents show {{ppb.2025.extrabudgetary}} in extrabudgetary expenditure. This includes {{ppb.2025.extrabudgetary-unhcr-unrwa-unwomen}} for UNHCR, UNRWA and UN-Women, which the other three figures do not include.
