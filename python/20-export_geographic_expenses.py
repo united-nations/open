@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_geographic_reporting_entities
 from utils import (normalize_entity, normalize_country_name, canonical_geographic_area, un_country_name,
-                   GEOGRAPHIC_AREA_TYPES, M49_AREA_PARENTS, M49_REGION_BY_ISO3, geographic_entity_label)
+                   GEOGRAPHIC_AREA_TYPES, M49_AREA_PARENTS, M49_REGION_BY_ISO3, geographic_entity_labels)
 
 spec = importlib.util.spec_from_file_location('expenses_export', Path(__file__).with_name('07-export_expenses_json.py'))
 expenses = importlib.util.module_from_spec(spec)
@@ -37,8 +37,7 @@ AMBIGUOUS = {'Middle East', 'Middle East and North Africa', 'Eastern mediterrane
 
 def build_geography(frame):
     frame = select_geographic_totals(frame).fillna({'region': '', 'country/territory': ''})
-    frame['entity'] = [geographic_entity_label(normalize_entity(agency), year)
-                       for agency, year in zip(frame.agency, frame.calendar_year)]
+    frame['entity'] = frame.agency.map(normalize_entity)
     result = {}
     country_info = {}
     for name in frame.loc[frame.location_type == 'COU', 'country/territory'].unique():
@@ -108,6 +107,9 @@ def build_geography(frame):
         for row in records.values():
             row['total'] = sum(row['entities'].values())
             row['sourceCodes'] = dict(sorted(row['sourceCodes'].items()))
+            # Year-scoped source scope of an organization key (C-09).
+            if labels := geographic_entity_labels(row['entities'], int(year)):
+                row['entityLabels'] = labels
             row['sourceRegions'] = [
                 {'region': parent, 'total': sum(entities.values()), 'entities': entities}
                 for parent, entities in sorted(row['sourceRegions'].items())

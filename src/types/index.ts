@@ -550,6 +550,8 @@ export interface CountryExpense {
   entities: Record<string, number>;
   /** CEB entity codes as the source rows print them, by organization. */
   sourceCodes?: Record<string, string[]>;
+  /** Year-scoped source scope of an organization key, e.g. "UN Secretariat incl. UN-Habitat". */
+  entityLabels?: Record<string, string>;
 }
 
 export interface EntitySpendingBreakdown {

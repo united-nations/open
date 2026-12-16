@@ -4,7 +4,7 @@ import pandas as pd
 from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_reporting_entities, resolve_geographic_reporting_entities, source_codes_by_entity, split_source_codes
 from pathlib import Path
 import country_converter as coco
-from utils import normalize_entity, normalize_country_name, un_country_name, M49_REGION_BY_ISO3, geographic_entity_label
+from utils import normalize_entity, normalize_country_name, un_country_name, M49_REGION_BY_ISO3, geographic_entity_labels
 from country_coordinates import COUNTRY_CENTROIDS
 
 OUT = Path("public/data")
@@ -35,7 +35,7 @@ def load_country_expenses() -> pd.DataFrame:
     df = select_geographic_totals(pd.read_csv("data/ceb/clean/expenses_by_country_region_sub_agency.csv"))
     df = resolve_geographic_reporting_entities(df, pd.read_csv("data/ceb/clean/expenses_sub_agency.csv"))
     df = df.rename(columns={"calendar_year": "year", "agency": "entity", "country/territory": "country"})
-    df["entity"] = [geographic_entity_label(normalize_entity(entity), year) for entity, year in zip(df["entity"], df["year"])]
+    df["entity"] = df["entity"].map(normalize_entity)
     df = df[df["location_type"] == "COU"]
     # Resolve each source label once. Preserve unrecognized country-level rows
     # rather than silently dropping their money; map positions are illustrative.
@@ -149,6 +149,8 @@ def export_country_expenses(country: pd.DataFrame):
                 "lat": coords[0], "long": coords[1],
                 "total": round(group["amount"].sum(), 2),
                 "entities": {k: round(v, 2) for k, v in entities.items()},
+                # Year-scoped source scope of an organization key (C-09).
+                **({"entityLabels": labels} if (labels := geographic_entity_labels(entities, int(year))) else {}),
                 **({"sourceCodes": {entity: sorted(set(group.loc[group.entity == entity, "source_agency"].astype(str)))
                                     for entity in entities}} if "source_agency" in group else {}),
             })

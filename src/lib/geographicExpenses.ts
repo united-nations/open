@@ -22,6 +22,8 @@ export interface GeographicExpense {
   long: number;
   total: number;
   entities: Record<string, number>;
+  /** Year-scoped source scope of an organization key, e.g. "UN Secretariat incl. UN-Habitat". */
+  entityLabels?: Record<string, string>;
   notes: string[];
   sourceLabels: string[];
 }
