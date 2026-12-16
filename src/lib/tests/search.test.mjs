@@ -460,3 +460,30 @@ test("initials name one record only", () => {
     for (const name of record.exactAliases ?? [])
       assert.deepEqual([...names.get(fold(name))], [record.id], name);
 });
+
+test("staff-only organizations open the staff drawer in the full profile", () => {
+  for (const code of [
+    "CEB",
+    "ICJ",
+    "ICSC",
+    "ITCILO",
+    "JIU",
+    "UNICC",
+    "UNJSPF",
+  ]) {
+    const record = index.records.find(
+      (item) =>
+        (item.id === `org:${code}` || item.id === `sec:${code}`) &&
+        item.targets.some(
+          (target) =>
+            target[0] === "personnel" && target[1] === `org|${code}|all`,
+        ),
+    );
+    assert.ok(record, code);
+  }
+  const jiu = top("JIU");
+  assert.ok(
+    jiu.targets.some((target) => target[0] === "personnel"),
+    JSON.stringify(jiu),
+  );
+});

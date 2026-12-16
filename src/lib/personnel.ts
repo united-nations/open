@@ -1,4 +1,5 @@
 import { formatCount } from "@un-eosg/ui/format-budget";
+import type { Entity } from "@/types";
 /** CEB HR dimensions retain their own organization scope, independent of finance. */
 export interface PersonnelOrganization {
   org: string;
@@ -331,4 +332,52 @@ export function personnelCompositionTrend(
     };
   });
   return { series, points };
+}
+
+/**
+ * Organizations in the CEB HR statistics that have no UN System Chart
+ * grouping in entities.json. Staff views only: the finance pages keep
+ * entities.json as it is. The placement is this site's choice, not a
+ * grouping published by the UN System Chart.
+ */
+export const STAFF_ORGANIZATION_GROUPS: Readonly<
+  Record<string, { name: string; group: string }>
+> = {
+  ITCILO: {
+    name: "International Training Centre of the International Labour Organization",
+    group: "Research and Training",
+  },
+  UNICC: {
+    name: "United Nations International Computing Centre",
+    group: "Other Entities",
+  },
+};
+
+/**
+ * The entity metadata with the staff-only organizations placed. Fails
+ * loudly when entities.json gives one of them a grouping (remove it here).
+ */
+export function withStaffOrganizations<T extends Entity>(
+  metadata: readonly T[],
+  create: (code: string) => T,
+): T[] {
+  const out = metadata.map((entity) => {
+    const placed = STAFF_ORGANIZATION_GROUPS[entity.entity];
+    if (!placed) return entity;
+    if (entity.system_grouping)
+      throw new Error(
+        `${entity.entity} has a grouping in entities.json; remove it from STAFF_ORGANIZATION_GROUPS`,
+      );
+    return { ...entity, system_grouping: placed.group, category: placed.group };
+  });
+  for (const [code, placed] of Object.entries(STAFF_ORGANIZATION_GROUPS)) {
+    if (out.some((entity) => entity.entity === code)) continue;
+    out.push({
+      ...create(code),
+      entity_long: placed.name,
+      system_grouping: placed.group,
+      category: placed.group,
+    });
+  }
+  return out;
 }

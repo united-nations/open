@@ -1,4 +1,6 @@
 "use client";
+import { withStaffOrganizations } from "@/lib/personnel";
+import { createUncategorizedEntity } from "@/lib/entities";
 
 import { useState } from "react";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
@@ -26,7 +28,10 @@ const VIEWS = [
 ] as const satisfies readonly { value: WorkforceView; label: string }[];
 
 const emptyMetadata: Entity[] = [];
-const loadMetadata = () => loadStaticData<Entity[]>("entities.json");
+const loadMetadata = () =>
+  loadStaticData<Entity[]>("entities.json").then((metadata) =>
+    withStaffOrganizations(metadata, createUncategorizedEntity),
+  );
 
 const VIEW_DESCRIPTIONS: Record<WorkforceView, string> = {
   overall: "Headcount of reported staff at 31 December each year.",

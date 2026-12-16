@@ -102,13 +102,14 @@ export async function buildSearchIndex() {
   const { moduleAt } = await import("../src/lib/tests/moduleAt.mjs");
   const cwd = process.cwd();
   process.chdir(ROOT);
-  let navigation, functions, deepLinks, searchLib, aliasLib;
+  let navigation, functions, deepLinks, searchLib, aliasLib, personnelLib;
   try {
     navigation = await moduleAt("src/lib/navigation.ts");
     functions = await moduleAt("src/lib/functions.ts");
     deepLinks = await moduleAt("src/lib/deepLinks.ts");
     searchLib = await moduleAt("src/lib/search/index.ts");
     aliasLib = await moduleAt("src/lib/search/aliases.ts");
+    personnelLib = await moduleAt("src/lib/personnel.ts");
   } finally {
     process.chdir(cwd);
   }
@@ -360,6 +361,33 @@ export async function buildSearchIndex() {
       targets,
     });
     addDerivedAliases(record, entities.get(code)?.entity_description);
+    actorRecords.set(code, record);
+  }
+
+  // Organizations with staff data only (CEB, ICJ, JIU, UNJSPF, …): the
+  // staff target joins the Secretariat entity record when there is one;
+  // otherwise a record with the staff target alone. Profiles without the
+  // staff drawer drop that target (and a record without another target).
+  for (const [code, { years }] of staffOrgs) {
+    if (orgRecords.has(code)) continue;
+    const staffTarget = target("personnel", personnelValue(code), years);
+    const actor = actorRecords.get(code);
+    if (actor) {
+      actor.targets.push(staffTarget);
+      continue;
+    }
+    const entity = entities.get(code);
+    const placed = personnelLib.STAFF_ORGANIZATION_GROUPS[code];
+    const long = entity?.entity_long ?? placed?.name;
+    const record = add({
+      id: `org:${code}`,
+      type: "organization",
+      label: long && long !== code ? long : code,
+      code: long && long !== code ? code : undefined,
+      context: entity?.system_grouping ?? placed?.group,
+      targets: [staffTarget],
+    });
+    addDerivedAliases(record, entity?.entity_description);
     actorRecords.set(code, record);
   }
 

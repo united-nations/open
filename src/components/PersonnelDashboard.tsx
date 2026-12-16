@@ -1,4 +1,6 @@
 "use client";
+import { withStaffOrganizations } from "@/lib/personnel";
+import { createUncategorizedEntity } from "@/lib/entities";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
@@ -64,7 +66,10 @@ export function PersonnelDashboard({
     null,
   );
   const loadMetadata = useCallback(
-    () => loadStaticData<Entity[]>("entities.json"),
+    () =>
+      loadStaticData<Entity[]>("entities.json").then((metadata) =>
+        withStaffOrganizations(metadata, createUncategorizedEntity),
+      ),
     [],
   );
   const { value: metadata } = useYearResource<Entity[] | null>(

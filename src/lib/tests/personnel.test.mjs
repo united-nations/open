@@ -218,3 +218,31 @@ test("group trends aggregate reported staff and keep unavailable years as gaps",
     null,
   );
 });
+
+test("no staff organization is Uncategorized in any year", async () => {
+  const fs = await import("node:fs");
+  const { withStaffOrganizations } = await moduleAt("src/lib/personnel.ts");
+  const { createUncategorizedEntity } = await moduleAt("src/lib/entities.ts");
+  const metadata = withStaffOrganizations(
+    JSON.parse(fs.readFileSync("public/data/entities.json", "utf8")),
+    createUncategorizedEntity,
+  );
+  const grouping = new Map(
+    metadata.map((entity) => [entity.entity, entity.system_grouping]),
+  );
+  const files = fs
+    .readdirSync("public/data")
+    .filter((name) => /^personnel-\d{4}\.json$/.test(name));
+  assert.ok(files.length >= 9);
+  for (const name of files) {
+    const data = JSON.parse(fs.readFileSync(`public/data/${name}`, "utf8"));
+    for (const { org } of data.organizations)
+      assert.ok(grouping.get(org), `${name}: ${org} has no grouping`);
+  }
+  assert.throws(() =>
+    withStaffOrganizations(
+      [{ ...createUncategorizedEntity("UNICC"), system_grouping: "X" }],
+      createUncategorizedEntity,
+    ),
+  );
+});
