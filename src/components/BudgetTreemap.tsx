@@ -3116,10 +3116,36 @@ export function BudgetTreemap({
             {filteredPrevious && " · the change is against the year before"}
           </p>
 
-          {(meta.omitted ?? []).length > 0 && (
+          {(meta.omitted ?? []).length > 0 &&
+            [
+              ...(meta.omitted ?? []).reduce((groups, o) => {
+                if (o.includedIn)
+                  groups.set(o.includedIn, [
+                    ...(groups.get(o.includedIn) ?? []),
+                    o.label,
+                  ]);
+                return groups;
+              }, new Map<string, string[]>()),
+            ].map(([containerId, labels]) => {
+              // An entity without its own amount that a published node
+              // includes (ECCC and RSCSL in their combined row) is drawn.
+              const container = byId[containerId];
+              if (!container)
+                throw new Error(
+                  `Omitted entities are included in ${containerId}, which is not in the data`,
+                );
+              return (
+                <p key={containerId}>
+                  The budget prints no separate total for {labels.join(" and ")}
+                  . They are drawn together in “{container.label}”.
+                </p>
+              );
+            })}
+          {(meta.omitted ?? []).some((o) => !o.includedIn) && (
             <p>
               Not drawn, because the budget prints no total for them:{" "}
               {(meta.omitted ?? [])
+                .filter((o) => !o.includedIn)
                 .map(
                   (o) =>
                     o.label +
