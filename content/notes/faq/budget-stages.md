@@ -8,7 +8,7 @@ question: "What do “proposed”, “approved” and “expenditure” mean in 
 datasets: [ppb, pk-budget]
 charts: [programme-budget, peacekeeping-budget]
 aliases: [proposed, approved, expenditure, budget document, A/80/6, budget cycle]
-short: "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used. Each stage comes from a different document."
+short: "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used, and each comes from a different document."
 see:
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }
   - { label: "Peacekeeping budget", href: "/secretariat/peacekeeping-budget/" }

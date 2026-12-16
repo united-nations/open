@@ -8,7 +8,7 @@ question: "Why do the figures differ from OCHA FTS, UN Info or an organizationâ€
 datasets: [ceb-finance]
 charts: [locations-map, entities-treemap]
 aliases: [FTS, Financial Tracking Service, UN Info, UNINFO, annual report, different figure, mismatch, does not match, other source]
-short: "Each source measures something different: CEB data shows what UN organizations recorded in their accounts, FTS tracks humanitarian funding, and UN Info shows the plans of UN country teams."
+short: "Each source measures something different: UN System pages show what organizations recorded in their accounts, while humanitarian tracking and country-team planning data use other scopes and timing."
 see:
   - { label: "Locations", href: "/system/locations/" }
 uses: [ceb-accrual-basis, location-totals-not-allocated]

@@ -8,7 +8,7 @@ question: "How do the UN System and the UN Secretariat figures relate?"
 datasets: [ceb-finance, ppb]
 charts: [entities-treemap]
 aliases: [UN System, UN Secretariat, the UN, UN budget, principal organs, Charter, funds and programmes, specialized agencies]
-short: "The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added."
+short: "The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it and the two totals should not be added."
 see:
   - { label: "UN System", href: "/system/" }
   - { label: "UN Secretariat", href: "/secretariat/" }

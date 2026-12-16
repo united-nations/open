@@ -8,7 +8,7 @@ question: "Why do the peacekeeping totals differ between the UN System and Peace
 datasets: [ceb-finance, pk-budget]
 charts: [entities-treemap, peacekeeping-budget]
 aliases: [UN-DPO, peacekeeping, DPO, 2024/25, Peacekeeping Operations, July to June]
-short: "For the same July–June year, the UN System pages show the accrual expenses in the audited financial statements, and the Peacekeeping budget page shows expenditure on the budget basis."
+short: "For the same July–June year, the UN System pages show the expenses in the audited financial statements, and the Peacekeeping budget page shows expenditure on the budget basis."
 see:
   - { label: "Peacekeeping Operations in the Organizations chart", href: "/system/organizations/#entity=Peacekeeping%20Operations" }
   - { label: "Peacekeeping budget", href: "/secretariat/peacekeeping-budget/" }
@@ -21,9 +21,9 @@ status: current
 ---
 Both cover the same July–June year, but they measure it on different accounting bases:
 
-- **UN System pages:** the expenses in the audited financial statements of peacekeeping operations, on the accrual basis (IPSAS). CEB shows the year from 1 July 2024 to 30 June 2025 as 2025.
+- **UN System pages:** the expenses in the audited financial statements of peacekeeping operations, as recorded under international public sector accounting standards. CEB shows the year from 1 July 2024 to 30 June 2025 as 2025.
 - **Peacekeeping budget page:** expenditure against the approved budgets, from the performance reports, on the budget basis. The same year is shown as 2024/25.
 
 The accounts include items that the budget does not count, such as credits returned to Member States, donated premises and the write-off of assets. So the two figures differ even though they describe the same operations.
 
-CEB names this line “UN-DPO” after the Department of Peace Operations, but it covers the accounts of all peacekeeping operations and their shared support, not only the department. Two older operations, UNTSO and UNMOGIP, are paid from the regular budget, so they are in the “UN Secretariat” line and not in the peacekeeping figures.
+CEB names this line “UN-DPO” after the Department of Peace Operations, but it covers the accounts of all peacekeeping operations and their shared support, not only the department. Two older operations, the UN Truce Supervision Organization and the UN Military Observer Group in India and Pakistan, are paid from the regular budget, so they are in the “UN Secretariat” line and not in the peacekeeping figures.

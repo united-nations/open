@@ -8,7 +8,7 @@ question: "Why do UNHCR, UNRWA and UN-Women appear in the Secretariat’s budget
 datasets: [ceb-finance, ppb, arwo]
 charts: [entities-treemap, programme-budget, secretariat-overview]
 aliases: [UNHCR, UNRWA, UN-Women, UN Women, double counting, sections 17 25 26, grants]
-short: "The regular budget pays a part of their costs, so the programme budget has a section for each. The UN System pages show each organization as a whole."
+short: "The regular budget pays a part of their costs, so the programme budget has a section for each, while the UN System pages show each organization as a whole."
 see:
   - { label: "UNHCR in the Organizations chart", href: "/system/organizations/#entity=UNHCR" }
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }

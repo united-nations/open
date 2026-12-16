@@ -19,7 +19,7 @@
   },
   "budget-stages": {
     "kind": "faq",
-    "short": "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used. Each stage comes from a different document.",
+    "short": "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used, and each comes from a different document.",
     "question": "What do “proposed”, “approved” and “expenditure” mean in the Secretariat budget figures?",
     "group": "which-number",
     "rank": 4,
@@ -81,7 +81,7 @@
   },
   "contributor-change": {
     "kind": "faq",
-    "short": "Contributions are recorded when they are agreed, so a large multi-year agreement can raise one year. Totals also change when organizations report contributor detail for some years only.",
+    "short": "Contributions are recorded when they are agreed, so a large multi-year agreement can raise one year, and totals also change when organizations report contributor detail for some years only.",
     "question": "Why does a contributor’s total rise or fall sharply from one year to the next?",
     "group": "payments",
     "rank": 6,
@@ -89,7 +89,7 @@
   },
   "country-names": {
     "kind": "faq",
-    "short": "Names follow the source data. They do not imply any opinion on the legal status of any country, territory or area or of its authorities.",
+    "short": "Names follow the source data and do not imply any opinion on the legal status of any country, territory or area or of its authorities.",
     "question": "Why are some countries and areas named as they are?",
     "group": "using-data",
     "rank": 9,
@@ -97,7 +97,7 @@
   },
   "country-total": {
     "kind": "faq",
-    "short": "On the Contributors page, select the government to see what UN System organizations recorded from it in the year. The total already includes regular-budget and peacekeeping assessments.",
+    "short": "On the Contributors page, select the government to see what UN System organizations recorded from it in the year, including regular-budget and peacekeeping assessments.",
     "question": "Where can I see how much one country gives to the UN System?",
     "group": "payments",
     "rank": 5,
@@ -109,7 +109,7 @@
   },
   "data-currency": {
     "kind": "faq",
-    "short": "Each source covers its own years: for example, the UN System organization figures cover {{years.entitySpending}}. Not every organization reports every year.",
+    "short": "Each source covers its own years, for example {{years.entitySpending}} for the UN System organizations, and not every organization reports every year.",
     "question": "Which years and reporting dates do the figures cover?",
     "group": "using-data",
     "rank": 5,
@@ -187,7 +187,7 @@
   },
   "funding-terms": {
     "kind": "faq",
-    "short": "Assessed contributions are amounts that members must pay. Voluntary contributions are core (for any use) or earmarked (for a purpose, place or project).",
+    "short": "Assessed contributions are amounts that members must pay, and voluntary contributions are core (for any use) or earmarked (for a purpose, place or project).",
     "question": "What do assessed, core and earmarked contributions mean?",
     "group": "money-terms",
     "rank": 2,
@@ -200,7 +200,7 @@
   },
   "goals-not-specified": {
     "kind": "faq",
-    "short": "“Non-SDG” is expenditure that organizations reported as outside the goals. “Not specified” is the rest of each organization’s total, which it did not report against a goal or as Non-SDG.",
+    "short": "One is expenditure that organizations reported as outside the goals, and the other is the rest of each organization’s total, which it did not report against any goal.",
     "question": "What do “Non-SDG” and “Not specified” mean on the Goals page?",
     "group": "which-number",
     "rank": 7,
@@ -241,7 +241,7 @@
   },
   "location-country-figure": {
     "kind": "faq",
-    "short": "Locations shows expenditure that UN System organizations reported for work in or for a country. What a government gives is on the Contributors page.",
+    "short": "Locations shows expenditure that UN System organizations reported for work in or for a country, while what a government gives is on the Contributors page.",
     "question": "On the Locations page, does a country’s figure show money used there or money that the country gives?",
     "group": "which-number",
     "rank": 5,
@@ -277,7 +277,7 @@
   },
   "official-source": {
     "kind": "faq",
-    "short": "No. The figures come from data that UN bodies publish, but the original datasets and documents are the official record.",
+    "short": "No: the figures come from data that UN bodies publish, but the original datasets and documents are the official record.",
     "question": "Are the figures on Open UN official?",
     "group": "using-data",
     "rank": 8,
@@ -285,7 +285,7 @@
   },
   "other-sources-differ": {
     "kind": "faq",
-    "short": "Each source measures something different: CEB data shows what UN organizations recorded in their accounts, FTS tracks humanitarian funding, and UN Info shows the plans of UN country teams.",
+    "short": "Each source measures something different: UN System pages show what organizations recorded in their accounts, while humanitarian tracking and country-team planning data use other scopes and timing.",
     "question": "Why do the figures differ from OCHA FTS, UN Info or an organization’s annual report?",
     "group": "which-number",
     "rank": 9,
@@ -301,7 +301,7 @@
   },
   "overhead": {
     "kind": "faq",
-    "short": "Not as one figure. CEB reports “enabling functions” at headquarters and regional level from 2023, but this does not include country offices, so it is not a full measure of overhead.",
+    "short": "Not as one figure, because the reported costs of headquarters and regional functions (from 2023) leave out country offices, so they are not a full measure of overhead.",
     "question": "Is there a figure for overhead or administration costs?",
     "group": "money-terms",
     "rank": 5,
@@ -314,7 +314,7 @@
   },
   "pooled-funds-not-additive": {
     "kind": "faq",
-    "short": "Pooled funds pass money on to UN organizations, which report it again as their own revenue and expenditure. Adding the two would count the same money twice.",
+    "short": "Pooled funds pass money on to UN organizations, which report it again as their own revenue and expenditure, so adding the two would count the same money twice.",
     "question": "Why can the pooled-fund figures not be added to the organizations’ figures?",
     "group": "who-is-counted",
     "rank": 5,
@@ -332,7 +332,7 @@
   },
   "programme-vs-regular-budget": {
     "kind": "faq",
-    "short": "They are the same budget. The programme budget is the document in which the Secretary-General proposes, and the General Assembly approves, the regular budget for one year.",
+    "short": "They are the same budget: the programme budget is the document in which the Secretary-General proposes, and the General Assembly approves, the regular budget for one year.",
     "question": "How does the programme budget relate to the regular budget?",
     "group": "money-terms",
     "rank": 1,
@@ -340,7 +340,7 @@
   },
   "quote-safely": {
     "kind": "faq",
-    "short": "Quote one measure with its year and source. Totals from different pages measure different things and should not be added together.",
+    "short": "Quote one measure with its year and source, because totals from different pages measure different things and should not be added together.",
     "question": "Which figure should I quote, and what should I avoid?",
     "group": "which-number",
     "rank": 8,
@@ -389,7 +389,7 @@
   },
   "system-vs-secretariat": {
     "kind": "faq",
-    "short": "The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added.",
+    "short": "The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it and the two totals should not be added.",
     "question": "How do the UN System and the UN Secretariat figures relate?",
     "group": "who-is-counted",
     "rank": 1,
@@ -397,7 +397,7 @@
   },
   "total-un-cost": {
     "kind": "faq",
-    "short": "For 2025, the organizations that report to CEB recorded $64.4bn in expenditure. This is a gross total: money that one UN organization passes to another can count twice.",
+    "short": "For 2025, UN System organizations reported $64.4bn in expenditure, a gross total in which money that one organization passes to another can count twice.",
     "question": "What is the total expenditure of the UN System?",
     "group": "which-number",
     "rank": 2,
@@ -410,7 +410,7 @@
   },
   "un-dpo": {
     "kind": "faq",
-    "short": "For the same July–June year, the UN System pages show the accrual expenses in the audited financial statements, and the Peacekeeping budget page shows expenditure on the budget basis.",
+    "short": "For the same July–June year, the UN System pages show the expenses in the audited financial statements, and the Peacekeeping budget page shows expenditure on the budget basis.",
     "question": "Why do the peacekeeping totals differ between the UN System and Peacekeeping budget pages?",
     "group": "who-is-counted",
     "rank": 4,
@@ -423,7 +423,7 @@
   },
   "unep-habitat-unodc-itc": {
     "kind": "faq",
-    "short": "They have their own audited financial statements, so CEB reports them apart from the “UN Secretariat”. The Secretariat pages include them.",
+    "short": "They have their own audited financial statements, so the UN System figures show them apart from the “UN Secretariat”, while the Secretariat pages include them.",
     "question": "Why do UNEP, UN-Habitat, UNODC and the International Trade Centre appear separately in the UN System figures?",
     "group": "who-is-counted",
     "rank": 3,
@@ -431,7 +431,7 @@
   },
   "unhcr-unrwa-unwomen": {
     "kind": "faq",
-    "short": "The regular budget pays a part of their costs, so the programme budget has a section for each. The UN System pages show each organization as a whole.",
+    "short": "The regular budget pays a part of their costs, so the programme budget has a section for each, while the UN System pages show each organization as a whole.",
     "question": "Why do UNHCR, UNRWA and UN-Women appear in the Secretariat’s budget?",
     "group": "who-is-counted",
     "rank": 2,
@@ -444,7 +444,7 @@
   },
   "who-pays-not-paid": {
     "kind": "faq",
-    "short": "The honour roll lists the Member States that have paid their regular-budget assessment for the year in full, with the date of payment. It does not show partial payments.",
+    "short": "The honour roll lists the Member States that have paid their regular-budget assessment for the year in full, with the date of payment, but it does not show partial payments.",
     "question": "Which Member States have paid their regular-budget assessment?",
     "group": "payments",
     "rank": 2,
@@ -452,7 +452,7 @@
   },
   "world-bank-imf-excluded": {
     "kind": "faq",
-    "short": "They are specialized agencies of the UN System, but CEB leaves them out of its financial statistics because, as financial institutions, their data is not comparable.",
+    "short": "They are specialized agencies of the UN System, but the shared UN financial statistics leave them out because, as financial institutions, their data is not comparable.",
     "question": "Why are the World Bank Group and the IMF not in the UN System figures?",
     "group": "who-is-counted",
     "rank": 6,

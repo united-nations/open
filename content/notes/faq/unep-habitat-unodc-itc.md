@@ -8,7 +8,7 @@ question: "Why do UNEP, UN-Habitat, UNODC and the International Trade Centre app
 datasets: [ceb-finance, arwo, ppb, trust-funds]
 charts: [entities-treemap, secretariat-overview, trust-funds]
 aliases: [UNEP, UN-Habitat, UNODC, UNCTAD, International Trade Centre, Secretariat perimeter, separate entities]
-short: "They have their own audited financial statements, so CEB reports them apart from the “UN Secretariat”. The Secretariat pages include them."
+short: "They have their own audited financial statements, so the UN System figures show them apart from the “UN Secretariat”, while the Secretariat pages include them."
 see:
   - { label: "Secretariat overview", href: "/secretariat/" }
   - { label: "UNEP in the Organizations chart", href: "/system/organizations/#entity=UNEP" }

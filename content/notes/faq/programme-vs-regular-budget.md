@@ -8,7 +8,7 @@ question: "How does the programme budget relate to the regular budget?"
 datasets: [ppb, rb-assessments]
 charts: [programme-budget, rb-contributors]
 aliases: [programme budget, regular budget, budget document, proposed programme budget]
-short: "They are the same budget. The programme budget is the document in which the Secretary-General proposes, and the General Assembly approves, the regular budget for one year."
+short: "They are the same budget: the programme budget is the document in which the Secretary-General proposes, and the General Assembly approves, the regular budget for one year."
 see:
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }
 sources:

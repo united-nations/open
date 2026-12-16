@@ -8,7 +8,7 @@ question: "What is the total expenditure of the UN System?"
 datasets: [ceb-finance]
 charts: [entities-treemap, functions-chart]
 aliases: [total, whole UN, system total, double counting, 64 billion, gross, expenses]
-short: "For 2025, the organizations that report to CEB recorded {{ceb.2025.total}} in expenditure. This is a gross total: money that one UN organization passes to another can count twice."
+short: "For 2025, UN System organizations reported {{ceb.2025.total}} in expenditure, a gross total in which money that one organization passes to another can count twice."
 see:
   - { label: "Organizations", href: "/system/organizations/" }
 sources:

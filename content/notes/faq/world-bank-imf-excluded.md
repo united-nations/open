@@ -8,7 +8,7 @@ question: "Why are the World Bank Group and the IMF not in the UN System figures
 datasets: [ceb-finance]
 charts: [entities-treemap]
 aliases: [World Bank, IMF, International Monetary Fund]
-short: "They are specialized agencies of the UN System, but CEB leaves them out of its financial statistics because, as financial institutions, their data is not comparable."
+short: "They are specialized agencies of the UN System, but the shared UN financial statistics leave them out because, as financial institutions, their data is not comparable."
 sources:
   - { label: "CEB Data Standards, Standard I, Appendix 3, question 8", url: "https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf" }
   - { label: "World Bank Group financial summary", url: "https://www.worldbank.org/en/about/annual-report/financial-summary" }

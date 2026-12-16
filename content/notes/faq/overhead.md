@@ -8,7 +8,7 @@ question: "Is there a figure for overhead or administration costs?"
 datasets: [ceb-finance]
 charts: [functions-chart, locations-map]
 aliases: [overhead, administration, headquarters, indirect costs, enabling functions, bureaucracy, field, efficiency, management]
-short: "Not as one figure. CEB reports “enabling functions” at headquarters and regional level from 2023, but this does not include country offices, so it is not a full measure of overhead."
+short: "Not as one figure, because the reported costs of headquarters and regional functions (from 2023) leave out country offices, so they are not a full measure of overhead."
 see:
   - { label: "Functions", href: "/system/functions/" }
   - { label: "Locations", href: "/system/locations/" }

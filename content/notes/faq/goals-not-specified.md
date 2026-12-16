@@ -8,7 +8,7 @@ question: "What do “Non-SDG” and “Not specified” mean on the Goals page?
 datasets: [ceb-finance]
 charts: [goals-treemap]
 aliases: [SDG, goals, Non-SDG, Not specified, negative, balance]
-short: "“Non-SDG” is expenditure that organizations reported as outside the goals. “Not specified” is the rest of each organization’s total, which it did not report against a goal or as Non-SDG."
+short: "One is expenditure that organizations reported as outside the goals, and the other is the rest of each organization’s total, which it did not report against any goal."
 sources:
   - { label: "CEB Financial Statistics", url: "https://unsceb.org/financial-statistics" }
 uses: [sdg-snapshots-not-comparable]

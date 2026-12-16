@@ -8,7 +8,7 @@ question: "On the Locations page, does a country’s figure show money used ther
 datasets: [ceb-finance]
 charts: [locations-map]
 aliases: [country, location, programme country, where money goes, contributions by country]
-short: "Locations shows expenditure that UN System organizations reported for work in or for a country. What a government gives is on the Contributors page."
+short: "Locations shows expenditure that UN System organizations reported for work in or for a country, while what a government gives is on the Contributors page."
 see:
   - { label: "Contributors", href: "/system/contributors/" }
 sources:

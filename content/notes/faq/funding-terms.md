@@ -8,7 +8,7 @@ question: "What do assessed, core and earmarked contributions mean?"
 datasets: [ceb-finance, arwo, trust-funds]
 charts: [contributors-treemap, secretariat-overview, trust-funds]
 aliases: [assessed, voluntary, core, unearmarked, un-earmarked, earmarked, non-core, regular resources, other resources, thematic funds, glossary, definitions]
-short: "Assessed contributions are amounts that members must pay. Voluntary contributions are core (for any use) or earmarked (for a purpose, place or project)."
+short: "Assessed contributions are amounts that members must pay, and voluntary contributions are core (for any use) or earmarked (for a purpose, place or project)."
 sources:
   - { label: "CEB Data Standards, Standard IV (revenue by contributor)", url: "https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf" }
 uses: [ceb-assessments-vs-revenue]

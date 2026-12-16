@@ -8,7 +8,7 @@ question: "Which years and reporting dates do the figures cover?"
 datasets: [ceb-finance, arwo, ppb, rb-honour-roll, rb-outstanding, pk-budget]
 charts: [entities-treemap, secretariat-overview, programme-budget, rb-contributors]
 aliases: [latest year, final, provisional, not final, update, "2025", coverage]
-short: "Each source covers its own years: for example, the UN System organization figures cover {{years.entitySpending}}. Not every organization reports every year."
+short: "Each source covers its own years, for example {{years.entitySpending}} for the UN System organizations, and not every organization reports every year."
 sources:
   - { label: "CEB Financial Statistics", url: "https://unsceb.org/financial-statistics" }
   - { label: "Committee on Contributions: honour roll", url: "https://www.un.org/en/ga/contributions/honourroll.shtml" }

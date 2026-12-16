@@ -23,7 +23,7 @@ export const PAGES = {
       "total-un-cost",
       "quote-safely",
       "secretariat-two-tiles",
-      "secretariat-three-totals",
+      "world-bank-imf-excluded",
       "overhead",
     ],
   },

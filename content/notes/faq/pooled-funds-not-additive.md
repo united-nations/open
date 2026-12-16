@@ -8,7 +8,7 @@ question: "Why can the pooled-fund figures not be added to the organizations’ 
 datasets: [mptf, trust-funds, ceb-finance]
 charts: [pooled-funds, trust-funds]
 aliases: [pooled funds, MPTF, Multi-Partner Trust Fund Office, CERF, double counting, Peacebuilding Fund, not additive]
-short: "Pooled funds pass money on to UN organizations, which report it again as their own revenue and expenditure. Adding the two would count the same money twice."
+short: "Pooled funds pass money on to UN organizations, which report it again as their own revenue and expenditure, so adding the two would count the same money twice."
 see:
   - { label: "Pooled funds", href: "/system/pooled-funds/" }
   - { label: "Extrabudgetary", href: "/secretariat/trust-funds/" }

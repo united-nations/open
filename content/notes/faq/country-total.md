@@ -8,7 +8,7 @@ question: "Where can I see how much one country gives to the UN System?"
 datasets: [ceb-finance, rb-assessments, pk-assessments]
 charts: [contributors-treemap, rb-contributors, peacekeeping-contributors]
 aliases: [country total, my country, government contributions, Member State, total contributions, how much does a country pay]
-short: "On the Contributors page, select the government to see what UN System organizations recorded from it in the year. The total already includes regular-budget and peacekeeping assessments."
+short: "On the Contributors page, select the government to see what UN System organizations recorded from it in the year, including regular-budget and peacekeeping assessments."
 see:
   - { label: "Contributors", href: "/system/contributors/" }
   - { label: "Assessed Contributions", href: "/system/contributors/assessments/" }

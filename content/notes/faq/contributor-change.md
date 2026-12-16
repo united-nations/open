@@ -8,7 +8,7 @@ question: "Why does a contributor’s total rise or fall sharply from one year t
 datasets: [ceb-finance]
 charts: [contributors-treemap]
 aliases: [drop, fall, increase, change, cut, multi-year, spike, decline, trend, coverage]
-short: "Contributions are recorded when they are agreed, so a large multi-year agreement can raise one year. Totals also change when organizations report contributor detail for some years only."
+short: "Contributions are recorded when they are agreed, so a large multi-year agreement can raise one year, and totals also change when organizations report contributor detail for some years only."
 see:
   - { label: "Contributors", href: "/system/contributors/" }
 uses: [ceb-revenue-not-cash, ceb-coverage-by-year]

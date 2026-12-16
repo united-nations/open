@@ -8,7 +8,7 @@ question: "Which Member States have paid their regular-budget assessment?"
 datasets: [rb-honour-roll, rb-assessments]
 charts: [rb-contributors]
 aliases: [honour roll, paid in full, not paid, arrears, payment date, unpaid, who pays, late payment, due date]
-short: "The honour roll lists the Member States that have paid their regular-budget assessment for the year in full, with the date of payment. It does not show partial payments."
+short: "The honour roll lists the Member States that have paid their regular-budget assessment for the year in full, with the date of payment, but it does not show partial payments."
 see:
   - { label: "Regular-budget contributors", href: "/secretariat/programme-budget/contributors/" }
 sources:

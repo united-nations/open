@@ -7,7 +7,7 @@ rank: 8
 question: "Which figure should I quote, and what should I avoid?"
 datasets: [site, ceb-finance]
 aliases: [quote, journalist, which figure, claim, mistakes, add up, double counting, compare, funding crisis]
-short: "Quote one measure with its year and source. Totals from different pages measure different things and should not be added together."
+short: "Quote one measure with its year and source, because totals from different pages measure different things and should not be added together."
 see:
   - { label: "Organizations", href: "/system/organizations/" }
   - { label: "Contributors", href: "/system/contributors/" }

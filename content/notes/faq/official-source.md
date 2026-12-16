@@ -7,7 +7,7 @@ rank: 8
 question: "Are the figures on Open UN official?"
 datasets: [site]
 aliases: [official, authoritative, who publishes, publisher, source, trust, reliable, accurate]
-short: "No. The figures come from data that UN bodies publish, but the original datasets and documents are the official record."
+short: "No: the figures come from data that UN bodies publish, but the original datasets and documents are the official record."
 uses: [disclaimer]
 owner: open-data
 last_checked: 2026-12-16
