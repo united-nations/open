@@ -505,11 +505,8 @@ def metric_value_resolver(financial: dict | None, view: dict):
                 measures = ("approved", "appropriation", "estimate", "requirements")
             else:
                 measures = ("estimate", "approved", "appropriation", "requirements")
-            return [
-                (measure, data_year)
-                for data_year in (edition - 1, edition - 2)
-                for measure in measures
-            ]
+            # Approved year = edition - 1. No fallback to another year.
+            return [(measure, edition - 1) for measure in measures]
         # One recosting basis per edition: the basis of its printed section
         # controls. A row that prints only the other basis has no value.
         basis_measure = PROPOSED_RECOSTING_BASIS[edition]

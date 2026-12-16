@@ -534,7 +534,8 @@ export interface EntitySpendingBreakdown {
 }
 
 // /secretariat page — budget-document treemaps distilled by python/12 from the
-// `financial-data-v1.6` release of united-nations/programme-budget-data.
+// `financial-data` release of united-nations/programme-budget-data that
+// python/12 names (RELEASE); meta.source records it in each file.
 // One flat node list per view; `parentId` gives the hierarchy.
 
 /**

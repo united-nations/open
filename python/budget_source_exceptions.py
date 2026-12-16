@@ -342,6 +342,10 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
 
     if metric == 'proposed' and year == 2025:
         node = nodes['section-24']
+        # The original A/79/6 (Sect. 24) total; Corr.1 Annex III lowers it by
+        # $861,200. Stop if the release value is no longer the one replaced.
+        if node['amount'] != 241071400:
+            raise ValueError(f"Section 24 proposed 2025 is {node['amount']:,}, not the reviewed 241,071,400")
         delta = 240210200 - node['amount']
         source = reference('A/79/6 (Sect. 24)/Corr.1', 9, 'Total', 2025, 'Annex III')
         source['operand'] = {'amount': 240210200, 'currency': 'USD'}
