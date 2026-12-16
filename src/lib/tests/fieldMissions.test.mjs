@@ -54,7 +54,8 @@ test("the full annual composition conserves expenditure and anchors each mission
       (sum, connector) => sum + connector.end - connector.start,
       0,
     ),
-    42.559464011205606,
+    // Owner decision B3: ITC 2025 at 0.8322 lowers the 2025 total by 9,940,609.
+    42.590554797563776,
   );
 });
 

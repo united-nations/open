@@ -4,6 +4,15 @@ Inspected 25 November 2026. The source reconciliation below preserves ARWO's
 financial observations. The subsequent programme-budget display implementation
 is described under Adoption below.
 
+**Superseded on 16 December 2026 (owner decision B3, option b).** The portal no
+longer uses the following year's budget rate. Each expenditure year uses the
+rate that the ITC budget document applies to that year's expenditure (the
+United Nations share in CHF and USD, footnote to the ITC resource table), on the
+programme budget pages and the Secretariat overview. Reviewed rates and
+citations: `data/itc-chf-expenditure-rates.json`. The overview rows were
+corrected through `data/secretariat-expenses-reviewed-corrections.csv`. The
+evidence below is kept as a record of the earlier rule.
+
 ## Origin of the rates
 
 ARWO's ITC source notes contain fixed rates in CHF per USD. All four quoted rates

@@ -14,7 +14,7 @@ ITC_SOURCE = "A/80/6 (Sect. 13), table 13.4"
 class AmountBasisTest(unittest.TestCase):
     def test_itc_2024_is_converted_expenditure_from_a_80_6(self):
         # The amount is 2024 expenditure in A/80/6 (Sect. 13), table 13.4
-        # (SwF 102,991.9 thousand at 0.8220); the input row cites A/80/6.
+        # (SwF 102,991.9 thousand at 0.8758, the rate A/80/6 applies to 2024 expenditure); the input row cites A/80/6.
         raw = {"SOURCE_TYPE": "Voluntary", "REFERENCE": "A/80/6"}
         self.assertEqual(ledger.amount_basis("ITC", 2024, raw),
                          {"amountBasis": "converted_expenditure", "basisSource": ITC_SOURCE})
@@ -29,7 +29,7 @@ class AmountBasisTest(unittest.TestCase):
             code, year, {"SOURCE_TYPE": source, "REFERENCE": reference})["amountBasis"]
         self.assertEqual(basis("ITC", 2024, "Regular assessed", "A/80/6"), "budget_document_expenditure")
         self.assertEqual(basis("ITC", 2025, "Voluntary", "A/81/6"), "converted_expenditure")
-        # ITC 2021: CHF 97,965.5 thousand (A/77/6 (Sect. 13), p. 14) at 0.9235; not an estimate.
+        # ITC 2021: CHF 97,965.5 thousand (A/77/6 (Sect. 13), p. 14) at 0.9135; not an estimate.
         self.assertEqual(basis("ITC", 2021, "Voluntary", "A/77/6"), "converted_expenditure")
         with self.assertRaises(ValueError):
             basis("ITC", 2021, "Voluntary", "Financial Statement ITC (estimates)")

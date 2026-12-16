@@ -2523,9 +2523,9 @@ export function BudgetTreemap({
         {usesSharedProgrammeBudget &&
           activeFundingSet.has("extrabudgetary") && (
             <p className="mb-3 text-xs text-gray-500">
-              USD equivalents; ITC expenditure reported in CHF uses the
-              following year’s UN budget rate. Original amounts and rates are in
-              the details.
+              USD equivalents; ITC expenditure reported in CHF uses the rate
+              that the budget document applies to that year’s expenditure.
+              Original amounts and rates are in the details.
             </p>
           )}
         {usesSharedTrustFundExpenses && (

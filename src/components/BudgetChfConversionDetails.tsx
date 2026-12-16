@@ -19,8 +19,11 @@ export function BudgetChfConversionDetails({
       />
       <p>
         {formatChf(chf.amount)} ÷ {chf.chfPerUsd} ={" "}
-        {formatBudget(chf.usdEquivalent)} USD equivalent, using the{" "}
-        {chf.rateYear} UN budget rate (CHF per USD).
+        {formatBudget(chf.usdEquivalent)} USD equivalent, using{" "}
+        {chf.rateRule === "budget_document_expenditure_year"
+          ? `the rate that ${chf.rateSource.symbol} applies to ${chf.year} expenditure`
+          : `the ${chf.rateYear} UN budget rate`}{" "}
+        (CHF per USD).
       </p>
       <SourceReferenceLinks references={[chf.rateSource]} />
     </div>

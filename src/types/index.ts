@@ -459,8 +459,9 @@ export interface SecretariatOverviewCell {
   funding_source: SecretariatFundingSource;
   amount: number;
   /** What the amount measures (python/secretariat_ledger.py amount_basis).
-   * "converted_expenditure": printed in Swiss francs, divided by the UN budget
-   * rate of the following year (see isConvertedAmount). */
+   * "converted_expenditure": printed in Swiss francs, divided by the rate that
+   * the budget document applies to the same year's expenditure
+   * (see isConvertedAmount). */
   amountBasis?: SecretariatAmountBasis;
   /** Document that prints the amount, e.g. "A/80/6 (Sect. 13), table 13.4". */
   basisSource?: string;
@@ -703,7 +704,11 @@ export interface BudgetChfConversion {
   amount: number;
   usdEquivalent: number;
   chfPerUsd: string;
+  /** Year whose rate is used: the expenditure year, or the following budget
+   * year where the budget document prints no rate for the expenditure year. */
   rateYear: number;
+  /** python/ppb_chf_layout.py itc_rate; data/itc-chf-expenditure-rates.json. */
+  rateRule: "budget_document_expenditure_year" | "following_year_budget_rate";
   rateSource: BudgetNodeSource;
   rateMethod: string;
   year: number;
@@ -726,7 +731,7 @@ export interface BudgetNode {
   kind: BudgetNodeKind;
   code: string | null;
   label: string;
-  /** USD amount, including budget-rate equivalents of any CHF source amounts. */
+  /** USD amount, including USD equivalents of any CHF source amounts. */
   amount: number;
   /**
    * Set by the page: the source publishes no value for the selected stage

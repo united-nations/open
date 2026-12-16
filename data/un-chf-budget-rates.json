@@ -1,7 +1,7 @@
 {
   "source": "United Nations programme-budget exchange rates",
   "sourceUnits": "CHF per USD",
-  "method": "Divide printed CHF expenditure by the published UN budget rate for the following year, following the rate-year convention in ARWO's 2022–2025 ITC notes. Apply the same presentation convention to earlier PPB years. These are budget-rate USD equivalents, not transaction-date USD expenditure.",
+  "method": "Fallback only (owner decision B3): an ITC expenditure year for which data/itc-chf-expenditure-rates.json records rule following_year_budget_rate divides printed CHF expenditure by the published UN budget rate for the following year. No displayed year uses this today. These are budget-rate USD equivalents, not transaction-date USD expenditure.",
   "reviewedAt": "2026-11-25",
   "ratesByBudgetYear": {
     "2020": {

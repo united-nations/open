@@ -773,16 +773,35 @@ function BudgetDetailSidebar({
               {node.chf && (
                 <p className="mt-2 text-xs text-gray-500">
                   ITC expenditure is printed in CHF. Totals that add it to other
-                  amounts use its USD equivalent at the {node.chf.rateYear}{" "}
-                  <a
-                    className="text-un-blue underline"
-                    href={node.chf.rateSource.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    UN budget rate
-                  </a>{" "}
-                  of CHF {node.chf.chfPerUsd} per USD.
+                  amounts use its USD equivalent at CHF {node.chf.chfPerUsd} per
+                  USD,{" "}
+                  {node.chf.rateRule === "budget_document_expenditure_year" ? (
+                    <>
+                      the{" "}
+                      <a
+                        className="text-un-blue underline"
+                        href={node.chf.rateSource.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        rate that {node.chf.rateSource.symbol} applies
+                      </a>{" "}
+                      to {node.chf.year} expenditure.
+                    </>
+                  ) : (
+                    <>
+                      the {node.chf.rateYear}{" "}
+                      <a
+                        className="text-un-blue underline"
+                        href={node.chf.rateSource.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        UN budget rate
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
               )}
               <div className="mt-4">

@@ -32,8 +32,10 @@ class LedgerTests(unittest.TestCase):
         # A/81/5/Add.15 statement V (60,964 thousand).
         # Review F11 (base bc615f3): RSCE peacekeeping rows less the
         # programme-budget share that the regular-budget row also counts.
-        totals = ["14413815934", "14211408712", "13998615772", "15257151041",
-                  "14826009919", "14525827892", "13617412163.80"]
+        # Owner decision B3 (base b9a3260): ITC 2021-2025 at the rate that each
+        # budget document applies to the same year's expenditure.
+        totals = ["14413815934", "14211408712", "13999777027", "15253920633",
+                  "14823117895", "14518131121", "13607471554.80"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))

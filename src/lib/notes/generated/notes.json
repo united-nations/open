@@ -385,7 +385,7 @@
     "rank": 3,
     "aliases": ["extrabudgetary", "voluntary", "trust funds", "which number"],
     "short": "The four figures cover voluntary revenue, trust fund expenditure, extrabudgetary expenditure in the overview and expenditure in the programme budget documents.",
-    "html": "<p>The pages use different measures. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $2.7bn in voluntary revenue for the UN Secretariat.</li>\n<li><strong>Extrabudgetary page.</strong> The audited trust fund schedules show $3.1bn in expenditure.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $4.6bn in extrabudgetary expenditure.</li>\n<li><strong>Programme budget.</strong> The budget documents show $8.4bn in extrabudgetary expenditure. This includes $5.2bn for UNHCR, UNRWA and UN-Women, which the other three figures do not include.</li>\n</ul>",
+    "html": "<p>The pages use different measures. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $2.7bn in voluntary revenue for the UN Secretariat.</li>\n<li><strong>Extrabudgetary page.</strong> The audited trust fund schedules show $3.1bn in expenditure.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $4.6bn in extrabudgetary expenditure.</li>\n<li><strong>Programme budget.</strong> The budget documents show $8.3bn in extrabudgetary expenditure. This includes $5.2bn for UNHCR, UNRWA and UN-Women, which the other three figures do not include.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -646,59 +646,38 @@
       "exchange rate",
       "budget rate"
     ],
-    "short": "From 2021, International Trade Centre expenditure is converted from Swiss francs at the UN budget rate of the following year.",
-    "html": "<p>The budget documents print the extrabudgetary expenditure of the International Trade Centre in Swiss francs. From 2021, the amount is divided by the UN budget rate of the year after the expenditure year. For example, the 2022 expenditure of CHF 109.8 million is divided by 0.9272, the rate for 2023, which gives $118.4 million. These are budget-rate equivalents, not US-dollar amounts that the source reports.</p>\n<p>The 2021 expenditure of CHF 98.0 million is divided by 0.9235, the rate for 2022, which gives $106.1 million. The 2019 figure, $79.3 million, is the US-dollar expenditure of funds other than the regular budget in the International Trade Centre&#39;s audited financial statements; it is not the CHF 91.3 million that the budget document prints. No printed source is identified for the 2020 figure, $86.4 million.</p>\n<p>The Trust funds page shows the audited US-dollar expenses of the International Trade Centre. For 2023 and 2024, these are lower than the overview&#39;s budget-rate equivalents: $112.0 million against $115.0 million, and $117.3 million against $125.3 million.</p>",
+    "short": "From 2021, International Trade Centre expenditure is converted from Swiss francs at the rate that the budget document applies to the same year.",
+    "html": "<p>The budget documents print the extrabudgetary expenditure of the International Trade Centre in Swiss francs. From 2021, the amount is divided by the rate that the same document applies to that year&#39;s expenditure. A footnote to the resource table gives the United Nations share of the expenditure in Swiss francs and in US dollars; the rate is their ratio. For example, A/81/6 gives SwF 18.7 million equal to $22.5 million for 2025, a rate of 0.8322, so the 2025 expenditure of CHF 109.4 million gives $131.5 million. The programme budget pages use the same rates. These are US-dollar equivalents, not US-dollar amounts that the source reports.</p>\n<p>The rates are 0.9135 for 2021, 0.9532 for 2022, 0.8984 for 2023 and 0.8758 for 2024. The 2019 figure, $79.3 million, is the US-dollar expenditure of funds other than the regular budget in the International Trade Centre&#39;s audited financial statements; it is not the CHF 91.3 million that the budget document prints. No printed source is identified for the 2020 figure, $86.4 million.</p>\n<p>The Trust funds page shows the audited US-dollar expenses of the International Trade Centre. For 2023 and 2024, these are a little lower than the overview&#39;s converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.</p>",
     "sources": [
       {
-        "label": "A/77/6 (Sect. 13)",
+        "label": "A/77/6 (Sect. 13), table 13.4, footnote a (2021)",
         "url": "https://documents.un.org/api/symbol/access?s=A/77/6(Sect.13)&l=en&t=pdf",
         "page": 14
       },
       {
-        "label": "A/77/632, appendix I.B (2022 rate)",
-        "url": "https://documents.un.org/doc/undoc/gen/n22/724/53/pdf/n2272453.pdf",
-        "page": 37
+        "label": "A/78/6 (Sect. 13), table 13.4, footnote a (2022)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/78/6(Sect.13)&l=en&t=pdf",
+        "page": 14
+      },
+      {
+        "label": "A/79/6 (Sect. 13), table 13.4, footnote a (2023)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/79/6(Sect.13)&l=en&t=pdf",
+        "page": 12
+      },
+      {
+        "label": "A/80/6 (Sect. 13), table 13.4, footnote a (2024)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/80/6(Sect.13)&l=en&t=pdf",
+        "page": 13
+      },
+      {
+        "label": "A/81/6 (Sect. 13), table 13.5, footnote a (2025)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/81/6(Sect.13)&l=en&t=pdf",
+        "page": 12
       },
       {
         "label": "A/75/5 (Vol. III), note on budget comparison",
         "url": "https://documents.un.org/api/symbol/access?s=A/75/5(Vol.III)&l=en&t=pdf",
         "page": 94
-      },
-      {
-        "label": "A/78/6 (Sect. 13)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/78/6(Sect.13)&l=en&t=pdf"
-      },
-      {
-        "label": "A/79/6 (Sect. 13)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/79/6(Sect.13)&l=en&t=pdf"
-      },
-      {
-        "label": "A/80/6 (Sect. 13), table 13.4 and paragraph 13.33",
-        "url": "https://documents.un.org/api/symbol/access?s=A/80/6(Sect.13)&l=en&t=pdf"
-      },
-      {
-        "label": "A/81/6 (Sect. 13)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/81/6(Sect.13)&l=en&t=pdf"
-      },
-      {
-        "label": "A/77/632, paragraphs 41–42 (2023 rate)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/77/632&l=en&t=pdf",
-        "page": 11
-      },
-      {
-        "label": "A/78/614, paragraph 45 (2024 rate)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/78/614&l=en&t=pdf",
-        "page": 12
-      },
-      {
-        "label": "A/79/375, paragraph 4 (2025 rate)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/79/375&l=en&t=pdf",
-        "page": 3
-      },
-      {
-        "label": "A/80/480, paragraph 4 (2026 rate)",
-        "url": "https://documents.un.org/api/symbol/access?s=A/80/480&l=en&t=pdf",
-        "page": 3
       }
     ],
     "see": [],
@@ -1143,7 +1122,7 @@
       "regular budget"
     ],
     "short": "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents.",
-    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.62bn. This total combines budget expenditure and financial-statement figures.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
+    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.61bn. This total combines budget expenditure and financial-statement figures.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -1299,7 +1278,7 @@
     "term": "Trust fund accounts",
     "aliases": ["schedules of individual trust funds", "trust funds"],
     "short": "Figures are the expenditure of Secretariat trust funds from the audited schedules of individual trust funds.",
-    "html": "<p>Transfers between funds can make the same money appear more than once.</p>\n<p>For 2023 and 2024 only, the data also give the expenditure of four entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Where the page includes these four entities, its year totals for 2023 and 2024 are not comparable with the other years, which show the trust-fund schedules only.</p>\n<p>The International Trade Centre figures are its audited US-dollar expenses: $112.0 million in 2023 and $117.3 million in 2024. The Secretariat overview divides the Swiss-franc expenditure in the budget documents by the UN budget rate of the following year, which gives $115.0 million and $125.3 million. Neither figure is changed to agree with the other.</p>",
+    "html": "<p>Transfers between funds can make the same money appear more than once.</p>\n<p>For 2023 and 2024 only, the data also give the expenditure of four entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Where the page includes these four entities, its year totals for 2023 and 2024 are not comparable with the other years, which show the trust-fund schedules only.</p>\n<p>The International Trade Centre figures are its audited US-dollar expenses: $112.0 million in 2023 and $117.3 million in 2024. The Secretariat overview divides the Swiss-franc expenditure in the budget documents by the rate that each document applies to that year&#39;s expenditure, which gives $112.1 million and $117.6 million. Neither figure is changed to agree with the other.</p>",
     "sources": [],
     "see": [],
     "datasets": ["trust-funds"],

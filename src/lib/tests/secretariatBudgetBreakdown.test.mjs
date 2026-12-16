@@ -95,7 +95,8 @@ test("perimeter line and ITC budget estimate", () => {
   assert.equal(cebPerimeterLine("OCHA"), undefined);
   const records = json("secretariat-overview-2024.json").records;
   const estimate = convertedAmount(records, "ITC");
-  assert.ok(Math.abs(estimate.amount / 1e6 - 125.3) < 0.1);
+  // CHF 102,991.9 thousand at 0.8758, the rate A/80/6 applies to 2024 expenditure.
+  assert.ok(Math.abs(estimate.amount / 1e6 - 117.6) < 0.1);
   assert.equal(estimate.reference, "A/80/6 (Sect. 13), table 13.4");
   assert.equal(convertedAmount(records, "UNEP"), null);
   // The expenditure edition for a year is not an estimate.

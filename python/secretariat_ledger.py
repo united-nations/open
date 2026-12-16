@@ -27,9 +27,9 @@ SUPPORT = {"A/74/743", "A/75/656", "A/76/596", "A/77/631", "A/78/638", "A/79/680
 # statements (A/81/5/Add.15, statement V, actual expenditure on budget basis).
 IRMCT = {"A/75/383", "A/76/411", "A/77/528", "A/78/534", "A/79/555", "A/80/505", "A/81/5/Add.15"}
 # Reviewed rows whose amount is expenditure that a budget document prints in
-# Swiss francs, divided by the budget rate that the row note states (rate rule:
-# docs/research/arwo-chf-conversion.md; python/reconcile_arwo_chf_rates.py
-# fails the build when a row does not reproduce its note):
+# Swiss francs, divided by the rate that the row note states. The rate must be
+# the reviewed rate of the expenditure year (data/itc-chf-expenditure-rates.json;
+# python/reconcile_arwo_chf_rates.py fails the build otherwise):
 # (entity code, year, SOURCE_TYPE) -> (REFERENCE as the input cites it, source).
 CONVERTED_EXPENDITURE = {
     ("ITC", 2021, "Voluntary"): ("A/77/6", "A/77/6 (Sect. 13)"),

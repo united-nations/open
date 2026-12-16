@@ -1,0 +1,78 @@
+{
+  "source": "ITC fascicles of the proposed UN programme budget (Section 13, International Trade Centre)",
+  "sourceUnits": "CHF per USD",
+  "method": "For each expenditure year, use the CHF-per-USD rate that the budget document applies to that year's expenditure: the footnote to the ITC resource table gives the United Nations share of the year's expenditure in Swiss francs and its US-dollar equivalent. The rate is that pair's ratio, rounded to four decimals like the published UN budget rates. A year without such a printed pair uses the published UN budget rate of the following year (data/un-chf-budget-rates.json) and states rule following_year_budget_rate. These are budget-document USD equivalents, not transaction-date USD expenditure.",
+  "reviewedAt": "2026-12-16",
+  "ratesByExpenditureYear": {
+    "2019": {
+      "rule": "budget_document_expenditure_year",
+      "chfPerUsd": "0.9952",
+      "symbol": "A/75/6 (Sect. 13)",
+      "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=15",
+      "pdfPage": 15,
+      "location": "table 13.3, footnote c: United Nations share of 2019 expenditure, SwF 18,478,100 equivalent to $18,567,900",
+      "printedChf": 18478100,
+      "printedUsd": 18567900
+    },
+    "2020": {
+      "rule": "budget_document_expenditure_year",
+      "chfPerUsd": "0.9379",
+      "symbol": "A/76/6 (Sect. 13)",
+      "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=17",
+      "pdfPage": 17,
+      "location": "table 13.4, footnote a: United Nations share of 2020 expenditure, SwF 17,690,000 equivalent to $18,861,800",
+      "printedChf": 17690000,
+      "printedUsd": 18861800
+    },
+    "2021": {
+      "rule": "budget_document_expenditure_year",
+      "chfPerUsd": "0.9135",
+      "symbol": "A/77/6 (Sect. 13)",
+      "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=14",
+      "pdfPage": 14,
+      "location": "table 13.4, footnote a: United Nations share of 2021 expenditure, SwF 18,361,200 equivalent to $20,100,200",
+      "printedChf": 18361200,
+      "printedUsd": 20100200
+    },
+    "2022": {
+      "rule": "budget_document_expenditure_year",
+      "chfPerUsd": "0.9532",
+      "symbol": "A/78/6 (Sect. 13)",
+      "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=14",
+      "pdfPage": 14,
+      "location": "table 13.4, footnote a: United Nations share of 2022 expenditure, SwF 18,180,500 equivalent to $19,073,400",
+      "printedChf": 18180500,
+      "printedUsd": 19073400
+    },
+    "2023": {
+      "rule": "budget_document_expenditure_year",
+      "chfPerUsd": "0.8984",
+      "symbol": "A/79/6 (Sect. 13)",
+      "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=12",
+      "pdfPage": 12,
+      "location": "table 13.4, footnote a: United Nations share of 2023 expenditure, SwF 18,128,100 equivalent to $20,178,800",
+      "printedChf": 18128100,
+      "printedUsd": 20178800
+    },
+    "2024": {
+      "rule": "budget_document_expenditure_year",
+      "chfPerUsd": "0.8758",
+      "symbol": "A/80/6 (Sect. 13)",
+      "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=13",
+      "pdfPage": 13,
+      "location": "table 13.4, footnote a: United Nations share of 2024 expenditure, SwF 18,944,900 equivalent to $21,631,700",
+      "printedChf": 18944900,
+      "printedUsd": 21631700
+    },
+    "2025": {
+      "rule": "budget_document_expenditure_year",
+      "chfPerUsd": "0.8322",
+      "symbol": "A/81/6 (Sect. 13)",
+      "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=12",
+      "pdfPage": 12,
+      "location": "table 13.5, footnote a: United Nations share of 2025 expenditure, SwF 18,725,200 equivalent to $22,500,100",
+      "printedChf": 18725200,
+      "printedUsd": 22500100
+    }
+  }
+}

@@ -13,8 +13,8 @@ test("the ITC 2024 extrabudgetary amount is labelled converted 2024 expenditure 
   const cell = itc.cells.find((c) => c.funding_source === "extrabudgetary");
   assert.equal(cell.amountBasis, "converted_expenditure");
   assert.equal(cell.basisSource, "A/80/6 (Sect. 13), table 13.4");
-  // The amount stays as published, so bridges that use it stay valid.
-  assert.equal(cell.amount_exact, "125294282.0");
+  // CHF 102,991.9 thousand at 0.8758, the rate A/80/6 applies to 2024 expenditure (owner decision B3).
+  assert.equal(cell.amount_exact, "117597511");
   const record = data.records.find((r) => r.id === cell.record_ids[0]);
   assert.equal(record.amountBasis, "converted_expenditure");
   assert.equal(record.basisSource, "A/80/6 (Sect. 13), table 13.4");

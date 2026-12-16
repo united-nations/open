@@ -28,8 +28,10 @@ class CHFCoverageTest(unittest.TestCase):
 
     def test_every_chf_control_is_original_and_converted_once_for_all_values(self):
         controls = read('data/ppb-chf-source-controls.json')
-        rates = read('data/un-chf-budget-rates.json')
-        reviewed = ['0.9740', '0.8960', '0.9235', '0.9272', '0.8758', '0.8220', '0.7737']
+        rates = read('data/itc-chf-expenditure-rates.json')
+        # Owner decision B3: the rate that each ITC budget document applies to
+        # the same year's expenditure (UN share in CHF / its USD equivalent).
+        reviewed = ['0.9952', '0.9379', '0.9135', '0.9532', '0.8984', '0.8758', '0.8322']
         for control in controls:
             year=control['expenditureYear']
             data=read(f'public/data/budget-ppb-expenditure-{year}.json')
@@ -38,9 +40,13 @@ class CHFCoverageTest(unittest.TestCase):
             self.assertEqual(chf['amount'],control['amountChf'])
             self.assertEqual(chf['sourceCell'],control['sourceCell'])
             self.assertEqual(chf['source']['pdfPage'],control['pdfPage'])
-            rate=rates['ratesByBudgetYear'][str(year+1)]
+            rate=rates['ratesByExpenditureYear'][str(year)]
+            self.assertEqual(rate['rule'],'budget_document_expenditure_year')
             self.assertEqual(rate['chfPerUsd'],reviewed[year-2019])
-            self.assertEqual(chf['rateYear'],year+1)
+            printed=(Decimal(rate['printedChf'])/Decimal(rate['printedUsd'])).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)
+            self.assertEqual(str(printed),rate['chfPerUsd'])
+            self.assertEqual(chf['rateYear'],year)
+            self.assertEqual(chf['rateRule'],'budget_document_expenditure_year')
             self.assertEqual(chf['chfPerUsd'],rate['chfPerUsd'])
             self.assertEqual(chf['rateSource']['symbol'],rate['symbol'])
             self.assertEqual(chf['rateSource']['pdfPage'],rate['pdfPage'])
@@ -67,6 +73,41 @@ class CHFCoverageTest(unittest.TestCase):
     def test_2025_uses_current_operands_in_correct_direction(self):
         data=read('public/data/budget-ppb-expenditure-2025.json')
         root=next(n for n in data['nodes'] if n['parentId'] is None)
-        self.assertEqual(root['chf']['usdEquivalent'],141411529.02)
-        self.assertEqual(root['values']['extrabudgetary'],8353896029.02)
-        self.assertEqual(data['meta']['total'],12226482729.02)
+        self.assertEqual(root['chf']['usdEquivalent'],131470920.45)
+        self.assertEqual(root['values']['extrabudgetary'],8343955420.45)
+        self.assertEqual(data['meta']['total'],12216542120.45)
+
+
+class ITCRateRuleTest(unittest.TestCase):
+    """Owner decision B3: one ITC rate per expenditure year on every page."""
+
+    def test_overview_rows_use_the_reviewed_rate(self):
+        import reconcile_arwo_chf_rates as reconcile
+        rows = {r['expenditureYear']: r for r in reconcile.check()}
+        rates = read('data/itc-chf-expenditure-rates.json')['ratesByExpenditureYear']
+        for year in range(2021, 2026):
+            self.assertEqual(rows[year]['chfPerUsd'], rates[str(year)]['chfPerUsd'])
+            ppb = read(f'public/data/budget-ppb-expenditure-{year}.json')
+            chf = next(n for n in ppb['nodes'] if n.get('chf'))['chf']
+            self.assertEqual(chf['chfPerUsd'], rates[str(year)]['chfPerUsd'])
+            # Overview rows are whole dollars; the PPB keeps cents.
+            self.assertLess(abs(Decimal(rows[year]['sourceUsd']) - Decimal(str(chf['usdEquivalent']))), 1)
+
+    def test_a_row_with_the_following_years_budget_rate_fails(self):
+        import reconcile_arwo_chf_rates as reconcile
+        from unittest import mock
+        stale = [{'expenditureYear': 2025, 'status': 'division_matches_within_source_rounding',
+                  'chfPerUsd': '0.7737', 'reviewedChfPerUsd': '0.8322'}]
+        with mock.patch.object(reconcile, 'reconcile', return_value=stale):
+            with self.assertRaises(ValueError):
+                reconcile.check()
+
+    def test_fallback_rule_uses_the_following_years_budget_rate(self):
+        import ppb_chf_layout
+        from unittest import mock
+        table = read('data/itc-chf-expenditure-rates.json')
+        table['ratesByExpenditureYear']['2025'] = {'rule': 'following_year_budget_rate'}
+        with mock.patch.object(ppb_chf_layout.json, 'loads',
+                               side_effect=[table, read('data/un-chf-budget-rates.json')]):
+            record = ppb_chf_layout.itc_rate(2025)
+        self.assertEqual((record['chfPerUsd'], record['rateYear']), ('0.7737', 2026))

@@ -173,12 +173,12 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "chf_per_usd",
     type: "rate",
     description:
-      "UN budget rate (CHF per US dollar) used to convert chf_amount to US dollars.",
+      "Rate (CHF per US dollar) used to convert chf_amount to US dollars: the rate that the budget document applies to the same year’s expenditure.",
   },
   {
     key: "chf_rate_source",
     type: "text",
-    description: "Document and page that publish the UN budget rate.",
+    description: "Document and page that print the rate.",
   },
   {
     key: "children_sum_usd",
@@ -511,7 +511,7 @@ export const programmeBudget: DownloadBuilder = {
     "The “By entity” view on the page is a regrouping of these rows by entity, and this file doesn’t include it.",
     "Proposed and approved figures cover the regular budget only. The budget documents also print other assessed and extrabudgetary estimates, but these files carry them for expenditure only.",
     "Each stage comes from a different edition of the proposed programme budget: proposed figures from the edition of the budget year, approved figures from the next edition and expenditure from the edition two years later. The column source_edition says which.",
-    "The budget documents print some extrabudgetary expenditure of the International Trade Centre (ITC) in Swiss francs (CHF). This amount is divided by the UN budget rate of the year after the expenditure year (for example, the 2023 rate for 2022 expenditure), and the result is in extrabudgetary_usd. The printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents, not US dollar amounts that the source reports.",
+    "The budget documents print some extrabudgetary expenditure of the International Trade Centre (ITC) in Swiss francs (CHF). This amount is divided by the rate that the same budget document applies to that year’s expenditure: a footnote to the ITC resource table gives the United Nations share of the expenditure in CHF and in US dollars (for 2025, SwF 18,725,200 equal to $22,500,100, a rate of 0.8322). The result is in extrabudgetary_usd. The printed CHF figure and the rate are in chf_amount and chf_per_usd. These are US dollar equivalents, not US dollar amounts that the source reports.",
     "The file leaves out rows for which the source prints no figure at a given stage. The 2025 expenditure document gives no separate figures for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone; their expenditure is in one combined row in section 8 (“… (combined expenditure)”).",
     "In the 2025 expenditure (A/81/6), the printed regular budget total is 100 US dollars higher than the sum of the printed parts. The file keeps both figures.",
     "The programme_budget_sources table gives the document, page, table, row and column for each figure.",

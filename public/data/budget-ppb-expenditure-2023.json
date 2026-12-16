@@ -8,14 +8,14 @@
     "year": 2023,
     "fiscalYear": "2023",
     "currency": "USD",
-    "total": 12818331375.43,
+    "total": 12815439350.85,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2023,
-        "total": 12818331375.43,
+        "total": 12815439350.85,
         "sourceEdition": 2025,
         "sourceDocument": "A/79/6"
       }
@@ -98,7 +98,7 @@
     "sourceDocument": "A/79/6",
     "publishedUsdTotal": 12703367000,
     "publishedChfTotal": 100685800,
-    "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the following year\u2019s published UN budget rate, following the ARWO rate-year convention. Original CHF amounts and rate citations remain in the details. These are budget-rate equivalents, not PPB-reported USD expenditure."
+    "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
   "nodes": [
     {
@@ -108,19 +108,19 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 12818331375.43,
+      "amount": 12815439350.85,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
         "regular_budget": 3361837700,
         "other_assessed": 372411800,
-        "extrabudgetary": 9084081875.43
+        "extrabudgetary": 9081189850.85
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 3361837700,
           "other_assessed": 372411800,
-          "extrabudgetary": 9084081875.43
+          "extrabudgetary": 9081189850.85
         }
       },
       "metricSources": {
@@ -2360,7 +2360,7 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 12818331375.43,
+      "fundingBreakdownTotal": 12815439350.85,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 3361837700,
@@ -2375,7 +2375,7 @@
           "completeness": "incomplete"
         },
         "extrabudgetary": {
-          "childAmount": 9084081875.43,
+          "childAmount": 9081189850.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2387,7 +2387,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 12818331375.43,
+          "childAmount": 12815439350.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2433,7 +2433,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/79/6 (Introduction), Table 2, column \"2023 expenditure\", p. 13) prints $3,370,212,300, $8,374,600 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
-        "expenditure": 12818331375.43
+        "expenditure": 12815439350.85
       },
       "controlDifference": {
         "control": "A/79/6 (Introduction), Table 2, column \"2023 expenditure\"",
@@ -2443,20 +2443,21 @@
       },
       "chf": {
         "amount": 100685800,
-        "usdEquivalent": 114964375.43,
-        "chfPerUsd": "0.8758",
-        "rateYear": 2024,
+        "usdEquivalent": 112072350.85,
+        "chfPerUsd": "0.8984",
+        "rateYear": 2023,
+        "rateRule": "budget_document_expenditure_year",
         "rateSource": {
-          "symbol": "A/78/614",
-          "url": "https://documents.un.org/doc/undoc/gen/n23/371/91/pdf/n2337191.pdf#page=12",
+          "symbol": "A/79/6 (Sect. 13)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=12",
           "pdfPage": 12,
           "pdfPageScope": "row",
           "pageStatus": "located",
-          "rowLabel": "paragraph 45: forward purchases for 2024",
-          "columnHeader": "2024 budget rate: CHF 0.8758 per USD",
-          "label": "CHF 100,685,800 \u00f7 0.8758 = USD 114,964,375.43 (budget-rate equivalent)"
+          "rowLabel": "table 13.4, footnote a: United Nations share of 2023 expenditure, SwF 18,128,100 equivalent to $20,178,800",
+          "columnHeader": "Rate applied to 2023 expenditure: CHF 0.8984 per USD",
+          "label": "CHF 100,685,800 \u00f7 0.8984 = USD 112,072,350.85 (USD equivalent)"
         },
-        "rateMethod": "Divide printed CHF expenditure by the published UN budget rate for the following year, following the rate-year convention in ARWO's 2022\u20132025 ITC notes. Apply the same presentation convention to earlier PPB years. These are budget-rate USD equivalents, not transaction-date USD expenditure.",
+        "rateMethod": "For each expenditure year, use the CHF-per-USD rate that the budget document applies to that year's expenditure: the footnote to the ITC resource table gives the United Nations share of the year's expenditure in Swiss francs and its US-dollar equivalent. The rate is that pair's ratio, rounded to four decimals like the published UN budget rates. A year without such a printed pair uses the published UN budget rate of the following year (data/un-chf-budget-rates.json) and states rule following_year_budget_rate. These are budget-document USD equivalents, not transaction-date USD expenditure.",
         "year": 2023,
         "sourceCell": "ppb2025:A_79_6 (SECT. 13)|word/document.xml|t0009|r0004|c0001",
         "source": {
@@ -34097,17 +34098,17 @@
       "kind": "part",
       "code": "IV",
       "label": "International cooperation for development",
-      "amount": 2261682575.43,
+      "amount": 2258790550.85,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
         "regular_budget": 269625000,
-        "extrabudgetary": 1992057575.43
+        "extrabudgetary": 1989165550.85
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 269625000,
-          "extrabudgetary": 1992057575.43
+          "extrabudgetary": 1989165550.85
         }
       },
       "metricSources": {
@@ -34424,7 +34425,7 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 2261682575.43,
+      "fundingBreakdownTotal": 2258790550.85,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 269625000,
@@ -34439,7 +34440,7 @@
           "completeness": "not_published"
         },
         "extrabudgetary": {
-          "childAmount": 1992057575.43,
+          "childAmount": 1989165550.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -34451,7 +34452,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 2261682575.43,
+          "childAmount": 2258790550.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -34485,24 +34486,25 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 2261682575.43
+        "expenditure": 2258790550.85
       },
       "chf": {
         "amount": 100685800,
-        "usdEquivalent": 114964375.43,
-        "chfPerUsd": "0.8758",
-        "rateYear": 2024,
+        "usdEquivalent": 112072350.85,
+        "chfPerUsd": "0.8984",
+        "rateYear": 2023,
+        "rateRule": "budget_document_expenditure_year",
         "rateSource": {
-          "symbol": "A/78/614",
-          "url": "https://documents.un.org/doc/undoc/gen/n23/371/91/pdf/n2337191.pdf#page=12",
+          "symbol": "A/79/6 (Sect. 13)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=12",
           "pdfPage": 12,
           "pdfPageScope": "row",
           "pageStatus": "located",
-          "rowLabel": "paragraph 45: forward purchases for 2024",
-          "columnHeader": "2024 budget rate: CHF 0.8758 per USD",
-          "label": "CHF 100,685,800 \u00f7 0.8758 = USD 114,964,375.43 (budget-rate equivalent)"
+          "rowLabel": "table 13.4, footnote a: United Nations share of 2023 expenditure, SwF 18,128,100 equivalent to $20,178,800",
+          "columnHeader": "Rate applied to 2023 expenditure: CHF 0.8984 per USD",
+          "label": "CHF 100,685,800 \u00f7 0.8984 = USD 112,072,350.85 (USD equivalent)"
         },
-        "rateMethod": "Divide printed CHF expenditure by the published UN budget rate for the following year, following the rate-year convention in ARWO's 2022\u20132025 ITC notes. Apply the same presentation convention to earlier PPB years. These are budget-rate USD equivalents, not transaction-date USD expenditure.",
+        "rateMethod": "For each expenditure year, use the CHF-per-USD rate that the budget document applies to that year's expenditure: the footnote to the ITC resource table gives the United Nations share of the year's expenditure in Swiss francs and its US-dollar equivalent. The rate is that pair's ratio, rounded to four decimals like the published UN budget rates. A year without such a printed pair uses the published UN budget rate of the following year (data/un-chf-budget-rates.json) and states rule following_year_budget_rate. These are budget-document USD equivalents, not transaction-date USD expenditure.",
         "year": 2023,
         "sourceCell": "ppb2025:A_79_6 (SECT. 13)|word/document.xml|t0009|r0004|c0001",
         "source": {
@@ -40012,17 +40014,17 @@
       "kind": "section",
       "code": "13",
       "label": "International Trade Centre",
-      "amount": 135143175.43,
+      "amount": 132251150.85,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
         "regular_budget": 20178800,
-        "extrabudgetary": 114964375.43
+        "extrabudgetary": 112072350.85
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 20178800,
-          "extrabudgetary": 114964375.43
+          "extrabudgetary": 112072350.85
         }
       },
       "metricSources": {
@@ -40067,7 +40069,7 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 135143175.43,
+      "fundingBreakdownTotal": 132251150.85,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 20178800,
@@ -40082,7 +40084,7 @@
           "completeness": "not_published"
         },
         "extrabudgetary": {
-          "childAmount": 114964375.43,
+          "childAmount": 112072350.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -40094,7 +40096,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 135143175.43,
+          "childAmount": 132251150.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -40140,26 +40142,27 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=docx"
       },
-      "note": "Includes the UN regular-budget grant in USD and extrabudgetary expenditure converted from CHF at the following year\u2019s UN budget rate. This conversion does not establish complete lower-level allocations.",
+      "note": "Includes the UN regular-budget grant in USD and extrabudgetary expenditure converted from CHF at the rate that the budget document applies to the same year\u2019s expenditure. This conversion does not establish complete lower-level allocations.",
       "metricAmounts": {
-        "expenditure": 135143175.43
+        "expenditure": 132251150.85
       },
       "chf": {
         "amount": 100685800,
-        "usdEquivalent": 114964375.43,
-        "chfPerUsd": "0.8758",
-        "rateYear": 2024,
+        "usdEquivalent": 112072350.85,
+        "chfPerUsd": "0.8984",
+        "rateYear": 2023,
+        "rateRule": "budget_document_expenditure_year",
         "rateSource": {
-          "symbol": "A/78/614",
-          "url": "https://documents.un.org/doc/undoc/gen/n23/371/91/pdf/n2337191.pdf#page=12",
+          "symbol": "A/79/6 (Sect. 13)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=12",
           "pdfPage": 12,
           "pdfPageScope": "row",
           "pageStatus": "located",
-          "rowLabel": "paragraph 45: forward purchases for 2024",
-          "columnHeader": "2024 budget rate: CHF 0.8758 per USD",
-          "label": "CHF 100,685,800 \u00f7 0.8758 = USD 114,964,375.43 (budget-rate equivalent)"
+          "rowLabel": "table 13.4, footnote a: United Nations share of 2023 expenditure, SwF 18,128,100 equivalent to $20,178,800",
+          "columnHeader": "Rate applied to 2023 expenditure: CHF 0.8984 per USD",
+          "label": "CHF 100,685,800 \u00f7 0.8984 = USD 112,072,350.85 (USD equivalent)"
         },
-        "rateMethod": "Divide printed CHF expenditure by the published UN budget rate for the following year, following the rate-year convention in ARWO's 2022\u20132025 ITC notes. Apply the same presentation convention to earlier PPB years. These are budget-rate USD equivalents, not transaction-date USD expenditure.",
+        "rateMethod": "For each expenditure year, use the CHF-per-USD rate that the budget document applies to that year's expenditure: the footnote to the ITC resource table gives the United Nations share of the year's expenditure in Swiss francs and its US-dollar equivalent. The rate is that pair's ratio, rounded to four decimals like the published UN budget rates. A year without such a printed pair uses the published UN budget rate of the following year (data/un-chf-budget-rates.json) and states rule following_year_budget_rate. These are budget-document USD equivalents, not transaction-date USD expenditure.",
         "year": 2023,
         "sourceCell": "ppb2025:A_79_6 (SECT. 13)|word/document.xml|t0009|r0004|c0001",
         "source": {
@@ -40189,17 +40192,17 @@
       "kind": "entity",
       "code": null,
       "label": "International Trade Centre",
-      "amount": 135143175.43,
+      "amount": 132251150.85,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
         "regular_budget": 20178800,
-        "extrabudgetary": 114964375.43
+        "extrabudgetary": 112072350.85
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
           "regular_budget": 20178800,
-          "extrabudgetary": 114964375.43
+          "extrabudgetary": 112072350.85
         }
       },
       "metricSources": {
@@ -40244,7 +40247,7 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 135143175.43,
+      "fundingBreakdownTotal": 132251150.85,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -40311,26 +40314,27 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=docx"
       },
-      "note": "Includes the UN regular-budget grant in USD and extrabudgetary expenditure converted from CHF at the following year\u2019s UN budget rate. This conversion does not establish complete lower-level allocations.",
+      "note": "Includes the UN regular-budget grant in USD and extrabudgetary expenditure converted from CHF at the rate that the budget document applies to the same year\u2019s expenditure. This conversion does not establish complete lower-level allocations.",
       "metricAmounts": {
-        "expenditure": 135143175.43
+        "expenditure": 132251150.85
       },
       "chf": {
         "amount": 100685800,
-        "usdEquivalent": 114964375.43,
-        "chfPerUsd": "0.8758",
-        "rateYear": 2024,
+        "usdEquivalent": 112072350.85,
+        "chfPerUsd": "0.8984",
+        "rateYear": 2023,
+        "rateRule": "budget_document_expenditure_year",
         "rateSource": {
-          "symbol": "A/78/614",
-          "url": "https://documents.un.org/doc/undoc/gen/n23/371/91/pdf/n2337191.pdf#page=12",
+          "symbol": "A/79/6 (Sect. 13)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2013%29&l=en&t=pdf#page=12",
           "pdfPage": 12,
           "pdfPageScope": "row",
           "pageStatus": "located",
-          "rowLabel": "paragraph 45: forward purchases for 2024",
-          "columnHeader": "2024 budget rate: CHF 0.8758 per USD",
-          "label": "CHF 100,685,800 \u00f7 0.8758 = USD 114,964,375.43 (budget-rate equivalent)"
+          "rowLabel": "table 13.4, footnote a: United Nations share of 2023 expenditure, SwF 18,128,100 equivalent to $20,178,800",
+          "columnHeader": "Rate applied to 2023 expenditure: CHF 0.8984 per USD",
+          "label": "CHF 100,685,800 \u00f7 0.8984 = USD 112,072,350.85 (USD equivalent)"
         },
-        "rateMethod": "Divide printed CHF expenditure by the published UN budget rate for the following year, following the rate-year convention in ARWO's 2022\u20132025 ITC notes. Apply the same presentation convention to earlier PPB years. These are budget-rate USD equivalents, not transaction-date USD expenditure.",
+        "rateMethod": "For each expenditure year, use the CHF-per-USD rate that the budget document applies to that year's expenditure: the footnote to the ITC resource table gives the United Nations share of the year's expenditure in Swiss francs and its US-dollar equivalent. The rate is that pair's ratio, rounded to four decimals like the published UN budget rates. A year without such a printed pair uses the published UN budget rate of the following year (data/un-chf-budget-rates.json) and states rule following_year_budget_rate. These are budget-document USD equivalents, not transaction-date USD expenditure.",
         "year": 2023,
         "sourceCell": "ppb2025:A_79_6 (SECT. 13)|word/document.xml|t0009|r0004|c0001",
         "source": {

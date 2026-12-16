@@ -25,9 +25,9 @@ test("a non-number fails loudly", () => {
 
 test("every published entity-revenue year maps without a 0 for an absent type", async () => {
   const fs = await import("node:fs");
-  const files = fs.readdirSync("public/data").filter((name) =>
-    /^entity-revenue-\d{4}\.json$/.test(name),
-  );
+  const files = fs
+    .readdirSync("public/data")
+    .filter((name) => /^entity-revenue-\d{4}\.json$/.test(name));
   assert.ok(files.length > 0);
   let gaps = 0;
   for (const name of files) {

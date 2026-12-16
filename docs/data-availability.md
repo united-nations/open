@@ -120,17 +120,18 @@ sparse expenditure hierarchy that also limits its projected budget measures.
 The manifest retains these years separately as `earlierPartialYears`.
 
 ITC's extrabudgetary expenditure is printed in **CHF in PPB section 13**.
-Charts, shares, labels, totals and trends convert it to USD using the following
-year's published UN budget rate, following the rate-year convention in the
-ARWO notes. The same convention applies to every displayed year, including
-2019–2021. For 2025, CHF 109,410,100 / 0.7737 = USD 141,411,529.02, using the
-2026 budget rate. These are budget-rate equivalents, not PPB-reported or
-transaction-date USD expenditure. The rates reflect forward currency purchases.
+Charts, shares, labels, totals and trends convert it to USD using the rate
+that the same budget document applies to that year's expenditure (the United
+Nations share in CHF and USD, in a footnote to the ITC resource table). For
+2025, CHF 109,410,100 / 0.8322 = USD 131,470,920.45 (A/81/6 (Sect. 13),
+table 13.5, footnote a: SwF 18,725,200 = $22,500,100). These are USD
+equivalents, not PPB-reported or transaction-date USD expenditure.
 
 The UN regular-budget grant remains in printed USD; the full CHF regular budget
 includes the WTO share and is not added. Source controls and PDF hashes live in
-`data/ppb-chf-source-controls.json`; reviewed rates, budget years and citations
-live in `data/un-chf-budget-rates.json`. The original CHF amount, the conversion
+`data/ppb-chf-source-controls.json`; reviewed rates and citations per
+expenditure year live in `data/itc-chf-expenditure-rates.json` (fallback budget
+rates: `data/un-chf-budget-rates.json`). The original CHF amount, the conversion
 and its source remain in tooltips and sidebars. `chf.usdEquivalent` supplies the
 same value to every visual and sum, while `publishedUsdAmount` and
 `meta.publishedUsdTotal` retain the pre-conversion USD amounts. The previous
