@@ -142,6 +142,50 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         coverage['budgetUnits'] += 1
         coverage['byMetric'][metric] += 1
 
+    if metric == 'proposed' and year == 2021:
+        # A/75/6 prints its proposed controls after recosting. The Sect. 31
+        # grant tables (31.9, 31.17, 31.26) print the United Nations share
+        # only before recosting; annex Table A.1 (pp. 42-43) prints it after
+        # recosting. Bind the annex rows; the whole must then equal the
+        # Introduction total after recosting (p. 66).
+        cell = 'ppb2021:A_75_6 (SECT. 31)|word/document.xml|t0034|r{:04d}|c0010'
+        shares = (
+            ('section-31~international-civil-service-commission', 13, 'International Civil Service Commission', 42),
+            ('section-31~joint-inspection-unit', 14, 'Joint Inspection Unit', 42),
+            ('section-31~united-nations-system-chief-executives-board-for-coo-82b52a9', 15,
+             'United Nations System Chief Executives Board for Coordination', 43),
+        )
+        section = nodes['section-31']
+        if section['values'] or any(nodes[node_id]['values'] for node_id, *_ in shares):
+            raise ValueError('Section 31 proposed 2021 already has a value; review the annex binding')
+        for node_id, row, label, page in shares:
+            amount, source = reviewed_reference(
+                financial, citation_source, cell.format(row), year, 'estimate_after_recosting', label, page,
+            )
+            set_amount(nodes[node_id], amount, [source])
+            nodes[node_id]['basis'] = 'printed'
+        amount, source = reviewed_reference(
+            financial, citation_source, cell.format(16), year, 'estimate_after_recosting', 'Total', 43,
+        )
+        if sum(nodes[node_id]['amount'] for node_id, *_ in shares) != amount:
+            raise ValueError('Section 31 annex shares do not add to the annex total')
+        set_amount(section, amount, [source])
+        section['basis'] = 'printed'
+        parent = section['parentId']
+        while parent:
+            ancestor = nodes[parent]
+            set_amount(ancestor, sum(n['amount'] for n in nodes.values() if n['parentId'] == ancestor['id']))
+            parent = ancestor['parentId']
+        whole_amount, whole_source = reviewed_reference(
+            financial, citation_source,
+            'ppb2021:A_75_6 (INTRODUCTION)|word/document.xml|t0024|r0018|c0010',
+            year, 'estimate_after_recosting', 'Total', 66,
+        )
+        if nodes['whole']['amount'] != whole_amount:
+            raise ValueError(f"Proposed 2021 whole {nodes['whole']['amount']:,} differs from the Introduction total {whole_amount:,}")
+        set_amount(nodes['whole'], whole_amount, [whole_source])
+        nodes['whole']['basis'] = 'printed'
+
     if metric == 'proposed' and year == 2027:
         controls = (
             ('11', 't0021|r0009', 22, 164100, -164100),

@@ -74,7 +74,7 @@ class SubtractionRemainderTest(unittest.TestCase):
 
     def test_difference_remainder_does_not_sum_cited_rows(self):
         financial, node = financial_fixture("difference")
-        resolve, references = EXPORTER.metric_value_resolver(
+        resolve, references, _ = EXPORTER.metric_value_resolver(
             financial, {"lens": {"edition": 2020}}
         )
         self.assertIsNone(resolve(node, "regular_budget", "approved"))
@@ -82,10 +82,42 @@ class SubtractionRemainderTest(unittest.TestCase):
 
     def test_sum_derivation_still_adds_cited_rows(self):
         financial, node = financial_fixture("sum")
-        resolve, _ = EXPORTER.metric_value_resolver(
+        resolve, _, _ = EXPORTER.metric_value_resolver(
             financial, {"lens": {"edition": 2020}}
         )
         self.assertEqual(resolve(node, "regular_budget", "approved"), 2000)
+
+
+class RecostingBasisTest(unittest.TestCase):
+    """B-08: one recosting basis per edition; the other basis gives no value."""
+
+    def fixture(self, measures):
+        financial = {"citations": [{"citationId": "c1", "tableId": "t1", "row": 1}], "observations": [], "derivations": []}
+        for index, (measure, amount) in enumerate(measures):
+            financial["observations"].append({
+                "observationId": f"o{index}", "citationId": "c1",
+                "lens": {"edition": 2021, "currency": "USD", "fundingSource": "regular_budget",
+                         "measure": measure, "dataYear": 2021},
+                "money": {"amountExact": str(amount)},
+            })
+        node = {"kind": "entity", "values": {"regular_budget": {"sourceCitationIds": ["c1"]}}}
+        return financial, node
+
+    def test_edition_basis_is_chosen(self):
+        financial, node = self.fixture([("estimate_before_recosting", 100), ("estimate_after_recosting", 103)])
+        resolve, _, other = EXPORTER.metric_value_resolver(financial, {"lens": {"edition": 2021}})
+        self.assertEqual(resolve(node, "regular_budget", "proposed"), 103)
+        self.assertEqual(other, set())
+
+    def test_row_with_only_other_basis_has_no_value(self):
+        financial, node = self.fixture([("estimate_before_recosting", 100)])
+        resolve, _, other = EXPORTER.metric_value_resolver(financial, {"lens": {"edition": 2021}})
+        self.assertIsNone(resolve(node, "regular_budget", "proposed"))
+        self.assertEqual(other, {(("t1", 1), "regular_budget")})
+
+    def test_every_edition_has_one_basis(self):
+        for edition in EXPORTER.PPB_EDITIONS:
+            self.assertIn(EXPORTER.PROPOSED_RECOSTING_BASIS[edition], EXPORTER.RECOSTING_MEASURES)
 
 
 class NodeIdTest(unittest.TestCase):

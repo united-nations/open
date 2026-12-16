@@ -33,8 +33,8 @@
       "regular_budget": "available"
     },
     "partial": false,
-    "scopeLabel": "Proposed regular budget",
-    "scopeWarning": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024.",
+    "scopeLabel": "Proposed regular budget, before recosting",
+    "scopeWarning": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024, before recosting.",
     "hierarchyProjection": "USD whole/Part/section hierarchy with RB, OA and XB side by side, followed by a stable budget-unit tier. Printed entities remain entities; section-wide, programme, special-purpose and unitemized scopes use explicit neutral wrappers. Deeper rows preserve each selected source schedule instead of claiming one universal entity/component/subprogramme order. Independently printed parents remain authoritative; a source-control difference is retained only as normalized reconciliation metadata, never as treemap expenditure. Selected lower outline: 154 source tables, 1028 printed observations and 518 materialized lower nodes; 123 parallel tables and 2 other-currency tables remain outside additive arithmetic.",
     "entityDimension": {
       "entities": 73,
@@ -78,10 +78,15 @@
       "release": "financial-data-v1.8",
       "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
     },
-    "sourceNote": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024.",
+    "sourceNote": "2025 proposed regular budget from PPB 2025 (A/79/6), published in 2024, before recosting.",
     "sourceEdition": 2025,
     "sourcePublicationYear": 2024,
     "sourceDocument": "A/79/6",
+    "basis": {
+      "recosting": "estimate_before_recosting",
+      "label": "Proposed, before recosting",
+      "rowsOnOtherBasisOnly": []
+    },
     "prunedNodes": [
       {
         "id": "section-2~section-wide-allocations~conference-management-vienna~planning-and-coordination-of-conference-services",

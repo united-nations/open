@@ -124,6 +124,21 @@ RELEASE = {
 PKO_RELEASE = RELEASE
 
 PPB_EDITIONS = range(2020, 2028)
+
+# The recosting basis of the proposed estimates in each edition: the basis of
+# the edition's printed section controls (Introduction and section totals).
+# A/74/6 and A/75/6 print their controls after recosting; A/76/6 to A/81/6
+# print them before recosting.
+RECOSTING_MEASURES = ("estimate_after_recosting", "estimate_before_recosting")
+PROPOSED_RECOSTING_BASIS = {
+    2020: "estimate_after_recosting",
+    2021: "estimate_after_recosting",
+    **{edition: "estimate_before_recosting" for edition in range(2022, 2028)},
+}
+RECOSTING_LABELS = {
+    "estimate_after_recosting": "after recosting",
+    "estimate_before_recosting": "before recosting",
+}
 PKO_CYCLES = (2024, 2025, 2026)
 
 # PPB 2020 is retained as a partial regular-budget-only view; its source
@@ -445,7 +460,7 @@ def metric_value_resolver(financial: dict | None, view: dict):
     of those same rows.  This retains one stable hierarchy across every lens.
     """
     if not financial:
-        return (lambda _node, _funding, _metric: None), (lambda _node, _funding, _metric: [])
+        return (lambda _node, _funding, _metric: None), (lambda _node, _funding, _metric: []), set()
 
     correct_ola_year(financial)
     edition = int(view["lens"]["edition"])
@@ -466,6 +481,8 @@ def metric_value_resolver(financial: dict | None, view: dict):
             observations_by_section.setdefault(str(section), []).append(observation)
 
     derivations = {row["derivationId"]: row for row in financial.get("derivations", [])}
+    # Source rows that print a proposed value only on the other recosting basis.
+    other_basis_rows: set[tuple[tuple[str, int], str]] = set()
 
     def uses_subtraction(fact_id: str | None) -> bool:
         """True when a derived expenditure value subtracts a printed row.
@@ -493,16 +510,13 @@ def metric_value_resolver(financial: dict | None, view: dict):
                 for data_year in (edition - 1, edition - 2)
                 for measure in measures
             ]
+        # One recosting basis per edition: the basis of its printed section
+        # controls. A row that prints only the other basis has no value.
+        basis_measure = PROPOSED_RECOSTING_BASIS[edition]
         if funding == "regular_budget":
-            measures = (
-                "proposed", "estimate_after_recosting",
-                "estimate_before_recosting", "estimate", "requirements",
-            )
+            measures = ("proposed", basis_measure, "estimate", "requirements")
         else:
-            measures = (
-                "proposed", "estimate", "estimate_after_recosting",
-                "estimate_before_recosting", "requirements",
-            )
+            measures = ("proposed", "estimate", basis_measure, "requirements")
         return [(measure, edition) for measure in measures]
 
     def select(node: dict, funding: str, metric: str) -> list[dict]:
@@ -531,6 +545,13 @@ def metric_value_resolver(financial: dict | None, view: dict):
                     break
             if chosen:
                 selected[chosen["observationId"]] = chosen
+            elif metric == "proposed" and any(
+                row["lens"].get("fundingSource") == funding
+                and row["lens"].get("dataYear") == edition
+                and row["lens"].get("measure") in RECOSTING_MEASURES
+                for row in rows
+            ):
+                other_basis_rows.add((key, funding))
         if not selected:
             # Section controls may be printed in the introduction while the
             # expenditure hierarchy cites the section fascicle (or vice versa).
@@ -572,7 +593,7 @@ def metric_value_resolver(financial: dict | None, view: dict):
                 result.append(source)
         return result
 
-    return resolve, references
+    return resolve, references, other_basis_rows
 
 
 # --------------------------------------------------------------------------
@@ -710,7 +731,7 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
         return refs
 
     relationships, section_verdicts, entity_summary = entity_index(view)
-    resolve_metric_value, resolve_metric_sources = metric_value_resolver(financial, view)
+    resolve_metric_value, resolve_metric_sources, other_basis_rows = metric_value_resolver(financial, view)
 
     # Walk the tree from the root, so that a node is always built after its
     # parent and can be given an id below its parent's.
@@ -1201,6 +1222,15 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             "documentSymbol": symbol,
             "documentUrl": doc_url,
             "omitted": omitted,
+            "recostingBasis": {
+                "measure": PROPOSED_RECOSTING_BASIS[edition],
+                "label": RECOSTING_LABELS[PROPOSED_RECOSTING_BASIS[edition]],
+                # Source rows (table, row, funding) that print a proposed value
+                # only on the other basis; they carry no proposed value.
+                "rowsOnOtherBasisOnly": sorted(
+                    f"{table}|r{row}|{funding}" for (table, row), funding in other_basis_rows
+                ),
+            },
             "source": RELEASE,
         },
         "nodes": nodes,
@@ -1253,11 +1283,13 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
 
     root = next(node for node in result["nodes"] if node["parentId"] is None)
     if metric == "proposed":
+        recosting = payload["meta"]["recostingBasis"]
         source_note = (
             f"{target_year} proposed regular budget from PPB {source_edition} "
-            f"({document_symbol}), published in {source_edition - 1}."
+            f"({document_symbol}), published in {source_edition - 1}, "
+            f"{recosting['label']}."
         )
-        scope_label = "Proposed regular budget"
+        scope_label = f"Proposed regular budget, {recosting['label']}"
     elif metric == "approved":
         source_note = (
             f"{target_year} approved regular budget, reported in PPB "
@@ -1306,6 +1338,13 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
     })
     if metric != "expenditure":
         result["meta"]["omitted"] = []
+    if metric == "proposed":
+        result["meta"]["basis"] = {
+            "recosting": recosting["measure"],
+            "label": f"Proposed, {recosting['label']}",
+            "rowsOnOtherBasisOnly": recosting["rowsOnOtherBasisOnly"],
+        }
+    result["meta"].pop("recostingBasis", None)
     return result
 
 
