@@ -23,7 +23,7 @@
     "metricCoverage": {
       "budgetUnits": 83,
       "byMetric": {
-        "approved": 83
+        "approved": 82
       }
     },
     "fundingSources": [
@@ -565,7 +565,7 @@
       "values": {
         "regular_budget": 84589100
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 84589100
@@ -611,8 +611,8 @@
         "regular_budget": {
           "childAmount": 84589100,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -625,54 +625,10 @@
       "label": "Executive direction and management/Programme of work/ Programme support",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/81/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=35",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 26)|word/document.xml|t0019|r0003|c0002",
-              "pdfPage": 35,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 84589100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=35",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 26)|word/document.xml|t0019|r0003|c0002",
-              "pdfPage": 35,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -84589100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -21654,7 +21610,7 @@
       "values": {
         "regular_budget": 41741100
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 41741100
@@ -21691,8 +21647,8 @@
         "regular_budget": {
           "childAmount": 41741100,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -21797,190 +21753,10 @@
       "label": "Technology, innovation, connectivity and infrastructure",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=82",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0021|c0002",
-              "pdfPage": 82,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 41741100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=81",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0006|c0002",
-              "pdfPage": 81,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Macroeconomic policy finance and governance",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4654100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=81",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0007|c0002",
-              "pdfPage": 81,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Regional integration and trade",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3204800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=81",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0008|c0002",
-              "pdfPage": 81,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Technology innovation connectivity, and infrastructure development",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2422200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=81",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0009|c0002",
-              "pdfPage": 81,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Data and statistics",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4674200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=81",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0010|c0002",
-              "pdfPage": 81,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Climate change, food security and natural resources",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2999200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=82",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0011|c0002",
-              "pdfPage": 82,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Economic empowerment of women and youth",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1099800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=82",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0018|c0002",
-              "pdfPage": 82,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, subprogramme 7",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -17619600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=82",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0019|c0002",
-              "pdfPage": 82,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "8. Economic development and planning",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2666900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/81/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=82",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 18)|word/document.xml|t0070|r0020|c0002",
-              "pdfPage": 82,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "9. Poverty and socioeconomic policy",
-              "columnHeader": "2026 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2400300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {

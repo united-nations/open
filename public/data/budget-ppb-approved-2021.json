@@ -19208,7 +19208,7 @@
       "values": {
         "regular_budget": 38464100
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 38464100
@@ -19245,8 +19245,8 @@
         "regular_budget": {
           "childAmount": 38464100,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -19535,190 +19535,10 @@
       "label": "Subregional activities for developmenta",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
+      "values": {},
       "completeness": "incomplete",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0021|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 38464100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=126",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0006|c0002",
-              "pdfPage": 126,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Macroeconomic policy and governance",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3461300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=126",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0007|c0002",
-              "pdfPage": 126,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Regional integration and trade",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3133300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0008|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Private sector development and finance",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2791600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0009|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Data and statistics",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4613100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0010|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Technology, climate change and natural resource management",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3017000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0011|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Gender equality and women\u2019s empowerment",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -997900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0018|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, subprogramme 7",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -16048400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0019|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "8. Economic development and planning",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1318700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=127",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0077|r0020|c0002",
-              "pdfPage": 127,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "9. Poverty, inequality and social policy",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3082800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -22804,7 +22624,7 @@
       "values": {
         "regular_budget": 54559400
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 54559400
@@ -23054,8 +22874,8 @@
         "regular_budget": {
           "childAmount": 54559400,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -23160,462 +22980,10 @@
       "label": "Discontinued programmatic structure (discontinued subprogammes)a",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
+      "values": {},
       "completeness": "incomplete",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=65",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0003|c0002",
-              "pdfPage": 65,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Policymaking organs",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 136200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=65",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0004|c0002",
-              "pdfPage": 65,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Executive direction and management",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 7033600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0007|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Social development",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0008|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Technology for development and regional integration",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0009|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Statistics for evidence-based policymaking",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0010|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Advancement of women",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0012|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Climate change and natural resource sustainability",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4875800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0013|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Gender justice, population and inclusive development",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 6027300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0014|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Shared economic prosperity",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 5164400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0015|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Statistics, the information society and technology",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 5462800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0016|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. 2030 Agenda and SDG coordination",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 2402800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0017|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Governance and conflict prevention",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 3576700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0019|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "D. Programme support",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 19879800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=65",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0003|c0002",
-              "pdfPage": 65,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Policymaking organs",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -136200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=65",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0004|c0002",
-              "pdfPage": 65,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Executive direction and management",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -7033600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0007|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Social development",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0008|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Technology for development and regional integration",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0009|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Statistics for evidence-based policymaking",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0010|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Advancement of women",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0012|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Climate change and natural resource sustainability",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4875800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0013|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Gender justice, population and inclusive development",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -6027300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0014|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Shared economic prosperity",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -5164400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0015|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Statistics, the information society and technology",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -5462800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0016|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. 2030 Agenda and SDG coordination",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2402800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0017|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Governance and conflict prevention",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3576700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2022%29&l=en&t=pdf#page=66",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 22)|word/document.xml|t0063|r0019|c0002",
-              "pdfPage": 66,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "D. Programme support",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -19879800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -25882,7 +25250,7 @@
       "values": {
         "regular_budget": 129336600
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 129336600
@@ -25928,8 +25296,8 @@
         "regular_budget": {
           "childAmount": 129336600,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26318,105 +25686,10 @@
       "label": "Executive management and direction",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/76/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=61",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 24)|word/document.xml|t0035|r0016|c0002",
-              "pdfPage": 61,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 129336600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=63",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 24)|word/document.xml|t0038|r0010|c0002",
-              "pdfPage": 63,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -106709700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=63",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 24)|word/document.xml|t0038|r0011|c0002",
-              "pdfPage": 63,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "D. Programme support",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4949600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=63",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 24)|word/document.xml|t0038|r0003|c0002",
-              "pdfPage": 63,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Policymaking organs",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -9484200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=63",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 24)|word/document.xml|t0038|r0004|c0002",
-              "pdfPage": 63,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Executive direction and management",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -8193100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -27252,7 +26525,7 @@
       "values": {
         "regular_budget": 12684800
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 12684800
@@ -27289,8 +26562,8 @@
         "regular_budget": {
           "childAmount": 12684800,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -27349,139 +26622,10 @@
       "label": "Coordination of humanitarian action and emergency responsea",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0014|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 12684800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0008|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Policy and analysis",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -640300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0010|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Natural disaster risk reduction",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1293400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0009|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Coordination of humanitarian action and emergency response",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -5610000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0011|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Emergency support services",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3410900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0012|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Humanitarian emergency information and advocacy",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1730200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0013|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Office of the United Nations Emergency Ebola Response Coordinatora",
-              "columnHeader": "2021 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {

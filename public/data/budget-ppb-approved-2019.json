@@ -23,7 +23,7 @@
     "metricCoverage": {
       "budgetUnits": 45,
       "byMetric": {
-        "approved": 45
+        "approved": 42
       }
     },
     "fundingSources": [
@@ -1913,7 +1913,7 @@
       "values": {
         "regular_budget": 40651700
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 40651700
@@ -2084,10 +2084,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 43118500,
-          "difference": 2466800,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "childAmount": 40651700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -2098,37 +2098,20 @@
       "kind": "allocation",
       "code": null,
       "label": "Lower-level allocation not itemized",
-      "amount": 41885100,
+      "amount": 39418300,
       "basis": "derived",
       "values": {
-        "regular_budget": 41885100
+        "regular_budget": 39418300
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 41885100
+          "regular_budget": 39418300
         }
       },
       "metricSources": {
         "approved": {
           "regular_budget": [
-            {
-              "symbol": "A/74/6 (Sect. 1)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%201%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 1)|word/document.xml|t0003|r0006|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "General Assembly (travel of representatives of Member States that are least developed countries): evolution of financial resources",
-              "operand": {
-                "amount": 1233400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
             {
               "symbol": "A/74/6 (Sect. 1)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%201%29&l=en&t=pdf",
@@ -2144,7 +2127,7 @@
                 "amount": 4461900,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2161,7 +2144,7 @@
                 "amount": 1226100,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2178,7 +2161,7 @@
                 "amount": 14787900,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2195,7 +2178,7 @@
                 "amount": 2112800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2212,7 +2195,7 @@
                 "amount": 2394900,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2229,7 +2212,7 @@
                 "amount": 814600,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2246,7 +2229,7 @@
                 "amount": 3611400,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2263,7 +2246,7 @@
                 "amount": 9372800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 1)",
@@ -2280,7 +2263,24 @@
                 "amount": 1869300,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 1)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%201%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 1)|word/document.xml|t0003|r0006|c0002",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2019 appropriation",
+              "tableTitle": "General Assembly (travel of representatives of Member States that are least developed countries): evolution of financial resources",
+              "operand": {
+                "amount": -1233400,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             }
           ]
         }
@@ -2290,7 +2290,7 @@
       "isRemainder": true,
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "approved": 41885100
+        "approved": 39418300
       }
     },
     {
@@ -2849,7 +2849,7 @@
       "values": {
         "regular_budget": 440937200
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 440937200
@@ -3292,10 +3292,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 538946800,
-          "difference": 98009600,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "childAmount": 440937200,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -3306,15 +3306,15 @@
       "kind": "allocation",
       "code": null,
       "label": "Lower-level allocation not itemized",
-      "amount": 489942000,
+      "amount": 391932400,
       "basis": "derived",
       "values": {
-        "regular_budget": 489942000
+        "regular_budget": 391932400
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 489942000
+          "regular_budget": 391932400
         }
       },
       "metricSources": {
@@ -3335,7 +3335,7 @@
                 "amount": 2775800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3352,7 +3352,7 @@
                 "amount": 2179900,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3369,7 +3369,7 @@
                 "amount": 450600,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3386,7 +3386,7 @@
                 "amount": 361200,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3403,7 +3403,7 @@
                 "amount": 1887100,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3420,7 +3420,7 @@
                 "amount": 16200200,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3437,7 +3437,7 @@
                 "amount": 1496400,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3454,7 +3454,7 @@
                 "amount": 4400400,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3471,7 +3471,7 @@
                 "amount": 17020000,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3488,7 +3488,7 @@
                 "amount": 7007800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.2",
@@ -3505,7 +3505,7 @@
                 "amount": 1220300,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.3",
@@ -3522,7 +3522,7 @@
                 "amount": 1319200,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.3",
@@ -3539,24 +3539,7 @@
                 "amount": 1072300,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 3)/Add.3",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 3)_ADD.3|word/document.xml|t0017|r0006|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total (net of staff assessment)",
-              "columnHeader": "2019 \u203a Appropriation \u203a (2)",
-              "tableTitle": "Resource requirements (regular budget)",
-              "operand": {
-                "amount": 2963600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.3",
@@ -3573,7 +3556,7 @@
                 "amount": 11029800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.3",
@@ -3590,7 +3573,7 @@
                 "amount": 19569800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3607,7 +3590,7 @@
                 "amount": 12700700,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3624,7 +3607,7 @@
                 "amount": 16868800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3641,7 +3624,7 @@
                 "amount": 102858400,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3658,7 +3641,7 @@
                 "amount": 3033500,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3675,7 +3658,7 @@
                 "amount": 3501000,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3692,7 +3675,7 @@
                 "amount": 8842100,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3709,7 +3692,7 @@
                 "amount": 7263700,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3726,7 +3709,7 @@
                 "amount": 76398900,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.4",
@@ -3743,7 +3726,7 @@
                 "amount": 65323500,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)/Add.7",
@@ -3760,7 +3743,7 @@
                 "amount": 56155800,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             },
             {
               "symbol": "A/74/6 (Sect. 3)",
@@ -3774,10 +3757,27 @@
               "columnHeader": "2019 appropriation",
               "tableTitle": "Evolution of financial resources by component and main category of expenditure",
               "operand": {
-                "amount": 46041200,
+                "amount": -46041200,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 3)_ADD.3|word/document.xml|t0017|r0006|c0002",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Appropriation \u203a (2)",
+              "tableTitle": "Resource requirements (regular budget)",
+              "operand": {
+                "amount": -2963600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             }
           ]
         }
@@ -3787,7 +3787,7 @@
       "isRemainder": true,
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "approved": 489942000
+        "approved": 391932400
       }
     },
     {
@@ -4284,8 +4284,8 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 38877900,
-          "difference": 25918600,
+          "childAmount": 12959300,
+          "difference": 0,
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
@@ -4694,114 +4694,19 @@
       "kind": "allocation",
       "code": null,
       "label": "Lower-level allocation not itemized",
-      "amount": 25918600,
+      "amount": 0,
       "basis": "derived",
-      "values": {
-        "regular_budget": 25918600
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 25918600
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/74/6 (Sect. 4)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%204%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 4)|word/document.xml|t0018|r0004|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Policymaking organs",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 4.7 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 11800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 4)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%204%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 4)|word/document.xml|t0018|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Executive direction and management",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 4.7 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 1918900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 4)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%204%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 4)|word/document.xml|t0018|r0006|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme of work",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 4.7 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 10372800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 4)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%204%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 4)|word/document.xml|t0018|r0007|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme support",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 4.7 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 655800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 4)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%204%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 4)|word/document.xml|t0018|r0008|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 4.7 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 12959300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            }
-          ]
-        }
+        "approved": {}
       },
       "unitType": "unassigned",
       "role": "coverage_remainder",
       "isRemainder": true,
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "approved": 25918600
+        "approved": 0
       }
     },
     {
@@ -7160,8 +7065,8 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 95919900,
-          "difference": 63946600,
+          "childAmount": 31973300,
+          "difference": 0,
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
@@ -7490,97 +7395,19 @@
       "kind": "allocation",
       "code": null,
       "label": "Lower-level allocation not itemized",
-      "amount": 63946600,
+      "amount": 0,
       "basis": "derived",
-      "values": {
-        "regular_budget": 63946600
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 63946600
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/74/6 (Sect. 20)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2020%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 20)|word/document.xml|t0023|r0004|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Executive direction and management",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 20.10 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 4248800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 20)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2020%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 20)|word/document.xml|t0023|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme of work",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 20.10 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 24798500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 20)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2020%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 20)|word/document.xml|t0023|r0006|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme support",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 20.10 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 2926000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 20)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2020%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 20)|word/document.xml|t0023|r0007|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Table 20.10 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 31973300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            }
-          ]
-        }
+        "approved": {}
       },
       "unitType": "unassigned",
       "role": "coverage_remainder",
       "isRemainder": true,
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "approved": 63946600
+        "approved": 0
       }
     },
     {
@@ -10428,8 +10255,8 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 25095900,
-          "difference": 16730600,
+          "childAmount": 8365300,
+          "difference": 0,
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
@@ -10838,114 +10665,19 @@
       "kind": "allocation",
       "code": null,
       "label": "Lower-level allocation not itemized",
-      "amount": 16730600,
+      "amount": 0,
       "basis": "derived",
-      "values": {
-        "regular_budget": 16730600
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 16730600
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/74/6 (Sect. 17)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2017%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 17)|word/document.xml|t0009|r0004|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Policymaking organs",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 101300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 17)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2017%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 17)|word/document.xml|t0009|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Executive direction and management",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 876200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 17)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2017%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 17)|word/document.xml|t0009|r0006|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme of work",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 6738200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 17)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2017%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 17)|word/document.xml|t0009|r0007|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme support",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 649600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 17)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2017%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 17)|word/document.xml|t0009|r0008|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 8365300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            }
-          ]
-        }
+        "approved": {}
       },
       "unitType": "unassigned",
       "role": "coverage_remainder",
       "isRemainder": true,
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "approved": 16730600
+        "approved": 0
       }
     },
     {
@@ -12939,7 +12671,7 @@
       "values": {
         "regular_budget": 137464100
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 137464100
@@ -12974,10 +12706,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 379589300,
-          "difference": 242125200,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "childAmount": 137464100,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -13304,71 +13036,20 @@
       "kind": "allocation",
       "code": null,
       "label": "Lower-level allocation not itemized",
-      "amount": 258526700,
+      "amount": 16401500,
       "basis": "derived",
       "values": {
-        "regular_budget": 258526700
+        "regular_budget": 16401500
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 258526700
+          "regular_budget": 16401500
         }
       },
       "metricSources": {
         "approved": {
           "regular_budget": [
-            {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0004|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Executive direction and management",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
-              "operand": {
-                "amount": 3271200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0005|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme of work",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
-              "operand": {
-                "amount": 114655300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0006|c0002",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Programme support",
-              "columnHeader": "2019 appropriation",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
-              "operand": {
-                "amount": 3136100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
             {
               "symbol": "A/74/6 (Sect. 34)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
@@ -13384,7 +13065,58 @@
                 "amount": 137464100,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 34)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0004|c0002",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Executive direction and management",
+              "columnHeader": "2019 appropriation",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
+              "operand": {
+                "amount": -3271200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 34)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0005|c0002",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Programme of work",
+              "columnHeader": "2019 appropriation",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
+              "operand": {
+                "amount": -114655300,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 34)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0013|r0006|c0002",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Programme support",
+              "columnHeader": "2019 appropriation",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure (regular budget)",
+              "operand": {
+                "amount": -3136100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting reference for calculated remainder"
             }
           ]
         }
@@ -13394,7 +13126,7 @@
       "isRemainder": true,
       "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
       "metricAmounts": {
-        "approved": 258526700
+        "approved": 16401500
       }
     },
     {

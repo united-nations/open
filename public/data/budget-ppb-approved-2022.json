@@ -24535,7 +24535,7 @@
       "values": {
         "regular_budget": 133952700
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 133952700
@@ -24581,8 +24581,8 @@
         "regular_budget": {
           "childAmount": 133952700,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -25022,156 +25022,10 @@
       "label": "Executive management and direction",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=50",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0035|r0015|c0002",
-              "pdfPage": 50,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 133952700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0038|r0006|c0002",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Human rights mainstreaming, right to development, and research and analysis",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -18804600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0038|r0007|c0002",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Supporting human rights treaty bodies",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -16463600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0038|r0008|c0002",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Advisory services, technical cooperation and field activities",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -51002900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0038|r0009|c0002",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Supporting the Human Rights Council, its subsidiary bodies and mechanisms",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -24497600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0038|r0011|c0002",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "D. Programme support",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4791300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0038|r0003|c0002",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Policymaking organs",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -10396900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2024%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 24)|word/document.xml|t0038|r0004|c0002",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Executive direction and management",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -7995800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -25861,7 +25715,7 @@
       "values": {
         "regular_budget": 4018600
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 4018600
@@ -25898,8 +25752,8 @@
         "regular_budget": {
           "childAmount": 4018600,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26004,71 +25858,10 @@
       "label": "Extrabudgetary lower-level breakdown not published",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0006|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, A",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4018600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0004|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Executive direction and management",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1901700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0005|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. United Nations Monitoring Mechanism for the Syrian Arab Republic",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2116900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -26087,7 +25880,7 @@
       "values": {
         "regular_budget": 12814000
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 12814000
@@ -26124,8 +25917,8 @@
         "regular_budget": {
           "childAmount": 12814000,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26184,122 +25977,10 @@
       "label": "Coordination of humanitarian action and emergency responsea",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0013|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 12814000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0008|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Policy and analysis",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -653500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0010|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Disaster risk reduction",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1341400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0011|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Emergency support services",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3314700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0009|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Coordination of humanitarian action and emergency response",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -5722000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/77/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=36",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 27)|word/document.xml|t0033|r0012|c0002",
-              "pdfPage": 36,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Humanitarian emergency information and advocacy",
-              "columnHeader": "2022 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1782400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {

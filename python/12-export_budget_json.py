@@ -450,6 +450,23 @@ def metric_value_resolver(financial: dict | None, view: dict):
         if section is not None:
             observations_by_section.setdefault(str(section), []).append(observation)
 
+    derivations = {row["derivationId"]: row for row in financial.get("derivations", [])}
+
+    def uses_subtraction(fact_id: str | None) -> bool:
+        """True when a derived expenditure value subtracts a printed row.
+
+        Such a value (a "not itemized" remainder) cites its parent and its
+        siblings as rows. Their approved or proposed cells must not be added:
+        that sum counts the parent and every sibling again. The remainder step
+        in `build_ppb` calculates the value for these nodes instead.
+        """
+        derivation = derivations.get(fact_id or "")
+        if not derivation:
+            return False
+        return derivation["operation"] == "difference" or any(
+            uses_subtraction(child) for child in derivation["inputFactIds"]
+        )
+
     def candidates(metric: str, funding: str) -> list[tuple[str, int]]:
         if metric == "approved":
             if funding == "regular_budget":
@@ -475,6 +492,8 @@ def metric_value_resolver(financial: dict | None, view: dict):
 
     def select(node: dict, funding: str, metric: str) -> list[dict]:
         value = (node.get("values") or {}).get(funding) or {}
+        if uses_subtraction((value.get("total") or {}).get("derivationId")):
+            return []
         source_ids = value.get("sourceCitationIds") or []
         row_keys = []
         for citation_id in source_ids:
@@ -544,6 +563,32 @@ def metric_value_resolver(financial: dict | None, view: dict):
 # --------------------------------------------------------------------------
 # Programme budget (PPB)
 # --------------------------------------------------------------------------
+
+class NegativeRemainder(ValueError):
+    def __init__(self, amount: int):
+        super().__init__(f"calculated remainder {amount:,} is below zero")
+        self.amount = amount
+
+
+def calculated_remainder(parent_amount: int, known: int) -> int | None:
+    """The value of the one unpriced child: printed parent minus priced siblings.
+
+    Above zero: the value. Zero: None, because a zero remainder is no evidence
+    that the source prints a zero on that row. Below zero: NegativeRemainder,
+    because the priced siblings then exceed their printed parent.
+    """
+    remainder = parent_amount - known
+    if remainder < 0:
+        raise NegativeRemainder(remainder)
+    return remainder or None
+
+
+# A remainder below zero means that the priced children of a printed parent
+# add to more than the parent. The value stays unavailable; each case must be
+# reviewed against the source and listed here: edition -> (node id, metric,
+# funding, remainder).
+REVIEWED_NEGATIVE_REMAINDERS: dict[int, tuple[tuple[str, str, str, int], ...]] = {}
+
 
 def stream_states(view: dict) -> dict[str, str]:
     """The state of each funding source at the top of the tree.
@@ -959,6 +1004,7 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             for source in metric_evidence(child, metric, funding)
         ]
 
+    negative_remainders: list[tuple[str, str, str, int]] = []
     # If an authoritative parent has exactly one unpriced child for a metric,
     # the missing child's value is the exact remainder after its priced
     # siblings. This principally carries section controls into their single
@@ -981,8 +1027,14 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                     child["metricValues"].get(metric, {}).get(funding, 0)
                     for child in children if child not in missing
                 )
-                remainder = parent_amount - known
-                if remainder >= 0:
+                try:
+                    remainder = calculated_remainder(parent_amount, known)
+                except NegativeRemainder as error:
+                    negative_remainders.append(
+                        (missing[0]["id"], metric, funding, error.amount)
+                    )
+                    continue
+                if remainder is not None:
                     missing[0]["metricValues"].setdefault(metric, {})[funding] = remainder
                     # This is subtraction, not a printed value on the
                     # missing child's row. Preserve its parent and sibling
@@ -1000,6 +1052,17 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                             {**ref, "label": f"{FUNDING_NAMES[funding]} — supporting reference for calculated remainder"}
                             for ref in supporting
                         ]
+
+    unreviewed = [
+        item for item in negative_remainders
+        if item not in REVIEWED_NEGATIVE_REMAINDERS.get(edition, ())
+    ]
+    if unreviewed:
+        raise AssertionError(
+            f"PPB {edition}: negative calculated remainders (the priced siblings "
+            f"exceed their printed parent): {unreviewed}. Review each against "
+            f"the source and list it in REVIEWED_NEGATIVE_REMAINDERS."
+        )
 
     roll_up_metrics()
     inherit_metric_sources(nodes)

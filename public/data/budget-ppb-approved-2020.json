@@ -6603,7 +6603,7 @@
       "values": {
         "regular_budget": 42009800
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 42009800
@@ -6640,8 +6640,8 @@
         "regular_budget": {
           "childAmount": 42009800,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -6976,156 +6976,10 @@
       "label": "Extrabudgetary lower-level breakdown not published",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0013|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 42009800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0006|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Prevention, management and resolution of conflicts",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -23928600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0007|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Electoral assistance",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3805800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0008|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Security Council affairs",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -6926000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0009|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Decolonization",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -821000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0010|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Question of Palestine",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2688500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0011|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Peacebuilding Support Office",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3544400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29&l=en&t=pdf#page=51",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)|word/document.xml|t0042|r0012|c0002",
-              "pdfPage": 51,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "7. Cooperation between the United Nations and the League of Arab States",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -295500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -11284,7 +11138,7 @@
       "values": {
         "regular_budget": 22945900
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 22945900
@@ -11321,8 +11175,8 @@
         "regular_budget": {
           "childAmount": 22945900,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -11611,139 +11465,10 @@
       "label": "Lower-level funding breakdown not published",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0012|c0002",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 22945900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0006|c0002",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "1. Provision of legal services to the United Nations system as a whole",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1935200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0007|c0002",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "2. General legal services provided to United Nations organs and programmes",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3766700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0008|c0002",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "3. Progressive development and codification of international law",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4456500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0009|c0002",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Law of the sea and ocean affairs",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -6070200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0010|c0002",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Progressive harmonization, modernization and unification of the law of international trade",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3160200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=49",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0040|r0011|c0002",
-              "pdfPage": 49,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Custody, registration and publication of treaties",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3557100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -13398,7 +13123,7 @@
       "values": {
         "regular_budget": 5886200
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 5886200
@@ -13461,8 +13186,8 @@
         "regular_budget": {
           "childAmount": 5886200,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -13713,88 +13438,10 @@
       "label": "Programme support",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0003|c0002",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 1412600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0008|c0002",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4473600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0003|c0002",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1412600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2010%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 10)|word/document.xml|t0021|r0008|c0002",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4473600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -23625,7 +23272,7 @@
       "values": {
         "regular_budget": 40098900
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 40098900
@@ -23705,8 +23352,8 @@
         "regular_budget": {
           "childAmount": 40098900,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -23811,122 +23458,10 @@
       "label": "Programme support",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0003|c0002",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 670500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0004|c0002",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Programme of work",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0005|c0002",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "C Programme support",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 39428400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0003|c0002",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and management",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -670500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0004|c0002",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "B. Programme of work",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/75/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2025%29&l=en&t=pdf#page=17",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 25)|word/document.xml|t0009|r0005|c0002",
-              "pdfPage": 17,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "C Programme support",
-              "columnHeader": "2020 appropriation",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -39428400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {

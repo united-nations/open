@@ -211,8 +211,8 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
 
     if (metric, year) in (('approved', 2026), ('proposed', 2027)) and 'section-8' in nodes:
         # Section 8 Annex III p. 91 excludes the two courts from the
-        # non-expenditure columns. The projection matched their expenditure
-        # residual to the same three offices already included in the section.
+        # non-expenditure columns. Their expenditure residual has no approved
+        # or proposed value: the three offices already add to the section.
         courts_id = 'section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-residua'
         courts = nodes.pop(courts_id)
         section = nodes['section-8']
@@ -221,7 +221,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         if (
             len(siblings) != 3
             or any(n['parentId'] == courts_id for n in nodes.values())
-            or courts['amount'] != section_total
+            or courts['values']
             or sum(n['amount'] for n in siblings) != section_total
         ):
             raise ValueError(f'Unexpected Section 8 projection in {year}')

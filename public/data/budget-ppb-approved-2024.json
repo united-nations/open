@@ -7252,7 +7252,7 @@
       "values": {
         "regular_budget": 49542800
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 49542800
@@ -7391,8 +7391,8 @@
         "regular_budget": {
           "childAmount": 49542800,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -7635,258 +7635,10 @@
       "label": "Peacebuilding Support Officeb",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=44",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0006|c0002",
-              "pdfPage": 44,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Prevention, management and resolution of conflicts",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 28324000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0007|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Electoral assistance",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4469700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0008|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Security Council affairs",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 8238100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0009|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Decolonization",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 964200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0010|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Question of Palestine",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 3130800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0011|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Peacebuilding Support Office",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 4086800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0012|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "7. Cooperation between the United Nations and the League of Arab States",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 329200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=44",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0006|c0002",
-              "pdfPage": 44,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Prevention, management and resolution of conflicts",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -28324000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0007|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Electoral assistance",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4469700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0008|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Security Council affairs",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -8238100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0009|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Decolonization",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -964200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0010|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "5. Question of Palestine",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3130800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0011|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "6. Peacebuilding Support Office",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -4086800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 3)|word/document.xml|t0046|r0012|c0002",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "7. Cooperation between the United Nations and the League of Arab States",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -329200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -25827,7 +25579,7 @@
       "values": {
         "regular_budget": 71543000
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 71543000
@@ -25873,8 +25625,8 @@
         "regular_budget": {
           "childAmount": 71543000,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -25887,54 +25639,10 @@
       "label": "Executive direction and management/Programme of work/Programme support",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=28",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 26)|word/document.xml|t0015|r0003|c0002",
-              "pdfPage": 28,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 71543000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=28",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 26)|word/document.xml|t0015|r0003|c0002",
-              "pdfPage": 28,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -71543000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -26135,7 +25843,7 @@
       "values": {
         "regular_budget": 13110600
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 13110600
@@ -26172,8 +25880,8 @@
         "regular_budget": {
           "childAmount": 13110600,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26324,88 +26032,10 @@
       "label": "Extrabudgetary lower-level breakdown not published",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0007|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, A",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 13110600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0004|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Executive direction and management",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2026100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0005|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. United Nations Monitoring Mechanism for the Syrian Arab Republic",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2447000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0006|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Black Sea Initiative support office",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -8637500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -26424,7 +26054,7 @@
       "values": {
         "regular_budget": 12206700
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 12206700
@@ -26461,8 +26091,8 @@
         "regular_budget": {
           "childAmount": 12206700,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26521,105 +26151,10 @@
       "label": "Coordination of humanitarian action and emergency responsea",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0013|c0002",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 12206700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0009|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Policy and analysis",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -696300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0011|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Emergency support services",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3484000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0012|c0002",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Humanitarian emergency information and advocacy",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1899100,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/79/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 27)|word/document.xml|t0027|r0010|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Coordination of humanitarian action and emergency response",
-              "columnHeader": "2024 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -6127300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {

@@ -26138,7 +26138,7 @@
       "values": {
         "regular_budget": 84315400
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 84315400
@@ -26184,8 +26184,8 @@
         "regular_budget": {
           "childAmount": 84315400,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26198,54 +26198,10 @@
       "label": "Executive direction and management/ Programme of work/Programme support",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 26)|word/document.xml|t0017|r0003|c0002",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 84315400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2026%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 26)|word/document.xml|t0017|r0003|c0002",
-              "pdfPage": 29,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Executive direction and management/Programme support",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -84315400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -26383,7 +26339,7 @@
       "values": {
         "regular_budget": 18635600
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 18635600
@@ -26429,8 +26385,8 @@
         "regular_budget": {
           "childAmount": 18635600,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26443,88 +26399,10 @@
       "label": "Executive direction and management",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=25",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0023|r0013|c0002",
-              "pdfPage": 25,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2025 approved",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "operand": {
-                "amount": 18635600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0003|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "A. Executive direction and managementa",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -2095700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0009|c0002",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -14660700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0010|c0002",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "C. Programme support",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1879200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
@@ -26589,7 +26467,7 @@
       "values": {
         "regular_budget": 14660700
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "approved": {
           "regular_budget": 14660700
@@ -26626,8 +26504,8 @@
         "regular_budget": {
           "childAmount": 14660700,
           "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "outcome": "unreconciled_difference",
+          "completeness": "incomplete"
         }
       }
     },
@@ -26686,105 +26564,10 @@
       "label": "Coordination of humanitarian action and emergency responsea",
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "approved": {
-          "regular_budget": 0
-        }
-      },
-      "metricSources": {
-        "approved": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0009|c0002",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 14660700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0005|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "1. Policy and analysis",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -717500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=26",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0006|c0002",
-              "pdfPage": 26,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Coordination of humanitarian action and emergency response",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -8228500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0007|c0002",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "3. Emergency support services",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -3766400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=27",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 27)|word/document.xml|t0026|r0008|c0002",
-              "pdfPage": 27,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "4. Humanitarian emergency information and advocacy",
-              "columnHeader": "2025 approved",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": -1948300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting reference for calculated remainder"
-            }
-          ]
-        }
+        "approved": {}
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
