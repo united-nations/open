@@ -8,14 +8,14 @@
     "year": 2020,
     "fiscalYear": "2020",
     "currency": "USD",
-    "total": 2348352100,
+    "total": 2381593500,
     "metrics": {
       "proposed": {
         "label": "Proposed",
         "yearOffset": 0,
         "description": "Proposed regular-budget resources.",
         "dataYear": 2020,
-        "total": 2348352100,
+        "total": 2381593500,
         "sourceEdition": 2020,
         "sourceDocument": "A/74/6"
       }
@@ -80,15 +80,27 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 2348352100,
+      "amount": 2381593500,
       "basis": "derived",
       "values": {
-        "regular_budget": 2348352100
+        "regular_budget": 2381593500
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 2348352100
+          "regular_budget": 2381593500
+        }
+      },
+      "note": "Exact sum of the displayed children for published coverage; one or more funding streams are incomplete or not published, so this is not a complete all-sources allocation.",
+      "metricAmounts": {
+        "proposed": 2381593500
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 2381593500,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
@@ -248,159 +260,6 @@
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/74/6 (Sect. 10)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2010%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 10)|word/document.xml|t0012|r0006|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 5756700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 11)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2011%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 11)|word/document.xml|t0008|r0005|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 11.5 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 8663400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 12)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2012%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 12)|word/document.xml|t0019|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 70543300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 14)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2014%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 14)|word/document.xml|t0015|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 21417700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 15)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2015%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 15)|word/document.xml|t0020|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 11794800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 16)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2016%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 16)|word/document.xml|t0029|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 16.11 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 22428600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 17)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2017%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 17)|word/document.xml|t0009|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 9224700,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2018%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 18)|word/document.xml|t0048|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 86613900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 19)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2019%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 19)|word/document.xml|t0042|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 53395800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
               "symbol": "A/74/6 (Sect. 2)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%202%29&l=en&t=pdf",
               "sourceCellId": "ppb2020:A_74_6 (SECT. 2)|word/document.xml|t0034|r0008|c0010",
@@ -413,210 +272,6 @@
               "tableTitle": "Table 2.15 Evolution of financial resources by component and main category of expenditure",
               "operand": {
                 "amount": 327764300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 20)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2020%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 20)|word/document.xml|t0023|r0007|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Table 20.10 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 33150600,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 21)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2021%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 21)|word/document.xml|t0034|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 59933900,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 22)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2022%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 22)|word/document.xml|t0023|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 22.9 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 38321000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 23)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2023%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 23)|word/document.xml|t0002|r0006|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Table 23.1 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 37155500,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 24)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2024%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 24)|word/document.xml|t0017|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 98129200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 25)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2025%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 25)|word/document.xml|t0007|r0006|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 42833200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 26)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2026%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 26)|word/document.xml|t0013|r0005|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 29201800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2027%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 27)|word/document.xml|t0018|r0007|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 18418300,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 28)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2028%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 28)|word/document.xml|t0012|r0007|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 28.5 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 94774400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 29E)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2029E%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 29E)|word/document.xml|t0017|r0006|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 71481200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 29F)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2029F%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 29F)|word/document.xml|t0015|r0005|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 29F.6 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 19367200,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 29G)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2029G%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 29G)|word/document.xml|t0013|r0006|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 29G.6 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 17700300,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
@@ -1030,9 +685,26 @@
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/74/6 (Sect. 30)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2030%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 30)|word/document.xml|t0008|r0007|c0010",
+              "symbol": "A/74/6 (Sect. 4)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%204%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 4)|word/document.xml|t0018|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 4.7 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 13692800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 5)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%205%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 5)|word/document.xml|t0015|r0007|c0010",
               "pdfPage": null,
               "pageStatus": "document_only",
               "pdfPageScope": null,
@@ -1041,7 +713,415 @@
               "columnHeader": "2020 estimate (after recosting)",
               "tableTitle": "Evolution of financial resources by component and main category of expenditure",
               "operand": {
-                "amount": 21662800,
+                "amount": 5618000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 18)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2018%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 18)|word/document.xml|t0048|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 86613900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 19)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2019%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 19)|word/document.xml|t0042|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 53395800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 20)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2020%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 20)|word/document.xml|t0023|r0007|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Table 20.10 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 33150600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 21)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2021%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 21)|word/document.xml|t0034|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 59933900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 22)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2022%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 22)|word/document.xml|t0023|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 22.9 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 38321000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 23)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2023%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 23)|word/document.xml|t0002|r0006|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Table 23.1 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 37155500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 36)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2036%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 36)|word/document.xml|t0001|r0003|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources",
+              "operand": {
+                "amount": 263543800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 10)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2010%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 10)|word/document.xml|t0012|r0006|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 5756700,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 11)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2011%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 11)|word/document.xml|t0008|r0005|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 11.5 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 8663400,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 12)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2012%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 12)|word/document.xml|t0019|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 70543300,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 14)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2014%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 14)|word/document.xml|t0015|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 21417700,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 15)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2015%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 15)|word/document.xml|t0020|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 11794800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 16)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2016%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 16)|word/document.xml|t0029|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 16.11 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 22428600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 17)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2017%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 17)|word/document.xml|t0009|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 9224700,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 9)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%209%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 9)|word/document.xml|t0029|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 9.11 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 84181000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 24)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2024%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 24)|word/document.xml|t0017|r0008|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 98129200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 25)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2025%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 25)|word/document.xml|t0007|r0006|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 42833200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 26)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2026%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 26)|word/document.xml|t0013|r0005|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 29201800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 27)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2027%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 27)|word/document.xml|t0018|r0007|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 18418300,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 34)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0014|r0005|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure (jointly financed activities)",
+              "operand": {
+                "amount": 138851000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 29E)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2029E%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 29E)|word/document.xml|t0017|r0006|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate after recosting",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 71481200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 29F)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2029F%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 29F)|word/document.xml|t0015|r0005|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 29F.6 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 19367200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 29G)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2029G%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 29G)|word/document.xml|t0013|r0006|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 29G.6 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 17700300,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 28)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2028%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 28)|word/document.xml|t0012|r0007|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 28.5 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 94774400,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
@@ -1081,9 +1161,9 @@
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/74/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2033%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 33)|word/document.xml|t0002|r0037|c0010",
+              "symbol": "A/74/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0022|r0012|c0010",
               "pdfPage": null,
               "pageStatus": "document_only",
               "pdfPageScope": null,
@@ -1092,83 +1172,15 @@
               "columnHeader": "2020 estimate (after recosting)",
               "tableTitle": "Evolution of financial resources by component and main category of expenditure",
               "operand": {
-                "amount": 16591700,
+                "amount": 26914300,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/74/6 (Sect. 34)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2034%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 34)|word/document.xml|t0014|r0005|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate after recosting",
-              "tableTitle": "Evolution of financial resources by component and main category of expenditure (jointly financed activities)",
-              "operand": {
-                "amount": 138851000,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 35)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2035%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 35)|word/document.xml|t0002|r0004|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Development Account",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 35.1 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 14199400,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 36)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2036%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 36)|word/document.xml|t0001|r0003|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Evolution of financial resources",
-              "operand": {
-                "amount": 263543800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 4)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%204%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 4)|word/document.xml|t0018|r0008|c0010",
-              "pdfPage": null,
-              "pageStatus": "document_only",
-              "pdfPageScope": null,
-              "pageLocatedBy": null,
-              "rowLabel": "Total",
-              "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 4.7 Evolution of financial resources by component and main category of expenditure",
-              "operand": {
-                "amount": 13692800,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/74/6 (Sect. 5)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%205%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 5)|word/document.xml|t0015|r0007|c0010",
+              "symbol": "A/74/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0041|r0009|c0010",
               "pdfPage": null,
               "pageStatus": "document_only",
               "pdfPageScope": null,
@@ -1177,7 +1189,24 @@
               "columnHeader": "2020 estimate (after recosting)",
               "tableTitle": "Evolution of financial resources by component and main category of expenditure",
               "operand": {
-                "amount": 5618000,
+                "amount": 15292100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0046|r0009|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 17949300,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
@@ -1200,9 +1229,9 @@
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/74/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0022|r0008|c0010",
+              "symbol": "A/74/6 (Sect. 33)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2033%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 33)|word/document.xml|t0002|r0037|c0010",
               "pdfPage": null,
               "pageStatus": "document_only",
               "pdfPageScope": null,
@@ -1211,41 +1240,46 @@
               "columnHeader": "2020 estimate (after recosting)",
               "tableTitle": "Evolution of financial resources by component and main category of expenditure",
               "operand": {
-                "amount": 26914300,
+                "amount": 16591700,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
             },
             {
-              "symbol": "A/74/6 (Sect. 9)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%209%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 9)|word/document.xml|t0029|r0008|c0010",
+              "symbol": "A/74/6 (Sect. 30)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2030%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 30)|word/document.xml|t0008|r0007|c0010",
               "pdfPage": null,
               "pageStatus": "document_only",
               "pdfPageScope": null,
               "pageLocatedBy": null,
               "rowLabel": "Total",
               "columnHeader": "2020 estimate (after recosting)",
-              "tableTitle": "Table 9.11 Evolution of financial resources by component and main category of expenditure",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
               "operand": {
-                "amount": 84181000,
+                "amount": 21662800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 35)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%2035%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 35)|word/document.xml|t0002|r0004|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Development Account",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Table 35.1 Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 14199400,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
             }
           ]
-        }
-      },
-      "note": "Exact sum of the displayed children for published coverage; one or more funding streams are incomplete or not published, so this is not a complete all-sources allocation.",
-      "metricAmounts": {
-        "proposed": 2348352100
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 2348352100,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
         }
       }
     },
@@ -14801,20 +14835,83 @@
       "kind": "part",
       "code": "III",
       "label": "International justice and law",
-      "amount": 53954400,
+      "amount": 87195800,
       "basis": "derived",
       "values": {
-        "regular_budget": 53954400
+        "regular_budget": 87195800
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 53954400
+          "regular_budget": 87195800
+        }
+      },
+      "note": "Exact sum of the displayed children for published coverage; one or more funding streams are incomplete or not published, so this is not a complete all-sources allocation.",
+      "metricAmounts": {
+        "proposed": 87195800
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 87195800,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
         "proposed": {
           "regular_budget": [
+            {
+              "symbol": "A/74/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0022|r0012|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 26914300,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0041|r0009|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 15292100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0046|r0009|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 17949300,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
             {
               "symbol": "A/74/6 (Sect. 7)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%207%29&l=en&t=pdf",
@@ -14831,11 +14928,48 @@
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
-            },
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "section-8",
+      "parentId": "part-III",
+      "tier": "section",
+      "kind": "section",
+      "code": "8",
+      "label": "Legal affairs",
+      "amount": 60155700,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 60155700
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "proposed": {
+          "regular_budget": 60155700
+        }
+      },
+      "note": "Sum of the three units of the section, after recosting. A/74/6 (Sect. 8), Table III, prints the section only before recosting ($58,894,100).",
+      "metricAmounts": {
+        "proposed": 60155700
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 60155700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
+        }
+      },
+      "metricSources": {
+        "proposed": {
+          "regular_budget": [
             {
               "symbol": "A/74/6 (Sect. 8)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0022|r0008|c0010",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0022|r0012|c0010",
               "pdfPage": null,
               "pageStatus": "document_only",
               "pdfPageScope": null,
@@ -14848,48 +14982,11 @@
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
-            }
-          ]
-        }
-      },
-      "note": "Exact sum of the displayed children for published coverage; one or more funding streams are incomplete or not published, so this is not a complete all-sources allocation.",
-      "metricAmounts": {
-        "proposed": 53954400
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 53954400,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
-        }
-      }
-    },
-    {
-      "id": "section-8",
-      "parentId": "part-III",
-      "tier": "section",
-      "kind": "section",
-      "code": "8",
-      "label": "Legal affairs",
-      "amount": 26914300,
-      "basis": "derived",
-      "values": {
-        "regular_budget": 26914300
-      },
-      "completeness": "incomplete",
-      "metricValues": {
-        "proposed": {
-          "regular_budget": 26914300
-        }
-      },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
+            },
             {
               "symbol": "A/74/6 (Sect. 8)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
-              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0022|r0008|c0010",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0041|r0009|c0010",
               "pdfPage": null,
               "pageStatus": "document_only",
               "pdfPageScope": null,
@@ -14898,24 +14995,29 @@
               "columnHeader": "2020 estimate (after recosting)",
               "tableTitle": "Evolution of financial resources by component and main category of expenditure",
               "operand": {
-                "amount": 26914300,
+                "amount": 15292100,
                 "currency": "USD"
               },
-              "label": "regular budget"
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/74/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F74%2F6%20%28Sect.%208%29&l=en&t=pdf",
+              "sourceCellId": "ppb2020:A_74_6 (SECT. 8)|word/document.xml|t0046|r0009|c0010",
+              "pdfPage": null,
+              "pageStatus": "document_only",
+              "pdfPageScope": null,
+              "pageLocatedBy": null,
+              "rowLabel": "Total",
+              "columnHeader": "2020 estimate (after recosting)",
+              "tableTitle": "Evolution of financial resources by component and main category of expenditure",
+              "operand": {
+                "amount": 17949300,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
             }
           ]
-        }
-      },
-      "note": "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
-      "metricAmounts": {
-        "proposed": 26914300
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 60155700,
-          "difference": 33241400,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
         }
       }
     },

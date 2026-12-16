@@ -723,6 +723,8 @@ export interface BudgetNode {
   isRemainder?: boolean;
   /** What the release says about how this figure was arrived at. */
   note?: string;
+  /** A printed subtotal that differs from its printed rows; the node shows the sum of the rows. */
+  sourceDiscrepancy?: { printedAmount: number; childAmount: number; source: BudgetNodeSource };
   /** Fund purpose and authority, as printed in the selected year's schedule annex. */
   description?: string;
   descriptionBlocks?: (

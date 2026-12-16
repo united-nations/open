@@ -8643,7 +8643,7 @@
       "breakdowns": {
         "regular_budget": {
           "childAmount": 422668800,
-          "difference": -2200,
+          "difference": 2200,
           "outcome": "unreconciled_difference",
           "completeness": "incomplete"
         }
@@ -11991,7 +11991,7 @@
       "values": {
         "regular_budget": 7351200
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 7351200
@@ -12035,10 +12035,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 7360200,
-          "difference": 9000,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "childAmount": 7351200,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -12049,15 +12049,48 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
-      "amount": 6090100,
+      "amount": 6081100,
       "basis": "derived",
       "values": {
-        "regular_budget": 6090100
+        "regular_budget": 6081100
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 6090100
+          "regular_budget": 6081100
+        }
+      },
+      "note": "Sum of the itemized rows. A/81/6 (Sect. 5) prints a subtotal of $6,090,100 (\"Subtotal, B\", p. 29); its itemized rows add to $6,081,100. The printed parent total agrees with the rows.",
+      "metricAmounts": {
+        "proposed": 6081100
+      },
+      "sourceDiscrepancy": {
+        "printedAmount": 6090100,
+        "childAmount": 6081100,
+        "source": {
+          "symbol": "A/81/6 (Sect. 5)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
+          "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0009|c0008",
+          "pdfPage": 29,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "Subtotal, B",
+          "columnHeader": "2027 proposed",
+          "tableTitle": "(1) Regular budget",
+          "operand": {
+            "amount": 6090100,
+            "currency": "USD"
+          },
+          "label": "regular budget"
+        }
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 6081100,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
@@ -12066,33 +12099,72 @@
             {
               "symbol": "A/81/6 (Sect. 5)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
-              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0009|c0008",
+              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0007|c0008",
               "pdfPage": 29,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, B",
+              "rowLabel": "3. Rule of law and security institutions",
               "columnHeader": "2027 proposed",
               "tableTitle": "(1) Regular budget",
               "operand": {
-                "amount": 6090100,
+                "amount": 1125900,
                 "currency": "USD"
               },
-              "label": "regular budget"
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/81/6 (Sect. 5)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
+              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0006|c0008",
+              "pdfPage": 29,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "2. Military",
+              "columnHeader": "2027 proposed",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 634600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/81/6 (Sect. 5)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
+              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0008|c0008",
+              "pdfPage": 29,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "4. Policy, evaluation and training",
+              "columnHeader": "2027 proposed",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 290000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/81/6 (Sect. 5)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%205%29&l=en&t=pdf#page=29",
+              "sourceCellId": "ppb2027:A_81_6 (SECT. 5)|word/document.xml|t0022|r0005|c0008",
+              "pdfPage": 29,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "1. Operations",
+              "columnHeader": "2027 proposed",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 4030600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
             }
           ]
-        }
-      },
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
-      "metricAmounts": {
-        "proposed": 6090100
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 6081100,
-          "difference": -9000,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
         }
       }
     },

@@ -187,5 +187,32 @@ class PruneUnpricedNodesTest(unittest.TestCase):
             EXPORTER.prune_unpriced_nodes(payload)
 
 
+class CheckTreeTest(unittest.TestCase):
+    """B-05: approved and proposed files fail on an unflagged parent/child gap."""
+
+    def payload(self, outcome):
+        def node(node_id, parent, amount, breakdown=None):
+            entry = {"id": node_id, "parentId": parent, "label": node_id, "tier": "detail",
+                     "amount": amount, "values": {"regular_budget": amount}}
+            if breakdown:
+                entry["breakdowns"] = {"regular_budget": breakdown}
+            return entry
+        return {
+            "meta": {"stream": "ppb", "measure": "approved", "total": 100_000,
+                     "fundingSources": ["regular_budget"]},
+            "nodes": [
+                node("whole", None, 100_000, {"childAmount": 90_000, "difference": 10_000, "outcome": outcome}),
+                node("whole~a", "whole", 90_000),
+            ],
+        }
+
+    def test_unflagged_gap_fails(self):
+        with self.assertRaises(AssertionError):
+            EXPORTER.check_tree(self.payload("unreconciled_difference"), "fixture")
+
+    def test_flagged_gap_passes(self):
+        EXPORTER.check_tree(self.payload("printed_source_discrepancy"), "fixture")
+
+
 if __name__ == "__main__":
     unittest.main()

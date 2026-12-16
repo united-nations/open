@@ -24467,15 +24467,15 @@
         "relationship": "direct_financial_entity",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2024%29&l=en&t=docx"
       },
-      "note": "Printed source-table outline; derived grouping totals are labelled as derived and never treated as independent controls.",
+      "note": "The printed programme-of-work subtotal (Corr.1) exceeds its corrected rows by $861,200; the office total agrees with the corrected rows.",
       "metricAmounts": {
         "proposed": 228242800
       },
       "breakdowns": {
         "regular_budget": {
           "childAmount": 229104000,
-          "difference": 861200,
-          "outcome": "unreconciled_difference",
+          "difference": -861200,
+          "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
         }
       }
@@ -24528,7 +24528,7 @@
       "breakdowns": {
         "regular_budget": {
           "childAmount": 197915100,
-          "difference": -861200,
+          "difference": 861200,
           "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
         }
@@ -28636,7 +28636,7 @@
       "values": {
         "regular_budget": 15492600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 15492600
@@ -28680,10 +28680,10 @@
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 15382300,
-          "difference": -110300,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "childAmount": 15492600,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -28694,15 +28694,36 @@
       "kind": "allocation",
       "code": null,
       "label": "Section-wide allocations",
-      "amount": 15382300,
+      "amount": 15492600,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 15382300
+        "regular_budget": 15492600
       },
       "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 15382300
+          "regular_budget": 15492600
+        }
+      },
+      "unitType": "unassigned",
+      "role": "section_scope",
+      "entity": {
+        "id": "entity:united-nations-office-at-nairobi:5c616c1c1e",
+        "name": "United Nations Office at Nairobi",
+        "acronym": "UNON",
+        "relationship": "section_owner",
+        "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=docx"
+      },
+      "note": "The generated wrapper cannot publish an all-source value because at least one of RB, OA or XB is unavailable.",
+      "metricAmounts": {
+        "proposed": 15492600
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 15492600,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
@@ -28744,43 +28765,73 @@
             },
             {
               "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0006|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "1. Programme planning, finance and budget",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2889200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0007|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "2. Human resources management",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2631000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0008|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "3. Support services",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 7401200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=25",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0010|c0008",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0009|c0008",
               "pdfPage": 25,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
+              "rowLabel": "4. Information and communications technology operations",
               "columnHeader": "2025 estimate (before recosting)",
               "tableTitle": "(1) Regular budget",
               "operand": {
-                "amount": 14469400,
+                "amount": 1658300,
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
             }
           ]
-        }
-      },
-      "unitType": "unassigned",
-      "role": "section_scope",
-      "entity": {
-        "id": "entity:united-nations-office-at-nairobi:5c616c1c1e",
-        "name": "United Nations Office at Nairobi",
-        "acronym": "UNON",
-        "relationship": "section_owner",
-        "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=docx"
-      },
-      "note": "The generated wrapper cannot publish an all-source value because at least one of RB, OA or XB is unavailable.",
-      "metricAmounts": {
-        "proposed": 15382300
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 15382300,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
         }
       }
     },
@@ -28883,15 +28934,48 @@
       "kind": "component",
       "code": "C",
       "label": "Programme of work",
-      "amount": 14469400,
-      "basis": "derived_available_funding_sum",
+      "amount": 14579700,
+      "basis": "derived",
       "values": {
-        "regular_budget": 14469400
+        "regular_budget": 14579700
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
-          "regular_budget": 14469400
+          "regular_budget": 14579700
+        }
+      },
+      "note": "Sum of the itemized rows. A/79/6 (Sect. 29D) prints a subtotal of $14,469,400 (\"Subtotal, C\", p. 25); its itemized rows add to $14,579,700. The printed parent total agrees with the rows.",
+      "metricAmounts": {
+        "proposed": 14579700
+      },
+      "sourceDiscrepancy": {
+        "printedAmount": 14469400,
+        "childAmount": 14579700,
+        "source": {
+          "symbol": "A/79/6 (Sect. 29D)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=25",
+          "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0010|c0008",
+          "pdfPage": 25,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "Subtotal, C",
+          "columnHeader": "2025 estimate (before recosting)",
+          "tableTitle": "(1) Regular budget",
+          "operand": {
+            "amount": 14469400,
+            "currency": "USD"
+          },
+          "label": "regular budget"
+        }
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 14579700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
@@ -28899,34 +28983,73 @@
           "regular_budget": [
             {
               "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0006|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "1. Programme planning, finance and budget",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2889200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0007|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "2. Human resources management",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 2631000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0008|c0008",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "3. Support services",
+              "columnHeader": "2025 estimate (before recosting)",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 7401200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/79/6 (Sect. 29D)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%2029D%29&l=en&t=pdf#page=25",
-              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0010|c0008",
+              "sourceCellId": "ppb2025:A_79_6 (SECT. 29D)|word/document.xml|t0020|r0009|c0008",
               "pdfPage": 25,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, C",
+              "rowLabel": "4. Information and communications technology operations",
               "columnHeader": "2025 estimate (before recosting)",
               "tableTitle": "(1) Regular budget",
               "operand": {
-                "amount": 14469400,
+                "amount": 1658300,
                 "currency": "USD"
               },
-              "label": "regular budget"
+              "label": "regular budget \u2014 supporting row for calculated total"
             }
           ]
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "proposed": 14469400
-      },
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": 14579700,
-          "difference": 110300,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
         }
       }
     },

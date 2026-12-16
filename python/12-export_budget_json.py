@@ -1518,14 +1518,19 @@ def check_tree(payload: dict, name: str) -> None:
         values = node.get("values") or {}
         return sum(values.get(funding, 0) for funding in selected)
 
-    selections = (
-        list(itertools.chain.from_iterable(
-            itertools.combinations(FUNDING_SOURCES, size)
-            for size in range(1, len(FUNDING_SOURCES) + 1)
+    # Every non-empty combination of the funding sources the file carries
+    # (approved and proposed files carry the regular budget only).
+    if payload["meta"]["stream"] == "ppb":
+        file_funding = [
+            funding for funding in FUNDING_SOURCES
+            if funding in payload["meta"]["fundingSources"]
+        ]
+        selections = list(itertools.chain.from_iterable(
+            itertools.combinations(file_funding, size)
+            for size in range(1, len(file_funding) + 1)
         ))
-        if payload["meta"].get("stream") == "ppb"
-        else [tuple()]
-    )
+    else:
+        selections = [tuple()]
     for selected in selections:
         lens = "+".join(selected) if selected else "all"
         for parent_id, kids in children.items():
@@ -1714,8 +1719,8 @@ def export(*, pdf_page_index: bool = True) -> None:
             if metric == "expenditure" and year < 2018:
                 continue
             name = f"budget-ppb-{metric}-{year}"
+            check_tree(annual, name)
             if metric == "expenditure":
-                check_tree(annual, name)
                 # Keep the historical expenditure filename as a compatibility
                 # alias for existing links and downstream consumers.
                 (OUT / f"budget-ppb-{year}.json").write_text(
