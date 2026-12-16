@@ -10,33 +10,53 @@ import type { PublicFaqId } from "../src/lib/noteIds";
 export const PAGES = {
   home: {
     path: "/",
-    faq: ["explore-site", "find-organization", "compare-over-time"],
+    faq: [
+      "explore-site",
+      "official-source",
+      "find-organization",
+      "compare-over-time",
+    ],
   },
   "system-organizations": {
     path: "/system/organizations",
     faq: [
       "total-un-cost",
+      "quote-safely",
       "secretariat-two-tiles",
       "secretariat-three-totals",
-      "unep-habitat-unodc-itc",
-      "world-bank-imf-excluded",
+      "overhead",
     ],
   },
   "system-contributors": {
     path: "/system/contributors",
-    faq: ["country-total", "funding-terms"],
+    faq: [
+      "country-total",
+      "contributor-change",
+      "funding-terms",
+      "quote-safely",
+    ],
   },
   "system-assessments": {
     path: "/system/contributors/assessments",
-    faq: ["ceb-outstanding-assessments", "funding-terms", "country-total"],
+    faq: [
+      "ceb-outstanding-assessments",
+      "outstanding-over-100",
+      "funding-terms",
+      "country-total",
+    ],
   },
   "system-locations": {
     path: "/system/locations",
-    faq: ["location-country-figure", "location-totals"],
+    faq: [
+      "location-country-figure",
+      "location-totals",
+      "other-sources-differ",
+      "overhead",
+    ],
   },
   "system-functions": {
     path: "/system/functions",
-    faq: ["functions"],
+    faq: ["functions", "overhead"],
   },
   "system-goals": {
     path: "/system/goals",
@@ -132,4 +152,6 @@ export const GENERAL_FAQ = [
   "find-organization",
   "download-data",
   "cite-and-trust",
+  "official-source",
+  "country-names",
 ] as const satisfies readonly PublicFaqId[];

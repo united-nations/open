@@ -8,7 +8,7 @@ question: "Why do the UN Secretariat totals differ between pages?"
 datasets: [ceb-finance, arwo, ppb]
 charts: [entities-treemap, secretariat-overview, programme-budget]
 aliases: [Secretariat total, which number, accounts, annual report, budget documents, regular budget]
-short: "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents."
+short: "Each total measures something different: the audited accounts (UN System pages), all expenditure in the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget)."
 see:
   - { label: "UN Secretariat in the Organizations chart", href: "/system/organizations/#entity=UN%20Secretariat" }
   - { label: "Secretariat overview", href: "/secretariat/" }
@@ -19,11 +19,13 @@ sources:
   - { label: "Report of the Secretary-General on the Work of the Organization", url: "https://www.un.org/en/annualreport" }
 uses: [arwo-scope, ceb-accrual-basis, regular-budget-definition, un-dpo-definition]
 owner: open-data
-last_checked: 2026-12-13
+last_checked: 2026-12-16
 status: current
 ---
-The pages use different sources. For 2025:
+Each total measures something different. For 2025:
 
-- **UN System pages.** CEB reports {{ceb.2025.secretariat}} for the UN Secretariat and {{ceb.2025.peacekeeping}} for Peacekeeping Operations, from audited accounts.
-- **Secretariat overview.** The annual report data shows {{overview.2025.total}}.
-- **Programme budget.** The budget documents show {{ppb.2025.regular-budget}} in regular-budget expenditure.
+- **UN System pages: {{ceb.2025.secretariat}} for the UN Secretariat and {{ceb.2025.peacekeeping}} for Peacekeeping Operations.** These are expenses from the audited financial statements, as reported to CEB. They cover all sources of money, but leave out units with their own statements, such as UNEP and UNODC. Use them to compare the Secretariat with other UN organizations.
+- **Secretariat overview: {{overview.2025.total}}.** All expenditure in the data for the Secretary-General’s annual report, by department, office and mission. It adds UNEP, UNODC, UN-Habitat, the International Trade Centre and the Residual Mechanism for Criminal Tribunals, and it uses budget figures for the regular budget and peacekeeping.
+- **Programme budget: {{ppb.2025.regular-budget}}.** Regular-budget expenditure only, from the budget documents. It is gross: it includes staff assessment, which is credited back to Member States.
+
+The totals should not be compared as if they measured the same thing.

@@ -23,10 +23,14 @@
       "largest contributors",
       "Committee on Contributions",
       "share",
-      "rate"
+      "rate",
+      "22 per cent",
+      "ceiling",
+      "burden sharing",
+      "who pays most"
     ],
-    "short": "The General Assembly sets the regular-budget scale every three years on the advice of its Committee on Contributions.",
-    "html": "<p>The General Assembly sets the regular-budget scale of assessments every three years on the advice of its Committee on Contributions. Peacekeeping uses a separate scale derived from it.</p>",
+    "short": "The General Assembly sets each Member State’s rate every three years, mainly from its gross national income, with a maximum of 22 per cent and a minimum of 0.001 per cent.",
+    "html": "<p>The General Assembly sets each Member State’s rate of assessment for the regular budget every three years, on the advice of its Committee on Contributions. The rates are based mainly on gross national income, with adjustments, for example for debt and for low income per person. The scale has limits:</p>\n<ul>\n<li><strong>Maximum rate:</strong> 22 per cent of the total.</li>\n<li><strong>Minimum rate:</strong> 0.001 per cent.</li>\n<li><strong>Least developed countries:</strong> at most 0.01 per cent each.</li>\n</ul>\n<p>A Member State’s regular-budget assessment is its rate multiplied by the amount to be assessed, which is the approved budget less estimated other income.</p>\n<p>Peacekeeping uses a separate scale derived from the regular-budget scale: the permanent members of the Security Council pay a premium, and Member States with lower income per person receive discounts. Other UN organizations, such as the specialized agencies, assess their own members under their own scales.</p>",
     "sources": [
       {
         "label": "General Assembly resolution 79/249, scale of assessments for 2025–2027",
@@ -71,8 +75,8 @@
       "A/80/6",
       "budget cycle"
     ],
-    "short": "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used.",
-    "html": "<p>Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used.</p>",
+    "short": "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used. Each stage comes from a different document.",
+    "html": "<p>Each budget goes through three stages, and each stage is published in a different document:</p>\n<ul>\n<li><strong>Proposed:</strong> the amount that the Secretary-General requests in the proposed programme budget, for example A/81/6 for 2027.</li>\n<li><strong>Approved:</strong> the amount that the General Assembly approves, after review by its Advisory Committee on Administrative and Budgetary Questions (ACABQ) and its Fifth Committee. For the regular budget, the General Assembly usually approves the budget in December of the year before.</li>\n<li><strong>Expenditure:</strong> the amount used in the year, reported on the budget basis.</li>\n</ul>\n<p>The figures for one year therefore come from several documents. For example, for 2024 the proposal is in A/78/6, the approved amount is reported in A/79/6 and the expenditure in A/80/6. The amounts are gross: they include staff assessment, which is credited back to Member States.</p>\n<p>For peacekeeping, the year runs from 1 July to 30 June. Approved amounts come from the General Assembly’s decisions for each operation and expenditure from the performance reports. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.</p>",
     "sources": [
       {
         "label": "Fifth Committee, documents for the programme budget",
@@ -168,8 +172,8 @@
       "Table 7",
       "end of fiscal year"
     ],
-    "short": "Each balance includes assessments that the organization reported as outstanding at the end of its fiscal year.",
-    "html": "<p>Table 7 of the CEB financial report shows the balance each organization reported at the end of its fiscal year. It includes assessments from the current year and earlier years.</p>",
+    "short": "Each balance is the assessed contributions that an organization had not yet received at the end of its fiscal year, for the current year and all earlier years.",
+    "html": "<p>Each balance is the assessed contributions that an organization had not yet received from its members at the end of its fiscal year, for the current year and all earlier years. The figures come from table 7 of CEB’s report on the budgetary and financial situation of the organizations of the UN system.</p>\n<p>Because a balance covers several years, it can be larger than one year’s assessment. Fiscal years end on different dates: for UN peacekeeping, the year ends on 30 June, so a payment made in July or later is not in that year’s figure.</p>\n<p>For what each Member State owes to the UN regular budget, see the outstanding balances on the regular-budget contributors page.</p>",
     "sources": [
       {
         "label": "A/81/408, budgetary and financial situation of the UN system, table 7 and note (b)",
@@ -199,8 +203,8 @@
     "group": "using-data",
     "rank": 4,
     "aliases": ["cite", "citation", "not authoritative", "reuse", "official"],
-    "short": "Cite the original source and add ‘via Open UN’ with the date you accessed it.",
-    "html": "<p>Cite the original source and add ‘via Open UN’ with the date you accessed it. See the <a href=\"/about/#disclaimer\">disclaimer</a>.</p>",
+    "short": "Cite the original source that the page names, and add ‘via Open UN’ with the date you accessed it.",
+    "html": "<p>Cite the original source that the page names, and add ‘via Open UN’ with the date you accessed it. For example:</p>\n<blockquote>\n<p>CEB Financial Statistics, revenue by contributor, 2025, via Open UN (accessed 16 December 2026).</p>\n</blockquote>\n<p>The original datasets and documents are the official record. This site brings them together and extracts some figures automatically, so its figures are not authoritative. For a figure that matters, check it in the source: most figures link to their source document or dataset. See the full <a href=\"/about/#disclaimer\">disclaimer</a>.</p>",
     "sources": [],
     "see": [],
     "datasets": ["site"],
@@ -228,6 +232,58 @@
     "datasets": ["site"],
     "charts": ["entity-trends"]
   },
+  "contributor-change": {
+    "id": "contributor-change",
+    "kind": "faq",
+    "question": "Why does a contributor’s total rise or fall sharply from one year to the next?",
+    "group": "payments",
+    "rank": 6,
+    "aliases": [
+      "drop",
+      "fall",
+      "increase",
+      "change",
+      "cut",
+      "multi-year",
+      "spike",
+      "decline",
+      "trend",
+      "coverage"
+    ],
+    "short": "Contributions are recorded when they are agreed, so a large multi-year agreement can raise one year. Totals also change when organizations report contributor detail for some years only.",
+    "html": "<p>A change can be real, for example when a government changes its funding, but there are also reasons in the way the data is recorded:</p>\n<ul>\n<li><strong>Timing.</strong> Organizations record a voluntary contribution when it is agreed. Some record a multi-year agreement in full in the year it is signed, so that year looks high and the following years look low, although the money is used over several years.</li>\n<li><strong>Reporting coverage.</strong> Not every organization reports every year, and some years have less contributor detail. Amounts without contributor detail appear as “Unattributed” or “not itemized”, not under a contributor.</li>\n</ul>\n<p>To see where a change comes from, open the contributor’s panel and compare the amounts for each organization in the two years.</p>",
+    "sources": [],
+    "see": [
+      {
+        "label": "Contributors",
+        "href": "/system/contributors/"
+      }
+    ],
+    "datasets": ["ceb-finance"],
+    "charts": ["contributors-treemap"]
+  },
+  "country-names": {
+    "id": "country-names",
+    "kind": "faq",
+    "question": "Why are some countries and areas named as they are?",
+    "group": "using-data",
+    "rank": 9,
+    "aliases": [
+      "country names",
+      "names",
+      "territory",
+      "area",
+      "designation",
+      "boundaries",
+      "map"
+    ],
+    "short": "Names follow the source data. They do not imply any opinion on the legal status of any country, territory or area or of its authorities.",
+    "html": "<p>Country and area names follow the source data. Each source uses its own list of names, so the same country can appear in a short form on one page and in its full name on another.</p>\n<p>The designations used and the presentation of material on this site do not imply the expression of any opinion concerning the legal status of any country, territory, city or area or of its authorities, or concerning the delimitation of its frontiers or boundaries. The same applies to the boundaries and names shown on the maps.</p>",
+    "sources": [],
+    "see": [],
+    "datasets": ["site"],
+    "charts": []
+  },
   "country-total": {
     "id": "country-total",
     "kind": "faq",
@@ -242,8 +298,8 @@
       "total contributions",
       "how much does a country pay"
     ],
-    "short": "On the Contributors page, select a government to see the assessed and voluntary contributions that organizations recorded that year.",
-    "html": "<p>On the Contributors page, select a government to see the assessed and voluntary contributions that organizations recorded that year. The total already includes regular-budget and peacekeeping assessments.</p>",
+    "short": "On the Contributors page, select the government to see what UN System organizations recorded from it in the year. The total already includes regular-budget and peacekeeping assessments.",
+    "html": "<p>On the Contributors page, type the country’s name in the search field or select its tile. The panel shows what UN System organizations recorded from that government in the year, assessed and voluntary, for all reporting organizations together, with the amount for each organization.</p>\n<p>Some points to keep in mind:</p>\n<ul>\n<li><strong>It is recorded revenue, not cash.</strong> Organizations record a contribution when it is due or agreed, which can be in a different year from the payment. Payments of assessed contributions are on the Assessed Contributions page.</li>\n<li><strong>It already includes the assessments.</strong> The regular-budget and peacekeeping assessments are inside this total, so the Secretariat contributor pages should not be added to it.</li>\n<li><strong>Totals can change a lot between years</strong>, for example when a government signs a large multi-year agreement, which some organizations record in full in the year it is signed.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -282,8 +338,8 @@
       "2025",
       "coverage"
     ],
-    "short": "The UN System financial data covers years up to 2025, but not every organization reports every year.",
-    "html": "<p>The CEB financial data was retrieved on 29 October 2026. Not every organization reports every year. The notes published by CEB name the gaps.</p>\n<p>The regular-budget honour roll is dated 9 December 2026. The outstanding balances are dated 30 September 2026.</p>",
+    "short": "Each source covers its own years: for example, the UN System organization figures cover {{years.entitySpending}}. Not every organization reports every year.",
+    "html": "<p>Each source covers its own years:</p>\n<ul>\n<li><strong>UN System organizations, contributors:</strong> {{years.entitySpending}}. Locations: {{years.geographicExpenses}}. Goals: {{years.sdgExpenses}}. Assessed contributions and payments: {{years.cebAssessments}}. The CEB data was retrieved on 29 October 2026.</li>\n<li><strong>Pooled funds:</strong> MPTF Office {{years.pooledFunds}}, OCHA {{years.ochaFunds}}.</li>\n<li><strong>UN Secretariat:</strong> overview {{years.secretariatOverview}}, programme budget expenditure {{years.budgetPpb}}, trust funds {{years.budgetTrustFunds}}.</li>\n<li><strong>Regular-budget payments:</strong> honour roll {{years.regularBudgetContributors}}, dated 9 December 2026 for the latest year. Outstanding balances {{years.regularBudgetOutstanding}}, dated 30 September 2026 for the latest year.</li>\n</ul>\n<p>Not every organization reports every year, so a total for one year can include a different set of organizations from another year. For 2025, the International Trade Centre did not report to CEB. The notes published by CEB on each UN System page name the gaps.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -384,8 +440,8 @@
     "group": "which-number",
     "rank": 3,
     "aliases": ["extrabudgetary", "voluntary", "trust funds", "which number"],
-    "short": "The four figures cover voluntary revenue, trust fund expenditure, extrabudgetary expenditure in the overview and expenditure in the programme budget documents.",
-    "html": "<p>The pages use different measures. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $2.7bn in voluntary revenue for the UN Secretariat.</li>\n<li><strong>Extrabudgetary page.</strong> The audited trust fund schedules show $3.1bn in expenditure.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $4.6bn in extrabudgetary expenditure.</li>\n<li><strong>Programme budget.</strong> The budget documents show $8.4bn in extrabudgetary expenditure.</li>\n</ul>",
+    "short": "Each figure counts the Secretariat’s money outside its assessed budgets at a different step or for different entities: revenue, trust fund expenditure, the overview, or the budget documents.",
+    "html": "<p>Extrabudgetary money is the Secretariat’s money outside its regular and peacekeeping budgets, most of it voluntary. Each page counts it at a different step and with a different set of entities. For 2025:</p>\n<ul>\n<li><strong>UN System pages: $2.7bn.</strong> Voluntary revenue that the Secretariat recorded in its accounts in the year. Revenue can be recorded when an agreement is signed, before the money is used.</li>\n<li><strong>Extrabudgetary page: $3.1bn.</strong> Expenditure of the Secretariat’s individual trust funds, from their audited schedules.</li>\n<li><strong>Secretariat overview: $4.6bn.</strong> Extrabudgetary expenditure in the annual-report data, which also includes UNEP, UNODC, UN-Habitat and the International Trade Centre.</li>\n<li><strong>Programme budget: $8.4bn.</strong> The extrabudgetary expenditure that the budget documents show for all budget sections, including the sections for UNHCR, UNRWA and UN-Women, whose voluntary money is large.</li>\n</ul>\n<p>For the Secretariat’s own trust funds, use the Extrabudgetary page. For a comparison with other UN organizations, use the UN System pages.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -489,10 +545,11 @@
       "development",
       "peace operations",
       "global agenda",
-      "specialized assistance"
+      "specialized assistance",
+      "type of work"
     ],
-    "short": "The four functions group expenditure by the type of work organizations report.",
-    "html": "<p>Organizations report expenditure to CEB by type of work. The 2025 amounts were as follows.</p>\n<ul>\n<li>Humanitarian assistance ($25.1bn)</li>\n<li>Development ($22.5bn)</li>\n<li>Peace operations ($7.7bn)</li>\n<li>Global agenda and specialized assistance ($9.1bn)</li>\n</ul>",
+    "short": "Organizations classify their expenditure by type of work: development assistance, humanitarian assistance, peace operations, and global agenda and specialized assistance.",
+    "html": "<p>Organizations report each part of their expenditure to CEB under one of four functions, by type of work. For 2025:</p>\n<ul>\n<li><strong>Development assistance ($22.5bn):</strong> work to support the long-term sustainable development of countries.</li>\n<li><strong>Humanitarian assistance ($25.1bn):</strong> work to save lives, relieve suffering and protect people during and after crises and disasters.</li>\n<li><strong>Peace operations ($7.7bn):</strong> peacekeeping operations and special political missions.</li>\n<li><strong>Global agenda and specialized assistance ($9.1bn):</strong> work on global and regional challenges outside the other three areas, such as setting norms and standards, and specialized technical support.</li>\n</ul>\n<p>Each organization decides which function fits its work. CEB introduced these four functions in 2018, so years before 2018 use an older classification.</p>",
     "sources": [
       {
         "label": "CEB Data Standards, Standard II (UN System function)",
@@ -532,10 +589,15 @@
       "unearmarked",
       "un-earmarked",
       "earmarked",
-      "non-core"
+      "non-core",
+      "regular resources",
+      "other resources",
+      "thematic funds",
+      "glossary",
+      "definitions"
     ],
-    "short": "Organizations assess their members for contributions and record voluntary contributions as core or earmarked.",
-    "html": "<ul>\n<li><strong>Assessed contributions</strong> are the amounts an organization sets for its members.</li>\n<li><strong>Voluntary core contributions</strong> support the organization’s work without a specified purpose.</li>\n<li><strong>Voluntary earmarked contributions</strong> are for a specific purpose, place or project.</li>\n</ul>",
+    "short": "Assessed contributions are amounts that members must pay. Voluntary contributions are core (for any use) or earmarked (for a purpose, place or project).",
+    "html": "<p>UN organizations get their money in four main ways:</p>\n<ul>\n<li><strong>Assessed contributions:</strong> amounts that members must pay under the rules of the organization, usually set as a share of its budget.</li>\n<li><strong>Voluntary core contributions</strong> (also called unearmarked, or regular resources): voluntary money that the organization can use for any of its work.</li>\n<li><strong>Voluntary earmarked contributions</strong> (also called non-core, or other resources): voluntary money for a specific purpose, place, project or fund. Contributions to pooled funds and thematic funds count as earmarked.</li>\n<li><strong>Revenue from other activities:</strong> for example, sales of goods and services and investment income.</li>\n</ul>\n<p>The charts use these categories as the organizations report them to CEB. Assessed revenue is what an organization recorded as due in the year, not what was paid.</p>",
     "sources": [
       {
         "label": "CEB Data Standards, Standard IV (revenue by contributor)",
@@ -579,8 +641,8 @@
       "negative",
       "balance"
     ],
-    "short": "Organizations report expenditure outside the goals, and Open UN calculates the amount left without a classification.",
-    "html": "<p>“Non-SDG” is expenditure organizations report to CEB as outside the Sustainable Development Goals. Open UN calculates “Not specified” by subtracting expenditure reported against the goals and as Non-SDG from total expenditure. This balance can be negative.</p>",
+    "short": "“Non-SDG” is expenditure that organizations reported as outside the goals. “Not specified” is the rest of each organization’s total, which it did not report against a goal or as Non-SDG.",
+    "html": "<ul>\n<li><strong>Non-SDG</strong> is expenditure that organizations reported to CEB as outside the Sustainable Development Goals.</li>\n<li><strong>Not specified</strong> is a calculated remainder: an organization’s total expenditure minus what it reported against the goals and as Non-SDG.</li>\n</ul>\n<p>Not specified can be negative when an organization reports more against the goals than its total, for example because its goal figures and its total use different accounting bases.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -693,8 +755,8 @@
       "where money goes",
       "contributions by country"
     ],
-    "short": "Locations shows expenditure organizations reported for work in or for a country.",
-    "html": "<p>Locations shows expenditure that organizations reported for work in or for a country. Contributors shows the contributions organizations recorded from its government.</p>",
+    "short": "Locations shows expenditure that UN System organizations reported for work in or for a country. What a government gives is on the Contributors page.",
+    "html": "<p>Locations shows expenditure that UN System organizations reported for work in or for a country. What a government gives to UN organizations is on the Contributors page.</p>\n<p>The two are different measures: a country can receive much and give little, or the reverse. For example, a large donor country can have little UN expenditure on its territory, and a country with a large humanitarian or peacekeeping operation can have high expenditure and give little.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -723,8 +785,8 @@
       "not allocated",
       "country sum"
     ],
-    "short": "Country totals exclude amounts that organizations report for regions or for global work.",
-    "html": "<p>Organizations report some expenditure for a region or for global work. Open UN does not divide those amounts among countries.</p>",
+    "short": "Organizations report part of their expenditure for regions or for global work, and these amounts are not divided among countries.",
+    "html": "<p>Organizations report part of their expenditure for a region or for global work, for example the work of their headquarters or of a regional office. These amounts are not divided among countries, because the source does not say which countries they benefit.</p>\n<p>For 2025, of the total, organizations reported $44.1bn for individual countries, $4.6bn for regions and subregions and $15.7bn for global and interregional work.</p>\n<p>So the country figures add up to less than the UN System total, and a country’s figure does not include its share of regional or global work.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -789,6 +851,58 @@
     ],
     "charts": []
   },
+  "official-source": {
+    "id": "official-source",
+    "kind": "faq",
+    "question": "Are the figures on Open UN official?",
+    "group": "using-data",
+    "rank": 8,
+    "aliases": [
+      "official",
+      "authoritative",
+      "who publishes",
+      "publisher",
+      "source",
+      "trust",
+      "reliable",
+      "accurate"
+    ],
+    "short": "No. The figures come from data that UN bodies publish, but the original datasets and documents are the official record.",
+    "html": "<p>No. Open UN brings together financial data that UN bodies publish: the financial statistics of the UN System Chief Executives Board for Coordination (CEB), the budget and financial documents of the UN Secretariat, the Committee on Contributions, the MPTF Office Gateway and OCHA’s Pooled Funds Data Hub. The original datasets and documents are the official record.</p>\n<p>Some figures are calculated from the source data, such as sums and remainders, and some are extracted automatically from documents. Sources can also revise their data. So check an important figure in its source: most figures link to it. See the full <a href=\"/about/#disclaimer\">disclaimer</a>.</p>",
+    "sources": [],
+    "see": [],
+    "datasets": ["site"],
+    "charts": []
+  },
+  "other-sources-differ": {
+    "id": "other-sources-differ",
+    "kind": "faq",
+    "question": "Why do the figures differ from OCHA FTS, UN Info or an organization’s annual report?",
+    "group": "which-number",
+    "rank": 9,
+    "aliases": [
+      "FTS",
+      "Financial Tracking Service",
+      "UN Info",
+      "UNINFO",
+      "annual report",
+      "different figure",
+      "mismatch",
+      "does not match",
+      "other source"
+    ],
+    "short": "Each source measures something different: CEB data shows what UN organizations recorded in their accounts, FTS tracks humanitarian funding, and UN Info shows the plans of UN country teams.",
+    "html": "<p>Each source measures something different, so the figures for the same country or organization are rarely the same:</p>\n<ul>\n<li><strong>UN System pages (CEB):</strong> what UN organizations recorded as revenue and expenditure in their accounts for the calendar year, after the year ends. Country figures leave out regional and global work.</li>\n<li><strong>OCHA Financial Tracking Service (FTS):</strong> humanitarian funding, as donors and recipients report it, including funding to non-governmental organizations and the Red Cross and Red Crescent. It counts funding when it is committed or paid, not when it is used.</li>\n<li><strong>UN Info:</strong> the plans of UN country teams under their Cooperation Frameworks, with the money required, available and spent for each activity.</li>\n<li><strong>Annual reports of organizations:</strong> often on a budget basis, for a different period, or with a different scope, for example including funds that the organization manages for others.</li>\n</ul>",
+    "sources": [],
+    "see": [
+      {
+        "label": "Locations",
+        "href": "/system/locations/"
+      }
+    ],
+    "datasets": ["ceb-finance"],
+    "charts": ["locations-map", "entities-treemap"]
+  },
   "outstanding-over-100": {
     "id": "outstanding-over-100",
     "kind": "faq",
@@ -802,14 +916,22 @@
       "100%",
       "30 September",
       "honour roll date",
-      "unpaid"
+      "unpaid",
+      "owes",
+      "debt",
+      "liquidity",
+      "Article 19"
     ],
-    "short": "The balance includes amounts the Committee on Contributions shows as outstanding for the current year and earlier years.",
-    "html": "<p>It is the amount that the Committee on Contributions shows as outstanding for a Member State on the reporting date. It includes earlier years, so it can be more than one year’s assessment.</p>",
+    "short": "It is everything that a Member State still owed to the regular budget on the reporting date, for the current year and earlier years, so it can be more than one year’s assessment.",
+    "html": "<p>It is everything that a Member State still owed to the regular budget on the reporting date, for the current year and all earlier years. So it can be more than one year’s assessment, and it is a different figure from the assessment for the year.</p>\n<p>The balances come from the Secretariat’s presentations on the financial situation of the United Nations, published on the website of the Committee on Contributions. Each set of balances has its own date, usually in the autumn: a payment made after that date is not included. Check the date shown with the figures before you quote them.</p>\n<p>An outstanding balance is not, by itself, an arrears finding under Article 19 of the Charter. Under Article 19, a Member State loses its vote in the General Assembly when its arrears equal or exceed the contributions due from it for the preceding two full years, unless the General Assembly decides that the failure to pay is due to conditions beyond its control.</p>",
     "sources": [
       {
         "label": "Committee on Contributions, financial situation presentations",
         "url": "https://www.un.org/en/ga/contributions/financial.shtml"
+      },
+      {
+        "label": "Charter of the United Nations, Article 19",
+        "url": "https://www.un.org/en/about-us/un-charter/chapter-4"
       }
     ],
     "see": [
@@ -820,6 +942,44 @@
     ],
     "datasets": ["rb-outstanding", "rb-honour-roll"],
     "charts": ["rb-contributors"]
+  },
+  "overhead": {
+    "id": "overhead",
+    "kind": "faq",
+    "question": "Is there a figure for overhead or administration costs?",
+    "group": "money-terms",
+    "rank": 5,
+    "aliases": [
+      "overhead",
+      "administration",
+      "headquarters",
+      "indirect costs",
+      "enabling functions",
+      "bureaucracy",
+      "field",
+      "efficiency",
+      "management"
+    ],
+    "short": "Not as one figure. CEB reports “enabling functions” at headquarters and regional level from 2023, but this does not include country offices, so it is not a full measure of overhead.",
+    "html": "<p>Not as one figure. There is no system-wide measure of overhead that is comparable across UN organizations.</p>\n<p>CEB publishes “enabling functions” from 2023 data: indirect costs at headquarters and regional level, such as executive direction, finance, administration and human resources. It is not a full measure of overhead, because it does not include the costs of country offices. In the Locations data, global enabling functions are part of “Global”.</p>\n<p>Two views on this site come close:</p>\n<ul>\n<li><strong>Locations</strong> shows how much organizations reported for countries, for regions and for global work, which includes headquarters.</li>\n<li><strong>Functions</strong> shows expenditure by type of work. The four functions classify all expenditure, including administration, so they do not separate overhead.</li>\n</ul>",
+    "sources": [
+      {
+        "label": "CEB, expenses by enabling functions",
+        "url": "https://unsceb.org/statistics/expenses-by-enabling-functions"
+      }
+    ],
+    "see": [
+      {
+        "label": "Functions",
+        "href": "/system/functions/"
+      },
+      {
+        "label": "Locations",
+        "href": "/system/locations/"
+      }
+    ],
+    "datasets": ["ceb-finance"],
+    "charts": ["functions-chart", "locations-map"]
   },
   "overview-2025-apportionments": {
     "id": "overview-2025-apportionments",
@@ -841,7 +1001,7 @@
   "pooled-funds-not-additive": {
     "id": "pooled-funds-not-additive",
     "kind": "faq",
-    "question": "How do pooled funds relate to the organizations’ figures?",
+    "question": "Why can the pooled-fund figures not be added to the organizations’ figures?",
     "group": "who-is-counted",
     "rank": 5,
     "aliases": [
@@ -853,8 +1013,8 @@
       "Peacebuilding Fund",
       "not additive"
     ],
-    "short": "Organizations that receive money from a pooled fund also report it in their own accounts, so the totals overlap.",
-    "html": "<p>Pooled funds transfer money to UN organizations, which also report it in their own accounts. The pooled-fund totals and the organization totals overlap, so do not add them.</p>",
+    "short": "Pooled funds pass money on to UN organizations, which report it again as their own revenue and expenditure. Adding the two would count the same money twice.",
+    "html": "<p>Pooled funds collect money from several contributors and pass it on to UN organizations and other partners. The UN organizations then report that money again as their own revenue and expenditure. Adding the pooled-fund figures to the organization figures would count the same money twice.</p>\n<p>The Pooled Funds page shows two sources:</p>\n<ul>\n<li><strong>MPTF Office:</strong> the funds that the UNDP Multi-Partner Trust Fund Office administers, such as the Peacebuilding Fund.</li>\n<li><strong>OCHA:</strong> the Central Emergency Response Fund (CERF) and the country-based pooled funds, from OCHA’s Pooled Funds Data Hub.</li>\n</ul>\n<p>The two sources overlap with each other and with the organization figures. Each should be read on its own.</p>",
     "sources": [
       {
         "label": "Multi-Partner Trust Fund Office Gateway",
@@ -921,8 +1081,8 @@
       "budget document",
       "proposed programme budget"
     ],
-    "short": "The programme budget presents the regular budget by section and shows other funding for the same programmes.",
-    "html": "<p>Member State assessments are the main source of regular-budget funding. The programme budget presents the regular budget by section and shows other funding for the same programmes.</p>",
+    "short": "They are the same budget. The programme budget is the document in which the Secretary-General proposes, and the General Assembly approves, the regular budget for one year.",
+    "html": "<p>They are the same budget seen in two ways. The <strong>regular budget</strong> is the main budget of the United Nations Secretariat, paid mainly through assessed contributions from Member States. The <strong>programme budget</strong> is the document in which the Secretary-General proposes it and the General Assembly approves it, for one calendar year. It presents the money by part and section, with the plans and results of each programme.</p>\n<p>For information, the programme budget also shows other money for the same programmes: other assessed money and extrabudgetary (mostly voluntary) money. That money is not part of the regular budget that the General Assembly approves.</p>",
     "sources": [
       {
         "label": "A/80/6 (Introduction), proposed programme budget for 2026",
@@ -937,6 +1097,39 @@
     ],
     "datasets": ["ppb", "rb-assessments"],
     "charts": ["programme-budget", "rb-contributors"]
+  },
+  "quote-safely": {
+    "id": "quote-safely",
+    "kind": "faq",
+    "question": "Which figure should I quote, and what should I avoid?",
+    "group": "which-number",
+    "rank": 8,
+    "aliases": [
+      "quote",
+      "journalist",
+      "which figure",
+      "claim",
+      "mistakes",
+      "add up",
+      "double counting",
+      "compare",
+      "funding crisis"
+    ],
+    "short": "Quote one measure with its year and source. Totals from different pages measure different things and should not be added together.",
+    "html": "<p>Quote one measure, with its year and its source, in the words that the page uses: for example “expenditure reported to CEB for 2025” or “regular-budget assessment for 2026”. Some common mistakes:</p>\n<ul>\n<li><strong>Adding totals from different pages.</strong> The UN System figures already include the UN Secretariat. Pooled funds pass money on to UN organizations, which report it again. Such totals should not be added together.</li>\n<li><strong>Treating the UN System total as net.</strong> It is gross: money that one UN organization passes to another can count twice.</li>\n<li><strong>Treating recorded revenue as cash.</strong> Contributions are recorded when they are due or agreed, not when they are paid.</li>\n<li><strong>Reading every change as a trend.</strong> Not every organization reports every year, and large multi-year agreements can make one year look high. Compare years with the same organizations where possible.</li>\n<li><strong>Calling a missing country on the honour roll a non-payer.</strong> It may have paid part of its assessment, or may pay later in the year.</li>\n<li><strong>Reading a country figure as complete.</strong> Country figures leave out regional and global work.</li>\n</ul>\n<p>All amounts are in US dollars of the year, not adjusted for inflation.</p>",
+    "sources": [],
+    "see": [
+      {
+        "label": "Organizations",
+        "href": "/system/organizations/"
+      },
+      {
+        "label": "Contributors",
+        "href": "/system/contributors/"
+      }
+    ],
+    "datasets": ["site", "ceb-finance"],
+    "charts": []
   },
   "rb-grants-to-entities": {
     "id": "rb-grants-to-entities",
@@ -1012,8 +1205,8 @@
       "budget documents",
       "regular budget"
     ],
-    "short": "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents.",
-    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.68bn.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
+    "short": "Each total measures something different: the audited accounts (UN System pages), all expenditure in the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget).",
+    "html": "<p>Each total measures something different. For 2025:</p>\n<ul>\n<li><strong>UN System pages: $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations.</strong> These are expenses from the audited financial statements, as reported to CEB. They cover all sources of money, but leave out units with their own statements, such as UNEP and UNODC. Use them to compare the Secretariat with other UN organizations.</li>\n<li><strong>Secretariat overview: $13.68bn.</strong> All expenditure in the data for the Secretary-General’s annual report, by department, office and mission. It adds UNEP, UNODC, UN-Habitat, the International Trade Centre and the Residual Mechanism for Criminal Tribunals, and it uses budget figures for the regular budget and peacekeeping.</li>\n<li><strong>Programme budget: $3.48bn.</strong> Regular-budget expenditure only, from the budget documents. It is gross: it includes staff assessment, which is credited back to Member States.</li>\n</ul>\n<p>The totals should not be compared as if they measured the same thing.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -1110,8 +1303,8 @@
       "funds and programmes",
       "specialized agencies"
     ],
-    "short": "The UN System figures already include the UN Secretariat.",
-    "html": "<p>The UN System figures already include the UN Secretariat. Do not add the two totals.</p>",
+    "short": "The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added.",
+    "html": "<p>The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added together.</p>\n<ul>\n<li><strong>UN System:</strong> the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO) and related organizations (such as IAEA and IOM). The UN System pages show the financial statistics that these organizations report to the UN System Chief Executives Board for Coordination (CEB).</li>\n<li><strong>UN Secretariat:</strong> one of the six principal organs of the United Nations, led by the Secretary-General. It services the General Assembly, the Security Council and the other organs, and does the work they give it, through departments, offices, regional commissions, special political missions and peacekeeping operations. The UN Secretariat pages show its budgets in more detail, by department, office and mission.</li>\n</ul>\n<p>On the UN System pages, the Secretariat appears as “UN Secretariat” and “Peacekeeping Operations”, and some of its units with their own financial statements, such as UNEP and UNODC, appear as organizations of their own.</p>",
     "sources": [
       {
         "label": "UN System Chart",
@@ -1146,8 +1339,8 @@
       "gross",
       "expenses"
     ],
-    "short": "For 2025, organizations reported $64.4bn in gross expenditure, which can count transfers between organizations twice.",
-    "html": "<p>Organizations reported <strong>$64.4bn</strong> in expenditure to CEB for 2025. Not every organization reports every year, so totals for different years can include different organizations.</p>\n<p>These totals are gross. Transfers between organizations can count twice. CEB does not publish a net total.</p>",
+    "short": "For 2025, the organizations that report to CEB recorded $64.4bn in expenditure. This is a gross total: money that one UN organization passes to another can count twice.",
+    "html": "<p>For 2025, the organizations that report to the UN System Chief Executives Board for Coordination (CEB) recorded <strong>$64.4bn</strong> in expenditure. This is the closest available figure for the cost of the whole UN System.</p>\n<p>When you quote it, keep three limits in mind:</p>\n<ul>\n<li><strong>It is gross.</strong> CEB adds up each organization’s own accounts and does not remove transfers between UN organizations. For example, a pooled fund that gives money to WFP or UNICEF reports that money as its expenditure, and the agency reports it again when it uses it. CEB does not publish a total without these transfers.</li>\n<li><strong>The set of organizations changes between years.</strong> Not every organization reports every year. For 2025, the International Trade Centre did not report, so 2025 is not fully comparable with 2024.</li>\n<li><strong>Some bodies are outside it.</strong> The World Bank Group and the International Monetary Fund are not in the CEB data.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -1189,8 +1382,8 @@
       "Peacekeeping Operations",
       "July to June"
     ],
-    "short": "The UN System pages use audited accounts and the Peacekeeping budget page uses budget expenditure.",
-    "html": "<p>The UN System pages show audited accounts. The Peacekeeping budget page shows budget expenditure. They use different accounting bases. The 2024/25 budget year appears as 2025 on the UN System pages.</p>",
+    "short": "For the same July–June year, the UN System pages show the accrual expenses in the audited financial statements, and the Peacekeeping budget page shows expenditure on the budget basis.",
+    "html": "<p>Both cover the same July–June year, but they measure it on different accounting bases:</p>\n<ul>\n<li><strong>UN System pages:</strong> the expenses in the audited financial statements of peacekeeping operations, on the accrual basis (IPSAS). CEB shows the year from 1 July 2024 to 30 June 2025 as 2025.</li>\n<li><strong>Peacekeeping budget page:</strong> expenditure against the approved budgets, from the performance reports, on the budget basis. The same year is shown as 2024/25.</li>\n</ul>\n<p>The accounts include items that the budget does not count, such as credits returned to Member States, donated premises and the write-off of assets. So the two figures differ even though they describe the same operations.</p>\n<p>CEB names this line “UN-DPO” after the Department of Peace Operations, but it covers the accounts of all peacekeeping operations and their shared support, not only the department. Two older operations, UNTSO and UNMOGIP, are paid from the regular budget, so they are in the “UN Secretariat” line and not in the peacekeeping figures.</p>",
     "sources": [
       {
         "label": "A/79/5 (Vol. II), peacekeeping financial statements 2023/24, statements II and V",
@@ -1237,8 +1430,8 @@
       "Secretariat perimeter",
       "separate entities"
     ],
-    "short": "They publish their own audited financial statements and appear separately in the UN System figures.",
-    "html": "<p>They publish their own audited financial statements, so CEB reports them separately. The Secretariat pages include them.</p>",
+    "short": "They have their own audited financial statements, so CEB reports them apart from the “UN Secretariat”. The Secretariat pages include them.",
+    "html": "<p>They have their own audited financial statements, so CEB reports them apart from the “UN Secretariat” line. The Secretariat overview and the Programme budget page include them.</p>\n<ul>\n<li><strong>UNEP and UN-Habitat:</strong> their secretariats are units of the UN Secretariat. Each programme also has its own governing body and its own funds, mostly voluntary.</li>\n<li><strong>UNODC:</strong> the Office is a unit of the UN Secretariat. Most of its money is voluntary.</li>\n<li><strong>International Trade Centre:</strong> the joint agency of the United Nations and the World Trade Organization, which share its regular budget. It is not a unit of the Secretariat.</li>\n</ul>\n<p>The regular budget pays for a small part of each: the programme budget shows it in sections 13 (International Trade Centre), 14 (environment), 15 (human settlements) and 16 (drugs and crime). The UN Conference on Trade and Development (UNCTAD) is also a unit of the Secretariat, but it has no separate financial statements, so it is inside the “UN Secretariat” line.</p>",
     "sources": [
       {
         "label": "A/79/5 (Vol. I), chapter IV, paragraph 3",
@@ -1273,8 +1466,8 @@
       "sections 17 25 26",
       "grants"
     ],
-    "short": "The programme budget shows a regular-budget grant for each of these organizations.",
-    "html": "<p>Each organization receives a grant from the regular budget. The budget pages show the grant. The UN System pages show the whole organization.</p>",
+    "short": "The regular budget pays a part of their costs, so the programme budget has a section for each. The UN System pages show each organization as a whole.",
+    "html": "<p>The UN regular budget pays a part of the costs of these three organizations, so the programme budget has a section for each: section 17 (UN-Women), section 25 (UNHCR) and section 26 (UNRWA). Most of their money is voluntary and comes from outside the regular budget.</p>\n<ul>\n<li><strong>UN System pages:</strong> each organization as a whole, from its own accounts. 2025 expenditure: UNHCR $3.98bn, UNRWA $1.25bn, UN-Women $0.64bn.</li>\n<li><strong>Programme budget page:</strong> the regular-budget part and, for information, the other resources that the budget document shows for the same section.</li>\n</ul>\n<p>The two views show some of the same money, so they should not be added together.</p>",
     "sources": [
       {
         "label": "Fifth Committee, proposed programme budget documents",
@@ -1312,7 +1505,7 @@
   "who-pays-not-paid": {
     "id": "who-pays-not-paid",
     "kind": "faq",
-    "question": "What does the regular-budget honour roll show?",
+    "question": "Which Member States have paid their regular-budget assessment?",
     "group": "payments",
     "rank": 2,
     "aliases": [
@@ -1320,10 +1513,14 @@
       "paid in full",
       "not paid",
       "arrears",
-      "payment date"
+      "payment date",
+      "unpaid",
+      "who pays",
+      "late payment",
+      "due date"
     ],
-    "short": "The honour roll lists Member States that paid their regular-budget assessment in full and gives the date of payment.",
-    "html": "<p>The honour roll lists Member States that paid their regular-budget assessment in full and gives the date of payment.</p>",
+    "short": "The honour roll lists the Member States that have paid their regular-budget assessment for the year in full, with the date of payment. It does not show partial payments.",
+    "html": "<p>The honour roll, published on the website of the General Assembly’s Committee on Contributions, lists the Member States that have paid their regular-budget assessment for the year in full, with the date on which the payment in full was received. The regular-budget contributors page shows these dates.</p>\n<p>Some points to keep in mind:</p>\n<ul>\n<li><strong>Partial payments are not on it.</strong> A Member State that is not on the list may have paid part of its assessment.</li>\n<li><strong>The list grows during the year.</strong> Many Member States pay according to their own budget calendars, so a Member State can be missing early in the year and appear later.</li>\n<li><strong>It covers the regular budget only.</strong> Peacekeeping and the international tribunals are assessed separately.</li>\n</ul>\n<p>An accurate way to describe a Member State that is not on the list is “had not paid its regular-budget assessment in full by [date]”. For amounts still owed, including earlier years, see the outstanding balances on the same page.</p>",
     "sources": [
       {
         "label": "Committee on Contributions: honour roll",
@@ -1346,8 +1543,8 @@
     "group": "who-is-counted",
     "rank": 6,
     "aliases": ["World Bank", "IMF", "International Monetary Fund"],
-    "short": "The shared UN financial statistics exclude the World Bank Group and the International Monetary Fund.",
-    "html": "<p>CEB financial statistics do not include the World Bank Group or the International Monetary Fund. Both publish their own financial reports.</p>",
+    "short": "They are specialized agencies of the UN System, but CEB leaves them out of its financial statistics because, as financial institutions, their data is not comparable.",
+    "html": "<p>The World Bank Group and the International Monetary Fund are specialized agencies of the UN System, but they are not in the CEB financial statistics. CEB explains that, as international financial institutions, they have different business models from most UN organizations and are not part of the UN common system of salaries and conditions of service, so their financial data is not comparable. Both publish their own financial reports, listed under Sources.</p>",
     "sources": [
       {
         "label": "CEB Data Standards, Standard I, Appendix 3, question 8",

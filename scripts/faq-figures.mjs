@@ -64,6 +64,24 @@ export function loadFaqFigures(root) {
     `ceb.${year}.peacekeeping`,
     bn(cebYear.get("Peacekeeping Operations"), 2),
   );
+  for (const [key, entity] of [
+    ["unhcr", "UNHCR"],
+    ["unrwa", "UNRWA"],
+    ["unwomen", "UN Women"],
+  ])
+    add(`ceb.${year}.${key}`, bn(cebYear.get(entity), 2));
+
+  // CEB expenses by geographic level. Regions include subregions.
+  const levels = { country: 0, region: 0, subregion: 0, global: 0 };
+  for (const row of data(`geographic-expenses-${year}.json`)) {
+    if (!(row.level in levels))
+      throw new Error(`FAQ figures: unknown location level ${row.level}`);
+    levels[row.level] += need(row.total, `location ${row.name}`);
+  }
+  add(`locations.${year}.countries`, bn(levels.country));
+  add(`locations.${year}.regions`, bn(levels.region + levels.subregion));
+  add(`locations.${year}.global`, bn(levels.global));
+
   // CEB functions.
   const functions = data("function-expenses.json").data.find(
     (row) => row.year === year,
@@ -129,6 +147,27 @@ export function loadFaqFigures(root) {
       throw new Error(`FAQ figures: no manifest year for ${key}`);
     return longDate(data(`${file}-${year}.json`).meta?.as_of, `${file} as_of`);
   };
+  // Year ranges, e.g. {{years.entitySpending}} → "2011–2025".
+  for (const key of [
+    "entitySpending",
+    "donors",
+    "geographicExpenses",
+    "sdgExpenses",
+    "cebAssessments",
+    "pooledFunds",
+    "ochaFunds",
+    "secretariatOverview",
+    "budgetPpb",
+    "budgetPpbApproved",
+    "budgetTrustFunds",
+    "regularBudgetContributors",
+    "regularBudgetOutstanding",
+  ]) {
+    const { min, max } = manifest[key] ?? {};
+    if (!Number.isInteger(min) || !Number.isInteger(max))
+      throw new Error(`FAQ figures: no manifest years for ${key}`);
+    add(`years.${key}`, `${min}–${max}`);
+  }
   add(
     "honour-roll.as-of",
     latest("regularBudgetContributors", "regular-budget-contributors"),

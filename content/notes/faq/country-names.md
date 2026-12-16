@@ -1,0 +1,18 @@
+---
+id: country-names
+kind: faq
+audience: public
+group: using-data
+rank: 9
+question: "Why are some countries and areas named as they are?"
+datasets: [site]
+aliases: [country names, names, territory, area, designation, boundaries, map]
+short: "Names follow the source data. They do not imply any opinion on the legal status of any country, territory or area or of its authorities."
+uses: [map-boundaries]
+owner: open-data
+last_checked: 2026-12-16
+status: current
+---
+Country and area names follow the source data. Each source uses its own list of names, so the same country can appear in a short form on one page and in its full name on another.
+
+The designations used and the presentation of material on this site do not imply the expression of any opinion concerning the legal status of any country, territory, city or area or of its authorities, or concerning the delimitation of its frontiers or boundaries. The same applies to the boundaries and names shown on the maps.
