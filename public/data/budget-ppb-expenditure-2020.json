@@ -8,22 +8,22 @@
     "year": 2020,
     "fiscalYear": "2020",
     "currency": "USD",
-    "total": 11736182233.97,
+    "total": 11745579533.97,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2020,
-        "total": 11736182233.97,
+        "total": 11745579533.97,
         "sourceEdition": 2022,
         "sourceDocument": "A/76/6"
       }
     },
     "metricCoverage": {
-      "budgetUnits": 74,
+      "budgetUnits": 75,
       "byMetric": {
-        "expenditure": 74
+        "expenditure": 75
       }
     },
     "fundingSources": [
@@ -100,7 +100,7 @@
     "sourceEdition": 2022,
     "sourcePublicationYear": 2021,
     "sourceDocument": "A/76/6",
-    "publishedUsdTotal": 11644355600,
+    "publishedUsdTotal": 11653752900,
     "publishedChfTotal": 86124200,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
@@ -112,17 +112,17 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 11736182233.97,
+      "amount": 11745579533.97,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
-        "regular_budget": 3007508300,
+        "regular_budget": 3016905600,
         "other_assessed": 408548200,
         "extrabudgetary": 8320125733.97
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 3007508300,
+          "regular_budget": 3016905600,
           "other_assessed": 408548200,
           "extrabudgetary": 8320125733.97
         }
@@ -1215,6 +1215,22 @@
               "label": "regular budget \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 261827200,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/76/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Introduction%29&l=en&t=pdf#page=20",
+              "pdfPage": 20,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 58277400,
                 "currency": "USD"
               }
             }
@@ -2415,10 +2431,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 11736182233.97,
+      "fundingBreakdownTotal": 11745579533.97,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 3007508300,
+          "childAmount": 3016905600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -2442,7 +2458,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 11736182233.97,
+          "childAmount": 11745579533.97,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2486,15 +2502,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/76/6 (Introduction), Table 2, column \"2020 expenditure\", p. 21) prints $3,016,676,600, $9,168,300 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/76/6 (Introduction), Table 2, column \"2020 expenditure\", p. 21) prints $3,016,676,600, $229,000 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
-        "expenditure": 11736182233.97
+        "expenditure": 11745579533.97
       },
       "controlDifference": {
         "control": "A/76/6 (Introduction), Table 2, column \"2020 expenditure\"",
         "pdfPage": 21,
         "printedAmount": 3016676600,
-        "difference": 9168300
+        "difference": -229000
       },
       "chf": {
         "amount": 86124200,
@@ -2533,7 +2549,7 @@
           }
         }
       },
-      "publishedUsdAmount": 11644355600
+      "publishedUsdAmount": 11653752900
     },
     {
       "id": "part-XII",
@@ -28027,17 +28043,17 @@
       "kind": "part",
       "code": "III",
       "label": "International justice and law",
-      "amount": 84107000,
+      "amount": 93504300,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 74622400,
+        "regular_budget": 84019700,
         "other_assessed": 3628900,
         "extrabudgetary": 5855700
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 74622400,
+          "regular_budget": 84019700,
           "other_assessed": 3628900,
           "extrabudgetary": 5855700
         }
@@ -28112,6 +28128,22 @@
                 "amount": 14417200,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/76/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Introduction%29&l=en&t=pdf#page=20",
+              "pdfPage": 20,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 58277400,
+                "currency": "USD"
+              }
             }
           ],
           "other_assessed": [
@@ -28171,10 +28203,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 84107000,
+      "fundingBreakdownTotal": 93504300,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 74622400,
+          "childAmount": 84019700,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -28198,7 +28230,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 84107000,
+          "childAmount": 93504300,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -28244,7 +28276,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 84107000
+        "expenditure": 93504300
       }
     },
     {
@@ -28254,17 +28286,17 @@
       "kind": "section",
       "code": "8",
       "label": "Legal affairs",
-      "amount": 58364700,
-      "basis": "derived",
+      "amount": 67762000,
+      "basis": "printed",
       "values": {
-        "regular_budget": 48880100,
+        "regular_budget": 58277400,
         "other_assessed": 3628900,
         "extrabudgetary": 5855700
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 48880100,
+          "regular_budget": 58277400,
           "other_assessed": 3628900,
           "extrabudgetary": 5855700
         }
@@ -28273,53 +28305,18 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=52",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0043|r0018|c0001",
-              "pdfPage": 52,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 23443300,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0068|r0014|c0001",
-              "pdfPage": 84,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 11019600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/76/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=97",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0076|r0015|c0001",
-              "pdfPage": 97,
-              "pageStatus": "located",
+              "symbol": "A/76/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Introduction%29&l=en&t=pdf#page=20",
+              "pdfPage": 20,
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
               "columnHeader": "2020 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 14417200,
+                "amount": 58277400,
                 "currency": "USD"
               }
             }
@@ -28381,12 +28378,12 @@
           ]
         }
       },
-      "allSourcesAmount": 58364700,
-      "fundingBreakdownTotal": 58364700,
+      "allSourcesAmount": 67762000,
+      "fundingBreakdownTotal": 67762000,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 48880100,
+          "childAmount": 58277400,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -28410,7 +28407,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 58364700,
+          "childAmount": 67762000,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -28418,16 +28415,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/76/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=52",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0043|r0018|c0001",
-          "pdfPage": 52,
+          "symbol": "A/76/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Introduction%29&l=en&t=pdf#page=20",
+          "pdfPage": 20,
+          "pdfPageScope": "row",
           "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
           "columnHeader": "2020 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
+          "tableTitle": "Table 2"
         },
         "other_assessed": {
           "symbol": "A/76/6 (Sect. 8)",
@@ -28452,18 +28448,6 @@
           "rowLabel": "Subtotal, 3",
           "columnHeader": "2020 expenditure",
           "tableTitle": "(3) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/76/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=52",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0043|r0018|c0001",
-          "pdfPage": 52,
-          "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
         }
       },
       "source": {
@@ -28480,16 +28464,121 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule. Regular budget: the Introduction (A/76/6 (Introduction), Table 2, column \"2020 expenditure\", p. 20) prints $58,277,400, $9,397,300 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
+      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
-        "expenditure": 58364700
-      },
-      "controlDifference": {
-        "control": "A/76/6 (Introduction), Table 2, column \"2020 expenditure\"",
-        "pdfPage": 20,
-        "printedAmount": 58277400,
-        "difference": 9397300
+        "expenditure": 67762000
       }
+    },
+    {
+      "id": "section-8~not-itemized-in-the-section-document",
+      "parentId": "section-8",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 9397300,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 9397300
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 9397300
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 9397300
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/76/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Introduction%29&l=en&t=pdf#page=20",
+              "pdfPage": 20,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 58277400,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/76/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=52",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0043|r0018|c0001",
+              "pdfPage": 52,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -23443300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/76/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0068|r0014|c0001",
+              "pdfPage": 84,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -11019600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/76/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%208%29&l=en&t=pdf#page=97",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 8)|word/document.xml|t0076|r0015|c0001",
+              "pdfPage": 97,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -14417200,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/76/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Introduction%29&l=en&t=pdf#page=20",
+          "pdfPage": 20,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "Table 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 9397300
     },
     {
       "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",

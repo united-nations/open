@@ -8,22 +8,22 @@
     "year": 2021,
     "fiscalYear": "2021",
     "currency": "USD",
-    "total": 12094209526.66,
+    "total": 12118878726.66,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2021,
-        "total": 12094209526.66,
+        "total": 12118878726.66,
         "sourceEdition": 2023,
         "sourceDocument": "A/77/6"
       }
     },
     "metricCoverage": {
-      "budgetUnits": 75,
+      "budgetUnits": 76,
       "byMetric": {
-        "expenditure": 75
+        "expenditure": 76
       }
     },
     "fundingSources": [
@@ -100,7 +100,7 @@
     "sourceEdition": 2023,
     "sourcePublicationYear": 2022,
     "sourceDocument": "A/77/6",
-    "publishedUsdTotal": 11986967600,
+    "publishedUsdTotal": 12011636800,
     "publishedChfTotal": 97965500,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
@@ -112,17 +112,17 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 12094209526.66,
+      "amount": 12118878726.66,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
-        "regular_budget": 2993176300,
+        "regular_budget": 3017845500,
         "other_assessed": 354710000,
         "extrabudgetary": 8746323226.66
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 2993176300,
+          "regular_budget": 3017845500,
           "other_assessed": 354710000,
           "extrabudgetary": 8746323226.66
         }
@@ -1215,6 +1215,22 @@
               "label": "regular budget \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 269359100,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/77/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2021 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 74552400,
                 "currency": "USD"
               }
             }
@@ -2449,10 +2465,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 12094209526.66,
+      "fundingBreakdownTotal": 12118878726.66,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 2993176300,
+          "childAmount": 3017845500,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -2476,7 +2492,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 12094209526.66,
+          "childAmount": 12118878726.66,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2520,15 +2536,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, column \"2021 expenditure\", p. 14) prints $3,017,842,300, $24,666,000 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, column \"2021 expenditure\", p. 14) prints $3,017,842,300, $3,200 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
-        "expenditure": 12094209526.66
+        "expenditure": 12118878726.66
       },
       "controlDifference": {
         "control": "A/77/6 (Introduction), Table 2, column \"2021 expenditure\"",
         "pdfPage": 14,
         "printedAmount": 3017842300,
-        "difference": 24666000
+        "difference": -3200
       },
       "chf": {
         "amount": 97965500,
@@ -2567,7 +2583,7 @@
           }
         }
       },
-      "publishedUsdAmount": 11986967600
+      "publishedUsdAmount": 12011636800
     },
     {
       "id": "part-XII",
@@ -28422,17 +28438,17 @@
       "kind": "part",
       "code": "III",
       "label": "International justice and law",
-      "amount": 93266900,
+      "amount": 117936100,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 77509700,
+        "regular_budget": 102178900,
         "other_assessed": 3971500,
         "extrabudgetary": 11785700
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 77509700,
+          "regular_budget": 102178900,
           "other_assessed": 3971500,
           "extrabudgetary": 11785700
         }
@@ -28507,6 +28523,22 @@
                 "amount": 12818700,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/77/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2021 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 74552400,
+                "currency": "USD"
+              }
             }
           ],
           "other_assessed": [
@@ -28583,10 +28615,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 93266900,
+      "fundingBreakdownTotal": 117936100,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 77509700,
+          "childAmount": 102178900,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -28610,7 +28642,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 93266900,
+          "childAmount": 117936100,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -28656,7 +28688,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 93266900
+        "expenditure": 117936100
       }
     },
     {
@@ -28666,17 +28698,17 @@
       "kind": "section",
       "code": "8",
       "label": "Legal affairs",
-      "amount": 65640400,
-      "basis": "derived",
+      "amount": 90309600,
+      "basis": "printed",
       "values": {
-        "regular_budget": 49883200,
+        "regular_budget": 74552400,
         "other_assessed": 3971500,
         "extrabudgetary": 11785700
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 49883200,
+          "regular_budget": 74552400,
           "other_assessed": 3971500,
           "extrabudgetary": 11785700
         }
@@ -28685,53 +28717,18 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=41",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0039|r0016|c0001",
-              "pdfPage": 41,
+              "symbol": "A/77/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
               "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
               "columnHeader": "2021 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 24733900,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=73",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0063|r0011|c0001",
-              "pdfPage": 73,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Table 8.45 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 12330600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/77/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=86",
-              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0074|r0015|c0001",
-              "pdfPage": 86,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2021 expenditure",
-              "tableTitle": "Table 8.53 \u2013 Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 12818700,
+                "amount": 74552400,
                 "currency": "USD"
               }
             }
@@ -28810,12 +28807,12 @@
           ]
         }
       },
-      "allSourcesAmount": 65640400,
-      "fundingBreakdownTotal": 65640400,
+      "allSourcesAmount": 90309600,
+      "fundingBreakdownTotal": 90309600,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 49883200,
+          "childAmount": 74552400,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -28839,7 +28836,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 65640400,
+          "childAmount": 90309600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -28847,16 +28844,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/77/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=41",
-          "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0039|r0016|c0001",
-          "pdfPage": 41,
+          "symbol": "A/77/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+          "pdfPage": 11,
+          "pdfPageScope": "row",
           "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
           "columnHeader": "2021 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
+          "tableTitle": "Table 2"
         },
         "other_assessed": {
           "symbol": "A/77/6 (Sect. 8)",
@@ -28881,18 +28877,6 @@
           "rowLabel": "Subtotal, 3",
           "columnHeader": "2021 expenditure",
           "tableTitle": "(3) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/77/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=41",
-          "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0039|r0016|c0001",
-          "pdfPage": 41,
-          "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2021 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
         }
       },
       "source": {
@@ -28909,16 +28893,121 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, column \"2021 expenditure\", p. 11) prints $74,552,400, $24,669,200 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
+      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
-        "expenditure": 65640400
-      },
-      "controlDifference": {
-        "control": "A/77/6 (Introduction), Table 2, column \"2021 expenditure\"",
-        "pdfPage": 11,
-        "printedAmount": 74552400,
-        "difference": 24669200
+        "expenditure": 90309600
       }
+    },
+    {
+      "id": "section-8~not-itemized-in-the-section-document",
+      "parentId": "section-8",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 24669200,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 24669200
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 24669200
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 24669200
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/77/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2021 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 74552400,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/77/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=41",
+              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0039|r0016|c0001",
+              "pdfPage": 41,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2021 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -24733900,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/77/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=73",
+              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0063|r0011|c0001",
+              "pdfPage": 73,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2021 expenditure",
+              "tableTitle": "Table 8.45 \u2013 Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -12330600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/77/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Sect.%208%29&l=en&t=pdf#page=86",
+              "sourceCellId": "ppb2023:A_77_6 (SECT. 8)|word/document.xml|t0074|r0015|c0001",
+              "pdfPage": 86,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2021 expenditure",
+              "tableTitle": "Table 8.53 \u2013 Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -12818700,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/77/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F77%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+          "pdfPage": 11,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
+          "columnHeader": "2021 expenditure",
+          "tableTitle": "Table 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 24669200
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar",

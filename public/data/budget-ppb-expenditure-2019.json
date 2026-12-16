@@ -8,22 +8,22 @@
     "year": 2019,
     "fiscalYear": "2019",
     "currency": "USD",
-    "total": 11410375723.47,
+    "total": 11419085723.47,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2019,
-        "total": 11410375723.47,
+        "total": 11419085723.47,
         "sourceEdition": 2021,
         "sourceDocument": "A/75/6"
       }
     },
     "metricCoverage": {
-      "budgetUnits": 114,
+      "budgetUnits": 115,
       "byMetric": {
-        "expenditure": 114
+        "expenditure": 115
       }
     },
     "fundingSources": [
@@ -100,7 +100,7 @@
     "sourceEdition": 2021,
     "sourcePublicationYear": 2020,
     "sourceDocument": "A/75/6",
-    "publishedUsdTotal": 11318600000,
+    "publishedUsdTotal": 11327310000,
     "publishedChfTotal": 91335200,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
@@ -112,17 +112,17 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 11410375723.47,
+      "amount": 11419085723.47,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
-        "regular_budget": 3049819400,
+        "regular_budget": 3058529400,
         "other_assessed": 355669000,
         "extrabudgetary": 8004887323.47
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 3049819400,
+          "regular_budget": 3058529400,
           "other_assessed": 355669000,
           "extrabudgetary": 8004887323.47
         }
@@ -1045,6 +1045,22 @@
               "label": "regular budget \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 265531500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Introduction%29&l=en&t=pdf#page=63",
+              "pdfPage": 63,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Schedule 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 38801200,
                 "currency": "USD"
               }
             }
@@ -2245,10 +2261,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 11410375723.47,
+      "fundingBreakdownTotal": 11419085723.47,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 3049819400,
+          "childAmount": 3058529400,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -2272,7 +2288,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 11410375723.47,
+          "childAmount": 11419085723.47,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2316,15 +2332,9 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\", p. 65) prints $3,058,529,800, $8,710,400 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 11410375723.47
-      },
-      "controlDifference": {
-        "control": "A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\"",
-        "pdfPage": 65,
-        "printedAmount": 3058529800,
-        "difference": 8710400
+        "expenditure": 11419085723.47
       },
       "chf": {
         "amount": 91335200,
@@ -2363,7 +2373,7 @@
           }
         }
       },
-      "publishedUsdAmount": 11318600000
+      "publishedUsdAmount": 11327310000
     },
     {
       "id": "part-XII",
@@ -26304,17 +26314,17 @@
       "kind": "part",
       "code": "III",
       "label": "International justice and law",
-      "amount": 74816400,
+      "amount": 83526400,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 56489000,
+        "regular_budget": 65199000,
         "other_assessed": 2876600,
         "extrabudgetary": 15450800
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 56489000,
+          "regular_budget": 65199000,
           "other_assessed": 2876600,
           "extrabudgetary": 15450800
         }
@@ -26389,6 +26399,22 @@
                 "amount": 0,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/75/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Introduction%29&l=en&t=pdf#page=63",
+              "pdfPage": 63,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Schedule 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 38801200,
+                "currency": "USD"
+              }
             }
           ],
           "other_assessed": [
@@ -26448,10 +26474,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 74816400,
+      "fundingBreakdownTotal": 83526400,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 56489000,
+          "childAmount": 65199000,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -26475,7 +26501,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 74816400,
+          "childAmount": 83526400,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -26521,7 +26547,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 74816400
+        "expenditure": 83526400
       }
     },
     {
@@ -26531,17 +26557,17 @@
       "kind": "section",
       "code": "8",
       "label": "Legal affairs",
-      "amount": 48418600,
-      "basis": "derived",
+      "amount": 57128600,
+      "basis": "printed",
       "values": {
-        "regular_budget": 30091200,
+        "regular_budget": 38801200,
         "other_assessed": 2876600,
         "extrabudgetary": 15450800
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 30091200,
+          "regular_budget": 38801200,
           "other_assessed": 2876600,
           "extrabudgetary": 15450800
         }
@@ -26550,53 +26576,18 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=47",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0037|r0017|c0001",
-              "pdfPage": 47,
-              "pageStatus": "located",
+              "symbol": "A/75/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Introduction%29&l=en&t=pdf#page=63",
+              "pdfPage": 63,
               "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 24967600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=74",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0064|r0012|c0001",
-              "pdfPage": 74,
               "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
               "columnHeader": "2019 expenditure",
-              "tableTitle": "Table 8.43 \u2013 Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
+              "tableTitle": "Schedule 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 5123600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/75/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=88",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0071|r0015|c0001",
-              "pdfPage": 88,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2019 expenditure",
-              "tableTitle": "Financial resources",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 0,
+                "amount": 38801200,
                 "currency": "USD"
               }
             }
@@ -26658,12 +26649,12 @@
           ]
         }
       },
-      "allSourcesAmount": 48418600,
-      "fundingBreakdownTotal": 48418600,
+      "allSourcesAmount": 57128600,
+      "fundingBreakdownTotal": 57128600,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 30091200,
+          "childAmount": 38801200,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -26687,7 +26678,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 48418600,
+          "childAmount": 57128600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -26695,16 +26686,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/75/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=47",
-          "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0037|r0017|c0001",
-          "pdfPage": 47,
-          "pageStatus": "located",
+          "symbol": "A/75/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Introduction%29&l=en&t=pdf#page=63",
+          "pdfPage": 63,
           "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "Total",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
           "columnHeader": "2019 expenditure",
-          "tableTitle": "Financial resources"
+          "tableTitle": "Schedule 2"
         },
         "other_assessed": {
           "symbol": "A/75/6 (Sect. 8)",
@@ -26729,18 +26719,6 @@
           "rowLabel": "Subtotal, 3",
           "columnHeader": "2019 expenditure",
           "tableTitle": "(3) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/75/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=47",
-          "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0037|r0017|c0001",
-          "pdfPage": 47,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "Total",
-          "columnHeader": "2019 expenditure",
-          "tableTitle": "Financial resources"
         }
       },
       "source": {
@@ -26757,16 +26735,121 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule. Regular budget: the Introduction (A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\", p. 63) prints $38,801,200, $8,710,000 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
+      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
-        "expenditure": 48418600
-      },
-      "controlDifference": {
-        "control": "A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\"",
-        "pdfPage": 63,
-        "printedAmount": 38801200,
-        "difference": 8710000
+        "expenditure": 57128600
       }
+    },
+    {
+      "id": "section-8~not-itemized-in-the-section-document",
+      "parentId": "section-8",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 8710000,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 8710000
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 8710000
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 8710000
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Introduction%29&l=en&t=pdf#page=63",
+              "pdfPage": 63,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Schedule 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 38801200,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=47",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0037|r0017|c0001",
+              "pdfPage": 47,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Financial resources",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -24967600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=74",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0064|r0012|c0001",
+              "pdfPage": 74,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Table 8.43 \u2013 Financial resources",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -5123600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/75/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%208%29&l=en&t=pdf#page=88",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 8)|word/document.xml|t0071|r0015|c0001",
+              "pdfPage": 88,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2019 expenditure",
+              "tableTitle": "Financial resources",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": 0,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/75/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Introduction%29&l=en&t=pdf#page=63",
+          "pdfPage": 63,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
+          "columnHeader": "2019 expenditure",
+          "tableTitle": "Schedule 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 8710000
     },
     {
       "id": "section-8~international-impartial-and-independent-mechanism-to-b7d0815",

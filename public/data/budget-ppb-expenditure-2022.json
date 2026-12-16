@@ -8,22 +8,22 @@
     "year": 2022,
     "fiscalYear": "2022",
     "currency": "USD",
-    "total": 13407255121.86,
+    "total": 13420556521.86,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2022,
-        "total": 13407255121.86,
+        "total": 13420556521.86,
         "sourceEdition": 2024,
         "sourceDocument": "A/78/6"
       }
     },
     "metricCoverage": {
-      "budgetUnits": 78,
+      "budgetUnits": 79,
       "byMetric": {
-        "expenditure": 78
+        "expenditure": 79
       }
     },
     "fundingSources": [
@@ -100,7 +100,7 @@
     "sourceEdition": 2024,
     "sourcePublicationYear": 2023,
     "sourceDocument": "A/78/6",
-    "publishedUsdTotal": 13292053800,
+    "publishedUsdTotal": 13305355200,
     "publishedChfTotal": 109809900,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
@@ -112,17 +112,17 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 13407255121.86,
+      "amount": 13420556521.86,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
-        "regular_budget": 3222955000,
+        "regular_budget": 3236256400,
         "other_assessed": 358191300,
         "extrabudgetary": 9826108821.86
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 3222955000,
+          "regular_budget": 3236256400,
           "other_assessed": 358191300,
           "extrabudgetary": 9826108821.86
         }
@@ -1232,6 +1232,22 @@
               "label": "regular budget \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 284937000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2022 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 67766700,
                 "currency": "USD"
               }
             }
@@ -2551,10 +2567,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 13407255121.86,
+      "fundingBreakdownTotal": 13420556521.86,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 3222955000,
+          "childAmount": 3236256400,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -2578,7 +2594,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 13407255121.86,
+          "childAmount": 13420556521.86,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2622,15 +2638,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, column \"2022 expenditure\", p. 16) prints $3,236,269,600, $13,314,600 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, column \"2022 expenditure\", p. 16) prints $3,236,269,600, $13,200 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
-        "expenditure": 13407255121.86
+        "expenditure": 13420556521.86
       },
       "controlDifference": {
         "control": "A/78/6 (Introduction), Table 2, column \"2022 expenditure\"",
         "pdfPage": 16,
         "printedAmount": 3236269600,
-        "difference": 13314600
+        "difference": 13200
       },
       "chf": {
         "amount": 109809900,
@@ -2669,7 +2685,7 @@
           }
         }
       },
-      "publishedUsdAmount": 13292053800
+      "publishedUsdAmount": 13305355200
     },
     {
       "id": "part-XII",
@@ -29136,17 +29152,17 @@
       "kind": "part",
       "code": "III",
       "label": "International justice and law",
-      "amount": 104315000,
+      "amount": 117616400,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 81535900,
+        "regular_budget": 94837300,
         "other_assessed": 4093900,
         "extrabudgetary": 18685200
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 81535900,
+          "regular_budget": 94837300,
           "other_assessed": 4093900,
           "extrabudgetary": 18685200
         }
@@ -29221,6 +29237,22 @@
                 "amount": 14562200,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2022 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 67766700,
+                "currency": "USD"
+              }
             }
           ],
           "other_assessed": [
@@ -29297,10 +29329,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 104315000,
+      "fundingBreakdownTotal": 117616400,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 81535900,
+          "childAmount": 94837300,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -29324,7 +29356,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 104315000,
+          "childAmount": 117616400,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -29370,7 +29402,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 104315000
+        "expenditure": 117616400
       }
     },
     {
@@ -29380,17 +29412,17 @@
       "kind": "section",
       "code": "8",
       "label": "Legal affairs",
-      "amount": 77244400,
-      "basis": "derived",
+      "amount": 90545800,
+      "basis": "printed",
       "values": {
-        "regular_budget": 54465300,
+        "regular_budget": 67766700,
         "other_assessed": 4093900,
         "extrabudgetary": 18685200
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 54465300,
+          "regular_budget": 67766700,
           "other_assessed": 4093900,
           "extrabudgetary": 18685200
         }
@@ -29399,53 +29431,18 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=40",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0042|r0016|c0001",
-              "pdfPage": 40,
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
               "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
               "columnHeader": "2022 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 27605600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=71",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0067|r0011|c0001",
-              "pdfPage": 71,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2022 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 12297500,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/78/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
-              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0079|r0013|c0001",
-              "pdfPage": 84,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2022 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 14562200,
+                "amount": 67766700,
                 "currency": "USD"
               }
             }
@@ -29524,12 +29521,12 @@
           ]
         }
       },
-      "allSourcesAmount": 77244400,
-      "fundingBreakdownTotal": 77244400,
+      "allSourcesAmount": 90545800,
+      "fundingBreakdownTotal": 90545800,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 54465300,
+          "childAmount": 67766700,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -29553,7 +29550,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 77244400,
+          "childAmount": 90545800,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -29561,16 +29558,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/78/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=40",
-          "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0042|r0016|c0001",
-          "pdfPage": 40,
+          "symbol": "A/78/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
           "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
           "columnHeader": "2022 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
+          "tableTitle": "Table 2"
         },
         "other_assessed": {
           "symbol": "A/78/6 (Sect. 8)",
@@ -29595,18 +29591,6 @@
           "rowLabel": "Subtotal, 3",
           "columnHeader": "2022 expenditure",
           "tableTitle": "(3) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/78/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=40",
-          "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0042|r0016|c0001",
-          "pdfPage": 40,
-          "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2022 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
         }
       },
       "source": {
@@ -29623,16 +29607,121 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, column \"2022 expenditure\", p. 13) prints $67,766,700, $13,301,400 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
+      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
-        "expenditure": 77244400
-      },
-      "controlDifference": {
-        "control": "A/78/6 (Introduction), Table 2, column \"2022 expenditure\"",
-        "pdfPage": 13,
-        "printedAmount": 67766700,
-        "difference": 13301400
+        "expenditure": 90545800
       }
+    },
+    {
+      "id": "section-8~not-itemized-in-the-section-document",
+      "parentId": "section-8",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 13301400,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 13301400
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 13301400
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 13301400
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2022 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 67766700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/78/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=40",
+              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0042|r0016|c0001",
+              "pdfPage": 40,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2022 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -27605600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/78/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=71",
+              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0067|r0011|c0001",
+              "pdfPage": 71,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2022 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -12297500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/78/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=84",
+              "sourceCellId": "ppb2024:A_78_6 (SECT. 8)|word/document.xml|t0079|r0013|c0001",
+              "pdfPage": 84,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2022 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -14562200,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/78/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
+          "columnHeader": "2022 expenditure",
+          "tableTitle": "Table 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 13301400
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar",

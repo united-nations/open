@@ -182,14 +182,107 @@ SECTION8_INTRODUCTION_CONTROLS = {
 INTRODUCTION_EXPENDITURE_CONTROLS = json.loads(
     (Path(__file__).resolve().parent.parent / 'data' / 'ppb-introduction-expenditure-controls.json').read_text()
 )
-SECTION8_SUBVENTIONS = (
-    'The fascicle schedules do not itemize the difference: the Introduction includes the '
-    'subventions to the special courts and tribunals in this section.'
-)
 
 
 def _add_note(node, note):
     node['note'] = f"{node['note']} {note}" if node.get('note') else note
+
+
+# Owner decision B2 (c): where the Introduction prints a higher regular-budget
+# section total than the section document, the section shows the Introduction
+# total, and a signed child holds the difference. Expenditure year ->
+# sections (all the Section 8 subventions, and the reviewed 2024 cases).
+# Other reviewed differences keep their controlDifference record.
+INTRODUCTION_ITEMIZED = {
+    **{year: ('8',) for year in range(2019, 2024)},
+    2024: ('3', '8', '21', '30'),
+}
+NOT_ITEMIZED_LABEL = 'Not itemized in the section document'
+INTRODUCTION_ROWS = json.loads(
+    (Path(__file__).resolve().parent.parent / 'data' / 'regular-budget-introduction-controls.json').read_text()
+)['years']
+
+
+def add_not_itemized_child(payload, metric, section_id, printed, intro_source):
+    """Section = the Introduction total; a signed child holds the difference.
+
+    The child cites the Introduction amount and, with negative operands, the
+    section-document rows that the section showed before.
+    """
+    nodes = {n['id']: n for n in payload['nodes']}
+    section = nodes[section_id]
+    tree_value = section['values']['regular_budget']
+    difference = printed - tree_value
+    previous = section['metricSources'][metric].get('regular_budget') or []
+    if not previous or any((ref.get('operand') or {}).get('currency') != 'USD' for ref in previous) \
+            or sum(ref['operand']['amount'] for ref in previous) != tree_value:
+        raise ValueError(f'{metric} {section_id}: the section regular budget is not its cited rows')
+    intro_ref = {**intro_source, 'label': 'Regular budget',
+                 'operand': {'amount': printed, 'currency': 'USD'}}
+    child_refs = [intro_ref] + [
+        {**ref, 'label': 'Less the amounts itemized in the section document',
+         'operand': {'amount': -ref['operand']['amount'], 'currency': 'USD'}}
+        for ref in previous
+    ]
+    child_id = f'{section_id}~not-itemized-in-the-section-document'
+    if child_id in nodes:
+        raise ValueError(f'{child_id} already exists')
+    child = {
+        'id': child_id, 'parentId': section_id, 'tier': 'budget_unit', 'kind': 'allocation',
+        'code': None, 'label': NOT_ITEMIZED_LABEL, 'amount': difference, 'basis': 'derived',
+        'values': {'regular_budget': difference}, 'completeness': 'complete',
+        'metricValues': {metric: {'regular_budget': difference}},
+        'metricAmounts': {metric: difference},
+        'metricSources': {metric: {'regular_budget': child_refs}},
+        'sources': {'regular_budget': {k: v for k, v in intro_source.items() if k != 'label'}},
+        'unitType': 'unassigned', 'role': 'source_node',
+    }
+    if metric == 'expenditure':
+        child['fundingBreakdownTotal'] = difference
+    payload['nodes'].insert(payload['nodes'].index(section) + 1, child)
+    coverage = payload['meta']['metricCoverage']
+    coverage['budgetUnits'] += 1
+    coverage['byMetric'][metric] += 1
+
+    node = section
+    while node:
+        node['values']['regular_budget'] += difference
+        node['metricValues'][metric] = {**node['metricValues'].get(metric, {}), 'regular_budget': node['values']['regular_budget']}
+        node['amount'] += difference
+        if metric in node.get('metricAmounts', {}):
+            node['metricAmounts'][metric] = node['amount']
+        for key in ('allSourcesAmount', 'fundingBreakdownTotal'):
+            if node.get(key) is not None:
+                node[key] += difference
+        for key in ('regular_budget', 'selected_funding_sources', 'total_all_sources'):
+            record = node.get('breakdowns', {}).get(key)
+            if record and record.get('childAmount') is not None:
+                record['childAmount'] += difference
+        if node is section:
+            node['metricSources'][metric]['regular_budget'] = [intro_ref]
+            node.setdefault('sources', {})['regular_budget'] = child['sources']['regular_budget']
+            node['basis'] = 'printed'
+        elif node['metricSources'].get(metric, {}).get('regular_budget'):
+            node['metricSources'][metric]['regular_budget'].append(
+                {**intro_ref, 'label': 'Regular budget — supporting row for calculated total'})
+        # A printed all-source control of the section document no longer
+        # cites the amount shown.
+        node.get('sources', {}).pop('total_all_sources', None)
+        node = nodes.get(node['parentId'])
+    root = next(n for n in payload['nodes'] if n['parentId'] is None)
+    payload['meta']['total'] = root['amount']
+    payload['meta']['metrics'][metric]['total'] = root['amount']
+    return difference
+
+
+def introduction_source(symbol, table, column, page, row_label):
+    return {
+        'symbol': symbol,
+        'url': f'https://documents.un.org/api/symbol/access?s={quote(symbol, safe="")}&l=en&t=pdf#page={page}',
+        'pdfPage': page, 'pdfPageScope': 'row', 'pageStatus': 'located',
+        'pageLocatedBy': 'reviewed_final_pdf_row',
+        'rowLabel': row_label, 'columnHeader': column, 'tableTitle': table,
+    }
 
 
 def disclose_introduction_expenditure_differences(payload):
@@ -220,6 +313,20 @@ def disclose_introduction_expenditure_differences(payload):
             f"Expenditure {year}: Introduction differences changed: {found} != {control['reviewedDifferences']}"
         )
     where = f"{control['symbol']}, {control['table']}, column \"{control['column']}\""
+    itemized = INTRODUCTION_ITEMIZED.get(int(year), ())
+    for key in itemized:
+        if found.get(key, 0) <= 0:
+            raise ValueError(f'Expenditure {year}: Section {key} has no reviewed positive Introduction difference')
+        row = INTRODUCTION_ROWS[year]['sections'][key]
+        if row['amount'] != control['sections'][key]:
+            raise ValueError(f'Expenditure {year}: the two Introduction controls differ for Section {key}')
+        source = introduction_source(control['symbol'], control['table'], control['column'],
+                                     control['sectionPdfPages'][key], row['label'])
+        add_not_itemized_child(payload, 'expenditure', f'section-{key}', control['sections'][key], source)
+    whole_difference = control['whole'] - root['values']['regular_budget']
+    found = {key: value for key, value in found.items() if key not in itemized and key != 'whole'}
+    if abs(whole_difference) > 1000:
+        found['whole'] = whole_difference
     for key, difference in found.items():
         node = root if key == 'whole' else nodes[f'section-{key}']
         page = control['wholePdfPage'] if key == 'whole' else control['sectionPdfPages'][key]
@@ -233,17 +340,16 @@ def disclose_introduction_expenditure_differences(payload):
             f"{_fmt(abs(difference))} {direction} than the amount shown here, which comes from the "
             'section fascicles.'
         )
-        if key == '8':
-            note += ' ' + SECTION8_SUBVENTIONS
         _add_note(node, note)
 
 
 def disclose_section8_introduction_difference(payload, metric):
-    """Note on Section 8 where the Introduction total includes un-itemized subventions.
+    """Section 8 shows the Introduction total, which includes the subventions.
 
-    The amount in the tree is not changed (DECISIONS P2 is open): the node
-    gets a note and a controlDifference record. A changed tree value stops
-    the export, so that the reviewed list is checked again.
+    Owner decision B2 (c): the section document does not itemize the
+    subventions; a signed child "Not itemized in the section document" holds
+    the difference. A changed tree value stops the export, so that the
+    reviewed list is checked again.
     """
     control = SECTION8_INTRODUCTION_CONTROLS.get((metric, payload['meta']['year']))
     if not control:
@@ -259,17 +365,9 @@ def disclose_section8_introduction_difference(payload, metric):
     difference = printed - tree_value
     if root['values'].get('regular_budget') + difference != printed_whole:
         raise ValueError(f"{metric} {payload['meta']['year']}: the total differs from the Introduction by more than Section 8")
-    where = f'{symbol}, {table}'
-    section['controlDifference'] = {'control': where, 'pdfPage': page, 'printedAmount': printed, 'difference': difference}
-    root['controlDifference'] = {'control': where, 'pdfPage': page, 'printedAmount': printed_whole, 'difference': difference}
-    _add_note(section, (
-        f'Regular budget: the Introduction ({where}, p. {page}) prints {_fmt(printed)} for this section, '
-        f'{_fmt(difference)} more than the units shown. ' + SECTION8_SUBVENTIONS
-    ))
-    _add_note(root, (
-        f'Regular budget: the Introduction ({where}, p. {page}) prints {_fmt(printed_whole)}, '
-        f'{_fmt(difference)} more than the amount shown: the Section 8 subventions (see Section 8).'
-    ))
+    year = payload['meta']['year']
+    source = introduction_source(symbol, table, f'{year} appropriation', page, '8. Legal affairs')
+    add_not_itemized_child(payload, metric, 'section-8', printed, source)
 
 
 # Reviewed basis notes on single figures: what the printed amount includes.

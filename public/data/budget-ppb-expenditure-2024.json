@@ -8,22 +8,22 @@
     "year": 2024,
     "fiscalYear": "2024",
     "currency": "USD",
-    "total": 13183807110.85,
+    "total": 13189961510.85,
     "metrics": {
       "expenditure": {
         "label": "Expenditure",
         "yearOffset": -2,
         "description": "Actual expenditure reported in this budget edition.",
         "dataYear": 2024,
-        "total": 13183807110.85,
+        "total": 13189961510.85,
         "sourceEdition": 2026,
         "sourceDocument": "A/80/6"
       }
     },
     "metricCoverage": {
-      "budgetUnits": 82,
+      "budgetUnits": 86,
       "byMetric": {
-        "expenditure": 82
+        "expenditure": 86
       }
     },
     "fundingSources": [
@@ -96,7 +96,7 @@
     "sourceEdition": 2026,
     "sourcePublicationYear": 2025,
     "sourceDocument": "A/80/6",
-    "publishedUsdTotal": 13066209600,
+    "publishedUsdTotal": 13072364000,
     "publishedChfTotal": 102991900,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the CHF-per-USD rate that the same budget document applies to that year\u2019s expenditure (the United Nations share in CHF and in USD). Original CHF amounts and rate citations remain in the details. These are USD equivalents, not PPB-reported USD expenditure."
   },
@@ -108,17 +108,17 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 13183807110.85,
+      "amount": 13189961510.85,
       "basis": "usd_equivalent_with_chf_budget_rate_conversion",
       "values": {
-        "regular_budget": 3354986600,
+        "regular_budget": 3361141000,
         "other_assessed": 390279600,
         "extrabudgetary": 9438540910.85
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 3354986600,
+          "regular_budget": 3361141000,
           "other_assessed": 390279600,
           "extrabudgetary": 9438540910.85
         }
@@ -1075,6 +1075,70 @@
               "label": "regular budget \u2014 supporting row for calculated total",
               "operand": {
                 "amount": 302705600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "3. Political affairs",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 761369700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 63414600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=12",
+              "pdfPage": 12,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "21. Economic and social development in Latin America and the Caribbean",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 56916300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "30. Internal oversight",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 24303700,
                 "currency": "USD"
               }
             }
@@ -2427,10 +2491,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 13183807110.85,
+      "fundingBreakdownTotal": 13189961510.85,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 3354986600,
+          "childAmount": 3361141000,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -2454,7 +2518,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 13183807110.85,
+          "childAmount": 13189961510.85,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -2498,15 +2562,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 13) prints $3,361,198,500, $6,211,900 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 13) prints $3,361,198,500, $57,500 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
-        "expenditure": 13183807110.85
+        "expenditure": 13189961510.85
       },
       "controlDifference": {
         "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
         "pdfPage": 13,
         "printedAmount": 3361198500,
-        "difference": 6211900
+        "difference": 57500
       },
       "chf": {
         "amount": 102991900,
@@ -2545,7 +2609,7 @@
           }
         }
       },
-      "publishedUsdAmount": 13066209600
+      "publishedUsdAmount": 13072364000
     },
     {
       "id": "part-XII",
@@ -5852,17 +5916,17 @@
       "kind": "part",
       "code": "IX",
       "label": "Internal oversight",
-      "amount": 70448500,
+      "amount": 70667700,
       "basis": "derived",
       "values": {
-        "regular_budget": 24084500,
+        "regular_budget": 24303700,
         "other_assessed": 32779500,
         "extrabudgetary": 13584500
       },
       "completeness": "complete",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 24084500,
+          "regular_budget": 24303700,
           "other_assessed": 32779500,
           "extrabudgetary": 13584500
         }
@@ -5886,6 +5950,22 @@
                 "amount": 24084500,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "30. Internal oversight",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 24303700,
+                "currency": "USD"
+              }
             }
           ],
           "other_assessed": [
@@ -5928,12 +6008,12 @@
           ]
         }
       },
-      "allSourcesAmount": 70448500,
-      "fundingBreakdownTotal": 70448500,
+      "allSourcesAmount": 70667700,
+      "fundingBreakdownTotal": 70667700,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 24084500,
+          "childAmount": 24303700,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -5951,13 +6031,13 @@
           "completeness": "complete"
         },
         "total_all_sources": {
-          "childAmount": 70448500,
+          "childAmount": 70667700,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
         },
         "selected_funding_sources": {
-          "childAmount": 70448500,
+          "childAmount": 70667700,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -5999,18 +6079,6 @@
           "rowLabel": "Subtotal, 3",
           "columnHeader": "2024 expenditure",
           "tableTitle": "(3) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/80/6 (Sect. 30)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=pdf#page=19",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 30)|word/document.xml|t0014|r0012|c0001",
-          "pdfPage": 19,
-          "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2024 expenditurea",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
         }
       },
       "source": {
@@ -6027,7 +6095,7 @@
       },
       "note": "This parent is the exact sum of the source-bound immediate children currently displayed.",
       "metricAmounts": {
-        "expenditure": 70448500
+        "expenditure": 70667700
       }
     },
     {
@@ -6037,17 +6105,17 @@
       "kind": "section",
       "code": "30",
       "label": "Internal oversight",
-      "amount": 70448500,
-      "basis": "derived",
+      "amount": 70667700,
+      "basis": "printed",
       "values": {
-        "regular_budget": 24084500,
+        "regular_budget": 24303700,
         "other_assessed": 32779500,
         "extrabudgetary": 13584500
       },
       "completeness": "incomplete",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 24084500,
+          "regular_budget": 24303700,
           "other_assessed": 32779500,
           "extrabudgetary": 13584500
         }
@@ -6056,21 +6124,20 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/80/6 (Sect. 30)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=pdf#page=19",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 30)|word/document.xml|t0014|r0012|c0001",
-              "pdfPage": 19,
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
               "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditurea",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "30. Internal oversight",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 24084500,
+                "amount": 24303700,
                 "currency": "USD"
-              },
-              "label": "regular budget"
+              }
             }
           ],
           "other_assessed": [
@@ -6113,12 +6180,12 @@
           ]
         }
       },
-      "allSourcesAmount": 70448500,
-      "fundingBreakdownTotal": 70448500,
+      "allSourcesAmount": 70667700,
+      "fundingBreakdownTotal": 70667700,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 24084600,
+          "childAmount": 24303800,
           "difference": -100,
           "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
@@ -6136,13 +6203,13 @@
           "completeness": "incomplete"
         },
         "total_all_sources": {
-          "childAmount": 70448700,
+          "childAmount": 70667900,
           "difference": -200,
           "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
         },
         "selected_funding_sources": {
-          "childAmount": 70448700,
+          "childAmount": 70667900,
           "difference": -200,
           "outcome": "rounding_difference",
           "completeness": "incomplete"
@@ -6150,16 +6217,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/80/6 (Sect. 30)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=pdf#page=19",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 30)|word/document.xml|t0014|r0012|c0001",
-          "pdfPage": 19,
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
           "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2024 expenditurea",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "30. Internal oversight",
+          "columnHeader": "2024 expenditure",
+          "tableTitle": "Table 2"
         },
         "other_assessed": {
           "symbol": "A/80/6 (Sect. 30)",
@@ -6184,18 +6250,6 @@
           "rowLabel": "Subtotal, 3",
           "columnHeader": "2024 expenditure",
           "tableTitle": "(3) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/80/6 (Sect. 30)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=pdf#page=19",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 30)|word/document.xml|t0014|r0012|c0001",
-          "pdfPage": 19,
-          "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2024 expenditurea",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
         }
       },
       "source": {
@@ -6219,16 +6273,87 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 13) prints $24,303,700, $219,200 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
       "metricAmounts": {
-        "expenditure": 70448500
-      },
-      "controlDifference": {
-        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
-        "pdfPage": 13,
-        "printedAmount": 24303700,
-        "difference": 219200
+        "expenditure": 70667700
       }
+    },
+    {
+      "id": "section-30~not-itemized-in-the-section-document",
+      "parentId": "section-30",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 219200,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 219200
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 219200
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 219200
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "30. Internal oversight",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 24303700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 30)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=pdf#page=19",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 30)|word/document.xml|t0014|r0012|c0001",
+              "pdfPage": 19,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditurea",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "operand": {
+                "amount": -24084500,
+                "currency": "USD"
+              },
+              "label": "Less the amounts itemized in the section document"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "30. Internal oversight",
+          "columnHeader": "2024 expenditure",
+          "tableTitle": "Table 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 219200
     },
     {
       "id": "section-30~section-wide-allocations",
@@ -19105,17 +19230,17 @@
       "kind": "part",
       "code": "II",
       "label": "Political affairs",
-      "amount": 1115671100,
+      "amount": 1117329200,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 834582700,
+        "regular_budget": 836240800,
         "other_assessed": 110481900,
         "extrabudgetary": 170606500
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 834582700,
+          "regular_budget": 836240800,
           "other_assessed": 110481900,
           "extrabudgetary": 170606500
         }
@@ -19309,6 +19434,22 @@
                 "amount": 4436200,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "3. Political affairs",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 761369700,
+                "currency": "USD"
+              }
             }
           ],
           "other_assessed": [
@@ -19470,10 +19611,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 1115671100,
+      "fundingBreakdownTotal": 1117329200,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 834582700,
+          "childAmount": 836240800,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -19497,7 +19638,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 1115671100,
+          "childAmount": 1117329200,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -19543,7 +19684,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 1115671100
+        "expenditure": 1117329200
       }
     },
     {
@@ -19553,17 +19694,17 @@
       "kind": "section",
       "code": "3",
       "label": "Political affairs",
-      "amount": 850717500,
-      "basis": "derived",
+      "amount": 852375600,
+      "basis": "printed",
       "values": {
-        "regular_budget": 759711600,
+        "regular_budget": 761369700,
         "other_assessed": 10233100,
         "extrabudgetary": 80772800
       },
       "completeness": "incomplete",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 759711600,
+          "regular_budget": 761369700,
           "other_assessed": 10233100,
           "extrabudgetary": 80772800
         }
@@ -19572,104 +19713,18 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/80/6 (Sect. 3)/Add.1",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=39",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)_ADD.1|word/document.xml|t0011|r0061|c0002",
-              "pdfPage": 39,
-              "pageStatus": "located",
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
               "pdfPageScope": "row",
+              "pageStatus": "located",
               "pageLocatedBy": "reviewed_final_pdf_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 \u203a Expenditure \u203a (2)",
-              "tableTitle": "Table 9 \u2013 Overview of financial resources by mission",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 682454900,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0042|r0014|c0001",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditurea",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 51649600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=71",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0069|r0012|c0001",
-              "pdfPage": 71,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
+              "rowLabel": "3. Political affairs",
               "columnHeader": "2024 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 10945500,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=80",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0076|r0011|c0001",
-              "pdfPage": 80,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 3399600,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=91",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0091|r0008|c0001",
-              "pdfPage": 91,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 1286500,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 3)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=102",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0107|r0010|c0001",
-              "pdfPage": 102,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 9975500,
+                "amount": 761369700,
                 "currency": "USD"
               }
             }
@@ -19765,12 +19820,12 @@
           ]
         }
       },
-      "allSourcesAmount": 850717500,
-      "fundingBreakdownTotal": 850717500,
+      "allSourcesAmount": 852375600,
+      "fundingBreakdownTotal": 852375600,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 759711600,
+          "childAmount": 761369700,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -19788,13 +19843,13 @@
           "completeness": "incomplete"
         },
         "total_all_sources": {
-          "childAmount": 12202800,
+          "childAmount": 13860900,
           "difference": 838514700,
           "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
         },
         "selected_funding_sources": {
-          "childAmount": 850717500,
+          "childAmount": 852375600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -19802,16 +19857,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/80/6 (Sect. 3)/Add.1",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=39",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 3)_ADD.1|word/document.xml|t0011|r0061|c0002",
-          "pdfPage": 39,
-          "pageStatus": "located",
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+          "pdfPage": 11,
           "pdfPageScope": "row",
+          "pageStatus": "located",
           "pageLocatedBy": "reviewed_final_pdf_row",
-          "rowLabel": "Total",
-          "columnHeader": "2024 \u203a Expenditure \u203a (2)",
-          "tableTitle": "Table 9 \u2013 Overview of financial resources by mission"
+          "rowLabel": "3. Political affairs",
+          "columnHeader": "2024 expenditure",
+          "tableTitle": "Table 2"
         },
         "other_assessed": {
           "symbol": "A/80/6 (Sect. 3)",
@@ -19836,18 +19890,6 @@
           "rowLabel": "Subtotal, 2",
           "columnHeader": "2024 expenditure",
           "tableTitle": "(2) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/80/6 (Sect. 3)/Add.1",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=39",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 3)_ADD.1|word/document.xml|t0011|r0061|c0002",
-          "pdfPage": 39,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "reviewed_final_pdf_row",
-          "rowLabel": "Total",
-          "columnHeader": "2024 \u203a Expenditure \u203a (2)",
-          "tableTitle": "Table 9 \u2013 Overview of financial resources by mission"
         }
       },
       "source": {
@@ -19864,16 +19906,172 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The main-fascicle entities are separately evidenced; special political missions remain a parallel programme.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 11) prints $761,369,700, $1,658,100 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
       "metricAmounts": {
-        "expenditure": 850717500
-      },
-      "controlDifference": {
-        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
-        "pdfPage": 11,
-        "printedAmount": 761369700,
-        "difference": 1658100
+        "expenditure": 852375600
       }
+    },
+    {
+      "id": "section-3~not-itemized-in-the-section-document",
+      "parentId": "section-3",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 1658100,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 1658100
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 1658100
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 1658100
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "3. Political affairs",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 761369700,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 3)/Add.1",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=39",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)_ADD.1|word/document.xml|t0011|r0061|c0002",
+              "pdfPage": 39,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 \u203a Expenditure \u203a (2)",
+              "tableTitle": "Table 9 \u2013 Overview of financial resources by mission",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -682454900,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 3)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=45",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0042|r0014|c0001",
+              "pdfPage": 45,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditurea",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -51649600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 3)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=71",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0069|r0012|c0001",
+              "pdfPage": 71,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -10945500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 3)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=80",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0076|r0011|c0001",
+              "pdfPage": 80,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -3399600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 3)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=91",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0091|r0008|c0001",
+              "pdfPage": 91,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -1286500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 3)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29&l=en&t=pdf#page=102",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 3)|word/document.xml|t0107|r0010|c0001",
+              "pdfPage": 102,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -9975500,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+          "pdfPage": 11,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "3. Political affairs",
+          "columnHeader": "2024 expenditure",
+          "tableTitle": "Table 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 1658100
     },
     {
       "id": "section-3~united-nations-office-to-the-african-union",
@@ -32125,17 +32323,17 @@
       "kind": "part",
       "code": "III",
       "label": "International justice and law",
-      "amount": 118773400,
+      "amount": 122996300,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 91223700,
+        "regular_budget": 95446600,
         "other_assessed": 4446200,
         "extrabudgetary": 23103500
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 91223700,
+          "regular_budget": 95446600,
           "other_assessed": 4446200,
           "extrabudgetary": 23103500
         }
@@ -32210,6 +32408,22 @@
                 "amount": 15129800,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 63414600,
+                "currency": "USD"
+              }
             }
           ],
           "other_assessed": [
@@ -32286,10 +32500,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 118773400,
+      "fundingBreakdownTotal": 122996300,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 91223700,
+          "childAmount": 95446600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -32313,7 +32527,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 118773400,
+          "childAmount": 122996300,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -32359,7 +32573,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 118773400
+        "expenditure": 122996300
       }
     },
     {
@@ -32369,17 +32583,17 @@
       "kind": "section",
       "code": "8",
       "label": "Legal affairs",
-      "amount": 86741400,
-      "basis": "derived",
+      "amount": 90964300,
+      "basis": "printed",
       "values": {
-        "regular_budget": 59191700,
+        "regular_budget": 63414600,
         "other_assessed": 4446200,
         "extrabudgetary": 23103500
       },
       "completeness": "incomplete",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 59191700,
+          "regular_budget": 63414600,
           "other_assessed": 4446200,
           "extrabudgetary": 23103500
         }
@@ -32388,53 +32602,18 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/80/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=37",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0040|r0017|c0001",
-              "pdfPage": 37,
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
               "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
               "columnHeader": "2024 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 30842400,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=63",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0065|r0012|c0001",
-              "pdfPage": 63,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 13219500,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "A/80/6 (Sect. 8)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=74",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0077|r0013|c0001",
-              "pdfPage": 74,
-              "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditure",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
-              "label": "regular budget \u2014 supporting row for calculated total",
-              "operand": {
-                "amount": 15129800,
+                "amount": 63414600,
                 "currency": "USD"
               }
             }
@@ -32513,12 +32692,12 @@
           ]
         }
       },
-      "allSourcesAmount": 86741400,
-      "fundingBreakdownTotal": 86741400,
+      "allSourcesAmount": 90964300,
+      "fundingBreakdownTotal": 90964300,
       "fundingDifference": 0,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 59191700,
+          "childAmount": 63414600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -32536,13 +32715,13 @@
           "completeness": "incomplete"
         },
         "total_all_sources": {
-          "childAmount": 48398900,
+          "childAmount": 52621800,
           "difference": 38342500,
           "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
         },
         "selected_funding_sources": {
-          "childAmount": 86741400,
+          "childAmount": 90964300,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -32550,16 +32729,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/80/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=37",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0040|r0017|c0001",
-          "pdfPage": 37,
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+          "pdfPage": 11,
+          "pdfPageScope": "row",
           "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
           "columnHeader": "2024 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
+          "tableTitle": "Table 2"
         },
         "other_assessed": {
           "symbol": "A/80/6 (Sect. 8)",
@@ -32584,18 +32762,6 @@
           "rowLabel": "Subtotal, 3",
           "columnHeader": "2024 expenditure",
           "tableTitle": "(3) Extrabudgetary"
-        },
-        "total_all_sources": {
-          "symbol": "A/80/6 (Sect. 8)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=37",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0040|r0017|c0001",
-          "pdfPage": 37,
-          "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2024 expenditure",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
         }
       },
       "source": {
@@ -32612,16 +32778,121 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 11) prints $63,414,600, $4,222,900 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
       "metricAmounts": {
-        "expenditure": 86741400
-      },
-      "controlDifference": {
-        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
-        "pdfPage": 11,
-        "printedAmount": 63414600,
-        "difference": 4222900
+        "expenditure": 90964300
       }
+    },
+    {
+      "id": "section-8~not-itemized-in-the-section-document",
+      "parentId": "section-8",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 4222900,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 4222900
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 4222900
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 4222900
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+              "pdfPage": 11,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 63414600,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=37",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0040|r0017|c0001",
+              "pdfPage": 37,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -30842400,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=63",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0065|r0012|c0001",
+              "pdfPage": 63,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -13219500,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 8)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%208%29&l=en&t=pdf#page=74",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0077|r0013|c0001",
+              "pdfPage": 74,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "label": "Less the amounts itemized in the section document",
+              "operand": {
+                "amount": -15129800,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=11",
+          "pdfPage": 11,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
+          "columnHeader": "2024 expenditure",
+          "tableTitle": "Table 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 4222900
     },
     {
       "id": "section-8~office-of-legal-affairs",
@@ -48540,16 +48811,16 @@
       "kind": "part",
       "code": "V",
       "label": "Regional cooperation for development",
-      "amount": 429509300,
+      "amount": 429563500,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 326960600,
+        "regular_budget": 327014800,
         "extrabudgetary": 102548700
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 326960600,
+          "regular_budget": 327014800,
           "extrabudgetary": 102548700
         }
       },
@@ -48674,6 +48945,22 @@
                 "amount": 42303100,
                 "currency": "USD"
               }
+            },
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=12",
+              "pdfPage": 12,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "21. Economic and social development in Latin America and the Caribbean",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 56916300,
+                "currency": "USD"
+              }
             }
           ],
           "extrabudgetary": [
@@ -48765,10 +49052,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 429509300,
+      "fundingBreakdownTotal": 429563500,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 326960600,
+          "childAmount": 327014800,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -48792,7 +49079,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 429509300,
+          "childAmount": 429563500,
           "difference": 0,
           "outcome": "exact",
           "completeness": "incomplete"
@@ -48826,7 +49113,7 @@
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 429509300
+        "expenditure": 429563500
       }
     },
     {
@@ -55735,16 +56022,16 @@
       "kind": "section",
       "code": "21",
       "label": "Economic and social development in Latin America and the Caribbean",
-      "amount": 70139600,
-      "basis": "derived_available_funding_sum",
+      "amount": 70193800,
+      "basis": "printed",
       "values": {
-        "regular_budget": 56862100,
+        "regular_budget": 56916300,
         "extrabudgetary": 13277500
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 56862100,
+          "regular_budget": 56916300,
           "extrabudgetary": 13277500
         }
       },
@@ -55752,21 +56039,20 @@
         "expenditure": {
           "regular_budget": [
             {
-              "symbol": "A/80/6 (Sect. 21)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2021%29&l=en&t=pdf#page=74",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 21)|word/document.xml|t0086|r0015|c0001",
-              "pdfPage": 74,
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=12",
+              "pdfPage": 12,
+              "pdfPageScope": "row",
               "pageStatus": "located",
-              "pdfPageScope": "table",
-              "pageLocatedBy": "verified_financial_table_row",
-              "rowLabel": "Total",
-              "columnHeader": "2024 expenditurea",
-              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "21. Economic and social development in Latin America and the Caribbean",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
               "operand": {
-                "amount": 56862100,
+                "amount": 56916300,
                 "currency": "USD"
-              },
-              "label": "regular budget"
+              }
             }
           ],
           "extrabudgetary": [
@@ -55790,10 +56076,10 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 70139600,
+      "fundingBreakdownTotal": 70193800,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 56862200,
+          "childAmount": 56916400,
           "difference": -100,
           "outcome": "printed_source_discrepancy",
           "completeness": "incomplete"
@@ -55817,7 +56103,7 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 70139700,
+          "childAmount": 70193900,
           "difference": -100,
           "outcome": "rounding_difference",
           "completeness": "incomplete"
@@ -55825,16 +56111,15 @@
       },
       "sources": {
         "regular_budget": {
-          "symbol": "A/80/6 (Sect. 21)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2021%29&l=en&t=pdf#page=74",
-          "sourceCellId": "ppb2026:A_80_6 (SECT. 21)|word/document.xml|t0086|r0015|c0001",
-          "pdfPage": 74,
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=12",
+          "pdfPage": 12,
+          "pdfPageScope": "row",
           "pageStatus": "located",
-          "pdfPageScope": "table",
-          "pageLocatedBy": "verified_financial_table_row",
-          "rowLabel": "Total",
-          "columnHeader": "2024 expenditurea",
-          "tableTitle": "Overall: evolution of financial resources by object of expenditure"
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "21. Economic and social development in Latin America and the Caribbean",
+          "columnHeader": "2024 expenditure",
+          "tableTitle": "Table 2"
         },
         "extrabudgetary": {
           "symbol": "A/80/6 (Sect. 21)",
@@ -55858,16 +56143,87 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2021%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/80/6 (Introduction), Table 2, column \"2024 expenditure\", p. 12) prints $56,916,300, $54,200 more than the amount shown here, which comes from the section fascicles.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "expenditure": 70139600
-      },
-      "controlDifference": {
-        "control": "A/80/6 (Introduction), Table 2, column \"2024 expenditure\"",
-        "pdfPage": 12,
-        "printedAmount": 56916300,
-        "difference": 54200
+        "expenditure": 70193800
       }
+    },
+    {
+      "id": "section-21~not-itemized-in-the-section-document",
+      "parentId": "section-21",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 54200,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 54200
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 54200
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 54200
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/80/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=12",
+              "pdfPage": 12,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "21. Economic and social development in Latin America and the Caribbean",
+              "columnHeader": "2024 expenditure",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 56916300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "A/80/6 (Sect. 21)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2021%29&l=en&t=pdf#page=74",
+              "sourceCellId": "ppb2026:A_80_6 (SECT. 21)|word/document.xml|t0086|r0015|c0001",
+              "pdfPage": 74,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2024 expenditurea",
+              "tableTitle": "Overall: evolution of financial resources by object of expenditure",
+              "operand": {
+                "amount": -56862100,
+                "currency": "USD"
+              },
+              "label": "Less the amounts itemized in the section document"
+            }
+          ]
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/80/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Introduction%29&l=en&t=pdf#page=12",
+          "pdfPage": 12,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "21. Economic and social development in Latin America and the Caribbean",
+          "columnHeader": "2024 expenditure",
+          "tableTitle": "Table 2"
+        }
+      },
+      "unitType": "unassigned",
+      "role": "source_node",
+      "fundingBreakdownTotal": 54200
     },
     {
       "id": "section-21~section-wide-allocations",

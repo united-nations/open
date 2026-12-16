@@ -259,31 +259,44 @@ class ReleaseVerdictTest(unittest.TestCase):
 
 
 class IntroductionControlTest(unittest.TestCase):
-    """Expenditure sections that differ from the Introduction are disclosed; a new difference raises."""
+    """Owner decision B2 (c): the Introduction total with a signed not-itemized child.
 
-    def payload(self):
+    Other reviewed expenditure differences keep their controlDifference record.
+    """
+
+    def test_section_shows_the_introduction_total(self):
+        import json
+        controls = json.loads((ROOT / "data/ppb-introduction-expenditure-controls.json").read_text())["years"]
+        import budget_source_exceptions as exceptions
+        for year, sections in exceptions.INTRODUCTION_ITEMIZED.items():
+            data = json.loads((ROOT / f"public/data/budget-ppb-expenditure-{year}.json").read_text())
+            nodes = {n["id"]: n for n in data["nodes"]}
+            for code in sections:
+                with self.subTest(year=year, section=code):
+                    section = nodes[f"section-{code}"]
+                    child = nodes[f"section-{code}~not-itemized-in-the-section-document"]
+                    printed = controls[str(year)]["sections"][code]
+                    self.assertEqual(section["values"]["regular_budget"], printed)
+                    self.assertEqual(child["amount"], controls[str(year)]["reviewedDifferences"][code])
+                    self.assertNotIn("controlDifference", section)
+                    operands = [s["operand"]["amount"] for s in child["metricSources"]["expenditure"]["regular_budget"]]
+                    self.assertEqual(sum(operands), child["amount"])
+                    # Printed thousands may not add up exactly (rounding tolerance).
+                    units = sum(n["values"].get("regular_budget", 0) for n in data["nodes"]
+                                if n["parentId"] == section["id"])
+                    self.assertLessEqual(abs(units - printed), exceptions.ROUNDING_TOLERANCE)
+
+    def test_other_differences_keep_their_record(self):
         import json
         data = json.loads((ROOT / "public/data/budget-ppb-expenditure-2024.json").read_text())
-        for node in data["nodes"]:
-            node.pop("controlDifference", None)
-            node.pop("note", None)
-        return data
-
-    def test_reviewed_differences_are_disclosed(self):
-        import budget_source_exceptions as exceptions
-        data = self.payload()
-        exceptions.disclose_introduction_expenditure_differences(data)
-        section = next(n for n in data["nodes"] if n["id"] == "section-30")
-        self.assertEqual(section["controlDifference"]["difference"], 219200)
-        self.assertEqual(
-            section["controlDifference"]["printedAmount"] - section["controlDifference"]["difference"],
-            section["values"]["regular_budget"],
-        )
+        section = next(n for n in data["nodes"] if n["id"] == "section-5")
+        self.assertEqual(section["controlDifference"]["difference"], 28200)
         self.assertIn("A/80/6 (Introduction)", section["note"])
 
     def test_new_difference_raises(self):
+        import json
         import budget_source_exceptions as exceptions
-        data = self.payload()
+        data = json.loads((ROOT / "public/data/budget-ppb-expenditure-2025.json").read_text())
         section = next(n for n in data["nodes"] if n["id"] == "section-1")
         section["values"]["regular_budget"] += 5000
         with self.assertRaises(ValueError):

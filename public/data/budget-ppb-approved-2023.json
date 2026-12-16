@@ -8,22 +8,22 @@
     "year": 2023,
     "fiscalYear": "2023",
     "currency": "USD",
-    "total": 3393340300,
+    "total": 3396308300,
     "metrics": {
       "approved": {
         "label": "Approved",
         "yearOffset": -1,
         "description": "Approved or appropriated regular-budget resources.",
         "dataYear": 2023,
-        "total": 3393340300,
+        "total": 3396308300,
         "sourceEdition": 2024,
         "sourceDocument": "A/78/6"
       }
     },
     "metricCoverage": {
-      "budgetUnits": 78,
+      "budgetUnits": 79,
       "byMetric": {
-        "approved": 78
+        "approved": 79
       }
     },
     "fundingSources": [
@@ -137,15 +137,15 @@
       "kind": "whole",
       "code": null,
       "label": "Programme budget",
-      "amount": 3393340300,
+      "amount": 3396308300,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 3393340300
+        "regular_budget": 3396308300
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 3393340300
+          "regular_budget": 3396308300
         }
       },
       "metricSources": {
@@ -1255,23 +1255,33 @@
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2023 appropriation",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 63806700,
+                "currency": "USD"
+              }
             }
           ]
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, p. 13) prints $3,396,308,300, $2,968,000 more than the amount shown: the Section 8 subventions (see Section 8).",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "approved": 3393340300
-      },
-      "controlDifference": {
-        "control": "A/78/6 (Introduction), Table 2",
-        "pdfPage": 13,
-        "printedAmount": 3396308300,
-        "difference": 2968000
+        "approved": 3396308300
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 3393340300,
+          "childAmount": 3396308300,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -12443,15 +12453,15 @@
       "kind": "part",
       "code": "III",
       "label": "International justice and law",
-      "amount": 89949600,
+      "amount": 92917600,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 89949600
+        "regular_budget": 92917600
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 89949600
+          "regular_budget": 92917600
         }
       },
       "metricSources": {
@@ -12524,17 +12534,33 @@
                 "currency": "USD"
               },
               "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2023 appropriation",
+              "tableTitle": "Table 2",
+              "label": "Regular budget \u2014 supporting row for calculated total",
+              "operand": {
+                "amount": 63806700,
+                "currency": "USD"
+              }
             }
           ]
         }
       },
       "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
       "metricAmounts": {
-        "approved": 89949600
+        "approved": 92917600
       },
       "breakdowns": {
         "regular_budget": {
-          "childAmount": 89949600,
+          "childAmount": 92917600,
           "difference": 0,
           "outcome": "exact",
           "completeness": "complete"
@@ -12548,20 +12574,107 @@
       "kind": "section",
       "code": "8",
       "label": "Legal affairs",
-      "amount": 60838700,
-      "basis": "derived",
+      "amount": 63806700,
+      "basis": "printed",
       "values": {
-        "regular_budget": 60838700
+        "regular_budget": 63806700
       },
       "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 60838700
+          "regular_budget": 63806700
         }
       },
       "metricSources": {
         "approved": {
           "regular_budget": [
+            {
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2023 appropriation",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 63806700,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "entityStatus": "multiple_entities",
+      "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
+      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "metricAmounts": {
+        "approved": 63806700
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/78/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
+          "columnHeader": "2023 appropriation",
+          "tableTitle": "Table 2"
+        }
+      },
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 63806700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
+        }
+      }
+    },
+    {
+      "id": "section-8~not-itemized-in-the-section-document",
+      "parentId": "section-8",
+      "tier": "budget_unit",
+      "kind": "allocation",
+      "code": null,
+      "label": "Not itemized in the section document",
+      "amount": 2968000,
+      "basis": "derived",
+      "values": {
+        "regular_budget": 2968000
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "approved": {
+          "regular_budget": 2968000
+        }
+      },
+      "metricAmounts": {
+        "approved": 2968000
+      },
+      "metricSources": {
+        "approved": {
+          "regular_budget": [
+            {
+              "symbol": "A/78/6 (Introduction)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+              "pdfPage": 13,
+              "pdfPageScope": "row",
+              "pageStatus": "located",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "8. Legal affairs",
+              "columnHeader": "2023 appropriation",
+              "tableTitle": "Table 2",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 63806700,
+                "currency": "USD"
+              }
+            },
             {
               "symbol": "A/78/6 (Sect. 8)",
               "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%208%29&l=en&t=pdf#page=40",
@@ -12574,10 +12687,10 @@
               "columnHeader": "2023 appropriation",
               "tableTitle": "Overall: evolution of financial resources by object of expenditure",
               "operand": {
-                "amount": 31200400,
+                "amount": -31200400,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "Less the amounts itemized in the section document"
             },
             {
               "symbol": "A/78/6 (Sect. 8)",
@@ -12591,10 +12704,10 @@
               "columnHeader": "2023 appropriation",
               "tableTitle": "Overall: evolution of financial resources by object of expenditure",
               "operand": {
-                "amount": 12590300,
+                "amount": -12590300,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "Less the amounts itemized in the section document"
             },
             {
               "symbol": "A/78/6 (Sect. 8)",
@@ -12608,34 +12721,29 @@
               "columnHeader": "2023 appropriation",
               "tableTitle": "Overall: evolution of financial resources by object of expenditure",
               "operand": {
-                "amount": 17048000,
+                "amount": -17048000,
                 "currency": "USD"
               },
-              "label": "regular budget \u2014 supporting row for calculated total"
+              "label": "Less the amounts itemized in the section document"
             }
           ]
         }
       },
-      "entityStatus": "multiple_entities",
-      "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, p. 13) prints $63,806,700 for this section, $2,968,000 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts and tribunals in this section.",
-      "metricAmounts": {
-        "approved": 60838700
-      },
-      "controlDifference": {
-        "control": "A/78/6 (Introduction), Table 2",
-        "pdfPage": 13,
-        "printedAmount": 63806700,
-        "difference": 2968000
-      },
-      "breakdowns": {
+      "sources": {
         "regular_budget": {
-          "childAmount": 60838700,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "symbol": "A/78/6 (Introduction)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Introduction%29&l=en&t=pdf#page=13",
+          "pdfPage": 13,
+          "pdfPageScope": "row",
+          "pageStatus": "located",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "8. Legal affairs",
+          "columnHeader": "2023 appropriation",
+          "tableTitle": "Table 2"
         }
-      }
+      },
+      "unitType": "unassigned",
+      "role": "source_node"
     },
     {
       "id": "section-8~independent-investigative-mechanism-for-myanmar",
