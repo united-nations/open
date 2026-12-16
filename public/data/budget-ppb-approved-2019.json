@@ -1619,6 +1619,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 323781000,
       "basis": "derived",
       "values": {
@@ -1724,6 +1725,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 305353000,
       "basis": "derived",
       "values": {
@@ -1770,6 +1772,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 14607400,
       "basis": "derived",
       "values": {
@@ -1816,6 +1819,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 3466600,
       "basis": "derived",
       "values": {
@@ -1862,6 +1866,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 354000,
       "basis": "derived",
       "values": {
@@ -3853,6 +3858,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 46041200,
       "basis": "derived",
       "values": {
@@ -3958,6 +3964,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 41481800,
       "basis": "derived",
       "values": {
@@ -4004,6 +4011,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 2787400,
       "basis": "derived",
       "values": {
@@ -4050,6 +4058,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 1658300,
       "basis": "derived",
       "values": {
@@ -4096,6 +4105,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 113700,
       "basis": "derived",
       "values": {
@@ -4198,6 +4208,7 @@
       "kind": "programme",
       "code": "II",
       "label": "Special political missions",
+      "order": 0,
       "amount": 2963600,
       "basis": "derived",
       "values": {
@@ -4405,6 +4416,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 12959300,
       "basis": "derived",
       "values": {
@@ -4510,6 +4522,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 10372800,
       "basis": "derived",
       "values": {
@@ -4556,6 +4569,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 1918900,
       "basis": "derived",
       "values": {
@@ -4602,6 +4616,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 655800,
       "basis": "derived",
       "values": {
@@ -4648,6 +4663,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 11800,
       "basis": "derived",
       "values": {
@@ -4955,6 +4971,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 5376300,
       "basis": "derived",
       "values": {
@@ -5043,6 +5060,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 4371300,
       "basis": "derived",
       "values": {
@@ -5089,6 +5107,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 660100,
       "basis": "derived",
       "values": {
@@ -5135,6 +5154,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 344900,
       "basis": "derived",
       "values": {
@@ -5481,6 +5501,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 83152700,
       "basis": "derived",
       "values": {
@@ -5586,6 +5607,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 40699400,
       "basis": "derived",
       "values": {
@@ -5632,6 +5654,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 32824500,
       "basis": "derived",
       "values": {
@@ -5678,6 +5701,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 9151700,
       "basis": "derived",
       "values": {
@@ -5724,6 +5748,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 477100,
       "basis": "derived",
       "values": {
@@ -5931,6 +5956,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 58449500,
       "basis": "derived",
       "values": {
@@ -6036,6 +6062,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 32770800,
       "basis": "derived",
       "values": {
@@ -6082,6 +6109,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 20826000,
       "basis": "derived",
       "values": {
@@ -6128,6 +6156,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 4031600,
       "basis": "derived",
       "values": {
@@ -6174,6 +6203,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 821100,
       "basis": "derived",
       "values": {
@@ -6381,6 +6411,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 53274400,
       "basis": "derived",
       "values": {
@@ -6486,6 +6517,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 27823600,
       "basis": "derived",
       "values": {
@@ -6532,6 +6564,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 21382500,
       "basis": "derived",
       "values": {
@@ -6578,6 +6611,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 3525800,
       "basis": "derived",
       "values": {
@@ -6624,6 +6658,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 542500,
       "basis": "derived",
       "values": {
@@ -6831,6 +6866,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 37115800,
       "basis": "derived",
       "values": {
@@ -6936,6 +6972,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 19610400,
       "basis": "derived",
       "values": {
@@ -6982,6 +7019,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 14717700,
       "basis": "derived",
       "values": {
@@ -7028,6 +7066,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 2692500,
       "basis": "derived",
       "values": {
@@ -7074,6 +7113,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 95200,
       "basis": "derived",
       "values": {
@@ -7264,6 +7304,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 31973300,
       "basis": "derived",
       "values": {
@@ -7352,6 +7393,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 24798500,
       "basis": "derived",
       "values": {
@@ -7398,6 +7440,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 4248800,
       "basis": "derived",
       "values": {
@@ -7444,6 +7487,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 2926000,
       "basis": "derived",
       "values": {
@@ -7717,6 +7761,7 @@
       "kind": "component",
       "code": "B",
       "label": "Regional and subregional advisory services",
+      "order": 1,
       "amount": 19114600,
       "basis": "derived",
       "values": {
@@ -7763,6 +7808,7 @@
       "kind": "component",
       "code": "A",
       "label": "Sectoral advisory services",
+      "order": 0,
       "amount": 13773200,
       "basis": "derived",
       "values": {
@@ -8299,6 +8345,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 82013000,
       "basis": "derived",
       "values": {
@@ -8404,6 +8451,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 70641200,
       "basis": "derived",
       "values": {
@@ -8450,6 +8498,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 4981500,
       "basis": "derived",
       "values": {
@@ -8496,6 +8545,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 4736100,
       "basis": "derived",
       "values": {
@@ -8542,6 +8592,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 1654200,
       "basis": "derived",
       "values": {
@@ -8749,6 +8800,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 68273400,
       "basis": "derived",
       "values": {
@@ -8854,6 +8906,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 50335400,
       "basis": "derived",
       "values": {
@@ -8900,6 +8953,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 12433500,
       "basis": "derived",
       "values": {
@@ -8946,6 +9000,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 5305300,
       "basis": "derived",
       "values": {
@@ -8992,6 +9047,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 199200,
       "basis": "derived",
       "values": {
@@ -9199,6 +9255,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 20435700,
       "basis": "derived",
       "values": {
@@ -9304,6 +9361,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 18302900,
       "basis": "derived",
       "values": {
@@ -9350,6 +9408,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 804500,
       "basis": "derived",
       "values": {
@@ -9396,6 +9455,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 808000,
       "basis": "derived",
       "values": {
@@ -9442,6 +9502,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 520300,
       "basis": "derived",
       "values": {
@@ -9649,6 +9710,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 20482300,
       "basis": "derived",
       "values": {
@@ -9754,6 +9816,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 15674500,
       "basis": "derived",
       "values": {
@@ -9800,6 +9863,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 3776300,
       "basis": "derived",
       "values": {
@@ -9846,6 +9910,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 985800,
       "basis": "derived",
       "values": {
@@ -9892,6 +9957,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 45700,
       "basis": "derived",
       "values": {
@@ -10099,6 +10165,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 11162600,
       "basis": "derived",
       "values": {
@@ -10204,6 +10271,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 7945200,
       "basis": "derived",
       "values": {
@@ -10250,6 +10318,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 2189100,
       "basis": "derived",
       "values": {
@@ -10296,6 +10365,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 988100,
       "basis": "derived",
       "values": {
@@ -10342,6 +10412,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 40200,
       "basis": "derived",
       "values": {
@@ -10549,6 +10620,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 8365300,
       "basis": "derived",
       "values": {
@@ -10654,6 +10726,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 6738200,
       "basis": "derived",
       "values": {
@@ -10700,6 +10773,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 876200,
       "basis": "derived",
       "values": {
@@ -10746,6 +10820,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 649600,
       "basis": "derived",
       "values": {
@@ -10792,6 +10867,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 101300,
       "basis": "derived",
       "values": {
@@ -11065,6 +11141,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 8286400,
       "basis": "derived",
       "values": {
@@ -11119,6 +11196,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 8286400,
       "basis": "derived",
       "values": {
@@ -11292,6 +11370,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 5508100,
       "basis": "derived",
       "values": {
@@ -11363,6 +11442,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 4160600,
       "basis": "derived",
       "values": {
@@ -11409,6 +11489,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1347500,
       "basis": "derived",
       "values": {
@@ -11721,6 +11802,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 111057300,
       "basis": "derived",
       "values": {
@@ -11826,6 +11908,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 89174600,
       "basis": "derived",
       "values": {
@@ -11872,6 +11955,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 8169400,
       "basis": "derived",
       "values": {
@@ -11918,6 +12002,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 8757200,
       "basis": "derived",
       "values": {
@@ -11964,6 +12049,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 4956100,
       "basis": "derived",
       "values": {
@@ -12137,6 +12223,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 43275100,
       "basis": "derived",
       "values": {
@@ -12208,6 +12295,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 1,
       "amount": 42665900,
       "basis": "derived",
       "values": {
@@ -12254,6 +12342,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 609200,
       "basis": "derived",
       "values": {
@@ -12410,6 +12499,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 27525400,
       "basis": "derived",
       "values": {
@@ -12464,6 +12554,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 27525400,
       "basis": "derived",
       "values": {
@@ -12654,6 +12745,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Financial resources by component",
+      "order": 0,
       "amount": 17896900,
       "basis": "derived",
       "values": {
@@ -12742,6 +12834,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 10974500,
       "basis": "derived",
       "values": {
@@ -12788,6 +12881,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 5265800,
       "basis": "derived",
       "values": {
@@ -12834,6 +12928,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 1656600,
       "basis": "derived",
       "values": {
@@ -13078,6 +13173,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 121062600,
       "basis": "derived",
       "values": {
@@ -13166,6 +13262,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 114655300,
       "basis": "derived",
       "values": {
@@ -13212,6 +13309,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 3271200,
       "basis": "derived",
       "values": {
@@ -13258,6 +13356,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 3136100,
       "basis": "derived",
       "values": {
@@ -13619,6 +13718,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 69300000,
       "basis": "derived",
       "values": {
@@ -13690,6 +13790,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 68339800,
       "basis": "derived",
       "values": {
@@ -13736,6 +13837,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 960200,
       "basis": "derived",
       "values": {
@@ -14012,6 +14114,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 16395200,
       "basis": "derived",
       "values": {
@@ -14083,6 +14186,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 15502300,
       "basis": "derived",
       "values": {
@@ -14129,6 +14233,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 892900,
       "basis": "derived",
       "values": {
@@ -14373,6 +14478,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 91893100,
       "basis": "derived",
       "values": {
@@ -14461,6 +14567,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 86304700,
       "basis": "derived",
       "values": {
@@ -14507,6 +14614,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 3691700,
       "basis": "derived",
       "values": {
@@ -14553,6 +14661,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1896700,
       "basis": "derived",
       "values": {
@@ -14848,6 +14957,7 @@
       "kind": "component",
       "code": "A",
       "label": "Contributions to after-service health insurance",
+      "order": 0,
       "amount": 60054800,
       "basis": "derived",
       "values": {
@@ -14894,6 +15004,7 @@
       "kind": "component",
       "code": "C",
       "label": "General insurance",
+      "order": 2,
       "amount": 3356000,
       "basis": "derived",
       "values": {
@@ -14940,6 +15051,7 @@
       "kind": "component",
       "code": "B",
       "label": "Compensatory payments",
+      "order": 1,
       "amount": 1528300,
       "basis": "derived",
       "values": {
@@ -14986,6 +15098,7 @@
       "kind": "component",
       "code": "E",
       "label": "Pension payments to former Secretaries-General",
+      "order": 4,
       "amount": 750900,
       "basis": "derived",
       "values": {
@@ -15032,6 +15145,7 @@
       "kind": "component",
       "code": "D",
       "label": "Bank charges",
+      "order": 3,
       "amount": 256700,
       "basis": "derived",
       "values": {
@@ -15362,6 +15476,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 25902800,
       "basis": "derived",
       "values": {
@@ -15467,6 +15582,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 2,
       "amount": 22173000,
       "basis": "derived",
       "values": {
@@ -15513,6 +15629,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Policymaking organs",
+      "order": 0,
       "amount": 1777900,
       "basis": "derived",
       "values": {
@@ -15559,6 +15676,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 1,
       "amount": 1087000,
       "basis": "derived",
       "values": {
@@ -15605,6 +15723,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 3,
       "amount": 864900,
       "basis": "derived",
       "values": {
@@ -15707,6 +15826,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 11455200,
       "basis": "derived",
       "values": {
@@ -15761,6 +15881,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 11455200,
       "basis": "derived",
       "values": {
@@ -15863,6 +15984,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 0,
       "basis": "derived",
       "values": {
@@ -15917,6 +16039,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 0,
       "amount": 0,
       "basis": "derived",
       "values": {
@@ -16107,6 +16230,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 24681700,
       "basis": "derived",
       "values": {
@@ -16195,6 +16319,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Registry",
+      "order": 1,
       "amount": 13846000,
       "basis": "derived",
       "values": {
@@ -16241,6 +16366,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Members of the Court",
+      "order": 0,
       "amount": 7256700,
       "basis": "derived",
       "values": {
@@ -16287,6 +16413,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 3579000,
       "basis": "derived",
       "values": {
@@ -16752,6 +16879,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Geneva",
+      "order": 1,
       "amount": 37587000,
       "basis": "derived",
       "values": {
@@ -16823,6 +16951,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 33240200,
       "basis": "derived",
       "values": {
@@ -16869,6 +16998,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 4346800,
       "basis": "derived",
       "values": {
@@ -16915,6 +17045,7 @@
       "kind": "subprogramme",
       "code": "1",
       "label": "Headquarters",
+      "order": 0,
       "amount": 7019100,
       "basis": "derived",
       "values": {
@@ -16986,6 +17117,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 5107900,
       "basis": "derived",
       "values": {
@@ -17032,6 +17164,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 1911200,
       "basis": "derived",
       "values": {
@@ -17078,6 +17211,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "ESCAP",
+      "order": 4,
       "amount": 4453400,
       "basis": "derived",
       "values": {
@@ -17149,6 +17283,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 3938500,
       "basis": "derived",
       "values": {
@@ -17195,6 +17330,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 514900,
       "basis": "derived",
       "values": {
@@ -17241,6 +17377,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Nairobi",
+      "order": 3,
       "amount": 8463700,
       "basis": "derived",
       "values": {
@@ -17312,6 +17449,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 1171300,
       "basis": "derived",
       "values": {
@@ -17358,6 +17496,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 7292400,
       "basis": "derived",
       "values": {
@@ -17404,6 +17543,7 @@
       "kind": "component",
       "code": "B",
       "label": "United Nations enterprise network",
+      "order": 8,
       "amount": 3076600,
       "basis": "derived",
       "values": {
@@ -17458,6 +17598,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Unlabelled printed allocation",
+      "order": 0,
       "amount": 3076600,
       "basis": "derived",
       "values": {
@@ -17504,6 +17645,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Vienna",
+      "order": 2,
       "amount": 1253200,
       "basis": "derived",
       "values": {
@@ -17575,6 +17717,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 581500,
       "basis": "derived",
       "values": {
@@ -17621,6 +17764,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 671700,
       "basis": "derived",
       "values": {
@@ -17667,6 +17811,7 @@
       "kind": "subprogramme",
       "code": "6",
       "label": "ECLAC",
+      "order": 5,
       "amount": 1514600,
       "basis": "derived",
       "values": {
@@ -17738,6 +17883,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 1074000,
       "basis": "derived",
       "values": {
@@ -17784,6 +17930,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 440600,
       "basis": "derived",
       "values": {
@@ -17830,6 +17977,7 @@
       "kind": "subprogramme",
       "code": "7",
       "label": "ECA",
+      "order": 6,
       "amount": 9380600,
       "basis": "derived",
       "values": {
@@ -17901,6 +18049,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Major maintenance",
+      "order": 1,
       "amount": 106300,
       "basis": "derived",
       "values": {
@@ -17947,6 +18096,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 9274300,
       "basis": "derived",
       "values": {
@@ -17993,6 +18143,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "ESCWA",
+      "order": 7,
       "amount": 256400,
       "basis": "derived",
       "values": {
@@ -18047,6 +18198,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Alteration and improvement",
+      "order": 0,
       "amount": 256400,
       "basis": "derived",
       "values": {
@@ -18291,6 +18443,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 20569100,
       "basis": "derived",
       "values": {
@@ -18379,6 +18532,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme of work",
+      "order": 1,
       "amount": 17710200,
       "basis": "derived",
       "values": {
@@ -18425,6 +18579,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Programme support",
+      "order": 2,
       "amount": 1353700,
       "basis": "derived",
       "values": {
@@ -18471,6 +18626,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Executive direction and management",
+      "order": 0,
       "amount": 1505200,
       "basis": "derived",
       "values": {
@@ -18681,6 +18837,7 @@
       "kind": "component",
       "code": null,
       "label": "Component",
+      "order": 0,
       "amount": 14199400,
       "basis": "derived",
       "values": {
@@ -18735,6 +18892,7 @@
       "kind": "allocation",
       "code": null,
       "label": "Development Account",
+      "order": 0,
       "amount": 14199400,
       "basis": "derived",
       "values": {

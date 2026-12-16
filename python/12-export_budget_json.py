@@ -653,6 +653,14 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
     children_of: dict[str | None, list[dict]] = {}
     for n in source_nodes:
         children_of.setdefault(n["parentTreeNodeId"], []).append(n)
+    # The release lists siblings in the order of the source fascicle (A, B,
+    # C Programme of work, D; subprogrammes 1..n). The panel shows the rows
+    # below a budget unit in that order; the treemap keeps amount order.
+    source_order = {
+        n["treeNodeId"]: position
+        for siblings in children_of.values()
+        for position, n in enumerate(siblings)
+    }
     for siblings in children_of.values():
         siblings.sort(key=lambda n: -(money(
             ((n["values"].get("total_all_sources") or {}).get("total") or {}).get("money")
@@ -770,6 +778,7 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
             "kind": n["kind"],
             "code": code or None,
             "label": label,
+            **({"order": source_order[n["treeNodeId"]]} if tier == "detail" else {}),
             "amount": amount,
             "basis": amount_basis,
             "values": published,
