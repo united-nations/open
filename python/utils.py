@@ -63,6 +63,22 @@ DONOR_MAPPING = {
     "SWISS CONTACT": "Swisscontact",
     # Same contributor; CEB dropped the channel note from 2019.
     "Global Environment Facility (thru UNDP or UNEP)": "Global Environment Facility",
+    # ITC 2025 bilingual spellings of the same organizations.
+    "Programme des Nations Unies pour le Développement (PNUD)/The United Nations Development Programme":
+        "United Nations Development Programme",
+    "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration":
+        "International Organization for Migration",
+    "IOM": "International Organization for Migration",
+    # The government "Miscellaneous" aggregate; CEB prints its code in 2025.
+    "MISC": "Miscellaneous",
+}
+
+# CEB contributor aliases that other sources must not share: the trust-fund
+# schedules name "United Nations Secretariat" in their own scope. In the CEB
+# contributor file it is ITC's assessed share from the UN regular budget, which
+# CEB names "United Nations" in 2010-2014 (applied by clean_ceb_donor_name).
+CEB_DONOR_MAPPING = {
+    "United Nations Secretariat": "United Nations",
 }
 
 # These are source-reported aggregates, distinct from calculated balances.
@@ -253,6 +269,12 @@ def clean_donor_name(name: str) -> str:
     cleaned = name.strip()
     # Apply mapping
     return DONOR_MAPPING.get(cleaned, cleaned)
+
+
+def clean_ceb_donor_name(name: str) -> str:
+    """clean_donor_name with the CEB-only contributor aliases."""
+    cleaned = clean_donor_name(name)
+    return CEB_DONOR_MAPPING.get(cleaned, cleaned)
 
 def parse_amount(amount_str: str | float) -> float:
     if isinstance(amount_str, (int, float)): return float(amount_str)

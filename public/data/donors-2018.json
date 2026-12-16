@@ -17644,7 +17644,6 @@
         "Voluntary earmarked": 934859.11
       },
       "WTO": {
-        "Assessed": 5991767.98,
         "Voluntary un-earmarked": 299641.34
       }
     },
@@ -17709,14 +17708,13 @@
           "Voluntary earmarked": 934859.11
         },
         "WTO": {
-          "Assessed": 5991767.98,
           "Voluntary un-earmarked": 299641.34
         }
       }
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 11114706.76,
+    "total": 5122938.78,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -53855,6 +53853,9 @@
       },
       "WMO": {
         "Assessed": 1320272.68
+      },
+      "WTO": {
+        "Assessed": 5991767.98
       }
     },
     "categoryContributions": {
@@ -53991,12 +53992,15 @@
         },
         "WMO": {
           "Assessed": 1320272.68
+        },
+        "WTO": {
+          "Assessed": 5991767.98
         }
       }
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 588380470.1999999,
+    "total": 594372238.18,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
@@ -54104,6 +54108,9 @@
       ],
       "WMO": [
         "WMO"
+      ],
+      "WTO": [
+        "WTO"
       ]
     },
     "sourceNames": {
@@ -54210,6 +54217,9 @@
         "Republic of Korea"
       ],
       "WMO": [
+        "Republic of Korea"
+      ],
+      "WTO": [
         "Republic of Korea"
       ]
     }

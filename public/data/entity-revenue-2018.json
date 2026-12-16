@@ -75908,18 +75908,17 @@
         ]
       },
       {
-        "donor": "Democratic People's Republic of Korea",
-        "total": 6291409.32,
+        "donor": "Republic of Korea",
+        "total": 5991767.98,
         "record_kind": "reported_named",
         "Assessed": 5991767.98,
-        "Voluntary un-earmarked": 299641.34,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
           "WTO"
         ],
         "source_names": [
-          "Democratic People's Republic of Korea"
+          "Republic of Korea"
         ]
       },
       {
@@ -76745,6 +76744,20 @@
         ],
         "source_names": [
           "Slovenia"
+        ]
+      },
+      {
+        "donor": "Democratic People's Republic of Korea",
+        "total": 299641.34,
+        "record_kind": "reported_named",
+        "Voluntary un-earmarked": 299641.34,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "WTO"
+        ],
+        "source_names": [
+          "Democratic People's Republic of Korea"
         ]
       },
       {

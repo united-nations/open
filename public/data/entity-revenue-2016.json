@@ -19975,10 +19975,10 @@
     "by_donor": [
       {
         "donor": "Unattributed",
-        "total": 715468287.0,
+        "total": 721439374.0,
         "record_kind": "calculated_balance",
-        "Unresolved": 715468287.0,
-        "unresolvedTotal": 715468287.0,
+        "Unresolved": 721439374.0,
+        "unresolvedTotal": 721439374.0,
         "financingIncomplete": true,
         "source_codes": [
           "PAHO"
@@ -19987,9 +19987,9 @@
       },
       {
         "donor": "Brazil",
-        "total": 531797558.0,
+        "total": 533101757.0,
         "record_kind": "reported_named",
-        "Assessed": 10671801.0,
+        "Assessed": 11976000.0,
         "Voluntary earmarked": 521125757.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
@@ -20002,9 +20002,9 @@
       },
       {
         "donor": "United States of America",
-        "total": 81308187.0,
+        "total": 76108419.0,
         "record_kind": "reported_named",
-        "Assessed": 68485768.0,
+        "Assessed": 63286000.0,
         "Voluntary earmarked": 12822419.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
@@ -20017,9 +20017,9 @@
       },
       {
         "donor": "Colombia",
-        "total": 15265015.0,
+        "total": 15518877.0,
         "record_kind": "reported_named",
-        "Assessed": 1009138.0,
+        "Assessed": 1263000.0,
         "Voluntary earmarked": 14255877.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
@@ -20061,21 +20061,6 @@
         ]
       },
       {
-        "donor": "Argentina",
-        "total": 5037287.0,
-        "record_kind": "reported_named",
-        "Assessed": 4629316.0,
-        "Voluntary earmarked": 407971.0,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "PAHO"
-        ],
-        "source_names": [
-          "Argentina"
-        ]
-      },
-      {
         "donor": "United Kingdom of Great Britain and Northern Ireland",
         "total": 3034113.0,
         "record_kind": "reported_named",
@@ -20088,6 +20073,21 @@
         ],
         "source_names": [
           "United Kingdom of Great Britain and Northern Ireland"
+        ]
+      },
+      {
+        "donor": "Argentina",
+        "total": 2720971.0,
+        "record_kind": "reported_named",
+        "Assessed": 2313000.0,
+        "Voluntary earmarked": 407971.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "PAHO"
+        ],
+        "source_names": [
+          "Argentina"
         ]
       },
       {
@@ -20252,9 +20252,9 @@
       },
       {
         "donor": "Costa Rica",
-        "total": 280732.0,
+        "total": 286416.0,
         "record_kind": "reported_named",
-        "Assessed": 216316.0,
+        "Assessed": 222000.0,
         "Voluntary earmarked": 64416.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
@@ -20325,9 +20325,9 @@
       },
       {
         "donor": "France",
-        "total": 119726.0,
+        "total": 123000.0,
         "record_kind": "reported_named",
-        "Assessed": 119726.0,
+        "Assessed": 123000.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -20339,9 +20339,9 @@
       },
       {
         "donor": "El Salvador",
-        "total": 109668.0,
+        "total": 83000.0,
         "record_kind": "reported_named",
-        "Assessed": 109668.0,
+        "Assessed": 83000.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -20591,9 +20591,9 @@
       },
       {
         "donor": "Aruba",
-        "total": 16354.0,
+        "total": 21000.0,
         "record_kind": "reported_named",
-        "Assessed": 16354.0,
+        "Assessed": 21000.0,
         "unresolvedTotal": 0.0,
         "financingIncomplete": false,
         "source_codes": [
@@ -23555,21 +23555,6 @@
         ]
       },
       {
-        "donor": "Australia",
-        "total": 106517037.74000001,
-        "record_kind": "reported_named",
-        "Assessed": 76132321.0,
-        "Voluntary earmarked": 30384716.740000002,
-        "unresolvedTotal": 0.0,
-        "financingIncomplete": false,
-        "source_codes": [
-          "UN"
-        ],
-        "source_names": [
-          "Australia"
-        ]
-      },
-      {
         "donor": "Italy",
         "total": 104988254.95,
         "record_kind": "reported_named",
@@ -23612,6 +23597,21 @@
         ],
         "source_names": [
           "Brazil"
+        ]
+      },
+      {
+        "donor": "Australia",
+        "total": 88531263.74000001,
+        "record_kind": "reported_named",
+        "Assessed": 58146547.0,
+        "Voluntary earmarked": 30384716.740000002,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN"
+        ],
+        "source_names": [
+          "Australia"
         ]
       },
       {
@@ -23836,6 +23836,20 @@
         ],
         "source_names": [
           "India"
+        ]
+      },
+      {
+        "donor": "Austria",
+        "total": 17985774.0,
+        "record_kind": "reported_named",
+        "Assessed": 17985774.0,
+        "unresolvedTotal": 0.0,
+        "financingIncomplete": false,
+        "source_codes": [
+          "UN"
+        ],
+        "source_names": [
+          "Austria"
         ]
       },
       {

@@ -83,6 +83,20 @@ class PrintedControlTests(unittest.TestCase):
         self.assertEqual(withheld.groupby("correction_id").size().to_dict(),
                          {"fao-2016-ecuador-extra-row": 1, "local-currency-government-detail-2015": 33})
 
+    def test_printed_table_6_attributions_and_amounts(self):
+        donors = {year: json.loads((ROOT / f"public/data/donors-{year}.json").read_text()) for year in (2016, 2018)}
+        # A/73/460 Table 6 p.75: the second Australia row is Austria's.
+        self.assertEqual(donors[2016]["Australia"]["contributions"]["UN Secretariat"]["Assessed"], 58146547)
+        self.assertEqual(donors[2016]["Austria"]["contributions"]["UN Secretariat"]["Assessed"], 17985774)
+        # A/75/373 Table 6: WTO 2018 assessed is the Republic of Korea's; the
+        # un-earmarked row has no printed table and keeps its source name.
+        self.assertEqual(donors[2018]["Republic of Korea"]["contributions"]["WTO"], {"Assessed": 5991767.98})
+        self.assertEqual(donors[2018]["Democratic People's Republic of Korea"]["contributions"]["WTO"],
+                         {"Voluntary un-earmarked": 299641.34})
+        # A/73/460 Table 6: PAHO 2016 printed assessments.
+        self.assertEqual(donors[2016]["Argentina"]["contributions"]["PAHO"]["Assessed"], 2313000)
+        self.assertEqual(donors[2016]["United States of America"]["contributions"]["PAHO"]["Assessed"], 63286000)
+
     def test_reviewed_corrections_are_cited_and_applied(self):
         corrections = json.loads((ROOT / "data/ceb/reviewed-source-corrections.json").read_text())["corrections"]
         applied = {item["id"] for item in json.loads((ROOT / "public/data/ceb-source.json").read_text())["reviewedCorrections"]}

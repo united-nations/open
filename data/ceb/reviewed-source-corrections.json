@@ -1,5 +1,5 @@
 {
-  "description": "Reviewed corrections of clear errors in the CEB raw CSV files, from officially issued CEB reports (DECISIONS C7). python/02-fetch_ceb_data.py applies them when it writes data/ceb/clean/ and records them in public/data/ceb-source.json. set_amount and set_amount_rows give a row the printed value; withheld rows (withhold_row, or corrected_amount null) become unknown (not deleted) and are listed in data/ceb/clean/withheld_rows.csv. Each entry must match the raw rows exactly, or the step fails. All other differences from the printed reports stay as the raw files give them and are listed in data/ceb/printed-control-differences.csv and printed-detail-differences.csv (internal review lists, not shown on the site).",
+  "description": "Reviewed corrections of clear errors in the CEB raw CSV files, from officially issued CEB reports (DECISIONS C7). python/02-fetch_ceb_data.py applies them when it writes data/ceb/clean/ and records them in public/data/ceb-source.json. set_amount and set_amount_rows give a row the printed value; set_donor gives a row the government contributor that the printed table gives for its amount; withheld rows (withhold_row, or corrected_amount null) become unknown (not deleted) and are listed in data/ceb/clean/withheld_rows.csv. Each entry must match the raw rows exactly, or the step fails. All other differences from the printed reports stay as the raw files give them and are listed in data/ceb/printed-control-differences.csv and printed-detail-differences.csv (internal review lists, not shown on the site).",
   "reviewed": "2026-12-16",
   "corrections": [
     {
@@ -3596,6 +3596,140 @@
           "source": "A/71/583, Table 2A, page 41: 265 thousand US dollars"
         }
       ]
+    },
+    {
+      "id": "un-2016-austria-assessed",
+      "action": "set_donor",
+      "file": "revenue_government_donors.csv",
+      "match": {
+        "calendar_year": 2016,
+        "entity": "UN",
+        "government_donor": "Australia",
+        "rev_type": "Assessed contributions"
+      },
+      "source_row": 19625,
+      "raw_amount": 17985774.0,
+      "corrected_donor": "Austria",
+      "source": "A/73/460, Table 6 (assessments voted and received, thousands of US dollars), page 75: United Nations 2016 assessed amount Australia 58,147 and Austria 17,986. The raw file has two UN 2016 assessed rows for Australia (58,146,547 and 17,985,774) and none for Austria; the second row is Austria's.",
+      "note": "Amounts and the organization control do not change."
+    },
+    {
+      "id": "wto-2018-republic-of-korea-assessed",
+      "action": "set_donor",
+      "file": "revenue_government_donors.csv",
+      "match": {
+        "calendar_year": 2018,
+        "entity": "WTO",
+        "government_donor": "Democratic People's Republic of Korea",
+        "rev_type": "Assessed contributions"
+      },
+      "source_row": 51795,
+      "raw_amount": 5991767.98,
+      "corrected_donor": "Republic of Korea",
+      "source": "A/75/373, Table 6 (assessments voted and received, thousands of US dollars): WTO 2018 assessed amount Republic of Korea 5,992 (page 106) and Democratic People's Republic of Korea a dash (page 85). The raw file gives the 5,991,767.98 row under the Democratic People's Republic of Korea and has no 2018 WTO row for the Republic of Korea.",
+      "note": "Only the assessed row. The un-earmarked WTO row under the same name (299,641.34) has no printed counterpart and is not changed (notCorrected: wto-2018-dprk-unearmarked)."
+    },
+    {
+      "id": "paho-2016-assessed",
+      "action": "set_amount_rows",
+      "file": "revenue_government_donors.csv",
+      "match": {
+        "calendar_year": 2016,
+        "entity": "PAHO",
+        "rev_type": "Assessed contributions",
+        "government_donor": [
+          "Argentina",
+          "Aruba",
+          "Brazil",
+          "Colombia",
+          "Costa Rica",
+          "El Salvador",
+          "France",
+          "United States of America"
+        ]
+      },
+      "expected": {
+        "PAHO": {
+          "rows": 8,
+          "sum": 85258087.0
+        }
+      },
+      "source": "A/73/460, Table 6 (assessments voted and received, thousands of US dollars), pages 75-123: PAHO 2016 assessed amount by member. The printed PAHO 2016 column adds up to 102,389 thousand, which is the PAHO 2016 assessed control (102,393 thousand, A/77/507 Table 4; raw revenue.csv 102,392,503), and each printed 2016 amount equals the printed and raw 2017 amount (PAHO assesses one amount for both years of 2016-2017). The raw 2016 government rows add up to 106,125,452. These eight rows differ from the print (Argentina is its 2016 assessment plus the 2015 arrears that Table 6 prints as prior years received, 2,316 thousand; Aruba, Colombia and El Salvador repeat the 2015 amounts); each gets its printed value.",
+      "note": "The organization control does not change. The print also has PAHO 2016 assessments for Curaçao, Puerto Rico, Sint Maarten, Suriname and Venezuela, which have no raw row; no row is added, and their amounts stay in the Unattributed balance (notCorrected: paho-2016-rows-without-raw-row).",
+      "rows": [
+        {
+          "source_row": 17407,
+          "entity": "PAHO",
+          "government_donor": "Argentina",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 4629316.0,
+          "corrected_amount": 2313000.0,
+          "source": "A/73/460, Table 6, page 75: 2,313 thousand US dollars"
+        },
+        {
+          "source_row": 18895,
+          "entity": "PAHO",
+          "government_donor": "Aruba",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 16354.0,
+          "corrected_amount": 21000.0,
+          "source": "A/73/460, Table 6, page 75: 21 thousand US dollars"
+        },
+        {
+          "source_row": 17587,
+          "entity": "PAHO",
+          "government_donor": "Brazil",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 10671801.0,
+          "corrected_amount": 11976000.0,
+          "source": "A/73/460, Table 6, page 81: 11,976 thousand US dollars"
+        },
+        {
+          "source_row": 17743,
+          "entity": "PAHO",
+          "government_donor": "Colombia",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 1009138.0,
+          "corrected_amount": 1263000.0,
+          "source": "A/73/460, Table 6, page 84: 1,263 thousand US dollars"
+        },
+        {
+          "source_row": 17753,
+          "entity": "PAHO",
+          "government_donor": "Costa Rica",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 216316.0,
+          "corrected_amount": 222000.0,
+          "source": "A/73/460, Table 6, page 84: 222 thousand US dollars"
+        },
+        {
+          "source_row": 17860,
+          "entity": "PAHO",
+          "government_donor": "El Salvador",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 109668.0,
+          "corrected_amount": 83000.0,
+          "source": "A/73/460, Table 6, page 87: 83 thousand US dollars"
+        },
+        {
+          "source_row": 17626,
+          "entity": "PAHO",
+          "government_donor": "France",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 119726.0,
+          "corrected_amount": 123000.0,
+          "source": "A/73/460, Table 6, page 90: 123 thousand US dollars"
+        },
+        {
+          "source_row": 18824,
+          "entity": "PAHO",
+          "government_donor": "United States of America",
+          "rev_type": "Assessed contributions",
+          "raw_amount": 68485768.0,
+          "corrected_amount": 63286000.0,
+          "source": "A/73/460, Table 6, page 123: 63,286 thousand US dollars"
+        }
+      ]
     }
   ],
   "notCorrected": [
@@ -3605,6 +3739,41 @@
       "raw_amount": 76042471.0,
       "printed_amount": 760420000.0,
       "reason": "Reverted on review. A/69/305 and A/71/583 (Table 3A) print UNOPS 2010 and 2011 expenses at exactly ten times the first printing (A/67/215: 65,428 and 76,042 thousand; later 654,280 and 760,420 thousand), with an added final zero. UNOPS 2011 revenue (77,510 thousand, A/67/215 Table 2) and its 2011 location detail (72.3 million) agree with the raw value; before IPSAS (2012) UNOPS reported its management activities only. The later printing is more probably the error. Kept as a reviewed difference; owner decision (DECISIONS C7)."
+    },
+    {
+      "id": "fao-imo-2015-cabo-verde-cambodia-cameroon-canada",
+      "file": "revenue_government_donors.csv",
+      "reason": "FAO and IMO 2015 assessed rows of Cabo Verde, Cambodia, Cameroon and Canada are rotated by one name against the 2014 and 2016 rows (for example Cameroon FAO 14,686,876.73, Canada FAO 4,920.24). The issued report prints the same rotation: A/71/583, Table 6 (page 71) gives FAO 2015 Cabo Verde 20, Cambodia 59, Cameroon 14,687, Canada 5 and IMO 2015 Cabo Verde 51, Cambodia 13, Cameroon 283, Canada 8 (thousands), and Table 5 gives the same rotated FAO percentages. The print does not give a different value, so the raw rows stay."
+    },
+    {
+      "id": "peacekeeping-2014-cabo-verde-cameroon",
+      "file": "revenue_government_donors.csv",
+      "reason": "Peacekeeping (UN-DPO) 2014 assessed: Cabo Verde 187,198 and Cameroon 31,200 (the Cambodia value) do not continue their 2013 and 2015 series. A/71/583 prints no assessment by member for peacekeeping (Tables 5 and 6 cover the regular budgets only), so no issued value exists. The raw rows stay."
+    },
+    {
+      "id": "wto-2018-dprk-unearmarked",
+      "file": "revenue_government_donors.csv",
+      "reason": "WTO 2018 un-earmarked row of 299,641.34 under the Democratic People's Republic of Korea (raw row 55489; the same in the financing-instrument file). The assessed row of the same name is corrected to the Republic of Korea from A/75/373 Table 6; no issued CEB table prints un-earmarked contributions by government, so this row stays."
+    },
+    {
+      "id": "paho-2016-rows-without-raw-row",
+      "file": "revenue_government_donors.csv",
+      "reason": "A/73/460, Table 6 prints PAHO 2016 assessments for Curaçao 21, Puerto Rico 79, Sint Maarten 21, Suriname 25 and Venezuela (Bolivarian Republic of) 2,091 (thousands; pages 87, 111, 114, 117, 123). The raw file has no PAHO 2016 row for them. Corrections replace values only; no row is added. The amounts stay in the Unattributed balance."
+    },
+    {
+      "id": "fao-2018-assessed-ukraine-uae",
+      "file": "revenue_government_donors.csv",
+      "reason": "FAO 2018 assessed: raw Ukraine 2,145,455.80 and United Arab Emirates 1,358,180.96; A/75/373, Table 6 (pages 113 and 116) prints 515 and 3,022 thousand (equal in 2018 and 2019). Indonesia (raw 2,497,642.04, printed 4,198 in 2018 and 2,522 in 2019) and Kyrgyzstan (68,307.67, printed 10) also differ. The raw FAO 2018 rows add up to the FAO assessed control (498,851,850; A/79/494 Table 4: 498,852 thousand), while the printed Table 6 column adds up to about 503,560 thousand: the print is on another basis (the FAO budget rate), so the value on the basis of the data files is not printed. Kept; owner decision."
+    },
+    {
+      "id": "fao-2023-assessed",
+      "file": "revenue_government_donors.csv",
+      "reason": "FAO 2023 assessed rows differ from CEB Table 6 (assessments voted, issued electronically with A/79/494) in most rows: about 0.94 times the printed amount in many rows, and much more in others (Denmark 13.2 million against 2.77 million, Comoros 138,217 against 5,003). The raw rows add up to the FAO 2023 assessed control (529,759,348; A/81/408 Table 4: 529,759 thousand); Table 6 adds up to 504,067,500. The two are on different bases, so the printed values are not the values of the data files. Kept; owner decision."
+    },
+    {
+      "id": "cote-divoire-2013-2017",
+      "file": "revenue_government_donors.csv",
+      "reason": "The raw government file has no Côte d'Ivoire row in 2013-2017 under any spelling (45-55 rows a year from 2018). The issued reports print its assessments (for example A/73/460, Table 6). Corrections replace values only; no row is added."
     }
   ]
 }

@@ -474,6 +474,23 @@ that are withheld become unknown, not deleted, and are listed in
 - FAO 2016, Ecuador: a second earmarked row of USD 130.9 million has no printed
   counterpart (A/73/460, Table 2A, page 21, prints USD 0.56 million, equal to the
   other row). It stays unknown.
+- UN Secretariat 2016, assessed: the raw file has two Australia rows
+  (58,146,547 and 17,985,774) and no Austria row. A/73/460, Table 6, page 75,
+  prints Australia 58,147 and Austria 17,986 thousand; the second row is
+  Austria's (action `set_donor`: the contributor changes, the amount stays).
+- WTO 2018, assessed: the row of 5,991,767.98 is under the Democratic People's
+  Republic of Korea, and the Republic of Korea has no row. A/75/373, Table 6,
+  prints 5,992 thousand for the Republic of Korea (page 106) and a dash for the
+  Democratic People's Republic of Korea (page 85) (`set_donor`). The
+  un-earmarked row of the same name (299,641.34) has no printed table and stays.
+- PAHO 2016, assessed: the raw government rows add up to USD 106.1 million;
+  the PAHO assessed control is 102.4 million. A/73/460, Table 6 (pages 75–123),
+  prints PAHO 2016 assessments that add up to the control (102,389 thousand)
+  and equal the 2017 amounts. Eight rows differ from the print (Argentina, which
+  adds the 2015 arrears; Aruba, Brazil, Colombia, Costa Rica, El Salvador,
+  France and the United States) and get the printed values (`set_amount_rows`).
+  Curaçao, Puerto Rico, Sint Maarten, Suriname and Venezuela have printed
+  amounts but no raw row; no row is added.
 
 The organization controls do not change; the unknown amounts are in the
 Unattributed balance. Owner decision (December 2026): the site and the data
@@ -504,6 +521,17 @@ signed category total is shown as reported, without a note.
 The CEB contributor data have no row for **Côte d'Ivoire** in 2013–2017 under
 any spelling (45–55 rows a year from 2018). The contributor panel shows the
 general text that no contribution data is available for that year.
+
+Other source issues that the issued reports do not resolve stay as the data
+files give them; `notCorrected` in the corrections file lists them with the
+reason. FAO and IMO 2015 assessed rows of Cabo Verde, Cambodia, Cameroon and
+Canada are rotated by one name, and A/71/583 (Tables 5 and 6) prints the same
+rotation. Peacekeeping 2014 assessed rows of Cabo Verde and Cameroon do not
+continue their series, and no issued report prints peacekeeping assessments by
+member for 2014. FAO 2018 (Ukraine, United Arab Emirates and others) and FAO
+2023 assessed rows differ from Table 6, but the raw rows add up to the printed
+Table 4 control while Table 6 is on another basis, so the value on the basis of
+the data files is not printed.
 
 UNOPS 2011 expenses are not corrected. The data files give USD 76.0 million,
 as in the first printing (A/67/215). A/69/305 and A/71/583 print UNOPS 2010
@@ -561,6 +589,13 @@ million in 2021 and 96.67 million in 2022 (before: 10.58, 14.64 and 10.29
 million). The printed T2A cell for Germany to the UN Secretariat in 2018
 (A/75/373) shows UNRISD separately; it is a reviewed scope difference.
 
+The same rule applies to geographic expenses and the expenditure flows: UNRISD
+2017 (USD 2,046,362: Switzerland 1,986,362, global 60,000) has no expense
+control of its own and no published parent in that year's expense file, so it
+counts under the UN Secretariat, whose 2017 total already contains it
+(`resolve_geographic_reporting_entities`). The source code stays in the
+source-code field.
+
 ### Contributor identities and categories
 
 Consolidation is limited to confirmed name aliases and the user-approved generic
@@ -573,7 +608,10 @@ private label:
 | Global Fund to Fight; The Global Fund | The Global Fund |
 | Multi Donor Trust Funds; Multi Donor trust funds | Multi Donor Trust Funds |
 | Private Donors; Private donor; Private Sector | Private Donors / Private Sector |
-| UNDP; United Nations Development Programme | United Nations Development Programme |
+| UNDP; United Nations Development Programme; Programme des Nations Unies pour le Développement (PNUD)/The United Nations Development Programme (ITC 2025) | United Nations Development Programme |
+| IOM (PAHO 2024); Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration (ITC 2025) | International Organization for Migration |
+| United Nations; United Nations Secretariat (ITC 2025, CEB contributor file only) | United Nations |
+| Miscellaneous (2014–2017); MISC (2025) | Miscellaneous |
 | BLOOMBERG PHILANTHROPIES; Bloomberg Philanthropies | Bloomberg Philanthropies |
 | AFRICAN EXPORT IMPORT BANK (ITC 2025) | African Export-Import Bank |
 | SWISS CONTACT (ITC 2025) | Swisscontact |
@@ -584,6 +622,14 @@ In the current CEB contributor file, the generic private donor label is
 reported amounts and observation-level contributor categories are preserved.
 
 **USA National Committee** remains one contributor across recipients. The
+source label covers the United States national committees of several
+organizations (UNICEF, UN Women and UNRWA, 2016–2021), so it is not merged with
+**United States Fund for UNICEF** (2022). The government label **JUNIOR
+PROFESSIONAL OFFICERS PROGRAMME** (UNFPA) keeps its source category; it is not
+reclassified as an aggregate. **United Nations Secretariat** is mapped to
+**United Nations** only in the CEB contributor data (`CEB_DONOR_MAPPING`): it
+is ITC's assessed share from the UN regular budget, which CEB names **United
+Nations** in 2010–2014; the trust-fund schedules use the name in their own scope. The
 source label **Global Environment Facility (thru UNDP or UNEP)** (2015–2018) is
 mapped to **Global Environment Facility** by the shared contributor map; the
 source label stays in the contributor's source names. Other source
