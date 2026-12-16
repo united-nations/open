@@ -1,7 +1,10 @@
 /**
  * One year for the whole site (global year plan v4). The year is in the URL
- * as `?year=YYYY`; without it, the year is DEFAULT_YEAR. Budget pages also
- * have `?stage=` (default: expenditure).
+ * as `?year=YYYY`; without it, a data page opens on its latest year with data
+ * (budget pages: the latest year of the default stage), and other pages use
+ * DEFAULT_YEAR. Budget pages also have `?stage=` (default: expenditure). When
+ * the stage has no figures for the year, the page shows the first stage that
+ * has them (expenditure, approved, proposed).
  *
  * Peacekeeping data runs from July to June. A calendar year selects the cycle
  * that ends in that year (2025 → 2024/25), as in the Secretary-General's
@@ -9,7 +12,9 @@
  * year of the cycle, so their key is the calendar year minus one.
  */
 import { useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { withoutPanelMarker } from "@/lib/panelHistory";
+import { pageYears } from "@/lib/pageYears";
 import { YEAR_PARAM } from "@/lib/yearParam";
 
 export const DEFAULT_YEAR = 2025;
@@ -34,10 +39,20 @@ function subscribe(callback: () => void) {
   };
 }
 
-/** The year in a search string; DEFAULT_YEAR when absent or not a year. */
-export function yearInSearch(search: string): number {
+/** The year of a page without `?year=`: its latest year with data. */
+export function defaultYearOf(pathname: string): number {
+  const page = pageYears(pathname);
+  if (!page) return DEFAULT_YEAR;
+  const years = page.stages?.[DEFAULT_STAGE] ?? page.years;
+  return years.length ? Math.max(...years) : DEFAULT_YEAR;
+}
+
+/** The year in a search string; the page's default year when absent or not a year. */
+export function yearInSearch(search: string, pathname: string): number {
   const value = new URLSearchParams(search).get(YEAR_PARAM);
-  return value && /^\d{4}$/.test(value) ? Number(value) : DEFAULT_YEAR;
+  return value && /^\d{4}$/.test(value)
+    ? Number(value)
+    : defaultYearOf(pathname);
 }
 
 /** The stage in a search string; DEFAULT_STAGE when absent or unknown. */
@@ -46,17 +61,57 @@ export function stageInSearch(search: string): BudgetStage {
   return BUDGET_STAGES.find((stage) => stage === value) ?? DEFAULT_STAGE;
 }
 
-const readYear = () => yearInSearch(window.location.search);
-const readStage = () => stageInSearch(window.location.search);
-
-/** The selected calendar year. The static HTML is built with DEFAULT_YEAR. */
-export function useGlobalYear(): number {
-  return useSyncExternalStore(subscribe, readYear, () => DEFAULT_YEAR);
+/**
+ * The stage a budget page shows: the requested stage when it has figures for
+ * the year, else the first stage that has them. Without figures in any stage
+ * (a year the page does not have), the requested stage.
+ */
+export function effectiveStage(
+  pathname: string,
+  year: number,
+  requested: BudgetStage,
+): BudgetStage {
+  const stages = pageYears(pathname)?.stages;
+  if (!stages || stages[requested].includes(year)) return requested;
+  return (
+    BUDGET_STAGES.find((stage) => stages[stage].includes(year)) ?? requested
+  );
 }
 
-/** The selected budget stage. */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const currentPath = () =>
+  window.location.pathname.slice(basePath.length) || "/";
+const readYear = () => yearInSearch(window.location.search, currentPath());
+const readRequestedStage = () => stageInSearch(window.location.search);
+const readStage = () =>
+  effectiveStage(currentPath(), readYear(), readRequestedStage());
+
+/**
+ * The selected calendar year. The static HTML is built with the page's
+ * default year.
+ */
+export function useGlobalYear(): number {
+  const pathname = usePathname() ?? "/";
+  return useSyncExternalStore(subscribe, readYear, () =>
+    defaultYearOf(pathname),
+  );
+}
+
+/** The budget stage the page shows (see effectiveStage). */
 export function useBudgetStage(): BudgetStage {
-  return useSyncExternalStore(subscribe, readStage, () => DEFAULT_STAGE);
+  const pathname = usePathname() ?? "/";
+  return useSyncExternalStore(subscribe, readStage, () =>
+    effectiveStage(pathname, defaultYearOf(pathname), DEFAULT_STAGE),
+  );
+}
+
+/** The budget stage in the URL (or the default), with or without figures. */
+export function useRequestedBudgetStage(): BudgetStage {
+  return useSyncExternalStore(
+    subscribe,
+    readRequestedStage,
+    () => DEFAULT_STAGE,
+  );
 }
 
 function writeParam(key: string, value: string, history: "push" | "replace") {
@@ -99,11 +154,23 @@ export function setGlobalYear(
   writeParam(YEAR_PARAM, String(year), history);
 }
 
+/**
+ * A stage the reader chose. When the stage has no figures for the selected
+ * year, the year moves to the nearest year that has them (newer on a tie),
+ * in the same history entry, so that the choice always shows that stage.
+ */
 export function setBudgetStage(
   stage: BudgetStage,
   history: "push" | "replace" = "push",
 ) {
+  const years = pageYears(currentPath())?.stages?.[stage];
   writeParam(STAGE_PARAM, stage, history);
+  if (years?.length && !years.includes(readYear()))
+    writeParam(
+      YEAR_PARAM,
+      String(nearestYears(years, readYear(), 1)[0]),
+      "replace",
+    );
 }
 
 export {

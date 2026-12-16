@@ -12,8 +12,8 @@ import {
   cycleLabel,
   cycleMonths,
   setGlobalYear,
-  useBudgetStage,
   useGlobalYear,
+  useRequestedBudgetStage,
 } from "@/lib/globalYear";
 import { pageYears, stageYears, type YearKind } from "@/lib/pageYears";
 
@@ -30,7 +30,9 @@ export function yearLabel(year: number, kind: YearKind): string {
 export function GlobalYearSelector() {
   const page = pageYears(usePathname());
   const year = useGlobalYear();
-  const stage = useBudgetStage();
+  // The stage the reader asked for: a year without it is marked, and the
+  // page then shows another stage of that year (see effectiveStage).
+  const stage = useRequestedBudgetStage();
   if (!page) return null;
   const withData = stageYears(page, stage);
   const listed = [...new Set([...page.years, year])].sort((a, b) => b - a);

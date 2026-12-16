@@ -7,6 +7,7 @@ import {
   nearestYears,
   setBudgetStage,
   setGlobalYear,
+  useRequestedBudgetStage,
   type BudgetStage,
 } from "@/lib/globalYear";
 import type { YearKind } from "@/lib/pageYears";
@@ -94,5 +95,42 @@ export function StageNotice({
           .join(" · ")}
       </p>
     </div>
+  );
+}
+
+/**
+ * One line above a budget chart when the page shows another stage than the
+ * one asked for, because that stage has no figures for the year (see
+ * effectiveStage). Nothing otherwise.
+ */
+export function StageFallbackNotice({
+  year,
+  stage,
+  stages,
+  kind = "calendar",
+}: {
+  /** Calendar year (peacekeeping: the year in which the cycle ends). */
+  year: number;
+  /** The stage shown. */
+  stage: BudgetStage;
+  /** Calendar years with figures, per stage. */
+  stages: Record<BudgetStage, readonly number[]>;
+  kind?: YearKind;
+}) {
+  const requested = useRequestedBudgetStage();
+  if (requested === stage || !stages[stage].includes(year)) return null;
+  const label = yearLabel(year, kind);
+  const years = stages[requested];
+  const missing =
+    years.length > 0 && year > Math.max(...years)
+      ? `${STAGE_LABELS[requested]} figures for ${label} are not yet published.`
+      : `No ${STAGE_LABELS[requested].toLowerCase()} figures for ${label}.`;
+  return (
+    <p role="status" className="mb-3 text-sm text-gray-700">
+      {missing}{" "}
+      {stage === "expenditure"
+        ? "Showing expenditure."
+        : `Showing the ${STAGE_LABELS[stage].toLowerCase()} budget.`}
+    </p>
   );
 }

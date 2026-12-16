@@ -169,17 +169,18 @@ try {
   }
   await selectYear(2026);
   await page.waitForTimeout(400);
-  // A stage without figures stays selectable and shows a notice; the page
-  // never changes the year or the stage by itself.
+  // A stage without figures for the cycle falls back to the first stage
+  // that has them, with a one-line notice; the URL keeps the year and stage.
   assert.ok(
     await page
-      .getByRole("radio", { name: "Expenditure · no data", exact: true })
+      .getByRole("radio", { name: "Approved", exact: true })
       .isChecked(),
   );
   await page
     .getByRole("status")
     .filter({
-      hasText: "Expenditure figures for 2026/27 are not yet published.",
+      hasText:
+        "Expenditure figures for 2026/27 are not yet published. Showing the approved budget.",
     })
     .waitFor();
   assert.equal(urlYear(page), 2027);

@@ -94,7 +94,7 @@ import { BudgetChfConversionDetails } from "@/components/BudgetChfConversionDeta
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { YearNotice } from "@/components/YearNotice";
-import { StageNotice } from "@/components/StageNotice";
+import { StageFallbackNotice, StageNotice } from "@/components/StageNotice";
 import { GroupBySelect } from "@/components/GroupBySelect";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
@@ -1887,12 +1887,15 @@ export function BudgetTreemap({
 
       const subgroups = sections.map((section) => {
         if (ppbGrouping === "section") {
+          // The tile is the section: one label, so that the list does not
+          // show the section title twice (as a group and as its only row).
+          const label = `Section ${section.code ?? ""}: ${section.label}`;
           return {
             key: section.id,
-            label: `Section ${section.code ?? ""}: ${section.label}`,
+            label,
             data: section,
             labelVisibility: "tooltip-only" as const,
-            leaves: [leaf(section, section.label, color)],
+            leaves: [leaf(section, label, color)],
           };
         }
 
@@ -1987,7 +1990,8 @@ export function BudgetTreemap({
 
       rows.push({
         key: part.id,
-        label: `${part.code ? `Part ${part.code}: ` : ""}${PART_SHORT_NAMES[part.code ?? ""] ?? part.label}`,
+        // The official part title, as printed in the budget document.
+        label: `${part.code ? `Part ${part.code}: ` : ""}${part.label}`,
         value: part.amount,
         color,
         data: part,
@@ -2215,7 +2219,11 @@ export function BudgetTreemap({
       const value = !evidence.length ? "Not available" : formatBudget(amount);
       return {
         key: source,
-        label: fundingLabel(source),
+        // Regular-budget totals include staff assessment (Part XIV).
+        label:
+          source === "regular_budget"
+            ? `${fundingLabel(source)} (gross)`
+            : fundingLabel(source),
         value: (
           <Tooltip
             interactive
@@ -2417,6 +2425,10 @@ export function BudgetTreemap({
           {stageSource.sourceDocument}
         </a>
         ).
+        {metric === "approved" &&
+          ` This is the appropriation approved by the General Assembly; revisions made later in ${stageSource.dataYear ?? year} are not included.`}{" "}
+        Regular-budget amounts are gross: they include Part XIV, Staff
+        assessment (section 36).
       </>
     ) : null;
 
@@ -2579,6 +2591,16 @@ export function BudgetTreemap({
             controlsClassName={CONTROL_ROW_CLASS}
             secondaryControls={
               <>
+                {stage && stages && (
+                  <div className="mt-2">
+                    <StageFallbackNotice
+                      year={calendarYear}
+                      stage={stage}
+                      stages={stages}
+                      kind={yearKind}
+                    />
+                  </div>
+                )}
                 {stageSentence && (
                   <p className="mt-2 text-sm text-gray-600">{stageSentence}</p>
                 )}

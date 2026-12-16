@@ -48,6 +48,16 @@ import { useListOptions } from "@/hooks/useListOptions";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
+const STAFF_ASSESSMENT_LABEL =
+  "Staff assessment (budget section 36, not an entity; the source spreads it across the priority areas)";
+
+/**
+ * Years whose compilation uses approved budget allocations (apportionments)
+ * for the peacekeeping missions and the support account, not expenditure
+ * (docs/methodology/secretariat-overview.md).
+ */
+const PEACEKEEPING_APPROVED_YEARS: readonly number[] = [2025];
+
 function sumCells(cells: SecretariatOverviewCell[]) {
   return cells.reduce((sum, cell) => sum + cell.amount, 0);
 }
@@ -295,13 +305,19 @@ export function SecretariatOverview() {
       ): GroupedTreemapLeaf<OverviewTile, never> => ({
         key: tile.id,
         label:
-          tile.entity.code === "STA" ? "Staff Assessment" : tile.entity.code,
+          tile.entity.code === "STA" ? "Staff assessment" : tile.entity.code,
+        // Staff assessment is a budget section (36), not an entity; the
+        // source spreads its total across the priority areas.
         fullLabel:
-          tile.entity.name || entityNames[tile.entity.code] || undefined,
+          tile.entity.code === "STA"
+            ? STAFF_ASSESSMENT_LABEL
+            : tile.entity.name || entityNames[tile.entity.code] || undefined,
         listLabel:
-          tile.entity.name && tile.entity.name !== tile.entity.code
-            ? `${tile.entity.name} (${tile.entity.code})`
-            : undefined,
+          tile.entity.code === "STA"
+            ? STAFF_ASSESSMENT_LABEL
+            : tile.entity.name && tile.entity.name !== tile.entity.code
+              ? `${tile.entity.name} (${tile.entity.code})`
+              : undefined,
         value: tile.value,
         data: tile,
         ...fundingSplit(tile, color),
@@ -458,7 +474,17 @@ export function SecretariatOverview() {
             }))}
           />
         }
-        secondaryControls={<div ref={setKeyPanel} />}
+        secondaryControls={
+          <>
+            {PEACEKEEPING_APPROVED_YEARS.includes(current.meta.year) && (
+              <p className="mt-2 text-sm text-gray-600">
+                Peacekeeping figures for {current.meta.year} are approved budget
+                allocations (apportionments), not expenditure.
+              </p>
+            )}
+            <div ref={setKeyPanel} />
+          </>
+        }
         rows={rows
           .map((row) => ({
             ...row,

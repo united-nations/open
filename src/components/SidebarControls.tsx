@@ -7,9 +7,16 @@ import {
   type DetailPanelAction,
 } from "@un-eosg/ui/components/detail-panel-controls";
 import { backToPreviousPanel, usePanelTrailBack } from "@/hooks/useDeepLink";
-import { STAGE_PARAM, stageInSearch, yearInSearch } from "@/lib/globalYear";
+import {
+  STAGE_PARAM,
+  effectiveStage,
+  stageInSearch,
+  yearInSearch,
+} from "@/lib/globalYear";
 import { pageYears } from "@/lib/pageYears";
 import { YEAR_PARAM } from "@/lib/yearParam";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 interface SidebarControlsProps {
   onClose: () => void;
@@ -87,11 +94,11 @@ async function copySidebarLink(
   // A shared link always names the year (and the budget stage), so that it
   // shows the same data after the default year changes.
   const { pathname, search } = window.location;
-  const query = new URLSearchParams({
-    [YEAR_PARAM]: String(yearInSearch(search)),
-  });
-  if (pageYears(pathname)?.stages)
-    query.set(STAGE_PARAM, stageInSearch(search));
+  const route = pathname.slice(basePath.length) || "/";
+  const year = yearInSearch(search, route);
+  const query = new URLSearchParams({ [YEAR_PARAM]: String(year) });
+  if (pageYears(route)?.stages)
+    query.set(STAGE_PARAM, effectiveStage(route, year, stageInSearch(search)));
   const url = `${window.location.origin}${pathname}?${query}#${hash}`;
   try {
     await navigator.clipboard.writeText(url);

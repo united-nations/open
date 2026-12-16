@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SecretariatMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
+import { ProgrammeBudgetSectionTable } from "@/components/ProgrammeBudgetSectionTable";
 import { ProgrammeBudgetTrends } from "@/components/ProgrammeBudgetTrends";
 import { programmeBudgetTrendRows } from "@/lib/staticTrendData";
 import { RegularBudgetView } from "@/components/RegularBudgetView";
@@ -30,6 +31,7 @@ export default async function ProgrammeBudgetPage() {
       />
       <PageBody>
         <RegularBudgetView />
+        <ProgrammeBudgetSectionTable />
         <ProgrammeBudgetTrends datasets={trends} />
       </PageBody>
       <SecretariatMethodologyLink page="programme-budget" />

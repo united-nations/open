@@ -41,7 +41,7 @@ import {
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { PeacekeepingMissionSidebar } from "@/components/PeacekeepingMissionSidebar";
 import { PeacekeepingAccountSidebar } from "@/components/PeacekeepingAccountSidebar";
-import { StageNotice } from "@/components/StageNotice";
+import { StageFallbackNotice, StageNotice } from "@/components/StageNotice";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -780,6 +780,12 @@ export function PeacekeepingBudgetView() {
           </div>
         }
       >
+        <StageFallbackNotice
+          year={calendarYear}
+          stage={metric}
+          stages={METRIC_YEARS}
+          kind="peacekeeping"
+        />
         {showMap && hasData && <div className="mb-3">{mapSearch.field}</div>}
         {/* Filter and colour key: the control directly above the chart. */}
         <div

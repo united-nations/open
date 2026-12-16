@@ -43,17 +43,25 @@ try {
       metric.toLowerCase(),
     );
     if (min > 2019) {
+      // A year without the stage shows the first stage that has figures
+      // (here expenditure), with a one-line notice; the URL keeps the stage.
       await chooseYear(selector, String(min - 1));
       assert.equal(
         await page
-          .getByRole("radio", { name: `${metric} · no data`, exact: true })
+          .getByRole("radio", { name: "Expenditure", exact: true })
           .isChecked(),
         true,
-        `${metric} stays selected without data for ${min - 1}`,
+        `Expenditure shown without ${metric} data for ${min - 1}`,
+      );
+      assert.equal(
+        new URL(page.url()).searchParams.get("stage"),
+        metric.toLowerCase(),
       );
       await page
         .getByRole("status")
-        .filter({ hasText: metric })
+        .filter({
+          hasText: `No ${metric.toLowerCase()} figures for ${min - 1}. Showing expenditure.`,
+        })
         .first()
         .waitFor();
     }
@@ -68,12 +76,24 @@ try {
       );
     }
   }
-  // Pages never change the year or the stage by themselves.
-  await stageRadio("Expenditure").check({ force: true });
+  // Proposed 2027. A year without the stage keeps its year and shows a
+  // stage that has figures; choosing a stage without figures for the year
+  // moves to the nearest year with that stage.
   assert.equal(urlYear(page), 2027);
+  await stageRadio("Expenditure").check({ force: true });
+  await page.waitForFunction(
+    () => new URL(location.href).searchParams.get("year") === "2025",
+  );
+  await page.goto(
+    `${portalUrl}/secretariat/programme-budget/?year=2027&stage=expenditure`,
+    { waitUntil: "networkidle" },
+  );
   await page
     .getByRole("status")
-    .filter({ hasText: "Expenditure figures for 2027 are not yet published." })
+    .filter({
+      hasText:
+        "Expenditure figures for 2027 are not yet published. Showing the proposed budget.",
+    })
     .waitFor();
   await chooseYear(selector, "2025");
   assert.equal(await selectedYearLabel(selector), "2025");
