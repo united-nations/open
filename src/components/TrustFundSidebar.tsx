@@ -1,4 +1,5 @@
 "use client";
+import { fundStatementLine } from "@/lib/trustFundStatement";
 import { ExpandHint } from "@/components/ExpandHint";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
@@ -626,6 +627,9 @@ function TrustFundDetails({
         .flatMap((destination) => destination.supportingSources ?? []),
     ) ?? [];
   const maximum = Math.max(0, ...donorRows.map((donor) => donor.amount));
+  const statementLine = contributors
+    ? fundStatementLine(contributors, codes)
+    : null;
   let backNode = nodes.find((item) => item.id === node.parentId);
   while (backNode?.detailGrouping)
     backNode = nodes.find((item) => item.id === backNode?.parentId);
@@ -921,6 +925,15 @@ function TrustFundDetails({
                     <p className="text-sm text-gray-500">
                       No named contributor amounts are available for this fund
                       in this year.
+                    </p>
+                  )}
+                  {statementLine && (
+                    <p className="mt-3 text-sm text-gray-600">
+                      The statement reports{" "}
+                      {formatBudget(statementLine.statement)} of contributions
+                      and transfers for this fund.
+                      {Math.abs(statementLine.difference) >= 1 &&
+                        ` The contributor rows add up to ${formatBudget(statementLine.rows)}. The source data does not itemize the difference of ${formatBudget(statementLine.difference)} for this fund.`}
                     </p>
                   )}
                   <p className="mt-3 text-sm text-gray-500">
