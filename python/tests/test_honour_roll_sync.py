@@ -305,3 +305,19 @@ class HonourRollFetchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewYorkDateTests(unittest.TestCase):
+    def test_sync_year_follows_new_york_date(self):
+        # 31 Dec 2025 23:30 in New York is already 1 Jan 2026 in UTC (review C-31).
+        from datetime import datetime as real_datetime, timezone as tz
+        import sync_honour_roll as module
+
+        class FixedDateTime(real_datetime):
+            @classmethod
+            def now(cls, zone=None):
+                moment = real_datetime(2026, 1, 1, 4, 30, tzinfo=tz.utc)
+                return moment.astimezone(zone) if zone else moment
+
+        with unittest.mock.patch.object(module, "datetime", FixedDateTime):
+            self.assertEqual(module.new_york_today().isoformat(), "2025-12-31")

@@ -13,6 +13,7 @@ from datetime import date, datetime, timezone
 import hashlib
 import importlib.util
 import json
+from zoneinfo import ZoneInfo
 import math
 import os
 from pathlib import Path
@@ -188,11 +189,17 @@ def atomic_write(path: Path, content: bytes) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def new_york_today() -> date:
+    return datetime.now(ZoneInfo("America/New_York")).date()
+
+
 def sync(
     data_dir: Path, evidence_dir: Path, *, check: bool = False,
     diagnostics_dir: Path | None = None, today: date | None = None,
 ) -> bool:
-    today = today or datetime.now(timezone.utc).date()
+    # The honour roll follows UN Headquarters dates: until midnight New York
+    # time on 31 December, payments still belong to that year (review C-31).
+    today = today or new_york_today()
     year = today.year
     # Rollover needs a reviewed annual circular; never relabel last year's bills.
     manifest = json.loads((data_dir / "manifest.json").read_text())
