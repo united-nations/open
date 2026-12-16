@@ -25,7 +25,7 @@ export const CHARTS = {
     title: "Organizations",
     dataset: "ceb-finance",
     basis:
-      "Expenditure and revenue from audited financial statements, by calendar year.",
+      "Expenditure and revenue from audited financial statements, by financial year (peacekeeping operations: July to June).",
     covers:
       "Organizations that report to CEB. Not the World Bank Group or the IMF.",
     notes: ["system-chart-grouping", "ceb-gross-totals", "nominal-usd"],
@@ -34,7 +34,7 @@ export const CHARTS = {
     title: "Organization trends",
     dataset: "ceb-finance",
     basis:
-      "Expenditure and revenue from audited financial statements, by calendar year.",
+      "Expenditure and revenue from audited financial statements, by financial year (peacekeeping operations: July to June).",
     covers: "Organizations that report to CEB.",
     notes: ["ceb-coverage-by-year", "gaps-are-not-zero", "nominal-usd"],
   },
@@ -42,14 +42,15 @@ export const CHARTS = {
     title: "Contributors",
     dataset: "ceb-finance",
     basis:
-      "Revenue that organizations recorded, by contributor and calendar year.",
+      "Revenue that organizations recorded, by contributor and financial year (peacekeeping operations: July to June).",
     covers: "Contributors to the organizations that report to CEB.",
     notes: ["ceb-revenue-not-cash", "ceb-gross-totals", "nominal-usd"],
   },
   "functions-chart": {
     title: "Functions",
     dataset: "ceb-finance",
-    basis: "Expenditure from audited statements by function, by calendar year.",
+    basis:
+      "Expenditure from audited statements by function, by financial year (peacekeeping operations: July to June).",
     covers: "Organizations that report to CEB.",
     notes: ["functions-2018-classification", "ceb-gross-totals", "nominal-usd"],
   },
@@ -57,14 +58,15 @@ export const CHARTS = {
     title: "Locations",
     dataset: "ceb-finance",
     basis:
-      "Expenditure from audited statements by country and region, by calendar year.",
+      "Expenditure from audited statements by country and region, by financial year (peacekeeping operations: July to June).",
     covers: "Organizations that report to CEB.",
     notes: ["location-totals-not-allocated", "map-boundaries", "nominal-usd"],
   },
   "goals-treemap": {
     title: "Goals",
     dataset: "ceb-finance",
-    basis: "Expenditure by Sustainable Development Goal, by calendar year.",
+    basis:
+      "Expenditure by Sustainable Development Goal, as accrual expenses or budgetary-basis expenditure, by financial year (peacekeeping operations: July to June).",
     covers: "Organizations that report to CEB.",
     notes: ["sdg-snapshots-not-comparable", "nominal-usd"],
   },
