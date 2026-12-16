@@ -31,6 +31,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -38,6 +39,7 @@ from urllib.parse import quote
 import pymupdf
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils import parse_accounting_amount
 
 ROOT = Path(__file__).resolve().parents[1]

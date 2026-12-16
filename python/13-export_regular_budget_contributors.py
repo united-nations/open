@@ -25,10 +25,10 @@ import pandas as pd
 import pymupdf
 import requests
 
-from utils import MEMBER_STATE_NAME_ALIASES, member_state_name
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from utils import MEMBER_STATE_NAME_ALIASES, member_state_name
 from regular_budget_assessment_controls import printed_assessment_control, validate_assessment_dollars
 
 OUT = Path("public/data")
