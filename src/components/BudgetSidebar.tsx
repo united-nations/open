@@ -53,6 +53,11 @@ import { TrustFundSidebar } from "@/components/TrustFundSidebar";
 import { ProgrammeBudgetNodeTrend } from "@/components/ProgrammeBudgetNodeTrend";
 import { budgetMeasureLabel } from "@/lib/budgetMeasure";
 import { notFinalReference } from "@/lib/provisionalExpenditure";
+import {
+  budgetNodeDisclosures,
+  formatPrintedUsd,
+  type BudgetDisclosure,
+} from "@/lib/budgetDisclosures";
 
 interface BudgetSidebarProps {
   /** The node id from the panel hash; the same in every year. */
@@ -439,6 +444,56 @@ export function BudgetPanelShell({
   );
 }
 
+/** One export disclosure on the figure: what it includes or how it differs from print. */
+function BudgetDisclosureItem({ item }: { item: BudgetDisclosure }) {
+  switch (item.kind) {
+    case "note":
+      return <p>{item.text}</p>;
+    case "basis":
+      return (
+        <div>
+          <p>{item.text}</p>
+          <SourceReferenceLinks references={[item.reference]} />
+        </div>
+      );
+    case "control":
+      return (
+        <div className="space-y-1 text-xs">
+          <RowDetailsAmount
+            label={`Printed in ${item.control}`}
+            value={formatPrintedUsd(item.printedAmount)}
+          />
+          <RowDetailsAmount
+            label="Regular budget shown here"
+            value={formatPrintedUsd(item.shownAmount)}
+          />
+          <RowDetailsAmount
+            label="Difference"
+            value={formatPrintedUsd(item.difference)}
+          />
+        </div>
+      );
+    case "sourceDiscrepancy":
+      return (
+        <div className="space-y-1 text-xs">
+          <RowDetailsAmount
+            label={`Subtotal printed in ${item.reference.symbol}`}
+            value={formatPrintedUsd(item.printedAmount)}
+          />
+          <RowDetailsAmount
+            label="Sum of the itemized rows, shown here"
+            value={formatPrintedUsd(item.childAmount)}
+          />
+          <SourceReferenceLinks references={[item.reference]} />
+        </div>
+      );
+    default: {
+      const unknown: never = item;
+      throw new Error(`Unknown budget disclosure ${JSON.stringify(unknown)}`);
+    }
+  }
+}
+
 function BudgetDetailSidebar({
   node,
   parent,
@@ -498,6 +553,7 @@ function BudgetDetailSidebar({
       (childrenByParent[breakdownNodes[0].id] ?? []).length === 0
     );
   const fundingEntries = budgetFundingEntries(node);
+  const disclosures = budgetNodeDisclosures(node);
   const childSum = childNodes.reduce((sum, child) => sum + child.amount, 0);
   const childGap = node.amount - childSum;
   const sourceMetric =
@@ -740,6 +796,19 @@ function BudgetDetailSidebar({
                       years={years}
                     />
                   )}
+              </div>
+            </div>
+          )}
+
+          {disclosures.length > 0 && (
+            <div>
+              <FinancialPanelHeading subheading className="mb-2">
+                Notes on this figure
+              </FinancialPanelHeading>
+              <div className="space-y-3 text-sm text-gray-700">
+                {disclosures.map((item) => (
+                  <BudgetDisclosureItem key={item.kind} item={item} />
+                ))}
               </div>
             </div>
           )}
