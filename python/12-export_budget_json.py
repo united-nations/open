@@ -104,9 +104,13 @@ from pathlib import Path
 from domain_taxonomies import load_secretariat_taxonomies
 from budget_source_exceptions import (
     apply_annual_exceptions,
+    assert_footnote_rules_applied,
     assert_page_reviews_applied,
+    assert_value_corrections_applied,
     correct_ola_year,
     correct_verified_pdf_pages,
+    merge_split_funding_rows,
+    strip_reviewed_footnote_markers,
 )
 from ppb_funding_coverage import validate_section1_funding
 from ppb_chf_layout import add_chf_layout
@@ -1309,6 +1313,26 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
     }
 
 
+# The release words its notes for the expenditure tree. An approved or
+# proposed file names its own stage instead.
+STAGE_NOTE_WORDING = (
+    ("The expenditure total is source-linked;", "The {metric} total is source-linked;"),
+    ("and is not treated as expenditure.", "and is not treated as part of the {metric} budget."),
+)
+# Notes that speak of expenditure on purpose.
+STAGE_NOTES_ABOUT_EXPENDITURE = ("no historical expenditure is inferred",)
+
+
+def stage_note(note: str, metric: str) -> str:
+    for old, new in STAGE_NOTE_WORDING:
+        note = note.replace(old, new.format(metric=metric))
+    if "expenditure" in note.casefold() and not any(
+        phrase in note for phrase in STAGE_NOTES_ABOUT_EXPENDITURE
+    ):
+        raise ValueError(f"A {metric} note speaks of expenditure: {note!r}")
+    return note
+
+
 def annual_metric_payload(payload: dict, metric: str) -> dict:
     """Project one PPB edition onto the budget year named by one metric.
 
@@ -1347,6 +1371,8 @@ def annual_metric_payload(payload: dict, metric: str) -> dict:
         node["metricAmounts"] = {metric: selected_amount}
         if metric != "expenditure":
             node["amount"] = selected_amount
+            if node.get("note"):
+                node["note"] = stage_note(node["note"], metric)
             for key in (
                 "allSourcesAmount", "fundingBreakdownTotal", "fundingDifference",
                 "breakdowns", "breakdown", "sources", "source",
@@ -1539,7 +1565,8 @@ def prune_unpriced_nodes(payload: dict) -> None:
     the extrabudgetary subprogramme rows of Sect. 4 and Sect. 27). With no
     regular-budget value they would show as $0. A node goes when it has no
     value and no descendant with a value; `meta.prunedNodes` lists each one.
-    A printed zero is a value and stays.
+    A printed zero is a value and stays, and so does a row marked
+    `notPublished`.
     """
     metric = payload["meta"]["measure"]
     assert metric in ("approved", "proposed"), f"no pruning for the {metric} stage"
@@ -1551,7 +1578,9 @@ def prune_unpriced_nodes(payload: dict) -> None:
 
     def has_value(node: dict) -> bool:
         if node["id"] not in keep:
-            own = bool(node.get("values"))
+            # A row the source leaves outside the stage total stays, shown as
+            # "Not published" (mark_proposed_outside_total).
+            own = bool(node.get("values")) or bool(node.get("notPublished"))
             below = [has_value(child) for child in children.get(node["id"], [])]
             keep[node["id"]] = own or any(below)
         return keep[node["id"]]
@@ -1994,6 +2023,7 @@ def export(*, pdf_page_index: bool = True) -> None:
     for edition in PPB_EDITIONS:
         source_path = SRC / "ppb" / f"{edition}.json"
         view = json.loads(source_path.read_text())
+        merge_split_funding_rows(view, edition, strip_reviewed_footnote_markers(view, edition))
         financial_path = SRC / "financial" / f"{edition}.json"
         assert financial_path.is_file(), f"PPB {edition}: missing released financial source"
         financial = json.loads(financial_path.read_text())
@@ -2025,6 +2055,8 @@ def export(*, pdf_page_index: bool = True) -> None:
             print(f"  - not drawn: {o['label']} — {o['reason']}"
                   f"{' It publishes ' + values + '.' if values else ''}")
     assert_page_reviews_applied()
+    assert_footnote_rules_applied(set(PPB_EDITIONS))
+    assert_value_corrections_applied()
 
     # Later editions supersede earlier observations for the same fiscal lens.
     supplement = load_supplement()

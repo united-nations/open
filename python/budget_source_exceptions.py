@@ -4,6 +4,7 @@ The immutable release is never edited. Keep printed source inconsistencies;
 only superseded controls and independently verified missing detail are repaired.
 """
 import json
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -381,7 +382,7 @@ def disclose_section8_introduction_difference(payload, metric):
 
 # Reviewed basis notes on single figures: what the printed amount includes.
 # (metric, year, node id) -> (note, symbol, pdf page).
-SECTION33_MAJOR_CONSTRUCTION = 'section-33~section-special-purpose-allocations~major-construction-projectsb'
+SECTION33_MAJOR_CONSTRUCTION = 'section-33~section-special-purpose-allocations~major-construction-projects'
 REVIEWED_BASIS_NOTES = {
     ('approved', 2022, 'section-3~special-political-missions~unama-and-unami~unama'): (
         'The 2022 appropriation shown ($44,900) is only the UNAMA share of the additional resources '
@@ -698,10 +699,45 @@ def add_resident_coordinator_extrabudgetary(payload, financial, citation_source)
     payload['meta']['metrics']['expenditure']['total'] = root['amount']
 
 
+def mark_proposed_outside_total(payload, metric, financial):
+    """Major construction projects: "Not published" in the proposed stage, not $0.
+
+    Sect. 33 prints a dash for the row and its projects; footnote b says that
+    the indicative amounts are in the annex, for information only, and outside
+    the section total (see REVIEWED_BASIS_NOTES). The rows keep no value, so
+    nothing is added to any total, and `notPublished` keeps them in the file.
+    Every row must be a printed dash; anything else stops the export.
+    """
+    if (metric, payload['meta']['year'], SECTION33_MAJOR_CONSTRUCTION) not in REVIEWED_BASIS_NOTES:
+        return
+    nodes = {n['id']: n for n in payload['nodes']}
+    if SECTION33_MAJOR_CONSTRUCTION not in nodes:
+        raise ValueError(f"proposed {payload['meta']['year']}: no {SECTION33_MAJOR_CONSTRUCTION}")
+    states = {o['observationId']: o.get('valueState') for o in financial['observations']}
+    cell_state = {c['sourceCellId']: states.get(c['observationId'])
+                  for c in financial['sourceCells'] if c.get('observationId')}
+    rows = [n for n in payload['nodes']
+            if n['id'] == SECTION33_MAJOR_CONSTRUCTION or n['id'].startswith(SECTION33_MAJOR_CONSTRUCTION + '~')]
+    for node in rows:
+        refs = node.get('metricSources', {}).get(metric, {}).get('regular_budget', [])
+        if node['values'] != {'regular_budget': 0} or not refs or any(
+                cell_state.get(ref.get('sourceCellId')) != 'printed_dash_to_arithmetic_zero' for ref in refs):
+            raise ValueError(f"proposed {payload['meta']['year']} {node['id']}: not a printed dash; review the annex rule")
+    for node in rows:
+        node['values'] = {}
+        node['metricValues'] = {metric: {}}
+        node['metricAmounts'] = {metric: 0}
+        node['amount'] = 0
+        node['notPublished'] = True
+        node.get('metricSources', {}).pop(metric, None)
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
     add_basis_notes(payload, metric)
+    mark_proposed_outside_total(payload, metric, financial)
     disclose_section8_introduction_difference(payload, metric)
     if metric == 'expenditure':
+        apply_reviewed_value_corrections(payload, metric, financial)
         disclose_introduction_expenditure_differences(payload)
         bind_expenditure_subtotals(payload, financial, citation_source)
         add_resident_coordinator_extrabudgetary(payload, financial, citation_source)
@@ -1030,3 +1066,204 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
     payload['meta']['total'] = root['amount']
     payload['meta']['metrics'][metric]['total'] = root['amount']
     label_section3_requirements_basis(payload, metric)
+
+
+# --------------------------------------------------------------------------
+# Footnote markers in row labels
+# --------------------------------------------------------------------------
+
+FOOTNOTE_MARKERS = json.loads(
+    (Path(__file__).resolve().parents[1] / 'data/ppb-reviewed-footnote-markers.json').read_text(encoding='utf-8')
+)
+APPLIED_FOOTNOTE_RULES = set()
+
+
+def _footnote_rules(edition):
+    rules = {}
+    for rule in FOOTNOTE_MARKERS['rules']:
+        if rule['edition'] != edition:
+            continue
+        marker = rule['marker']
+        if not re.fullmatch(r'[a-z]', marker) or not rule['printedLabel'].endswith(marker):
+            raise ValueError(f"Footnote rule {rule['printedLabel']!r}: the marker is not the last letter of the label")
+        if not rule['cells']:
+            raise ValueError(f"Footnote rule {rule['printedLabel']!r}: no source cell")
+        rules[rule['printedLabel']] = rule
+    return rules
+
+
+def strip_reviewed_footnote_markers(view, edition):
+    """Remove a printed superscript footnote letter from a released row label.
+
+    The DOCX prints the marker as a superscript run; the release joins it to
+    the label ("UNOGa"), and so to the node id. Only the exact labels in
+    data/ppb-reviewed-footnote-markers.json change, and only by their last
+    letter. Returns the tree ids of the nodes that changed.
+    """
+    rules = _footnote_rules(edition)
+    changed = set()
+    for node in view['nodes']:
+        rule = rules.get(node['label'])
+        if rule:
+            node['label'] = node['label'][:-len(rule['marker'])].rstrip()
+            changed.add(node['treeNodeId'])
+            APPLIED_FOOTNOTE_RULES.add((edition, rule['printedLabel']))
+    return changed
+
+
+def assert_footnote_rules_applied(editions):
+    expected = {(rule['edition'], rule['printedLabel']) for rule in FOOTNOTE_MARKERS['rules']
+                if rule['edition'] in editions}
+    stale = sorted(expected - APPLIED_FOOTNOTE_RULES)
+    if stale:
+        raise ValueError(f'{len(stale)} reviewed footnote markers match no released label: {stale[:5]}')
+
+
+FUNDING_STREAMS = ('regular_budget', 'other_assessed', 'extrabudgetary')
+
+
+def _published(node, funding):
+    return ((node['values'].get(funding) or {}).get('total') or {}).get('money') is not None
+
+
+def merge_split_funding_rows(view, edition, relabelled):
+    """Join sibling rows that are one unit printed in two funding tables.
+
+    The regular-budget table and the extrabudgetary table print the same
+    subprogramme; when only one of them carries a footnote marker, the
+    release makes two siblings. After the reviewed marker is removed they
+    have the same label. They become one node with the funding streams of
+    both, and their children are joined the same way. Only siblings of a
+    relabelled node (or children of joined nodes) are joined, and only when
+    each funding stream is published by at most one of them.
+    """
+    nodes = view['nodes']
+    by_id = {n['treeNodeId']: n for n in nodes}
+    children = {}
+    for n in nodes:
+        children.setdefault(n['parentTreeNodeId'], []).append(n)
+    removed = set()
+    merged = []
+
+    def join(group):
+        keep = group[0]
+        for other in group[1:]:
+            for key in ('kind', 'code', 'chartTier', 'chartRole'):
+                if keep.get(key) != other.get(key):
+                    raise ValueError(f'PPB {edition}: cannot join {keep["label"]!r}: {key} differs')
+            if _published(keep, 'total_all_sources') or _published(other, 'total_all_sources'):
+                raise ValueError(f'PPB {edition}: cannot join {keep["label"]!r}: an all-source total is printed')
+            for funding in FUNDING_STREAMS:
+                if _published(other, funding):
+                    if _published(keep, funding):
+                        raise ValueError(f'PPB {edition}: cannot join {keep["label"]!r}: both print {funding}')
+                    keep['values'][funding] = other['values'][funding]
+            keep['entityRelationshipIds'] = list(dict.fromkeys(
+                (keep.get('entityRelationshipIds') or []) + (other.get('entityRelationshipIds') or [])))
+            keep.setdefault('joinedTreeNodeIds', []).append(other['treeNodeId'])
+            for child in children.pop(other['treeNodeId'], []):
+                child['parentTreeNodeId'] = keep['treeNodeId']
+                children.setdefault(keep['treeNodeId'], []).append(child)
+            children[other['parentTreeNodeId']].remove(other)
+            removed.add(other['treeNodeId'])
+        merged.append(keep['treeNodeId'])
+        join_children(keep['treeNodeId'], force=True)
+
+    def join_children(parent_id, force=False):
+        groups = {}
+        for child in children.get(parent_id, []):
+            groups.setdefault(child['label'], []).append(child)
+        for label, group in groups.items():
+            if len(group) > 1 and (force or any(n['treeNodeId'] in relabelled for n in group)):
+                join(group)
+
+    for parent_id in {by_id[t]['parentTreeNodeId'] for t in relabelled}:
+        join_children(parent_id)
+
+    view['nodes'] = [n for n in nodes if n['treeNodeId'] not in removed]
+    # A marker that was not reviewed would leave two siblings whose labels
+    # differ only by a trailing letter: stop rather than draw two tiles.
+    siblings = {}
+    for n in view['nodes']:
+        siblings.setdefault(n['parentTreeNodeId'], set()).add(n['label'])
+    for labels in siblings.values():
+        for label in labels:
+            if re.search(r'[a-h]$', label) and label[:-1].rstrip() in labels:
+                raise ValueError(f'PPB {edition}: sibling labels {label!r} and {label[:-1]!r}: '
+                                 'review the footnote marker in data/ppb-reviewed-footnote-markers.json')
+    return merged
+
+
+# --------------------------------------------------------------------------
+# Reviewed printed-value corrections
+# --------------------------------------------------------------------------
+
+VALUE_CORRECTIONS = json.loads(
+    (Path(__file__).resolve().parents[1] / 'data/ppb-reviewed-value-corrections.json').read_text(encoding='utf-8')
+)['corrections']
+APPLIED_VALUE_CORRECTIONS = set()
+
+
+def _outcome(difference, flagged):
+    if difference == 0:
+        return 'exact'
+    if abs(difference) <= ROUNDING_TOLERANCE:
+        return 'rounding_difference'
+    return 'printed_source_discrepancy' if flagged else 'unreconciled_difference'
+
+
+def apply_reviewed_value_corrections(payload, metric, financial):
+    """Replace a printed typo that its own table disproves (data/ppb-reviewed-value-corrections.json).
+
+    The released cell must still print the reviewed value, the node must show
+    it from that cell alone, and its parent must print the corrected amount
+    for the same funding source. The parent's reconciliation is recomputed;
+    no amount above the corrected row changes.
+    """
+    year = payload['meta']['year']
+    nodes = {n['id']: n for n in payload['nodes']}
+    for correction in VALUE_CORRECTIONS:
+        if (correction['metric'], correction['year']) != (metric, year):
+            continue
+        cell, funding = correction['sourceCellId'], correction['fundingSource']
+        printed, corrected = correction['printedAmountUsd'], correction['correctedAmountUsd']
+        observation = [o for o in financial['observations'] if o['observationId'] == cell]
+        if len(observation) != 1 or int(observation[0]['money']['amountExact']) != printed \
+                or observation[0].get('rawText') != correction['printed'] \
+                or observation[0]['lens']['fundingSource'] != funding:
+            raise ValueError(f'Reviewed value correction {cell}: the released cell changed')
+        targets = [n for n in payload['nodes']
+                   if [r.get('sourceCellId') for r in n.get('metricSources', {}).get(metric, {}).get(funding, [])] == [cell]]
+        if len(targets) != 1 or targets[0]['values'].get(funding) != printed:
+            raise ValueError(f'Reviewed value correction {cell}: expected one node showing {printed}')
+        node = targets[0]
+        parent = nodes[node['parentId']]
+        if parent['values'].get(funding) != corrected:
+            raise ValueError(f'Reviewed value correction {cell}: the parent does not print {corrected}')
+        delta = corrected - printed
+        node['values'][funding] = corrected
+        node['metricValues'][metric] = dict(node['values'])
+        node['amount'] += delta
+        node['metricAmounts'][metric] = node['amount']
+        for key in ('allSourcesAmount', 'fundingBreakdownTotal'):
+            if node.get(key) is not None:
+                node[key] += delta
+        ref, = node['metricSources'][metric][funding]
+        ref['operand'] = {**ref['operand'], 'amount': corrected}
+        ref['reviewedCorrection'] = {
+            'printed': correction['printed'], 'printedAmount': printed,
+            'evidence': correction['evidence'], 'pdfPage': correction['pdfPage'],
+        }
+        for key in (funding, 'selected_funding_sources'):
+            record = parent.get('breakdowns', {}).get(key)
+            if record and record.get('childAmount') is not None:
+                record['childAmount'] += delta
+                record['difference'] -= delta
+                record['outcome'] = _outcome(record['difference'], record['outcome'] == 'printed_source_discrepancy')
+        APPLIED_VALUE_CORRECTIONS.add(cell)
+
+
+def assert_value_corrections_applied():
+    stale = sorted({c['sourceCellId'] for c in VALUE_CORRECTIONS} - APPLIED_VALUE_CORRECTIONS)
+    if stale:
+        raise ValueError(f'Reviewed value corrections not applied: {stale}')

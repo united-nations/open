@@ -46054,556 +46054,24 @@
       }
     },
     {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "7",
-      "label": "Subregional activities for developmenta",
-      "order": 6,
-      "amount": 736000,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "extrabudgetary": 736000
-      },
-      "completeness": "not_published",
-      "metricValues": {
-        "expenditure": {
-          "extrabudgetary": 736000
-        }
-      },
-      "metricSources": {
-        "expenditure": {
-          "extrabudgetary": [
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0017|c0001",
-              "pdfPage": 128,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Subtotal, subprogramme 7",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "(2) Extrabudgetary",
-              "operand": {
-                "amount": 736000,
-                "currency": "USD"
-              },
-              "label": "extrabudgetary"
-            }
-          ]
-        }
-      },
-      "fundingBreakdownTotal": 736000,
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "other_assessed": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "extrabudgetary": {
-          "childAmount": 736100,
-          "difference": -100,
-          "outcome": "printed_source_discrepancy",
-          "completeness": "incomplete"
-        },
-        "total_all_sources": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "selected_funding_sources": {
-          "childAmount": 736100,
-          "difference": -100,
-          "outcome": "rounding_difference",
-          "completeness": "incomplete"
-        }
-      },
-      "sources": {
-        "extrabudgetary": {
-          "symbol": "A/76/6 (Sect. 18)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0017|c0001",
-          "pdfPage": 128,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "Subtotal, subprogramme 7",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "(2) Extrabudgetary"
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": 736000
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~a-subregional-activities-in-north-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "a",
-      "label": "(a) Subregional activities in North Africa",
-      "order": 0,
-      "amount": 48300,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "extrabudgetary": 48300
-      },
-      "completeness": "not_published",
-      "metricValues": {
-        "expenditure": {
-          "extrabudgetary": 48300
-        }
-      },
-      "metricSources": {
-        "expenditure": {
-          "extrabudgetary": [
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0012|c0001",
-              "pdfPage": 128,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "(a) Subregional activities in North Africa",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "(2) Extrabudgetary",
-              "operand": {
-                "amount": 48300,
-                "currency": "USD"
-              },
-              "label": "extrabudgetary"
-            }
-          ]
-        }
-      },
-      "fundingBreakdownTotal": 48300,
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "other_assessed": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "extrabudgetary": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "total_all_sources": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        }
-      },
-      "sources": {
-        "extrabudgetary": {
-          "symbol": "A/76/6 (Sect. 18)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0012|c0001",
-          "pdfPage": 128,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "(a) Subregional activities in North Africa",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "(2) Extrabudgetary"
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": 48300
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~b-subregional-activities-in-west-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "b",
-      "label": "(b) Subregional activities in West Africa",
-      "order": 1,
-      "amount": 598000,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "extrabudgetary": 598000
-      },
-      "completeness": "not_published",
-      "metricValues": {
-        "expenditure": {
-          "extrabudgetary": 598000
-        }
-      },
-      "metricSources": {
-        "expenditure": {
-          "extrabudgetary": [
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0013|c0001",
-              "pdfPage": 128,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "(b) Subregional activities in West Africa",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "(2) Extrabudgetary",
-              "operand": {
-                "amount": 598000,
-                "currency": "USD"
-              },
-              "label": "extrabudgetary"
-            }
-          ]
-        }
-      },
-      "fundingBreakdownTotal": 598000,
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "other_assessed": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "extrabudgetary": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "total_all_sources": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        }
-      },
-      "sources": {
-        "extrabudgetary": {
-          "symbol": "A/76/6 (Sect. 18)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0013|c0001",
-          "pdfPage": 128,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "(b) Subregional activities in West Africa",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "(2) Extrabudgetary"
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": 598000
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~c-subregional-activities-in-central-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "c",
-      "label": "(c) Subregional activities in Central Africa",
-      "order": 2,
-      "amount": 97600,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "extrabudgetary": 97600
-      },
-      "completeness": "not_published",
-      "metricValues": {
-        "expenditure": {
-          "extrabudgetary": 97600
-        }
-      },
-      "metricSources": {
-        "expenditure": {
-          "extrabudgetary": [
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0014|c0001",
-              "pdfPage": 128,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "(c) Subregional activities in Central Africa",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "(2) Extrabudgetary",
-              "operand": {
-                "amount": 97600,
-                "currency": "USD"
-              },
-              "label": "extrabudgetary"
-            }
-          ]
-        }
-      },
-      "fundingBreakdownTotal": 97600,
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "other_assessed": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "extrabudgetary": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "total_all_sources": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        }
-      },
-      "sources": {
-        "extrabudgetary": {
-          "symbol": "A/76/6 (Sect. 18)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0014|c0001",
-          "pdfPage": 128,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "(c) Subregional activities in Central Africa",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "(2) Extrabudgetary"
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": 97600
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~d-subregional-activities-in-east-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "d",
-      "label": "(d) Subregional activities in East Africa",
-      "order": 3,
-      "amount": -6200,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "extrabudgetary": -6200
-      },
-      "completeness": "not_published",
-      "metricValues": {
-        "expenditure": {
-          "extrabudgetary": -6200
-        }
-      },
-      "metricSources": {
-        "expenditure": {
-          "extrabudgetary": [
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0015|c0001",
-              "pdfPage": 128,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "(d) Subregional activities in East Africa",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "(2) Extrabudgetary",
-              "operand": {
-                "amount": -6200,
-                "currency": "USD"
-              },
-              "label": "extrabudgetary"
-            }
-          ]
-        }
-      },
-      "fundingBreakdownTotal": -6200,
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "other_assessed": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "extrabudgetary": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "total_all_sources": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        }
-      },
-      "sources": {
-        "extrabudgetary": {
-          "symbol": "A/76/6 (Sect. 18)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0015|c0001",
-          "pdfPage": 128,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "(d) Subregional activities in East Africa",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "(2) Extrabudgetary"
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": -6200
-      }
-    },
-    {
-      "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta~e-subregional-activities-in-southern-africa",
-      "parentId": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-developmenta",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "e",
-      "label": "(e) Subregional activities in Southern Africa",
-      "order": 4,
-      "amount": -1600,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "extrabudgetary": -1600
-      },
-      "completeness": "not_published",
-      "metricValues": {
-        "expenditure": {
-          "extrabudgetary": -1600
-        }
-      },
-      "metricSources": {
-        "expenditure": {
-          "extrabudgetary": [
-            {
-              "symbol": "A/76/6 (Sect. 18)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0016|c0001",
-              "pdfPage": 128,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "(e) Subregional activities in Southern Africa",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "(2) Extrabudgetary",
-              "operand": {
-                "amount": -1600,
-                "currency": "USD"
-              },
-              "label": "extrabudgetary"
-            }
-          ]
-        }
-      },
-      "fundingBreakdownTotal": -1600,
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "other_assessed": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "extrabudgetary": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "total_all_sources": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        }
-      },
-      "sources": {
-        "extrabudgetary": {
-          "symbol": "A/76/6 (Sect. 18)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0016|c0001",
-          "pdfPage": 128,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "(e) Subregional activities in Southern Africa",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "(2) Extrabudgetary"
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": -1600
-      }
-    },
-    {
       "id": "section-18~economic-commission-for-africa~programme-of-work~subregional-activities-for-development",
       "parentId": "section-18~economic-commission-for-africa~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "7",
       "label": "Subregional activities for development",
-      "order": 7,
-      "amount": 14013000,
+      "order": 6,
+      "amount": 14749000,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 14013000
+        "regular_budget": 14013000,
+        "extrabudgetary": 736000
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 14013000
+          "regular_budget": 14013000,
+          "extrabudgetary": 736000
         }
       },
       "metricSources": {
@@ -46626,10 +46094,29 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/76/6 (Sect. 18)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0017|c0001",
+              "pdfPage": 128,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Subtotal, subprogramme 7",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "(2) Extrabudgetary",
+              "operand": {
+                "amount": 736000,
+                "currency": "USD"
+              },
+              "label": "extrabudgetary"
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 14013000,
+      "fundingBreakdownTotal": 14749000,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 14013000,
@@ -46644,10 +46131,10 @@
           "completeness": "not_published"
         },
         "extrabudgetary": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
+          "childAmount": 736100,
+          "difference": -100,
+          "outcome": "printed_source_discrepancy",
+          "completeness": "incomplete"
         },
         "total_all_sources": {
           "childAmount": null,
@@ -46656,10 +46143,10 @@
           "completeness": "not_published"
         },
         "selected_funding_sources": {
-          "childAmount": 14013000,
-          "difference": 0,
-          "outcome": "exact",
-          "completeness": "complete"
+          "childAmount": 14749100,
+          "difference": -100,
+          "outcome": "rounding_difference",
+          "completeness": "incomplete"
         }
       },
       "sources": {
@@ -46674,11 +46161,23 @@
           "rowLabel": "Subtotal, subprogramme 7",
           "columnHeader": "2020 expenditure",
           "tableTitle": "(1) Regular budget"
+        },
+        "extrabudgetary": {
+          "symbol": "A/76/6 (Sect. 18)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0017|c0001",
+          "pdfPage": 128,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "Subtotal, subprogramme 7",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "(2) Extrabudgetary"
         }
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 14013000
+        "expenditure": 14749000
       }
     },
     {
@@ -46689,15 +46188,17 @@
       "code": "a",
       "label": "(a) Subregional activities in North Africa",
       "order": 0,
-      "amount": 2648000,
+      "amount": 2696300,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 2648000
+        "regular_budget": 2648000,
+        "extrabudgetary": 48300
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 2648000
+          "regular_budget": 2648000,
+          "extrabudgetary": 48300
         }
       },
       "metricSources": {
@@ -46720,10 +46221,29 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/76/6 (Sect. 18)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0012|c0001",
+              "pdfPage": 128,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "(a) Subregional activities in North Africa",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "(2) Extrabudgetary",
+              "operand": {
+                "amount": 48300,
+                "currency": "USD"
+              },
+              "label": "extrabudgetary"
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 2648000,
+      "fundingBreakdownTotal": 2696300,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -46762,11 +46282,23 @@
           "rowLabel": "(a) Subregional activities in North Africa",
           "columnHeader": "2020 expenditure",
           "tableTitle": "(1) Regular budget"
+        },
+        "extrabudgetary": {
+          "symbol": "A/76/6 (Sect. 18)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0012|c0001",
+          "pdfPage": 128,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "(a) Subregional activities in North Africa",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "(2) Extrabudgetary"
         }
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 2648000
+        "expenditure": 2696300
       }
     },
     {
@@ -46777,15 +46309,17 @@
       "code": "b",
       "label": "(b) Subregional activities in West Africa",
       "order": 1,
-      "amount": 3027500,
+      "amount": 3625500,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 3027500
+        "regular_budget": 3027500,
+        "extrabudgetary": 598000
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 3027500
+          "regular_budget": 3027500,
+          "extrabudgetary": 598000
         }
       },
       "metricSources": {
@@ -46808,10 +46342,29 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/76/6 (Sect. 18)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0013|c0001",
+              "pdfPage": 128,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "(b) Subregional activities in West Africa",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "(2) Extrabudgetary",
+              "operand": {
+                "amount": 598000,
+                "currency": "USD"
+              },
+              "label": "extrabudgetary"
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 3027500,
+      "fundingBreakdownTotal": 3625500,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -46850,11 +46403,23 @@
           "rowLabel": "(b) Subregional activities in West Africa",
           "columnHeader": "2020 expenditure",
           "tableTitle": "(1) Regular budget"
+        },
+        "extrabudgetary": {
+          "symbol": "A/76/6 (Sect. 18)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0013|c0001",
+          "pdfPage": 128,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "(b) Subregional activities in West Africa",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "(2) Extrabudgetary"
         }
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 3027500
+        "expenditure": 3625500
       }
     },
     {
@@ -46865,15 +46430,17 @@
       "code": "c",
       "label": "(c) Subregional activities in Central Africa",
       "order": 2,
-      "amount": 3408400,
+      "amount": 3506000,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 3408400
+        "regular_budget": 3408400,
+        "extrabudgetary": 97600
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 3408400
+          "regular_budget": 3408400,
+          "extrabudgetary": 97600
         }
       },
       "metricSources": {
@@ -46896,10 +46463,29 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/76/6 (Sect. 18)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0014|c0001",
+              "pdfPage": 128,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "(c) Subregional activities in Central Africa",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "(2) Extrabudgetary",
+              "operand": {
+                "amount": 97600,
+                "currency": "USD"
+              },
+              "label": "extrabudgetary"
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 3408400,
+      "fundingBreakdownTotal": 3506000,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -46938,11 +46524,23 @@
           "rowLabel": "(c) Subregional activities in Central Africa",
           "columnHeader": "2020 expenditure",
           "tableTitle": "(1) Regular budget"
+        },
+        "extrabudgetary": {
+          "symbol": "A/76/6 (Sect. 18)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0014|c0001",
+          "pdfPage": 128,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "(c) Subregional activities in Central Africa",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "(2) Extrabudgetary"
         }
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 3408400
+        "expenditure": 3506000
       }
     },
     {
@@ -46953,15 +46551,17 @@
       "code": "d",
       "label": "(d) Subregional activities in East Africa",
       "order": 3,
-      "amount": 2453300,
+      "amount": 2447100,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 2453300
+        "regular_budget": 2453300,
+        "extrabudgetary": -6200
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 2453300
+          "regular_budget": 2453300,
+          "extrabudgetary": -6200
         }
       },
       "metricSources": {
@@ -46984,10 +46584,29 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/76/6 (Sect. 18)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0015|c0001",
+              "pdfPage": 128,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "(d) Subregional activities in East Africa",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "(2) Extrabudgetary",
+              "operand": {
+                "amount": -6200,
+                "currency": "USD"
+              },
+              "label": "extrabudgetary"
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 2453300,
+      "fundingBreakdownTotal": 2447100,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -47026,11 +46645,23 @@
           "rowLabel": "(d) Subregional activities in East Africa",
           "columnHeader": "2020 expenditure",
           "tableTitle": "(1) Regular budget"
+        },
+        "extrabudgetary": {
+          "symbol": "A/76/6 (Sect. 18)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0015|c0001",
+          "pdfPage": 128,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "(d) Subregional activities in East Africa",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "(2) Extrabudgetary"
         }
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 2453300
+        "expenditure": 2447100
       }
     },
     {
@@ -47041,15 +46672,17 @@
       "code": "e",
       "label": "(e) Subregional activities in Southern Africa",
       "order": 4,
-      "amount": 2475800,
+      "amount": 2474200,
       "basis": "derived_available_funding_sum",
       "values": {
-        "regular_budget": 2475800
+        "regular_budget": 2475800,
+        "extrabudgetary": -1600
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 2475800
+          "regular_budget": 2475800,
+          "extrabudgetary": -1600
         }
       },
       "metricSources": {
@@ -47072,10 +46705,29 @@
               },
               "label": "regular budget"
             }
+          ],
+          "extrabudgetary": [
+            {
+              "symbol": "A/76/6 (Sect. 18)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0016|c0001",
+              "pdfPage": 128,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "(e) Subregional activities in Southern Africa",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "(2) Extrabudgetary",
+              "operand": {
+                "amount": -1600,
+                "currency": "USD"
+              },
+              "label": "extrabudgetary"
+            }
           ]
         }
       },
-      "fundingBreakdownTotal": 2475800,
+      "fundingBreakdownTotal": 2474200,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -47114,11 +46766,23 @@
           "rowLabel": "(e) Subregional activities in Southern Africa",
           "columnHeader": "2020 expenditure",
           "tableTitle": "(1) Regular budget"
+        },
+        "extrabudgetary": {
+          "symbol": "A/76/6 (Sect. 18)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2018%29&l=en&t=pdf#page=128",
+          "sourceCellId": "ppb2022:A_76_6 (SECT. 18)|word/document.xml|t0078|r0016|c0001",
+          "pdfPage": 128,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "(e) Subregional activities in Southern Africa",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "(2) Extrabudgetary"
         }
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 2475800
+        "expenditure": 2474200
       }
     },
     {
@@ -47128,7 +46792,7 @@
       "kind": "subprogramme",
       "code": "8",
       "label": "Economic development and planning",
-      "order": 8,
+      "order": 7,
       "amount": 2915300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -47249,7 +46913,7 @@
       "kind": "subprogramme",
       "code": "9",
       "label": "Poverty, inequality and social policy",
-      "order": 9,
+      "order": 8,
       "amount": 2770500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -54580,12 +54244,12 @@
       ]
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4",
       "parentId": "section-22~section-wide-allocations",
       "tier": "detail",
       "kind": "programme",
       "code": null,
-      "label": "Discontinued programmatic structure (discontinued subprogammes)a",
+      "label": "Discontinued programmatic structure (discontinued subprogammes)",
       "order": 2,
       "amount": 251400,
       "basis": "derived_available_funding_sum",
@@ -54725,8 +54389,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~social-development",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4~social-development",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -54813,8 +54477,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~technology-for-development-and-regional-integration",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4~technology-for-development-and-regional-integration",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
@@ -54904,8 +54568,8 @@
       ]
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~statistics-for-evidence-based-policymaking",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4~statistics-for-evidence-based-policymaking",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "5",
@@ -54992,8 +54656,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385~advancement-of-women",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-38f3385",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4~advancement-of-women",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-16a77b4",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "6",
@@ -55080,12 +54744,12 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e",
       "parentId": "section-22~section-wide-allocations",
       "tier": "detail",
       "kind": "programme",
       "code": null,
-      "label": "Discontinued programmatic structure (discontinued subprogrammes)a",
+      "label": "Discontinued programmatic structure (discontinued subprogrammes)",
       "order": 3,
       "amount": 8331300,
       "basis": "derived_available_funding_sum",
@@ -55225,8 +54889,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~social-development",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e~social-development",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -55313,8 +54977,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~technology-for-development-and-regional-integration",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e~technology-for-development-and-regional-integration",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
@@ -55401,8 +55065,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~statistics-for-evidence-based-policymaking",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e~statistics-for-evidence-based-policymaking",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "5",
@@ -55489,8 +55153,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab~advancement-of-women",
-      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-8a8c2ab",
+      "id": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e~advancement-of-women",
+      "parentId": "section-22~section-wide-allocations~discontinued-programmatic-structure-discontinued-sub-71de86e",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "6",
@@ -55577,12 +55241,12 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~approved-programmatic-structurea",
+      "id": "section-22~section-wide-allocations~approved-programmatic-structure",
       "parentId": "section-22~section-wide-allocations",
       "tier": "detail",
       "kind": "programme",
       "code": null,
-      "label": "Approved programmatic structurea",
+      "label": "Approved programmatic structure",
       "order": 4,
       "amount": 13889200,
       "basis": "derived_available_funding_sum",
@@ -55874,8 +55538,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~approved-programmatic-structurea~climate-change-and-natural-resource-sustainability",
-      "parentId": "section-22~section-wide-allocations~approved-programmatic-structurea",
+      "id": "section-22~section-wide-allocations~approved-programmatic-structure~climate-change-and-natural-resource-sustainability",
+      "parentId": "section-22~section-wide-allocations~approved-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "1",
@@ -55995,8 +55659,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~approved-programmatic-structurea~gender-justice-population-and-inclusive-development",
-      "parentId": "section-22~section-wide-allocations~approved-programmatic-structurea",
+      "id": "section-22~section-wide-allocations~approved-programmatic-structure~gender-justice-population-and-inclusive-development",
+      "parentId": "section-22~section-wide-allocations~approved-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
@@ -56120,8 +55784,8 @@
       ]
     },
     {
-      "id": "section-22~section-wide-allocations~approved-programmatic-structurea~shared-economic-prosperity",
-      "parentId": "section-22~section-wide-allocations~approved-programmatic-structurea",
+      "id": "section-22~section-wide-allocations~approved-programmatic-structure~shared-economic-prosperity",
+      "parentId": "section-22~section-wide-allocations~approved-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "3",
@@ -56241,8 +55905,8 @@
       }
     },
     {
-      "id": "section-22~section-wide-allocations~approved-programmatic-structurea~statistics-the-information-society-and-technology",
-      "parentId": "section-22~section-wide-allocations~approved-programmatic-structurea",
+      "id": "section-22~section-wide-allocations~approved-programmatic-structure~statistics-the-information-society-and-technology",
+      "parentId": "section-22~section-wide-allocations~approved-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
@@ -56366,8 +56030,8 @@
       ]
     },
     {
-      "id": "section-22~section-wide-allocations~approved-programmatic-structurea~2030-agenda-and-sdg-coordination",
-      "parentId": "section-22~section-wide-allocations~approved-programmatic-structurea",
+      "id": "section-22~section-wide-allocations~approved-programmatic-structure~2030-agenda-and-sdg-coordination",
+      "parentId": "section-22~section-wide-allocations~approved-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "5",
@@ -56491,8 +56155,8 @@
       ]
     },
     {
-      "id": "section-22~section-wide-allocations~approved-programmatic-structurea~governance-and-conflict-prevention",
-      "parentId": "section-22~section-wide-allocations~approved-programmatic-structurea",
+      "id": "section-22~section-wide-allocations~approved-programmatic-structure~governance-and-conflict-prevention",
+      "parentId": "section-22~section-wide-allocations~approved-programmatic-structure",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "6",
@@ -62632,26 +62296,47 @@
       }
     },
     {
-      "id": "section-27~section-wide-allocations~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
+      "id": "section-27~section-wide-allocations~programme-of-work~coordination-of-humanitarian-action-and-emergency-response",
       "parentId": "section-27~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "2",
-      "label": "Coordination of humanitarian action and emergency responsea",
+      "label": "Coordination of humanitarian action and emergency response",
       "order": 1,
-      "amount": 234530200,
+      "amount": 239846900,
       "basis": "derived_available_funding_sum",
       "values": {
+        "regular_budget": 5316700,
         "extrabudgetary": 234530200
       },
       "completeness": "not_published",
       "metricValues": {
         "expenditure": {
+          "regular_budget": 5316700,
           "extrabudgetary": 234530200
         }
       },
       "metricSources": {
         "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/76/6 (Sect. 27)",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
+              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0009|c0001",
+              "pdfPage": 45,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "2. Coordination of humanitarian action and emergency response",
+              "columnHeader": "2020 expenditure",
+              "tableTitle": "(1) Regular budget",
+              "operand": {
+                "amount": 5316700,
+                "currency": "USD"
+              },
+              "label": "regular budget"
+            }
+          ],
           "extrabudgetary": [
             {
               "symbol": "A/76/6 (Sect. 27)",
@@ -62673,7 +62358,7 @@
           ]
         }
       },
-      "fundingBreakdownTotal": 234530200,
+      "fundingBreakdownTotal": 239846900,
       "breakdowns": {
         "regular_budget": {
           "childAmount": null,
@@ -62701,6 +62386,18 @@
         }
       },
       "sources": {
+        "regular_budget": {
+          "symbol": "A/76/6 (Sect. 27)",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
+          "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0009|c0001",
+          "pdfPage": 45,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "financial_row_unique",
+          "rowLabel": "2. Coordination of humanitarian action and emergency response",
+          "columnHeader": "2020 expenditure",
+          "tableTitle": "(1) Regular budget"
+        },
         "extrabudgetary": {
           "symbol": "A/76/6 (Sect. 27)",
           "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=46",
@@ -62716,7 +62413,7 @@
       },
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
-        "expenditure": 234530200
+        "expenditure": 239846900
       }
     },
     {
@@ -62841,101 +62538,13 @@
       }
     },
     {
-      "id": "section-27~section-wide-allocations~programme-of-work~coordination-of-humanitarian-action-and-emergency-response",
-      "parentId": "section-27~section-wide-allocations~programme-of-work",
-      "tier": "detail",
-      "kind": "subprogramme",
-      "code": "2",
-      "label": "Coordination of humanitarian action and emergency response",
-      "order": 3,
-      "amount": 5316700,
-      "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 5316700
-      },
-      "completeness": "not_published",
-      "metricValues": {
-        "expenditure": {
-          "regular_budget": 5316700
-        }
-      },
-      "metricSources": {
-        "expenditure": {
-          "regular_budget": [
-            {
-              "symbol": "A/76/6 (Sect. 27)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-              "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0009|c0001",
-              "pdfPage": 45,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "2. Coordination of humanitarian action and emergency response",
-              "columnHeader": "2020 expenditure",
-              "tableTitle": "(1) Regular budget",
-              "operand": {
-                "amount": 5316700,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
-      },
-      "fundingBreakdownTotal": 5316700,
-      "breakdowns": {
-        "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "other_assessed": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "extrabudgetary": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        },
-        "total_all_sources": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
-        }
-      },
-      "sources": {
-        "regular_budget": {
-          "symbol": "A/76/6 (Sect. 27)",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2027%29&l=en&t=pdf#page=45",
-          "sourceCellId": "ppb2022:A_76_6 (SECT. 27)|word/document.xml|t0032|r0009|c0001",
-          "pdfPage": 45,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "financial_row_unique",
-          "rowLabel": "2. Coordination of humanitarian action and emergency response",
-          "columnHeader": "2020 expenditure",
-          "tableTitle": "(1) Regular budget"
-        }
-      },
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": 5316700
-      }
-    },
-    {
       "id": "section-27~section-wide-allocations~programme-of-work~emergency-support-services",
       "parentId": "section-27~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "4",
       "label": "Emergency support services",
-      "order": 4,
+      "order": 3,
       "amount": 27450000,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -63056,7 +62665,7 @@
       "kind": "subprogramme",
       "code": "5",
       "label": "Humanitarian emergency information and advocacy",
-      "order": 5,
+      "order": 4,
       "amount": 18795700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -63171,13 +62780,13 @@
       }
     },
     {
-      "id": "section-27~section-wide-allocations~programme-of-work~office-of-the-united-nations-emergency-ebola-respons-2db0961",
+      "id": "section-27~section-wide-allocations~programme-of-work~office-of-the-united-nations-emergency-ebola-respons-9834373",
       "parentId": "section-27~section-wide-allocations~programme-of-work",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "6",
-      "label": "Office of the United Nations Emergency Ebola Response Coordinatora",
-      "order": 6,
+      "label": "Office of the United Nations Emergency Ebola Response Coordinator",
+      "order": 5,
       "amount": 6447400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -77022,12 +76631,12 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~alteration-improvement-and-major-maintenance-programmes~unoga",
+      "id": "section-33~section-special-purpose-allocations~alteration-improvement-and-major-maintenance-programmes~unog",
       "parentId": "section-33~section-special-purpose-allocations~alteration-improvement-and-major-maintenance-programmes",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "UNOGa",
+      "label": "UNOG",
       "order": 1,
       "amount": 2926800,
       "basis": "derived_available_funding_sum",
@@ -77826,12 +77435,12 @@
       ]
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects",
       "parentId": "section-33~section-special-purpose-allocations",
       "tier": "detail",
       "kind": "component",
       "code": "C",
-      "label": "Major construction projectsb",
+      "label": "Major construction projects",
       "order": 2,
       "amount": 56631500,
       "basis": "derived_available_funding_sum",
@@ -77988,8 +77597,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~strategic-heritage-plan-of-unog",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~strategic-heritage-plan-of-unog",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -78076,8 +77685,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~replacement-of-office-blocks-a-to-j-at-unon",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~replacement-of-office-blocks-a-to-j-at-unon",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -78164,8 +77773,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -78252,8 +77861,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-north-building-at-eclac",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-the-north-building-at-eclac",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -78340,8 +77949,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-africa-hall-at-eca",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-africa-hall-at-eca",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,

@@ -48,7 +48,9 @@ test("OCHA 2024: RB and XB rows of one subprogramme merge", () => {
     row.label.startsWith("Coordination of humanitarian action"),
   );
   assert.equal(coordination.length, 1);
-  assert.equal(coordination[0].ids.length, 2);
+  // The export joins the two printed rows into one node (footnote marker
+  // removed, data/ppb-reviewed-footnote-markers.json).
+  assert.equal(coordination[0].ids.length, 1);
   assert.ok(Math.abs(coordination[0].amount / 1e6 - 280.5) < 0.1);
 });
 

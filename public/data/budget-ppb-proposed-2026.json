@@ -130,16 +130,6 @@
         "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-315a2a2",
         "parentId": "section-26~section-wide-allocations",
         "label": "Executive direction and management/ Programme of work/Programme support"
-      },
-      {
-        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
-        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
-        "label": "Executive direction and management"
-      },
-      {
-        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
-        "label": "Coordination of humanitarian action and emergency responsea"
       }
     ]
   },
@@ -1237,7 +1227,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2034%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 145245800
       },
@@ -1741,7 +1731,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2028%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 123560200
       },
@@ -2313,7 +2303,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 26284300
       },
@@ -2827,7 +2817,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 101171800
       },
@@ -7242,7 +7232,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The main-fascicle entities are separately evidenced; special political missions remain a parallel programme.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 778071600
       },
@@ -9493,12 +9483,12 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-d92796f",
+      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-f4f55a6",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "14",
-      "label": "Support to the Security Council Committee established pursuant to resolution 1718 (2006)a",
+      "label": "Support to the Security Council Committee established pursuant to resolution 1718 (2006)",
       "order": 2,
       "amount": 675900,
       "basis": "derived_available_funding_sum",
@@ -11069,12 +11059,12 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "parentId": "section-3~special-political-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "Discontinuing and discontinued missionsb",
+      "label": "Discontinuing and discontinued missions",
       "order": 4,
       "amount": 2332000,
       "basis": "derived_available_funding_sum",
@@ -11277,8 +11267,8 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~mission-for-the-implementation-of-security-council-r-bfbd236",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~mission-for-the-implementation-of-security-council-r-bfbd236",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11334,8 +11324,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~unitad",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~unitad",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11391,8 +11381,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~unitams",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~unitams",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11448,8 +11438,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~panel-of-experts-on-mali",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~panel-of-experts-on-mali",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11505,8 +11495,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11562,8 +11552,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~uniogbis",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~uniogbis",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11619,8 +11609,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~organisation-for-the-prohibition-of-chemical-weapons-e965c6b",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~organisation-for-the-prohibition-of-chemical-weapons-e965c6b",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11676,8 +11666,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~united-nations-mission-in-colombia",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~united-nations-mission-in-colombia",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11733,8 +11723,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~united-nations-electoral-observer-mission-in-burundi",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~united-nations-electoral-observer-mission-in-burundi",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11790,8 +11780,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~provision-for-the-share-of-special-political-mission-31697f7",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~provision-for-the-share-of-special-political-mission-31697f7",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11913,7 +11903,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The peacekeeping policy and observer entities are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 60665500
       },
@@ -13503,7 +13493,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 69627200
       },
@@ -25522,7 +25512,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The human-rights entities or mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 262955400
       },
@@ -26706,13 +26696,13 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-managementa",
+      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
       "tier": "detail",
       "kind": "component",
       "code": "A",
-      "label": "Executive direction and managementa",
-      "order": 1,
+      "label": "Executive direction and management",
+      "order": 0,
       "amount": 2095700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26759,7 +26749,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
-      "order": 2,
+      "order": 1,
       "amount": 14660700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26861,7 +26851,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Coordination of humanitarian action and emergency response",
-      "order": 2,
+      "order": 1,
       "amount": 8228500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26908,7 +26898,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Emergency support services",
-      "order": 3,
+      "order": 2,
       "amount": 3766400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26955,7 +26945,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Humanitarian emergency information and advocacy",
-      "order": 4,
+      "order": 3,
       "amount": 1948300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27002,7 +26992,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
-      "order": 3,
+      "order": 2,
       "amount": 1849500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27341,7 +27331,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029B%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 101017600
       },
@@ -28187,7 +28177,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029C%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 55382300
       },
@@ -28641,7 +28631,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029A%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 69820500
       },
@@ -31212,7 +31202,7 @@
       },
       "entityStatus": "non_entity_budget_category",
       "entityNote": "Special expenses are accounting categories, not one organizational entity.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
       "metricAmounts": {
         "proposed": 99735400
       },
@@ -31961,7 +31951,7 @@
       "values": {
         "regular_budget": 39856300
       },
-      "completeness": "complete",
+      "completeness": "incomplete",
       "metricValues": {
         "proposed": {
           "regular_budget": 39856300
@@ -32528,7 +32518,7 @@
           "childAmount": 39856300,
           "difference": 0,
           "outcome": "exact",
-          "completeness": "complete"
+          "completeness": "incomplete"
         }
       }
     },
@@ -32788,12 +32778,12 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~unoga",
+      "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~unog",
       "parentId": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "UNOGa",
+      "label": "UNOG",
       "order": 1,
       "amount": 4040100,
       "basis": "derived_available_funding_sum",
@@ -34355,132 +34345,21 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects",
       "parentId": "section-33~section-special-purpose-allocations",
       "tier": "detail",
       "kind": "component",
       "code": "E",
-      "label": "Major construction projectsb",
+      "label": "Major construction projects",
       "order": 4,
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "incomplete",
       "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
+        "proposed": {}
       },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0038|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Strategic heritage plan of UNOG",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0039|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Replacement of office blocks A to J at UNON",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0040|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Renovation of the conference services facilities at UNON",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0041|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Seismic mitigation retrofit and life-cycle replacements project at ESCAP",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=6",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0042|c0008",
-              "pdfPage": 6,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Renovation of the North Building at ECLAC",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            },
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=6",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0043|c0008",
-              "pdfPage": 6,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Renovation of Africa Hall at ECA",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget \u2014 supporting row for calculated total"
-            }
-          ]
-        }
-      },
+      "metricSources": {},
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
@@ -34490,21 +34369,19 @@
         "symbol": "A/80/6 (Sect. 33)",
         "pdfPage": 6
       },
+      "notPublished": true,
       "breakdowns": {
         "regular_budget": {
           "childAmount": 0,
           "difference": 0,
           "outcome": "exact",
-          "completeness": "complete"
+          "completeness": "incomplete"
         }
-      },
-      "printedNil": [
-        "regular_budget"
-      ]
+      }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~strategic-heritage-plan-of-unog",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~strategic-heritage-plan-of-unog",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34512,49 +34389,21 @@
       "order": 0,
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
+        "proposed": {}
       },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0038|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Strategic heritage plan of UNOG",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
-      },
+      "metricSources": {},
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
       },
-      "printedNil": [
-        "regular_budget"
-      ]
+      "notPublished": true
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~replacement-of-office-blocks-a-to-j-at-unon",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~replacement-of-office-blocks-a-to-j-at-unon",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34562,49 +34411,21 @@
       "order": 1,
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
+        "proposed": {}
       },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0039|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Replacement of office blocks A to J at UNON",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
-      },
+      "metricSources": {},
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
       },
-      "printedNil": [
-        "regular_budget"
-      ]
+      "notPublished": true
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-conference-services-facilities-at-unon",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-the-conference-services-facilities-at-unon",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34612,49 +34433,21 @@
       "order": 2,
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
+        "proposed": {}
       },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0040|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Renovation of the conference services facilities at UNON",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
-      },
+      "metricSources": {},
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
       },
-      "printedNil": [
-        "regular_budget"
-      ]
+      "notPublished": true
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34662,49 +34455,21 @@
       "order": 3,
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
+        "proposed": {}
       },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=5",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0041|c0008",
-              "pdfPage": 5,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Seismic mitigation retrofit and life-cycle replacements project at ESCAP",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
-      },
+      "metricSources": {},
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
       },
-      "printedNil": [
-        "regular_budget"
-      ]
+      "notPublished": true
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-north-building-at-eclac",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-the-north-building-at-eclac",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34712,49 +34477,21 @@
       "order": 4,
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
+        "proposed": {}
       },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=6",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0042|c0008",
-              "pdfPage": 6,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Renovation of the North Building at ECLAC",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
-      },
+      "metricSources": {},
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
       },
-      "printedNil": [
-        "regular_budget"
-      ]
+      "notPublished": true
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-africa-hall-at-eca",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-africa-hall-at-eca",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34762,45 +34499,17 @@
       "order": 5,
       "amount": 0,
       "basis": "derived_available_funding_sum",
-      "values": {
-        "regular_budget": 0
-      },
-      "completeness": "complete",
+      "values": {},
+      "completeness": "not_published",
       "metricValues": {
-        "proposed": {
-          "regular_budget": 0
-        }
+        "proposed": {}
       },
-      "metricSources": {
-        "proposed": {
-          "regular_budget": [
-            {
-              "symbol": "A/80/6 (Sect. 33)",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2033%29&l=en&t=pdf#page=6",
-              "sourceCellId": "ppb2026:A_80_6 (SECT. 33)|word/document.xml|t0002|r0043|c0008",
-              "pdfPage": 6,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "financial_row_unique",
-              "rowLabel": "Renovation of Africa Hall at ECA",
-              "columnHeader": "2026 estimate",
-              "tableTitle": "Evolution of financial resources by category of projects and location",
-              "operand": {
-                "amount": 0,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
-      },
+      "metricSources": {},
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "proposed": 0
       },
-      "printedNil": [
-        "regular_budget"
-      ]
+      "notPublished": true
     },
     {
       "id": "part-XIII",

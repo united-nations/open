@@ -1179,7 +1179,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2034%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 124181700
       },
@@ -1683,7 +1683,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2028%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 94692400
       },
@@ -2187,7 +2187,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 20509900
       },
@@ -2701,7 +2701,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 77087600
       },
@@ -6401,7 +6401,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The main-fascicle entities are separately evidenced; special political missions remain a parallel programme.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 773224100
       },
@@ -9712,7 +9712,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The peacekeeping policy and observer entities are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 52602800
       },
@@ -11198,7 +11198,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 58453700
       },
@@ -22995,7 +22995,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The human-rights entities or mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 115119300
       },
@@ -24753,7 +24753,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029B%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 93025600
       },
@@ -25497,7 +25497,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029C%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 49959800
       },
@@ -25883,7 +25883,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029A%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 52921400
       },
@@ -28471,7 +28471,7 @@
       },
       "entityStatus": "non_entity_budget_category",
       "entityNote": "Special expenses are accounting categories, not one organizational entity.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 76163600
       },
@@ -29741,12 +29741,12 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~geneva~alteration-and-improvementa",
+      "id": "section-33~section-special-purpose-allocations~geneva~alteration-and-improvement",
       "parentId": "section-33~section-special-purpose-allocations~geneva",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "Alteration and improvementa",
+      "label": "Alteration and improvement",
       "order": 0,
       "amount": 38187300,
       "basis": "derived_available_funding_sum",
