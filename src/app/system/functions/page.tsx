@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "UN System Functions",
   description:
-    "Explore UN System expenditure across the four CEB functions and trends from 2018 onward.",
+    "Explore UN System expenditure across the four CEB functions and trends from 2011 (current classification from 2018).",
 };
 
 export default function SystemFunctionsPage() {

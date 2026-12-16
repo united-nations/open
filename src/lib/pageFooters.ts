@@ -135,7 +135,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The overview combines budget expenditure and financial-statement figures.",
-      "The 2025 peacekeeping figures use approved budgets.",
+      "The 2025 figure for the Residual Mechanism uses its approved budget.",
     ],
   },
   "peace-operations": {
@@ -145,7 +145,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The view includes peacekeeping operations and special political missions.",
-      "Peacekeeping figures for 2025 use approved budgets.",
+      "Peacekeeping years run from July to June: 2025 is July 2024 to June 2025.",
     ],
   },
   "programme-budget": {
@@ -158,7 +158,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     ],
     bullets: [
       "The documents show proposals, approved amounts and expenditure for different years.",
-      "Other assessed and extrabudgetary resources appear in separate columns.",
+      "The documents list other assessed and extrabudgetary resources separately. This page shows them for expenditure only.",
     ],
   },
   "programme-budget-contributors": {

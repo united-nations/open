@@ -161,8 +161,9 @@ export default function AboutPage() {
           </SectionHeading>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
-              Open UN shows the figures as the source publishes them. It does
-              not correct or estimate them.
+              Figures are shown as the source publishes them. The exceptions are
+              currency conversions, labelled balances and reviewed corrections,
+              which the methodology describes.
             </li>
             <li>
               Totals are sums of the source figures. Where the parts and the
@@ -170,7 +171,7 @@ export default function AboutPage() {
               as “Other”, “Unattributed” or “Not specified”.
             </li>
             <li>
-              Open UN extracts some figures from source documents automatically.
+              Some figures are extracted from source documents automatically.
               The detail panels link to the document for each figure.
             </li>
             <li>
