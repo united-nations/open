@@ -426,13 +426,14 @@ function SecretariatEntityDetails({
                 the extrabudgetary amount,{" "}
                 <Src
                   kind="data"
-                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · A/80/6 (Sect. 13) table 13.4`}
+                  from={`secretariat-overview-${displayed.year}.json records[code=${displayed.entity.code}, extrabudgetary].amount · ${estimate.reference}`}
                 >
                   {formatBudget(estimate.amount)}
                 </Src>
-                , is the expenditure that the budget document reports in Swiss
-                francs, converted at the budget exchange rate. The
-                organization’s own report in US dollars can differ.
+                {/^A\/\d+\/6\b/.test(estimate.reference)
+                  ? `, is the expenditure that ${estimate.reference} reports in Swiss francs, converted at the budget exchange rate.`
+                  : `, is an estimate (${estimate.reference}).`}{" "}
+                The organization’s own report in US dollars can differ.
               </li>
             )}
           </ul>

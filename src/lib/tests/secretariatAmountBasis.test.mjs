@@ -73,3 +73,16 @@ test("every overview year: peacekeeping periods agree with the records", () => {
     for (const record of data.records) recordMeasure(record);
   }
 });
+
+test("ITC converted amount cites its own year's source", async () => {
+  const { convertedAmount } = await moduleAt("src/lib/secretariatPerimeter.ts");
+  const refs = {};
+  for (const year of [2021, 2024]) {
+    const data = JSON.parse(
+      fs.readFileSync(`public/data/secretariat-overview-${year}.json`, "utf8"),
+    );
+    refs[year] = convertedAmount(data.records, "ITC")?.reference;
+  }
+  assert.equal(refs[2024], "A/80/6 (Sect. 13), table 13.4");
+  assert.ok(refs[2021] && !refs[2021].includes("A/80/6"), refs[2021]);
+});
