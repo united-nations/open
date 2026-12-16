@@ -15,8 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/data/pooled-funds-overview.json"
 OVERLAP = ROOT / "data/pooled-funds/portfolio-overlap.json"
-# Shared deposits match OCHA paid contributions within $200 per fund-year (2019–2022).
-TOLERANCE = Decimal("500")
+# While the MPTF Office administered the shared funds, its deposits match OCHA
+# paid contributions within $200 per fund-year, in both directions, except the
+# reviewed differences in OVERLAP. After that, deposits must not exceed paid.
+TOLERANCE = Decimal("200")
 
 
 def money(value) -> Decimal:
@@ -29,8 +31,10 @@ def number(value: Decimal | None):
     return None if value is None else float(round(value, 2))
 
 
-def portfolio_rows(mptf: dict, ocha: dict, overlap: dict[str, str]) -> list[dict]:
+def portfolio_rows(mptf: dict, ocha: dict, overlap: dict[str, str], administered_through: int = 2022,
+                   reviewed: dict[tuple[int, str], tuple[Decimal, Decimal]] | None = None) -> list[dict]:
     """Annual totals for both portfolios with the deposits that both report."""
+    reviewed = reviewed or {}
     secretariat = {
         fund_id
         for fund_id, fund in mptf["funds"].items()
@@ -54,8 +58,14 @@ def portfolio_rows(mptf: dict, ocha: dict, overlap: dict[str, str]) -> list[dict
             for mptf_id, ocha_id in overlap.items():
                 deposits = annual["funds"].get(mptf_id, {}).get("deposits")
                 paid = ocha_year["funds"].get(ocha_id, {}).get("paid")
-                if deposits is not None and (paid is None or money(deposits) > money(paid) + TOLERANCE):
+                if deposits is None:
+                    continue
+                if paid is None or money(deposits) > money(paid) + TOLERANCE:
                     raise ValueError(f"{year} {mptf_id}: MPTF deposits {deposits} exceed OCHA paid {paid} for {ocha_id}")
+                if year <= administered_through and abs(money(deposits) - money(paid)) > TOLERANCE:
+                    if reviewed.get((year, mptf_id)) != (money(deposits), money(paid)):
+                        raise ValueError(f"{year} {mptf_id}: MPTF deposits {deposits} differ from OCHA paid {paid} "
+                                         f"by more than {TOLERANCE}; review and list it in {OVERLAP.name}")
         rows.append({
             "year": year,
             "mptfDeposits": number(money(annual["totals"]["deposits"])),
@@ -71,14 +81,17 @@ def portfolio_rows(mptf: dict, ocha: dict, overlap: dict[str, str]) -> list[dict
 def main():
     mptf = json.loads((ROOT / "public/data/pooled-funds.json").read_text())
     ocha = json.loads((ROOT / "public/data/ocha-funds.json").read_text())
-    overlap = json.loads(OVERLAP.read_text())["funds"]
+    reviewed_overlap = json.loads(OVERLAP.read_text())
+    overlap = reviewed_overlap["funds"]
+    reviewed = {(row["year"], row["fund"]): (money(row["mptfDeposits"]), money(row["ochaPaid"]))
+                for row in reviewed_overlap.get("reviewedDifferences", [])}
     payload = {
         "meta": {
             "mptfSnapshotAt": mptf["meta"]["snapshotAt"],
             "ochaSnapshotAt": ocha["meta"]["snapshotAt"],
             "sharedFunds": overlap,
         },
-        "portfolios": portfolio_rows(mptf, ocha, overlap),
+        "portfolios": portfolio_rows(mptf, ocha, overlap, reviewed_overlap["administeredByMptfThrough"], reviewed),
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"Pooled funds overview: {len(payload['portfolios'])} portfolio years")

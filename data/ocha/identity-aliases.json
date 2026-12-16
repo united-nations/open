@@ -3,7 +3,9 @@
     "United Kingdom": "United Kingdom of Great Britain and Northern Ireland",
     "Turkey": "Türkiye",
     "Vietnam": "Viet Nam",
-    "Moldova": "Republic of Moldova"
+    "Moldova": "Republic of Moldova",
+    "Korea": "Republic of Korea",
+    "Holy See (Vatican City State)": "Holy See"
   },
   "organizations": {
     "International Labour Organization": "ILO",
@@ -12,5 +14,18 @@
     "United Nations Human Settlements Programme (UN-HABITAT)": "UN-Habitat",
     "United Nations Relief and Works Agency": "UNRWA",
     "United Nations Relief and Works Agency for Palestinian Refugees in Near East": "UNRWA"
-  }
+  },
+  "reviewedNonMemberStateNames": [
+    "Basque Agency for Development Cooperation",
+    "Catalan Agency for Development Cooperation",
+    "European Commission",
+    "Jersey",
+    "PRIVATE SECTOR",
+    "Pakistan HF",
+    "Private Contributions",
+    "Private donations (through UNF)",
+    "Scotland",
+    "UN and Other Agencies"
+  ],
+  "_note": "Reviewed 2026-12-16. contributors: OCHA spellings; Member State spellings also resolve through python/utils.py. 'Korea' in the CBPF data is the Republic of Korea (CBPF donor lists). reviewedNonMemberStateNames: names that OCHA types 'Member State' but are not a Member State; 33-export_ocha.py fails on any other such name. European Commission stays separate (DECISIONS C5 open)."
 }

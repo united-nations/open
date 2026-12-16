@@ -18,7 +18,7 @@ from pathlib import Path
 import re
 import urllib.request
 
-from utils import clean_donor_name, normalize_entity
+from utils import canonical_country_name, clean_donor_name, member_state_name, normalize_entity
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/ocha"
@@ -137,7 +137,12 @@ def build_year(year, sectors, details, contributions, registry, donor_names, ent
         for key, value in [("paid", paid), ("pledged", pledged)]:
             f[key] = (f[key] or Decimal(0)) + value
         name = row["DonorName"].strip() or "Not specified"
-        canonical = clean_donor_name(aliases.get("contributors", {}).get(name, name))
+        # Reviewed OCHA aliases first, then the shared Member State map.
+        canonical = clean_donor_name(aliases.get("contributors", {}).get(name) or member_state_name(name) or name)
+        if (row["DonorType"] == "Member State" and member_state_name(canonical) is None
+                and name not in aliases.get("reviewedNonMemberStateNames", [])):
+            raise ValueError(f"OCHA 'Member State' contributor without a Member State name: {name!r}; "
+                             "add an alias or list it in data/ocha/identity-aliases.json")
         f["contributors"].append({"name": name, "sourceType": row["DonorType"], "portalName": canonical if canonical in donor_names else None, "paid": paid, "pledged": pledged})
 
     # Details are optional enrichment. The sector CSV is authoritative for money.
@@ -160,7 +165,7 @@ def build_year(year, sectors, details, contributions, registry, donor_names, ent
         f["sectors"].append({"name": row["Cluster"].strip() or "Not specified", "amount": value})
         # CERF country names identify destination countries, never separate CERF funds.
         if row["FundType"] == "CERF":
-            f["countries"].append({"name": row["PooledFundName"], "amount": value})
+            f["countries"].append({"name": canonical_country_name(row["PooledFundName"]), "amount": value})
         item = projects.setdefault(key, {"fund": f, "amount": Decimal(0), "country": row["PooledFundName"]})
         if item["fund"] is not f:
             raise ValueError(f"Project reported against conflicting funds: {key}")
@@ -225,10 +230,8 @@ def fetch_source(item):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--through", type=int, default=datetime.now(timezone.utc).year - 1)
+    parser.add_argument("--through", type=int, help="last closed year (default: the year before the snapshot)")
     args = parser.parse_args()
-    if not 2019 <= args.through < datetime.now(timezone.utc).year:
-        parser.error("Coverage must end in a closed year, from 2019 onwards")
     if args.fetch:
         with ThreadPoolExecutor(max_workers=5) as pool:
             fetched = list(pool.map(fetch_source, SOURCES.items()))
@@ -240,8 +243,14 @@ def main():
         for source in manifest["sources"]:
             if hashlib.sha256(raw[source["file"]]).hexdigest() != source["sha256"]:
                 raise ValueError(f"Source hash mismatch: {source['file']}")
+    # A year is closed relative to the snapshot date, not the run date: a
+    # rebuild in January must not treat last year's open snapshot as closed.
+    snapshot_year = min(datetime.fromisoformat(source["retrievedAt"]).year for source in manifest["sources"])
+    through = args.through if args.through is not None else snapshot_year - 1
+    if not 2019 <= through < snapshot_year:
+        parser.error(f"Coverage must end in a year closed before the {snapshot_year} snapshot, from 2019 onwards")
     # Validate everything before replacing either canonical evidence or exports.
-    payloads, controls = export(raw, manifest, args.through)
+    payloads, controls = export(raw, manifest, through)
     if args.fetch:
         (DATA / "raw").mkdir(parents=True, exist_ok=True)
         for name, body in raw.items():
@@ -254,7 +263,7 @@ def main():
     for old in OUT.glob("ocha-funds-*.json"):
         if old.name not in retained:
             old.unlink()
-    print(f"OCHA: exported 2019–{args.through}; both portfolios reconciled for every year")
+    print(f"OCHA: exported 2019–{through}; both portfolios reconciled for every year")
 
 
 if __name__ == "__main__":

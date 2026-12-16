@@ -2,7 +2,7 @@
   "description": "Reviewed MPTF Office funds that are OCHA country-based pooled funds. The MPTF Office was their administrative agent until administration moved to OCHA in 2023. Their deposits appear in both the MPTF Gateway and the OCHA Pooled Funds Data Hub.",
   "evidence": [
     "MPTF Gateway typology 'UN Secretariat Fund', category 'Humanitarian', for each listed fund.",
-    "MPTF deposits equal OCHA paid contributions for each listed fund in 2019–2022 (checked by python/34-export_pooled_funds_overview.py).",
+    "MPTF deposits match OCHA paid contributions within USD 200 for each listed fund in 2019–2022, except the reviewed differences below (checked in both directions by python/34-export_pooled_funds_overview.py).",
     "Dag Hammarskjöld Foundation and MPTF Office, Financing the UN Development System 2025, p. 67: administration of these six CBPFs moved from the MPTF Office to OCHA in 2023."
   ],
   "funds": {
@@ -12,5 +12,29 @@
     "HSO10": "cbpf-somalia",
     "HSS10": "cbpf-south-sudan",
     "HSD20": "cbpf-sudan"
-  }
+  },
+  "administeredByMptfThrough": 2022,
+  "reviewedDifferences": [
+    {
+      "year": 2019,
+      "fund": "HCF10",
+      "mptfDeposits": 28636055.52,
+      "ochaPaid": 28746097.8,
+      "note": "Source difference between the two data sources; not resolved. Neither figure is changed."
+    },
+    {
+      "year": 2019,
+      "fund": "HCG10",
+      "mptfDeposits": 73753030.66,
+      "ochaPaid": 73763057.93,
+      "note": "Source difference between the two data sources; not resolved. Neither figure is changed."
+    },
+    {
+      "year": 2019,
+      "fund": "HSS10",
+      "mptfDeposits": 68868418.68,
+      "ochaPaid": 68878378.85,
+      "note": "Source difference between the two data sources; not resolved. Neither figure is changed."
+    }
+  ]
 }
