@@ -22,3 +22,12 @@ Persona review (16 December 2026) found that several answers no longer answered 
 - `other-sources-differ`: scope statements of OCHA FTS (https://fts.unocha.org) and UN Info (https://uninfo.org).
 - `country-names`: wording follows the standard UN designations disclaimer and `map-boundaries`.
 - `location-totals`, `data-currency`: figures and year ranges are read from the data files at build time (scripts/faq-figures.mjs).
+
+Round 2 additions (16 December 2026):
+
+- `earmarked-share`: shares computed at build time from `entity-revenue-{year}.json` `by_type` (scripts/faq-figures.mjs, `revenue.*`).
+- `peacekeeping-payments`: describes what the peacekeeping contributors page (assessment circulars) and the Assessed Contributions page (CEB table 7 and assessment payments) show.
+- `unattributed`: the reconciliation balances described in docs/methodology/ceb.md; 2011–2012 government detail unavailable per `revenue-coverage.json`.
+- `revenue-vs-expenditure`: accrual recognition of revenue (`ceb-revenue-not-cash`, `ceb-accrual-basis`).
+- `country-names`: Kosovo and Chinese Taipei notes as published by CEB (src/components/CebNotes.tsx).
+- `outstanding-over-100`: Article 19 determination by the General Assembly on the Secretariat's report.

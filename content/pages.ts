@@ -22,9 +22,9 @@ export const PAGES = {
     faq: [
       "total-un-cost",
       "quote-safely",
+      "revenue-vs-expenditure",
       "secretariat-two-tiles",
       "world-bank-imf-excluded",
-      "overhead",
     ],
   },
   "system-contributors": {
@@ -32,8 +32,9 @@ export const PAGES = {
     faq: [
       "country-total",
       "contributor-change",
+      "earmarked-share",
+      "unattributed",
       "funding-terms",
-      "quote-safely",
     ],
   },
   "system-assessments": {
@@ -99,7 +100,7 @@ export const PAGES = {
   },
   "secretariat-peacekeeping-contributors": {
     path: "/secretariat/peacekeeping-budget/contributors",
-    faq: ["assessment-scale", "country-total"],
+    faq: ["peacekeeping-payments", "assessment-scale", "country-total"],
   },
   "secretariat-peace-operations": {
     path: "/secretariat/peacekeeping-budget/peace-operations",

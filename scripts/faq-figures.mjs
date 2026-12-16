@@ -82,6 +82,30 @@ export function loadFaqFigures(root) {
   add(`locations.${year}.regions`, bn(levels.region + levels.subregion));
   add(`locations.${year}.global`, bn(levels.global));
 
+  // Revenue by financing instrument, all organizations, as shares.
+  const pct = (part, whole) => `${Math.round((part / whole) * 100)}%`;
+  for (const revenueYear of [2015, year]) {
+    const types = {};
+    for (const [entity, row] of Object.entries(
+      data(`entity-revenue-${revenueYear}.json`),
+    ))
+      for (const [type, amount] of Object.entries(row.by_type ?? {}))
+        types[type] =
+          (types[type] ?? 0) + need(amount, `${revenueYear} ${entity} ${type}`);
+    const total = sum(Object.values(types));
+    add(`revenue.${revenueYear}.total`, bn(total));
+    for (const [key, type] of [
+      ["assessed", "Assessed"],
+      ["core", "Voluntary un-earmarked"],
+      ["earmarked", "Voluntary earmarked"],
+      ["other", "Other"],
+    ])
+      add(
+        `revenue.${revenueYear}.${key}`,
+        pct(need(types[type], `${revenueYear} ${type}`), total),
+      );
+  }
+
   // CEB functions.
   const functions = data("function-expenses.json").data.find(
     (row) => row.year === year,

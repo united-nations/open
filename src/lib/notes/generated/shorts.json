@@ -133,6 +133,14 @@
     "rank": 6,
     "charts": []
   },
+  "earmarked-share": {
+    "kind": "faq",
+    "short": "For 2025, 54% of the revenue that UN System organizations recorded was voluntary earmarked, 10% voluntary core and 21% assessed.",
+    "question": "How much of the UN System’s revenue is earmarked?",
+    "group": "money-terms",
+    "rank": 3,
+    "charts": ["contributors-treemap"]
+  },
   "explore-site": {
     "kind": "faq",
     "short": "You can see who gives money to the UN, which organizations use it, and where and for which goals they use it.",
@@ -312,6 +320,14 @@
     "short": "For 2025, peacekeeping in the overview shows approved budgets for July 2024 to June 2025, not expenditure.",
     "charts": ["secretariat-overview"]
   },
+  "peacekeeping-payments": {
+    "kind": "faq",
+    "short": "Yes, in two places: the peacekeeping contributors page shows the assessments by mission, and the Assessed Contributions page shows payments and balances as the organizations report them.",
+    "question": "Can I see a Member State’s peacekeeping assessments and payments?",
+    "group": "payments",
+    "rank": 7,
+    "charts": ["peacekeeping-contributors", "ceb-outstanding"]
+  },
   "pooled-funds-not-additive": {
     "kind": "faq",
     "short": "Pooled funds pass money on to UN organizations, which report it again as their own revenue and expenditure, so adding the two would count the same money twice.",
@@ -360,6 +376,14 @@
     "kind": "definition",
     "short": "The regular budget is the main budget of the United Nations, which Member States pay mainly through assessments. The programme budget is the document that presents it.",
     "charts": []
+  },
+  "revenue-vs-expenditure": {
+    "kind": "faq",
+    "short": "Revenue is recorded when contributions are agreed or due, and expenditure when the money is used, so the two can differ a lot in any one year.",
+    "question": "Why are revenue and expenditure different?",
+    "group": "which-number",
+    "rank": 11,
+    "charts": ["entities-treemap", "entity-trends"]
   },
   "sdg-snapshots-not-comparable": {
     "kind": "limitation",
@@ -420,6 +444,14 @@
     "kind": "definition",
     "short": "UN-DPO is CEB’s name for the UN peacekeeping accounts. CEB reports the rest of the Secretariat as “UN”.",
     "charts": []
+  },
+  "unattributed": {
+    "kind": "faq",
+    "short": "They are calculated remainders: revenue that organizations reported in total but not under a named contributor.",
+    "question": "What do “Unattributed” and “not itemized” mean on the Contributors page?",
+    "group": "which-number",
+    "rank": 10,
+    "charts": ["contributors-treemap"]
   },
   "unep-habitat-unodc-itc": {
     "kind": "faq",

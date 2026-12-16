@@ -400,6 +400,34 @@
     "datasets": ["site", "ceb-finance"],
     "charts": []
   },
+  "earmarked-share": {
+    "id": "earmarked-share",
+    "kind": "faq",
+    "question": "How much of the UN System’s revenue is earmarked?",
+    "group": "money-terms",
+    "rank": 3,
+    "aliases": [
+      "earmarked share",
+      "earmarking",
+      "core share",
+      "flexible funding",
+      "multi-bi",
+      "assessed share",
+      "percentage",
+      "funding quality"
+    ],
+    "short": "For 2025, 54% of the revenue that UN System organizations recorded was voluntary earmarked, 10% voluntary core and 21% assessed.",
+    "html": "<p>For 2025, UN System organizations recorded $63.0bn in revenue:</p>\n<ul>\n<li><strong>Voluntary earmarked:</strong> 54%</li>\n<li><strong>Voluntary core:</strong> 10%</li>\n<li><strong>Assessed:</strong> 21%</li>\n<li><strong>Other revenue:</strong> 15%, for example from sales of goods and services and investment income.</li>\n</ul>\n<p>For 2015, the shares were 53% earmarked, 9% core, 30% assessed and 7% other, of $48.0bn. Fewer organizations reported in 2015, so the two years are not fully comparable.</p>\n<p>The trend chart on the Contributors page shows the shares for every year, and the panel of each organization shows its own mix.</p>",
+    "sources": [],
+    "see": [
+      {
+        "label": "Contributors",
+        "href": "/system/contributors/"
+      }
+    ],
+    "datasets": ["ceb-finance"],
+    "charts": ["contributors-treemap"]
+  },
   "explore-site": {
     "id": "explore-site",
     "kind": "faq",
@@ -998,6 +1026,35 @@
     "datasets": ["arwo", "pk-budget"],
     "charts": ["secretariat-overview"]
   },
+  "peacekeeping-payments": {
+    "id": "peacekeeping-payments",
+    "kind": "faq",
+    "question": "Can I see a Member State’s peacekeeping assessments and payments?",
+    "group": "payments",
+    "rank": 7,
+    "aliases": [
+      "peacekeeping payments",
+      "peacekeeping arrears",
+      "peacekeeping assessment",
+      "unpaid peacekeeping",
+      "mission assessments"
+    ],
+    "short": "Yes, in two places: the peacekeeping contributors page shows the assessments by mission, and the Assessed Contributions page shows payments and balances as the organizations report them.",
+    "html": "<p>Yes, in two places:</p>\n<ul>\n<li><strong>Peacekeeping contributors</strong> (UN Secretariat pages): each Member State’s peacekeeping assessments for the July–June year, by mission, from the assessment circulars.</li>\n<li><strong>Assessed Contributions</strong> (UN System pages): for each contributor, the assessments that each organization reported as payable and how much it received, including Peacekeeping Operations, and the balance that each organization reported as outstanding at the end of its fiscal year. For peacekeeping, that year ends on 30 June.</li>\n</ul>\n<p>Outstanding balances by mission and Member State are not shown.</p>",
+    "sources": [],
+    "see": [
+      {
+        "label": "Peacekeeping contributors",
+        "href": "/secretariat/peacekeeping-budget/contributors/"
+      },
+      {
+        "label": "Assessed Contributions",
+        "href": "/system/contributors/assessments/"
+      }
+    ],
+    "datasets": ["pk-assessments", "ceb-outstanding"],
+    "charts": ["peacekeeping-contributors", "ceb-outstanding"]
+  },
   "pooled-funds-not-additive": {
     "id": "pooled-funds-not-additive",
     "kind": "faq",
@@ -1179,6 +1236,33 @@
     "see": [],
     "datasets": ["ppb", "rb-assessments"],
     "charts": []
+  },
+  "revenue-vs-expenditure": {
+    "id": "revenue-vs-expenditure",
+    "kind": "faq",
+    "question": "Why are revenue and expenditure different?",
+    "group": "which-number",
+    "rank": 11,
+    "aliases": [
+      "revenue",
+      "expenditure",
+      "income",
+      "deficit",
+      "surplus",
+      "reserves",
+      "difference"
+    ],
+    "short": "Revenue is recorded when contributions are agreed or due, and expenditure when the money is used, so the two can differ a lot in any one year.",
+    "html": "<p>Revenue and expenditure measure different moments:</p>\n<ul>\n<li><strong>Revenue</strong> is recorded when a contribution is agreed or falls due. A multi-year agreement can be recorded in full in the year it is signed.</li>\n<li><strong>Expenditure</strong> is recorded when the money is used for goods, services, staff or grants.</li>\n</ul>\n<p>So in a year with many new agreements, revenue can be higher than expenditure, and in later years lower. Revenue also includes investment income and other revenue, which can change from year to year. A difference in one year therefore does not show by itself that an organization has a surplus or a shortfall.</p>",
+    "sources": [],
+    "see": [
+      {
+        "label": "Organizations",
+        "href": "/system/organizations/"
+      }
+    ],
+    "datasets": ["ceb-finance"],
+    "charts": ["entities-treemap", "entity-trends"]
   },
   "sdg-snapshots-not-comparable": {
     "id": "sdg-snapshots-not-comparable",
@@ -1414,6 +1498,32 @@
     "see": [],
     "datasets": ["ceb-finance"],
     "charts": []
+  },
+  "unattributed": {
+    "id": "unattributed",
+    "kind": "faq",
+    "question": "What do “Unattributed” and “not itemized” mean on the Contributors page?",
+    "group": "which-number",
+    "rank": 10,
+    "aliases": [
+      "Unattributed",
+      "not itemized",
+      "remainder",
+      "balance",
+      "missing contributors",
+      "unknown donor"
+    ],
+    "short": "They are calculated remainders: revenue that organizations reported in total but not under a named contributor.",
+    "html": "<p>They are calculated remainders, not contributors:</p>\n<ul>\n<li><strong>“{category} (not itemized)”</strong>, for example “Government (not itemized)”, is the part of a category total that an organization reported without naming the contributors.</li>\n<li><strong>“Unattributed”</strong> is the part of an organization’s total revenue that it did not report under any contributor or category.</li>\n</ul>\n<p>Both can be negative when the reported details add up to more than the total. How large they are depends on how much detail organizations reported in each year. For 2011 and 2012, no government contributor detail is available, so government contributions for those years are inside Unattributed.</p>",
+    "sources": [],
+    "see": [
+      {
+        "label": "Contributors",
+        "href": "/system/contributors/"
+      }
+    ],
+    "datasets": ["ceb-finance"],
+    "charts": ["contributors-treemap"]
   },
   "unep-habitat-unodc-itc": {
     "id": "unep-habitat-unodc-itc",
