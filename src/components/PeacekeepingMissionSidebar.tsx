@@ -265,9 +265,11 @@ const ASSESSMENT_ROWS = 10;
 /**
  * Who pays for a mission: the Member States' net assessments for the mission
  * in the same July–June cycle, from the peacekeeping contributors data. Each
- * row opens the Member State's panel on the Contributors subtab.
+ * row opens the Member State's panel on the Contributors subtab. Renders
+ * nothing when no assessment for the code and cycle is published. Also used
+ * by the account panel, for missions that a cycle carries as an account.
  */
-function MissionAssessments({
+export function MissionAssessments({
   code,
   calendarYear,
 }: {
