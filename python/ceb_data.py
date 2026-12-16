@@ -178,8 +178,10 @@ def resolve_geographic_reporting_entities(frame: pd.DataFrame, controls: pd.Data
     """Use explicit same-year expense-source parents, retaining partial records.
 
     Geographic coverage starts earlier than expense controls. A source-only
-    reporting unit without a published same-year relationship remains separate;
-    no historical parent is inferred from the current reporting-unit standard.
+    reporting unit without a published same-year relationship remains separate,
+    except a UN Secretariat unit (UNRISD in 2017): when the UN Secretariat
+    reports that year, the unit reports through it (Standard I, as for revenue
+    and SDG expenses), so all views show it inside the UN Secretariat.
     """
     from utils import normalize_entity
     frame = frame.copy()
@@ -205,6 +207,8 @@ def resolve_geographic_reporting_entities(frame: pd.DataFrame, controls: pd.Data
             candidates = parents.get(entity, set()) & reporting
             if len(candidates) > 1:
                 raise ValueError(f'Ambiguous geographic reporting parent: {year} {entity}')
+            if not candidates and is_secretariat_unit(entity) and normalize_entity('UN') in reporting:
+                candidates = {normalize_entity('UN')}
             if candidates:
                 frame.loc[(frame.calendar_year == year) & (frame.agency == entity), 'agency'] = next(iter(candidates))
     return frame

@@ -90,9 +90,12 @@ class FlowTests(unittest.TestCase):
         entities_2018 = next(y for y in result['data'] if y['year'] == 2018)['entities']
         self.assertNotIn('UNRISD', entities_2018)
         self.assertTrue(any('UNRISD' in row['sourceEntities'] for row in entities_2018['UN Secretariat']['geography']))
-        # No 2017 source relationship establishes a parent, so retain that
-        # observation as partial coverage rather than guessing a historical parent.
-        self.assertIsNone(next(y for y in result['data'] if y['year'] == 2017)['entities']['UNRISD']['total'])
+        # 2017 UNRISD has no control and no published parent: as a Secretariat
+        # unit it reports through the UN Secretariat (Standard I), as in the
+        # revenue and SDG views.
+        entities_2017 = next(y for y in result['data'] if y['year'] == 2017)['entities']
+        self.assertNotIn('UNRISD', entities_2017)
+        self.assertTrue(any('UNRISD' in row['sourceEntities'] for row in entities_2017['UN Secretariat']['geography']))
         self.assertAlmostEqual(sum(g['amount'] for g in next(y for y in result['data'] if y['year'] == 2018)['entities']['UN Secretariat']['goals']), 2207230)
         # Source-only reporters may have no backbone control; retain them explicitly.
         self.assertTrue(all(e['geographyDifference'] is None for y in result['data'] for e in y['entities'].values() if e['total'] is None))

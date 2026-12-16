@@ -60,9 +60,10 @@ class GeographicTests(unittest.TestCase):
                     self.assertNotEqual((row['lat'], row['long']), (-52, -135))
             raw_year = raw[(raw.calendar_year == year) & (raw.expenses_type == 'E06')]
             # Two published same-year expense parent relationships establish
-            # these geographic reporting aliases. 2017 UNRISD stays separate:
-            # that year's source does not establish a parent.
-            parent_rollups = {(2018, 'UNRISD'): 'UN Secretariat', (2020, 'Tech Bank'): 'UN Secretariat'}
+            # these geographic reporting aliases. 2017 UNRISD has no control
+            # and reports through the UN Secretariat (Standard I).
+            parent_rollups = {(2017, 'UNRISD'): 'UN Secretariat', (2018, 'UNRISD'): 'UN Secretariat',
+                              (2020, 'Tech Bank'): 'UN Secretariat'}
             identities = raw_year.agency.map(lambda name: parent_rollups.get((year, name), normalize_entity(name)))
             expected = raw_year.groupby(identities).amount.sum()
             actual = {}
@@ -152,8 +153,9 @@ class GeographicTests(unittest.TestCase):
         source = source[source.location_type == 'COU'].copy()
         source['entity'] = source.agency.map(normalize_entity)
         # These same-year reporting parents are explicitly established by the
-        # expense source (also checked independently above).
-        for year, child in [(2018, 'UNRISD'), (2020, 'Tech Bank')]:
+        # expense source (also checked independently above); 2017 UNRISD has
+        # no control and reports through the UN Secretariat (Standard I).
+        for year, child in [(2017, 'UNRISD'), (2018, 'UNRISD'), (2020, 'Tech Bank')]:
             source.loc[(source.calendar_year == year) & (source.agency == child), 'entity'] = 'UN Secretariat'
         conflicts = []
         for year, frame in source.groupby('calendar_year'):
@@ -238,11 +240,7 @@ class GeographicTests(unittest.TestCase):
                 keys = {entity for row in json.loads(path.read_text()) for entity in row['entities']}
                 keys |= {entity for row in json.loads(path.read_text())
                          for region in row.get('sourceRegions', []) for entity in region['entities']}
-                # Reviewed exception: CEB reports UNRISD geography separately in
-                # 2017, but its expenses only inside the UN aggregate (no
-                # same-year parent row, so none is inferred). Pre-existing.
-                known = {'UNRISD'} if year == 2017 else set()
-                self.assertEqual(keys - organizations, known, path.name)
+                self.assertEqual(keys - organizations, set(), path.name)
 
 if __name__ == '__main__':
     unittest.main()
