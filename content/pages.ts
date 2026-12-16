@@ -32,7 +32,11 @@ export const PAGES = {
   },
   "system-locations": {
     path: "/system/locations",
-    faq: ["location-country-figure", "location-totals"],
+    faq: [
+      "location-country-figure",
+      "location-totals",
+      "location-coverage-by-year",
+    ],
   },
   "system-functions": {
     path: "/system/functions",
