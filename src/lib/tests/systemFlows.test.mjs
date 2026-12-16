@@ -73,6 +73,46 @@ test("Non-SDG and calculated goal balances link to their detail sidebars", () =>
     ),
   );
 });
+test("a geography scope joins the included organization in location views", () => {
+  const input = structuredClone(base);
+  input.spending.entities.A.geography = [
+    {
+      key: "FRA",
+      label: "France",
+      region: "Europe",
+      kind: "country",
+      amount: 110,
+    },
+  ];
+  input.spending.entities.A.geographyScope = {
+    label: "A incl. B",
+    includes: ["B"],
+  };
+  input.spending.entities.B.geographyIncludedIn = "A";
+  const choices = {
+    funding: "contributor",
+    organization: "organization",
+    limit: 12,
+  };
+  const graph = buildSystemFlows(
+    input,
+    { ...choices, spending: "country" },
+    describe,
+  );
+  const node = graph.nodes.find((n) => n.id === "1:A");
+  assert.equal(node.label, "A incl. B");
+  assert.ok(!graph.nodes.some((n) => n.id === "1:B"));
+  // Total 70 + 40 against geography 110: no calculated difference remains.
+  assert.ok(!graph.links.some((l) => l.target === "2:coverage-difference"));
+  // Other views keep the two organizations apart.
+  const goals = buildSystemFlows(
+    input,
+    { ...choices, spending: "goal" },
+    describe,
+  );
+  assert.ok(goals.nodes.some((n) => n.id === "1:B"));
+  assert.equal(goals.nodes.find((n) => n.id === "1:A").label, "A");
+});
 test("signed inflows and both signs of missing coverage reconcile without clipping", () => {
   const graph = buildSystemFlows(
     base,

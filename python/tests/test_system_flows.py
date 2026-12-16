@@ -66,6 +66,29 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(next(g['amount'] for g in e['goals'] if g['key'] == 'unallocated'), 15)
         self.assertTrue(any(g['amount'] < 0 for g in e['geography']))
 
+    def test_locations_names_regions_and_scope(self):
+        totals = pd.DataFrame([dict(calendar_year=2018, agency='UN', amount=60),
+                               dict(calendar_year=2018, agency='UN-DPO', amount=40)])
+        geography = pd.DataFrame([
+            {'calendar_year': 2018, 'agency': 'UN', 'amount': 50, 'location_type': 'COU', 'country/territory': 'Turkey', 'region': 'Asia'},
+            {'calendar_year': 2018, 'agency': 'UN', 'amount': 30, 'location_type': 'COU', 'country/territory': 'Pakistan', 'region': 'Africa'},
+            {'calendar_year': 2018, 'agency': 'UN', 'amount': 20, 'location_type': 'REG', 'country/territory': 'Eastern Africa', 'region': 'Americas'},
+        ])
+        goals = pd.DataFrame([dict(calendar_year=2018, entity_code='UN', amount=60, sdg_goal='1')])
+        entities = module.build_export(totals, geography, goals)['data'][0]['entities']
+        rows = {row['label']: row for row in entities['UN Secretariat']['geography']}
+        # Names and display regions as on Locations; source parents retained.
+        self.assertEqual(rows['Türkiye']['key'], 'TUR')
+        self.assertEqual(rows['Pakistan']['region'], 'Asia')
+        self.assertEqual(rows['Pakistan']['sourceRegion'], 'Africa')
+        self.assertEqual(rows['Eastern Africa']['region'], 'Africa')
+        # 2018: the geographic UN code includes peacekeeping.
+        self.assertEqual(entities['UN Secretariat']['geographyScope'],
+                         {'label': 'UN Secretariat incl. peacekeeping', 'includes': ['Peacekeeping Operations']})
+        self.assertEqual(entities['UN Secretariat']['geographyDifference'], 0)
+        self.assertEqual(entities['Peacekeeping Operations']['geographyIncludedIn'], 'UN Secretariat')
+        self.assertIsNone(entities['Peacekeeping Operations']['geographyDifference'])
+
     def test_all_source_years_reconcile_independently(self):
         sources = [pd.read_csv(ROOT / 'data/ceb/clean' / name) for name in (
             'expenses_sub_agency.csv', 'expenses_by_country_region_sub_agency.csv', 'expenses_sdgs.csv')]
@@ -81,7 +104,10 @@ class FlowTests(unittest.TestCase):
                 self.assertAlmostEqual(actual, expected, places=3)
                 for e in year['entities'].values():
                     if e[dimension + 'Difference'] is not None:
-                        self.assertAlmostEqual(sum(r['amount'] for r in e[dimension]) + e[dimension + 'Difference'], e['total'], places=4)
+                        # A geography scope compares both organizations with their total.
+                        scope = [year['entities'][name] for name in e.get('geographyScope', {}).get('includes', [])] if dimension == 'geography' else []
+                        self.assertAlmostEqual(sum(r['amount'] for x in [e, *scope] for r in x[dimension]) + e[dimension + 'Difference'],
+                                               sum(x['total'] for x in [e, *scope]), places=4)
         # DPO is the 2023 SDG alias of UN-DPO. UNRISD is a 2018 UN
         # sub-agency, not a separate organization in the spending backbone.
         self.assertNotIn('DPO', next(y for y in result['data'] if y['year'] == 2023)['entities'])

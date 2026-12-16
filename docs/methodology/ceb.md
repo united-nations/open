@@ -295,7 +295,17 @@ inter-agency transfers or infer an alternative consolidated accounting basis.
   (`GEOGRAPHIC_FIRST_YEAR` in `python/ceb_data.py`). The location file covers only
   30 organizations in 2010, with no organization totals to compare, and in 2011 it
   is USD 8.2 billion (20 per cent) below the organization totals, with no
-  peacekeeping. From 2012 the totals match.
+  peacekeeping. From 2012 the system-wide totals of the location and organization
+  files are within USD 10 of each other in six of the 14 years (2016, 2020–2022,
+  2024, 2025). In the other eight years (2012–2015, 2017–2019, 2023) they differ
+  by USD 46 to USD 213,986 (2015).
+- The flows use the country names and display regions of Locations (M49 region;
+  the source parent stays in `sourceRegion`). Where the geographic `UN` code
+  includes another organization (UN-Habitat in 2012–2017, peacekeeping in
+  2018–2019), the region and country flows show the two organizations as one node
+  with the Locations label, for example “UN Secretariat incl. peacekeeping”, and
+  compare its geography with the total of both. The flows by function and by goal
+  keep them separate.
 - Goals includes **EXP** accrual expenses and **BUD** / historical **BUG**
   budgetary-basis expenditure. These represent reported expenditure under different
   accounting bases, not planned budgets. Preserve the original codes in goal

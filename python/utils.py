@@ -363,6 +363,12 @@ GEOGRAPHIC_UN_SCOPE_LABELS = {
     **dict.fromkeys(range(2012, 2018), "UN Secretariat incl. UN-Habitat"),
     **dict.fromkeys((2018, 2019), "UN Secretariat incl. peacekeeping"),
 }
+# The organization whose expenditure the geographic "UN" code includes in
+# those years (keys as normalize_entity gives them).
+GEOGRAPHIC_UN_SCOPE_INCLUDES = {
+    **dict.fromkeys(range(2012, 2018), "UN-Habitat"),
+    **dict.fromkeys((2018, 2019), "Peacekeeping Operations"),
+}
 
 
 def geographic_entity_label(entity: str, year: int) -> str:

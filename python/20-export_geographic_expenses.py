@@ -35,7 +35,9 @@ POINTS = {
 AMBIGUOUS = {'Middle East', 'Middle East and North Africa', 'Eastern mediterranean region',
              'Asia and the Pacific', 'Asia excluding Japan'}
 
-def build_geography(frame):
+def build_geography(frame, index=None):
+    """Locations records by year. If index is a dict, it receives the record
+    key of each (year, location type, source label, source parent)."""
     frame = published_geographic_years(select_geographic_totals(frame)).fillna({'region': '', 'country/territory': ''})
     frame['entity'] = frame.agency.map(normalize_entity)
     result = {}
@@ -91,6 +93,8 @@ def build_geography(frame):
             if point is None:
                 point = (-52, -135)
                 notes.append('No verified display coordinate available; shown in the ocean reference area, not at an inferred location.')
+            if index is not None:
+                index[(int(year), kind, source_name, parent)] = key
             row = records.setdefault(key, dict(iso3=key, name=name, region=region, sourceRegion=parent, level=level,
                  lat=point[0], long=point[1], entities={}, sourceRegions={}, notes=[], sourceLabels=[], sourceLocationTypes=[], sourceEntities=[], sourceCodes={}))
             row['notes'] = sorted(set(row['notes'] + notes))
@@ -127,6 +131,13 @@ def build_geography(frame):
                 ]))
         result[int(year)] = sorted(records.values(), key=lambda row: -row['total'])
     return result
+
+def locate_records(frame):
+    """(year, location type, source label, source parent) -> Locations record."""
+    index = {}
+    records = {(year, row['iso3']): row for year, rows in build_geography(frame, index).items() for row in rows}
+    return {source: records[(source[0], key)] for source, key in index.items()}
+
 
 if __name__ == '__main__':
     frame = pd.read_csv('data/ceb/clean/expenses_by_country_region_sub_agency.csv')

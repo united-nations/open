@@ -27,6 +27,10 @@ export interface FlowSpendingData {
         }[];
         geographyDifference: number | null;
         goalsDifference: number | null;
+        /** Locations label when the geography includes other organizations. */
+        geographyScope?: { label: string; includes: string[] };
+        /** The organization whose geography includes this one in the year. */
+        geographyIncludedIn?: string;
       }
     >;
   }[];
@@ -101,30 +105,46 @@ export function buildSystemFlows(
       Object.keys(item.contributions),
     ),
   ]);
+  // Where the CEB geography of one organization includes another (UN
+  // Secretariat incl. UN-Habitat or peacekeeping), the location views show
+  // both as one node with the Locations label, so the totals compare.
+  const geographic =
+    choices.spending === "region" || choices.spending === "country";
   for (const entity of entityKeys) {
-    const metadata = input.entities[entity] ?? {
-      label: entity,
+    const nodeEntity =
+      (geographic && input.spending.entities[entity]?.geographyIncludedIn) ||
+      entity;
+    const scope = geographic
+      ? input.spending.entities[nodeEntity]?.geographyScope
+      : undefined;
+    const metadata = input.entities[nodeEntity] ?? {
+      label: nodeEntity,
       category: "Uncategorized",
       color: "#6b7280",
     };
     const category = choices.organization === "category";
     const middle = addNode({
-      id: `1:${category ? metadata.category : entity}`,
+      id: `1:${category ? metadata.category : nodeEntity}`,
       column: 1,
-      label: category ? (metadata.categoryLabel ?? metadata.category) : entity,
+      label: category
+        ? (metadata.categoryLabel ?? metadata.category)
+        : (scope?.label ?? nodeEntity),
       fullLabel: category
         ? (metadata.categoryLabel ?? metadata.category)
-        : metadata.label,
+        : (scope?.label ?? metadata.label),
       color: metadata.color,
       category: category ? "Organization category" : metadata.category,
-      detail: category ? undefined : { kind: "entity", value: entity },
-      note:
-        !category &&
-        input.spending.entities[entity]?.total == null &&
-        ((input.spending.entities[entity]?.geography.length ?? 0) > 0 ||
-          (input.spending.entities[entity]?.goals.length ?? 0) > 0)
-          ? "This source provides a partial expenditure breakdown without a matching organization total for this year."
-          : undefined,
+      detail: category ? undefined : { kind: "entity", value: nodeEntity },
+      note: category
+        ? undefined
+        : scope
+          ? `The CEB location data for this year report ${scope.includes.join(" and ")} within ${nodeEntity}, so they are shown together.`
+          : input.spending.entities[nodeEntity]?.total == null &&
+              ((input.spending.entities[nodeEntity]?.geography.length ?? 0) >
+                0 ||
+                (input.spending.entities[nodeEntity]?.goals.length ?? 0) > 0)
+            ? "This source provides a partial expenditure breakdown without a matching organization total for this year."
+            : undefined,
     });
     let funding = 0;
     const addFunding = (
@@ -274,7 +294,7 @@ export function buildSystemFlows(
         const label =
           choices.spending === "region"
             ? key
-            : location.kind === "country"
+            : location.kind === "country" || location.kind === "global"
               ? location.label
               : `${location.label} (${location.kind})`;
         addSpending(
