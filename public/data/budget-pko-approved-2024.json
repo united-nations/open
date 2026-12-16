@@ -68,7 +68,13 @@
       "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.8",
       "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8"
-    }
+    },
+    "supersedes": [
+      {
+        "cycle": 2025,
+        "total": 5005435200
+      }
+    ]
   },
   "nodes": [
     {

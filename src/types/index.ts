@@ -887,6 +887,8 @@ export interface BudgetMeta {
   /** Source-evidenced organization lookup for every displayed PPB edition. */
   entityDimension?: BudgetEntityDimension | null;
   omitted?: BudgetOmission[];
+  /** PKO only: views of the same fiscal lens from earlier release cycles that this view replaces. */
+  supersedes?: Array<{ cycle: number; total: number }>;
   /** PPB proposed only: the one recosting basis of the edition's proposed estimates. */
   basis?: { recosting: string; label: string; rowsOnOtherBasisOnly: string[] };
   /** PPB approved/proposed only: expenditure-tree nodes with no value for this stage, left out of the file. */

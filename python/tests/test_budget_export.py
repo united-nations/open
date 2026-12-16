@@ -214,5 +214,24 @@ class CheckTreeTest(unittest.TestCase):
         EXPORTER.check_tree(self.payload("printed_source_discrepancy"), "fixture")
 
 
+class SupersedePkoPayloadTest(unittest.TestCase):
+    """B-15: a later cycle supersedes; the same cycle twice raises."""
+
+    def payload(self, cycle, total):
+        return {"meta": {"cycle": cycle, "total": total}}
+
+    def test_later_cycle_supersedes_and_is_logged(self):
+        payloads = {}
+        EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2024, 10))
+        EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2025, 12))
+        self.assertEqual(payloads["approved-2024"]["meta"]["supersedes"], [{"cycle": 2024, "total": 10}])
+
+    def test_same_cycle_raises(self):
+        payloads = {}
+        EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2025, 10))
+        with self.assertRaises(ValueError):
+            EXPORTER.supersede_pko_payload(payloads, "approved-2024", self.payload(2025, 12))
+
+
 if __name__ == "__main__":
     unittest.main()

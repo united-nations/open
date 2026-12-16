@@ -1589,6 +1589,29 @@ def check_tree(payload: dict, name: str) -> None:
         )
 
 
+def supersede_pko_payload(payloads: dict[str, dict], key: str, payload: dict) -> None:
+    """Store a PKO stage view; a later release cycle supersedes an earlier one.
+
+    The same fiscal lens can be printed in two cycles (an approved budget in
+    its own cycle and again in the next). The later cycle wins, and
+    meta.supersedes records each replaced view. Two views of one lens in the
+    same cycle are an error.
+    """
+    previous = payloads.get(key)
+    if previous is not None:
+        old_cycle, new_cycle = previous["meta"]["cycle"], payload["meta"]["cycle"]
+        if old_cycle >= new_cycle:
+            raise ValueError(
+                f"budget-pko-{key}: cycle {new_cycle} would replace the view of cycle {old_cycle}"
+            )
+        payload["meta"]["supersedes"] = [
+            *previous["meta"].get("supersedes", []),
+            {"cycle": old_cycle, "total": previous["meta"]["total"]},
+        ]
+        print(f"  budget-pko-{key}: cycle {new_cycle} supersedes cycle {old_cycle}")
+    payloads[key] = payload
+
+
 def prepare(release_dir: Path) -> None:
     """Cache the complete versioned release, preserving exact source bytes."""
     assert release_dir.is_dir(), f"no such directory: {release_dir}"
@@ -1747,7 +1770,7 @@ def export(*, pdf_page_index: bool = True) -> None:
             metric = "approved" if measure == "appropriation" else measure
             name = f"budget-pko-{metric}-{payload['meta']['year']}"
             check_tree(payload, name)
-            pko_payloads[f"{metric}-{payload['meta']['year']}"] = payload
+            supersede_pko_payload(pko_payloads, f"{metric}-{payload['meta']['year']}", payload)
 
     for key, view in supplement["views"].items():
         if view.get("standalone"):
