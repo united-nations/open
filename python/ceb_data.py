@@ -46,6 +46,17 @@ def normalize_frame(frame: pd.DataFrame) -> pd.DataFrame:
     return frame
 
 
+# First published year of the CEB location data (owner decision D4). 2010
+# covers 30 organizations with no organization controls; 2011 covers 80 per
+# cent of the control (no peacekeeping). From 2012 the totals match the controls.
+GEOGRAPHIC_FIRST_YEAR = 2012
+
+
+def published_geographic_years(frame: pd.DataFrame) -> pd.DataFrame:
+    """Rows of the years that the Locations exports publish (GEOGRAPHIC_FIRST_YEAR on)."""
+    return frame[frame.calendar_year >= GEOGRAPHIC_FIRST_YEAR].copy()
+
+
 def select_geographic_totals(frame: pd.DataFrame) -> pd.DataFrame:
     """E06 is the total; E06A/B/C are overlapping components, not additional money.
 

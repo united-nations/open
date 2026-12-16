@@ -36,13 +36,12 @@ class HistoricalCoverageTests(unittest.TestCase):
 
     def test_flow_year_union_does_not_turn_missing_goals_into_zero(self):
         flows = {row['year']: row for row in read('system-flow-spending.json')['data']}
-        self.assertEqual(sorted(flows), list(range(2010, 2026)))
-        for year in (2010, 2011, 2017):
+        # Owner decision D4: flows start with the first location year, 2012.
+        self.assertEqual(sorted(flows), list(range(2012, 2026)))
+        for year in (2012, 2017):
             self.assertFalse(flows[year]['availability']['goals'])
             self.assertTrue(all(not row['goals'] and row['goalsDifference'] is None for row in flows[year]['entities'].values()))
         self.assertTrue(flows[2025]['availability']['goals'])
-        self.assertFalse(flows[2010]['availability']['total'])
-        self.assertTrue(all(row['total'] is None for row in flows[2010]['entities'].values()))
 
     def test_ppb_2018_keeps_partial_scope_and_only_published_funding(self):
         data = read('budget-ppb-expenditure-2018.json')

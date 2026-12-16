@@ -7,7 +7,7 @@ import importlib.util
 import json
 from pathlib import Path
 import pandas as pd
-from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_geographic_reporting_entities
+from ceb_data import published_geographic_years, select_geographic_totals, select_sdg_expenses, resolve_geographic_reporting_entities
 from utils import (normalize_entity, normalize_country_name, canonical_geographic_area, un_country_name,
                    GEOGRAPHIC_AREA_TYPES, M49_AREA_PARENTS, M49_REGION_BY_ISO3, geographic_entity_labels)
 
@@ -36,7 +36,7 @@ AMBIGUOUS = {'Middle East', 'Middle East and North Africa', 'Eastern mediterrane
              'Asia and the Pacific', 'Asia excluding Japan'}
 
 def build_geography(frame):
-    frame = select_geographic_totals(frame).fillna({'region': '', 'country/territory': ''})
+    frame = published_geographic_years(select_geographic_totals(frame)).fillna({'region': '', 'country/territory': ''})
     frame['entity'] = frame.agency.map(normalize_entity)
     result = {}
     country_info = {}

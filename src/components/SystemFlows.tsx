@@ -75,8 +75,7 @@ export function SystemFlows() {
     spending: "function",
     limit: 12,
   });
-  // 2010 has no complete flow data.
-  const years = sources?.spending.years.filter((item) => item !== 2010);
+  const years = sources?.spending.years;
   const hasYearData = years?.includes(year) ?? false;
   if (shownYear !== year) {
     // A new year: clear the state of the previous request.
@@ -369,8 +368,7 @@ export function SystemFlows() {
               {sources &&
                 !sources.functions.meta.years.includes(loaded.year) &&
                 " Function breakdown unavailable for this year."}
-              {loaded.year >= 2011 &&
-                loaded.year < 2018 &&
+              {loaded.year < 2018 &&
                 " Function data uses the legacy classification before 2018."}
             </p>
           )}

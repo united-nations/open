@@ -1,7 +1,7 @@
 """Export expenses data to JSON for frontend consumption."""
 import json
 import pandas as pd
-from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_reporting_entities, resolve_geographic_reporting_entities, source_codes_by_entity, split_source_codes
+from ceb_data import published_geographic_years, select_geographic_totals, select_sdg_expenses, resolve_reporting_entities, resolve_geographic_reporting_entities, source_codes_by_entity, split_source_codes
 from pathlib import Path
 import country_converter as coco
 from utils import normalize_entity, normalize_country_name, un_country_name, M49_REGION_BY_ISO3, geographic_entity_labels
@@ -32,7 +32,7 @@ def get_iso3(country: str) -> str | None:
     return result if result else None
 
 def load_country_expenses() -> pd.DataFrame:
-    df = select_geographic_totals(pd.read_csv("data/ceb/clean/expenses_by_country_region_sub_agency.csv"))
+    df = published_geographic_years(select_geographic_totals(pd.read_csv("data/ceb/clean/expenses_by_country_region_sub_agency.csv")))
     df = resolve_geographic_reporting_entities(df, pd.read_csv("data/ceb/clean/expenses_sub_agency.csv"))
     df = df.rename(columns={"calendar_year": "year", "agency": "entity", "country/territory": "country"})
     df["entity"] = df["entity"].map(normalize_entity)

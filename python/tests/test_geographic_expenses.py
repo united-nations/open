@@ -208,10 +208,14 @@ class GeographicTests(unittest.TestCase):
                 self.assertNotEqual(row['region'], 'Unresolved geographic classification', (year, iso3))
 
     def test_un_code_scope_is_labelled_by_year(self):
-        # C-09: the CEB "UN" geographic code includes UN-Habitat 2011-2017 and
+        # C-09: the CEB "UN" geographic code includes UN-Habitat 2012-2017 and
         # peacekeeping 2018-2019. The key stays "UN Secretariat"; the scope is a label.
+        # Owner decision D4: Locations starts in 2012.
+        for family in ('geographic-expenses', 'country-expenses', 'function-geography'):
+            self.assertFalse((ROOT / f'public/data/{family}-2010.json').exists())
+            self.assertFalse((ROOT / f'public/data/{family}-2011.json').exists())
         for family in ('geographic-expenses', 'country-expenses'):
-            for year in range(2011, 2026):
+            for year in range(2012, 2026):
                 rows = json.loads((ROOT / f'public/data/{family}-{year}.json').read_text())
                 for row in rows:
                     labels = row.get('entityLabels', {})

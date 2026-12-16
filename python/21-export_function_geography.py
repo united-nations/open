@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 
 import pandas as pd
-from ceb_data import CEB_FUNCTIONS, select_geographic_totals
+from ceb_data import CEB_FUNCTIONS, published_geographic_years, select_geographic_totals
 
 SOURCE = Path('data/ceb/clean/expenses_by_country_region_sub_agency.csv')
 OUT = Path('public/data')
@@ -18,8 +18,7 @@ LEVELS = ('global', 'regional', 'country')
 
 
 def build_export(frame: pd.DataFrame) -> dict[int, dict]:
-    rows = select_geographic_totals(frame)
-    rows = rows.copy()
+    rows = published_geographic_years(select_geographic_totals(frame))
     if not rows.amount.map(math.isfinite).all():
         raise ValueError('Non-finite geographic expenditure')
     if rows.loc[rows.calendar_year >= 2020, 'function'].isna().any():

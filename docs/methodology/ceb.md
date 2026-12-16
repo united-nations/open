@@ -265,6 +265,11 @@ inter-agency transfers or infer an alternative consolidated accounting basis.
 
 - Geography uses **E06** total-expense records. E06A/B/C are overlapping components
   and are excluded from the geographic total.
+- Locations, the function × geography chart and the flows start in **2012**
+  (`GEOGRAPHIC_FIRST_YEAR` in `python/ceb_data.py`). The location file covers only
+  30 organizations in 2010, with no organization totals to compare, and in 2011 it
+  is USD 8.2 billion (20 per cent) below the organization totals, with no
+  peacekeeping. From 2012 the totals match.
 - Goals includes **EXP** accrual expenses and **BUD** / historical **BUG**
   budgetary-basis expenditure. These represent reported expenditure under different
   accounting bases, not planned budgets. Preserve the original codes in goal

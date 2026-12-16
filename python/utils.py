@@ -328,9 +328,10 @@ if set(GEOGRAPHIC_AREA_TYPES) - set(M49_AREA_PARENTS):
 
 
 # CEB's geographic "UN" code changed scope (DECISIONS C4; review C-09):
-# 2011-2017 it includes UN-Habitat; in 2018-2019 it includes peacekeeping.
+# 2012-2017 it includes UN-Habitat; in 2018-2019 it includes peacekeeping.
+# (It also includes UN-Habitat in 2011, but Locations starts in 2012: D4.)
 GEOGRAPHIC_UN_SCOPE_LABELS = {
-    **dict.fromkeys(range(2011, 2018), "UN Secretariat incl. UN-Habitat"),
+    **dict.fromkeys(range(2012, 2018), "UN Secretariat incl. UN-Habitat"),
     **dict.fromkeys((2018, 2019), "UN Secretariat incl. peacekeeping"),
 }
 

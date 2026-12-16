@@ -55,7 +55,7 @@ class FunctionGeographyTests(unittest.TestCase):
         source = pd.read_csv(module.SOURCE)
         selected = module.select_geographic_totals(source)
         exported = module.build_export(source)
-        self.assertEqual(list(exported), list(range(2010, 2026)))
+        self.assertEqual(list(exported), list(range(2012, 2026)))  # D4
         for year, data in exported.items():
             rows = selected[selected.calendar_year == year]
             self.assertAlmostEqual(data['total'], rows.amount.sum(), places=3)

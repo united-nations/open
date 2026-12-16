@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
-from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_geographic_reporting_entities
+from ceb_data import GEOGRAPHIC_FIRST_YEAR, published_geographic_years, select_geographic_totals, select_sdg_expenses, resolve_geographic_reporting_entities
 from utils import normalize_entity, normalize_country_name
 
 SOURCE = Path('data/ceb/clean')
@@ -17,7 +17,11 @@ KINDS = {'COU': 'country', 'REG': 'region', 'SUB': 'subregion'}
 
 
 def build_export(totals: pd.DataFrame, geography: pd.DataFrame, goals: pd.DataFrame) -> dict:
-    frames = [totals.copy(), select_geographic_totals(geography), select_sdg_expenses(goals)]
+    # Flows start with the first published location year (owner decision D4).
+    frames = [totals[totals.calendar_year >= GEOGRAPHIC_FIRST_YEAR].copy(),
+              published_geographic_years(select_geographic_totals(geography)),
+              select_sdg_expenses(goals)]
+    frames[2] = frames[2][frames[2].calendar_year >= GEOGRAPHIC_FIRST_YEAR].copy()
     frames[1] = resolve_geographic_reporting_entities(frames[1], frames[0])
     for frame in frames:
         if frame.amount.isna().any():

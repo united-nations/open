@@ -72,7 +72,7 @@ class FlowTests(unittest.TestCase):
         sources[1] = select_geographic_totals(sources[1])
         sources[2] = select_sdg_expenses(sources[2])
         result = module.build_export(*sources)
-        self.assertEqual(result['meta']['years'], list(range(2010, 2026)))
+        self.assertEqual(result['meta']['years'], list(range(2012, 2026)))  # D4
         self.assertEqual(result['meta']['geographicAnomalyCount'], 0)
         for year in result['data']:
             for dimension, source in [('geography', sources[1]), ('goals', sources[2])]:
