@@ -102,6 +102,28 @@ class ContributorMeasuresTests(unittest.TestCase):
                     self.assertTrue(source['rowLabel'])
                     if 'pdfPage' in source:self.assertGreater(source['pdfPage'],0)
 
+    def test_member_states_take_the_roster_name_and_keep_the_printed_name(self):
+        # Review r6b (SEC6B-04): one name per Member State in every year, so
+        # the contributor dialog (exact name) shows one series.
+        unodc=self.series_for('UNODC',2023)
+        names={r['name']:r for r in unodc['rows']}
+        for printed,roster in [('USA','United States of America'),('Rep. of Korea','Republic of Korea'),
+                               ('Russian Fed.','Russian Federation'),('Utd.Arab Emir.','United Arab Emirates'),
+                               ('Bolivia','Bolivia (Plurinational State of)'),
+                               ('United Kingdom','United Kingdom of Great Britain and Northern Ireland')]:
+            self.assertNotIn(printed,names)
+            self.assertEqual(names[roster]['reportedNames'],[printed])
+        self.assertEqual(round(names['United States of America']['amount']),158556032)
+        self.assertIn('Republic of Korea',{r['name'] for r in self.series_for('UNODC',2024)['rows']})
+        habitat={r['name']:r for r in self.series_for('UN-HABITAT',2023)['rows']}
+        self.assertEqual(habitat['Republic of Korea']['amount'],5272700+76405)
+        self.assertEqual(habitat['Republic of Korea']['reportedNames'],['Korea, Republic of','Republic Of Korea'])
+        self.assertIn('Slovakia',habitat)
+        self.assertNotIn('Slovak Republic',{r['name'] for r in self.series_for('UN-HABITAT',2024)['rows']})
+        itc={r['name']:r for r in self.series_for('ITC',2023)['rows']}
+        self.assertEqual(itc['Republic of Korea']['amount'],3284000)
+        self.assertEqual(itc['Republic of Korea']['reportedNames'],['Korea'])
+
 
 class UNEPHierarchyTests(unittest.TestCase):
     def hierarchy(self,year=2024):

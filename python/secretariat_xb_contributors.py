@@ -5,11 +5,27 @@ import json
 from pathlib import Path
 
 from secretariat_xb_frontend import money, read_csv, reference
+from utils import member_state_name
 
 LABELS = {'UN-HABITAT:segment:FNDN':'Foundation non-earmarked',
           'UN-HABITAT:segment:FNDE':'Foundation earmarked',
           'UN-HABITAT:segment:TECH':'Technical cooperation',
           'ITC:window:WI':'Window I', 'ITC:window:WII':'Window II'}
+
+
+# Review r6b (SEC6B-04): source-specific short names of a Member State. ITC
+# appendix IV (ITC/AG(LVIII)/294, p. 51) prints "Korea"; the project tables of
+# the same appendix (pp. 32 and 42) name the agencies of the Republic of Korea.
+SOURCE_NAME_ALIASES = {('ITC', 'Korea'): 'Republic of Korea'}
+
+
+def contributor_name(entity, printed):
+    """One name per contributor: Member States take the roster name
+    (utils.MEMBER_STATE_NAME_ALIASES), so that the contributor dialog, which
+    finds a contributor's years by name, shows one series. The printed name
+    stays in ``reportedNames`` and in the row labels of the sources."""
+    name = SOURCE_NAME_ALIASES.get((entity, printed), printed)
+    return member_state_name(name) or name
 
 
 # Printed thousands: a printed total can differ from the sum of its two
@@ -26,14 +42,17 @@ def series_from_rows(entity, year, scope, rows, printed=None):
     other = defaultdict(list)
     controls = []
     for row in rows:
-        if row['row_kind'] == 'contributor': donors[row['counterparty']].append(row)
+        if row['row_kind'] == 'contributor': donors[contributor_name(entity, row['counterparty'])].append(row)
         elif row['row_kind'] == 'non_donor_category': other[row['counterparty']].append(row)
         elif row['row_kind'] == 'reported_total': controls.append(row)
 
     def printed_row(kind, name, records):
         if printed is None:
             return None
-        row = printed[(kind, name)]
+        printed_names = {r['counterparty'] for r in records}
+        if len(printed_names) != 1:
+            raise ValueError(f'{entity} {year} {name}: printed totals for several names {sorted(printed_names)}')
+        row = printed[(kind, printed_names.pop())]
         computed = sum(money(r['amount_usd']) for r in records)
         if abs(money(row['amount_usd']) - computed) > PRINTED_TOTAL_TOLERANCE:
             raise ValueError(f'{entity} {year} {name}: printed total {row["amount_usd"]} differs from its windows {computed:,}')
@@ -42,6 +61,7 @@ def series_from_rows(entity, year, scope, rows, printed=None):
     def exported(name, records, kind):
         total_row = printed_row(kind, name, records)
         return dict(name=name,
+                    reportedNames=sorted({r['reported_label'] for r in records}),
                     amount=money(total_row['amount_usd']) if total_row else sum(money(r['amount_usd']) for r in records),
                     sources=[reference(total_row)] if total_row else [reference(r) for r in records],
                     grouped=any(r['is_grouped_counterparty']=='True' for r in records),
@@ -152,7 +172,7 @@ def unodc_series(stage2):
     for year, records in sorted(groups.items()):
         donors = defaultdict(list)
         for row in records:
-            donors[row['counterparty']].append(row)
+            donors[contributor_name('UNODC', row['counterparty'])].append(row)
         exported = []
         for name, values in donors.items():
             components = defaultdict(list)
@@ -160,6 +180,7 @@ def unodc_series(stage2):
                 components[(row['object_id'], row['object_label'])].append(row)
             exported.append(dict(
                 name=name,
+                reportedNames=sorted({row.get('counterparty_reported') or row['counterparty'] for row in values}),
                 amount=total(values),
                 sources=[supplemental_reference(row) for row in values],
                 grouped=any(row['is_grouped_counterparty'] == 'True' for row in values),

@@ -154,6 +154,15 @@ MEMBER_STATE_NAME_ALIASES = {
     "Venezuela": "Venezuela (Bolivarian Republic of)",
     "Venezuela, Bolivarian Republic of": "Venezuela (Bolivarian Republic of)",
     "Vietnam": "Viet Nam",
+    # Review r6b (SEC6B-04): UNODC Open Data for Partnerships and Funding 2023
+    # and 2024; UN-Habitat interim statements of contributions (HSP/EB.2024/2).
+    "USA": "United States of America",
+    "Rep. of Korea": "Republic of Korea",
+    "Korea - Republic of": "Republic of Korea",
+    "Korea, Republic of": "Republic of Korea",
+    "Russian Fed.": "Russian Federation",
+    "Utd.Arab Emir.": "United Arab Emirates",
+    "Slovak Republic": "Slovakia",
 }
 _MEMBER_STATE_KEYS = {name_key(name): name for name in MEMBER_STATE_NAMES}
 for _alias, _canonical in MEMBER_STATE_NAME_ALIASES.items():
