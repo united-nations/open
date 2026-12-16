@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'python'))
-from ceb_data import normalize_frame, normalize_geographic_locations, select_geographic_totals, select_sdg_expenses
+from ceb_data import normalize_frame, normalize_geographic_locations, published_geographic_years, select_geographic_totals, select_sdg_expenses
 from utils import GEOGRAPHIC_AREA_TYPES, M49_AREA_PARENTS, M49_REGION_BY_ISO3, canonical_geographic_area, geographic_entity_label, normalize_entity
 spec = importlib.util.spec_from_file_location('geographic_export', ROOT / 'python/20-export_geographic_expenses.py')
 module = importlib.util.module_from_spec(spec)
@@ -49,7 +49,7 @@ class GeographicTests(unittest.TestCase):
         corrected = known & (raw.location_type == 'COU')
         self.assertTrue(corrected.any())
         self.assertFalse(((prepared.location_type == 'COU') & known).any())
-        selected = select_geographic_totals(prepared)
+        selected = published_geographic_years(select_geographic_totals(prepared))  # D4: from 2012
         for year, frame in selected.groupby('calendar_year'):
             rows = json.loads((ROOT / f'public/data/geographic-expenses-{year}.json').read_text())
             countries = json.loads((ROOT / f'public/data/country-expenses-{year}.json').read_text())
@@ -85,7 +85,7 @@ class GeographicTests(unittest.TestCase):
                 self.assertTrue({'Southern Africa', 'Micronesia'}.issubset(corrected_names))
 
     def test_every_year_preserves_source_totals_and_levels(self):
-        source = select_geographic_totals(pd.read_csv(ROOT / 'data/ceb/clean/expenses_by_country_region_sub_agency.csv'))
+        source = published_geographic_years(select_geographic_totals(pd.read_csv(ROOT / 'data/ceb/clean/expenses_by_country_region_sub_agency.csv')))
         for year, frame in source.groupby('calendar_year'):
             rows = json.loads((ROOT / f'public/data/geographic-expenses-{year}.json').read_text())
             self.assertEqual(len(rows), len({r['iso3'] for r in rows}))
@@ -148,7 +148,7 @@ class GeographicTests(unittest.TestCase):
         self.assertEqual(row['sourceLabels'], ['Country A', 'Country A alias'])
 
     def test_all_country_exports_preserve_each_source_parent_and_entity(self):
-        source = select_geographic_totals(pd.read_csv(ROOT / 'data/ceb/raw/expenses_by_country_region_sub_agency.csv'))
+        source = published_geographic_years(select_geographic_totals(pd.read_csv(ROOT / 'data/ceb/raw/expenses_by_country_region_sub_agency.csv')))
         source = source[source.location_type == 'COU'].copy()
         source['entity'] = source.agency.map(normalize_entity)
         # These same-year reporting parents are explicitly established by the
