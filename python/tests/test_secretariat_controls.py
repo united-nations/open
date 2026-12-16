@@ -126,7 +126,7 @@ class CorrectionRecordTests(unittest.TestCase):
         for row in rows:
             self.assertTrue(row["source_symbol"], row)
             self.assertTrue(row["page"], row)
-            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3", "c78e05d", "b9a3260", "8057aa7", "a14eae3"}, row)
+            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3", "c78e05d", "b9a3260", "8057aa7", "a14eae3", "d51e353"}, row)
             if row["action"] == "update" and latest[(row["entity"], row["year"], row["source_type"], row["field"])] is row:
                 field = row["field"]
                 entity = row["new"] if field == "ENTITY" else row["entity"]

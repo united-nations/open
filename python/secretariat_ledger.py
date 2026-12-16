@@ -32,6 +32,8 @@ IRMCT = {"A/75/383", "A/76/411", "A/77/528", "A/78/534", "A/79/555", "A/80/505",
 # python/reconcile_arwo_chf_rates.py fails the build otherwise):
 # (entity code, year, SOURCE_TYPE) -> (REFERENCE as the input cites it, source).
 CONVERTED_EXPENDITURE = {
+    ("ITC", 2019, "Voluntary"): ("A/75/6", "A/75/6 (Sect. 13), table 13.3"),
+    ("ITC", 2020, "Voluntary"): ("A/76/6", "A/76/6 (Sect. 13), table 13.4"),
     ("ITC", 2021, "Voluntary"): ("A/77/6", "A/77/6 (Sect. 13)"),
     ("ITC", 2022, "Voluntary"): ("A/78/6", "A/78/6 (Sect. 13)"),
     ("ITC", 2023, "Voluntary"): ("A/79/6", "A/79/6 (Sect. 13)"),

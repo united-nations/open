@@ -37,7 +37,9 @@ class LedgerTests(unittest.TestCase):
         # budget document applies to the same year's expenditure.
         # Round 5 (base 8057aa7): every trust-fund year at schedule Total
         # expenses (no row at Total expenses less Other revenue).
-        totals = ["14415522306", "14222078293", "14001301386", "15255190968", "14826376970", "14520146137", "13615977799.15"]
+        # Owner decision (base d51e353): ITC 2019 and 2020 as in the budget
+        # document (CHF at the rate it applies to the same year's expenditure).
+        totals = ["14427965629", "14227483927", "14001301386", "15255190968", "14826376970", "14520146137", "13615977799.15"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))
