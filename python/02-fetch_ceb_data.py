@@ -58,6 +58,52 @@ def fetch_files():
         (snapshot / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(f"Downloaded immutable candidate snapshot to {snapshot}; reconcile before promoting to raw/ and clean/.")
 
+CORRECTIONS = ceb / "reviewed-source-corrections.json"
+
+
+def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[dict]) -> tuple[pd.DataFrame, list[dict]]:
+    """Apply the reviewed corrections of clear raw errors; fail on any mismatch.
+
+    set_amount: one row, with the recorded raw amount, gets the printed amount.
+    withhold_row: one row, with the recorded raw amount, becomes unknown
+    (blank). Rows are not deleted, so source_row numbers stay those of the raw file.
+    withhold_detail: the matched rows become unknown (blank), with the
+    recorded row count and sum per entity, so a changed raw file fails here.
+    """
+    applied = []
+    frame = frame.copy()
+    for item in (c for c in corrections if c["file"] == fn):
+        match = item["match"]
+        selected = pd.Series(True, index=frame.index)
+        for column, value in match.items():
+            if column == "rev_type_not":
+                selected &= frame["rev_type"] != value
+            elif isinstance(value, list):
+                selected &= frame[column].isin(value)
+            else:
+                selected &= frame[column] == value
+        if item["action"] in {"set_amount", "withhold_row"}:
+            selected &= (frame.amount - item["raw_amount"]).abs() < 0.01
+            if selected.sum() != 1:
+                raise ValueError(f"Reviewed correction {item['id']} matches {int(selected.sum())} rows in {fn}, not 1")
+            if item["action"] == "set_amount":
+                frame.loc[selected, "amount"] = item["corrected_amount"]
+            else:
+                frame.loc[selected, "amount"] = float("nan")
+        elif item["action"] == "withhold_detail":
+            entity_column = "entity" if "entity" in frame else "agency"
+            found = {entity: {"rows": int(len(rows)), "sum": round(float(rows.amount.sum()), 2)}
+                     for entity, rows in frame[selected].groupby(entity_column)}
+            if found != item["expected"]:
+                raise ValueError(f"Reviewed correction {item['id']}: raw rows changed: {found} != {item['expected']}")
+            frame.loc[selected, "amount"] = float("nan")
+        else:
+            raise ValueError(f"Unknown correction action: {item['action']}")
+        applied.append({"id": item["id"], "file": fn, "action": item["action"], "rows": int(selected.sum()),
+                        "source": item["source"]})
+    return frame, applied
+
+
 def clean_and_validate(source=raw):
     dfs = {}
     register = Path("public/data/ceb-source.json")
@@ -67,7 +113,8 @@ def clean_and_validate(source=raw):
                   "notes": ["Missing donor amounts are unknown, not zero. Known amounts are reconciled to entity/instrument controls; differences remain Unattributed.",
                             "Geographic totals select E06, excluding overlapping E06A/B/C components.",
                             "SDG expenses include EXP accrual expenses and BUD/legacy BUG budgetary-basis expenditure; original financial-information codes are retained."],
-                  "nonReporting": {}}
+                  "nonReporting": {}, "reviewedCorrections": []}
+    corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8"))["corrections"]
     for fn in ceb_files:
         payload = (source / fn).read_bytes()
         try:
@@ -75,13 +122,17 @@ def clean_and_validate(source=raw):
         except UnicodeDecodeError:
             frame = pd.read_csv(io.BytesIO(payload), encoding="cp1252")
         frame = normalize_frame(frame)
+        raw_blanks = set(frame.index[frame.amount.isna()])
+        frame, applied = apply_reviewed_corrections(fn, frame, corrections)
+        provenance["reviewedCorrections"].extend(applied)
         coverage = sorted(int(y) for y in frame.calendar_year.unique())
         required = set(range(FIRST_YEARS[fn], 2025)) | previous_years.get(fn, set())
         if not required.issubset(coverage):
             raise ValueError(f"Lost historical coverage in {fn}: {required - set(coverage)}")
         if fn == "expenses_sub_agency.csv" and frame.amount.isna().any():
             raise ValueError(f"Missing authoritative control amount in {fn}")
-        missing = frame[frame.amount.isna()]
+        # Source blanks only; withheld rows are listed under reviewedCorrections.
+        missing = frame[frame.amount.isna() & frame.index.isin(raw_blanks)]
         provenance["files"].append({"file": fn, "url": "https://unsceb.org/assets/data/FS/" + fn,
             "sha256": hashlib.sha256(payload).hexdigest(), "rows": len(frame), "years": coverage,
             "missingAmounts": [{"csvRow": int(i) + 2, **row.drop(labels="amount").dropna().to_dict()}
@@ -105,6 +156,9 @@ def clean_and_validate(source=raw):
     revenue_controls(controls)
     select_geographic_totals(dfs["expenses_by_country_region_sub_agency.csv"])
     select_sdg_expenses(dfs["expenses_sdgs.csv"])
+    unapplied = {item["id"] for item in corrections} - {item["id"] for item in provenance["reviewedCorrections"]}
+    if unapplied:
+        raise ValueError(f"Reviewed corrections not applied: {sorted(unapplied)}")
     for fn, frame in dfs.items():
         frame.to_csv(clean / fn, index=False)
         if source != raw:

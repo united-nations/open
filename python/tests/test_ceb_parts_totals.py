@@ -60,7 +60,8 @@ class CebPartsTotalsTests(unittest.TestCase):
                     self.equal_money(donor["total"], [donor.get(k, 0) for k in FINANCING], f"{context} {donor['donor']}")
 
     def test_expenses_and_functions_match_raw_controls_at_entity_level(self):
-        raw = normalize_frame(pd.read_csv(ROOT / "data/ceb/raw/expenses_sub_agency.csv"))
+        # The clean file is the raw file with the reviewed corrections of step 02.
+        raw = normalize_frame(pd.read_csv(ROOT / "data/ceb/clean/expenses_sub_agency.csv"))
         raw["agency"] = raw.agency.map(normalize_entity)
         controls = raw.groupby(["calendar_year", "agency"]).amount.sum()
         functions = read("function-expenses.json")

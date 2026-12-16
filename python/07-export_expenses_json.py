@@ -171,5 +171,11 @@ if __name__ == "__main__":
     
     print(f"\nExporting country expenses ({country['year'].nunique()} years)...")
     export_country_expenses(country)
-    
+
+    # Revenue (step 05) and expenses are written now: compare with the printed
+    # CEB report. An unreviewed difference stops the pipeline.
+    import ceb_printed_controls
+    differences = ceb_printed_controls.check()
+    print(f"\nCEB printed-control check: {len(differences)} reviewed differences, none unlisted")
+
     print("\nDone.")
