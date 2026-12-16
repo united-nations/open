@@ -171,11 +171,10 @@ export default function AboutPage() {
               <ul className="mt-1.5 list-[circle] space-y-1 pl-5">
                 <li>
                   Programme budget: a wrong year header (A/76/6, table 8.32) is
-                  read as the year that the related tables give, the 2019
-                  approved and 2020 proposed section 8 totals are the sums of
-                  the section’s units, and the 2021 proposed section 31 total
-                  comes from the annex. The detail panels show the note or the
-                  source reference of each correction.
+                  read as the year that the related tables give, and the 2021
+                  proposed section 31 total comes from the annex. The detail
+                  panels show the note or the source reference of each
+                  correction.
                 </li>
                 <li>
                   Peacekeeping assessments: in two 2023/24 circulars, rows
