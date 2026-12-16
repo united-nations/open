@@ -934,6 +934,9 @@ def build_ppb(view: dict, financial: dict | None = None) -> dict:
                     if abs(component_difference) > 5000 and source_flagged
                     else "unreconciled_difference"
                     if abs(component_difference) > 5000
+                    # Up to $5,000: the printed thousands do not add exactly.
+                    else "rounding_difference"
+                    if component_difference
                     else "exact"
                 ),
                 "completeness": (

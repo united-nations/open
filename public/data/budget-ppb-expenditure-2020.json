@@ -2779,7 +2779,7 @@
         "selected_funding_sources": {
           "childAmount": 133707400,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -4459,7 +4459,7 @@
         "selected_funding_sources": {
           "childAmount": 104193900,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -8555,7 +8555,7 @@
         "selected_funding_sources": {
           "childAmount": 118450200,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -17904,7 +17904,7 @@
         "selected_funding_sources": {
           "childAmount": 79967400,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -25579,7 +25579,7 @@
         "selected_funding_sources": {
           "childAmount": 170335700,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -27201,7 +27201,7 @@
         "selected_funding_sources": {
           "childAmount": 22968200,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -29537,7 +29537,7 @@
         "selected_funding_sources": {
           "childAmount": 32249700,
           "difference": -200,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -33401,7 +33401,7 @@
         "selected_funding_sources": {
           "childAmount": 86155000,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -34727,7 +34727,7 @@
         "selected_funding_sources": {
           "childAmount": 5828200,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -36683,7 +36683,7 @@
         "selected_funding_sources": {
           "childAmount": 103743700,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -38489,7 +38489,7 @@
         "selected_funding_sources": {
           "childAmount": 450658200,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -42213,7 +42213,7 @@
         "selected_funding_sources": {
           "childAmount": 294090600,
           "difference": 200,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -42825,7 +42825,7 @@
         "selected_funding_sources": {
           "childAmount": 285753300,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -45860,7 +45860,7 @@
         "selected_funding_sources": {
           "childAmount": 92861300,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -47196,7 +47196,7 @@
         "selected_funding_sources": {
           "childAmount": 736100,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -51125,7 +51125,7 @@
         "selected_funding_sources": {
           "childAmount": 42766500,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -73573,7 +73573,7 @@
         "selected_funding_sources": {
           "childAmount": 103554400,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -75431,7 +75431,7 @@
         "selected_funding_sources": {
           "childAmount": 37043300,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -76694,7 +76694,7 @@
         "selected_funding_sources": {
           "childAmount": 99275800,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },

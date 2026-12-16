@@ -5707,7 +5707,7 @@
         "selected_funding_sources": {
           "childAmount": 59497100,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -13245,7 +13245,7 @@
         "selected_funding_sources": {
           "childAmount": 347202800,
           "difference": -200,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -17397,7 +17397,7 @@
         "selected_funding_sources": {
           "childAmount": 78098600,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -25635,7 +25635,7 @@
         "selected_funding_sources": {
           "childAmount": 23604100,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -27359,7 +27359,7 @@
         "selected_funding_sources": {
           "childAmount": 34873400,
           "difference": -200,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -30791,7 +30791,7 @@
         "selected_funding_sources": {
           "childAmount": 96463000,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -33957,7 +33957,7 @@
         "selected_funding_sources": {
           "childAmount": 113680200,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -41023,7 +41023,7 @@
         "selected_funding_sources": {
           "childAmount": 347808800,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -42349,7 +42349,7 @@
         "selected_funding_sources": {
           "childAmount": 439300100,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -47623,7 +47623,7 @@
         "selected_funding_sources": {
           "childAmount": 53278900,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -48081,7 +48081,7 @@
         "selected_funding_sources": {
           "childAmount": 44857200,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -49287,7 +49287,7 @@
         "selected_funding_sources": {
           "childAmount": 69095900,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -49899,7 +49899,7 @@
         "selected_funding_sources": {
           "childAmount": 42233700,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -51705,7 +51705,7 @@
         "selected_funding_sources": {
           "childAmount": 41770500,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -58400,7 +58400,7 @@
         "selected_funding_sources": {
           "childAmount": 294884800,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "complete"
         }
       },
@@ -71434,7 +71434,7 @@
         "selected_funding_sources": {
           "childAmount": 87660500,
           "difference": 100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },

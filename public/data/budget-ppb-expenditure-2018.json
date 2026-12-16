@@ -8867,7 +8867,7 @@
         "selected_funding_sources": {
           "childAmount": 57450600,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -15439,7 +15439,7 @@
         "selected_funding_sources": {
           "childAmount": 21473900,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
@@ -26103,7 +26103,7 @@
         "selected_funding_sources": {
           "childAmount": 91402900,
           "difference": -100,
-          "outcome": "exact",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       },
