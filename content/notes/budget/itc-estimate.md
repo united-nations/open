@@ -22,4 +22,4 @@ The budget documents print the extrabudgetary expenditure of the International T
 
 The rates are 0.9135 for 2021, 0.9532 for 2022, 0.8984 for 2023 and 0.8758 for 2024. The 2019 figure, $79.3 million, is the US-dollar expenditure of funds other than the regular budget in the International Trade Centre's audited financial statements; it is not the CHF 91.3 million that the budget document prints. No printed source is identified for the 2020 figure, $86.4 million.
 
-The Trust funds page shows the audited US-dollar expenses of the International Trade Centre. For 2023 and 2024, these are a little lower than the overview's converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.
+The Trust funds page shows the “gross extrabudgetary expenditures” of the International Trade Centre that the financial overview of its financial report gives. For 2023 and 2024, these are a little lower than the overview's converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.

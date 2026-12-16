@@ -122,7 +122,7 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
     key: "amount_basis",
     type: "text",
     description:
-      "What expenditure_usd measures: financial_statement_expenses, budget_document_expenditure or performance_report_expenditure (expenditure as the named document reports it); converted_expenditure (expenditure that the source prints in Swiss francs, converted to US dollars); estimate (an estimate, not final expenditure); approved_budget (an approved budget, not expenditure).",
+      "What expenditure_usd measures: financial_statement_expenses, budget_document_expenditure or performance_report_expenditure (expenditure as the named document reports it); converted_expenditure (expenditure that the source prints in Swiss francs, converted to US dollars); preliminary_expenditure (regular-budget expenditure from an input made before the final figures, so it can change); unreconciled_expenditure (expenditure whose rows do not add up to the section total that the cited budget document prints); estimate (an estimate, not final expenditure); approved_budget (an approved budget, not expenditure).",
   },
   {
     key: "amount_basis_source",

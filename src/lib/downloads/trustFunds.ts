@@ -178,7 +178,7 @@ export const trustFundExpenses: DownloadBuilder = {
     "Each fund is assigned to an entity; the schedules don’t give one.",
     ...(SHOW_ADDITIONAL_TRUST_FUNDS
       ? [
-          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file follows the page and gives one total per entity, taken from the entity’s own financial report (entity_mapping_status separate_financial_reporting_entity). For UNEP, UNODC and UN-Habitat this is audited expenditure without regular-budget expenses, and for ITC it is gross extrabudgetary programme delivery.",
+          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file follows the page and gives one total per entity, taken from the entity’s own financial report (entity_mapping_status separate_financial_reporting_entity). For UNEP, UNODC and UN-Habitat this is audited expenditure without regular-budget expenses, and for ITC it is the “gross extrabudgetary expenditures” that the financial overview (chapter IV) of its financial report gives.",
         ]
       : []),
   ],
