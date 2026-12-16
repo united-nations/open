@@ -59,7 +59,7 @@ export function ContributorSourceReferences({
       {!row && series.reportedTotal !== null && (
         <p>Reported source total: {formatBudget(series.reportedTotal)}.</p>
       )}
-      {!row && !!series.difference && (
+      {!row && !!series.difference && !series.differenceIsRounding && (
         <p>Unallocated source difference: {formatBudget(series.difference)}.</p>
       )}
       {series.notes.map((note) => (

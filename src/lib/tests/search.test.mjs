@@ -44,7 +44,8 @@ test("the index stays small and ids are unique", () => {
   assert.ok(index.records.length <= 2500, `${index.records.length} records`);
   // Loaded on the first open of the search dialog only.
   const gzip = gzipSync(committedText, { level: 9 }).length;
-  assert.ok(gzip <= 80 * 1024, `${gzip} bytes gzip`);
+  // Decision C6: every trust-fund contributor name is searchable (+7 KiB).
+  assert.ok(gzip <= 90 * 1024, `${gzip} bytes gzip`);
   const ids = index.records.map((record) => record.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const record of index.records) {

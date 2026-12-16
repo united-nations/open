@@ -139,30 +139,6 @@
     "project_count": 1437,
     "has_framework": true
   },
-  "COD": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Congo, The Democratic Republic of the"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 251,
-    "name": "Democratic Republic of the Congo",
-    "sourceName": "Congo, The Democratic Republic of the",
-    "totals": {
-      "required": 2189320162.99,
-      "available": 1265974181.0,
-      "spent": 102830245.99,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 16
-    },
-    "project_count": 0,
-    "has_framework": true
-  },
   "WSM": {
     "year": 2024,
     "period_status": "year_filtered",
@@ -526,34 +502,6 @@
     "project_count": 174,
     "has_framework": true
   },
-  "BHR": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Bahrain"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 205,
-    "name": "Bahrain",
-    "sourceName": "Bahrain",
-    "totals": {
-      "required": 8670374.01,
-      "available": 1387529.01,
-      "spent": 0,
-      "notReportedRows": {
-        "available": 3,
-        "spent": 14
-      },
-      "rows": 14,
-      "notReported": [
-        "spent"
-      ]
-    },
-    "project_count": 0,
-    "has_framework": true
-  },
   "BIH": {
     "year": 2024,
     "period_status": "year_filtered",
@@ -822,8 +770,8 @@
     "has_framework": true
   },
   "COM": {
-    "year": null,
-    "period_status": "unverified",
+    "year": 2024,
+    "period_status": "year_filtered",
     "geographic_scope": "country",
     "workspace_countries": [
       "Comoros"
@@ -834,15 +782,15 @@
     "name": "Comoros",
     "sourceName": "Comoros",
     "totals": {
-      "required": 30566071.98,
-      "available": 27536671.98,
-      "spent": 2927149.01,
+      "required": 667536,
+      "available": 667536,
+      "spent": 374580,
       "notReportedRows": {
-        "spent": 5
+        "spent": 2
       },
-      "rows": 17
+      "rows": 4
     },
-    "project_count": 0,
+    "project_count": 11,
     "has_framework": true
   },
   "CRI": {
@@ -883,30 +831,6 @@
       "spent": 59302449.97
     },
     "project_count": 182,
-    "has_framework": true
-  },
-  "DJI": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Djibouti"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 180,
-    "name": "Djibouti",
-    "sourceName": "Djibouti",
-    "totals": {
-      "required": 466334939.99,
-      "available": 160076643.0,
-      "spent": 343913,
-      "notReportedRows": {
-        "spent": 11
-      },
-      "rows": 16
-    },
-    "project_count": 0,
     "has_framework": true
   },
   "DOM": {
@@ -1007,33 +931,6 @@
       "spent": 37568882.99
     },
     "project_count": 189,
-    "has_framework": true
-  },
-  "ETH": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Ethiopia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 170,
-    "name": "Ethiopia",
-    "sourceName": "Ethiopia",
-    "totals": {
-      "required": 520941617.99,
-      "available": 400668049.99,
-      "spent": 0,
-      "notReportedRows": {
-        "spent": 16
-      },
-      "rows": 16,
-      "notReported": [
-        "spent"
-      ]
-    },
-    "project_count": 0,
     "has_framework": true
   },
   "GAB": {
@@ -1282,30 +1179,6 @@
       "spent": 22328595.0
     },
     "project_count": 159,
-    "has_framework": true
-  },
-  "JOR": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Jordan"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 137,
-    "name": "Jordan",
-    "sourceName": "Jordan",
-    "totals": {
-      "required": 1412675745.13,
-      "available": 927975797.4,
-      "spent": 268659984.49,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 15
-    },
-    "project_count": 0,
     "has_framework": true
   },
   "KEN": {
@@ -1609,30 +1482,6 @@
     "project_count": 274,
     "has_framework": true
   },
-  "MMR": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Myanmar"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 109,
-    "name": "Myanmar",
-    "sourceName": "Myanmar",
-    "totals": {
-      "required": 613142229.99,
-      "available": 359988805.99,
-      "spent": 12988018.0,
-      "notReportedRows": {
-        "spent": 2
-      },
-      "rows": 12
-    },
-    "project_count": 0,
-    "has_framework": true
-  },
   "MNE": {
     "year": 2024,
     "period_status": "year_filtered",
@@ -1736,33 +1585,6 @@
       "rows": 16
     },
     "project_count": 78,
-    "has_framework": true
-  },
-  "NAM": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Namibia"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 104,
-    "name": "Namibia",
-    "sourceName": "Namibia",
-    "totals": {
-      "required": 42321707.01,
-      "available": 28525276.01,
-      "spent": 0,
-      "notReportedRows": {
-        "spent": 17
-      },
-      "rows": 17,
-      "notReported": [
-        "spent"
-      ]
-    },
-    "project_count": 0,
     "has_framework": true
   },
   "NER": {
@@ -1910,8 +1732,8 @@
     "has_framework": true
   },
   "PRY": {
-    "year": null,
-    "period_status": "unverified",
+    "year": 2024,
+    "period_status": "year_filtered",
     "geographic_scope": "country",
     "workspace_countries": [
       "Paraguay"
@@ -1922,39 +1744,11 @@
     "name": "Paraguay",
     "sourceName": "Paraguay",
     "totals": {
-      "required": 71929853.98,
-      "available": 69266481.0,
-      "spent": 35594430.99,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 16
+      "required": 109366924.0,
+      "available": 100905546.99,
+      "spent": 70391874.0
     },
-    "project_count": 0,
-    "has_framework": true
-  },
-  "RWA": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Rwanda"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 75,
-    "name": "Rwanda",
-    "sourceName": "Rwanda",
-    "totals": {
-      "required": 103174995.0,
-      "available": 73246400.0,
-      "spent": 60443268.01,
-      "notReportedRows": {
-        "spent": 1
-      },
-      "rows": 15
-    },
-    "project_count": 0,
+    "project_count": 152,
     "has_framework": true
   },
   "SAU": {
@@ -2019,33 +1813,6 @@
       "spent": 62423020.99
     },
     "project_count": 43,
-    "has_framework": true
-  },
-  "SLE": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Sierra Leone"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 66,
-    "name": "Sierra Leone",
-    "sourceName": "Sierra Leone",
-    "totals": {
-      "required": 197553321.01,
-      "available": 120978873.98,
-      "spent": 0,
-      "notReportedRows": {
-        "spent": 17
-      },
-      "rows": 17,
-      "notReported": [
-        "spent"
-      ]
-    },
-    "project_count": 0,
     "has_framework": true
   },
   "SRB": {
@@ -2135,33 +1902,6 @@
       "rows": 11
     },
     "project_count": 20,
-    "has_framework": true
-  },
-  "SYR": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Syrian Arab Republic"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 53,
-    "name": "Syrian Arab Republic",
-    "sourceName": "Syrian Arab Republic",
-    "totals": {
-      "required": 1499758505.99,
-      "available": 357729973.02,
-      "spent": 0,
-      "notReportedRows": {
-        "spent": 15
-      },
-      "rows": 15,
-      "notReported": [
-        "spent"
-      ]
-    },
-    "project_count": 0,
     "has_framework": true
   },
   "TCD": {
@@ -2390,30 +2130,6 @@
       "spent": 134232613.98
     },
     "project_count": 554,
-    "has_framework": true
-  },
-  "UKR": {
-    "year": null,
-    "period_status": "unverified",
-    "geographic_scope": "country",
-    "workspace_countries": [
-      "Ukraine"
-    ],
-    "projects_year": null,
-    "framework_year": null,
-    "workspace_id": 35,
-    "name": "Ukraine",
-    "sourceName": "Ukraine",
-    "totals": {
-      "required": 1817839110.01,
-      "available": 996522902.99,
-      "spent": 41820000,
-      "notReportedRows": {
-        "spent": 16
-      },
-      "rows": 17
-    },
-    "project_count": 0,
     "has_framework": true
   },
   "UZB": {

@@ -120,8 +120,10 @@ class Circular:
 
     @property
     def url(self) -> str:
+        # PK-04: a mission read from Umoja statements links to its first
+        # statement PDF, not to the index page that lists them.
         if self.statement_documents:
-            return PRIOR_ASSESSMENTS_PAGE_URL
+            return self.statement_documents[0].url
         query = urlencode({"l": "en", "s": self.symbol, "t": "pdf"})
         return f"{DOCUMENT_API_URL}?{query}"
 

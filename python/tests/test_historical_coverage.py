@@ -43,15 +43,6 @@ class HistoricalCoverageTests(unittest.TestCase):
             self.assertTrue(all(not row['goals'] and row['goalsDifference'] is None for row in flows[year]['entities'].values()))
         self.assertTrue(flows[2025]['availability']['goals'])
 
-    def test_ppb_2018_keeps_partial_scope_and_only_published_funding(self):
-        data = read('budget-ppb-expenditure-2018.json')
-        self.assertTrue(data['meta']['partial'])
-        self.assertEqual(data['meta']['fundingSources'], ['regular_budget'])
-        self.assertEqual(read('manifest.json')['budgetPpb']['fundingSourcesByYear']['2018'], ['regular_budget'])
-        self.assertIn('not comparable', data['meta']['scopeWarning'])
-        self.assertTrue(all(set(row['values']).issubset({'regular_budget'}) for row in data['nodes']))
-        self.assertEqual(data['meta']['total'], next(row['amount'] for row in data['nodes'] if row['parentId'] is None))
-
     def test_unobserved_early_donors_have_unavailable_markers(self):
         data = read('contributor-trends.json')
         government = data['meta']['governmentContributors'][0]

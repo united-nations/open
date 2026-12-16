@@ -50,7 +50,13 @@ import {
   targetRoute,
   type LinkTarget,
 } from "@/lib/deepLinks";
-import { STAGE_PARAM, useGlobalYear } from "@/lib/globalYear";
+import {
+  STAGE_PARAM,
+  stageInSearch,
+  useGlobalYear,
+  yearInSearch,
+} from "@/lib/globalYear";
+import { pageYears, stageForYear } from "@/lib/pageYears";
 import { YEAR_PARAM } from "@/lib/yearParam";
 import { isDrawerEnabled, isNoteEnabled } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -285,6 +291,20 @@ export function OmniSearch() {
     );
     setOpen(false);
     const url = new URL(href, "http://x");
+    // A budget year opens in a stage that has it (F5).
+    const page = pageYears(url.pathname);
+    if (page?.stages) {
+      const stage = stageInSearch(window.location.search);
+      const opened = stageForYear(
+        page,
+        stage,
+        Number(
+          url.searchParams.get(YEAR_PARAM) ??
+            yearInSearch(window.location.search),
+        ),
+      );
+      if (opened !== stage) url.searchParams.set(STAGE_PARAM, opened);
+    }
     const here = window.location.pathname.slice(basePath.length) || "/";
     if (url.pathname === here) {
       // Same page: keep the current query keys (C8), set the target's keys.

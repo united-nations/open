@@ -170,7 +170,7 @@ def specifications(source: dict) -> list[Table]:
     elif role == 'contributor_schedule':
         cols=[field(n,c,year=y,kind='window' if c!='TOTAL' else 'fund_family') for y in [2022,2023] for n,c in [('Window I','WI'),('Window II','WII'),('ITC Trust Fund','ITF')]]
         for page in [51,52,53]:
-            tables.append(Table(page,'Appendix IV: voluntary contributions to ITC Trust Fund','contributor_received',cols,0,dot_grouping=True,block_labels=True))
+            tables.append(Table(page,'Appendix IV: voluntary contributions to ITC Trust Fund','contributor_received',cols,0,dot_grouping=True,label_right=245,block_labels=True))
     elif role == 'interim_financial_and_contributor_report':
         years=list(range(2020,year+1))
         cols=[field('Foundation non-earmarked','FNDN',year=y) for y in years]
@@ -280,9 +280,16 @@ def metric(label: str) -> str:
     return re.sub(r'[^a-z0-9]+','_',v).strip('_')
 
 
+# Reviewed XB-local names (decision C6). They come before the shared mappings:
+# a superscript footnote b is emitted as part of Japan's name in HSP/EB.2025/2,
+# and ITC prints UNDP, which keeps its short name here (DONOR_MAPPING gives
+# the long name for CEB contributors).
+XB_REVIEWED_NAMES = {'Japanb': 'Japan', 'UNDP': 'UNDP'}
+
+
 def normalized_name(value: str) -> str:
-    # Superscript footnote b is emitted as part of Japan's name in HSP/EB.2025/2.
-    if value=='Japanb':value='Japan'
+    if value in XB_REVIEWED_NAMES:
+        return XB_REVIEWED_NAMES[value]
     return canonical_counterparty(clean_donor_name(value))
 
 

@@ -94,3 +94,25 @@ export function pageYears(pathname: string): PageYears | undefined {
 export function stageYears(page: PageYears, stage: BudgetStage): number[] {
   return page.stages?.[stage] ?? page.years;
 }
+
+const STAGE_ORDER: readonly BudgetStage[] = [
+  "expenditure",
+  "approved",
+  "proposed",
+];
+
+/**
+ * The stage in which a budget page opens a year: the reader's stage where it
+ * has the year, else the first stage that has it (F5: 2026 has no
+ * expenditure, so it opens approved; 2027 opens proposed).
+ */
+export function stageForYear(
+  page: PageYears,
+  stage: BudgetStage,
+  year: number,
+): BudgetStage {
+  if (!page.stages || stageYears(page, stage).includes(year)) return stage;
+  return (
+    STAGE_ORDER.find((item) => stageYears(page, item).includes(year)) ?? stage
+  );
+}

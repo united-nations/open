@@ -64,9 +64,9 @@ The budget routes require a `SITE_VARIANT=preview pnpm build` for browser tests.
 
 ## PPB year ranges and CHF layout
 
-`data/ppb-display-policy.json` defines the reviewed starting year for each
-measure; `python/99-generate_manifest.py` applies it without deleting archival
-files. Main year selectors are metric-specific and retain the selected measure.
+The PPB files start with the 2021 edition (expenditure 2019, approved 2020,
+proposed 2021); the 2020 edition is not exported. Main year selectors are
+metric-specific and retain the selected measure.
 
 `data/un-chf-budget-rates.json` records reviewed UN programme-budget rates
 in CHF per USD, with the budget year, source document, page and location.

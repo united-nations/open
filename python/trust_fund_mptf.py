@@ -415,10 +415,18 @@ def merge_positions(positions: list[dict], year: int) -> dict:
     for key, exemplar in metrics.items():
         parts = [next((row for row in p["metrics"] if row["key"] == key), None) for p in positions]
         complete = all(part is not None and part["amount"] is not None for part in parts)
-        merged.append({"key": key, "label": exemplar["label"],
-                       "amount": sum(part["amount"] for part in parts) if complete else None,
-                       "fundsCovered": sum(part["fundsCovered"] for part in parts if part),
-                       "supportingSources": [ref for part in parts if part for ref in part["supportingSources"]]})
+        # Decision C7 (T5): where only some funds print the line, the sum of
+        # those funds is shown as a partial sum ("N of M funds").
+        printed = [part for part in parts if part and (part["amount"] is not None or "partialAmount" in part)]
+        metric = {"key": key, "label": exemplar["label"],
+                  "amount": sum(part["amount"] for part in parts) if complete else None,
+                  "fundsCovered": sum(part["fundsCovered"] for part in parts if part),
+                  "supportingSources": [ref for part in (parts if complete or not printed else printed)
+                                        if part for ref in part["supportingSources"]]}
+        if not complete and printed:
+            metric["partialAmount"] = sum(part["amount"] if part["amount"] is not None else part["partialAmount"]
+                                          for part in printed)
+        merged.append(metric)
     return {"asOf": f"{year}-12-31", "fundCount": sum(p["fundCount"] for p in positions),
             "metrics": merged, "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."}
 

@@ -1576,7 +1576,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "HBP",
-      "label": "Trust Fund for Support of the Activities of the Chief Executives Board for Coordination (CEB) Secretariat, Geneva",
+      "label": "Trust Fund for the Implementation of HLCM Plan of Action for the Harmonization of Business Practices in the United Nations system",
       "note": null,
       "amount": 173423,
       "basis": "directly_printed",
@@ -2162,7 +2162,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CNM",
-      "label": "Trust Fund in Support of the Cameroon-Nigeria Border Demarcation and Other Activities Related to Preventive Diplomacy and Peacemaking",
+      "label": "Trust Fund in Support of the Cameroon-Nigeria Border Demarcation",
       "note": null,
       "amount": 0,
       "basis": "directly_printed",
@@ -6796,7 +6796,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "WKA",
-      "label": "Trust Fund to Support the Work of the High-level Political Forum on Sustainable Development",
+      "label": "Trust Fund to Support the work of the High-level Political Forum on Sustainable Development",
       "note": null,
       "amount": 2344762,
       "basis": "directly_printed",
@@ -7116,7 +7116,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "OTB",
-      "label": "Trust Fund to Support the Launch and Operationalization of the Technology Bank for LDCs",
+      "label": "Trust Fund to Support the launch and operationalization of the Technology Bank for LDCs",
       "note": null,
       "amount": 1810880,
       "basis": "directly_printed",
@@ -13689,7 +13689,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "SNA",
-      "label": "Trust Fund to Promote Information to United Nations Staff about the Work of the Organization (formerly Secretariat News Trust Fund)",
+      "label": "Trust Fund to promote information to United Nations staff about the work of the Organization (formerly Secretariat News Trust Fund)",
       "note": null,
       "amount": 9687,
       "basis": "directly_printed",
@@ -15637,7 +15637,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CPK",
-      "label": "Trust Fund in Support Peacekeeping Activities",
+      "label": "Trust Fund for Peacekeeping Support Activities",
       "note": null,
       "amount": 175969,
       "basis": "directly_printed",
@@ -19003,7 +19003,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "IDP",
-      "label": "African Institute for Economic Development and Planning (IDEP)",
+      "label": "African Institute for Economic Development and Planning",
       "note": null,
       "amount": 4834051,
       "basis": "directly_printed",
@@ -23279,7 +23279,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "LAC",
-      "label": "ECLAC - Miscellaneous Project Accounts",
+      "label": "ECLAC - Miscellaneous project accounts",
       "note": null,
       "amount": 102916,
       "basis": "directly_printed",
@@ -32057,7 +32057,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CAF",
-      "label": "Trust Fund in Support of Peacebuilding Efforts in the Central African Republic",
+      "label": "Trust Fund in Support of Peace and Security in the Central African Republic",
       "note": null,
       "amount": 3010684,
       "basis": "directly_printed",
@@ -34375,7 +34375,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 89746953
           },
           {
             "key": "investments",
@@ -34473,7 +34474,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 826720367
           },
           {
             "key": "contributionsReceivable",
@@ -34684,7 +34686,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 15046151
           },
           {
             "key": "totalAssets",
@@ -34737,7 +34740,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 1755920171
           },
           {
             "key": "totalLiabilities",
@@ -34790,7 +34794,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 60999279
           },
           {
             "key": "netAssets",
@@ -34881,7 +34886,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 174916897
           },
           {
             "key": "accountsPayable",
@@ -34904,7 +34910,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 6318464
           }
         ],
         "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
@@ -35575,7 +35582,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CLR",
-      "label": "Trust Fund Central Emergency Response Fund Loan Component",
+      "label": "Trust Fund Central Emergency Response Fund Loan component",
       "note": null,
       "amount": 0,
       "basis": "directly_printed",
@@ -37828,7 +37835,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "DGT",
-      "label": "Sub-account for Supporting the Implementation of the Arms Trade Treaty and Programme of Action",
+      "label": "Sub-account for supporting the implementation of the Arms Trade Treaty and Programme of Action",
       "note": null,
       "amount": 2137553,
       "basis": "directly_printed",
@@ -38461,7 +38468,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "DJA",
-      "label": "Trust Fund for the Establishment of a Joint Investigative Mechanism (JIM) Pursuant to UNSCR 2235 (2015)",
+      "label": "Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015)",
       "note": null,
       "amount": 561639,
       "basis": "directly_printed",
@@ -46550,7 +46557,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CLA",
-      "label": "Trust Fund for Legal Affairs and Related Issues",
+      "label": "Trust Fund for Legal Affairs and related issues",
       "note": null,
       "amount": 459394,
       "basis": "directly_printed",
@@ -48125,7 +48132,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "SBA",
-      "label": "Trust Fund in Support of United Nations Programme on Peaceful Uses of Outer Space",
+      "label": "Trust Fund in Support of the Programme on the Peaceful Uses of Outer Space",
       "note": null,
       "amount": 1349058,
       "basis": "directly_printed",
@@ -55373,7 +55380,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "ANC",
-      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
+      "label": "Trust Fund for the Promotion of Social and Economic Development in Afghanistan",
       "note": null,
       "amount": 22469,
       "basis": "directly_printed",
@@ -55959,7 +55966,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CIB",
-      "label": "Trust Fund in Support of the Construction and Renovation of the United Nations Compound in Baghdad",
+      "label": "Trust Fund in Support of the construction and renovation of the United Nations compound in Baghdad",
       "note": null,
       "amount": 2291610,
       "basis": "directly_printed",
@@ -58650,7 +58657,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "OUN",
-      "label": "Technical Cooperation Trust Fund for One UN Projects Implemented by UNCTAD",
+      "label": "Technical Cooperation Trust Fund for One UN projects implemented by UNCTAD",
       "note": null,
       "amount": 169406,
       "basis": "directly_printed",
@@ -61995,7 +62002,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "IIT",
-      "label": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
+      "label": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
       "note": null,
       "amount": 133272,
       "basis": "directly_printed",

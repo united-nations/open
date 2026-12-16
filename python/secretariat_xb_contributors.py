@@ -12,7 +12,16 @@ LABELS = {'UN-HABITAT:segment:FNDN':'Foundation non-earmarked',
           'ITC:window:WI':'Window I', 'ITC:window:WII':'Window II'}
 
 
-def series_from_rows(entity, year, scope, rows):
+# Printed thousands: a printed total can differ from the sum of its two
+# printed window cells by rounding, at most $1,000.
+PRINTED_TOTAL_TOLERANCE = 1000
+
+
+def series_from_rows(entity, year, scope, rows, printed=None):
+    """One donor series. ``printed`` maps (row kind, counterparty) to the row of
+    a printed total column (ITC: "ITC Trust Fund"). Where it is given, the
+    amounts and the reported total are the printed totals; the window cells
+    stay as components and their sum is a check (T-12)."""
     donors = defaultdict(list)
     other = defaultdict(list)
     controls = []
@@ -20,16 +29,32 @@ def series_from_rows(entity, year, scope, rows):
         if row['row_kind'] == 'contributor': donors[row['counterparty']].append(row)
         elif row['row_kind'] == 'non_donor_category': other[row['counterparty']].append(row)
         elif row['row_kind'] == 'reported_total': controls.append(row)
-    def exported(name, records):
-        return dict(name=name, amount=sum(money(r['amount_usd']) for r in records),
-                    sources=[reference(r) for r in records],
+
+    def printed_row(kind, name, records):
+        if printed is None:
+            return None
+        row = printed[(kind, name)]
+        computed = sum(money(r['amount_usd']) for r in records)
+        if abs(money(row['amount_usd']) - computed) > PRINTED_TOTAL_TOLERANCE:
+            raise ValueError(f'{entity} {year} {name}: printed total {row["amount_usd"]} differs from its windows {computed:,}')
+        return row
+
+    def exported(name, records, kind):
+        total_row = printed_row(kind, name, records)
+        return dict(name=name,
+                    amount=money(total_row['amount_usd']) if total_row else sum(money(r['amount_usd']) for r in records),
+                    sources=[reference(total_row)] if total_row else [reference(r) for r in records],
                     grouped=any(r['is_grouped_counterparty']=='True' for r in records),
                     needsReview=any(r['counterparty_quality']=='source_label_requires_review' for r in records),
                     components=[dict(id=r['object_id'], label=LABELS.get(r['object_id'],r['object_id']),
                                      amount=money(r['amount_usd']), sources=[reference(r)]) for r in records])
-    named = sorted((exported(n,rs) for n,rs in donors.items()), key=lambda r:(-r['amount'],r['name']))
-    non_donor = [exported(n,rs) for n,rs in other.items()]
-    total = sum(money(r['amount_usd']) for r in controls) if controls else None
+    named = sorted((exported(n,rs,'contributor') for n,rs in donors.items()), key=lambda r:(-r['amount'],r['name']))
+    non_donor = [exported(n,rs,'non_donor_category') for n,rs in other.items()]
+    if controls and printed is not None:
+        control = printed_row('reported_total', controls[0]['counterparty'], controls)
+        total, controls = money(control['amount_usd']), [control]
+    else:
+        total = sum(money(r['amount_usd']) for r in controls) if controls else None
     row_total = sum(r['amount'] for r in [*named,*non_donor])
     warnings = []
     if entity == 'UN-HABITAT':
@@ -38,7 +63,10 @@ def series_from_rows(entity, year, scope, rows):
             warnings.append('Partial historical coverage: Foundation non-earmarked contributions only.')
     else:
         warnings.append('Source-defined XB funding received. It is not relabelled as IPSAS contribution revenue or as cash receipts. Window totals include a separately identified revolving-funds category.')
-    if total is not None and total != row_total:
+    # Printed rows that do not add to the printed total by rounding only.
+    rounding = (printed is not None and total is not None
+                and 0 < abs(total - row_total) <= PRINTED_TOTAL_TOLERANCE)
+    if total is not None and total != row_total and not rounding:
         warnings.append(f'Printed total exceeds extracted contributor and other-category rows by USD {total-row_total:,}. The difference is retained and is not assigned to a contributor.')
     if any(r['needsReview'] for r in named):
         warnings.append('The source label “Strategy and Saudi Arabia” is retained as printed and requires identity review.')
@@ -48,14 +76,24 @@ def series_from_rows(entity, year, scope, rows):
                 coverage='Partial entity coverage' if entity=='UN-HABITAT' else 'Reported ITC Trust Fund windows',
                 rows=named,otherCategories=non_donor,reportedTotal=total,rowTotal=row_total,
                 contributorTotal=sum(r['amount'] for r in named),difference=None if total is None else total-row_total,
+                differenceIsRounding=rounding,
                 notes=warnings,sources=[reference(r) for r in controls])
 
 
 def build_contributors(stage2):
     observations = read_csv(stage2/'contributor-observations.csv')
     selected = []
+    # ITC prints a total column ("ITC Trust Fund") next to its two windows.
+    printed = defaultdict(dict)
     for row in observations:
-        if row['is_cross_year_total']=='True' or row['is_aggregate_column']=='True': continue
+        if row['is_cross_year_total']=='True': continue
+        if row['is_aggregate_column']=='True':
+            if row['reporting_entity']=='ITC' and row['row_kind']!='group_subtotal':
+                key = (row['row_kind'], row['counterparty'])
+                totals = printed[int(row['period_year'])]
+                if key in totals: raise ValueError(f'Two ITC printed totals for {key} in {row["period_year"]}')
+                totals[key] = row
+            continue
         if row['reporting_entity']=='UN-HABITAT':
             # Current-period reports supply 2023/24; latest report supplies the
             # 2020–2022 core-only comparatives, never both source vintages.
@@ -68,7 +106,9 @@ def build_contributors(stage2):
         entity,year = row['reporting_entity'],int(row['period_year'])
         groups[(entity,year,'entity')].append(row)
         groups[(entity,year,row['object_id'])].append(row)
-    series = [series_from_rows(entity,year,scope,rs) for (entity,year,scope),rs in sorted(groups.items())]
+    series = [series_from_rows(entity,year,scope,rs,
+                               printed[year] if entity=='ITC' and scope=='entity' else None)
+              for (entity,year,scope),rs in sorted(groups.items())]
     return dict(schemaVersion=1,series=series)
 
 

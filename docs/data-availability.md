@@ -35,11 +35,9 @@ contract is in the [CEB methodology guide](methodology/ceb.md).
 - Function/geography retains 2010–2025. Earlier missing function attribution is
   shown under Function not reported, retaining its geographic amounts. Complete
   attribution begins in 2020; unknown current classifications still fail checks.
-- PPB includes the 2020 edition as a partial view: expenditure 2018, approved
-  regular budget 2019 and proposed regular budget 2020. Its expenditure covers
-  regular budget only, with sparse lower hierarchy and explicit omissions.
-  Other assessed and extrabudgetary amounts remain unavailable. It is not
-  comparable to the combined funding-stream totals of later editions.
+- PPB starts with the 2021 edition. The 2020 edition (expenditure 2018,
+  approved 2019, proposed 2020) is not exported: the source release leaves out
+  sections 6, 13 and 29A–C.
 - Organization expenses, geography, SDGs, imported Secretariat expenses and
   trust-fund exports otherwise retain their available imported source years.
 
@@ -104,20 +102,18 @@ What would be nice and what is lacking is:
 
 The Secretariat treemap can also read the standalone expenditure view supplied
 by [`united-nations/programme-budget-data`](https://github.com/united-nations/programme-budget-data).
-The current portal payload covers expenditure for 2018–2025, as reported two
-years later in the 2020–2027 PPB editions, with this hierarchy:
+The current portal payload covers expenditure for 2019–2025, as reported two
+years later in the 2021–2027 PPB editions, with this hierarchy:
 
 - Budget part x section x budget unit x detail row
 - Regular-budget, other-assessed and extrabudgetary values, kept distinct in the
   data even when the treemap shows their published combined total
 - Source-document links and an explicit basis for each displayed value
 
-The main website selectors use expenditure **2019–2025**, approved regular
-budget **2020–2026**, and proposed regular budget **2021–2027**. The earlier
-2018 expenditure, 2019 approved and 2020 proposed files remain inspectable but
-are excluded from main selectors and trends: the 2020 pilot edition has a
-sparse expenditure hierarchy that also limits its projected budget measures.
-The manifest retains these years separately as `earlierPartialYears`.
+The website selectors use expenditure **2019–2025**, approved regular
+budget **2020–2026**, and proposed regular budget **2021–2027**. The 2020
+edition (expenditure 2018, approved 2019, proposed 2020) is not exported: the
+source release leaves out sections 6, 13 and 29A–C.
 
 ITC's extrabudgetary expenditure is printed in **CHF in PPB section 13**.
 Charts, shares, labels, totals and trends convert it to USD using the rate

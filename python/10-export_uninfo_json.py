@@ -221,10 +221,14 @@ def export_per_country(data: dict) -> dict:
         # Skip countries with no data
         if not sdgs and not projects:
             continue
+        # UNINFO is shown for 2024 only: every country answer must come from
+        # a query with the explicit 2024 period.
+        if not info.get("has_year_data"):
+            raise ValueError(f"UNINFO {country}: data without the explicit 2024 period")
         
         scope = {
-            "year": 2024 if info.get("has_year_data") else None,
-            "period_status": "year_filtered" if info.get("has_year_data") else "unverified",
+            "year": 2024,
+            "period_status": "year_filtered",
             "geographic_scope": "workspace" if len(workspace_countries[ws_id]) > 1 else "country",
             "workspace_countries": sorted(workspace_countries[ws_id]),
             "projects_year": provenance.get("projects_year"),
@@ -261,6 +265,11 @@ def export_per_country(data: dict) -> dict:
     
     # Write index file (for quick lookups without loading full data)
     (OUT / "uninfo-countries-index.json").write_text(json.dumps(countries_index, indent=2))
+    # A country without 2024 data leaves the view: no stale file stays.
+    for path in sorted(COUNTRIES_DIR.glob("*.json")):
+        if path.stem not in countries_index:
+            path.unlink()
+            print(f"removed {path.name} (no 2024 data)")
     
     print(f"uninfo-countries/: {len(countries_index)} country files")
     print(f"uninfo-countries-index.json: index with {len(countries_index)} countries")

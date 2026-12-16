@@ -12,12 +12,15 @@ from fetch_un_chf_rates import annual_usd_per_chf
 def read(path): return json.loads((ROOT / path).read_text())
 
 class CHFCoverageTest(unittest.TestCase):
-    def test_main_ranges_keep_partial_years_separate(self):
+    def test_main_ranges_start_with_the_2021_edition(self):
+        # The 2020 edition (A/74/6) is not exported: the release leaves out
+        # sections 6, 13 and 29A-C.
         manifest = read('public/data/manifest.json')
-        for key, start, stop, earlier in [('budgetPpb',2019,2025,2018), ('budgetPpbApproved',2020,2026,2019), ('budgetPpbProposed',2021,2027,2020)]:
+        for key, stage, start, stop in [('budgetPpb','expenditure',2019,2025), ('budgetPpbApproved','approved',2020,2026), ('budgetPpbProposed','proposed',2021,2027)]:
             self.assertEqual(manifest[key]['years'],list(range(start,stop+1)))
             self.assertEqual(manifest[key]['default'],stop)
-            self.assertEqual(manifest[key]['earlierPartialYears'],[earlier])
+            self.assertNotIn('earlierPartialYears',manifest[key])
+            self.assertFalse((ROOT/'public/data'/f'budget-ppb-{stage}-{start-1}.json').exists())
 
     def test_operational_rate_inverse_and_leap_year_weighting(self):
         rows=[{'effectiveDate':'2019-12-01','chfPerUsd':'1'},

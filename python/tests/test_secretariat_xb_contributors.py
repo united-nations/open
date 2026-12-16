@@ -31,6 +31,31 @@ class ContributorMeasuresTests(unittest.TestCase):
         self.assertNotIn('Revolving funds',[r['name'] for r in series['rows']])
         self.assertFalse(any(s['entity']=='ITC' and s['year']==2024 for s in self.series))
 
+    def test_itc_amounts_are_the_printed_total_column(self):
+        # T-12: the "ITC Trust Fund" column, not the sum of the two windows.
+        series=self.series_for('ITC',2023)
+        amounts={r['name']:r['amount'] for r in series['rows']}
+        self.assertEqual(amounts['Germany'],5690000)
+        self.assertEqual(amounts['Switzerland'],4069000)
+        germany=next(r for r in series['rows'] if r['name']=='Germany')
+        self.assertEqual(sum(c['amount'] for c in germany['components']),5691000)
+        earlier=self.series_for('ITC',2022)
+        self.assertEqual(earlier['reportedTotal'],99643000)
+        self.assertEqual(earlier['difference'],-1000)
+        self.assertTrue(earlier['differenceIsRounding'])
+        self.assertFalse(any('exceeds' in note for note in earlier['notes']))
+
+    def test_itc_names_are_complete_and_reviewed(self):
+        # T-11: wrapped names keep the word at the right edge; C6: reviewed names.
+        names={r['name'] for r in self.series_for('ITC',2022)['rows']}
+        for name in ["Federation of U.A.E Chambers of Commerce and Industry",
+                     "Fundación Internacional y para Iberoamérica de Administración y Políticas Públicas",
+                     "Chambre de commerce d'industrie d'agriculture et des métiers de Pointe-Noire",
+                     'UNDP','Netherlands']:
+            self.assertIn(name,names)
+        self.assertNotIn('Netherlands (the)',names)
+        self.assertNotIn('United Nations Development Programme',names)
+
     def test_habitat_discrepancy_and_grouped_labels_preserved(self):
         series=self.series_for('UN-HABITAT',2023)
         self.assertEqual(series['difference'],68100)

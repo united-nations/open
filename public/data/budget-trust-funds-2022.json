@@ -1576,7 +1576,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "HBP",
-      "label": "Trust Fund for Support of the Activities of the Chief Executives Board for Coordination (CEB) Secretariat, Geneva",
+      "label": "Trust Fund for the Implementation of HLCM Plan of Action for the Harmonization of Business Practices in the United Nations system",
       "note": null,
       "amount": 281023,
       "basis": "directly_printed",
@@ -20822,7 +20822,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "IDP",
-      "label": "African Institute for Economic Development and Planning (IDEP)",
+      "label": "African Institute for Economic Development and Planning",
       "note": null,
       "amount": -14264149,
       "basis": "directly_printed",
@@ -28335,7 +28335,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "ICJ",
-      "label": "Trust Fund for the Judicial Fellowship Programme of the International Court of Justice",
+      "label": "Trust Fund for the Judicial Fellowship of the International Court of Justice",
       "note": null,
       "amount": 54270,
       "basis": "directly_printed",
@@ -34703,7 +34703,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 208919932
           },
           {
             "key": "investments",
@@ -34801,7 +34802,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 1242738829
           },
           {
             "key": "contributionsReceivable",
@@ -35012,7 +35014,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 46945164
           },
           {
             "key": "totalAssets",
@@ -35065,7 +35068,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 2502535509
           },
           {
             "key": "totalLiabilities",
@@ -35118,7 +35122,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 81968554
           },
           {
             "key": "netAssets",
@@ -35209,7 +35214,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 187643750
           },
           {
             "key": "accountsPayable",
@@ -35232,7 +35238,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 0
           },
           {
             "key": "otherLiabilities",
@@ -35255,7 +35262,8 @@
                   "currency": "USD"
                 }
               }
-            ]
+            ],
+            "partialAmount": 6178262
           }
         ],
         "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
@@ -35926,7 +35934,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "CLR",
-      "label": "Trust Fund Central Emergency Response Fund Loan Component",
+      "label": "Trust Fund Central Emergency Response Fund Loan component",
       "note": null,
       "amount": 0,
       "basis": "directly_printed",
@@ -44994,7 +45002,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "VTA",
-      "label": "Voluntary Technical Assistance Trust Fund to Support the Paticipation of Least Developed Countries & Small Island Developing States in the work of the Human Rights Council",
+      "label": "Voluntary Technical Assistance Trust Fund to Support the Participation of Least Developed Countries and Small Island Developing States in the Work of the Human Rights Council",
       "note": null,
       "amount": 461013,
       "basis": "directly_printed",
@@ -46493,7 +46501,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "SCC",
-      "label": "Trust Fund to support the Syrian Constitutional Committee",
+      "label": "Trust Fund to Support the Syrian Constitutional Committee",
       "note": null,
       "amount": 1209606,
       "basis": "directly_printed",
@@ -52976,7 +52984,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "MYM",
-      "label": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
+      "label": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar)",
       "note": null,
       "amount": 663960,
       "basis": "directly_printed",
@@ -58504,7 +58512,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "ANC",
-      "label": "Trust Fund in Support of the United Nations Mission in Afghanistan (UNAMA)",
+      "label": "Trust Fund for the Promotion of Social and Economic Development in Afghanistan",
       "note": null,
       "amount": 1214,
       "basis": "directly_printed",
@@ -65788,7 +65796,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "IIT",
-      "label": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
+      "label": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
       "note": null,
       "amount": 8102265,
       "basis": "directly_printed",
@@ -74256,7 +74264,7 @@
       "tier": "detail",
       "kind": "allocation",
       "code": "SVB",
-      "label": "Trust Fund in Support of Victims of Sexual Exploitaion and Abuse",
+      "label": "Trust Fund in Support of Victims of Sexual Exploitation and Abuse",
       "note": null,
       "amount": 939096,
       "basis": "directly_printed",
