@@ -243,7 +243,28 @@ def disclose_section8_introduction_difference(payload, metric):
 
 # Reviewed basis notes on single figures: what the printed amount includes.
 # (metric, year, node id) -> (note, symbol, pdf page).
+SECTION33_MAJOR_CONSTRUCTION = 'section-33~section-special-purpose-allocations~major-construction-projectsb'
 REVIEWED_BASIS_NOTES = {
+    ('approved', 2022, 'section-3~special-political-missions~unama-and-unami~unama'): (
+        'The 2022 appropriation shown ($44,900) is only the UNAMA share of the additional resources '
+        'for the ICSC decisions (resolution 76/246 A, section XIV). For 2022 the General Assembly '
+        'approved a commitment authority of $107,636,800 for UNAMA in resolution 76/246 A, not an '
+        'appropriation (table 5, footnote c, and paragraph before it).',
+        'A/77/6 (Sect. 3)/Add.1', 31,
+    ),
+    **{
+        ('proposed', year, SECTION33_MAJOR_CONSTRUCTION): (
+            f'The table prints a dash for this row: indicative {"amounts" if year < 2027 else "proposed resources"} '
+            f'for {year} for the major construction projects are in the annex of this section, for '
+            'information purposes only (footnote b). They are not part of the proposed amount.',
+            symbol, page,
+        )
+        for year, symbol, page in (
+            (2022, 'A/76/6 (Sect. 33)', 5), (2023, 'A/77/6 (Sect. 33)', 4),
+            (2024, 'A/78/6 (Sect. 33)', 4), (2025, 'A/79/6 (Sect. 33)', 5),
+            (2026, 'A/80/6 (Sect. 33)', 6), (2027, 'A/81/6 (Sect. 33)', 4),
+        )
+    },
     ('expenditure', 2025, 'section-1~resident-coordinator-system'): (
         'Includes expenditure of $53 million under the commitment authority of General Assembly '
         'resolution 79/258 A (commitments not exceeding $53 million for the resident coordinator '
