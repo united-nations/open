@@ -15,13 +15,13 @@ from utils import clean_donor_name, normalize_entity, repair_mojibake
 OUT = Path("public/data")
 SOURCE = (
     "https://unsceb.org/assets/media/pages/Assessments-voted-assessments-received-"
-    "for-current-year-and-prior-years-assessments-received-2020-2021-2022-2023-2024-2025.xlsx"
+    "for-current-year-and-prior-years-assessments-received-2020-2025.xlsx"
 )
 HEADER = (
     "ENTITY CODE", "CALENDAR YEAR", "CONTRIBUTOR TYPE", "PERCENTAGE ASSESSMENT",
     "CONTRIBUTOR IDENTIFIER", "CONTRIBUTOR NAME", "USD ASSESSMENTS AMOUNT",
-    "USD AMOUNT RECEIVED FROM PRIOR YEARS' ASSESSMENTS",
     "USD AMOUNT RECEIVED FROM CURRENT YEAR'S ASSESSMENTS",
+    "USD AMOUNT RECEIVED FROM PRIOR YEARS' ASSESSMENTS",
 )
 
 
@@ -34,7 +34,7 @@ def export(workbook_bytes: bytes) -> None:
         observations = []
         names = defaultdict(dict)
         for row_number, row in enumerate(sheet, start=2):
-            entity, year, category, _, identifier, name, assessed, prior, current = row
+            entity, year, category, _, identifier, name, assessed, current, prior = row
             amounts = (assessed, current, prior)
             if all(value is None for value in amounts) and not (
                 entity and (identifier or name)

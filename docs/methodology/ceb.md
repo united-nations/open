@@ -80,14 +80,19 @@ observations remain in the downloads. Among included organizations, the treemap,
 all reported values for each measure, including receipts reported on rows with
 blank assessments. Blank values remain unknown, and partial totals indicate
 missing observations.
-The annual source covers 30 organizations in 2024 and 29 in 2025; after the
-exclusions, the assessment and receipt displays cover 28 in each year. PAHO
-and UN Women appear only in 2025, and ITC, UNITAID and UNOPS appear only in 2024. UNITAR
+The annual source covers 29 organizations in 2024 and 28 in 2025; after the
+exclusions, the assessment and receipt displays cover 27 in each year. PAHO
+appears only in 2025, and UNITAID and UNOPS appear only in 2024. UNITAR
 appears elsewhere in the 2020–2025 source series and is absent in both years
 shown. Changes over time can reflect differences in reporting coverage.
-Totals sum reported organization figures. ITC and UN Women include allocations
-from assessments already reported under the UN Secretariat, so totals can
-include overlapping amounts.
+Totals sum reported organization figures.
+
+The source file of 18 November 2026 (`...-2020-2025.xlsx`, which replaces the
+earlier `...-2020-2021-2022-2023-2024-2025.xlsx`) adds the UN Secretariat
+receipts for 2022 and 2023 and no longer has the ITC 2024 and UN Women 2025
+rows, which were allocations from assessments that the UN Secretariat also
+reports. Its two receipt columns are in the order current year, then prior
+years; the exporter accepts only this header.
 
 Grey shows assessed amounts with blank current-year receipts. This amount
 is capped at the assessment less current-year receipts reported on rows with
@@ -206,7 +211,7 @@ Retained source limitations:
 
 ### Review of annual assessment source quality
 
-A full multiset comparison of 28,368 observations against the source confirms
+A full multiset comparison of 28,365 observations against the source confirms
 that the annual exporter preserves the observations exactly. The following
 upstream issues remain in the reported figures; no inferred corrections have
 been applied:
@@ -225,7 +230,7 @@ been applied:
   contradicts the assigned payment statuses. A permutation can preserve the
   organization total while corrupting individual contributors' figures.
 - Tuvalu's 2025 peacekeeping row reports $5,546 assessed and $8,181,165 in
-  current-year receipts (source cells G24115 and I24115). This is an unresolved
+  current-year receipts (source cells G26062 and H26062). This is an unresolved
   source anomaly, not a verified correction opportunity.
 - WTO's unnamed identifier `SW` in 2024 and 2025 appears to represent Sweden,
   stranded from its usual `SE` identifier. Its 2024 rate of 1.032% matches the
@@ -660,11 +665,11 @@ The [CEB assessments and receipts](<https://unsceb.org/assessments-voted-assessm
 
 The organization and contributor views use the same assessment observations, grouped by organization or by contributor. Unknown payment amounts are calculated for each contributor and organization before aggregation. The treemap uses assessed amounts to size tiles and can expand them to show positive earlier-year payments. The list and totals include reported amounts that have no tile area.
 
-After the exclusions below, the assessment and payment views cover 28 organizations in each year. PAHO and UN Women appear only in 2025. ITC, UNITAID and UNOPS appear only in 2024. UNITAR appears in the 2020–2025 source series and is absent in both years shown. Several organizations report partial figures. Changes over time can reflect differences in reporting coverage.
+After the exclusions below, the assessment and payment views cover 27 organizations in each year. PAHO appears only in 2025. UNITAID and UNOPS appear only in 2024. UNITAR appears in the 2020–2025 source series and is absent in both years shown. Several organizations report partial figures. Changes over time can reflect differences in reporting coverage.
 
 The portal excludes IRMCT in both years and ICAO in 2024 from assessments, payments and outstanding-balance displays, including totals, trends and assessment details, because of unavailable payment data. IRMCT’s payment fields are blank in 2024 and recorded as zeros in 2025 despite unavailable collection data. ICAO has blank same-year payment fields for 36 contributors in 2024 and is included in 2025. The original observations remain in the data downloads.
 
-Totals sum the organizations’ reported figures. ITC and UN Women include allocations from assessments already reported under the UN Secretariat, so totals can include overlapping amounts.
+Totals sum the organizations’ reported figures.
 
 The reported trend shows receipts in the year CEB records them, with payments toward that year and earlier years shown separately. Grey shows assessed amounts with blank current-year receipts. CEB groups earlier-year receipts together by year received.
 

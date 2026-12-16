@@ -54,8 +54,9 @@ test("excludes IRMCT in both years and ICAO only in 2024 without altering source
 
 test("retained 2024 and 2025 assessments have no unknown payment status", () => {
   for (const [year, count] of [
-    [2024, 28],
-    [2025, 28],
+    // CEB's file of 18 November 2026 drops ITC 2024 and UN Women 2025.
+    [2024, 27],
+    [2025, 27],
   ]) {
     const source = JSON.parse(
       fs.readFileSync(`public/data/ceb-assessments-${year}.json`, "utf8"),

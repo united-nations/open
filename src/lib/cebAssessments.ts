@@ -30,8 +30,8 @@ export const CEB_ASSESSMENTS_SOURCE =
 export const ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS: Partial<
   Record<number, readonly string[]>
 > = {
-  2024: ["PAHO", "UN Women", "UNITAR"],
-  2025: ["ITC", "UNITAID", "UNITAR", "UNOPS"],
+  2024: ["PAHO", "UNITAR"],
+  2025: ["UNITAID", "UNITAR", "UNOPS"],
 };
 
 export function assessmentMeasures(year?: number) {
