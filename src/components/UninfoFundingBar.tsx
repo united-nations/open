@@ -6,6 +6,9 @@ interface UninfoFundingBarProps {
   spent: number;
   /** Metrics the source did not report: shown as "Not reported", no bar. */
   notReported?: UninfoMetricKey[];
+  /** Partial totals: per metric, how many of `rows` summed rows lack it. */
+  notReportedRows?: Partial<Record<UninfoMetricKey, number>>;
+  rows?: number;
   showLabels?: boolean;
   color?: string;
   compact?: boolean; // Use fixed width (for tooltips)
@@ -29,6 +32,8 @@ export function UninfoFundingBar({
   available,
   spent,
   notReported = [],
+  notReportedRows = {},
+  rows,
   showLabels = true,
   color,
   compact = false,
@@ -159,6 +164,16 @@ export function UninfoFundingBar({
           </span>
         </div>
       ))}
+      {bars.map((b) => {
+        const lacking = notReportedRows[b.key];
+        if (!lacking || missing.has(b.key) || rows === undefined) return null;
+        return (
+          <p key={b.label} className="text-xs text-gray-500">
+            {b.fullLabel}: partial, {rows - lacking} of {rows} rows reported.
+            The total is the sum of the reported rows only.
+          </p>
+        );
+      })}
     </div>
   );
 }

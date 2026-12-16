@@ -207,6 +207,7 @@ def export_per_country(data: dict) -> dict:
             # Partial totals: the count of SDG rows without the metric. When
             # no row reports it, the total itself is not reported.
             totals["notReportedRows"] = partial
+            totals["rows"] = len(sdgs)
             if none := [key for key, count in partial.items() if count == len(sdgs)]:
                 totals["notReported"] = none
         
@@ -279,7 +280,9 @@ def export_sdgs(data: dict, countries_index: dict) -> dict:
                     country_breakdown[iso3] = cdata["sdgs"][sdg_id]
         
         # Top underfunded = highest gap (required - available)
-        gaps = [(iso3, c["required"] - c["available"]) for iso3, c in country_breakdown.items()]
+        # A gap with an unreported input is unknown, not a gap from zero (M-03).
+        gaps = [(iso3, c["required"] - c["available"]) for iso3, c in country_breakdown.items()
+                if not {"required", "available"} & set(c.get("notReported", []))]
         top_underfunded = [iso3 for iso3, _ in sorted(gaps, key=lambda x: -x[1])[:10]]
         
         provenance_path = RAW / "period-provenance.json"

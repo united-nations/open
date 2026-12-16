@@ -27,6 +27,7 @@ import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { YearNotice } from "@/components/YearNotice";
 import { loadUninfoCountry, loadYearData, UninfoCountryFull } from "@/lib/data";
 import { UninfoFundingBar } from "@/components/UninfoFundingBar";
+import { compareUninfo, isUninfoSortKey } from "@/lib/uninfoSort";
 import { UninfoProjectTable } from "@/components/UninfoProjectTable";
 import { ResultsFramework } from "@/components/ResultsFramework";
 import { SDG_COLORS, SDG_SHORT_TITLES } from "@/lib/sdgs";
@@ -372,6 +373,10 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                               available={uninfoData.totals.available}
                               spent={uninfoData.totals.spent}
                               notReported={uninfoData.totals.notReported}
+                              notReportedRows={
+                                uninfoData.totals.notReportedRows
+                              }
+                              rows={uninfoData.totals.rows}
                             />
                           </div>
                         </div>
@@ -400,23 +405,10 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                                   key === "unclassified" ? 18 : Number(key);
                                 if (uninfoSort === "sdg_number")
                                   return goalOrder(a[0]) - goalOrder(b[0]);
-                                if (uninfoSort === "required")
-                                  return mb.required - ma.required;
-                                if (uninfoSort === "available")
-                                  return mb.available - ma.available;
-                                if (uninfoSort === "spent")
-                                  return mb.spent - ma.spent;
-                                if (uninfoSort === "funding_gap")
+                                if (isUninfoSortKey(uninfoSort))
                                   return (
-                                    mb.required -
-                                    mb.available -
-                                    (ma.required - ma.available)
-                                  );
-                                if (uninfoSort === "spending_gap")
-                                  return (
-                                    mb.available -
-                                    mb.spent -
-                                    (ma.available - ma.spent)
+                                    compareUninfo(ma, mb, uninfoSort) ||
+                                    goalOrder(a[0]) - goalOrder(b[0])
                                   );
                                 return goalOrder(a[0]) - goalOrder(b[0]);
                               });

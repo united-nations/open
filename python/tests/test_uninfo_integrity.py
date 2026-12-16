@@ -44,6 +44,7 @@ def expected_totals(rows):
     counts = {key: count for key, count in counts.items() if count}
     if counts:
         totals['notReportedRows'] = counts
+        totals['rows'] = len(metrics)
         if none := [key for key, count in counts.items() if count == len(metrics)]:
             totals['notReported'] = none
     return totals
@@ -160,6 +161,14 @@ class UninfoIntegrityTests(unittest.TestCase):
             for iso, metrics in group['countries'].items():
                 self.assertEqual(index[iso]['year'], 2024)
                 self.assertEqual(index[iso]['geographic_scope'], 'country')
+
+    def test_partial_totals_and_gaps_keep_unknown_apart(self):
+        sudan = json.loads((ROOT / 'public/data/uninfo-countries/SDN.json').read_text())['totals']
+        self.assertEqual((sudan['notReportedRows'], sudan['rows']), ({'spent': 16}, 17))
+        for group in json.loads((ROOT / 'public/data/uninfo-sdgs.json').read_text()).values():
+            for iso in group['top_underfunded']:
+                missing = set(group['countries'][iso].get('notReported', []))
+                self.assertFalse(missing & {'required', 'available'}, iso)
 
 
 if __name__ == '__main__':

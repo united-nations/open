@@ -27,6 +27,7 @@ import {
   UninfoSdgData,
 } from "@/lib/data";
 import { UninfoFundingBar } from "@/components/UninfoFundingBar";
+import { compareUninfo, isUninfoSortKey } from "@/lib/uninfoSort";
 import {
   Tooltip,
   TooltipContent,
@@ -306,29 +307,11 @@ export default function SDGModal({
                       <div className="mt-2 space-y-1.5">
                         {(() => {
                           const entries = Object.entries(uninfoData.countries);
-                          const sorted = entries.sort((a, b) => {
-                            const [, ma] = a,
-                              [, mb] = b;
-                            if (uninfoSort === "required")
-                              return mb.required - ma.required;
-                            if (uninfoSort === "available")
-                              return mb.available - ma.available;
-                            if (uninfoSort === "spent")
-                              return mb.spent - ma.spent;
-                            if (uninfoSort === "funding_gap")
-                              return (
-                                mb.required -
-                                mb.available -
-                                (ma.required - ma.available)
-                              );
-                            if (uninfoSort === "spending_gap")
-                              return (
-                                mb.available -
-                                mb.spent -
-                                (ma.available - ma.spent)
-                              );
-                            return 0;
-                          });
+                          const sorted = isUninfoSortKey(uninfoSort)
+                            ? entries.sort(([, ma], [, mb]) =>
+                                compareUninfo(ma, mb, uninfoSort),
+                              )
+                            : entries;
                           const top10 = sorted.slice(0, 10);
                           const maxVal = Math.max(
                             1,
