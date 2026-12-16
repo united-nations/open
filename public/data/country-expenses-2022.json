@@ -345,7 +345,7 @@
   },
   {
     "iso3": "COD",
-    "name": "DR Congo",
+    "name": "Democratic Republic of the Congo",
     "region": "Africa",
     "lat": -4.0383,
     "long": 21.7587,
@@ -1013,7 +1013,7 @@
   },
   {
     "iso3": "SYR",
-    "name": "Syria",
+    "name": "Syrian Arab Republic",
     "region": "Asia",
     "lat": 34.8021,
     "long": 38.9968,
@@ -1085,7 +1085,7 @@
   },
   {
     "iso3": "PSE",
-    "name": "Palestine",
+    "name": "State of Palestine",
     "region": "Asia",
     "lat": 31.9522,
     "long": 35.2332,
@@ -2893,7 +2893,7 @@
   },
   {
     "iso3": "TZA",
-    "name": "Tanzania",
+    "name": "United Republic of Tanzania",
     "region": "Africa",
     "lat": -6.369,
     "long": 34.8888,
@@ -3745,7 +3745,7 @@
   },
   {
     "iso3": "VEN",
-    "name": "Venezuela",
+    "name": "Venezuela (Bolivarian Republic of)",
     "region": "Americas",
     "lat": 6.4238,
     "long": -66.5897,
@@ -4189,7 +4189,7 @@
   },
   {
     "iso3": "MDA",
-    "name": "Moldova",
+    "name": "Republic of Moldova",
     "region": "Europe",
     "lat": 47.4116,
     "long": 28.3699,
@@ -4273,7 +4273,7 @@
   },
   {
     "iso3": "USA",
-    "name": "United States",
+    "name": "United States of America",
     "region": "Americas",
     "lat": 37.0902,
     "long": -95.7129,
@@ -5785,7 +5785,7 @@
   },
   {
     "iso3": "IRN",
-    "name": "Iran",
+    "name": "Iran (Islamic Republic of)",
     "region": "Asia",
     "lat": 32.4279,
     "long": 53.688,
@@ -6529,7 +6529,7 @@
   },
   {
     "iso3": "LAO",
-    "name": "Laos",
+    "name": "Lao People's Democratic Republic",
     "region": "Asia",
     "lat": 19.8563,
     "long": 102.4955,
@@ -6849,7 +6849,7 @@
   },
   {
     "iso3": "VNM",
-    "name": "Vietnam",
+    "name": "Viet Nam",
     "region": "Asia",
     "lat": 14.0583,
     "long": 108.2772,
@@ -7225,7 +7225,7 @@
   },
   {
     "iso3": "COG",
-    "name": "Congo Republic",
+    "name": "Congo",
     "region": "Africa",
     "lat": -0.228,
     "long": 15.8277,
@@ -7581,7 +7581,7 @@
   },
   {
     "iso3": "BOL",
-    "name": "Bolivia",
+    "name": "Bolivia (Plurinational State of)",
     "region": "Americas",
     "lat": -16.2902,
     "long": -63.5887,
@@ -8921,7 +8921,7 @@
   },
   {
     "iso3": "GBR",
-    "name": "United Kingdom",
+    "name": "United Kingdom of Great Britain and Northern Ireland",
     "region": "Europe",
     "lat": 55.3781,
     "long": -3.436,
@@ -10533,7 +10533,7 @@
   },
   {
     "iso3": "PRK",
-    "name": "North Korea",
+    "name": "Democratic People's Republic of Korea",
     "region": "Asia",
     "lat": 40.3399,
     "long": 127.5101,
@@ -11069,7 +11069,7 @@
   },
   {
     "iso3": "KOR",
-    "name": "South Korea",
+    "name": "Republic of Korea",
     "region": "Asia",
     "lat": 35.9078,
     "long": 127.7669,
@@ -11165,7 +11165,7 @@
   },
   {
     "iso3": "MAC",
-    "name": "Macau",
+    "name": "China, Macao Special Administrative Region",
     "region": "Asia",
     "lat": 22.1987,
     "long": 113.5439,
@@ -11313,7 +11313,7 @@
   },
   {
     "iso3": "RUS",
-    "name": "Russia",
+    "name": "Russian Federation",
     "region": "Europe",
     "lat": 61.524,
     "long": 105.3188,
@@ -11797,7 +11797,7 @@
   },
   {
     "iso3": "LCA",
-    "name": "St. Lucia",
+    "name": "Saint Lucia",
     "region": "Americas",
     "lat": 13.9094,
     "long": -60.9789,
@@ -11893,7 +11893,7 @@
   },
   {
     "iso3": "VCT",
-    "name": "St. Vincent and the Grenadines",
+    "name": "Saint Vincent and the Grenadines",
     "region": "Americas",
     "lat": 12.9843,
     "long": -61.2872,
@@ -12041,7 +12041,7 @@
   },
   {
     "iso3": "FSM",
-    "name": "Micronesia, Fed. Sts.",
+    "name": "Micronesia (Federated States of)",
     "region": "Oceania",
     "lat": 7.4256,
     "long": 150.5508,
@@ -12293,7 +12293,7 @@
   },
   {
     "iso3": "KNA",
-    "name": "St. Kitts and Nevis",
+    "name": "Saint Kitts and Nevis",
     "region": "Americas",
     "lat": 17.3578,
     "long": -62.783,
@@ -12565,7 +12565,7 @@
   },
   {
     "iso3": "SXM",
-    "name": "Sint Maarten",
+    "name": "Sint Maarten (Dutch part)",
     "region": "Americas",
     "lat": 18.0425,
     "long": -63.0548,
@@ -12841,7 +12841,7 @@
   },
   {
     "iso3": "BES",
-    "name": "Bonaire, Saint Eustatius and Saba",
+    "name": "Bonaire, Sint Eustatius and Saba",
     "region": "Americas",
     "lat": 12.2019,
     "long": -68.2624,
@@ -12857,7 +12857,7 @@
   },
   {
     "iso3": "HKG",
-    "name": "Hong Kong",
+    "name": "China, Hong Kong Special Administrative Region",
     "region": "Asia",
     "lat": 22.3193,
     "long": 114.1694,

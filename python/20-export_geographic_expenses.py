@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 import pandas as pd
 from ceb_data import select_geographic_totals, select_sdg_expenses, resolve_geographic_reporting_entities
-from utils import normalize_entity, normalize_country_name, canonical_geographic_area
+from utils import (normalize_entity, normalize_country_name, canonical_geographic_area, un_country_name,
+                   GEOGRAPHIC_AREA_TYPES, M49_AREA_PARENTS, M49_REGION_BY_ISO3, geographic_entity_label)
 
 spec = importlib.util.spec_from_file_location('expenses_export', Path(__file__).with_name('07-export_expenses_json.py'))
 expenses = importlib.util.module_from_spec(spec)
@@ -36,7 +37,8 @@ AMBIGUOUS = {'Middle East', 'Middle East and North Africa', 'Eastern mediterrane
 
 def build_geography(frame):
     frame = select_geographic_totals(frame).fillna({'region': '', 'country/territory': ''})
-    frame['entity'] = frame.agency.map(normalize_entity)
+    frame['entity'] = [geographic_entity_label(normalize_entity(agency), year)
+                       for agency, year in zip(frame.agency, frame.calendar_year)]
     result = {}
     country_info = {}
     for name in frame.loc[frame.location_type == 'COU', 'country/territory'].unique():
@@ -45,13 +47,20 @@ def build_geography(frame):
     for year, yearly in frame.groupby('calendar_year'):
         records = {}
         for (kind, source_name, parent), rows in yearly.groupby(['location_type', 'country/territory', 'region'], dropna=False):
-            name = canonical_geographic_area(source_name) or normalize_country_name(source_name.strip())
-            level = {'COU': 'country', 'SUB': 'subregion', 'REG': 'region'}[kind]
+            area = canonical_geographic_area(source_name)
+            name = area or normalize_country_name(source_name.strip())
+            # Named areas take their level from the reviewed M49 crosswalk, so
+            # one area is one node even when CEB codes it REG and SUB.
+            level = {'COU': 'country', 'SUB': 'subregion', 'REG': 'region'}[GEOGRAPHIC_AREA_TYPES.get(area, kind)]
             notes = []
             source_types = sorted(set(rows.source_location_type))
-            if source_types != [kind]:
+            if source_types != [kind] or (area and GEOGRAPHIC_AREA_TYPES[area] != kind):
                 notes.append(f'Source classification conflict: reported as {", ".join(source_types)}; displayed as {level} using the reviewed geographic-name crosswalk. Original source amounts and labels are preserved.')
             region = parent or name
+            if area:
+                region = M49_AREA_PARENTS[area]
+                if parent and parent != region and parent != area:
+                    notes.append(f'Source classification conflict: reported under {parent}. Displayed under its M49 region {region}; the source parent is kept in sourceRegions.')
             if name.startswith('Global'):
                 level, name, region = 'global', 'Global', 'Global and Interregional'
                 point, key = (-43, -135), 'global'
@@ -61,13 +70,19 @@ def build_geography(frame):
                 key = iso if isinstance(iso, str) and len(iso) == 3 and iso.isalpha() else f'country:{name}'
                 if key.startswith('country:'):
                     notes.append('Source reports this label at country level, but it does not resolve to a single country. Retained as reported without allocating it to an inferred country.')
+                else:
+                    # One UN name per ISO3 code; the region follows M49 by ISO3.
+                    name = un_country_name(key)
+                    region = M49_REGION_BY_ISO3.get(key, region)
+                    if parent and parent != region:
+                        notes.append(f'Source classification conflict: reported under {parent}. Displayed under its M49 region {region}; the source parent is kept in sourceRegions.')
             else:
                 point = POINTS.get(name)
-                key = f'{level}:{name}:{parent}'
+                key = f'{level}:{name}:{region}' if area else f'{level}:{name}:{parent}'
                 notes.append('Illustrative regional marker; expenditure is not assigned to this point or distributed among countries.')
                 if name in AMBIGUOUS:
                     notes.append('Source-defined area with potentially differing geographic coverage; the marker does not define its boundaries.')
-                if name in {'Eastern Europe', 'Türkiye'} and parent == 'Africa':
+                if name == 'Türkiye' and parent == 'Africa':
                     region = 'Unresolved geographic classification'
                     notes.append('Source classification conflict: reported under Africa. Source parent retained separately; display grouping remains unresolved pending clarification.')
                 if name == 'South Africa':
@@ -98,10 +113,10 @@ def build_geography(frame):
                 for parent, entities in sorted(row['sourceRegions'].items())
             ]
             if len(row['sourceRegions']) > 1:
-                # An ISO match establishes country identity, not which of its
-                # conflicting source parents should receive the combined total.
+                # The display region follows M49 (countries by ISO3, named
+                # areas by the crosswalk); every source parent stays listed.
                 row['sourceRegion'] = None
-                if row['level'] == 'country':
+                if row['level'] == 'country' and row['iso3'] not in M49_REGION_BY_ISO3:
                     row['region'] = 'Unresolved geographic classification'
                 parents = ', '.join(part['region'] or '(blank)' for part in row['sourceRegions'])
                 row['notes'] = sorted(set(row['notes'] + [
