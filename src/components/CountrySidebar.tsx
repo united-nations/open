@@ -201,8 +201,8 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                 UN System expenditure in {country.name}
               </FinancialPanelHeading>
               <p className="mb-3 text-sm text-gray-600">
-                What UN System organizations spent in this location, not what{" "}
-                {country.name} contributes.
+                Expenditure of UN System organizations in this location, not
+                what {country.name} contributes.
                 {memberState && (
                   <>
                     {" "}

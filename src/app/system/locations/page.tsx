@@ -24,8 +24,8 @@ export default function SystemLocationsPage() {
         id="countries"
         title={
           SHOW_STAFF
-            ? "Where are funds spent and staff based?"
-            : "Where are funds spent?"
+            ? "Where does expenditure take place, and where are staff based?"
+            : "Where does expenditure take place?"
         }
         description={
           <>
