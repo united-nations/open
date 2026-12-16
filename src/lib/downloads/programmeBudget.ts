@@ -1,5 +1,6 @@
 /** Table builder for /secretariat/programme-budget. */
 import { BUDGET_FUNDING_SOURCES } from "@/lib/budgetGroupings";
+import { budgetNoteText } from "@/lib/budgetDisclosures";
 import type { BudgetStage } from "@/lib/globalYear";
 import { SEPARATE_BUDGET_SECTIONS } from "@/lib/separateBudgets";
 import {
@@ -196,6 +197,12 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     type: "text",
     description:
       "How the budget data arrives at the all-sources amount of the row, for example derived_available_funding_sum (the sum of the funding sources).",
+  },
+  {
+    key: "notes",
+    type: "text",
+    description:
+      "Note on the figure, as the detail panel shows it: for example a reviewed correction of the source (such as a printed subtotal replaced by the sum of its rows) or what a printed amount includes.",
   },
   {
     ...ROW_TYPE_COLUMN,
@@ -484,6 +491,10 @@ function buildStageYear(
           ? cents(breakdown?.difference)
           : null,
         basis: node.basis,
+        notes:
+          [budgetNoteText(node.note), node.basisNote?.text]
+            .filter(Boolean)
+            .join(" ") || null,
         row_type: nodeRowType(roles),
       });
     }
@@ -500,7 +511,7 @@ export const programmeBudget: DownloadBuilder = {
     "The “By entity” view on the page is a regrouping of these rows by entity, and this file doesn’t include it.",
     "Proposed and approved figures cover the regular budget only. Other assessed and extrabudgetary figures exist for expenditure only.",
     "Each stage comes from a different edition of the proposed programme budget: proposed figures from the edition of the budget year, approved figures from the next edition and expenditure from the edition two years later. The column source_edition says which.",
-    "ITC prints some extrabudgetary expenditure in Swiss francs (CHF). It is converted by dividing by the UN budget rate of the following year and puts the US dollar equivalent in extrabudgetary_usd; the printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents rather than US dollar amounts that the source reports.",
+    "The budget documents print some extrabudgetary expenditure of the International Trade Centre (ITC) in Swiss francs (CHF). This amount is divided by the UN budget rate of the year after the expenditure year (for example, the 2023 rate for 2022 expenditure), and the result is in extrabudgetary_usd. The printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents, not US dollar amounts that the source reports.",
     "The file leaves out rows for which the source prints no figure at a given stage. The 2025 expenditure document gives no separate figures for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone; their expenditure is in one combined row in section 8 (“… (combined expenditure)”).",
     "In the 2025 expenditure (A/81/6), the printed regular budget total is 100 US dollars higher than the sum of the printed parts. The file keeps both figures.",
     "The programme_budget_sources table gives the document, page, table, row and column for each figure.",

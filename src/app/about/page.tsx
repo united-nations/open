@@ -164,11 +164,50 @@ export default function AboutPage() {
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               Figures are shown as the source publishes them. The exceptions are
-              currency conversions, labelled balances and reviewed corrections.
-              A few clear source errors, such as rows printed against the wrong
-              Member State, are corrected from the same or a later official
-              document: in CEB statistics, peacekeeping assessment circulars and
-              the Secretariat overview. The methodology lists each correction.
+              currency conversions, labelled balances, two substitutions in the
+              2025 Secretariat overview and reviewed corrections of clear source
+              errors. Each correction uses the same or a later official
+              document:
+              <ul className="mt-1.5 list-[circle] space-y-1 pl-5">
+                <li>
+                  CEB statistics: UNOPS 2011 expenses use the later printed
+                  figure (USD 760.4 million). Contributor rows without a
+                  matching printed figure (FAO 2016 from Ecuador; 2015
+                  government contributions in local currency to nine
+                  organizations) are left out, and their amounts stay in the
+                  Unattributed balance.
+                </li>
+                <li>
+                  Programme budget: printed subtotals that differ from the sum
+                  of their rows show the sum of the rows, a wrong year header
+                  (A/76/6, table 8.32) is read as the year that the related
+                  tables give, the 2019 approved and 2020 proposed section 8
+                  totals are the sums of the section’s units, and the 2021
+                  proposed section 31 total comes from the annex. The detail
+                  panels show the note or the source reference of each
+                  correction.
+                </li>
+                <li>
+                  Peacekeeping assessments: in two 2023/24 circulars, rows
+                  printed against the wrong Member State are given under the
+                  Member State whose rates they carry. The detail panels and the
+                  download mark these rows.
+                </li>
+                <li>
+                  Secretariat overview: input rows that differ from the printed
+                  source, for example in the amount, the document or as a
+                  duplicate, are corrected. The download gives the note and the
+                  document of each row.
+                </li>
+                <li>
+                  The 2025 Secretariat overview gives peacekeeping and support
+                  account expenditure from the performance reports in place of
+                  the apportionments, and the approved budget of the
+                  International Residual Mechanism for Criminal Tribunals,
+                  because its 2025 expenditure is not yet published. The
+                  download gives the basis of each amount.
+                </li>
+              </ul>
             </li>
             <li>
               Totals are sums of the source figures. Where the parts and the
