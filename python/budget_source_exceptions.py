@@ -213,7 +213,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         # Section 8 Annex III p. 91 excludes the two courts from the
         # non-expenditure columns. Their expenditure residual has no approved
         # or proposed value: the three offices already add to the section.
-        courts_id = 'section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-residua'
+        courts_id = 'section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77'
         courts = nodes.pop(courts_id)
         section = nodes['section-8']
         section_total = 62281400 if metric == 'approved' else 64471200

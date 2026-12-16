@@ -88,6 +88,31 @@ class SubtractionRemainderTest(unittest.TestCase):
         self.assertEqual(resolve(node, "regular_budget", "approved"), 2000)
 
 
+class NodeIdTest(unittest.TestCase):
+    """B-01: ids do not depend on truncation or on row order."""
+
+    def test_labels_sharing_sixty_characters_get_different_ids(self):
+        prefix = "Office of the Special Envoy of the Secretary-General for the "
+        first = EXPORTER.slug(prefix + "implementation of Security Council resolution 1559 (2004)")
+        second = EXPORTER.slug(prefix + "Horn of Africa")
+        self.assertNotEqual(first, second)
+        self.assertLessEqual(len(first), EXPORTER.SLUG_LIMIT)
+        self.assertLessEqual(len(second), EXPORTER.SLUG_LIMIT)
+
+    def test_short_slug_is_unchanged(self):
+        self.assertEqual(EXPORTER.slug("Programme of work"), "programme-of-work")
+
+    def test_repeated_id_under_one_parent_raises(self):
+        used = set()
+        EXPORTER.stable_id("section-3", "Programme of work", used)
+        with self.assertRaises(ValueError):
+            EXPORTER.stable_id("section-3", "Programme of work", used)
+        self.assertEqual(
+            EXPORTER.stable_id("section-4", "Programme of work", used),
+            "section-4~programme-of-work",
+        )
+
+
 class PruneUnpricedNodesTest(unittest.TestCase):
     """B-04: an RB-only stage keeps no node without a value."""
 

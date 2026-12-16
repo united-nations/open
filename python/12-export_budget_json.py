@@ -198,11 +198,25 @@ def release_checksums(release_dir: Path) -> dict[str, str]:
     return checksums
 
 
+SLUG_LIMIT = 60
+
+
 def slug(text: str) -> str:
+    """A readable id part for a label; unique for each distinct label.
+
+    A slug longer than 60 characters keeps its first 52 characters and adds
+    a 7-character hash of the full slug. Two labels that share the first 60
+    characters (the special envoys of Sect. 3, the 1540 and 1718 Committees)
+    therefore keep different ids, whatever the row order.
+    """
     out = "".join(c.lower() if c.isalnum() else "-" for c in text)
     while "--" in out:
         out = out.replace("--", "-")
-    return out.strip("-")[:60] or "item"
+    out = out.strip("-") or "item"
+    if len(out) <= SLUG_LIMIT:
+        return out
+    digest = hashlib.sha1(out.encode("utf-8")).hexdigest()[:7]
+    return f"{out[:SLUG_LIMIT - 8].rstrip('-')}-{digest}"
 
 
 def money(block: dict | None) -> int | None:
@@ -354,11 +368,12 @@ def stable_id(parent_id: str, label: str, used: set[str]) -> str:
     the one part that does move: the Office of Counter-Terrorism is heading VI
     of section 3 in the 2025 edition and heading V in the 2027 one.
     """
-    tail = slug(label)
-    candidate = f"{parent_id}~{tail}"
-    i = 2
-    while candidate in used:
-        candidate, i = f"{parent_id}~{tail}-{i}", i + 1
+    candidate = f"{parent_id}~{slug(label)}"
+    if candidate in used:
+        # A suffix by row order (-2, -3) would give the same id to different
+        # rows in different editions. Two rows with one label under one
+        # parent must be resolved in the source data instead.
+        raise ValueError(f"Repeated node id {candidate!r}: two rows {label!r} under one parent")
     used.add(candidate)
     return candidate
 
