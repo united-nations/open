@@ -187,6 +187,22 @@ def canonical_country_name(name: str) -> str:
     iso3 = _UN_COUNTRY_KEYS.get(name_key(COUNTRY_NAME_OVERRIDES.get(name, name)))
     return UN_COUNTRY_NAMES_BY_ISO3[iso3] if iso3 else COUNTRY_NAME_OVERRIDES.get(name, name)
 
+def repair_mojibake(text: str) -> str:
+    """Undo UTF-8 text that was decoded as Latin-1/cp1252 ("CÃ´te" -> "Côte").
+
+    Applied only when the text has the typical marker and the round trip
+    decodes cleanly; other text is returned unchanged.
+    """
+    if "Ã" not in text and "Â" not in text:
+        return text
+    for encoding in ("cp1252", "latin-1"):
+        try:
+            return text.encode(encoding).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+    return text
+
+
 def clean_donor_name(name: str) -> str:
     """Clean and normalize donor name."""
     # Known source footnote markers are handled by explicit aliases above.
