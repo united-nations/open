@@ -149,6 +149,7 @@ REVIEWED_SOURCE_DIFFERENCES = {
     ('proposed', 2027, 'section-5~department-of-peace-operations'): -9000,
     ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): 861200,
     ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62'): -861200,
+    ('approved', 2024, 'section-1'): 10000,
     ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs~programme-of-work'): -156100,
     ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs'): 156100,
     ('proposed', 2027, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): 180000,

@@ -20,9 +20,8 @@ class MetricCitationTests(unittest.TestCase):
             with self.subTest(metric=metric, year=year):
                 payload = json.loads((exporter.OUT / f'budget-ppb-{metric}-{year}.json').read_text())
                 nodes = {node['id']: node for node in payload['nodes']}
-                support = nodes['section-3~regional-service-centre-share']
-                self.assertEqual((support['tier'], support['basis'], support['amount']),
-                                 ('budget_unit', 'printed', amount))
+                support = nodes['section-3~regional-service-centre-share-for-special-political-missions']
+                self.assertEqual((support['tier'], support['amount']), ('budget_unit', amount))
                 source, = support['metricSources'][metric]['regular_budget']
                 self.assertEqual((source['symbol'], source['pdfPage']), ('A/75/6 (Sect. 3)/Add.1', 32))
                 self.assertIn(str(year), source['columnHeader'])

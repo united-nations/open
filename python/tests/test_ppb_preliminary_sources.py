@@ -1,4 +1,10 @@
-"""Section 1 of edition 2027 comes from a preliminary A/81/6 (Sect. 1); the files say so."""
+"""No PPB file cites a preliminary source document.
+
+financial-data-v1.11 replaces the preliminary A/81/6 (Sect. 1) and Sect. 3
+Add.1-4 of edition 2027 with the final documents. The exporter still notes a
+section (meta.preliminarySources) when the release marks a document as
+preliminary; with this release it must emit nothing.
+"""
 import json
 import unittest
 from pathlib import Path
@@ -7,22 +13,14 @@ DATA = Path(__file__).resolve().parents[2] / 'public' / 'data'
 
 
 class PreliminarySourceTest(unittest.TestCase):
-    def test_edition_2027_section1_is_marked_preliminary(self):
-        for name in ('proposed-2027', 'approved-2026', 'expenditure-2025'):
-            with self.subTest(name=name):
-                data = json.loads((DATA / f'budget-ppb-{name}.json').read_text())
-                [entry] = data['meta']['preliminarySources']
-                self.assertEqual(entry['symbol'], 'A/81/6 (Sect. 1)')
-                self.assertEqual(entry['status'], 'preliminary')
-                self.assertEqual(entry['sectionIds'], ['section-1'])
-                section = next(n for n in data['nodes'] if n['id'] == 'section-1')
-                self.assertIn('preliminary version of A/81/6 (Sect. 1)', section['note'])
-
-    def test_no_other_file_claims_a_preliminary_source(self):
-        for path in DATA.glob('budget-ppb-*.json'):
-            if path.stem.endswith(('proposed-2027', 'approved-2026', 'expenditure-2025')):
-                continue
-            self.assertNotIn('preliminarySources', json.loads(path.read_text())['meta'], path.name)
+    def test_no_file_claims_a_preliminary_source(self):
+        paths = sorted(DATA.glob('budget-ppb-*.json'))
+        self.assertTrue(paths)
+        for path in paths:
+            with self.subTest(name=path.name):
+                text = path.read_text()
+                self.assertNotIn('preliminarySources', json.loads(text)['meta'])
+                self.assertNotIn(' PRELIMINARY', text)
 
 
 if __name__ == '__main__':

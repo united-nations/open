@@ -54,6 +54,16 @@ MANUAL_UNITS: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "DEV-ACCT": ("id:section-35~section-special-purpose-allocations", None),
     "STA": ("id:section-36~section-special-purpose-allocations", None),
     "Special Expenses": ("id:section-32~section-special-purpose-allocations", None),
+    # financial-data-v1.11 names these units with their System Chart short
+    # names in editions 2021-2025 and 2027; edition 2026 (2024 expenditure)
+    # keeps the overview acronyms.
+    **{
+        code: (acronym, (2019, 2020, 2021, 2022, 2023, 2025))
+        for code, acronym in (
+            ("OSRSG-CAAC", "SRSG-CAAC"), ("OSRSG-SVC", "SRSG-SVC"),
+            ("OSRSG-VAC", "SRSG-VAC"), ("VRA", "OVRA"),
+        )
+    },
     # PPB 2021 (2019 expenditure) prints each special political mission as a
     # budget unit, with other acronyms. Later editions group them (rule 5).
     "ASM-AQMT": ("ASMT", (2019,)),

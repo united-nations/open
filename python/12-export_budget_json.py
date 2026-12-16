@@ -1,15 +1,15 @@
 """Export budget-document treemaps for the /secretariat page.
 
-Source: the complete `financial-data-v1.10` release of
+Source: the complete `financial-data-v1.11` release of
 `united-nations/programme-budget-data`. The release includes the current deeper
 financial hierarchy and embedded System Chart entity names; no separate entity
 overlay or sibling checkout is needed for release consumption.
 
-    gh release download financial-data-v1.10 \
+    gh release download financial-data-v1.11 \
         --repo united-nations/programme-budget-data -D <tmp> \
-        --pattern "financial-data-v1.10.tar.gz"
-    tar -xzf <tmp>/financial-data-v1.10.tar.gz -C <tmp>
-    uv run python/12-export_budget_json.py --release <tmp>/financial-data-v1.10
+        --pattern "financial-data-v1.11.tar.gz"
+    tar -xzf <tmp>/financial-data-v1.11.tar.gz -C <tmp>
+    uv run python/12-export_budget_json.py --release <tmp>/financial-data-v1.11
     uv run python/12-export_budget_json.py
 
 `--release <dir> --link` verifies the same checksums but links the cache files
@@ -115,7 +115,7 @@ from peacekeeping_budget_supplement import (
     load_supplement,
 )
 
-SRC = Path("data/references/programme-budget-data-financial-v1.10")
+SRC = Path("data/references/programme-budget-data-financial-v1.11")
 OUT = Path("public/data")
 
 # The immutable release views carry a source citation for every numeric lens,
@@ -126,19 +126,19 @@ PROGRAMME_BUDGET_DATA = Path("../programme-budget-data")
 
 RELEASE = {
     "repo": "united-nations/programme-budget-data",
-    "release": "financial-data-v1.10",
-    "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.10",
+    "release": "financial-data-v1.11",
+    "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.11",
 }
 
 # Release verdicts that may be published, with the reason. Any other
 # verdict "fail" stops the export.
 REVIEWED_RELEASE_VERDICTS = {
-    ("financial-data-v1.10", "fail"): (
-        "Every edition of financial-data-v1.10 is an unverified snapshot "
+    ("financial-data-v1.11", "fail"): (
+        "Every edition of financial-data-v1.11 is an unverified snapshot "
         "(verdict fail; release dataVerification partial). It replaces "
         "financial-data-v1.8 with the upstream extraction fixes of the data "
         "review (final 2027 Sections 1 and 3, resident coordinator system "
-        "schedules as extrabudgetary) and stays the input until a verified "
+        "schedules as extrabudgetary observations outside the tree) and stays the input until a verified "
         "release replaces it."
     ),
 }

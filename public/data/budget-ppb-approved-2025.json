@@ -75,9 +75,9 @@
     "omitted": [],
     "source": {
       "repo": "united-nations/programme-budget-data",
-      "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
-      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "release": "financial-data-v1.11",
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.11",
+      "manifestSha256": "a3f678d5b2fb592a015a594e6648ed497de5037a1a3789bb1f2c9987228e99fa",
       "dataVerification": "partial",
       "releaseIntegrity": "pass",
       "verification": {
@@ -85,7 +85,7 @@
         "artifactKind": "unverified_snapshot",
         "verificationRunId": "financial-unverified-snapshot:2026:50ea8e805ab06b5f",
         "producerGitHead": "ef2d9ab18eca7e2115b662d767c9fd15a3fb7eba",
-        "reviewedException": "Every edition of financial-data-v1.8 is an unverified snapshot (verdict fail). It stays the published input until its successor release replaces it."
+        "reviewedException": "Every edition of financial-data-v1.11 is an unverified snapshot (verdict fail; release dataVerification partial). It replaces financial-data-v1.8 with the upstream extraction fixes of the data review (final 2027 Sections 1 and 3, resident coordinator system schedules as extrabudgetary observations outside the tree) and stays the input until a verified release replaces it."
       }
     },
     "sourceNote": "2025 approved regular budget, reported in PPB 2026 (A/80/6), published in 2025.",

@@ -127,7 +127,7 @@ class AuditRemediationTests(unittest.TestCase):
     def test_peacekeeping_stages_match_latest_source_observations(self):
         expected = {}
         for cycle in (2024, 2025, 2026):
-            source = json.loads((ROOT / f'data/references/programme-budget-data-financial-v1.8/pko/{cycle}.json').read_text())
+            source = json.loads((ROOT / f'data/references/programme-budget-data-financial-v1.11/pko/{cycle}.json').read_text())
             observations = {o['observationId']: o for o in source['observations']}
             for view in source['treemapViews']:
                 lens = view['lens']

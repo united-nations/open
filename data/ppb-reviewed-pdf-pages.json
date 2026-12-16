@@ -12,7 +12,8 @@
     "https://documents.un.org/api/symbol/access?s=A%2F79%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf": "bd7f741316b1753aac334fa85b92ddfbfc9e36577e15e97f09e1d204238d5847",
     "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf": "3e8aab8de1c9a806be6dd1694f89b8efb2242fec795304eadab85bb44d7c01d7",
     "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28INTRODUCTION%29&l=en&t=pdf": "aabc01f22f28954e6ce8d1e799c71f96a13893d4beeba0260e6814a38490a76a",
-    "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf": "c8fb6e5546f22195c7d2cdca14b5a64e5c29417a2c42c3157eb756dc4e766ff0"
+    "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf": "c8fb6e5546f22195c7d2cdca14b5a64e5c29417a2c42c3157eb756dc4e766ff0",
+    "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf": "346e5b9e47710d8ef83e41cde0b9c74a1df281be32738cec80151bdeb06bca7b"
   },
   "corrections": [
     {
@@ -854,6 +855,36 @@
       "correctPage": 36,
       "pdfUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf",
       "pdfEvidence": "Total (A+B+C) 693 041.2 632 404.9 536 145.0 422 671.0 (113 474.0) (21.2) a The"
+    },
+    {
+      "citationId": "citation:ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0001",
+      "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
+      "columnHeader": "2019 › Expenditure › (1)",
+      "sourceAmount": "595.5",
+      "oldPage": 31,
+      "correctPage": 32,
+      "pdfUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf",
+      "pdfEvidence": "Provision for the share of special political missions for the Regional Service Centre 595.5 1 424.4 1 511.0 – 86.6"
+    },
+    {
+      "citationId": "citation:ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0002",
+      "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
+      "columnHeader": "2020 › Appropriation › (2)",
+      "sourceAmount": "1424.4",
+      "oldPage": 31,
+      "correctPage": 32,
+      "pdfUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf",
+      "pdfEvidence": "Provision for the share of special political missions for the Regional Service Centre 595.5 1 424.4 1 511.0 – 86.6"
+    },
+    {
+      "citationId": "citation:ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0004",
+      "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
+      "columnHeader": "2021 › Total requirements › (3)",
+      "sourceAmount": "1511",
+      "oldPage": 31,
+      "correctPage": 32,
+      "pdfUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf",
+      "pdfEvidence": "Provision for the share of special political missions for the Regional Service Centre 595.5 1 424.4 1 511.0 – 86.6"
     }
   ],
   "aggregateControls": [

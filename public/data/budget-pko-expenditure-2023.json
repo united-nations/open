@@ -64,9 +64,9 @@
     },
     "source": {
       "repo": "united-nations/programme-budget-data",
-      "release": "financial-data-v1.8",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
-      "manifestSha256": "acb3269dbe2eeed5376d3757ad7913b0561c7699edc123112162090f5fccbf53",
+      "release": "financial-data-v1.11",
+      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.11",
+      "manifestSha256": "a3f678d5b2fb592a015a594e6648ed497de5037a1a3789bb1f2c9987228e99fa",
       "dataVerification": "partial",
       "releaseIntegrity": "pass"
     }
@@ -97,7 +97,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           20
@@ -121,7 +121,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           47
@@ -145,7 +145,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           4,
           39
@@ -169,7 +169,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           43
@@ -193,7 +193,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           17
@@ -217,7 +217,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           22
@@ -241,7 +241,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPages": [
           4,
           44
@@ -265,7 +265,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           24
@@ -289,7 +289,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           24
@@ -313,7 +313,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           20
@@ -337,7 +337,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           42
@@ -361,7 +361,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Gross requirements",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPages": [
           3,
           22
@@ -385,7 +385,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -406,7 +406,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -427,7 +427,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -448,7 +448,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -469,7 +469,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -490,7 +490,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -511,7 +511,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -532,7 +532,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -553,7 +553,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -574,7 +574,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -595,7 +595,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -616,7 +616,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -637,7 +637,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -658,7 +658,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -679,7 +679,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -700,7 +700,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -721,7 +721,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -742,7 +742,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -763,7 +763,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -784,7 +784,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -805,7 +805,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -826,7 +826,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -847,7 +847,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -868,7 +868,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -889,7 +889,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -910,7 +910,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -931,7 +931,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -952,7 +952,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -973,7 +973,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -994,7 +994,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1015,7 +1015,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1036,7 +1036,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1057,7 +1057,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1078,7 +1078,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Subtotal",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1099,7 +1099,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1120,7 +1120,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1141,7 +1141,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1162,7 +1162,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1183,7 +1183,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1204,7 +1204,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1225,7 +1225,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1246,7 +1246,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1267,7 +1267,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1288,7 +1288,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Formed police units",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1309,7 +1309,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1330,7 +1330,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1351,7 +1351,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1372,7 +1372,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1393,7 +1393,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1414,7 +1414,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1435,7 +1435,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1456,7 +1456,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1477,7 +1477,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1498,7 +1498,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Military contingents",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1519,7 +1519,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1540,7 +1540,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1561,7 +1561,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1582,7 +1582,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1603,7 +1603,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1624,7 +1624,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1645,7 +1645,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1666,7 +1666,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1687,7 +1687,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1708,7 +1708,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Military observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1729,7 +1729,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1750,7 +1750,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1771,7 +1771,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1792,7 +1792,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1813,7 +1813,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1834,7 +1834,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1855,7 +1855,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1876,7 +1876,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1897,7 +1897,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1918,7 +1918,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "United Nations police",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1939,7 +1939,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1960,7 +1960,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -1981,7 +1981,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2002,7 +2002,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2023,7 +2023,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2044,7 +2044,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2065,7 +2065,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2086,7 +2086,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2107,7 +2107,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2128,7 +2128,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2149,7 +2149,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2170,7 +2170,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "General temporary assistance",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2191,7 +2191,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2212,7 +2212,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2233,7 +2233,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2254,7 +2254,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2275,7 +2275,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2296,7 +2296,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2317,7 +2317,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2338,7 +2338,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2359,7 +2359,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2380,7 +2380,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2401,7 +2401,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Government-provided personnel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2422,7 +2422,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2443,7 +2443,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2464,7 +2464,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2485,7 +2485,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2506,7 +2506,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2527,7 +2527,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2548,7 +2548,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2569,7 +2569,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2590,7 +2590,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2611,7 +2611,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2632,7 +2632,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2653,7 +2653,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "International staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2674,7 +2674,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2695,7 +2695,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2716,7 +2716,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2737,7 +2737,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2758,7 +2758,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2779,7 +2779,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2800,7 +2800,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2821,7 +2821,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2842,7 +2842,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2863,7 +2863,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2884,7 +2884,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2905,7 +2905,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "National General Service staff",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2926,7 +2926,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2947,7 +2947,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2968,7 +2968,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -2989,7 +2989,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3010,7 +3010,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3031,7 +3031,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3052,7 +3052,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3073,7 +3073,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3094,7 +3094,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3115,7 +3115,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "National Professional Officer",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3136,7 +3136,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "National Professional Officers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3157,7 +3157,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "National Professional Officers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3178,7 +3178,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3199,7 +3199,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3220,7 +3220,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3241,7 +3241,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3262,7 +3262,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3283,7 +3283,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3304,7 +3304,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3325,7 +3325,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3346,7 +3346,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3367,7 +3367,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3388,7 +3388,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3409,7 +3409,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "United Nations Volunteers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3430,7 +3430,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3451,7 +3451,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3472,7 +3472,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3493,7 +3493,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3514,7 +3514,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3535,7 +3535,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3556,7 +3556,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3577,7 +3577,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3598,7 +3598,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3619,7 +3619,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3640,7 +3640,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3661,7 +3661,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Air operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3682,7 +3682,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3703,7 +3703,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3724,7 +3724,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3745,7 +3745,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3766,7 +3766,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3787,7 +3787,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3808,7 +3808,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3829,7 +3829,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3850,7 +3850,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3871,7 +3871,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3892,7 +3892,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3913,7 +3913,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Civilian electoral observers",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3934,7 +3934,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3955,7 +3955,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3976,7 +3976,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -3997,7 +3997,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4018,7 +4018,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4039,7 +4039,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4060,7 +4060,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4081,7 +4081,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4102,7 +4102,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4123,7 +4123,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4144,7 +4144,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4165,7 +4165,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Communications and information technology",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4186,7 +4186,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4207,7 +4207,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4228,7 +4228,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4249,7 +4249,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4270,7 +4270,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4291,7 +4291,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4312,7 +4312,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4333,7 +4333,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4354,7 +4354,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4375,7 +4375,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4396,7 +4396,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4417,7 +4417,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Consultants and consulting services",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4438,7 +4438,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4459,7 +4459,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4480,7 +4480,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4501,7 +4501,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4522,7 +4522,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4543,7 +4543,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4564,7 +4564,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4585,7 +4585,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4606,7 +4606,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4627,7 +4627,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4648,7 +4648,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4669,7 +4669,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Facilities and infrastructure",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4690,7 +4690,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4711,7 +4711,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4732,7 +4732,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4753,7 +4753,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4774,7 +4774,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4795,7 +4795,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4816,7 +4816,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4837,7 +4837,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4858,7 +4858,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4879,7 +4879,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4900,7 +4900,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4921,7 +4921,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Ground transportation",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4942,7 +4942,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4963,7 +4963,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -4984,7 +4984,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5005,7 +5005,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5026,7 +5026,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5047,7 +5047,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5068,7 +5068,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5089,7 +5089,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5110,7 +5110,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5131,7 +5131,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5152,7 +5152,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5173,7 +5173,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Marine operations",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5194,7 +5194,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5215,7 +5215,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5236,7 +5236,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5257,7 +5257,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5278,7 +5278,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5299,7 +5299,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5320,7 +5320,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5341,7 +5341,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5362,7 +5362,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5383,7 +5383,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5404,7 +5404,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5425,7 +5425,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Medical",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5446,7 +5446,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5467,7 +5467,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5488,7 +5488,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5509,7 +5509,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5530,7 +5530,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5551,7 +5551,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5572,7 +5572,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5593,7 +5593,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5614,7 +5614,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5635,7 +5635,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5656,7 +5656,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5677,7 +5677,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Official travel",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5698,7 +5698,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5719,7 +5719,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5740,7 +5740,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5761,7 +5761,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5782,7 +5782,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5803,7 +5803,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5824,7 +5824,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5845,7 +5845,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5866,7 +5866,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5887,7 +5887,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5908,7 +5908,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5929,7 +5929,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Other supplies, services and equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5950,7 +5950,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5971,7 +5971,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -5992,7 +5992,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6013,7 +6013,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6034,7 +6034,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6055,7 +6055,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6076,7 +6076,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6097,7 +6097,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6118,7 +6118,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6139,7 +6139,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6160,7 +6160,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6181,7 +6181,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Quick-impact projects",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6202,7 +6202,7 @@
         "symbol": "A/79/736",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F736&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6223,7 +6223,7 @@
         "symbol": "A/79/765",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F765&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 47,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6244,7 +6244,7 @@
         "symbol": "A/79/744",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F744&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 39,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6265,7 +6265,7 @@
         "symbol": "A/79/751",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F751&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6286,7 +6286,7 @@
         "symbol": "A/79/761",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F761&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 17,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6307,7 +6307,7 @@
         "symbol": "A/79/733",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F733&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6328,7 +6328,7 @@
         "symbol": "A/79/767",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F767&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Total expenditure (2023/24) (3)=(1)+(2)",
         "pdfPage": 43,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6349,7 +6349,7 @@
         "symbol": "A/79/752",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F752&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6370,7 +6370,7 @@
         "symbol": "A/79/741",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F741&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 24,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6391,7 +6391,7 @@
         "symbol": "A/79/735",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F735&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 20,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6412,7 +6412,7 @@
         "symbol": "A/79/750",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F750&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 42,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
@@ -6433,7 +6433,7 @@
         "symbol": "A/79/755",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F79%2F755&l=en&t=pdf",
         "rowLabel": "Special equipment",
-        "columnHeader": "expenditure \u00b7 2023/24",
+        "columnHeader": "Expenditure (2023/24) (1)",
         "pdfPage": 22,
         "pageStatus": "row_label_and_amount_unique",
         "pdfPageScope": "table"
