@@ -7,6 +7,7 @@ import {
 import { programmeBudget } from "@/lib/downloads/programmeBudget";
 import { regularBudgetContributors } from "@/lib/downloads/regularBudget";
 import { FUNDING_SOURCE_LABELS } from "@/lib/downloads/secretariatCommon";
+import { AMOUNT_BASES } from "@/lib/secretariatAmountBasis";
 import {
   trustFundContributions,
   trustFundExpenses,
@@ -36,6 +37,10 @@ interface OverviewRecord {
   reference: string;
   note: string | null;
   amount: number;
+  /** What the amount measures; see AMOUNT_BASES. */
+  amountBasis: string;
+  /** The document that prints the amount. */
+  basisSource?: string | null;
   arrangement?: {
     family?: string;
     label?: string;
@@ -111,7 +116,19 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
     key: "expenditure_usd",
     type: "usd",
     description:
-      "Expenditure in US dollars. Negative amounts appear as reported.",
+      "Amount in US dollars. It is expenditure, except in rows where amount_basis is approved_budget. Negative amounts appear as reported.",
+  },
+  {
+    key: "amount_basis",
+    type: "text",
+    description:
+      "What expenditure_usd measures: financial_statement_expenses, budget_document_expenditure or performance_report_expenditure (expenditure as the named document reports it); converted_expenditure (expenditure that the source prints in Swiss francs, converted to US dollars); estimate (an estimate, not final expenditure); approved_budget (an approved budget, not expenditure).",
+  },
+  {
+    key: "amount_basis_source",
+    type: "text",
+    description:
+      "Document that prints the amount. It is different from source_reference where the amount comes from a document other than the one that the source row cites. Empty when the data does not give it.",
   },
   ROW_TYPE_COLUMN,
   {
@@ -152,6 +169,8 @@ const overview: DownloadBuilder = {
   notes: [
     "Each row is one record from the annual report data. The page shows the same records grouped by entity, priority area and funding source.",
     "Peacekeeping figures run from July to June. The overview puts each period in the calendar year in which the annual report shows it.",
+    "Some amounts are not reported US-dollar expenditure; the column amount_basis says which. For 2025, the International Residual Mechanism for Criminal Tribunals row is the approved budget (A/80/505), because its 2025 expenditure is not yet published. From 2022, the International Trade Centre’s extrabudgetary expenditure is printed in Swiss francs and converted to US dollars at the UN budget rate of the year after the expenditure year (converted_expenditure). Its 2021 figure is an estimate (estimate).",
+    "For 2025, the peacekeeping and support account rows give the expenditure from the performance reports (A/80/643 and A/80/631) in place of the apportionments in the annual report data.",
     "These figures overlap with the programme budget, peacekeeping budget and trust fund downloads, so don’t add them together.",
   ],
   build(reader) {
@@ -170,6 +189,10 @@ const overview: DownloadBuilder = {
           ];
         if (!fundingSource)
           throw new Error(`Unknown funding source: ${record.funding_source}`);
+        if (!(record.amountBasis in AMOUNT_BASES))
+          throw new Error(
+            `Unknown amountBasis in record ${record.id}: ${record.amountBasis}`,
+          );
         const family = record.arrangement?.family;
         sum += record.amount;
         rows.push({
@@ -188,6 +211,8 @@ const overview: DownloadBuilder = {
           fund_codes: record.arrangement?.fund_codes?.join("; ") || null,
           notes: record.note || null,
           expenditure_usd: cents(record.amount),
+          amount_basis: record.amountBasis,
+          amount_basis_source: record.basisSource || null,
           // The source gives these as one figure for the entity, with no
           // named fund or convention.
           row_type:
