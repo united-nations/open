@@ -18,6 +18,7 @@ programme-budget-data checkout
 `python -m pipeline.extract.financial_pages`). A missing index is an error that
 names the command. `--no-pdf-page-index` switches the step off on purpose (for
 example on a machine without the PDFs); the citations then have no page.
+`--producer-dir <path>` reads the page indexes from another checkout.
 
 The import verifies every PPB and PKO file against the release's SHA256SUMS.
 For development only, `--local-financial` can refresh the PPB cache from a
@@ -293,6 +294,10 @@ def inherit_metric_sources(nodes: list[dict]) -> None:
 
 
 PDF_PAGE_INDEX_OFF_FLAG = "--no-pdf-page-index"
+# The producer has no PDF page index for the 2020 edition (A/74/6); its
+# citations keep no page. This is declared here, not inferred from a missing
+# file: every other edition must have its index.
+PPB_EDITIONS_WITHOUT_PAGE_INDEX = frozenset({2020})
 
 
 def pdf_page_index_path(edition: int) -> Path:
@@ -1534,8 +1539,9 @@ def export(*, pdf_page_index: bool = True) -> None:
         financial_path = SRC / "financial" / f"{edition}.json"
         assert financial_path.is_file(), f"PPB {edition}: missing released financial source"
         financial = json.loads(financial_path.read_text())
-        pages, citations = apply_pdf_page_index(view, edition, required=pdf_page_index)
-        apply_pdf_page_index(financial, edition, required=pdf_page_index)
+        page_index_required = pdf_page_index and edition not in PPB_EDITIONS_WITHOUT_PAGE_INDEX
+        pages, citations = apply_pdf_page_index(view, edition, required=page_index_required)
+        apply_pdf_page_index(financial, edition, required=page_index_required)
         payload = build_ppb(view, financial)
         for metric in ("proposed", "approved", "expenditure"):
             annual = annual_metric_payload(payload, metric)
@@ -1602,6 +1608,13 @@ def export(*, pdf_page_index: bool = True) -> None:
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if "--producer-dir" in args:
+        # The programme-budget-data checkout that holds the PDF page sidecars
+        # (default: the sibling checkout ../programme-budget-data).
+        index = args.index("--producer-dir")
+        PROGRAMME_BUDGET_DATA = Path(args[index + 1])
+        assert PROGRAMME_BUDGET_DATA.is_dir(), f"no such directory: {PROGRAMME_BUDGET_DATA}"
+        del args[index:index + 2]
     if "--local-financial" in args:
         prepare_local_financial()
     elif "--release" in args:
