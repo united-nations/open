@@ -29,6 +29,8 @@ export interface AmountRecord {
   funding_source: string;
   amount: number;
   year?: number;
+  /** Financial period as printed, e.g. "2024/25" for peacekeeping. */
+  financial_year?: string;
   reference?: string;
   note?: string;
   /** Set by the overview export for a reviewed converted amount. */
