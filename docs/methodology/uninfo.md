@@ -1,9 +1,13 @@
 # UNINFO processing
 
 UNINFO Cooperation Framework resources remain separate from CEB and Secretariat
-finances. The retained snapshot has country SDG queries for 2024 where verified;
-unverified periods, shared-workspace geography, and missing project/framework
-query periods retain their existing qualifications in the exports and interface.
+finances. Every exported country comes from a query with the explicit 2024
+period; the export fails on a country answer without it. On 16 December 2026
+eleven workspaces gave no 2024 answer (Bahrain, DR Congo, Djibouti, Ethiopia,
+Jordan, Myanmar, Namibia, Rwanda, Sierra Leone, Syria, Ukraine) and are not in
+the 2024 view; Comoros and Paraguay were fetched again with the 2024 period.
+Shared-workspace geography and missing project/framework query periods retain
+their existing qualifications in the exports and interface.
 Refreshing these exports does not fetch or update the underlying source snapshot.
 
 ## SDG groups and overall resources

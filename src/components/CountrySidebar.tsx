@@ -328,9 +328,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                     {uninfoData.geographic_scope === "workspace"
                       ? `Shared workspace totals for ${uninfoData.workspace_countries.join(", ")}; these are not allocations to this country.`
                       : "Country programme data only, not representative of total expenditure."}
-                    {uninfoData.year === null
-                      ? " The source response has no verified reporting period. Annual 2024 figures are unavailable."
-                      : ` Financial totals were queried for ${uninfoData.year}.`}
+                    {` Financial totals were queried for ${uninfoData.year}.`}
                   </p>
                   <div className="mt-2 mb-4 flex flex-wrap gap-x-4 gap-y-2">
                     <a
@@ -363,9 +361,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                         {/* Overall */}
                         <div>
                           <FinancialPanelHeading subheading>
-                            {uninfoData.year === null
-                              ? "Reported totals — period unverified"
-                              : "Overall"}
+                            Overall
                           </FinancialPanelHeading>
                           <div className="mt-2">
                             <UninfoFundingBar

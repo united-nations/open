@@ -64,8 +64,8 @@ export interface UninfoProject {
 }
 
 export interface UninfoScope {
-  year: number | null;
-  period_status: "year_filtered" | "unverified";
+  year: number;
+  period_status: "year_filtered";
   geographic_scope: "workspace" | "country";
   workspace_countries: string[];
   projects_year: number | null;

@@ -84,7 +84,7 @@ class UninfoIntegrityTests(unittest.TestCase):
                 'countries_sdgs': {
                     'Lebanon': {'workspace_id': 128, 'has_year_data': True,
                                 'sdgs': [node(1, spent=10), node(None, spent=-2)]},
-                    'Norway': {'workspace_id': 129, 'has_year_data': False,
+                    'Norway': {'workspace_id': 129, 'has_year_data': True,
                                'sdgs': [node(None, spent=0)]}},
                 'global_sdgs': [node(1, spent=200), node(None, spent=5)]}
         with TemporaryDirectory() as temporary:
@@ -100,10 +100,25 @@ class UninfoIntegrityTests(unittest.TestCase):
                 self.assertEqual(countries['NOR']['sdgs']['unclassified']['spent'], 0)
                 goals = exporter.export_sdgs(data, index)
                 self.assertEqual(goals['unclassified']['totals']['spent'], 5)
-                self.assertEqual(set(goals['unclassified']['countries']), {'LBN'})
+                self.assertEqual(set(goals['unclassified']['countries']), {'LBN', 'NOR'})
                 self.assertIsNone(goals['unclassified']['year'])
                 data['global_sdgs'] = [node(1, spent=200)]
                 self.assertNotIn('unclassified', exporter.export_sdgs(data, index))
+                # A country answer without the explicit 2024 period stops the export.
+                data['countries_sdgs']['Norway']['has_year_data'] = False
+                with self.assertRaises(ValueError):
+                    exporter.export_per_country(data)
+
+    def test_published_countries_all_have_the_explicit_2024_period(self):
+        index = json.loads((ROOT / 'public/data/uninfo-countries-index.json').read_text())
+        self.assertEqual({entry['period_status'] for entry in index.values()}, {'year_filtered'})
+        self.assertEqual({entry['year'] for entry in index.values()}, {2024})
+        # No 2024 answer from the API (explicit period, 16 December 2026).
+        for iso in ['BHR', 'COD', 'DJI', 'ETH', 'JOR', 'MMR', 'NAM', 'RWA', 'SLE', 'SYR', 'UKR']:
+            self.assertNotIn(iso, index)
+            self.assertFalse((ROOT / f'public/data/uninfo-countries/{iso}.json').exists())
+        self.assertIn('COM', index)
+        self.assertIn('PRY', index)
 
     def test_missing_metric_is_flagged_not_reported_as_zero(self):
         row = {'metrics': [{'metricName': METRICS['required'], 'total': 5},
