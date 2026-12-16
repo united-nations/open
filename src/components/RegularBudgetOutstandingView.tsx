@@ -248,8 +248,8 @@ export function RegularBudgetOutstandingView({
           Outstanding contributions
         </SectionHeading>
         <p className="mt-2 text-gray-600">
-          The Committee on Contributions reports these balances on the date
-          shown. They include earlier years.
+          The UN Secretariat reports these balances in its financial situation
+          presentation on the date shown. They include earlier years.
         </p>
       </div>
       {!snapshot ? (

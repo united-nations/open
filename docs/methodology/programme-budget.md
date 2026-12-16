@@ -9,8 +9,8 @@ with other assessed or extrabudgetary contributions.
 One exported file is produced for each calendar year from 2019 onward, with one
 row per Member State.
 
-- **Assessment amount:** the annual `ST/ADM/SER.B/*` assessment circular linked
-  from the Committee on Contributions' [regular budget and working capital fund
+- **Assessment amount:** the annual `ST/ADM/SER.B/*` assessment circular, a UN
+  Secretariat document, linked from the Committee on Contributions' [regular budget and working capital fund
   page](https://www.un.org/en/ga/contributions/budget.shtml). These circulars
   publish the complete table of assessment rates and net/total contributions for
   all 193 Member States.
@@ -19,7 +19,7 @@ row per Member State.
   Section I identifies states that paid in full within the published 30-day due
   period; section II identifies states that paid in full later.
 - **Rate validation:** the Committee's historical [scale of
-  assessments](https://www.un.org/en/ga/contributions/scale.shtml) workbook.
+  assessments](https://www.un.org/en/ga/contributions/scale.shtml) data file.
 
 The treemap uses the annual assessment circular amount for every tile. Honour
 roll amounts are checked against that amount but are not used as a substitute.
@@ -166,8 +166,8 @@ reproducible public sources for this view.
 
 The `regularBudgetOutstanding` feature flag controls the outstanding-balance
 section, its sidebar history and additional years, section headings, and related
-introductory/source/methodology text. It is disabled in both public and preview
-versions. The extraction and source data remain available for future use.
+introductory/source/methodology text. It is disabled in the public profile and
+enabled in the preview and full profiles. The extraction and source data remain available for future use.
 
 `python/24-export_regular_budget_outstanding.py` runs after step 13 and produces
 `regular-budget-outstanding-{year}.json` for 2018–2026. Regenerate the manifest
@@ -175,12 +175,12 @@ after adding coverage. `data/regular-budget-outstanding/observations.csv` retain
 the normalized observations and source locations; each JSON retains the source
 SHA-256. Download caches in that directory's `raw/` subdirectory are ignored.
 
-The sources are the October financial situation presentations linked from
+The sources are the October presentations on the financial situation of the UN, given by the Under-Secretary-General for Management (2018) and for Management Strategy, Policy and Compliance (2019–2026), and linked from
 https://www.un.org/en/ga/contributions/financial.shtml. Cutoffs are 4 October 2019,
 8 October 2021, and 30 September otherwise. The 2019 PowerPoint's embedded
 `Microsoft_Excel_Worksheet2.xlsx`, `Table4`, backs slide 6. Other sheets contain
 stale April 2018 observations: they must not be attributed to October 2019.
-Workbook amounts are rounded to whole dollars to match the published tables.
+Amounts from that embedded table are rounded to whole dollars to match the published tables.
 Later PDFs are parsed from the complete debtor slide (PDF page 6 in 2020,
 page 8 in 2021–2026). Footnotes recording payments after the cutoff do not alter
 the snapshot balance.
@@ -291,7 +291,7 @@ cash payments. A scanned country ledger also exists for 30 September 1990 in
 partial data unless all of the following hold:
 
 - the assessment circular contains 193 unique Member States;
-- assessment rates total 100 percent and match the historical scale workbook;
+- assessment rates total 100 percent and match the historical scale of assessments;
 - every honour-roll state matches an assessed Member State;
 - the number of honour-roll rows matches the total stated on the page; and
 - payment dates and annual source metadata parse successfully.
@@ -302,7 +302,7 @@ The [proposed programme budget documents](<https://www.un.org/en/ga/fifth/81/ppb
 
 Other assessed and extrabudgetary resources are shown for context and are outside the programme budget itself. Proposed figures use the selected PPB edition; approved figures use the following edition; expenditure uses the edition two years later. Amounts without a source-evidenced entity placement remain under their published budget section.
 
-Extrabudgetary expenditure on this page comes from those budget tables. Some figures are published before the financial statements are final: the 2026 documents for [UN-Women](<https://docs.un.org/en/A/80/6(Sect.17)>) and [UNHCR](<https://docs.un.org/en/A/80/6(Sect.25)>) explicitly identify their 2024 expenditure as provisional. Coverage and accounting treatment differ from the fund accounts on the Extrabudgetary page and the compilation used in the Overview.
+Extrabudgetary expenditure on this page comes from those budget tables. Some figures are published before the financial statements are final. A footnote to the resource tables says that the expenditure is not final in 13 sections of the [2026 documents](<https://www.un.org/en/ga/fifth/80/ppb2026.shtml>) for 2024 (Sections 6, 14, 17, 19, 20, 21, 22, 25, 27, 29D, 29E, 29F and 30) and in 12 sections of the [2027 documents](<https://www.un.org/en/ga/fifth/81/ppb2027.shtml>) for 2025 (Sections 4, 6, 10, 11, 12, 13, 19, 20, 21, 25, 27 and 30). Coverage and accounting treatment differ from the fund accounts on the Extrabudgetary page and the compilation used in the Overview.
 
 ### Entities with separate budgets
 

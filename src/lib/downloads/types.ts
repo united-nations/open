@@ -80,9 +80,9 @@ export const ROW_TYPES = {
   reported_aggregate:
     "A total that the source reports for a group as a whole, without breaking it down (for example several contributors together).",
   calculated_balance:
-    "A remainder that Open UN calculates: a total that the source reports, minus the parts that the source lists. With this row, the parts add up to the total.",
+    "A calculated remainder: a total that the source reports, minus the parts that the source lists. With this row, the parts add up to the total.",
   derived_total:
-    "A total that Open UN gets by adding up reported figures. The source does not print it as a single figure.",
+    "A total calculated by adding up reported figures. The source does not print it as a single figure.",
   memo: "For information only. The row is not part of the total, so don’t add it to the other rows (for example voluntary contributions in kind).",
 } as const;
 

@@ -53,21 +53,21 @@ document. Update the frontend summary when a change affects the meaning or
 interpretation of displayed figures; do not turn it into a decision log or an
 implementation inventory.
 
-## Assessments and receipts workbook
+## Assessments and receipts data
 
 The UN System's Contributors → Assessed Contributions view includes the separately sourced
-[CEB assessments and receipts workbook](https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/).
+[CEB assessments and receipts data](https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/).
 The exporter reads the Data sheet and preserves all financial observations,
 including repeated organization–contributor rows, signed amounts, zeroes and
 blanks. Identified contributor rows are retained even when all three dollar
-fields are blank. It groups contributors using the workbook's category and identifier.
+fields are blank. It groups contributors using the source's category and identifier.
 When a name is absent, the export uses a name reported for the same identifier
-elsewhere in the workbook, or labels the row with its source identifier. Display
+elsewhere in the same file, or labels the row with its source identifier. Display
 labels use the portal's existing entity and contributor mappings.
 
 Run `uv run python/25-export_ceb_assessments.py` followed by
-`uv run python/99-generate_manifest.py`. The annual files record the workbook
-URL and SHA-256. The exporter accepts `--workbook PATH` for a local copy.
+`uv run python/99-generate_manifest.py`. The annual files record the source file
+URL and SHA-256. The exporter can also read a local copy of the file (see its `--help`).
 
 The portal displays 2024 and 2025. Annual exports retain the full source
 coverage. The display excludes IRMCT in both years and ICAO in 2024 from
@@ -266,7 +266,7 @@ inter-agency transfers or infer an alternative consolidated accounting basis.
 - Geography uses **E06** total-expense records. E06A/B/C are overlapping components
   and are excluded from the geographic total.
 - Goals includes **EXP** accrual expenses and **BUD** / historical **BUG**
-  budgetary-basis expenditure. These represent reported spending under different
+  budgetary-basis expenditure. These represent reported expenditure under different
   accounting bases, not planned budgets. Preserve the original codes in goal
   exports (`financialInformationTypes`), including mixed-basis entity-years.
 - Function totals use the CEB function classification on organization expenses.
@@ -607,7 +607,7 @@ We standardize contributor and organization names and use readable labels for or
 
 ### Revenue and contributors
 
-We combine reported revenue totals with the available contributor and financing breakdowns. Differences between a total and its identified contributors appear as Other within a known contributor category, or Unattributed. These calculated balances can be positive or negative. Historical financing instruments not matched to the four main categories are grouped under Other financing instruments.
+We combine reported revenue totals with the available contributor and financing breakdowns. Differences between a total and its identified contributors appear as a balance within a known contributor category, labelled “{category} (not itemized)” (for example “Government (not itemized)”), or as Unattributed. These calculated balances can be positive or negative. Historical financing instruments not matched to the four main categories are grouped under Other financing instruments.
 
 ### Expenditure
 

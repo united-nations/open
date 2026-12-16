@@ -118,7 +118,8 @@ export default function AboutPage() {
             id="secretariat-programme-budget-contributors"
             className="scroll-mt-20"
           >
-            The Committee on Contributions publishes{" "}
+            The General Assembly adopts the scale of assessments on the advice
+            of its Committee on Contributions. The UN Secretariat issues the{" "}
             <PageSourceLink
               source="regularAssessments"
               label="regular-budget"
@@ -128,18 +129,19 @@ export default function AboutPage() {
               source="peacekeepingAssessments"
               label="peacekeeping assessment circulars"
             />
-            , the <PageSourceLink source="honourRoll" />
+            . The circulars and the <PageSourceLink source="honourRoll" /> are
+            on the Committee on Contributions website.
             {SHOW_REGULAR_BUDGET_OUTSTANDING && (
               <>
                 {" "}
-                and{" "}
+                The UN Secretariat gives outstanding balances in its{" "}
                 <PageSourceLink
                   source="financialSituation"
                   label="financial situation presentations"
                 />
+                .
               </>
             )}
-            .
           </p>
           <p id="secretariat-trust-funds" className="scroll-mt-20">
             The Secretariat publishes{" "}
@@ -161,8 +163,9 @@ export default function AboutPage() {
           </SectionHeading>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
-              Open UN shows the figures as the source publishes them. It does
-              not correct or estimate them.
+              Figures are shown as the source publishes them. The exceptions are
+              currency conversions, labelled balances and reviewed corrections,
+              which the methodology describes.
             </li>
             <li>
               Totals are sums of the source figures. Where the parts and the
@@ -170,7 +173,7 @@ export default function AboutPage() {
               as “Other”, “Unattributed” or “Not specified”.
             </li>
             <li>
-              Open UN extracts some figures from source documents automatically.
+              Some figures are extracted from source documents automatically.
               The detail panels link to the document for each figure.
             </li>
             <li>

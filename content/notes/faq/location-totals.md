@@ -16,4 +16,4 @@ owner: open-data
 last_checked: 2026-12-10
 status: current
 ---
-Organizations report some expenditure for a region or for global work. Open UN does not divide those amounts among countries.
+Organizations report some expenditure for a region or for global work. Those amounts are not divided among countries.

@@ -136,8 +136,9 @@ Stage 2 is written only if all blocking gates pass:
 `--allow-validation-failures` is available only for parser diagnosis. It writes
 stage 2 but still exits non-zero. Normal downstream runs should never use it.
 
-The current full-corpus run finds 157 fund codes, 1,118 fund-years, and 4,511
-literal tables across the retained annual schedules. The exact-title Digital Library search does not
+The current full-corpus run finds 159 fund codes, 1,265 fund-years, and 5,245
+literal tables across the nine retained annual schedules (2017–2025); see
+`data/trust-fund-schedules/quality-profile.json` for the counts of the latest run. The exact-title Digital Library search does not
 return the 2020 schedule, but the official Documents System serves its PDF. The
 pipeline records 2020 as a Documents-only source rather than synthesizing it or
 pretending it has a Digital Library record ID.
@@ -169,7 +170,7 @@ output as audit evidence.
 
 The old site's procedure for assigning fund names to entities was not
 published, so this is a reproducible reconstruction of observed assignments,
-not an official UN crosswalk. Five historical fund codes remain unresolved rather than assigned from institutional guesswork. The latest ARWO workbook resolves MWF and YEA by exact normalized name (see below). The reviewed CSV records candidates and
+not an official UN crosswalk. Five historical fund codes remain unresolved rather than assigned from institutional guesswork. The latest annual-report compilation resolves MWF and YEA by exact normalized name (see below). The reviewed CSV records candidates and
 reasons for manual verification. One accepted mapping, the CERF loan component
 (`CLR`) to OCHA, is medium confidence because the old extract includes CERF but
 does not itemize the dormant loan component separately; it is marked
@@ -201,7 +202,7 @@ funds with zero or negative expenditure.
 Totals include all signed source amounts. Positive tile totals can therefore
 differ from the signed schedule total. RB and OA are unavailable for this source.
 
-The spending page defaults to **By group**, using each fund's selected-year
+The expenditure page defaults to **By group**, using each fund's selected-year
 table-of-contents heading and stable colours keyed by schedule prefix. Search
 matches group names and includes signed amounts in the total. The balanced
 treemap packs small categories into a shared bottom block.
@@ -328,12 +329,12 @@ contributors.
 The crosswalk builder optionally reads `data/internal/ARWO_2019-2025.xlsx`, sheet
 `Data_Raw_19-25` (also presented in its `TF-Entity` pivot). It fills only unresolved
 mappings with exact normalized fund names and a unique entity and priority area;
-existing mappings are preserved. The output records workbook name, sheet and
-SHA-256. Without the workbook, unresolved funds still appear under the fallback
-pseudo-entity. Run with `--arwo-workbook PATH` to select the input explicitly.
+existing mappings are preserved. The output records the file name, sheet and
+SHA-256. Without that file, unresolved funds still appear under the fallback
+pseudo-entity. A command-line option of the crosswalk builder selects the input file explicitly (see its `--help`).
 
 The 2024/2025 rows resolve MWF (Memorial Wall for Fallen UN Peacekeepers) to DPO
-and YEA (Yemen Special Envoy) to SESG-YEMEN. The workbook does not resolve ANC's
+and YEA (Yemen Special Envoy) to SESG-YEMEN. The compilation does not resolve ANC's
 different Afghanistan fund name or SWE's conflicting JIU/system-wide-evaluation
 labels; DVA, EER and GNA also lack exact-name matches. These five historical
 accounts remain unresolved; only ANC and SWE occur in the 2024 schedule.
@@ -350,7 +351,7 @@ accounting boundaries needed before expanding coverage.
 
 The [four-entity integration plan](../plans/trust-fund-source-integration-plan.md)
 documents the source-aware schema, contributor coverage, adapters, validation
-gates and remaining retrieval needs. The spending export now adds a separately
+gates and remaining retrieval needs. The expenditure export now adds a separately
 labelled group while retaining the original schedule amounts and identifiers.
 
 The broad XB extraction is now runnable with

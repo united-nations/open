@@ -73,7 +73,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "node_id",
     type: "text",
     description:
-      "Identifier that Open UN gives the row in the budget tree for this stage and year.",
+      "Identifier of the row in the budget tree for this stage and year.",
   },
   {
     key: "parent_id",
@@ -183,7 +183,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "children_sum_usd",
     type: "usd",
     description:
-      "Sum of the regular budget amounts of the rows one level down, where Open UN can check it. Empty for rows that have no rows below them.",
+      "Sum of the regular budget amounts of the rows one level down, where it can be checked. Empty for rows that have no rows below them.",
   },
   {
     key: "children_difference_usd",
@@ -200,7 +200,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
   {
     ...ROW_TYPE_COLUMN,
     description:
-      "reported_named if every funding-source amount in the row is a single printed figure, derived_total if one of them is a sum of printed rows, and calculated_balance if one of them is a remainder that Open UN calculates. The references in programme_budget_sources show which applies.",
+      "reported_named if every funding-source amount in the row is a single printed figure, derived_total if one of them is a sum of printed rows, and calculated_balance if one of them is a calculated remainder. The references in programme_budget_sources show which applies.",
   },
 ];
 
@@ -229,7 +229,7 @@ const SOURCE_COLUMNS: readonly Column[] = [
     key: "reference_role",
     type: "text",
     description:
-      "printed figure (the amount itself), part of a calculated total (one of the rows Open UN adds up), part of a calculated remainder (one of the rows Open UN subtracts) or printed in CHF.",
+      "printed figure (the amount itself), part of a calculated total (one of the rows that are added up), part of a calculated remainder (one of the rows that are subtracted) or printed in CHF.",
   },
   {
     key: "source_document",
@@ -497,10 +497,10 @@ export const programmeBudget: DownloadBuilder = {
   route: ROUTE,
   notes: [
     "The rows form a tree, and each level already includes the amounts of the level below. To get a total, take the row one level up or add the rows of a single level. Don’t add rows from different levels or stages.",
-    "The “By entity” view on the page is Open UN’s own regrouping of these rows, and this file doesn’t include it.",
+    "The “By entity” view on the page is a regrouping of these rows by entity, and this file doesn’t include it.",
     "Proposed and approved figures cover the regular budget only. Other assessed and extrabudgetary figures exist for expenditure only.",
     "Each stage comes from a different edition of the proposed programme budget: proposed figures from the edition of the budget year, approved figures from the next edition and expenditure from the edition two years later. The column source_edition says which.",
-    "ITC prints some extrabudgetary expenditure in Swiss francs (CHF). Open UN converts it by dividing by the UN budget rate of the following year and puts the US dollar equivalent in extrabudgetary_usd; the printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents rather than US dollar amounts that the source reports.",
+    "ITC prints some extrabudgetary expenditure in Swiss francs (CHF). It is converted by dividing by the UN budget rate of the following year and puts the US dollar equivalent in extrabudgetary_usd; the printed CHF figure and the rate are in chf_amount and chf_per_usd. These are budget-rate equivalents rather than US dollar amounts that the source reports.",
     "The file leaves out rows for which the source prints no figure at a given stage. The 2025 expenditure document gives no separate figures for the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone; their expenditure is in one combined row in section 8 (“… (combined expenditure)”).",
     "In the 2025 expenditure (A/81/6), the printed regular budget total is 100 US dollars higher than the sum of the printed parts. The file keeps both figures.",
     "The programme_budget_sources table gives the document, page, table, row and column for each figure.",

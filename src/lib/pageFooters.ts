@@ -135,7 +135,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The overview combines budget expenditure and financial-statement figures.",
-      "The 2025 peacekeeping figures use approved budgets.",
+      "The 2025 figure for the Residual Mechanism uses its approved budget.",
     ],
   },
   "peace-operations": {
@@ -145,7 +145,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The view includes peacekeeping operations and special political missions.",
-      "Peacekeeping figures for 2025 use approved budgets.",
+      "Peacekeeping years run from July to June: 2025 is July 2024 to June 2025.",
     ],
   },
   "programme-budget": {
@@ -158,17 +158,16 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     ],
     bullets: [
       "The documents show proposals, approved amounts and expenditure for different years.",
-      "Other assessed and extrabudgetary resources appear in separate columns.",
+      "The documents list other assessed and extrabudgetary resources separately. This page shows them for expenditure only.",
     ],
   },
   "programme-budget-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The Committee on Contributions publishes the assessment circulars and the honour roll" +
+      "The UN Secretariat issues the assessment circulars. The circulars and the honour roll are on the Committee on Contributions website." +
       (SHOW_REGULAR_BUDGET_OUTSTANDING
-        ? ", and presentations on the financial situation"
-        : "") +
-      ".",
+        ? " The UN Secretariat presents the financial situation, with outstanding balances."
+        : ""),
     explore: [
       link("regularAssessments", "Explore the assessment circulars"),
       link("honourRoll", "See the honour roll"),
@@ -202,7 +201,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "peacekeeping-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The Committee on Contributions publishes peacekeeping assessments by mission and Member State.",
+      "The UN Secretariat issues the peacekeeping assessment circulars, by mission and Member State. They are listed on the Committee on Contributions website.",
     explore: [
       link(
         "peacekeepingAssessments",

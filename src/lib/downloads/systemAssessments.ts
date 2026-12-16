@@ -38,7 +38,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
   {
     key: "contributor_id",
     type: "text",
-    description: "Identifier that Open UN gives the contributor.",
+    description: "Identifier of the contributor.",
   },
   { key: "contributor", type: "text", description: "Name of the contributor." },
   ORGANIZATION_COLUMN,
@@ -115,7 +115,7 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     key: "accounting_basis",
     type: "text",
     description:
-      "gross or net, where Open UN has checked which basis the balance is on. Empty otherwise.",
+      "gross or net, where the basis of the balance has been checked. Empty otherwise.",
   },
   {
     key: "accounting_basis_note",

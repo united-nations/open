@@ -122,7 +122,7 @@ const contributors: DownloadBuilder = {
   notes: [
     "Each row is one organization’s revenue from one contributor in one year, within one contributor category and one financing instrument. The rows for a year add up to the total revenue of all organizations on the Organizations page. This is the same money as the organization revenue in other downloads, so don’t add the two.",
     "A contributor that the source reports under more than one category has rows in each of them, as on the page.",
-    "“Unattributed” is the part of an organization’s revenue that the contributor detail does not account for, and “… (not itemized)” is the part of a reported category total that the source does not break down by contributor. Open UN calculates both.",
+    "“Unattributed” is the part of an organization’s revenue that the contributor detail does not account for, and “… (not itemized)” is the part of a reported category total that the source does not break down by contributor. Both are calculated balances.",
     ...(governmentGapYears.length
       ? [
           `For ${governmentGapYears.join(" and ")}, the source has no detail on government contributors, so government revenue for these years is in Unattributed. Don’t read it as non-government revenue.`,

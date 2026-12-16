@@ -59,7 +59,7 @@ const functions: DownloadBuilder = {
   route: ROUTE,
   notes: [
     "Each row is one organization’s expenditure on one CEB function in one year. An organization’s rows for a year add up to its expenditure on the Organizations page.",
-    "CEB used a different function classification before 2018. Open UN keeps the old category “Other (combined Normative and Technical Cooperation)” as it is, without dividing it among the current functions, so comparisons across 2018 need care.",
+    "CEB used a different function classification before 2018. The old category “Other (combined Normative and Technical Cooperation)” is kept as it is, without dividing it among the current functions, so comparisons across 2018 need care.",
   ],
   build(reader) {
     const data = reader.json<FunctionData>("function-expenses.json");
