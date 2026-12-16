@@ -1,4 +1,4 @@
-"""Validate and publish Secretariat entity groups and mission locations."""
+"""Validate and publish the Secretariat map geography: entity map kinds and mission locations."""
 
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ def export() -> None:
     data = load_secretariat_entities()
     OUT.write_text(json.dumps(data, indent=2) + "\n")
     print(
-        f"Exported {len(data['entities'])} entity classifications, "
+        f"Exported {len(data['entities'])} entity map entries, "
         f"{len(data['locations'])} mission locations and "
         f"{len(data['excluded_from_map'])} map exclusions"
     )

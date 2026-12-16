@@ -1,4 +1,4 @@
-"""Load and validate the Secretariat entity classification source."""
+"""Load and validate the Secretariat entity map geography (locations and map kinds)."""
 
 from __future__ import annotations
 
@@ -10,22 +10,21 @@ from secretariat_expenses import load_secretariat_expenses
 
 
 SRC = Path("data/secretariat-entities.json")
+OVERVIEW_CLASSIFICATION = Path("data/secretariat-overview-classification.json")
 EXPENSES_SRC = Path("data/un-secretariat-expenses.csv")
-GROUP_IDS = {"secretariat", "spm", "pko", "other"}
-MISSION_KINDS = {"pko", "spm", "support"}
+MAP_KINDS = {"pko", "spm", "support", "other"}
 
 
 def load_secretariat_entities() -> dict:
+    """Map geography only; the financial groups are in
+    data/secretariat-overview-classification.json."""
     data = json.loads(SRC.read_text())
     assert data["schema_version"] == 1
-    assert set(data["groups"]) == GROUP_IDS
-
-    orders = [group["order"] for group in data["groups"].values()]
-    assert len(orders) == len(set(orders)), "Group display order must be unique"
-    assert sum(group["field_legend"] for group in data["groups"].values()) == 3
+    assert "groups" not in data, "Financial groups belong to the overview classification"
 
     for code, entity in data["entities"].items():
-        assert entity["group"] in GROUP_IDS, f"{code}: unknown group"
+        assert set(entity) <= {"mapKind", "basis"}, f"{code}: unknown fields {set(entity)}"
+        assert "mapKind" not in entity or entity["mapKind"] in MAP_KINDS, f"{code}: unknown map kind"
         assert entity["basis"], f"{code}: classification basis is required"
 
     locations = data["locations"]
@@ -34,35 +33,41 @@ def load_secretariat_entities() -> dict:
         "Mission location codes must be unique"
     )
     for location in locations:
-        assert location["kind"] in MISSION_KINDS
+        assert location["kind"] in MAP_KINDS
         assert location.get("budgetCategory") in {None, "field_mission", "support_office", "support_center"}
-        entity = data["entities"].get(location["code"])
-        if entity is None:
-            continue
-        expected_group = (
-            "secretariat" if location["kind"] == "support" else location["kind"]
-        )
-        assert entity["group"] == expected_group, (
-            f"{location['code']}: {location['kind']} location conflicts with "
-            f"{entity['group']} classification"
-        )
 
     aliases = data["aliases"]
     for alias, canonical in aliases.items():
         assert alias != canonical
         assert canonical in data["entities"] or canonical in location_codes
 
+    # mapKind and the location kind agree both ways: an entity has a mapKind
+    # exactly when its (aliased) code has a location, and the kinds match.
     locations_by_code = {location["code"]: location for location in locations}
     for code, entity in data["entities"].items():
-        if entity["group"] not in {"pko", "spm"}:
-            continue
-        canonical = aliases.get(code, code)
-        assert canonical in locations_by_code, (
-            f"{code}: {entity['group']} classification has no map location"
+        location = locations_by_code.get(aliases.get(code, code))
+        kind = entity.get("mapKind")
+        assert (location is None) == (kind is None), (
+            f"{code}: mapKind {kind} but map location {location and location['kind']}"
         )
-        assert locations_by_code[canonical]["kind"] == entity["group"], (
-            f"{code}: map location kind conflicts with {entity['group']} classification"
-        )
+        if location is not None:
+            assert location["kind"] == kind, (
+                f"{code}: map location kind {location['kind']} conflicts with mapKind {kind}"
+            )
+
+    # Every peacekeeping or political-mission entity of the site's financial
+    # classification has a map location of its kind (or support), or a listed
+    # reason for having none.
+    excluded = {item["code"] for item in data["excluded_from_map"]}
+    groups = json.loads(OVERVIEW_CLASSIFICATION.read_text())["entities"]
+    for code, entity in groups.items():
+        location = locations_by_code.get(aliases.get(code, code))
+        if location is not None:
+            assert location["kind"] in {entity["group"], "support"}, (
+                f"{code}: map location kind {location['kind']} conflicts with overview group {entity['group']}"
+            )
+        elif entity["group"] in {"pko", "spm"}:
+            assert code in excluded, f"{code}: {entity['group']} entity has no map location"
 
     if EXPENSES_SRC.exists():
         expenses = load_secretariat_expenses()

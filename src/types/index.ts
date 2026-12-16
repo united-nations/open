@@ -509,7 +509,8 @@ export interface SecretariatOverviewData {
 export interface SecretariatMissionLocation {
   code: string;
   name: string;
-  kind: "pko" | "spm" | "support";
+  /** Map kind; the financial group is in the overview classification. */
+  kind: "pko" | "spm" | "support" | "other";
   /** Budget presentation category, independent of the office mandate. */
   budgetCategory?: "field_mission" | "support_office" | "support_center";
   area: string;
@@ -528,8 +529,11 @@ export interface SecretariatMissionLocation {
 export interface SecretariatEntitiesData {
   schema_version: 1;
   classification_note: string;
-  groups: Record<SecretariatGroup, SecretariatGroupDefinition>;
-  entities: Record<string, { group: SecretariatGroup; basis: string }>;
+  /** mapKind: the kind of the entity's map location; absent without one. */
+  entities: Record<
+    string,
+    { mapKind?: SecretariatMissionLocation["kind"]; basis: string }
+  >;
   aliases: Record<string, string>;
   map_notes: {
     placement: string;
