@@ -5992,7 +5992,7 @@
       "values": {
         "regular_budget": 27087400
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 27087400
@@ -6029,8 +6029,8 @@
         "regular_budget": {
           "childAmount": 27087400,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -14524,7 +14524,7 @@
         "regular_budget": {
           "childAmount": 7320100,
           "difference": 100,
-          "outcome": "unreconciled_difference",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       }
@@ -14704,7 +14704,7 @@
         "regular_budget": {
           "childAmount": 5818100,
           "difference": -100,
-          "outcome": "unreconciled_difference",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       }
@@ -24540,7 +24540,7 @@
       "values": {
         "regular_budget": 133952700
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 133952700
@@ -24586,8 +24586,8 @@
         "regular_budget": {
           "childAmount": 133952700,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25701,7 +25701,7 @@
       "values": {
         "regular_budget": 4018600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 4018600
@@ -25738,8 +25738,8 @@
         "regular_budget": {
           "childAmount": 4018600,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25847,7 +25847,7 @@
       "values": {
         "regular_budget": 12814000
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 12814000
@@ -25884,8 +25884,8 @@
         "regular_budget": {
           "childAmount": 12814000,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -28115,7 +28115,7 @@
       "values": {
         "regular_budget": 7703300
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 7703300
@@ -28186,8 +28186,8 @@
         "regular_budget": {
           "childAmount": 7703300,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },

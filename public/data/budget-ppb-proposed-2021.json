@@ -5743,7 +5743,7 @@
       "values": {
         "regular_budget": 43247300
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 43247300
@@ -5780,8 +5780,8 @@
         "regular_budget": {
           "childAmount": 43247300,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -10259,7 +10259,7 @@
       "values": {
         "regular_budget": 22799800
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 22799800
@@ -10296,8 +10296,8 @@
         "regular_budget": {
           "childAmount": 22799800,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -12225,7 +12225,7 @@
       "values": {
         "regular_budget": 6571200
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 6571200
@@ -12288,8 +12288,8 @@
         "regular_budget": {
           "childAmount": 6571200,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -22355,7 +22355,7 @@
       "values": {
         "regular_budget": 40394200
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "proposed": {
           "regular_budget": 40394200
@@ -22435,8 +22435,8 @@
         "regular_budget": {
           "childAmount": 40394200,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },

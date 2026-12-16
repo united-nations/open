@@ -132,6 +132,10 @@ REVIEWED_SOURCE_DIFFERENCES = {
 }
 
 
+# Same tolerance as check_tree in 12-export_budget_json.py and the frontend.
+ROUNDING_TOLERANCE = 5000
+
+
 def _fmt(amount):
     return f'${amount:,}'
 
@@ -602,7 +606,16 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         # Signed as the producer signs it: parent minus children.
         difference = node['values'].get('regular_budget', 0) - total
         complete = len(published) == len(items) and difference == 0
-        outcome = 'exact' if complete else 'unreconciled_difference'
+        # The outcome is about the arithmetic of the printed parent and its
+        # priced rows; rows without a value are pruned after this step. The
+        # parent keeps its printed amount; printed thousands may not add up by
+        # up to $5,000 (the exporter's rounding tolerance).
+        if difference == 0:
+            outcome = 'exact'
+        elif abs(difference) <= ROUNDING_TOLERANCE:
+            outcome = 'rounding_difference'
+        else:
+            outcome = 'unreconciled_difference'
         if node['id'] in source_discrepancies:
             difference = node['amount'] - total
             if len(published) != len(items) or difference != source_discrepancies[node['id']]:

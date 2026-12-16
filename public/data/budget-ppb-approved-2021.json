@@ -6798,7 +6798,7 @@
       "values": {
         "regular_budget": 46684900
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 46684900
@@ -6844,8 +6844,8 @@
         "regular_budget": {
           "childAmount": 46684900,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -19187,7 +19187,7 @@
       "values": {
         "regular_budget": 38464100
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 38464100
@@ -19224,8 +19224,8 @@
         "regular_budget": {
           "childAmount": 38464100,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -22481,7 +22481,7 @@
       "values": {
         "regular_budget": 54559400
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 54559400
@@ -22731,8 +22731,8 @@
         "regular_budget": {
           "childAmount": 54559400,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25004,7 +25004,7 @@
       "values": {
         "regular_budget": 129336600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 129336600
@@ -25050,8 +25050,8 @@
         "regular_budget": {
           "childAmount": 129336600,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -26260,7 +26260,7 @@
       "values": {
         "regular_budget": 12684800
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 12684800
@@ -26297,8 +26297,8 @@
         "regular_budget": {
           "childAmount": 12684800,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },

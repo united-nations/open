@@ -1476,6 +1476,23 @@ def prune_unpriced_nodes(payload: dict) -> None:
         {"id": node["id"], "parentId": node["parentId"], "label": node["label"]}
         for node in pruned
     ]
+    # A parent whose only unpriced rows were removed is now complete when its
+    # remaining rows add up exactly.
+    lost_children = {node["parentId"] for node in pruned}
+    remaining: dict[str, list[dict]] = {}
+    for node in payload["nodes"]:
+        remaining.setdefault(node["parentId"], []).append(node)
+    for node in payload["nodes"]:
+        if node["id"] not in lost_children or node["id"] not in remaining:
+            continue
+        breakdown = (node.get("breakdowns") or {}).get("regular_budget")
+        if not breakdown:
+            continue
+        rows = remaining[node["id"]]
+        if all("regular_budget" in row["values"] for row in rows) and breakdown["difference"] == 0:
+            breakdown["completeness"] = "complete"
+            node["completeness"] = "complete"
+
     units = [node for node in payload["nodes"] if node["tier"] == "budget_unit"]
     payload["meta"]["metricCoverage"] = {
         "budgetUnits": len(units),

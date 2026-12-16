@@ -6276,7 +6276,7 @@
       "values": {
         "regular_budget": 27628500
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 27628500
@@ -6313,8 +6313,8 @@
         "regular_budget": {
           "childAmount": 27628500,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -7277,7 +7277,7 @@
       "values": {
         "regular_budget": 49542800
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 49542800
@@ -7416,8 +7416,8 @@
         "regular_budget": {
           "childAmount": 49542800,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -14350,7 +14350,7 @@
         "regular_budget": {
           "childAmount": 83763900,
           "difference": 100,
-          "outcome": "unreconciled_difference",
+          "outcome": "rounding_difference",
           "completeness": "incomplete"
         }
       }
@@ -16469,7 +16469,7 @@
       "values": {
         "regular_budget": 21990200
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 21990200
@@ -16566,8 +16566,8 @@
         "regular_budget": {
           "childAmount": 21990200,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -19541,7 +19541,7 @@
       "values": {
         "regular_budget": 39142800
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 39142800
@@ -19714,8 +19714,8 @@
         "regular_budget": {
           "childAmount": 39142800,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25452,7 +25452,7 @@
       "values": {
         "regular_budget": 71543000
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 71543000
@@ -25498,8 +25498,8 @@
         "regular_budget": {
           "childAmount": 71543000,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25697,7 +25697,7 @@
       "values": {
         "regular_budget": 13110600
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 13110600
@@ -25734,8 +25734,8 @@
         "regular_budget": {
           "childAmount": 13110600,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
@@ -25889,7 +25889,7 @@
       "values": {
         "regular_budget": 12206700
       },
-      "completeness": "incomplete",
+      "completeness": "complete",
       "metricValues": {
         "approved": {
           "regular_budget": 12206700
@@ -25926,8 +25926,8 @@
         "regular_budget": {
           "childAmount": 12206700,
           "difference": 0,
-          "outcome": "unreconciled_difference",
-          "completeness": "incomplete"
+          "outcome": "exact",
+          "completeness": "complete"
         }
       }
     },
