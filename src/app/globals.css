@@ -376,6 +376,7 @@ html:has([data-detail-drawer-layout="modal"]) {
    and takes its own full-width row below them when it does not. */
 [data-detail-drawer] header > div:has(> h2) > h2 {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* Print the page at full width; the side panel is screen-only. */

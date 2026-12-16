@@ -60,7 +60,8 @@ const isProcessingNote = (note: string) =>
 const MARKER_SENTENCE = /\s*The ocean marker is a display position only\.$/;
 const isMarkerNote = (note: string) =>
   note.startsWith("Illustrative regional marker") ||
-  note.startsWith("Marker shifted");
+  note.startsWith("Marker shifted") ||
+  note.startsWith("No verified display coordinate");
 
 /** Notes for a map or treemap tooltip. */
 export const tooltipNotes = (notes: readonly string[] | undefined) =>

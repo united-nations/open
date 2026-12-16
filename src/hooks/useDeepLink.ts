@@ -50,6 +50,7 @@ function pushedByPanel() {
 function writePanelHash(type: string, value: string | number) {
   endPanelLanding();
   const hash = panelHash(type, value);
+  trailHash = hash;
   setPanelTrail(
     nextPanelTrail(panelTrail, {
       current: window.location.hash,
@@ -86,6 +87,12 @@ export function replaceToSidebar(type: string, value: string | number) {
 // ---- Panel trail (see src/lib/panelTrail.ts) ---------------------------
 
 let panelTrail: readonly PanelTrailEntry[] = [];
+/**
+ * The panel hash that this module wrote last. The back button shows only
+ * while the URL still has it: a page change or a link with a hash that did
+ * not go through writePanelHash leaves the trail behind.
+ */
+let trailHash: string | null = null;
 const trailListeners = new Set<() => void>();
 
 function setPanelTrail(next: readonly PanelTrailEntry[]) {
@@ -122,9 +129,9 @@ export function usePanelTrailBack(): PanelTrailEntry | null {
     () => panelTrail,
     () => NO_TRAIL,
   );
-  return typeof window === "undefined"
-    ? null
-    : panelTrailBack(trail, window.location.pathname);
+  if (typeof window === "undefined") return null;
+  if (window.location.hash !== trailHash) return null;
+  return panelTrailBack(trail, window.location.pathname);
 }
 
 /**
@@ -136,6 +143,7 @@ export function backToPreviousPanel() {
   const entry = panelTrailBack(panelTrail, window.location.pathname);
   if (!entry) return;
   endPanelLanding();
+  trailHash = entry.hash;
   setPanelTrail(panelTrail.slice(0, -1));
   window.history.replaceState(
     pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,

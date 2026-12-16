@@ -2,7 +2,7 @@
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
@@ -25,6 +25,22 @@ import {
   type FunctionGeographyData,
 } from "@/lib/functionGeography";
 
+/** Tailwind `lg`: below it the section is hidden (see below). */
+const WIDE_QUERY = "(min-width: 1024px)";
+function subscribeWide(onChange: () => void) {
+  const query = window.matchMedia(WIDE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+/** True on screens where the chart is shown; false on the server. */
+function useWideScreen() {
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => false,
+  );
+}
+
 const percent = (share: number | null) =>
   share === null ? "Unavailable" : formatPercent(share * 100);
 
@@ -32,6 +48,8 @@ export function FunctionGeographyChart() {
   const years = useYearRanges().functionGeography;
   const year = useGlobalYear();
   const hasYearData = years.years.includes(year);
+  // The hidden section does not load its data.
+  const wide = useWideScreen();
   const [retry, setRetry] = useState(0);
   const load = useCallback(
     () => loadYearData<FunctionGeographyData>("function-geography", year),
@@ -44,7 +62,7 @@ export function FunctionGeographyChart() {
   } = useYearResource<FunctionGeographyData | null>(
     `${year}-${retry}`,
     null,
-    !hasYearData,
+    !hasYearData || !wide,
     load,
     null,
   );
