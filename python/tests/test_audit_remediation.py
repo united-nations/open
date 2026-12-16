@@ -76,7 +76,8 @@ class AuditRemediationTests(unittest.TestCase):
     def test_uninfo_scope_and_grain(self):
         index = read('uninfo-countries-index.json')
         unknown = {code for code, row in index.items() if row['year'] is None}
-        self.assertEqual(unknown, {'COD','BHR','COM','DJI','ETH','JOR','MMR','NAM','PRY','RWA','SLE','SYR','UKR'})
+        # Round 5: only countries with the explicit 2024 period are exported.
+        self.assertEqual(unknown, set())
         for code, entry in index.items():
             full = read(f'uninfo-countries/{code}.json')
             self.assertEqual(entry['project_count'], len({p['id'] for p in full['projects']}))
