@@ -62,7 +62,9 @@ including repeated organization–contributor rows, signed amounts, zeroes and
 blanks. Identified contributor rows are retained even when all three dollar
 fields are blank. It groups contributors using the source's category and identifier.
 When a name is absent, the export uses a name reported for the same identifier
-elsewhere in the same file, or labels the row with its source identifier. Display
+elsewhere in the same file, or labels the row with its source identifier. Four
+blank-name rows with identifiers that are not used elsewhere are grouped under
+a Member State through a reviewed list (see below). Display
 labels use the portal's existing entity and contributor mappings.
 
 Run `uv run python/25-export_ceb_assessments.py` followed by
@@ -239,13 +241,25 @@ been applied:
 - Tuvalu's 2025 peacekeeping row reports $5,546 assessed and $8,181,165 in
   current-year receipts (source cells G26062 and H26062). This is an unresolved
   source anomaly, not a verified correction opportunity.
-- WTO's unnamed identifier `SW` in 2024 and 2025 appears to represent Sweden,
-  stranded from its usual `SE` identifier. Its 2024 rate of 1.032% matches the
+- Four rows have a blank contributor name and an identifier that the file uses
+  for no other contributor: WTO `SW` in 2024 and 2025, OPCW `YU` in 2025 and
+  UPU `GBD` in 2025. The reviewed list
+  `data/ceb-assessments-identifier-mappings.json` groups them under Sweden
+  (`SE`), Serbia (`RS`) and the United Kingdom (`GB`), with the sheet row, rate,
+  amount and matching CEB revenue row of each. Amounts are not changed. WTO
+  `SW`: Sweden has `SE` WTO rows in 2020–2023 and none in 2024–2025, and the
+  2024 rate of 1.032% matches the
   [official WTO scale](https://www.wto.org/english/thewto_e/secre_e/budget_e/budget2024_member_contribution_e.pdf#page=2).
-  UPU's unnamed `GBD` in 2025 instead represents a distinct Overseas Territories
-  reporting unit: four contribution units compared with the UK's 50, as shown
-  in the [UPU budget, PDF page 62](https://www.upu.int/UPU/media/upu/Finances/dfiProgrammeEtBudget2026En.pdf#page=62).
-  It must not simply be merged into the UK. OPCW's unnamed `YU` remains unresolved.
+  OPCW `YU`: Serbia has `RS` OPCW rows in 2020–2024 and none in 2025; the CEB
+  revenue data give Serbia OPCW assessed contributions of exactly this amount.
+  UPU `GBD` is the assessment of the United Kingdom overseas territories, a
+  separate UPU contribution unit (four contribution units compared with the
+  UK's 50, [UPU budget, PDF page 62](https://www.upu.int/UPU/media/upu/Finances/dfiProgrammeEtBudget2026En.pdf#page=62)).
+  The file reports this unit as a second `GB` row in 2020–2023, and the CEB
+  revenue data give the United Kingdom a second UPU assessed-contributions row
+  of exactly this amount in 2025. The row stays a separate observation within
+  the United Kingdom. The export fails if the file or a listed or cited row
+  changes.
 - PAHO has no annual observations for 2024, and IRMCT has none for 2020, 2021
   or 2023. Entire missing organization-years cannot be represented as grey
   unknown payment amounts without an assessment denominator; aggregate trends

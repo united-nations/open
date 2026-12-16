@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from hashlib import sha256
 from io import BytesIO
+import csv
 import json
 import math
 from pathlib import Path
@@ -13,6 +14,9 @@ import requests
 from utils import clean_donor_name, normalize_entity, repair_mojibake
 
 OUT = Path("public/data")
+# Reviewed identities of blank-name rows (see the file's note).
+IDENTIFIER_MAPPINGS = Path("data/ceb-assessments-identifier-mappings.json")
+REVENUE = Path("data/ceb/raw/revenue_by_financing_instruments_and_government_contributors.csv")
 SOURCE = (
     "https://unsceb.org/assets/media/pages/Assessments-voted-assessments-received-"
     "for-current-year-and-prior-years-assessments-received-2020-2025.xlsx"
@@ -25,7 +29,34 @@ HEADER = (
 )
 
 
+def load_identifier_mappings(digest: str) -> dict[int, dict]:
+    """Reviewed mappings by sheet row; fails if the source or a cited row changed."""
+    reviewed = json.loads(IDENTIFIER_MAPPINGS.read_text(encoding="utf-8"))
+    if reviewed["workbookSha256"] != digest:
+        raise ValueError(
+            f"CEB assessments workbook changed (sha256 {digest}); "
+            f"review {IDENTIFIER_MAPPINGS} again"
+        )
+    with REVENUE.open(encoding="utf-8", newline="") as handle:
+        revenue = list(csv.reader(handle))
+    mappings = {}
+    for mapping in reviewed["rows"]:
+        cited = mapping["revenueRow"]
+        line = revenue[cited["line"] - 1] if cited["line"] <= len(revenue) else None
+        if line is None or (
+            line[0] != mapping["category"] or line[1] != cited["contributor"]
+            or line[2] != str(cited["year"]) or line[3] != cited["entity"]
+            or line[7] != cited["code"] or float(line[8]) != cited["amount"]
+        ):
+            raise ValueError(f"{IDENTIFIER_MAPPINGS}: cited revenue row changed: {cited}")
+        mappings[mapping["sheetRow"]] = mapping
+    return mappings
+
+
 def export(workbook_bytes: bytes) -> None:
+    mappings = load_identifier_mappings(sha256(workbook_bytes).hexdigest())
+    mapped_sources = {(m["category"], m["sourceIdentifier"]) for m in mappings.values()}
+    applied = []
     workbook = load_workbook(BytesIO(workbook_bytes), read_only=True, data_only=True)
     try:
         sheet = workbook["Data"].values
@@ -34,7 +65,7 @@ def export(workbook_bytes: bytes) -> None:
         observations = []
         names = defaultdict(dict)
         for row_number, row in enumerate(sheet, start=2):
-            entity, year, category, _, identifier, name, assessed, current, prior = row
+            entity, year, category, rate, identifier, name, assessed, current, prior = row
             amounts = (assessed, current, prior)
             if all(value is None for value in amounts) and not (
                 entity and (identifier or name)
@@ -47,6 +78,21 @@ def export(workbook_bytes: bytes) -> None:
             ) for value in amounts):
                 raise ValueError(f"Unexpected assessment amount at row {row_number}")
             key = (category, identifier or name)
+            mapping = mappings.get(row_number)
+            if mapping:
+                if (entity, year, category, rate, identifier, name or None, assessed) != (
+                    mapping["entity"], mapping["year"], mapping["category"],
+                    mapping["percentageAssessment"], mapping["sourceIdentifier"],
+                    None, mapping["assessed"],
+                ):
+                    raise ValueError(f"{IDENTIFIER_MAPPINGS}: sheet row {row_number} changed: {row}")
+                key = (category, mapping["identifier"])
+                applied.append(row_number)
+            elif key in mapped_sources:
+                raise ValueError(
+                    f"Sheet row {row_number}: identifier {identifier} is not reviewed "
+                    f"in {IDENTIFIER_MAPPINGS}: {row}"
+                )
             if name:
                 # Older workbook rows carry mis-decoded names ("TÃ¼rkiye").
                 names[key][year] = clean_donor_name(repair_mojibake(name))
@@ -56,6 +102,8 @@ def export(workbook_bytes: bytes) -> None:
 
     if not observations:
         raise ValueError("No assessment observations found")
+    if sorted(applied) != sorted(mappings):
+        raise ValueError(f"{IDENTIFIER_MAPPINGS}: rows not found: {sorted(set(mappings) - set(applied))}")
 
     years = defaultdict(lambda: defaultdict(list))
     source_codes = defaultdict(lambda: defaultdict(dict))
