@@ -516,9 +516,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                         </FinancialPanelHeading>
                         <div className="mt-2">
                           <p className="mb-2 text-xs text-gray-500">
-                            {uninfoData.framework_year
-                              ? `Framework financials: ${uninfoData.framework_year}.`
-                              : "Framework financials have no verified reporting period in this source snapshot."}
+                            {`Framework financials: ${uninfoData.framework_year}.`}
                           </p>
                           <ResultsFramework framework={uninfoData.framework} />
                         </div>
@@ -541,9 +539,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                         </FinancialPanelHeading>
                         <div className="mt-2">
                           <p className="mb-2 text-xs text-gray-500">
-                            {uninfoData.projects_year
-                              ? `Project financials: ${uninfoData.projects_year}.`
-                              : "Project financials have no verified reporting period in this source snapshot."}{" "}
+                            {`Project financials: ${uninfoData.projects_year}.`}{" "}
                             Rows describe agency participation in projects.
                           </p>
                           <UninfoProjectTable

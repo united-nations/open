@@ -265,9 +265,7 @@ export default function SDGModal({
                   <p className="mb-4 text-xs text-gray-500">
                     Cooperation Framework programme data only, not
                     representative of total expenditure.
-                    {uninfoData.year === null
-                      ? " The global source snapshot has no verified query period; country comparisons below include only verified 2024 country observations."
-                      : ` Global totals were queried for ${uninfoData.year}.`}
+                    {` Global totals were queried for ${uninfoData.year}.`}{" "}
                     Shared-workspace totals are excluded from country
                     comparisons.
                   </p>
@@ -275,9 +273,7 @@ export default function SDGModal({
                   {/* Overall */}
                   <div>
                     <FinancialPanelHeading subheading>
-                      {uninfoData.year === null
-                        ? "Reported totals — period unverified"
-                        : "Overall"}
+                      Overall
                     </FinancialPanelHeading>
                     <div className="mt-2">
                       <UninfoFundingBar

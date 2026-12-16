@@ -16,6 +16,7 @@ import {
 } from "@/lib/featureFlags";
 import cebMethodology from "../../../data/ceb-methodology.json";
 import cebSource from "../../../public/data/ceb-source.json";
+import { UNINFO_RETRIEVED } from "@/lib/uninfoSource";
 function longDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -70,7 +71,8 @@ export default function AboutPage() {
             <p id="uninfo-methodology" className="scroll-mt-20">
               UN country teams report resources and activities under their
               Cooperation Frameworks in <PageSourceLink source="uninfo" />. It
-              covers programme countries.
+              covers programme countries. The data was retrieved on{" "}
+              {UNINFO_RETRIEVED.label}.
             </p>
           )}
           {SHOW_POOLED_FUNDS && (
