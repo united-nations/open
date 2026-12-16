@@ -43,6 +43,8 @@ TAIWAN_NAME_ALIASES = dict.fromkeys((
 DONOR_MAPPING = {
     "Noway": "Norway",
     "Kosovo**": "Kosovo",
+    # UN terminology (data/un-country-names.json, XKX); trust-fund schedule 2023, p. 264.
+    "Republic of Kosovo": "Kosovo",
     **TAIWAN_NAME_ALIASES,
     "GAVI The Vaccine Alliance": "GAVI, The Vaccine Alliance",
     "GAVI, The Vaccine Alliance": "GAVI, The Vaccine Alliance",
@@ -109,6 +111,7 @@ MEMBER_STATE_NAME_ALIASES = {
     "Islamic Republic of Iran": "Iran (Islamic Republic of)",
     "Iran": "Iran (Islamic Republic of)",
     "Lao PDR": "Lao People's Democratic Republic",
+    "Laos": "Lao People's Democratic Republic",
     "Micronesia": "Micronesia (Federated States of)",
     "Micronesia, Federated States of": "Micronesia (Federated States of)",
     "Moldova (Republic of)": "Republic of Moldova",
@@ -120,6 +123,7 @@ MEMBER_STATE_NAME_ALIASES = {
     "Netherlands (Kingdom of the)": "Netherlands",
     "Republic of Congo": "Congo",
     "Republic of the Sudan": "Sudan",
+    "Republic of Yemen": "Yemen",
     "Sudan (the)": "Sudan",
     "Syria": "Syrian Arab Republic",
     "Tanzania (United Republic of)": "United Republic of Tanzania",

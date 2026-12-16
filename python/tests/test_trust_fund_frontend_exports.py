@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unicodedata
@@ -28,6 +29,7 @@ from trust_fund_frontend_exports import (  # noqa: E402
     DAMAGED_TITLE,
     REVIEWED_FUND_TITLES,
     printed_fund_title,
+    read_stage2_csv,
 )
 
 
@@ -456,6 +458,41 @@ class TrustFundFrontendExportTests(unittest.TestCase):
                     renamed += node["label"] != printed[(2025, code)] if (2025, code) in printed else 0
         self.assertGreater(renamed, 0)
 
+
+    def test_schedule_numbers_keep_trailing_zeros(self) -> None:
+        stage = Path(__file__).resolve().parents[2] / "data/trust-fund-schedules/stage2"
+        facts = read_stage2_csv(stage / "statement-facts.csv")
+        hya = facts.loc[facts["calendar_year"].eq(2024) & facts["fund_code"].eq("HYA"), "schedule_number"]
+        self.assertEqual(set(hya), {"4.10"})
+        flows = read_stage2_csv(stage / "counterparty-flows.csv")
+        self.assertTrue(flows["schedule_number"].map(lambda value: isinstance(value, str)).all())
+        row = facts.loc[facts["calendar_year"].eq(2024) & facts["fund_code"].eq("HYA")].head(1)
+        source = {"symbol": "2024 schedules", "source_pdf_url": "https://example.org/schedule.pdf"}
+        reference, = row_references(row, source, 2024)
+        self.assertTrue(reference["tableTitle"].startswith("Schedule 4.10 "))
+
+    def test_published_trust_fund_citations_match_fund_schedule_numbers(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        fund_years = read_stage2_csv(root / "data/trust-fund-schedules/stage2/fund-years.csv")
+        expected = {(int(r.calendar_year), r.fund_code): r.base_schedule_number
+                    for r in fund_years.itertuples()}
+        checked = 0
+        for path in sorted((root / "public/data").glob("budget-trust-funds-*.json")):
+            year = int(path.stem.rsplit("-", 1)[1])
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for node in data["nodes"]:
+                code = node["id"].rsplit(":fund:", 1)[-1] if ":fund:" in node["id"] else None
+                base = expected.get((year, code))
+                if base is None:
+                    continue
+                for source in node.get("supportingSources", []):
+                    match = re.match(r"Schedule (\S+) ", source.get("tableTitle", ""))
+                    if match:
+                        number = match.group(1)
+                        self.assertTrue(number == base or number.startswith(base + "."),
+                                        f"{year} {code}: {number} vs {base}")
+                        checked += 1
+        self.assertGreater(checked, 1000)
 
 if __name__ == "__main__":
     unittest.main()

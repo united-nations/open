@@ -9,7 +9,7 @@
     "adjustment_total_usd": 15926738,
     "unallocated_residual_usd": -3,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 1417675,
+    "unresolved_entity_amount_usd": 0,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
       "url": "https://digitallibrary.un.org/record/4087012"
@@ -1011,7 +1011,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -1062,7 +1062,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -1266,7 +1266,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -2426,7 +2426,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -2783,7 +2783,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -3789,7 +3789,7 @@
           "fund_code": "SAU",
           "fund_name": "Trust Fund in Support of the African Union Mission to Somalia (AMISOM)",
           "entity_code": "AMISOM",
-          "entity_name": "AMISOM",
+          "entity_name": "African Union Mission in Somalia (UN support)",
           "entity_id": "trust-fund-entity:AMISOM",
           "mapping_status": "mapped",
           "flows": [
@@ -3993,7 +3993,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -4503,7 +4503,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -4707,7 +4707,7 @@
           "fund_code": "JTA",
           "fund_name": "Trust Fund for the Millennium Assembly and the Millennium Summit of the United Nations",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -6149,7 +6149,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -6302,7 +6302,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -6506,7 +6506,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -8040,7 +8040,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -8295,7 +8295,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -9009,7 +9009,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in support of executing the mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -9111,7 +9111,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -9631,7 +9631,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -10039,7 +10039,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -10294,7 +10294,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in support of executing the mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -10396,7 +10396,7 @@
           "fund_code": "JTA",
           "fund_name": "Trust Fund for the Millennium Assembly and the Millennium Summit of the United Nations",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -10816,7 +10816,7 @@
           "fund_id": "trust-fund-entity:OTHER:fund:mptf:spotlight-initiative-2-0-fund",
           "fund_name": "Spotlight Initiative 2.0 Fund",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "amount_usd": 13055201,
@@ -11732,7 +11732,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -12752,7 +12752,7 @@
           "fund_code": "JTA",
           "fund_name": "Trust Fund for the Millennium Assembly and the Millennium Summit of the United Nations",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -13476,7 +13476,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -14088,7 +14088,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -14893,7 +14893,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -15148,7 +15148,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -16703,7 +16703,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -16856,7 +16856,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -16958,7 +16958,7 @@
           "fund_code": "SAU",
           "fund_name": "Trust Fund in Support of the African Union Mission to Somalia (AMISOM)",
           "entity_code": "AMISOM",
-          "entity_name": "AMISOM",
+          "entity_name": "African Union Mission in Somalia (UN support)",
           "entity_id": "trust-fund-entity:AMISOM",
           "mapping_status": "mapped",
           "flows": [
@@ -17672,7 +17672,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -18542,7 +18542,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -19702,7 +19702,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -20008,7 +20008,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in support of executing the mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -20852,7 +20852,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -21158,7 +21158,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -21311,7 +21311,7 @@
           "fund_code": "SCS",
           "fund_name": "Trust Fund in support of the activities of the Office of the UN Special Coordinator for the Development in the Sahel",
           "entity_code": "OSCS",
-          "entity_name": "OSCS",
+          "entity_name": "Office of the United Nations Special Coordinator for Development in the Sahel",
           "entity_id": "trust-fund-entity:OSCS",
           "mapping_status": "mapped",
           "flows": [
@@ -21362,7 +21362,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -21770,7 +21770,7 @@
           "fund_code": "HYA",
           "fund_name": "Trust Fund for Human Security",
           "entity_code": "HSU",
-          "entity_name": "HSU",
+          "entity_name": "Human Security Unit",
           "entity_id": "trust-fund-entity:HSU",
           "mapping_status": "mapped",
           "flows": [
@@ -22076,7 +22076,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -23406,7 +23406,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -23967,7 +23967,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -24755,7 +24755,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -25469,7 +25469,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -25571,7 +25571,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -25622,7 +25622,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in support of executing the mandate of the Special Envoy of Secretary-General on Myanmar (SESG-Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -27198,7 +27198,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -27440,7 +27440,7 @@
           "fund_code": "RMB",
           "fund_name": "Trust Fund to Support the Activities of the International Residual Mechanism for Criminal Tribunals",
           "entity_code": "MICT",
-          "entity_name": "MICT",
+          "entity_name": "International Residual Mechanism for Criminal Tribunals",
           "entity_id": "trust-fund-entity:MICT",
           "mapping_status": "mapped",
           "flows": [
@@ -27835,7 +27835,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund to Support the Iraq Investigative Team pursuant to UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -28447,7 +28447,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -28549,7 +28549,7 @@
           "fund_code": "SCC",
           "fund_name": "Trust Fund to support the Syrian Constitutional Committee",
           "entity_code": "OJSRS",
-          "entity_name": "OJSRS",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for Syria",
           "entity_id": "trust-fund-entity:OJSRS",
           "mapping_status": "mapped",
           "flows": [
@@ -29181,7 +29181,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -29844,7 +29844,7 @@
           "fund_code": "SCS",
           "fund_name": "Trust Fund in support of the activities of the Office of the UN Special Coordinator for the Development in the Sahel",
           "entity_code": "OSCS",
-          "entity_name": "OSCS",
+          "entity_name": "Office of the United Nations Special Coordinator for Development in the Sahel",
           "entity_id": "trust-fund-entity:OSCS",
           "mapping_status": "mapped",
           "flows": [
@@ -30137,7 +30137,7 @@
           "fund_code": "AMS",
           "fund_name": "Trust Fund for the United Nations Integrated Transition Assistance Mission in Sudan",
           "entity_code": "UNITAMS",
-          "entity_name": "UNITAMS",
+          "entity_name": "United Nations Integrated Transition Assistance Mission in the Sudan",
           "entity_id": "trust-fund-entity:UNITAMS",
           "mapping_status": "mapped",
           "flows": [
@@ -30885,7 +30885,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -30987,7 +30987,7 @@
           "fund_code": "HYA",
           "fund_name": "Trust Fund for Human Security",
           "entity_code": "HSU",
-          "entity_name": "HSU",
+          "entity_name": "Human Security Unit",
           "entity_id": "trust-fund-entity:HSU",
           "mapping_status": "mapped",
           "flows": [
@@ -31038,7 +31038,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -31395,7 +31395,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -32767,7 +32767,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -32920,7 +32920,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -33379,7 +33379,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -35165,7 +35165,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -35573,7 +35573,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -36480,7 +36480,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -36684,7 +36684,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -38149,7 +38149,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -38200,7 +38200,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -39056,7 +39056,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -39107,7 +39107,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -40268,7 +40268,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -40625,7 +40625,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -41474,7 +41474,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -43932,7 +43932,7 @@
           "fund_code": "JTA",
           "fund_name": "Trust Fund for the Millennium Assembly and the Millennium Summit of the United Nations",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -43983,7 +43983,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -44178,6 +44178,301 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": -50000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "United Nations General Fund (UNA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_contributions",
+          "group": "inter_organizational",
+          "label": "Inter-organizational arrangements",
+          "amount_usd": 13442461,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Secretariat",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 405,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 13442461,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 2802681,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DRA — Internal transfers",
+              "rowLabel": "From/(To) United Nations General Fund (UNA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Internal transfers",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 845300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "KRT — Internal transfers",
+              "rowLabel": "From/(To) United Nations General Fund (UNA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.21.1 — Internal transfers",
+              "pdfPage": 232,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1839300,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) United Nations General Fund (UNA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 411,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 118081,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 16245142,
+      "positive_amount_usd": 16245142,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "From/(To) United Nations General Fund (UNA)",
+        "United Nations Secretariat"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": 13442461,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DSA — Inter-agency contributions and transfers",
+                  "rowLabel": "United Nations Secretariat",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 405,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 13442461,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 13442461,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Inter-agency contributions and transfers",
+              "rowLabel": "United Nations Secretariat",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
+              "pdfPage": 405,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 13442461,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "KRT",
+          "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
+          "entity_code": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
+          "entity_id": "trust-fund-entity:UNAKRT",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 1839300,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "KRT — Internal transfers",
+                  "rowLabel": "From/(To) United Nations General Fund (UNA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.21.1 — Internal transfers",
+                  "pdfPage": 232,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1839300,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1839300,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "KRT — Internal transfers",
+              "rowLabel": "From/(To) United Nations General Fund (UNA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.21.1 — Internal transfers",
+              "pdfPage": 232,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1839300,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DRA",
+          "fund_name": "United Nations Institute for Disarmament Research",
+          "entity_code": "UNIDIR",
+          "entity_name": "United Nations Institute for Disarmament Research",
+          "entity_id": "trust-fund-entity:UNIDIR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 845300,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DRA — Internal transfers",
+                  "rowLabel": "From/(To) United Nations General Fund (UNA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 1.14.1 — Internal transfers",
+                  "pdfPage": 50,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 845300,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 845300,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DRA — Internal transfers",
+              "rowLabel": "From/(To) United Nations General Fund (UNA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 1.14.1 — Internal transfers",
+              "pdfPage": 50,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 845300,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "LMR",
+          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 118081,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "LMR — Internal transfers",
+                  "rowLabel": "From/(To) United Nations General Fund (UNA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
+                  "pdfPage": 411,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 118081,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 118081,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "LMR — Internal transfers",
+              "rowLabel": "From/(To) United Nations General Fund (UNA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.25.1 — Internal transfers",
+              "pdfPage": 411,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 118081,
                 "currency": "USD"
               }
             }
@@ -44644,7 +44939,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -44992,94 +45287,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 0,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "United Nations Secretariat",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": 13442461,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Secretariat",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 405,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 13442461,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 13442461,
-      "positive_amount_usd": 13442461,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "United Nations Secretariat"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": 13442461,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DSA — Inter-agency contributions and transfers",
-                  "rowLabel": "United Nations Secretariat",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 405,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 13442461,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 13442461,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Inter-agency contributions and transfers",
-              "rowLabel": "United Nations Secretariat",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Inter-agency contributions and transfers",
-              "pdfPage": 405,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 13442461,
                 "currency": "USD"
               }
             }
@@ -45528,7 +45735,7 @@
           "fund_code": "GLA",
           "fund_name": "Trust Fund in support of the Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_code": "OSESG-GL",
-          "entity_name": "OSESG-GL",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_id": "trust-fund-entity:OSESG-GL",
           "mapping_status": "mapped",
           "flows": [
@@ -48320,7 +48527,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -49034,7 +49241,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -49187,7 +49394,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -50429,7 +50636,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -50786,7 +50993,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -52504,7 +52711,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -53222,7 +53429,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -55998,10 +56205,10 @@
         {
           "fund_code": "MWF",
           "fund_name": "Trust Fund for the Memorial Wall for Fallen UN Peacekeepers",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "DPO",
+          "entity_name": "Department of Peace Operations",
+          "entity_id": "trust-fund-entity:DPO",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -56407,7 +56614,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -58852,7 +59059,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -60288,7 +60495,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -62275,7 +62482,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -63365,7 +63572,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -64621,7 +64828,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -64723,7 +64930,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -65996,226 +66203,6 @@
       ]
     },
     {
-      "name": "United Nations General Fund (UNA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 2802681,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DRA — Internal transfers",
-              "rowLabel": "From/(To) United Nations General Fund (UNA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Internal transfers",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 845300,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "KRT — Internal transfers",
-              "rowLabel": "From/(To) United Nations General Fund (UNA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.21.1 — Internal transfers",
-              "pdfPage": 232,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1839300,
-                "currency": "USD"
-              }
-            },
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) United Nations General Fund (UNA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 411,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 118081,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 2802681,
-      "positive_amount_usd": 2802681,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) United Nations General Fund (UNA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "KRT",
-          "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
-          "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
-          "entity_id": "trust-fund-entity:UNAKRT",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 1839300,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "KRT — Internal transfers",
-                  "rowLabel": "From/(To) United Nations General Fund (UNA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.21.1 — Internal transfers",
-                  "pdfPage": 232,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1839300,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1839300,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "KRT — Internal transfers",
-              "rowLabel": "From/(To) United Nations General Fund (UNA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.21.1 — Internal transfers",
-              "pdfPage": 232,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1839300,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "DRA",
-          "fund_name": "United Nations Institute for Disarmament Research",
-          "entity_code": "UNIDIR",
-          "entity_name": "United Nations Institute for Disarmament Research",
-          "entity_id": "trust-fund-entity:UNIDIR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 845300,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DRA — Internal transfers",
-                  "rowLabel": "From/(To) United Nations General Fund (UNA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 1.14.1 — Internal transfers",
-                  "pdfPage": 50,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 845300,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 845300,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DRA — Internal transfers",
-              "rowLabel": "From/(To) United Nations General Fund (UNA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 1.14.1 — Internal transfers",
-              "pdfPage": 50,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 845300,
-                "currency": "USD"
-              }
-            }
-          ]
-        },
-        {
-          "fund_code": "LMR",
-          "fund_name": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 118081,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "LMR — Internal transfers",
-                  "rowLabel": "From/(To) United Nations General Fund (UNA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.25.1 — Internal transfers",
-                  "pdfPage": 411,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 118081,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 118081,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "LMR — Internal transfers",
-              "rowLabel": "From/(To) United Nations General Fund (UNA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.25.1 — Internal transfers",
-              "pdfPage": 411,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 118081,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Trust Fund for the Strengthening of the Office of the Emergency Relief Coordinator (DDN)",
       "flows": [
         {
@@ -66299,7 +66286,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -68581,7 +68568,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -69334,7 +69321,7 @@
       ]
     },
     {
-      "name": "China/Hong Kong/Macao",
+      "name": "China (Mainland, Hong Kong, and Macao)",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -69428,7 +69415,7 @@
           "type": "voluntary_contribution",
           "group": "governments",
           "label": "Government contributions",
-          "amount_usd": 315508,
+          "amount_usd": 321621,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
@@ -69442,6 +69429,21 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 315508,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Catalunya",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 404,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6113,
                 "currency": "USD"
               }
             }
@@ -69487,11 +69489,12 @@
         }
       ],
       "counterparty_group": "Mixed",
-      "amount_usd": 1842537,
-      "positive_amount_usd": 1842537,
+      "amount_usd": 1848650,
+      "positive_amount_usd": 1848650,
       "negative_amount_usd": 0,
       "reported_names": [
-        "Catalonia"
+        "Catalonia",
+        "Catalunya"
       ],
       "destinations": [
         {
@@ -69642,6 +69645,57 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 315508,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "DSA",
+          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+          "entity_code": "DCO",
+          "entity_name": "Development Coordination Office",
+          "entity_id": "trust-fund-entity:DCO",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 6113,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DSA — Voluntary contributions",
+                  "rowLabel": "Catalunya",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+                  "pdfPage": 404,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 6113,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 6113,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DSA — Voluntary contributions",
+              "rowLabel": "Catalunya",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
+              "pdfPage": 404,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6113,
                 "currency": "USD"
               }
             }
@@ -70027,7 +70081,7 @@
           "fund_code": "HYA",
           "fund_name": "Trust Fund for Human Security",
           "entity_code": "HSU",
-          "entity_name": "HSU",
+          "entity_name": "Human Security Unit",
           "entity_id": "trust-fund-entity:HSU",
           "mapping_status": "mapped",
           "flows": [
@@ -72192,7 +72246,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -72396,7 +72450,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -73185,7 +73239,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -74481,7 +74535,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -74532,7 +74586,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -75910,7 +75964,7 @@
           "fund_code": "SAU",
           "fund_name": "Trust Fund in Support of the African Union Mission to Somalia (AMISOM)",
           "entity_code": "AMISOM",
-          "entity_name": "AMISOM",
+          "entity_name": "African Union Mission in Somalia (UN support)",
           "entity_id": "trust-fund-entity:AMISOM",
           "mapping_status": "mapped",
           "flows": [
@@ -77341,10 +77395,10 @@
         {
           "fund_code": "YEA",
           "fund_name": "Trust Fund in Support of Office of the Special Envoy of the Secretary General to Yemen (OSESGY)",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "OSESG-Yemen",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for Yemen",
+          "entity_id": "trust-fund-entity:OSESG-Yemen",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -77505,7 +77559,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -78554,7 +78608,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -79922,7 +79976,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -80126,7 +80180,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -80279,7 +80333,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -81667,7 +81721,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -86928,7 +86982,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -87081,7 +87135,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -89759,7 +89813,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -91555,6 +91609,161 @@
       ]
     },
     {
+      "name": "Rockefeller Philanthropy Advisors Inc.",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 350000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "RIA — Voluntary contributions",
+              "rowLabel": "Rockefeller Philanthropy Avisros Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Voluntary contributions",
+              "pdfPage": 261,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 200000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 150000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 350000,
+      "positive_amount_usd": 350000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Rockefeller Philanthropy Avisros Inc",
+        "Rockfeller Philanthropy Avisros Inc"
+      ],
+      "destinations": [
+        {
+          "fund_code": "RIA",
+          "fund_name": "United Nations Research Institute for Social Development",
+          "entity_code": "UNRISD",
+          "entity_name": "United Nations Research Institute for Social Development",
+          "entity_id": "trust-fund-entity:UNRISD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 200000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "RIA — Voluntary contributions",
+                  "rowLabel": "Rockefeller Philanthropy Avisros Inc",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.32.1 — Voluntary contributions",
+                  "pdfPage": 261,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 200000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 200000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "RIA — Voluntary contributions",
+              "rowLabel": "Rockefeller Philanthropy Avisros Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.32.1 — Voluntary contributions",
+              "pdfPage": 261,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 200000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 150000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Rockfeller Philanthropy Avisros Inc",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 268,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 150000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 150000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 150000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Antigua and Barbuda",
       "flows": [
         {
@@ -93150,7 +93359,7 @@
           "fund_code": "JTA",
           "fund_name": "Trust Fund for the Millennium Assembly and the Millennium Summit of the United Nations",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -93857,7 +94066,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -95357,94 +95566,6 @@
       ]
     },
     {
-      "name": "Rockefeller Philanthropy Avisros Inc",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 200000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "RIA — Voluntary contributions",
-              "rowLabel": "Rockefeller Philanthropy Avisros Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Voluntary contributions",
-              "pdfPage": 261,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 200000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 200000,
-      "positive_amount_usd": 200000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Rockefeller Philanthropy Avisros Inc"
-      ],
-      "destinations": [
-        {
-          "fund_code": "RIA",
-          "fund_name": "United Nations Research Institute for Social Development",
-          "entity_code": "UNRISD",
-          "entity_name": "United Nations Research Institute for Social Development",
-          "entity_id": "trust-fund-entity:UNRISD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 200000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "RIA — Voluntary contributions",
-                  "rowLabel": "Rockefeller Philanthropy Avisros Inc",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.32.1 — Voluntary contributions",
-                  "pdfPage": 261,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 200000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 200000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "RIA — Voluntary contributions",
-              "rowLabel": "Rockefeller Philanthropy Avisros Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.32.1 — Voluntary contributions",
-              "pdfPage": 261,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 200000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Ecuador",
       "flows": [
         {
@@ -96457,94 +96578,6 @@
       ]
     },
     {
-      "name": "Rockfeller Philanthropy Avisros Inc",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 150000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 150000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 150000,
-      "positive_amount_usd": 150000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Rockfeller Philanthropy Avisros Inc"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 150000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Rockfeller Philanthropy Avisros Inc",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 268,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 150000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 150000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 150000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Internet Corporation for Assigned Names and Numbers - ICANN",
       "flows": [
         {
@@ -96845,6 +96878,161 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 7135,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trust Fund for Human Security (HYA)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 140130,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DXA — Internal transfers",
+              "rowLabel": "From/(To) Trust FundTrust Fund for Human Security (HYA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.8.1 — Internal transfers",
+              "pdfPage": 317,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "HCA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Human Security (HYA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9 — Internal transfers",
+              "pdfPage": 321,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 40130,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 140130,
+      "positive_amount_usd": 140130,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "From/(To) Trust Fund for Human Security (HYA)",
+        "From/(To) Trust FundTrust Fund for Human Security (HYA)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "DXA",
+          "fund_name": "Trust Fund for Disaster Reduction",
+          "entity_code": "UNDRR",
+          "entity_name": "United Nations Office for Disaster Risk Reduction",
+          "entity_id": "trust-fund-entity:UNDRR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 100000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "DXA — Internal transfers",
+                  "rowLabel": "From/(To) Trust FundTrust Fund for Human Security (HYA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.8.1 — Internal transfers",
+                  "pdfPage": 317,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 100000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 100000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "DXA — Internal transfers",
+              "rowLabel": "From/(To) Trust FundTrust Fund for Human Security (HYA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.8.1 — Internal transfers",
+              "pdfPage": 317,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 40130,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "HCA — Internal transfers",
+                  "rowLabel": "From/(To) Trust Fund for Human Security (HYA)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9 — Internal transfers",
+                  "pdfPage": 321,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 40130,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 40130,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "HCA — Internal transfers",
+              "rowLabel": "From/(To) Trust Fund for Human Security (HYA)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9 — Internal transfers",
+              "pdfPage": 321,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 40130,
                 "currency": "USD"
               }
             }
@@ -99669,94 +99857,6 @@
       ]
     },
     {
-      "name": "Trust FundTrust Fund for Human Security (HYA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 100000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DXA — Internal transfers",
-              "rowLabel": "From/(To) Trust FundTrust Fund for Human Security (HYA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.8.1 — Internal transfers",
-              "pdfPage": 317,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 100000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 100000,
-      "positive_amount_usd": 100000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust FundTrust Fund for Human Security (HYA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DXA",
-          "fund_name": "Trust Fund for Disaster Reduction",
-          "entity_code": "UNDRR",
-          "entity_name": "United Nations Office for Disaster Risk Reduction",
-          "entity_id": "trust-fund-entity:UNDRR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 100000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DXA — Internal transfers",
-                  "rowLabel": "From/(To) Trust FundTrust Fund for Human Security (HYA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.8.1 — Internal transfers",
-                  "pdfPage": 317,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 100000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 100000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DXA — Internal transfers",
-              "rowLabel": "From/(To) Trust FundTrust Fund for Human Security (HYA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.8.1 — Internal transfers",
-              "pdfPage": 317,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 100000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Wellspring Philanthropic Fund - WPF",
       "flows": [
         {
@@ -100847,7 +100947,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -106963,94 +107063,6 @@
       ]
     },
     {
-      "name": "Trust Fund for Human Security (HYA)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 40130,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "HCA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Human Security (HYA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9 — Internal transfers",
-              "pdfPage": 321,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 40130,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 40130,
-      "positive_amount_usd": 40130,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Trust Fund for Human Security (HYA)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 40130,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "HCA — Internal transfers",
-                  "rowLabel": "From/(To) Trust Fund for Human Security (HYA)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9 — Internal transfers",
-                  "pdfPage": 321,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 40130,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 40130,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "HCA — Internal transfers",
-              "rowLabel": "From/(To) Trust Fund for Human Security (HYA)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9 — Internal transfers",
-              "pdfPage": 321,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 40130,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Cambodia",
       "flows": [
         {
@@ -108314,7 +108326,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -109867,6 +109879,161 @@
       ]
     },
     {
+      "name": "Maldives",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 27000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Maldives",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 188,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Madlives",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 25000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 27000,
+      "positive_amount_usd": 27000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Madlives",
+        "Maldives"
+      ],
+      "destinations": [
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 25000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Madlives",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 268,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 25000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 25000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Madlives",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 268,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 25000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "BKT",
+          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
+          "entity_code": "ESCAP",
+          "entity_name": "Economic and Social Commission for Asia and the Pacific",
+          "entity_id": "trust-fund-entity:ESCAP",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 2000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                  "label": "BKT — Voluntary contributions",
+                  "rowLabel": "Maldives",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+                  "pdfPage": 188,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 2000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 2000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+              "label": "BKT — Voluntary contributions",
+              "rowLabel": "Maldives",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
+              "pdfPage": 188,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 2000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Haiti",
       "flows": [
         {
@@ -110119,94 +110286,6 @@
               "columnHeader": "Total",
               "tableTitle": "Schedule 4.8.1 — Voluntary contributions",
               "pdfPage": 316,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Madlives",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 25000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Madlives",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 25000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 25000,
-      "positive_amount_usd": 25000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Madlives"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 25000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Madlives",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 268,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 25000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 25000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Madlives",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 268,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
@@ -112221,7 +112300,7 @@
       ]
     },
     {
-      "name": "Laos",
+      "name": "Lao People's Democratic Republic",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -115081,94 +115160,6 @@
       ]
     },
     {
-      "name": "Catalunya",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 6113,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Catalunya",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 404,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6113,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 6113,
-      "positive_amount_usd": 6113,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Catalunya"
-      ],
-      "destinations": [
-        {
-          "fund_code": "DSA",
-          "fund_name": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-          "entity_code": "DCO",
-          "entity_name": "Development Coordination Office",
-          "entity_id": "trust-fund-entity:DCO",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 6113,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "DSA — Voluntary contributions",
-                  "rowLabel": "Catalunya",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-                  "pdfPage": 404,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 6113,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 6113,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "DSA — Voluntary contributions",
-              "rowLabel": "Catalunya",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.22.1 — Voluntary contributions",
-              "pdfPage": 404,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6113,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Sri Lanka",
       "flows": [
         {
@@ -116169,94 +116160,6 @@
               "columnHeader": "Total",
               "tableTitle": "Schedule 3.22.1 — Voluntary contributions",
               "pdfPage": 235,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Maldives",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 2000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Maldives",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 188,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 2000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 2000,
-      "positive_amount_usd": 2000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Maldives"
-      ],
-      "destinations": [
-        {
-          "fund_code": "BKT",
-          "fund_name": "ESCAP - Technical Cooperation Project Trust Funds - Local",
-          "entity_code": "ESCAP",
-          "entity_name": "Economic and Social Commission for Asia and the Pacific",
-          "entity_id": "trust-fund-entity:ESCAP",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 2000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                  "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                  "label": "BKT — Voluntary contributions",
-                  "rowLabel": "Maldives",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-                  "pdfPage": 188,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 2000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 2000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-              "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-              "label": "BKT — Voluntary contributions",
-              "rowLabel": "Maldives",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.2.1 — Voluntary contributions",
-              "pdfPage": 188,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
@@ -117451,7 +117354,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [

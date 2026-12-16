@@ -9,7 +9,7 @@
     "adjustment_total_usd": 1850401,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 1442469,
+    "unresolved_entity_amount_usd": 0,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
       "url": "https://digitallibrary.un.org/record/4125943"
@@ -858,7 +858,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -1062,7 +1062,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -1164,7 +1164,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -1865,7 +1865,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -3089,7 +3089,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -3732,7 +3732,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -4344,7 +4344,7 @@
           "fund_code": "GLA",
           "fund_name": "Trust Fund in Support of the Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_code": "OSESG-GL",
-          "entity_name": "OSESG-GL",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_id": "trust-fund-entity:OSESG-GL",
           "mapping_status": "mapped",
           "flows": [
@@ -4446,7 +4446,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -5131,7 +5131,7 @@
           "fund_code": "SAU",
           "fund_name": "Trust Fund in Support of the African Union Mission to Somalia (AMISOM)",
           "entity_code": "AMISOM",
-          "entity_name": "AMISOM",
+          "entity_name": "African Union Mission in Somalia (UN support)",
           "entity_id": "trust-fund-entity:AMISOM",
           "mapping_status": "mapped",
           "flows": [
@@ -5284,7 +5284,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -5487,10 +5487,10 @@
         {
           "fund_code": "YEA",
           "fund_name": "Trust Fund in Support of Office of the Special Envoy of the Secretary General to Yemen (OSESGY)",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "OSESG-Yemen",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for Yemen",
+          "entity_id": "trust-fund-entity:OSESG-Yemen",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -5947,7 +5947,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -7478,7 +7478,7 @@
           "fund_code": "SAU",
           "fund_name": "Trust Fund in Support of the African Union Mission to Somalia (AMISOM)",
           "entity_code": "AMISOM",
-          "entity_name": "AMISOM",
+          "entity_name": "African Union Mission in Somalia (UN support)",
           "entity_id": "trust-fund-entity:AMISOM",
           "mapping_status": "mapped",
           "flows": [
@@ -7784,7 +7784,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -7835,7 +7835,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -7886,7 +7886,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -7937,7 +7937,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -8721,7 +8721,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -8874,7 +8874,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -9078,7 +9078,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -9588,7 +9588,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -9843,7 +9843,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -10219,7 +10219,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -10270,7 +10270,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -10525,7 +10525,7 @@
           "fund_code": "GLA",
           "fund_name": "Trust Fund in Support of the Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_code": "OSESG-GL",
-          "entity_name": "OSESG-GL",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_id": "trust-fund-entity:OSESG-GL",
           "mapping_status": "mapped",
           "flows": [
@@ -11483,7 +11483,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -11738,7 +11738,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -12095,7 +12095,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -12360,7 +12360,7 @@
           "fund_id": "trust-fund-entity:OTHER:fund:mptf:spotlight-initiative-2-0-fund",
           "fund_name": "Spotlight Initiative 2.0 Fund",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "amount_usd": 10149755,
@@ -13430,7 +13430,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -14118,7 +14118,7 @@
           "fund_code": "RMB",
           "fund_name": "Trust Fund to Support the Activities of the International Residual Mechanism for Criminal Tribunals",
           "entity_code": "MICT",
-          "entity_name": "MICT",
+          "entity_name": "International Residual Mechanism for Criminal Tribunals",
           "entity_id": "trust-fund-entity:MICT",
           "mapping_status": "mapped",
           "flows": [
@@ -14832,7 +14832,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -14934,7 +14934,7 @@
           "fund_code": "SCC",
           "fund_name": "Trust Fund to support the Syrian Constitutional Committee",
           "entity_code": "OJSRS",
-          "entity_name": "OJSRS",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for Syria",
           "entity_id": "trust-fund-entity:OJSRS",
           "mapping_status": "mapped",
           "flows": [
@@ -15541,7 +15541,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -15796,7 +15796,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -16560,10 +16560,10 @@
         {
           "fund_code": "MWF",
           "fund_name": "Trust Fund for the Memorial Wall for Fallen UN Peacekeepers",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "DPO",
+          "entity_name": "Department of Peace Operations",
+          "entity_id": "trust-fund-entity:DPO",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -17738,7 +17738,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -19220,7 +19220,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -19972,7 +19972,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -20380,7 +20380,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -21605,7 +21605,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -21809,7 +21809,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -22421,7 +22421,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -22625,7 +22625,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -22778,7 +22778,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -23502,7 +23502,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -24805,7 +24805,7 @@
           "fund_code": "SCS",
           "fund_name": "Trust Fund in Support of the Activities of the Office of the UN Special Coordinator for the Development in the Sahel",
           "entity_code": "OSCS",
-          "entity_name": "OSCS",
+          "entity_name": "Office of the United Nations Special Coordinator for Development in the Sahel",
           "entity_id": "trust-fund-entity:OSCS",
           "mapping_status": "mapped",
           "flows": [
@@ -24856,7 +24856,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -25315,7 +25315,7 @@
           "fund_code": "HYA",
           "fund_name": "Trust Fund for Human Security",
           "entity_code": "HSU",
-          "entity_name": "HSU",
+          "entity_name": "Human Security Unit",
           "entity_id": "trust-fund-entity:HSU",
           "mapping_status": "mapped",
           "flows": [
@@ -25570,7 +25570,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -25774,7 +25774,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -26789,7 +26789,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -27095,7 +27095,7 @@
           "fund_code": "SCS",
           "fund_name": "Trust Fund in Support of the Activities of the Office of the UN Special Coordinator for the Development in the Sahel",
           "entity_code": "OSCS",
-          "entity_name": "OSCS",
+          "entity_name": "Office of the United Nations Special Coordinator for Development in the Sahel",
           "entity_id": "trust-fund-entity:OSCS",
           "mapping_status": "mapped",
           "flows": [
@@ -27197,7 +27197,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -28986,7 +28986,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -29496,7 +29496,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -29547,7 +29547,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -29751,7 +29751,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -30810,7 +30810,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -31358,7 +31358,7 @@
           "fund_code": "MYM",
           "fund_name": "Trust Fund in Support of Executing the Mandate of the Special Envoy of Secretary-General on Myanmar (SESG- Myanmar)",
           "entity_code": "OSESG-Myanmar",
-          "entity_name": "OSESG-Myanmar",
+          "entity_name": "Office of the Special Envoy of the Secretary-General on Myanmar",
           "entity_id": "trust-fund-entity:OSESG-Myanmar",
           "mapping_status": "mapped",
           "flows": [
@@ -32019,7 +32019,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -32070,7 +32070,7 @@
           "fund_code": "HYA",
           "fund_name": "Trust Fund for Human Security",
           "entity_code": "HSU",
-          "entity_name": "HSU",
+          "entity_name": "Human Security Unit",
           "entity_id": "trust-fund-entity:HSU",
           "mapping_status": "mapped",
           "flows": [
@@ -32325,7 +32325,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -33192,7 +33192,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -33345,7 +33345,7 @@
           "fund_code": "AMS",
           "fund_name": "Trust Fund for the United Nations Integrated Transition Assistance Mission in Sudan",
           "entity_code": "UNITAMS",
-          "entity_name": "UNITAMS",
+          "entity_name": "United Nations Integrated Transition Assistance Mission in the Sudan",
           "entity_id": "trust-fund-entity:UNITAMS",
           "mapping_status": "mapped",
           "flows": [
@@ -33447,7 +33447,7 @@
           "fund_code": "LPD",
           "fund_name": "Trust Fund to Support Lasting Peace in Darfur",
           "entity_code": "UNAMID",
-          "entity_name": "UNAMID",
+          "entity_name": "African Union-United Nations Hybrid Operation in Darfur",
           "entity_id": "trust-fund-entity:UNAMID",
           "mapping_status": "mapped",
           "flows": [
@@ -34027,7 +34027,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -34231,7 +34231,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -35717,7 +35717,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -36023,7 +36023,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -37566,7 +37566,7 @@
           "fund_code": "AMS",
           "fund_name": "Trust Fund for the United Nations Integrated Transition Assistance Mission in Sudan",
           "entity_code": "UNITAMS",
-          "entity_name": "UNITAMS",
+          "entity_name": "United Nations Integrated Transition Assistance Mission in the Sudan",
           "entity_id": "trust-fund-entity:UNITAMS",
           "mapping_status": "mapped",
           "flows": [
@@ -37719,7 +37719,7 @@
           "fund_code": "IIT",
           "fund_name": "Trust Fund in Support of the Implementation of the UNSCR 2379 (2017)",
           "entity_code": "UNITAD",
-          "entity_name": "UNITAD",
+          "entity_name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da’esh/Islamic State in Iraq and the Levant",
           "entity_id": "trust-fund-entity:UNITAD",
           "mapping_status": "mapped",
           "flows": [
@@ -37872,7 +37872,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -38335,7 +38335,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -38488,7 +38488,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -40157,7 +40157,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -40208,7 +40208,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -41190,7 +41190,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -42841,7 +42841,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -43593,7 +43593,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -44155,7 +44155,7 @@
           "fund_code": "GLA",
           "fund_name": "Trust Fund in Support of the Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_code": "OSESG-GL",
-          "entity_name": "OSESG-GL",
+          "entity_name": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
           "entity_id": "trust-fund-entity:OSESG-GL",
           "mapping_status": "mapped",
           "flows": [
@@ -44461,7 +44461,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -46200,7 +46200,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -46534,7 +46534,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -47986,7 +47986,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -49190,7 +49190,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -50652,7 +50652,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -51166,7 +51166,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -51878,7 +51878,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -52508,7 +52508,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -53037,7 +53037,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -53947,7 +53947,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -54049,7 +54049,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -54620,7 +54620,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -57694,7 +57694,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -60330,7 +60330,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -60483,7 +60483,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -62620,7 +62620,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -62671,7 +62671,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -63441,7 +63441,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -64234,7 +64234,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -67410,7 +67410,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -68363,7 +68363,7 @@
           "fund_code": "YRA",
           "fund_name": "Trust Fund for Will and Gift to the UN",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -70433,7 +70433,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -70484,7 +70484,7 @@
           "fund_code": "YRA",
           "fund_name": "Trust Fund for Will and Gift to the UN",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -71829,7 +71829,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -73780,7 +73780,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -73933,7 +73933,7 @@
           "fund_code": "SAU",
           "fund_name": "Trust Fund in Support of the African Union Mission to Somalia (AMISOM)",
           "entity_code": "AMISOM",
-          "entity_name": "AMISOM",
+          "entity_name": "African Union Mission in Somalia (UN support)",
           "entity_id": "trust-fund-entity:AMISOM",
           "mapping_status": "mapped",
           "flows": [
@@ -74452,6 +74452,161 @@
       ]
     },
     {
+      "name": "Rockefeller Philanthropy Advisors Inc.",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "other",
+          "label": "Other voluntary contributions",
+          "amount_usd": 1200000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "CCS — Voluntary contributions",
+              "rowLabel": "Rockefeller Philanthropy Advisors Inc.",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.2.1 — Voluntary contributions",
+              "pdfPage": 361,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1150000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 270,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 50000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Others",
+      "amount_usd": 1200000,
+      "positive_amount_usd": 1200000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Rockefeller Philanthropy Advisors Inc.",
+        "Rockfeller Philanthropy Avisros Inc"
+      ],
+      "destinations": [
+        {
+          "fund_code": "CCS",
+          "fund_name": "Trust Fund for Climate Change Support",
+          "entity_code": "EOSG",
+          "entity_name": "Executive Office of the Secretary-General",
+          "entity_id": "trust-fund-entity:EOSG",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 1150000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "CCS — Voluntary contributions",
+                  "rowLabel": "Rockefeller Philanthropy Advisors Inc.",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 6.2.1 — Voluntary contributions",
+                  "pdfPage": 361,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1150000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1150000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "CCS — Voluntary contributions",
+              "rowLabel": "Rockefeller Philanthropy Advisors Inc.",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 6.2.1 — Voluntary contributions",
+              "pdfPage": 361,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1150000,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "other",
+              "label": "Other voluntary contributions",
+              "amount_usd": 50000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Rockfeller Philanthropy Avisros Inc",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 270,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 50000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 50000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 270,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 50000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Ford Foundation",
       "flows": [
         {
@@ -74672,7 +74827,7 @@
       ]
     },
     {
-      "name": "Laos",
+      "name": "Lao People's Democratic Republic",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -74752,94 +74907,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 1192096,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Rockefeller Philanthropy Advisors Inc.",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 1150000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "CCS — Voluntary contributions",
-              "rowLabel": "Rockefeller Philanthropy Advisors Inc.",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.2.1 — Voluntary contributions",
-              "pdfPage": 361,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1150000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 1150000,
-      "positive_amount_usd": 1150000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Rockefeller Philanthropy Advisors Inc."
-      ],
-      "destinations": [
-        {
-          "fund_code": "CCS",
-          "fund_name": "Trust Fund for Climate Change Support",
-          "entity_code": "EOSG",
-          "entity_name": "Executive Office of the Secretary-General",
-          "entity_id": "trust-fund-entity:EOSG",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 1150000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "CCS — Voluntary contributions",
-                  "rowLabel": "Rockefeller Philanthropy Advisors Inc.",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 6.2.1 — Voluntary contributions",
-                  "pdfPage": 361,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1150000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1150000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "CCS — Voluntary contributions",
-              "rowLabel": "Rockefeller Philanthropy Advisors Inc.",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 6.2.1 — Voluntary contributions",
-              "pdfPage": 361,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1150000,
                 "currency": "USD"
               }
             }
@@ -76428,7 +76495,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -79084,7 +79151,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -80052,7 +80119,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -81239,7 +81306,7 @@
           "fund_code": "KRT",
           "fund_name": "UNAKRT - UN Assistance for the Khmer Rouge Trails",
           "entity_code": "UNAKRT",
-          "entity_name": "UNAKRT",
+          "entity_name": "United Nations Assistance to the Khmer Rouge Trials",
           "entity_id": "trust-fund-entity:UNAKRT",
           "mapping_status": "mapped",
           "flows": [
@@ -81790,7 +81857,7 @@
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -82148,7 +82215,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -83604,7 +83671,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -83910,7 +83977,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -84877,7 +84944,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -85543,7 +85610,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -88778,7 +88845,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -92512,7 +92579,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -96641,7 +96708,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -101202,7 +101269,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -104654,94 +104721,6 @@
       ]
     },
     {
-      "name": "Rockfeller Philanthropy Avisros Inc",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "other",
-          "label": "Other voluntary contributions",
-          "amount_usd": 50000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 270,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Others",
-      "amount_usd": 50000,
-      "positive_amount_usd": 50000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Rockfeller Philanthropy Avisros Inc"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "other",
-              "label": "Other voluntary contributions",
-              "amount_usd": 50000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Rockfeller Philanthropy Avisros Inc",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 270,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 50000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 50000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Rockfeller Philanthropy Avisros Inc",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 270,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 50000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Burkina Faso",
       "flows": [
         {
@@ -107574,7 +107553,7 @@
           "fund_code": "GAC",
           "fund_name": "Trust Fund in Support of the Office of the President of the General Assembly",
           "entity_code": "OPGA",
-          "entity_name": "OPGA",
+          "entity_name": "Office of the President of the General Assembly",
           "entity_id": "trust-fund-entity:OPGA",
           "mapping_status": "mapped",
           "flows": [
@@ -113030,7 +113009,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [
@@ -113740,6 +113719,94 @@
       ]
     },
     {
+      "name": "Holy See",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 5000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Permanent Observer Mission of the Holy See to the UN",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 301,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 5000,
+      "positive_amount_usd": 5000,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Permanent Observer Mission of the Holy See to the UN"
+      ],
+      "destinations": [
+        {
+          "fund_code": "CER",
+          "fund_name": "Central Emergency Response Fund",
+          "entity_code": "OCHA",
+          "entity_name": "Office for the Coordination of Humanitarian Affairs",
+          "entity_id": "trust-fund-entity:OCHA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 5000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "CER — Voluntary contributions",
+                  "rowLabel": "Permanent Observer Mission of the Holy See to the UN",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+                  "pdfPage": 301,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 5000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 5000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "CER — Voluntary contributions",
+              "rowLabel": "Permanent Observer Mission of the Holy See to the UN",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
+              "pdfPage": 301,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 5000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Internet Society - ISOC",
       "flows": [
         {
@@ -113816,94 +113883,6 @@
               "columnHeader": "Total",
               "tableTitle": "Schedule 3.38.1 — Voluntary contributions",
               "pdfPage": 281,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Permanent Observer Mission of the Holy See to the UN",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 5000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Permanent Observer Mission of the Holy See to the UN",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 301,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 5000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 5000,
-      "positive_amount_usd": 5000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Permanent Observer Mission of the Holy See to the UN"
-      ],
-      "destinations": [
-        {
-          "fund_code": "CER",
-          "fund_name": "Central Emergency Response Fund",
-          "entity_code": "OCHA",
-          "entity_name": "Office for the Coordination of Humanitarian Affairs",
-          "entity_id": "trust-fund-entity:OCHA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 5000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "CER — Voluntary contributions",
-                  "rowLabel": "Permanent Observer Mission of the Holy See to the UN",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-                  "pdfPage": 301,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 5000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 5000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "CER — Voluntary contributions",
-              "rowLabel": "Permanent Observer Mission of the Holy See to the UN",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.2.1 — Voluntary contributions",
-              "pdfPage": 301,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
@@ -114306,7 +114285,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -114900,7 +114879,7 @@
           "fund_code": "YRA",
           "fund_name": "Trust Fund for Will and Gift to the UN",
           "entity_code": "OTHER",
-          "entity_name": "OTHER",
+          "entity_name": "Unallocated to an entity",
           "entity_id": "trust-fund-entity:OTHER",
           "mapping_status": "mapped",
           "flows": [
@@ -117094,7 +117073,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -117968,7 +117947,7 @@
           "fund_code": "MNA",
           "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
           "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
+          "entity_name": "United Nations Mine Action Service",
           "entity_id": "trust-fund-entity:UNMAS",
           "mapping_status": "mapped",
           "flows": [
@@ -118070,7 +118049,7 @@
           "fund_code": "JPO",
           "fund_name": "Trust Fund for Junior Professional Officer Programme Administered by Department of Economic and Social Affairs",
           "entity_code": "JPO",
-          "entity_name": "JPO",
+          "entity_name": "Junior Professional Officers programme",
           "entity_id": "trust-fund-entity:JPO",
           "mapping_status": "mapped",
           "flows": [

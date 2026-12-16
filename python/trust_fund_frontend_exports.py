@@ -28,6 +28,7 @@ DEFAULT_CROSSWALK = Path(
 )
 DEFAULT_MANIFEST = Path("data/trust-fund-schedules/source-manifest.json")
 DEFAULT_ENTITIES = Path("public/data/entities.json")
+DEFAULT_OVERVIEW_CLASSIFICATION = Path("data/secretariat-overview-classification.json")
 DEFAULT_OUTPUT = Path("public/data")
 
 REPO_URL = "https://github.com/united-nations/transparency"
@@ -113,6 +114,43 @@ COUNTERPARTY_ALIASES = {
     "african export import bank - afreximbank": "African Export-Import Bank",
     "patrick j mcgovern": "Patrick J. McGovern Foundation",
     "minderoo foundation ltd": "Minderoo Foundation Limited",
+    # Review r6 (SEC-08..15): printed spellings of one counterparty. The
+    # reported_names of each contributor keep the printed spelling.
+    # 2017 schedule 6.12.1 (LSS), PDF p. 377: "Swizerland".
+    "swizerland": "Switzerland",
+    # 2024 schedule 3.34.1 (TXB), PDF p. 268: "Madlives".
+    "madlives": "Maldives",
+    # 2017 schedule 3.8.1 (ECE), PDF p. 182: "European Invesment Bank".
+    "european invesment bank": "European Investment Bank",
+    # The European Union succeeded the European Community (Treaty of Lisbon,
+    # 2009); ECLAC fund BTS prints the old name in 2017, 2018 and 2020
+    # (schedule 3.4.1, PDF pp. 170, 170, 196).
+    "the european community": "European Union",
+    # 2025 schedule 4.2.1 (CER), PDF p. 301: the Holy See's observer mission.
+    "permanent observer mission of the holy see to the un": "Holy See",
+    # ESCAP fund BKT (schedule 3.2.1): 2017 p. 163, 2018 p. 162, 2019 p. 175.
+    # UN M49 name (data/un-country-names.json, MAC).
+    "macau": "China, Macao Special Administrative Region",
+    "macao special administrative region of the people's republic of china": "China, Macao Special Administrative Region",
+    # ESCAP fund BKT: 2024 p. 188 prints "China/Hong Kong/Macao", 2025 p. 192
+    # the full form. One contributor, kept apart from the Member State China.
+    "china/hong kong/macao": "China (Mainland, Hong Kong, and Macao)",
+    # 2024 schedule 6.22.1 (DSA), PDF p. 404: the Catalan Government.
+    "catalunya": "Catalonia Government",
+    # 2022 English name of EPFL; 2024 and 2025 print the French name.
+    "swiss federal institute of technology lausanne": "Ecole Polytechnique Federale de Lausanne - EPFL",
+    # 2023 p. 265, 2024 pp. 261 and 268, 2025 p. 270; 2025 p. 361 prints the name.
+    "rockfeller philanthropy avisros inc": "Rockefeller Philanthropy Advisors Inc.",
+    "rockefeller philanthropy avisros inc": "Rockefeller Philanthropy Advisors Inc.",
+    # 2024 schedule 4.8.1 (DXA), PDF p. 317 prints the fund title twice.
+    "trust fundtrust fund for human security (hya)": "Trust Fund for Human Security (HYA)",
+    # The regular-budget transfer to the resident coordinator fund DSA
+    # (schedule 6.22.1): 2019 p. 411 and 2024 p. 405 print "United Nations
+    # Secretariat", 2020 p. 424, 2022 p. 391 and 2023 p. 403 "UN Secretariat";
+    # 2021 and 2025 (p. 410) print the same transfer as "United Nations
+    # General Fund (UNA)". The printed section (flow type) is kept.
+    "united nations secretariat": "United Nations General Fund (UNA)",
+    "un secretariat": "United Nations General Fund (UNA)",
 }
 
 # Trailing acronyms that name a second institution, not the first one
@@ -1010,6 +1048,26 @@ def build_contributor_export(
     }
 
 
+def overview_entity_names(path: Path = DEFAULT_OVERVIEW_CLASSIFICATION) -> dict[str, str]:
+    """Display names of the Secretariat overview entities, keyed by entity code.
+
+    Entities outside the system entity list (missions, offices, UNMAS, OTHER, ...)
+    then show the same name as on the overview, not a bare code.
+    """
+    entities = json.loads(path.read_text(encoding="utf-8"))["entities"]
+    return {code: compact(entity["name"]) for code, entity in entities.items() if entity.get("name")}
+
+
+SCHEDULE_NUMBER_COLUMNS = {"schedule_number": str, "base_schedule_number": str}
+
+
+def read_stage2_csv(path: Path) -> pd.DataFrame:
+    """Read a stage-2 table with schedule numbers kept as printed text ("4.10", not 4.1)."""
+    header = pd.read_csv(path, nrows=0).columns
+    dtype = {column: kind for column, kind in SCHEDULE_NUMBER_COLUMNS.items() if column in header}
+    return pd.read_csv(path, dtype=dtype)
+
+
 def export_all(
     stage2: Path = DEFAULT_STAGE2,
     crosswalk_path: Path = DEFAULT_CROSSWALK,
@@ -1017,6 +1075,7 @@ def export_all(
     entities_path: Path = DEFAULT_ENTITIES,
     output: Path = DEFAULT_OUTPUT,
     xb_stage2: Path | None = None,
+    overview_classification_path: Path = DEFAULT_OVERVIEW_CLASSIFICATION,
 ) -> None:
     required = [
         stage2 / "funds.csv",
@@ -1031,9 +1090,9 @@ def export_all(
     if missing:
         raise FileNotFoundError(f"Missing trust-fund pipeline inputs: {missing}")
     funds = pd.read_csv(stage2 / "funds.csv")
-    fund_years = pd.read_csv(stage2 / "fund-years.csv", dtype={"base_schedule_number": str})
-    facts = pd.read_csv(stage2 / "statement-facts.csv")
-    flows = pd.read_csv(stage2 / "counterparty-flows.csv")
+    fund_years = read_stage2_csv(stage2 / "fund-years.csv")
+    facts = read_stage2_csv(stage2 / "statement-facts.csv")
+    flows = read_stage2_csv(stage2 / "counterparty-flows.csv")
     crosswalk = pd.read_csv(crosswalk_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     fund_years, schedule_groups = annotate_groups(fund_years, manifest)
@@ -1044,11 +1103,12 @@ def export_all(
     (crosswalk_path.parent / "mptf-entity-crosswalk.json").write_text(
         json.dumps(mptf_crosswalk, indent=2), encoding="utf-8")
     entities = json.loads(entities_path.read_text(encoding="utf-8"))
-    entity_names = {
+    entity_names = overview_entity_names(overview_classification_path)
+    entity_names.update({
         item["entity"]: compact(item["entity_long"])
         for item in entities
         if item.get("entity") and item.get("entity_long")
-    }
+    })
     output.mkdir(parents=True, exist_ok=True)
     years = sorted(int(year) for year in facts["calendar_year"].unique())
     description_rows = []
