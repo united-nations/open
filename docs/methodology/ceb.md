@@ -607,7 +607,7 @@ We standardize contributor and organization names and use readable labels for or
 
 ### Revenue and contributors
 
-We combine reported revenue totals with the available contributor and financing breakdowns. Differences between a total and its identified contributors appear as Other within a known contributor category, or Unattributed. These calculated balances can be positive or negative. Historical financing instruments not matched to the four main categories are grouped under Other financing instruments.
+We combine reported revenue totals with the available contributor and financing breakdowns. Differences between a total and its identified contributors appear as a balance within a known contributor category, labelled “{category} (not itemized)” (for example “Government (not itemized)”), or as Unattributed. These calculated balances can be positive or negative. Historical financing instruments not matched to the four main categories are grouped under Other financing instruments.
 
 ### Expenditure
 

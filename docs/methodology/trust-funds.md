@@ -136,8 +136,9 @@ Stage 2 is written only if all blocking gates pass:
 `--allow-validation-failures` is available only for parser diagnosis. It writes
 stage 2 but still exits non-zero. Normal downstream runs should never use it.
 
-The current full-corpus run finds 157 fund codes, 1,118 fund-years, and 4,511
-literal tables across the retained annual schedules. The exact-title Digital Library search does not
+The current full-corpus run finds 159 fund codes, 1,265 fund-years, and 5,245
+literal tables across the nine retained annual schedules (2017–2025); see
+`data/trust-fund-schedules/quality-profile.json` for the counts of the latest run. The exact-title Digital Library search does not
 return the 2020 schedule, but the official Documents System serves its PDF. The
 pipeline records 2020 as a Documents-only source rather than synthesizing it or
 pretending it has a Digital Library record ID.
