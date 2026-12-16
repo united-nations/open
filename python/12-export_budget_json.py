@@ -187,6 +187,16 @@ COST_CLASS_LABELS = {
     for cost_class in SECRETARIAT_TAXONOMIES["cost_classes"]
 }
 MISSION_NAMES = SECRETARIAT_TAXONOMIES["peacekeeping_mission_names"]
+# One code per Secretariat entity across the portal: the release's PKO codes
+# go through the shared alias map (the release calls the Brindisi base
+# UNGSC; the overview, the audited files and A/80/605 use UNLB).
+SECRETARIAT_CODE_ALIASES = json.loads(Path("data/secretariat-entities.json").read_text())["aliases"]
+
+
+def pko_code(release_code: str) -> str:
+    code = SECRETARIAT_CODE_ALIASES.get(release_code, release_code)
+    assert code in MISSION_NAMES, f"PKO code {release_code} ({code}) has no mission name"
+    return code
 
 
 def sha256(path: Path) -> str:
@@ -1401,6 +1411,10 @@ def build_pko(cycle: dict, view: dict) -> dict:
     # Readable ids that stay the same from one cycle to the next, so that a deep
     # link and an open sidebar survive a move of the year slider:
     # MINURSO, MINURSO~civilian_personnel, MINURSO~civilian_personnel~national-staff.
+    obs = {
+        key: {**o, "mission": pko_code(o["mission"])} if o.get("mission") else o
+        for key, o in obs.items()
+    }
     ids: dict[str, str] = {}
     used: set[str] = set()
     for n in view_nodes:

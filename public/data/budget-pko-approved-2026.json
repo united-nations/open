@@ -28,9 +28,9 @@
         "RSCE",
         "UNDOF",
         "UNFICYP",
-        "UNGSC",
         "UNIFIL",
         "UNISFA",
+        "UNLB",
         "UNMIK",
         "UNMISS",
         "UNSOH",
@@ -1009,15 +1009,15 @@
       }
     },
     {
-      "id": "UNGSC",
+      "id": "UNLB",
       "parentId": "all-missions",
       "tier": "mission",
       "kind": "mission",
-      "code": "UNGSC",
-      "label": "United Nations Global Service Centre",
+      "code": "UNLB",
+      "label": "United Nations Logistics Base at Brindisi, Italy",
       "amount": 55446700,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "total",
       "source": {
         "symbol": "A/C.5/80/20",
@@ -1030,15 +1030,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel",
-      "parentId": "UNGSC",
+      "id": "UNLB~civilian_personnel",
+      "parentId": "UNLB",
       "tier": "class",
       "kind": "class",
       "code": "civilian_personnel",
       "label": "Civilian personnel",
       "amount": 36718600,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/C.5/80/20",
@@ -1052,15 +1052,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs",
-      "parentId": "UNGSC",
+      "id": "UNLB~operational_costs",
+      "parentId": "UNLB",
       "tier": "class",
       "kind": "class",
       "code": "operational_costs",
       "label": "Operational costs",
       "amount": 18728100,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/C.5/80/20",

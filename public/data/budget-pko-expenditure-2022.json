@@ -23,7 +23,7 @@
       "RSCE": "Regional Service Centre in Entebbe",
       "UNDOF": "United Nations Disengagement Observer Force",
       "UNFICYP": "United Nations Peacekeeping Force in Cyprus",
-      "UNGSC": "United Nations Global Service Centre",
+      "UNLB": "United Nations Logistics Base at Brindisi, Italy",
       "UNIFIL": "United Nations Interim Force in Lebanon",
       "UNISFA": "United Nations Interim Security Force for Abyei",
       "UNMIK": "United Nations Interim Administration Mission in Kosovo",
@@ -45,9 +45,9 @@
         "RSCE",
         "UNDOF",
         "UNFICYP",
-        "UNGSC",
         "UNIFIL",
         "UNISFA",
+        "UNLB",
         "UNMIK",
         "UNMISS",
         "UNSOS"
@@ -248,15 +248,15 @@
       }
     },
     {
-      "id": "UNGSC",
+      "id": "UNLB",
       "parentId": "all-missions",
       "tier": "mission",
       "kind": "mission",
-      "code": "UNGSC",
-      "label": "United Nations Global Service Centre",
+      "code": "UNLB",
+      "label": "United Nations Logistics Base at Brindisi, Italy",
       "amount": 64295500,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "total",
       "source": {
         "symbol": "A/78/735",
@@ -770,15 +770,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel",
-      "parentId": "UNGSC",
+      "id": "UNLB~civilian_personnel",
+      "parentId": "UNLB",
       "tier": "class",
       "kind": "class",
       "code": "civilian_personnel",
       "label": "Civilian personnel",
       "amount": 42158200,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/78/735",
@@ -1043,15 +1043,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs",
-      "parentId": "UNGSC",
+      "id": "UNLB~operational_costs",
+      "parentId": "UNLB",
       "tier": "class",
       "kind": "class",
       "code": "operational_costs",
       "label": "Operational costs",
       "amount": 22137300,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -2240,15 +2240,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel~general-temporary-assistance",
-      "parentId": "UNGSC~civilian_personnel",
+      "id": "UNLB~civilian_personnel~general-temporary-assistance",
+      "parentId": "UNLB~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "General temporary assistance",
       "amount": 189600,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/78/735",
@@ -2513,15 +2513,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel~government-provided-personnel",
-      "parentId": "UNGSC~civilian_personnel",
+      "id": "UNLB~civilian_personnel~government-provided-personnel",
+      "parentId": "UNLB~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Government-provided personnel",
       "amount": 0,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/78/735",
@@ -2786,15 +2786,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel~international-staff",
-      "parentId": "UNGSC~civilian_personnel",
+      "id": "UNLB~civilian_personnel~international-staff",
+      "parentId": "UNLB~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "International staff",
       "amount": 22046500,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/78/735",
@@ -3059,15 +3059,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel~national-general-service-staff",
-      "parentId": "UNGSC~civilian_personnel",
+      "id": "UNLB~civilian_personnel~national-general-service-staff",
+      "parentId": "UNLB~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "National General Service staff",
       "amount": 19922100,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/78/735",
@@ -3290,15 +3290,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel~national-professional-officer",
-      "parentId": "UNGSC~civilian_personnel",
+      "id": "UNLB~civilian_personnel~national-professional-officer",
+      "parentId": "UNLB~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "National Professional Officer",
       "amount": 0,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/78/735",
@@ -3605,15 +3605,15 @@
       }
     },
     {
-      "id": "UNGSC~civilian_personnel~united-nations-volunteers",
-      "parentId": "UNGSC~civilian_personnel",
+      "id": "UNLB~civilian_personnel~united-nations-volunteers",
+      "parentId": "UNLB~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "United Nations Volunteers",
       "amount": 0,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "civilian_personnel",
       "source": {
         "symbol": "A/78/735",
@@ -3878,15 +3878,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~air-operations",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~air-operations",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Air operations",
       "amount": 25800,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -4151,15 +4151,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~civilian-electoral-observers",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~civilian-electoral-observers",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Civilian electoral observers",
       "amount": 0,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -4424,15 +4424,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~communications-and-information-technology",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~communications-and-information-technology",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Communications and information technology",
       "amount": 12491500,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -4697,15 +4697,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~consultants-and-consulting-services",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~consultants-and-consulting-services",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Consultants and consulting services",
       "amount": 411100,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -4970,15 +4970,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~facilities-and-infrastructure",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~facilities-and-infrastructure",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Facilities and infrastructure",
       "amount": 6912100,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -5243,15 +5243,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~ground-transportation",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~ground-transportation",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Ground transportation",
       "amount": 515500,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -5516,15 +5516,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~marine-operations",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~marine-operations",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Marine operations",
       "amount": 0,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -5789,15 +5789,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~medical",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~medical",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Medical",
       "amount": 61200,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -6062,15 +6062,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~official-travel",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~official-travel",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Official travel",
       "amount": 642500,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -6335,15 +6335,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~other-supplies-services-and-equipment",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~other-supplies-services-and-equipment",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Other supplies, services and equipment",
       "amount": 1077600,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -6608,15 +6608,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~quick-impact-projects",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~quick-impact-projects",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Quick-impact projects",
       "amount": 0,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
@@ -6881,15 +6881,15 @@
       }
     },
     {
-      "id": "UNGSC~operational_costs~special-equipment",
-      "parentId": "UNGSC~operational_costs",
+      "id": "UNLB~operational_costs~special-equipment",
+      "parentId": "UNLB~operational_costs",
       "tier": "item",
       "kind": "item",
       "code": null,
       "label": "Special equipment",
       "amount": 0,
       "basis": "directly_printed",
-      "mission": "UNGSC",
+      "mission": "UNLB",
       "costClass": "operational_costs",
       "source": {
         "symbol": "A/78/735",
