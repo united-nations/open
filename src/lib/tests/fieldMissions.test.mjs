@@ -47,7 +47,8 @@ test("the full annual composition conserves expenditure and anchors each mission
   near(
     model.totals.regional + model.totals.common + model.totals.unallocated,
     // Round 3: + 5,635,161.63 (Peacebuilding Fund 2025 at schedule 8.1).
-    1120308380.42,
+    // Round 5: + 1,076,423.11 (every trust-fund year at schedule Total expenses).
+    1121384803.53,
   );
   near(
     model.connectors.reduce(
@@ -55,7 +56,8 @@ test("the full annual composition conserves expenditure and anchors each mission
       0,
     ),
     // Owner decision B3: ITC 2025 at 0.8322 lowers the 2025 total by 9,940,609.
-    42.590554797563776,
+    // Round 5: trust funds at schedule Total expenses raise the 2025 total.
+    42.56853302141717,
   );
 });
 
