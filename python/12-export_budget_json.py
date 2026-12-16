@@ -1,16 +1,19 @@
 """Export budget-document treemaps for the /secretariat page.
 
-Source: the complete `financial-data-v1.8` release of
+Source: the complete `financial-data-v1.10` release of
 `united-nations/programme-budget-data`. The release includes the current deeper
 financial hierarchy and embedded System Chart entity names; no separate entity
 overlay or sibling checkout is needed for release consumption.
 
-    gh release download financial-data-v1.8 \
+    gh release download financial-data-v1.10 \
         --repo united-nations/programme-budget-data -D <tmp> \
-        --pattern "financial-data-v1.8.tar.gz"
-    tar -xzf <tmp>/financial-data-v1.8.tar.gz -C <tmp>
-    uv run python/12-export_budget_json.py --release <tmp>/financial-data-v1.8
+        --pattern "financial-data-v1.10.tar.gz"
+    tar -xzf <tmp>/financial-data-v1.10.tar.gz -C <tmp>
+    uv run python/12-export_budget_json.py --release <tmp>/financial-data-v1.10
     uv run python/12-export_budget_json.py
+
+`--release <dir> --link` verifies the same checksums but links the cache files
+to the unpacked release instead of copying them (the release is ~1 GB).
 
 The export reads one PDF page index per PPB edition from the sibling
 programme-budget-data checkout
@@ -98,7 +101,12 @@ import sys
 from pathlib import Path
 
 from domain_taxonomies import load_secretariat_taxonomies
-from budget_source_exceptions import correct_ola_year, apply_annual_exceptions, correct_verified_pdf_pages
+from budget_source_exceptions import (
+    apply_annual_exceptions,
+    assert_page_reviews_applied,
+    correct_ola_year,
+    correct_verified_pdf_pages,
+)
 from ppb_funding_coverage import validate_section1_funding
 from ppb_chf_layout import add_chf_layout
 from peacekeeping_budget_supplement import (
@@ -107,7 +115,7 @@ from peacekeeping_budget_supplement import (
     load_supplement,
 )
 
-SRC = Path("data/references/programme-budget-data-financial-v1.8")
+SRC = Path("data/references/programme-budget-data-financial-v1.10")
 OUT = Path("public/data")
 
 # The immutable release views carry a source citation for every numeric lens,
@@ -118,16 +126,19 @@ PROGRAMME_BUDGET_DATA = Path("../programme-budget-data")
 
 RELEASE = {
     "repo": "united-nations/programme-budget-data",
-    "release": "financial-data-v1.8",
-    "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.8",
+    "release": "financial-data-v1.10",
+    "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.10",
 }
 
 # Release verdicts that may be published, with the reason. Any other
 # verdict "fail" stops the export.
 REVIEWED_RELEASE_VERDICTS = {
-    ("financial-data-v1.8", "fail"): (
-        "Every edition of financial-data-v1.8 is an unverified snapshot "
-        "(verdict fail). It stays the published input until its successor "
+    ("financial-data-v1.10", "fail"): (
+        "Every edition of financial-data-v1.10 is an unverified snapshot "
+        "(verdict fail; release dataVerification partial). It replaces "
+        "financial-data-v1.8 with the upstream extraction fixes of the data "
+        "review (final 2027 Sections 1 and 3, resident coordinator system "
+        "schedules as extrabudgetary) and stays the input until a verified "
         "release replaces it."
     ),
 }
@@ -1804,8 +1815,12 @@ def supersede_pko_payload(payloads: dict[str, dict], key: str, payload: dict) ->
     payloads[key] = payload
 
 
-def prepare(release_dir: Path) -> None:
-    """Cache the complete versioned release, preserving exact source bytes."""
+def prepare(release_dir: Path, *, link: bool = False) -> None:
+    """Cache the complete versioned release, preserving exact source bytes.
+
+    With `link`, each cache file is a symbolic link to the verified release
+    file instead of a copy.
+    """
     assert release_dir.is_dir(), f"no such directory: {release_dir}"
     checksums = release_checksums(release_dir)
     manifest_path = release_dir / "release-manifest.json"
@@ -1817,7 +1832,12 @@ def prepare(release_dir: Path) -> None:
         source = release_dir / relative
         assert sha256(source) == checksums.get(relative), f"checksum mismatch: {relative}"
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+        if target.is_symlink() or target.exists():
+            target.unlink()
+        if link:
+            target.symlink_to(source.resolve())
+        else:
+            shutil.copyfile(source, target)
 
     for edition in PPB_EDITIONS:
         relative = f"financial/treemaps/ppb/{edition}-expenditure-{edition - 2}-usd.json"
@@ -1831,8 +1851,32 @@ def prepare(release_dir: Path) -> None:
         cache(f"financial/pko/{cycle}.json", SRC / "pko" / f"{cycle}.json")
         print(f"  cached PKO cycle {cycle}")
     cache("release-manifest.json", SRC / "release-manifest.json")
+    if (SRC / "SHA256SUMS").is_symlink() or (SRC / "SHA256SUMS").exists():
+        (SRC / "SHA256SUMS").unlink()
     shutil.copyfile(release_dir / "SHA256SUMS", SRC / "SHA256SUMS")
-    print(f"Cached verified {RELEASE['release']} at {SRC}.")
+    print(f"Cached verified {RELEASE['release']} at {SRC}{' (links)' if link else ''}.")
+
+
+def cache_files() -> dict[Path, str]:
+    """Cache path -> release-relative path, for every file the export reads."""
+    files = {SRC / "release-manifest.json": "release-manifest.json"}
+    for edition in PPB_EDITIONS:
+        files[SRC / "ppb" / f"{edition}.json"] = (
+            f"financial/treemaps/ppb/{edition}-expenditure-{edition - 2}-usd.json"
+        )
+        files[SRC / "financial" / f"{edition}.json"] = f"financial/{edition}.json"
+    for cycle in PKO_CYCLES:
+        files[SRC / "pko" / f"{cycle}.json"] = f"financial/pko/{cycle}.json"
+    return files
+
+
+def verify_cache() -> None:
+    """Every cached (or linked) file still has its release checksum."""
+    checksums = release_checksums(SRC)
+    for path, relative in cache_files().items():
+        assert path.is_file(), f"missing cached release file {path}"
+        assert sha256(path) == checksums.get(relative), f"checksum mismatch: {path} ({relative})"
+    print(f"Verified {len(cache_files())} cached {RELEASE['release']} files against SHA256SUMS.")
 
 
 def prepare_local_financial() -> None:
@@ -1893,6 +1937,7 @@ def export(*, pdf_page_index: bool = True) -> None:
         f"{SRC} is missing. Download the release and run:\n"
         f"    uv run python/12-export_budget_json.py --release <unpacked-release>"
     )
+    verify_cache()
 
     expected_ppb_files = {
         f"budget-ppb-{metric}-{edition + definition['yearOffset']}.json"
@@ -1945,6 +1990,7 @@ def export(*, pdf_page_index: bool = True) -> None:
             values = ", ".join(f"{FUNDING_NAMES[k]} {v:,}" for k, v in o["values"].items())
             print(f"  - not drawn: {o['label']} — {o['reason']}"
                   f"{' It publishes ' + values + '.' if values else ''}")
+    assert_page_reviews_applied()
 
     # Later editions supersede earlier observations for the same fiscal lens.
     supplement = load_supplement()
@@ -1990,6 +2036,6 @@ if __name__ == "__main__":
     if "--local-financial" in args:
         prepare_local_financial()
     elif "--release" in args:
-        prepare(Path(args[args.index("--release") + 1]))
+        prepare(Path(args[args.index("--release") + 1]), link="--link" in args)
     else:
         export(pdf_page_index=PDF_PAGE_INDEX_OFF_FLAG not in args)

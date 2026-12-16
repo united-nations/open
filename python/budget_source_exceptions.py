@@ -15,21 +15,17 @@ PDF_REVIEWS = json.loads(
 PDF_PAGE_REVIEWS = {row["citationId"]: row for row in PDF_REVIEWS["corrections"]}
 
 
-def correct_verified_pdf_pages(citations):
-    """Reviewed physical pages in the final A/81/6 (Sect. 1) PDF.
+APPLIED_PAGE_REVIEWS = set()
 
-    Table 1.44 begins on p34, but its OA/XB rows continue on p35.
-    The resident coordinator regular-budget table 1.145 is on p137;
-    p139 instead contains the separate special-purpose trust-fund table.
-    Bind these corrections to released DOCX table identities and row labels,
-    never to an inferred offset or a similarly named table in another edition.
+
+def correct_verified_pdf_pages(citations):
+    """Reviewed physical PDF pages, bound to released citation identities.
+
+    Each correction names its citation, row label, PDF and column header;
+    never an inferred offset or a similarly named table in another edition.
+    `assert_page_reviews_applied` stops the export when a reviewed correction
+    no longer matches a released citation.
     """
-    prefix = 'ppb2027:A_81_6 (SECT. 1) PRELIMINARY|word/document.xml|'
-    reviewed = {
-        prefix + 't0054': (35, '(2) Other assessed', {'Executive direction and management', 'Subtotal, 2'}),
-        prefix + 't0055': (35, '(3) Extrabudgetary', {'Executive direction and management', 'Subtotal, 3', 'Total (1+2+3)'}),
-        prefix + 't0195': (137, 'Evolution of financial resources by object of expenditure', {'Grants and contributions', 'Total'}),
-    }
     for citation in citations:
         review = PDF_PAGE_REVIEWS.get(citation.get("citationId"))
         if (
@@ -43,15 +39,13 @@ def correct_verified_pdf_pages(citations):
                 pdfPageScope="row", pageStatus="located",
                 pageLocatedBy="reviewed_final_pdf_row",
             )
-            continue
-        match = reviewed.get(citation.get('tableId'))
-        if not match:
-            continue
-        page, title, rows = match
-        if citation.get('tableTitle') != title or citation.get('rowLabel') not in rows:
-            continue
-        citation.update(pdfPage=page, pdfPages=[page], pdfPageScope='row',
-                        pageStatus='located', pageLocatedBy='reviewed_final_pdf_row')
+            APPLIED_PAGE_REVIEWS.add(review["citationId"])
+
+
+def assert_page_reviews_applied():
+    stale = sorted(set(PDF_PAGE_REVIEWS) - APPLIED_PAGE_REVIEWS)
+    if stale:
+        raise ValueError(f"{len(stale)} reviewed PDF page corrections match no released citation: {stale[:5]}")
 
 
 def correct_ola_year(financial):
@@ -155,7 +149,6 @@ REVIEWED_SOURCE_DIFFERENCES = {
     ('proposed', 2027, 'section-5~department-of-peace-operations'): -9000,
     ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): 861200,
     ('proposed', 2025, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62'): -861200,
-    ('approved', 2024, 'section-1'): 10000,
     ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs~programme-of-work'): -156100,
     ('proposed', 2026, 'section-3~department-of-political-and-peacebuilding-affairs'): 156100,
     ('proposed', 2027, 'section-24~office-of-the-united-nations-high-commissioner-for-h-36b5a62~programme-of-work'): 180000,
@@ -431,27 +424,22 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
             node.pop('metricSources', None)
 
     if (metric, year) in (('approved', 2020), ('proposed', 2021)):
+        # financial-data-v1.8 lacked this printed row; v1.9+ (upstream fix of
+        # the 2019/2021 Regional Service Centre row) carries it. Check that
+        # the release node holds the printed cell and that Section 3 adds up.
         measure, column = ('appropriation', 2) if metric == 'approved' else ('requirements', 4)
-        amount, source = reviewed_reference(
+        amount, _ = reviewed_reference(
             financial, citation_source,
             f'ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c{column:04d}',
             year, measure, 'Provision for the share of special political missions for the Regional Service Centre', 32,
         )
+        support = nodes.get('section-3~regional-service-centre-share-for-special-political-missions')
+        if support is None or support['values'].get('regular_budget') != amount:
+            raise ValueError(f'{year} Section 3: the release has no Regional Service Centre row of {amount}')
         siblings = [n for n in nodes.values() if n['parentId'] == 'section-3']
         if (any('regular_budget' not in n['values'] for n in siblings)
-                or sum(n['amount'] for n in siblings) + amount != nodes['section-3']['amount']):
-            raise ValueError(f'{year} Section 3 children do not reconcile with the printed support allocation')
-        support = {
-            'id': 'section-3~regional-service-centre-share', 'parentId': 'section-3',
-            'tier': 'budget_unit', 'kind': 'allocation', 'code': None,
-            'label': 'Regional Service Centre share for special political missions',
-            'basis': 'printed', 'unitType': 'programme', 'role': 'source_node',
-        }
-        set_amount(support, amount, [source])
-        payload['nodes'].append(support)
-        coverage = payload['meta']['metricCoverage']
-        coverage['budgetUnits'] += 1
-        coverage['byMetric'][metric] += 1
+                or sum(n['amount'] for n in siblings) != nodes['section-3']['amount']):
+            raise ValueError(f'{year} Section 3 children do not reconcile with the section total')
 
     if metric == 'proposed' and year == 2021:
         # A/75/6 prints its proposed controls after recosting. The Sect. 31
