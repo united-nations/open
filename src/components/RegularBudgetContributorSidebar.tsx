@@ -169,7 +169,7 @@ export function RegularBudgetContributorSidebar({
               </dd>
               <dt>Payment status</dt>
               <dd className="text-end">
-                <LegendLabel label={status.label} color={status.color} />
+                <LegendLabel label={status.label} color={status.swatch} />
               </dd>
               <dt>Status as of</dt>
               <dd className="text-end">
@@ -178,11 +178,11 @@ export function RegularBudgetContributorSidebar({
             </dl>
             <FinancialPanelSection heading="Payment timing">
               <dl className="grid grid-cols-[1fr_auto] gap-2 text-sm">
-                <dt>Payment deadline</dt>
+                <dt>End of 30-day due period</dt>
                 <dd className="text-end">
                   {formatAssessmentDate(file.meta.due_date)}
                 </dd>
-                <dt>Paid in full</dt>
+                <dt>Listed as paid in full on</dt>
                 <dd className="text-end">
                   {member.payment_date
                     ? formatAssessmentDate(member.payment_date)
@@ -190,9 +190,11 @@ export function RegularBudgetContributorSidebar({
                 </dd>
               </dl>
               <p className="mt-2 text-sm text-gray-500">
-                The honour roll gives the date of full payment.
+                The honour roll gives the date of full payment. The 30-day due
+                period is the one in Financial Regulation 3.5, as the honour
+                roll states.
                 {SHOW_REGULAR_BUDGET_OUTSTANDING &&
-                  " The Committee reports outstanding balances on a separate date."}
+                  " Outstanding balances are reported on a separate date."}
               </p>
             </FinancialPanelSection>
           </>
@@ -202,6 +204,7 @@ export function RegularBudgetContributorSidebar({
             name={name}
             year={year}
             assessments={files}
+            assessment={member?.assessment_amount ?? null}
           />
         )}
         <FinancialPanelSection heading="Assessment history">
@@ -277,7 +280,7 @@ export function RegularBudgetContributorSidebar({
                         color={
                           REGULAR_BUDGET_STATUS_STYLES[
                             item.member.payment_status
-                          ].color
+                          ].swatch
                         }
                       />
                     </a>

@@ -295,11 +295,13 @@ export function CebAssessmentsTreemap() {
             {data && (
               <p className="text-sm text-gray-600">
                 This view covers {organizationCount} organizations in {year}.
-                Coverage varies by year. Totals include all reported amounts for
-                included organizations and are marked partial if some amounts
-                are missing. Same-year payments need an assessed amount to
-                appear in a tile. The List view also includes records without
-                drawable area.
+                Payments count in the year that the organization reported
+                receiving them, so a {year} assessment paid later does not
+                appear as paid towards {year}. Coverage varies by year. Totals
+                include all reported amounts for included organizations and are
+                marked partial if some amounts are missing. Same-year payments
+                need an assessed amount to appear in a tile. The List view also
+                includes records without drawable area.
               </p>
             )}
             {data && absent && (

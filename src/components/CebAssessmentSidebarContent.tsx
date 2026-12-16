@@ -1,6 +1,14 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import Link from "next/link";
+import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
+import { loadYearData } from "@/lib/data";
+import {
+  REGULAR_BUDGET_CONTRIBUTORS_PATH,
+  REGULAR_BUDGET_OUTSTANDING_SECTION,
+} from "@/lib/regularBudgetOutstanding";
+import type { RegularBudgetContributorsData } from "@/types";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { formatPercent } from "@un-eosg/ui/format-budget";
@@ -33,6 +41,51 @@ import { formatBudget } from "@/lib/contributors";
 import { useYearRanges } from "@/lib/useYearRanges";
 
 const colors = CEB_ASSESSMENT_COLORS;
+
+/**
+ * A link to the Member State's regular-budget panel (payment status and
+ * outstanding balance), only for Member States in the latest assessment.
+ */
+function RegularBudgetMemberLink({ name }: { name: string }) {
+  const { years } = useYearRanges().regularBudgetContributors;
+  const latest = Math.max(...years);
+  const load = useCallback(
+    () =>
+      loadYearData<RegularBudgetContributorsData>(
+        "regular-budget-contributors",
+        latest,
+      ).then(({ contributors }) =>
+        contributors.some((item) => item.name === name),
+      ),
+    [latest, name],
+  );
+  const { value: member, error } = useYearResource(
+    `${latest}:${name}`,
+    false,
+    false,
+    load,
+    false,
+  );
+  if (error)
+    return (
+      <p role="status" className="text-sm text-red-700">
+        Regular-budget membership could not be loaded.
+      </p>
+    );
+  if (!member) return null;
+  return (
+    <p className="text-sm" data-regular-budget-link>
+      <Link
+        href={`${REGULAR_BUDGET_CONTRIBUTORS_PATH}#regular-budget-contributor=${encodeURIComponent(name)}`}
+        className="text-un-blue-text underline underline-offset-2"
+      >
+        UN regular budget: honour-roll status
+        {SHOW_REGULAR_BUDGET_OUTSTANDING && " and outstanding balance"} of{" "}
+        {name}
+      </Link>
+    </p>
+  );
+}
 
 export function useCebAssessmentHistory(
   id: string | undefined,
@@ -349,6 +402,13 @@ export function CebAssessmentSidebarContent({
                   Show all {entities.length} {breakdown}
                 </button>
               )}
+              <p className="text-xs text-gray-600" data-paid-percent-note>
+                Paid % is the amount that the organization reported as received
+                in {year} towards its {year} assessment, divided by that
+                assessment. Payments received after the reporting period are not
+                included, so a low share or 0% can also mean that the payment
+                came later.
+              </p>
             </div>
           ) : (
             <p className="text-sm text-gray-600">
@@ -367,6 +427,21 @@ export function CebAssessmentSidebarContent({
               </p>
             </div>
           )}
+          {!byContributor && selected?.name && (
+            <RegularBudgetMemberLink name={selected.name} />
+          )}
+          {SHOW_REGULAR_BUDGET_OUTSTANDING &&
+            byContributor &&
+            selected?.name === "UN Secretariat" && (
+              <p className="text-sm">
+                <Link
+                  href={`${REGULAR_BUDGET_CONTRIBUTORS_PATH}#${REGULAR_BUDGET_OUTSTANDING_SECTION}`}
+                  className="text-un-blue-text underline underline-offset-2"
+                >
+                  Regular-budget balances by Member State
+                </Link>
+              </p>
+            )}
           {coverageNotes.map((note) => (
             <p key={note} className="text-xs text-gray-600">
               {note}

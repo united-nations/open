@@ -4,6 +4,8 @@ import { viewOptionIcons } from "@/components/viewOptionIcons";
 
 import { SectionHeading, ChartHeading } from "@/components/ContentHeading";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
@@ -16,7 +18,7 @@ import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { HierarchicalMultiSelect } from "@/components/ui/hierarchical-multi-select";
 import { TREND_CHART_HEIGHT } from "@/components/charts/trendLayout";
 import { YearNotice } from "@/components/YearNotice";
-import { useGlobalYear } from "@/lib/globalYear";
+import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import {
   RegularBudgetOutstandingTrendsChart,
   type AssessmentFiles,
@@ -40,13 +42,57 @@ import {
   outstandingChange,
   percentageOf,
   OUTSTANDING_TOTAL_COLOR,
+  REGULAR_BUDGET_OUTSTANDING_SECTION,
   assignOutstandingCountryColors,
 } from "@/lib/regularBudgetOutstanding";
 import type {
   RegularBudgetContributorsData,
   RegularBudgetOutstandingContributor,
+  RegularBudgetOutstandingData,
 } from "@/types";
 import { useListOptions } from "@/hooks/useListOptions";
+
+/**
+ * When the year shown is not the latest snapshot: one line that names the
+ * newer balance and offers to show it.
+ */
+export function NewerOutstandingSnapshot({
+  rows,
+  year,
+  name,
+  className = "mt-2",
+}: {
+  rows: readonly RegularBudgetOutstandingData[];
+  year: number;
+  /** A Member State; without it, the reported total. */
+  name?: string;
+  className?: string;
+}) {
+  const latest = rows.reduce<RegularBudgetOutstandingData | undefined>(
+    (best, row) => (!best || row.meta.year > best.meta.year ? row : best),
+    undefined,
+  );
+  if (!latest || latest.meta.year <= year) return null;
+  const amount = outstandingAmount(latest, name ? [name] : undefined);
+  return (
+    <p
+      className={`${className} flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-700`}
+      data-outstanding-newer
+    >
+      <span>
+        Newer balance: {amount === null ? "unavailable" : money(amount)} at{" "}
+        {date(latest.meta.as_of)}.
+      </span>
+      <button
+        type="button"
+        onClick={() => setGlobalYear(latest.meta.year)}
+        className="rounded-full bg-white px-3 py-0.5 font-medium text-un-blue-text ring-1 ring-gray-300 hover:ring-un-blue focus-visible:outline-2 focus-visible:outline-un-blue"
+      >
+        Show {latest.meta.year}
+      </button>
+    </p>
+  );
+}
 
 type SortKey = "name" | "amount" | "share" | "relative" | "change" | "percent";
 const TABLE_COLUMNS = "28% 13% 14% 21% 12% 12%";
@@ -103,6 +149,18 @@ export function RegularBudgetOutstandingView({
       active = false;
     };
   }, [assessmentYears]);
+  // A link from another page to this section: the section renders after its
+  // data loads, too late for the browser's own jump to the anchor.
+  const loaded = rows !== null;
+  useEffect(() => {
+    if (
+      loaded &&
+      window.location.hash === `#${REGULAR_BUDGET_OUTSTANDING_SECTION}`
+    )
+      document
+        .getElementById(REGULAR_BUDGET_OUTSTANDING_SECTION)
+        ?.scrollIntoView();
+  }, [loaded]);
   const snapshot = rows?.find((row) => row.meta.year === year);
   const previous = rows?.find((row) => row.meta.year === year - 1);
   const tableRows = useMemo(() => {
@@ -201,7 +259,7 @@ export function RegularBudgetOutstandingView({
           {
             name: "Sort by Member State",
             amount:
-              "Balance the Committee reports as outstanding on this date, including earlier years",
+              "Balance reported as outstanding on this date, including earlier years",
             share:
               "Country balance divided by the reported total at this snapshot",
             relative:
@@ -238,19 +296,29 @@ export function RegularBudgetOutstandingView({
     <section
       className="mt-8 scroll-mt-40 space-y-3 border-t border-gray-200 pt-4"
       aria-labelledby="outstanding-heading"
-      id="regular-budget-outstanding"
+      id={REGULAR_BUDGET_OUTSTANDING_SECTION}
     >
       <div>
         <SectionHeading
           id="outstanding-heading"
-          anchor="regular-budget-outstanding"
+          anchor={REGULAR_BUDGET_OUTSTANDING_SECTION}
         >
           Outstanding contributions
         </SectionHeading>
         <p className="mt-2 text-gray-600">
-          The Committee on Contributions reports these balances on the date
-          shown. They include earlier years.
+          Assessed contributions unpaid on the date shown, from the UN financial
+          situation presentations. A balance includes earlier years, so it can
+          be larger than one year’s assessment. For balances of other UN
+          organizations, see{" "}
+          <Link
+            href={SYSTEM_ASSESSMENTS_PATH}
+            className="text-un-blue-text underline underline-offset-2"
+          >
+            System assessed contributions
+          </Link>
+          .
         </p>
+        {snapshot && <NewerOutstandingSnapshot rows={rows} year={year} />}
       </div>
       {!snapshot ? (
         <YearNotice
@@ -284,18 +352,12 @@ export function RegularBudgetOutstandingView({
                 value={view}
                 onValueChange={setView}
               />
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="text-sm whitespace-nowrap text-gray-600"
-                  title={date(snapshot.meta.as_of)}
-                >
-                  {new Intl.DateTimeFormat("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    timeZone: "UTC",
-                  }).format(new Date(`${snapshot.meta.as_of}T00:00:00Z`))}
+              <p className="text-sm text-gray-600" data-outstanding-as-of>
+                Outstanding at{" "}
+                <span className="font-medium whitespace-nowrap text-gray-900">
+                  {date(snapshot.meta.as_of)}
                 </span>
-              </div>
+              </p>
               <dl
                 className="ml-auto flex items-center gap-6 text-right"
                 data-outstanding-summary

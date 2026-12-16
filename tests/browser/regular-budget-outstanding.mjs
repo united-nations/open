@@ -35,7 +35,7 @@ try {
     .locator("[data-outstanding-trend] .recharts-line-curve")
     .first()
     .waitFor();
-  await section.getByText("Sep 30", { exact: true }).waitFor();
+  await section.getByText("30 September 2026", { exact: true }).waitFor();
   const spacing = await section.evaluate((element) => {
     const plot = element.querySelector('[style*="--grouped-treemap-height"]');
     const controls = element.querySelector("[data-outstanding-controls]");
@@ -107,11 +107,13 @@ try {
   assert.equal(Math.min(...outstandingYears), 2018);
   await page.goto(`${url}?year=2018`, { waitUntil: "networkidle" });
   assert.equal(await selectedYearLabel(yearSelector(page)), "2018 · no data");
-  await section.getByText("Sep 30", { exact: true }).waitFor();
+  await section.getByText("30 September 2018", { exact: true }).waitFor();
   await section
     .getByRole("button", { name: "United States of America", exact: true })
     .click();
-  await dialog.getByText("At 30 September 2018", { exact: true }).waitFor();
+  await dialog
+    .getByText("Outstanding at 30 September 2018", { exact: true })
+    .waitFor();
   assert.match(
     await dialog.locator("[data-country-outstanding]").innerText(),
     /842/,
@@ -128,9 +130,11 @@ try {
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
   await chooseYear(yearSelector(page), "2019");
-  await section.getByText("Oct 4", { exact: true }).waitFor();
+  await section.getByText("4 October 2019", { exact: true }).waitFor();
   await section.getByRole("button", { name: "Mexico", exact: true }).click();
-  await dialog.getByText("At 4 October 2019", { exact: true }).waitFor();
+  await dialog
+    .getByText("Outstanding at 4 October 2019", { exact: true })
+    .waitFor();
   await dialog
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
@@ -138,13 +142,15 @@ try {
   await page.evaluate(() => {
     window.location.hash = "regular-budget-contributor=Japan";
   });
-  await dialog.getByText("At 4 October 2019", { exact: true }).waitFor();
+  await dialog
+    .getByText("Outstanding at 4 October 2019", { exact: true })
+    .waitFor();
   assert.equal(urlYear(page), 2019);
   await dialog
     .getByRole("button", { name: "Close contributor details", exact: true })
     .click();
   await chooseYear(yearSelector(page), "2026");
-  await section.getByText("Sep 30", { exact: true }).waitFor();
+  await section.getByText("30 September 2026", { exact: true }).waitFor();
   await section.getByText("Table", { exact: true }).click();
   const table = section.locator("[data-outstanding-table]");
   assert.equal(await table.locator("tbody tr").count(), 193);

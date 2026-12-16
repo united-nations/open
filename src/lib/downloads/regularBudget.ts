@@ -75,7 +75,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     key: "payment_status",
     type: "text",
     description:
-      "Paid in full on time, Paid in full after due date, or Not listed as paid in full (on the honour roll as of honour_roll_as_of).",
+      "Paid in full within 30 days, Paid in full after 30 days, or Not listed as paid in full: how the honour roll of honour_roll_as_of lists the Member State.",
   },
   {
     key: "payment_date",
@@ -85,7 +85,8 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
   {
     key: "due_date",
     type: "date",
-    description: "Due date for payment in full on time.",
+    description:
+      "Last day of the 30-day due period that the honour roll gives (Financial Regulation 3.5).",
   },
   {
     key: "honour_roll_as_of",

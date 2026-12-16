@@ -1,6 +1,10 @@
 import type { RegularBudgetOutstandingData } from "@/types";
 import { formatBudget, formatPercent } from "@un-eosg/ui/format-budget";
 
+export const REGULAR_BUDGET_CONTRIBUTORS_PATH =
+  "/secretariat/programme-budget/contributors/";
+export const REGULAR_BUDGET_OUTSTANDING_SECTION = "regular-budget-outstanding";
+
 export const OUTSTANDING_TOTAL_COLOR = "var(--color-au-chico)";
 
 const COUNTRY_COLORS = [

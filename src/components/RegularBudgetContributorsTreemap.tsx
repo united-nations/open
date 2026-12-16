@@ -35,6 +35,7 @@ import {
   REGULAR_BUDGET_STATUS_ORDER as STATUS_ORDER,
   REGULAR_BUDGET_STATUS_STYLES as STATUS_STYLES,
   formatAssessmentCurrency as formatCurrency,
+  formatAssessmentDate,
   regularBudgetAssessmentSources,
 } from "@/lib/regularBudgetContributors";
 import { RegularBudgetContributorSidebar } from "@/components/RegularBudgetContributorSidebar";
@@ -211,7 +212,7 @@ export function RegularBudgetContributorsTreemap() {
                       <LegendLabel
                         key={status}
                         label={`${style.label} (${statusCount(data, status)})`}
-                        color={style.color}
+                        color={style.swatch}
                         selected={!hiddenGroups.includes(status)}
                         onToggle={() =>
                           setHiddenGroups((current) =>
@@ -224,6 +225,31 @@ export function RegularBudgetContributorsTreemap() {
                     );
                   })}
                 </div>
+                <p
+                  className="basis-full text-sm text-gray-600"
+                  data-payment-status-note
+                >
+                  Tiles show each Member State’s {data.meta.year} assessment,
+                  grouped by the honour roll of{" "}
+                  {formatAssessmentDate(data.meta.as_of)}. It lists Member
+                  States that paid in full within the 30-day due period of
+                  Financial Regulation 3.5 (to{" "}
+                  {formatAssessmentDate(data.meta.due_date)}) and those that
+                  paid in full later.
+                  {SHOW_REGULAR_BUDGET_OUTSTANDING && (
+                    <>
+                      {" "}
+                      Amounts are assessments, not amounts owed: see{" "}
+                      <a
+                        href="#regular-budget-outstanding"
+                        className="text-un-blue-text underline underline-offset-2"
+                      >
+                        outstanding contributions
+                      </a>{" "}
+                      for unpaid balances, which include earlier years.
+                    </>
+                  )}
+                </p>
               </div>
             }
             rows={rows

@@ -11,6 +11,7 @@ import {
   formatAssessmentCurrency as money,
   formatAssessmentDate as date,
 } from "@/lib/regularBudgetContributors";
+import { NewerOutstandingSnapshot } from "@/components/RegularBudgetOutstandingView";
 import {
   outstandingAmount,
   outstandingSourceUrl,
@@ -20,10 +21,13 @@ export function RegularBudgetOutstandingSidebarHistory({
   name,
   year,
   assessments,
+  assessment,
 }: {
   name: string;
   year: number;
   assessments: AssessmentFiles;
+  /** This Member State's assessment for the year, if published. */
+  assessment: number | null;
 }) {
   const { rows, error } = useRegularBudgetOutstanding();
   const snapshot = rows?.find((row) => row.meta.year === year);
@@ -49,8 +53,14 @@ export function RegularBudgetOutstandingSidebarHistory({
                 {money(amount)}
               </p>
               <p className="mt-1 text-sm text-gray-600">
-                At {date(snapshot.meta.as_of)}
+                Outstanding at {date(snapshot.meta.as_of)}
               </p>
+              <NewerOutstandingSnapshot
+                rows={rows}
+                year={year}
+                name={name}
+                className="mt-2"
+              />
               <dl className="mt-3 grid grid-cols-[1fr_auto] gap-2 text-sm">
                 {outstandingMetricRows(
                   snapshot,
@@ -71,9 +81,13 @@ export function RegularBudgetOutstandingSidebarHistory({
               Outstanding balance unavailable for {year}.
             </p>
           )}
-          <p className="my-3 text-sm text-gray-600">
-            The balance includes earlier years. The percentage compares it with
-            one year’s assessment.
+          <p className="my-3 text-sm text-gray-600" data-outstanding-relation>
+            {assessment !== null
+              ? `The ${year} assessment above (${money(assessment)}) is the amount for that year only. `
+              : ""}
+            The outstanding balance is what was unpaid on the date shown,
+            including earlier years, so it can be larger than one year’s
+            assessment. The percentage compares the two.
           </p>
           <RegularBudgetOutstandingTrendsChart
             rows={rows}
