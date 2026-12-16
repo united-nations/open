@@ -36,11 +36,12 @@ export default function SystemOrganizationsPage() {
       <PageBody>
         <OrganizationsOverview>
           <p>
-            The chart groups organizations using the official{" "}
+            The groups in the chart are based on the official{" "}
             <a href="https://sdgs.un.org/sites/default/files/2025-05/un_system_chart.pdf">
               UN System Chart
             </a>
-            .
+            . Organizations that the UN System Chart does not show, or shows
+            only as subsidiary bodies, are placed in one of these groups.
           </p>
           <p>
             The World Bank Group and the International Monetary Fund (IMF) are
