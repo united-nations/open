@@ -1,0 +1,18 @@
+---
+id: overview-not-consolidated
+kind: limitation
+audience: public
+datasets: [arwo, trust-funds]
+charts: [secretariat-overview, trust-fund-contributors]
+aliases: [double counting, transfers between funds, United Nations General Fund, consolidation]
+short: "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again when the trust fund spends it."
+sources:
+  - { label: "Schedules of individual trust funds, 2025, schedule 6.22.1 (Special Purpose Trust Fund for the Reinvigorated Resident Coordinator System)", url: "https://www.un.org/en/ga/fifth/" }
+owner: open-data
+last_checked: 2026-12-16
+status: current
+---
+
+The overview adds regular-budget expenditure and trust-fund expenses without eliminating transfers between them. For example, in 2025 the regular budget transferred $66.8 million to the trust fund for the resident coordinator system; that amount is in the regular-budget expenditure of the Development Coordination Office and again in the expenses of the trust fund. From 2019 to 2024, the transfer was about $13.4 million a year.
+
+The trust-fund contributor view lists such transfers, and transfers from missions and from other trust funds, together with external contributors. For example, the United Nations General Fund transferred $69.5 million to trust funds in 2025. These amounts are not new money from outside the Secretariat.

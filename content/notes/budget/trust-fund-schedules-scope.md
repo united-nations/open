@@ -15,3 +15,5 @@ status: current
 Transfers between funds can make the same money appear more than once.
 
 For 2023 and 2024 only, the data also give the expenditure of four entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Where the page includes these four entities, its year totals for 2023 and 2024 are not comparable with the other years, which show the trust-fund schedules only.
+
+The International Trade Centre figures are its audited US-dollar expenses: $112.0 million in 2023 and $117.3 million in 2024. The Secretariat overview divides the Swiss-franc expenditure in the budget documents by the UN budget rate of the following year, which gives $115.0 million and $125.3 million. Neither figure is changed to agree with the other.

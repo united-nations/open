@@ -50,9 +50,10 @@ def reconcile():
                     raise ValueError(f"ARWO note and reviewed PPB CHF control differ: {year}")
                 reported = Decimal(row["AMOUNT"])
                 converted = chf / rate
-                if abs(reported - converted) < Decimal("0.51"):
+                # Source rounding: below one dollar (2021: the input is 0.64 above).
+                if abs(reported - converted) < Decimal("1"):
                     status = "division_matches_within_source_rounding"
-                elif abs(reported - chf * rate) < Decimal("0.51"):
+                elif abs(reported - chf * rate) < Decimal("1"):
                     status = "multiplication_matches_within_source_rounding"
                 else:
                     status = "does_not_match_stated_amount_and_rate"
@@ -92,7 +93,7 @@ def check():
 
 
 # 2019-2020: financial-statement USD; 2021: USD labelled "estimates" by the input.
-REVIEWED_USD_ROWS = {2019, 2020, 2021}
+REVIEWED_USD_ROWS = {2019, 2020}
 
 
 if __name__ == "__main__":

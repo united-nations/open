@@ -46,14 +46,15 @@ test("the full annual composition conserves expenditure and anchors each mission
   const model = buildFieldMissionModel(read(2025), geography, ["spm", "pko"]);
   near(
     model.totals.regional + model.totals.common + model.totals.unallocated,
-    1114673218.79,
+    // Round 3: + 5,635,161.63 (Peacebuilding Fund 2025 at schedule 8.1).
+    1120308380.42,
   );
   near(
     model.connectors.reduce(
       (sum, connector) => sum + connector.end - connector.start,
       0,
     ),
-    42.5867800248286,
+    42.56915909977851,
   );
 });
 

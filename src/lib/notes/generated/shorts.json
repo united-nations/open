@@ -212,7 +212,7 @@
   },
   "itc-estimate": {
     "kind": "limitation",
-    "short": "From 2022, International Trade Centre expenditure is converted from Swiss francs at the UN budget rate of the following year. The 2021 figure is an estimate.",
+    "short": "From 2021, International Trade Centre expenditure is converted from Swiss francs at the UN budget rate of the following year.",
     "charts": ["secretariat-overview"]
   },
   "latest-year": {
@@ -275,10 +275,15 @@
     "rank": 3,
     "charts": ["rb-contributors"]
   },
-  "overview-2025-irmct-budget": {
+  "overview-2025-sources": {
     "kind": "limitation",
-    "short": "For 2025, the Residual Mechanism figure is its approved budget, because its 2025 expenditure is not yet published. Peacekeeping figures for 2025 are expenditure for July 2024 to June 2025.",
+    "short": "Peacekeeping figures are for the July–June year that ends in the year shown (2025: July 2024 to June 2025). The 2025 Residual Mechanism figure is audited expenditure.",
     "charts": ["secretariat-overview"]
+  },
+  "overview-not-consolidated": {
+    "kind": "limitation",
+    "short": "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again when the trust fund spends it.",
+    "charts": ["secretariat-overview", "trust-fund-contributors"]
   },
   "pooled-funds-not-additive": {
     "kind": "faq",

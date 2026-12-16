@@ -22,6 +22,7 @@ from trust_fund_frontend_exports import (  # noqa: E402
     selected_contribution_rows,
     merged_transfer_label,
     merge_spelling_variants,
+    name_key,
     DAMAGED_TITLE,
     REVIEWED_FUND_TITLES,
 )
@@ -327,7 +328,24 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         self.assertEqual(merge_spelling_variants(names, pd.Series([1, 2, 3, 4])).tolist(),
                          ["Viet Nam", "Viet Nam", "Viet Nam", "Japan"])
         names = pd.Series(["Côte D'Ivoire", "Cote D'Ivoire", "Côte D'Ivoire"])
-        self.assertEqual(set(merge_spelling_variants(names, pd.Series([1, 2, 3]))), {"Côte D'Ivoire"})
+        self.assertEqual(set(merge_spelling_variants(names, pd.Series([1, 2, 3]))), {"Côte d'Ivoire"})
+        # Review S3-08: Member States take the roster name; a trailing code or
+        # acronym and a leading "The" do not make a second counterparty.
+        names = pd.Series(["Iran", "Iran (Islamic Republic of)", "Democratic Republic of Congo",
+                           "Czech Republic", "Republic of Congo", "Bolivia", "Micronesia"])
+        self.assertEqual(merge_spelling_variants(names, pd.Series([1] * 7)).tolist(),
+                         ["Iran (Islamic Republic of)", "Iran (Islamic Republic of)",
+                          "Democratic Republic of the Congo", "Czechia", "Congo",
+                          "Bolivia (Plurinational State of)", "Micronesia (Federated States of)"])
+        for a, b in [("Central Emergency Response Fund (CER)", "Central Emergency Response Fund (CERF)"),
+                     ("UN Peacebuilding Fund", "UN Peacebuilding Fund - PBF"),
+                     ("The Tides Foundation", "Tides Foundation")]:
+            self.assertEqual(name_key(a), name_key(b))
+        self.assertNotEqual(name_key("National Port Authority - Peru"), name_key("National Port Authority - Haiti"))
+        # An all-year universe gives one name in every year.
+        universe = pd.Series(["World Bank - WB", "World Bank - WB", "World Bank - WB", "World Bank"])
+        self.assertEqual(merge_spelling_variants(pd.Series(["World Bank"]), pd.Series([1]), universe).tolist(),
+                         ["World Bank - WB"])
 
     def test_damaged_font_titles_have_reviewed_titles(self) -> None:
         self.assertIn("827 (1993)", REVIEWED_FUND_TITLES["IOA"])
@@ -339,22 +357,26 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         import re
         root = Path(__file__).resolve().parents[2] / "public/data"
         legitimate_coded_donors = {"The Pacific Community (SPC)", "Corporacion de Desarrollo Productivo (CDP)"}
+        every_year: dict[str, set[str]] = {}
         for year in range(2017, 2026):
             payload = json.loads((root / f"trust-fund-contributors-{year}.json").read_text())
             keys: dict[str, str] = {}
             for contributor in payload["contributors"]:
+                every_year.setdefault(name_key(contributor["name"]), set()).add(contributor["name"])
                 name = contributor["name"]
                 voluntary = any(flow["type"] == "voluntary_contribution" for flow in contributor["flows"])
                 if voluntary and re.search(r"\([A-Z0-9]{3}\)$", name):
                     self.assertIn(name, legitimate_coded_donors, (year, name))
                 self.assertFalse(re.search(r"(?:\s/[a-z]|\s-|\bof|\bNorthern)$", name), (year, name))
-                import unicodedata
-                key = re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().casefold())
+                key = name_key(name)
                 self.assertFalse(name.casefold().startswith("internal from/(to)"), (year, name))
                 self.assertNotIn(key, keys, (year, name, keys.get(key)))
                 keys[key] = name
             for adjustment in payload["adjustments"]:
                 self.assertNotRegex(adjustment["label"], r"(?i)(?:from/\(to\)|\(to\)/from).*(?:from/\(to\)|\(to\)/from)")
+        # Review S3-08: one name per counterparty in all years, so the
+        # contributor sidebar (exact name match) shows one trend.
+        self.assertEqual({k: v for k, v in every_year.items() if len(v) > 1}, {})
 
 
     def test_published_fund_labels_are_current(self) -> None:

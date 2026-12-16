@@ -202,9 +202,9 @@ export default function AboutPage() {
                 <li>
                   The 2025 Secretariat overview gives peacekeeping and support
                   account expenditure from the performance reports in place of
-                  the apportionments, and the approved budget of the
-                  International Residual Mechanism for Criminal Tribunals,
-                  because its 2025 expenditure is not yet published. The
+                  the apportionments. The 2025 figure of the International
+                  Residual Mechanism for Criminal Tribunals is its expenditure
+                  in its audited financial statements (A/81/5/Add.15). The
                   download gives the basis of each amount.
                 </li>
               </ul>

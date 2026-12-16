@@ -56,7 +56,7 @@ function isEarlierEdition(reference: string, year: number | undefined) {
 /**
  * True for an amount that the overview takes from a budget document in Swiss
  * francs, divided by the UN budget rate of the following year: ITC's extrabudgetary amount
- * from 2022 (python/secretariat_ledger.py labels it amountBasis
+ * from 2021 (python/secretariat_ledger.py labels it amountBasis
  * "converted_expenditure" with its source). Without a label, an ITC
  * extrabudgetary record that cites an earlier budget edition counts too.
  */
@@ -73,8 +73,8 @@ export function isConvertedAmount(record: AmountRecord): boolean {
 
 /**
  * The converted or estimated part of one entity's records and its source, or
- * null if none. An "estimate" amountBasis (ITC 2021) counts, so the panel can
- * call it an estimate.
+ * null if none. An "estimate" amountBasis counts too (no current record has
+ * one), so the panel can call it an estimate.
  */
 export function convertedAmount(
   records: readonly AmountRecord[],

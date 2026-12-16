@@ -181,11 +181,11 @@ console.log(JSON.stringify({
 }));
 `,
   );
-  assert.deepEqual(result.special, [
-    "2021 ITC estimate",
-    "2025 MICT approved_budget",
-  ]);
+  // Review S3-05/S3-06: ITC 2021 is converted expenditure; IRMCT 2025 is
+  // audited expenditure (A/81/5/Add.15). No row is an estimate or a budget.
+  assert.deepEqual(result.special, []);
   assert.deepEqual(result.converted, [
+    "2021 ITC",
     "2022 ITC",
     "2023 ITC",
     "2024 ITC",

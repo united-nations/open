@@ -646,9 +646,24 @@
       "exchange rate",
       "budget rate"
     ],
-    "short": "From 2022, International Trade Centre expenditure is converted from Swiss francs at the UN budget rate of the following year. The 2021 figure is an estimate.",
-    "html": "<p>The budget documents print the extrabudgetary expenditure of the International Trade Centre in Swiss francs. From 2022, the amount is divided by the UN budget rate of the year after the expenditure year. For example, the 2022 expenditure of CHF 109.8 million is divided by 0.9272, the rate for 2023, which gives $118.4 million. These are budget-rate equivalents, not US-dollar amounts that the source reports.</p>\n<p>The 2021 extrabudgetary figure is an estimate in the source data, not final expenditure. The 2019 and 2020 figures are US-dollar expenses from the financial statements.</p>",
+    "short": "From 2021, International Trade Centre expenditure is converted from Swiss francs at the UN budget rate of the following year.",
+    "html": "<p>The budget documents print the extrabudgetary expenditure of the International Trade Centre in Swiss francs. From 2021, the amount is divided by the UN budget rate of the year after the expenditure year. For example, the 2022 expenditure of CHF 109.8 million is divided by 0.9272, the rate for 2023, which gives $118.4 million. These are budget-rate equivalents, not US-dollar amounts that the source reports.</p>\n<p>The 2021 expenditure of CHF 98.0 million is divided by 0.9235, the rate for 2022, which gives $106.1 million. The 2019 figure, $79.3 million, is the US-dollar expenditure of funds other than the regular budget in the International Trade Centre&#39;s audited financial statements; it is not the CHF 91.3 million that the budget document prints. No printed source is identified for the 2020 figure, $86.4 million.</p>\n<p>The Trust funds page shows the audited US-dollar expenses of the International Trade Centre. For 2023 and 2024, these are lower than the overview&#39;s budget-rate equivalents: $112.0 million against $115.0 million, and $117.3 million against $125.3 million.</p>",
     "sources": [
+      {
+        "label": "A/77/6 (Sect. 13)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/77/6(Sect.13)&l=en&t=pdf",
+        "page": 14
+      },
+      {
+        "label": "A/77/632, appendix I.B (2022 rate)",
+        "url": "https://documents.un.org/doc/undoc/gen/n22/724/53/pdf/n2272453.pdf",
+        "page": 37
+      },
+      {
+        "label": "A/75/5 (Vol. III), note on budget comparison",
+        "url": "https://documents.un.org/api/symbol/access?s=A/75/5(Vol.III)&l=en&t=pdf",
+        "page": 94
+      },
       {
         "label": "A/78/6 (Sect. 13)",
         "url": "https://documents.un.org/api/symbol/access?s=A/78/6(Sect.13)&l=en&t=pdf"
@@ -888,24 +903,21 @@
     "datasets": ["rb-outstanding", "rb-honour-roll"],
     "charts": ["rb-contributors"]
   },
-  "overview-2025-irmct-budget": {
-    "id": "overview-2025-irmct-budget",
+  "overview-2025-sources": {
+    "id": "overview-2025-sources",
     "kind": "limitation",
     "aliases": [
+      "fiscal year",
+      "July to June",
       "apportionment",
-      "approved budget",
+      "performance report",
       "2025",
       "Residual Mechanism",
       "International Residual Mechanism for Criminal Tribunals"
     ],
-    "short": "For 2025, the Residual Mechanism figure is its approved budget, because its 2025 expenditure is not yet published. Peacekeeping figures for 2025 are expenditure for July 2024 to June 2025.",
+    "short": "Peacekeeping figures are for the July–June year that ends in the year shown (2025: July 2024 to June 2025). The 2025 Residual Mechanism figure is audited expenditure.",
     "html": "",
     "sources": [
-      {
-        "label": "A/80/505, table 10",
-        "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F505&l=en&t=pdf",
-        "page": 19
-      },
       {
         "label": "A/80/643, table 25",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F643&l=en&t=pdf",
@@ -915,11 +927,37 @@
         "label": "A/80/631, table 2",
         "url": "https://documents.un.org/api/symbol/access?s=A%2F80%2F631&l=en&t=pdf",
         "page": 12
+      },
+      {
+        "label": "A/81/5/Add.15, statement V",
+        "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F5%2FAdd.15&l=en&t=pdf",
+        "page": 46
       }
     ],
     "see": [],
     "datasets": ["arwo", "pk-budget"],
     "charts": ["secretariat-overview"]
+  },
+  "overview-not-consolidated": {
+    "id": "overview-not-consolidated",
+    "kind": "limitation",
+    "aliases": [
+      "double counting",
+      "transfers between funds",
+      "United Nations General Fund",
+      "consolidation"
+    ],
+    "short": "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again when the trust fund spends it.",
+    "html": "<p>The overview adds regular-budget expenditure and trust-fund expenses without eliminating transfers between them. For example, in 2025 the regular budget transferred $66.8 million to the trust fund for the resident coordinator system; that amount is in the regular-budget expenditure of the Development Coordination Office and again in the expenses of the trust fund. From 2019 to 2024, the transfer was about $13.4 million a year.</p>\n<p>The trust-fund contributor view lists such transfers, and transfers from missions and from other trust funds, together with external contributors. For example, the United Nations General Fund transferred $69.5 million to trust funds in 2025. These amounts are not new money from outside the Secretariat.</p>",
+    "sources": [
+      {
+        "label": "Schedules of individual trust funds, 2025, schedule 6.22.1 (Special Purpose Trust Fund for the Reinvigorated Resident Coordinator System)",
+        "url": "https://www.un.org/en/ga/fifth/"
+      }
+    ],
+    "see": [],
+    "datasets": ["arwo", "trust-funds"],
+    "charts": ["secretariat-overview", "trust-fund-contributors"]
   },
   "pooled-funds-not-additive": {
     "id": "pooled-funds-not-additive",
@@ -1105,7 +1143,7 @@
       "regular budget"
     ],
     "short": "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents.",
-    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.61bn. This total combines budget expenditure and financial-statement figures. The 2025 assessed figure for the Residual Mechanism is its approved budget, because no printed 2025 expenditure was available.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
+    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.62bn. This total combines budget expenditure and financial-statement figures.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -1261,7 +1299,7 @@
     "term": "Trust fund accounts",
     "aliases": ["schedules of individual trust funds", "trust funds"],
     "short": "Figures are the expenditure of Secretariat trust funds from the audited schedules of individual trust funds.",
-    "html": "<p>Transfers between funds can make the same money appear more than once.</p>\n<p>For 2023 and 2024 only, the data also give the expenditure of four entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Where the page includes these four entities, its year totals for 2023 and 2024 are not comparable with the other years, which show the trust-fund schedules only.</p>",
+    "html": "<p>Transfers between funds can make the same money appear more than once.</p>\n<p>For 2023 and 2024 only, the data also give the expenditure of four entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Where the page includes these four entities, its year totals for 2023 and 2024 are not comparable with the other years, which show the trust-fund schedules only.</p>\n<p>The International Trade Centre figures are its audited US-dollar expenses: $112.0 million in 2023 and $117.3 million in 2024. The Secretariat overview divides the Swiss-franc expenditure in the budget documents by the UN budget rate of the following year, which gives $115.0 million and $125.3 million. Neither figure is changed to agree with the other.</p>",
     "sources": [],
     "see": [],
     "datasets": ["trust-funds"],

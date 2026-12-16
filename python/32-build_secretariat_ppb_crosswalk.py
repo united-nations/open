@@ -88,7 +88,6 @@ NO_UNIT: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "OSCS": ("no-unit", _ALL),
     "OSLA": ("no-unit", _ALL),
     "OSRSG Migration": ("no-unit", _ALL),
-    "SWEO": ("no-unit", (2019, 2020, 2021, 2022, 2024)),
     "UNAOC": ("no-unit", (2019, 2020, 2021, 2022, 2023)),  # own unit from 2024
     "UNGC": ("no-unit", _ALL),
     "UNIDIR": ("no-unit", _ALL),

@@ -41965,7 +41965,7 @@
       ]
     },
     {
-      "name": "United Nations Development Programme - UNDP",
+      "name": "United Nations Development Programme",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -52454,6 +52454,161 @@
       ]
     },
     {
+      "name": "Central Emergency Response Fund (CER)",
+      "flows": [
+        {
+          "type": "other_transfer_allocation_internal_transfers",
+          "group": "internal",
+          "label": "Internal transfers",
+          "amount_usd": 7992658,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "HCA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Internal transfers",
+              "pdfPage": 323,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1443439,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "MNA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Internal transfers",
+              "pdfPage": 332,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6549219,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Mixed",
+      "amount_usd": 7992658,
+      "positive_amount_usd": 7992658,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "From/(To) Central Emergency Response Fund (CER)",
+        "From/(To) Central Emergency Response Fund (CERF)"
+      ],
+      "destinations": [
+        {
+          "fund_code": "MNA",
+          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
+          "entity_code": "UNMAS",
+          "entity_name": "UNMAS",
+          "entity_id": "trust-fund-entity:UNMAS",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 6549219,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "MNA — Internal transfers",
+                  "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.12.1 — Internal transfers",
+                  "pdfPage": 332,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 6549219,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 6549219,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "MNA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.12.1 — Internal transfers",
+              "pdfPage": 332,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 6549219,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "HCA",
+          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "other_transfer_allocation_internal_transfers",
+              "group": "internal",
+              "label": "Internal transfers",
+              "amount_usd": 1443439,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "HCA — Internal transfers",
+                  "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 4.9.1 — Internal transfers",
+                  "pdfPage": 323,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 1443439,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 1443439,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "HCA — Internal transfers",
+              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.9.1 — Internal transfers",
+              "pdfPage": 323,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 1443439,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Russian Federation",
       "flows": [
         {
@@ -55133,14 +55288,29 @@
       ]
     },
     {
-      "name": "UN Peacebuilding Fund - PBF",
+      "name": "UN Peacebuilding Fund",
       "flows": [
         {
           "type": "other_transfer_allocation_contributions",
           "group": "inter_organizational",
           "label": "Inter-organizational arrangements",
-          "amount_usd": 6751726,
+          "amount_usd": 6749607,
           "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "AHA — Inter-agency contributions and transfers",
+              "rowLabel": "UN Peacebuilding Fund",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
+              "pdfPage": 297,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": -2119,
+                "currency": "USD"
+              }
+            },
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
@@ -55160,10 +55330,11 @@
         }
       ],
       "counterparty_group": "Mixed",
-      "amount_usd": 6751726,
+      "amount_usd": 6749607,
       "positive_amount_usd": 6751726,
-      "negative_amount_usd": 0,
+      "negative_amount_usd": -2119,
       "reported_names": [
+        "UN Peacebuilding Fund",
         "UN Peacebuilding Fund - PBF"
       ],
       "destinations": [
@@ -55217,90 +55388,53 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "Central Emergency Response Fund (CERF)",
-      "flows": [
+        },
         {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 6549219,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "MNA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Internal transfers",
-              "pdfPage": 332,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 6549219,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 6549219,
-      "positive_amount_usd": 6549219,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Central Emergency Response Fund (CERF)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "MNA",
-          "fund_name": "Voluntary Trust Fund for Assistance in Mine Action",
-          "entity_code": "UNMAS",
-          "entity_name": "UNMAS",
-          "entity_id": "trust-fund-entity:UNMAS",
+          "fund_code": "AHA",
+          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
+          "entity_code": "OHCHR",
+          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
+          "entity_id": "trust-fund-entity:OHCHR",
           "mapping_status": "mapped",
           "flows": [
             {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 6549219,
+              "type": "other_transfer_allocation_contributions",
+              "group": "inter_organizational",
+              "label": "Inter-organizational arrangements",
+              "amount_usd": -2119,
               "supportingSources": [
                 {
                   "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
                   "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "MNA — Internal transfers",
-                  "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+                  "label": "AHA — Inter-agency contributions and transfers",
+                  "rowLabel": "UN Peacebuilding Fund",
                   "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.12.1 — Internal transfers",
-                  "pdfPage": 332,
+                  "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
+                  "pdfPage": 297,
                   "pdfPageScope": "row",
                   "pageStatus": "extracted_pdf_row",
                   "operand": {
-                    "amount": 6549219,
+                    "amount": -2119,
                     "currency": "USD"
                   }
                 }
               ]
             }
           ],
-          "amount_usd": 6549219,
+          "amount_usd": -2119,
           "supportingSources": [
             {
               "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
               "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "MNA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CERF)",
+              "label": "AHA — Inter-agency contributions and transfers",
+              "rowLabel": "UN Peacebuilding Fund",
               "columnHeader": "Total",
-              "tableTitle": "Schedule 4.12.1 — Internal transfers",
-              "pdfPage": 332,
+              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
+              "pdfPage": 297,
               "pdfPageScope": "row",
               "pageStatus": "extracted_pdf_row",
               "operand": {
-                "amount": 6549219,
+                "amount": -2119,
                 "currency": "USD"
               }
             }
@@ -59841,7 +59975,7 @@
       ]
     },
     {
-      "name": "Foundation To Promote Open Society",
+      "name": "Foundation to Promote Open Society",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -59929,7 +60063,7 @@
       ]
     },
     {
-      "name": "Green Climate Fund - Gcfund",
+      "name": "Green Climate Fund - GCfund",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -60501,7 +60635,7 @@
       ]
     },
     {
-      "name": "Venezuela",
+      "name": "Venezuela (Bolivarian Republic of)",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -64456,7 +64590,7 @@
       ]
     },
     {
-      "name": "World Bank - WB",
+      "name": "World Bank",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -66365,7 +66499,7 @@
       ]
     },
     {
-      "name": "African Export Import Bank",
+      "name": "African Export-Import Bank",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -67465,7 +67599,7 @@
       ]
     },
     {
-      "name": "International Road Transport Union",
+      "name": "International Road Transport Union - IRU",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -69181,7 +69315,7 @@
       ]
     },
     {
-      "name": "Trademark East Africa",
+      "name": "Trademark East Africa -TMEA",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -71823,94 +71957,6 @@
               "pageStatus": "extracted_pdf_row",
               "operand": {
                 "amount": 1000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Central Emergency Response Fund (CER)",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_internal_transfers",
-          "group": "internal",
-          "label": "Internal transfers",
-          "amount_usd": 1443439,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "HCA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Internal transfers",
-              "pdfPage": 323,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1443439,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": 1443439,
-      "positive_amount_usd": 1443439,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "From/(To) Central Emergency Response Fund (CER)"
-      ],
-      "destinations": [
-        {
-          "fund_code": "HCA",
-          "fund_name": "Trust Fund for the Support to the Activities of the Centre for Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_internal_transfers",
-              "group": "internal",
-              "label": "Internal transfers",
-              "amount_usd": 1443439,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "HCA — Internal transfers",
-                  "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.9.1 — Internal transfers",
-                  "pdfPage": 323,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 1443439,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 1443439,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "HCA — Internal transfers",
-              "rowLabel": "From/(To) Central Emergency Response Fund (CER)",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.9.1 — Internal transfers",
-              "pdfPage": 323,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 1443439,
                 "currency": "USD"
               }
             }
@@ -80332,7 +80378,7 @@
       ]
     },
     {
-      "name": "Czech Republic",
+      "name": "Czechia",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -84292,7 +84338,7 @@
       ]
     },
     {
-      "name": "Iran",
+      "name": "Iran (Islamic Republic of)",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -85480,6 +85526,161 @@
       ]
     },
     {
+      "name": "Congo",
+      "flows": [
+        {
+          "type": "voluntary_contribution",
+          "group": "governments",
+          "label": "Government contributions",
+          "amount_usd": 479430,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 290,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15000,
+                "currency": "USD"
+              }
+            },
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Republic of Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 269,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 464430,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "counterparty_group": "Government",
+      "amount_usd": 479430,
+      "positive_amount_usd": 479430,
+      "negative_amount_usd": 0,
+      "reported_names": [
+        "Congo",
+        "Republic of Congo"
+      ],
+      "destinations": [
+        {
+          "fund_code": "TXB",
+          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
+          "entity_code": "UNCTAD",
+          "entity_name": "United Nations Conference on Trade and Development",
+          "entity_id": "trust-fund-entity:UNCTAD",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 464430,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "TXB — Voluntary contributions",
+                  "rowLabel": "Republic of Congo",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+                  "pdfPage": 269,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 464430,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 464430,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "TXB — Voluntary contributions",
+              "rowLabel": "Republic of Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
+              "pdfPage": 269,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 464430,
+                "currency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "fund_code": "IDP",
+          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
+          "entity_code": "ECA",
+          "entity_name": "Economic Commission for Africa",
+          "entity_id": "trust-fund-entity:ECA",
+          "mapping_status": "mapped",
+          "flows": [
+            {
+              "type": "voluntary_contribution",
+              "group": "governments",
+              "label": "Government contributions",
+              "amount_usd": 15000,
+              "supportingSources": [
+                {
+                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+                  "label": "IDP — Voluntary contributions",
+                  "rowLabel": "Congo",
+                  "columnHeader": "Total",
+                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+                  "pdfPage": 290,
+                  "pdfPageScope": "row",
+                  "pageStatus": "extracted_pdf_row",
+                  "operand": {
+                    "amount": 15000,
+                    "currency": "USD"
+                  }
+                }
+              ]
+            }
+          ],
+          "amount_usd": 15000,
+          "supportingSources": [
+            {
+              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+              "label": "IDP — Voluntary contributions",
+              "rowLabel": "Congo",
+              "columnHeader": "Total",
+              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
+              "pdfPage": 290,
+              "pdfPageScope": "row",
+              "pageStatus": "extracted_pdf_row",
+              "operand": {
+                "amount": 15000,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Arab Gulf Programme for UN Development Organizations - AGFUND",
       "flows": [
         {
@@ -85568,95 +85769,7 @@
       ]
     },
     {
-      "name": "Republic of Congo",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 464430,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Republic of Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 269,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 464430,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 464430,
-      "positive_amount_usd": 464430,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Republic of Congo"
-      ],
-      "destinations": [
-        {
-          "fund_code": "TXB",
-          "fund_name": "Trust Fund for UNCTAD Technical Cooperation Projects",
-          "entity_code": "UNCTAD",
-          "entity_name": "United Nations Conference on Trade and Development",
-          "entity_id": "trust-fund-entity:UNCTAD",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 464430,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "TXB — Voluntary contributions",
-                  "rowLabel": "Republic of Congo",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-                  "pdfPage": 269,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 464430,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 464430,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "TXB — Voluntary contributions",
-              "rowLabel": "Republic of Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.34.1 — Voluntary contributions",
-              "pdfPage": 269,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 464430,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Korea Disabled People's Development Institute",
+      "name": "Korea Disabled People's Development Institute - KODDI",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -88956,7 +89069,7 @@
       ]
     },
     {
-      "name": "Arab Bank For Economic Development In Africa - BADEA",
+      "name": "Arab Bank for Economic Development in Africa - BADEA",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -89044,7 +89157,7 @@
       ]
     },
     {
-      "name": "Islamic Development Bank",
+      "name": "Islamic Development Bank - IDB",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -94134,7 +94247,7 @@
       ]
     },
     {
-      "name": "Climate Works Foundation",
+      "name": "ClimateWorks Foundation",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -95960,7 +96073,7 @@
       ]
     },
     {
-      "name": "Group for the analysis of Development of Peru",
+      "name": "Group for the Analysis of Development of Peru",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -98600,7 +98713,7 @@
       ]
     },
     {
-      "name": "Inter American Development Bank - Iadb",
+      "name": "Inter American Development Bank - IADB",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -104298,7 +104411,7 @@
       ]
     },
     {
-      "name": "Eurid Vzw",
+      "name": "EURid vzw",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -105266,7 +105379,7 @@
       ]
     },
     {
-      "name": "International Development Research Center",
+      "name": "International Development Research Center - IDRC",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -105618,7 +105731,7 @@
       ]
     },
     {
-      "name": "Fundacion Ayuda En Accion",
+      "name": "Fundacion Ayuda en Accion",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -109666,7 +109779,7 @@
       ]
     },
     {
-      "name": "Bolivia",
+      "name": "Bolivia (Plurinational State of)",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -110458,94 +110571,6 @@
       ]
     },
     {
-      "name": "Congo",
-      "flows": [
-        {
-          "type": "voluntary_contribution",
-          "group": "governments",
-          "label": "Government contributions",
-          "amount_usd": 15000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 290,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Government",
-      "amount_usd": 15000,
-      "positive_amount_usd": 15000,
-      "negative_amount_usd": 0,
-      "reported_names": [
-        "Congo"
-      ],
-      "destinations": [
-        {
-          "fund_code": "IDP",
-          "fund_name": "African Institute for Economic Development and Planning (IDEP)",
-          "entity_code": "ECA",
-          "entity_name": "Economic Commission for Africa",
-          "entity_id": "trust-fund-entity:ECA",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "voluntary_contribution",
-              "group": "governments",
-              "label": "Government contributions",
-              "amount_usd": 15000,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "IDP — Voluntary contributions",
-                  "rowLabel": "Congo",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-                  "pdfPage": 290,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": 15000,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": 15000,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "IDP — Voluntary contributions",
-              "rowLabel": "Congo",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 3.41.1 — Voluntary contributions",
-              "pdfPage": 290,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": 15000,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Djibouti",
       "flows": [
         {
@@ -111074,7 +111099,7 @@
       ]
     },
     {
-      "name": "International Institute for Sustainable Development - IISD",
+      "name": "International Institute For Sustainable Development - IISD",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -111338,7 +111363,7 @@
       ]
     },
     {
-      "name": "World Federation of United Nations Associations - WFUNA",
+      "name": "World Federation of United Nations Associations",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -112812,7 +112837,7 @@
       ]
     },
     {
-      "name": "The French Agricultural Research Centre For International Development - CIRAD",
+      "name": "The French Agricultural Research Centre for International Development - CIRAD",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -113648,7 +113673,7 @@
       ]
     },
     {
-      "name": "Internet Society",
+      "name": "Internet Society - ISOC",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -115562,94 +115587,6 @@
       ]
     },
     {
-      "name": "UN Peacebuilding Fund",
-      "flows": [
-        {
-          "type": "other_transfer_allocation_contributions",
-          "group": "inter_organizational",
-          "label": "Inter-organizational arrangements",
-          "amount_usd": -2119,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "AHA — Inter-agency contributions and transfers",
-              "rowLabel": "UN Peacebuilding Fund",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
-              "pdfPage": 297,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -2119,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ],
-      "counterparty_group": "Mixed",
-      "amount_usd": -2119,
-      "positive_amount_usd": 0,
-      "negative_amount_usd": -2119,
-      "reported_names": [
-        "UN Peacebuilding Fund"
-      ],
-      "destinations": [
-        {
-          "fund_code": "AHA",
-          "fund_name": "Voluntary Fund for Advisory Services and Technical Assistance in the Field of Human Rights",
-          "entity_code": "OHCHR",
-          "entity_name": "Office of the United Nations High Commissioner for Human Rights",
-          "entity_id": "trust-fund-entity:OHCHR",
-          "mapping_status": "mapped",
-          "flows": [
-            {
-              "type": "other_transfer_allocation_contributions",
-              "group": "inter_organizational",
-              "label": "Inter-organizational arrangements",
-              "amount_usd": -2119,
-              "supportingSources": [
-                {
-                  "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-                  "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-                  "label": "AHA — Inter-agency contributions and transfers",
-                  "rowLabel": "UN Peacebuilding Fund",
-                  "columnHeader": "Total",
-                  "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
-                  "pdfPage": 297,
-                  "pdfPageScope": "row",
-                  "pageStatus": "extracted_pdf_row",
-                  "operand": {
-                    "amount": -2119,
-                    "currency": "USD"
-                  }
-                }
-              ]
-            }
-          ],
-          "amount_usd": -2119,
-          "supportingSources": [
-            {
-              "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
-              "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
-              "label": "AHA — Inter-agency contributions and transfers",
-              "rowLabel": "UN Peacebuilding Fund",
-              "columnHeader": "Total",
-              "tableTitle": "Schedule 4.1.1 — Inter-agency contributions and transfers",
-              "pdfPage": 297,
-              "pdfPageScope": "row",
-              "pageStatus": "extracted_pdf_row",
-              "operand": {
-                "amount": -2119,
-                "currency": "USD"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "CDC Foundation",
       "flows": [
         {
@@ -115826,7 +115763,7 @@
       ]
     },
     {
-      "name": "United Nations Institute for Disarmament Research (DRA)",
+      "name": "United Nations Institute for Disarmament Research - UNIDIR",
       "flows": [
         {
           "type": "other_transfer_allocation_internal_transfers",
@@ -116002,7 +115939,7 @@
       ]
     },
     {
-      "name": "Fraunhofer Gesellschaft",
+      "name": "Fraunhofer-Gesellschaft",
       "flows": [
         {
           "type": "voluntary_contribution",
@@ -116904,7 +116841,7 @@
       ]
     },
     {
-      "name": "African Development Bank - AFDB",
+      "name": "African Development Bank",
       "flows": [
         {
           "type": "voluntary_contribution",

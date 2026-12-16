@@ -20,7 +20,7 @@ import pandas as pd
 from trust_fund_descriptions import extract_descriptions
 from trust_fund_groups import annotate_groups
 from trust_fund_schedules import COUNTERPARTY_GROUPS, REVIEWED_CATEGORY_SUBTOTALS
-from utils import clean_donor_name
+from utils import clean_donor_name, member_state_name
 
 DEFAULT_STAGE2 = Path("data/trust-fund-schedules/stage2")
 DEFAULT_CROSSWALK = Path(
@@ -93,12 +93,26 @@ def canonical_counterparty(value: str) -> str:
     name = re.sub(rf"^{TRANSFER_PREFIX}\s*", "", name, flags=re.I)
     name = FOOTNOTE_MARKER.sub("", name)
     name = COUNTERPARTY_ALIASES.get(name.casefold(), name)
-    return clean_donor_name(name)
+    name = clean_donor_name(name)
+    # Member States take the roster name (utils.MEMBER_STATE_NAME_ALIASES).
+    return member_state_name(name) or name
 
 
 def name_key(name: str) -> str:
-    """Spelling-insensitive key: letter case, accents, spaces and punctuation ignored."""
-    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    """One key per counterparty: Member States by roster name; other names
+    ignore letter case, accents, punctuation, a leading "The", a trailing
+    bracketed code ("(CER)", "(CERF)") and a trailing acronym ("- PBF") that
+    is not a Member State name ("National Port Authority - Peru" stays)."""
+    member = member_state_name(name)
+    if member:
+        return "member-state:" + member
+    text = compact(name)
+    text = re.sub(r"\s*\([A-Za-z0-9]{2,6}\)$", "", text)
+    suffix = re.search(r"\s*-\s*([A-Za-z]{2,6})$", text)
+    if suffix and not member_state_name(suffix[1]):
+        text = text[: suffix.start()]
+    text = re.sub(r"^the\s+", "", text, flags=re.I)
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "", plain.casefold())
 
 
@@ -106,13 +120,21 @@ def name_key(name: str) -> str:
 HEADING_PREFIX = re.compile(rf"^Internal\s+(?={TRANSFER_PREFIX})", re.I)
 
 
-def merge_spelling_variants(names: pd.Series, weights: pd.Series) -> pd.Series:
-    """One name per spelling key: the variant with most rows, then the first."""
-    frame = pd.DataFrame({"name": names, "key": names.map(name_key), "weight": weights})
-    counts = frame.groupby(["key", "name"]).size().reset_index(name="rows")
-    chosen = (counts.sort_values(["key", "rows", "name"], ascending=[True, False, True])
-              .drop_duplicates("key").set_index("key")["name"])
-    return frame["key"].map(chosen)
+def merge_spelling_variants(names: pd.Series, weights: pd.Series, universe: pd.Series | None = None) -> pd.Series:
+    """One name per key: the variant with most rows in ``universe`` (all years,
+    so that one counterparty has one name in every year), then the first.
+    A Member State always takes its roster name."""
+    def choose(series: pd.Series) -> pd.Series:
+        frame = pd.DataFrame({"name": series, "key": series.map(name_key)})
+        counts = frame.groupby(["key", "name"]).size().reset_index(name="rows")
+        return (counts.sort_values(["key", "rows", "name"], ascending=[True, False, True])
+                .drop_duplicates("key").set_index("key")["name"])
+
+    # The universe decides wherever it has the key, so the choice does not
+    # depend on the year; other keys take this year's names.
+    chosen = choose(names) if universe is None else choose(universe).combine_first(choose(names))
+    keys = names.map(name_key)
+    return keys.map(lambda key: key.removeprefix("member-state:") if key.startswith("member-state:") else chosen[key])
 
 
 def merged_transfer_label(label: str, fund_names: dict[str, str], default_prefix: str) -> str:
@@ -781,8 +803,9 @@ def build_contributor_export(
     contributor_rows["name"] = contributor_rows["source_counterparty"].map(
         canonical_counterparty
     )
+    universe = flows["counterparty"].dropna().map(compact).map(canonical_counterparty)
     contributor_rows["name"] = merge_spelling_variants(
-        contributor_rows["name"], contributor_rows["effective_amount_usd"])
+        contributor_rows["name"], contributor_rows["effective_amount_usd"], universe)
     # In the same WKA schedule, receivables prints Norway and the
     # contribution row prints Noway. Keep that original spelling in evidence.
     if year == 2024:

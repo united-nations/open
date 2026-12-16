@@ -97,13 +97,19 @@ class CorrectionRecordTests(unittest.TestCase):
         with (ROOT / "data/secretariat-expenses-reviewed-corrections.csv").open() as handle:
             rows = list(csv.DictReader(handle))
         self.assertTrue(rows)
+        # A later record of the same cell replaces an earlier one.
+        latest = {}
+        for row in rows:
+            if row["action"] == "update":
+                latest[(row["entity"], row["year"], row["source_type"], row["field"])] = row
         for row in rows:
             self.assertTrue(row["source_symbol"], row)
             self.assertTrue(row["page"], row)
-            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc"}, row)
-            if row["action"] == "update":
+            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073"}, row)
+            if row["action"] == "update" and latest[(row["entity"], row["year"], row["source_type"], row["field"])] is row:
                 field = row["field"]
-                matches = frame[(frame.ENTITY == row["entity"]) & (frame.YEAR == row["year"])
+                entity = row["new"] if field == "ENTITY" else row["entity"]
+                matches = frame[(frame.ENTITY == entity) & (frame.YEAR == row["year"])
                                 & (frame[field] == row["new"])]
                 self.assertTrue(len(matches), row)
 

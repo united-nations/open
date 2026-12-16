@@ -135,7 +135,6 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The overview combines budget expenditure and financial-statement figures.",
-      "The 2025 Residual Mechanism figure is its approved budget; its expenditure is not yet published.",
     ],
   },
   "peace-operations": {

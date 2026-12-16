@@ -13,9 +13,9 @@ ITC_SOURCE = "A/80/6 (Sect. 13), table 13.4"
 
 class AmountBasisTest(unittest.TestCase):
     def test_itc_2024_is_converted_expenditure_from_a_80_6(self):
-        # The input row cites A/79/6, but the amount is 2024 expenditure in
-        # A/80/6 (Sect. 13), table 13.4 (SwF 102,991.9 thousand at 0.8220).
-        raw = {"SOURCE_TYPE": "Voluntary", "REFERENCE": "A/79/6"}
+        # The amount is 2024 expenditure in A/80/6 (Sect. 13), table 13.4
+        # (SwF 102,991.9 thousand at 0.8220); the input row cites A/80/6.
+        raw = {"SOURCE_TYPE": "Voluntary", "REFERENCE": "A/80/6"}
         self.assertEqual(ledger.amount_basis("ITC", 2024, raw),
                          {"amountBasis": "converted_expenditure", "basisSource": ITC_SOURCE})
 
@@ -29,11 +29,17 @@ class AmountBasisTest(unittest.TestCase):
             code, year, {"SOURCE_TYPE": source, "REFERENCE": reference})["amountBasis"]
         self.assertEqual(basis("ITC", 2024, "Regular assessed", "A/80/6"), "budget_document_expenditure")
         self.assertEqual(basis("ITC", 2025, "Voluntary", "A/81/6"), "converted_expenditure")
-        self.assertEqual(basis("ITC", 2021, "Voluntary", "Financial Statement ITC (estimates)"), "estimate")
+        # ITC 2021: CHF 97,965.5 thousand (A/77/6 (Sect. 13), p. 14) at 0.9235; not an estimate.
+        self.assertEqual(basis("ITC", 2021, "Voluntary", "A/77/6"), "converted_expenditure")
+        with self.assertRaises(ValueError):
+            basis("ITC", 2021, "Voluntary", "Financial Statement ITC (estimates)")
         self.assertEqual(basis("OCHA", 2022, "Voluntary", "Financial Statement"), "financial_statement_expenses")
         self.assertEqual(basis("UNMISS", 2025, "Other Assessed", "A/80/643"), "performance_report_expenditure")
         self.assertEqual(basis("MICT", 2024, "Other Assessed", "A/80/505"), "budget_document_expenditure")
-        self.assertEqual(basis("MICT", 2025, "Other Assessed", "A/80/505"), "approved_budget")
+        # IRMCT 2025: actual expenditure (budget basis), A/81/5/Add.15, statement V, p. 46.
+        self.assertEqual(basis("MICT", 2025, "Other Assessed", "A/81/5/Add.15"), "budget_document_expenditure")
+        with self.assertRaises(ValueError):
+            basis("MICT", 2025, "Other Assessed", "A/80/505")
         with self.assertRaises(ValueError):
             basis("MICT", 2021, "Other Assessed", "ST/ADM/SER.B/1025")
         with self.assertRaises(ValueError):
@@ -58,7 +64,7 @@ class AmountBasisTest(unittest.TestCase):
 
     def test_changed_citation_fails(self):
         with self.assertRaises(ValueError):
-            ledger.amount_basis("ITC", 2024, {"SOURCE_TYPE": "Voluntary", "REFERENCE": "A/80/6"})
+            ledger.amount_basis("ITC", 2024, {"SOURCE_TYPE": "Voluntary", "REFERENCE": "A/79/6"})
 
     def test_cell_cannot_mix_bases(self):
         with self.assertRaises(ValueError):
