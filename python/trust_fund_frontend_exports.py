@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -88,6 +89,7 @@ def compact(value: Any) -> str:
 
 def canonical_counterparty(value: str) -> str:
     name = compact(value)
+    name = HEADING_PREFIX.sub("", name)
     name = re.sub(rf"^{TRANSFER_PREFIX}\s*", "", name, flags=re.I)
     name = FOOTNOTE_MARKER.sub("", name)
     name = COUNTERPARTY_ALIASES.get(name.casefold(), name)
@@ -95,8 +97,13 @@ def canonical_counterparty(value: str) -> str:
 
 
 def name_key(name: str) -> str:
-    """Spelling-insensitive key: letter case, spaces and punctuation ignored."""
-    return re.sub(r"[^a-z0-9]+", "", name.casefold())
+    """Spelling-insensitive key: letter case, accents, spaces and punctuation ignored."""
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "", plain.casefold())
+
+
+# The subsection heading "Internal Transfers" can join the first row label.
+HEADING_PREFIX = re.compile(rf"^Internal\s+(?={TRANSFER_PREFIX})", re.I)
 
 
 def merge_spelling_variants(names: pd.Series, weights: pd.Series) -> pd.Series:
@@ -765,7 +772,7 @@ def build_contributor_export(
     # The 2017 schedule prints "(To)/From"; later schedules print "From/(To)".
     default_prefix = "(To)/From" if year == 2017 else "From/(To)"
     rows["source_counterparty"] = rows["source_counterparty"].map(
-        lambda label: merged_transfer_label(compact(label), fund_lookup, default_prefix))
+        lambda label: merged_transfer_label(HEADING_PREFIX.sub("", compact(label)), fund_lookup, default_prefix))
     rows["is_adjustment"] = rows["source_counterparty"].str.contains(GENERAL_ADJUSTMENTS) | (
         rows["flow_type"].eq("voluntary_contribution") & rows["source_counterparty"].map(is_adjustment)
     )
