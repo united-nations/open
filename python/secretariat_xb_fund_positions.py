@@ -65,6 +65,7 @@ def extract(root=ROOT):
             spec=xb.Table(page,'All funds: statement of financial position by segment',
                 'funding_segment_position',[dict(name=n,object_code=c,period_year=year-1 if i==7 else year) for i,(n,c) in enumerate(HABITAT_GROUPS)],start_y=start)
             rows,literal=xb.table_rows(pdf,spec)
+            xb.check_table_events(source['source_id'],page,literal)
             tables.append(dict(source_id=source['source_id'],specification=asdict(spec),table=literal))
             for row in rows:
                 # These reviewed position layouts have baseline-aligned labels.
