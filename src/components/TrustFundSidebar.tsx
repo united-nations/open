@@ -267,7 +267,8 @@ function SourcedRow({
       value={formatBudget(amount)}
       bar={
         <FinancialPanelBar
-          percent={maximum > 0 ? (amount / maximum) * 100 : 0}
+          // A negative amount has no bar; its value shows the sign.
+          percent={maximum > 0 ? (Math.max(0, amount) / maximum) * 100 : 0}
           color="var(--color-un-blue)"
         />
       }
@@ -829,7 +830,9 @@ function TrustFundDetails({
                         <FinancialPanelBar
                           percent={
                             children[0].amount > 0
-                              ? (child.amount / children[0].amount) * 100
+                              ? (Math.max(0, child.amount) /
+                                  children[0].amount) *
+                                100
                               : 0
                           }
                           color="var(--color-un-blue)"

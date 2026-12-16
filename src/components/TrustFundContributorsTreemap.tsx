@@ -1,4 +1,6 @@
 "use client";
+import { negativeAmounts } from "@/lib/negativeAmounts";
+import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -313,6 +315,14 @@ export function TrustFundContributorsTreemap() {
                 No positive contributors match the selected groups.
               </div>
             }
+          />
+          <NegativeAmountsNote
+            noun="contributions"
+            negatives={negativeAmounts(
+              signedTiles,
+              ({ flow }) => flow.amount_usd,
+              ({ contributor, flow }) => `${contributor.name} · ${flow.label}`,
+            )}
           />
         </>
       )}

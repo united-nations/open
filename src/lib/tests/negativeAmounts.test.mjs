@@ -58,3 +58,23 @@ test("2025 contributors: drawn tiles plus listed negatives equal the headline", 
     `negatives ${negatives.total / 1e6}M`,
   );
 });
+
+test("trust-fund contributors: drawn flows plus listed negatives equal the total", () => {
+  for (const name of fs.readdirSync("public/data")) {
+    if (!/^trust-fund-contributors-\d{4}\.json$/.test(name)) continue;
+    const data = JSON.parse(fs.readFileSync(`public/data/${name}`, "utf8"));
+    const flows = data.contributors.flatMap((contributor) =>
+      (contributor.flows ?? []).map((flow) => ({ contributor, flow })),
+    );
+    const signed = flows.reduce((sum, { flow }) => sum + flow.amount_usd, 0);
+    const drawn = flows
+      .filter(({ flow }) => flow.amount_usd > 0)
+      .reduce((sum, { flow }) => sum + flow.amount_usd, 0);
+    const negatives = negativeAmounts(
+      flows,
+      ({ flow }) => flow.amount_usd,
+      ({ contributor }) => contributor.name,
+    );
+    assert.ok(Math.abs(drawn + negatives.total - signed) < 1, name);
+  }
+});
