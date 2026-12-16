@@ -764,6 +764,8 @@ export interface BudgetNode {
     control: string;
     printedAmount: number;
     difference: number;
+    /** Physical PDF page of the printed control, when the exporter records it. */
+    pdfPage?: number;
   };
   /** A printed subtotal that differs from its printed rows; the node shows the sum of the rows. */
   sourceDiscrepancy?: {

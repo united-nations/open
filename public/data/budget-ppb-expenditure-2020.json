@@ -2448,9 +2448,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/76/6 (Introduction), Table 2, column \"2020 expenditure\", p. 21) prints $3,016,676,600, $9,168,300 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 11562163858.93
+      },
+      "controlDifference": {
+        "control": "A/76/6 (Introduction), Table 2, column \"2020 expenditure\"",
+        "pdfPage": 21,
+        "printedAmount": 3016676600,
+        "difference": 9168300
       },
       "chf": {
         "amount": 86124200,
@@ -29428,12 +29434,13 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/76/6 (Introduction)) prints $58,277,400 for this section, $9,397,300 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/76/6 (Introduction), Table 2, column \"2020 expenditure\", p. 20) prints $58,277,400, $9,397,300 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 58364700
       },
       "controlDifference": {
-        "control": "A/76/6 (Introduction)",
+        "control": "A/76/6 (Introduction), Table 2, column \"2020 expenditure\"",
+        "pdfPage": 20,
         "printedAmount": 58277400,
         "difference": 9397300
       }
@@ -74353,9 +74360,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F76%2F6%20%28Sect.%2029F%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/76/6 (Introduction), Table 2, column \"2020 expenditure\", p. 21) prints $18,042,100, $238,300 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 34971100
+      },
+      "controlDifference": {
+        "control": "A/76/6 (Introduction), Table 2, column \"2020 expenditure\"",
+        "pdfPage": 21,
+        "printedAmount": 18042100,
+        "difference": -238300
       }
     },
     {
@@ -78164,9 +78177,15 @@
       },
       "entityStatus": "shared_project_responsibility",
       "entityNote": "Capital-project responsibility varies by project type and duty station.",
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/76/6 (Introduction), Table 2, column \"2020 expenditure\", p. 21) prints $72,693,600, $8,900 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 72684700
+      },
+      "controlDifference": {
+        "control": "A/76/6 (Introduction), Table 2, column \"2020 expenditure\"",
+        "pdfPage": 21,
+        "printedAmount": 72693600,
+        "difference": 8900
       }
     },
     {

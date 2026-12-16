@@ -2431,9 +2431,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/79/6 (Introduction), Table 2, column \"2023 expenditure\", p. 13) prints $3,370,212,300, $8,374,600 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 12818331375.43
+      },
+      "controlDifference": {
+        "control": "A/79/6 (Introduction), Table 2, column \"2023 expenditure\"",
+        "pdfPage": 13,
+        "printedAmount": 3370212300,
+        "difference": 8374600
       },
       "chf": {
         "amount": 100685800,
@@ -30990,12 +30996,13 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/79/6 (Introduction)) prints $67,279,000 for this section, $8,374,200 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/79/6 (Introduction), Table 2, column \"2023 expenditure\", p. 11) prints $67,279,000, $8,374,200 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 84019800
       },
       "controlDifference": {
-        "control": "A/79/6 (Introduction)",
+        "control": "A/79/6 (Introduction), Table 2, column \"2023 expenditure\"",
+        "pdfPage": 11,
         "printedAmount": 67279000,
         "difference": 8374200
       }

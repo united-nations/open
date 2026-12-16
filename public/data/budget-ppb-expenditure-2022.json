@@ -2567,9 +2567,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, column \"2022 expenditure\", p. 16) prints $3,236,269,600, $13,314,600 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 13197246329.94
+      },
+      "controlDifference": {
+        "control": "A/78/6 (Introduction), Table 2, column \"2022 expenditure\"",
+        "pdfPage": 16,
+        "printedAmount": 3236269600,
+        "difference": 13314600
       },
       "chf": {
         "amount": 109809900,
@@ -30217,9 +30223,15 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, column \"2022 expenditure\", p. 13) prints $67,766,700, $13,301,400 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 77244400
+      },
+      "controlDifference": {
+        "control": "A/78/6 (Introduction), Table 2, column \"2022 expenditure\"",
+        "pdfPage": 13,
+        "printedAmount": 67766700,
+        "difference": 13301400
       }
     },
     {
@@ -51717,9 +51729,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F78%2F6%20%28Sect.%2020%29&l=en&t=docx"
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, column \"2022 expenditure\", p. 14) prints $36,273,900, $4,700 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 58097000
+      },
+      "controlDifference": {
+        "control": "A/78/6 (Introduction), Table 2, column \"2022 expenditure\"",
+        "pdfPage": 14,
+        "printedAmount": 36273900,
+        "difference": 4700
       }
     },
     {
@@ -59278,9 +59296,15 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The human-rights entities or mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/78/6 (Introduction), Table 2, column \"2022 expenditure\", p. 14) prints $142,086,800, $8,300 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 378247400
+      },
+      "controlDifference": {
+        "control": "A/78/6 (Introduction), Table 2, column \"2022 expenditure\"",
+        "pdfPage": 14,
+        "printedAmount": 142086800,
+        "difference": 8300
       }
     },
     {

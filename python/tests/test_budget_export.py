@@ -258,5 +258,37 @@ class ReleaseVerdictTest(unittest.TestCase):
             EXPORTER.REVIEWED_RELEASE_VERDICTS.update(saved)
 
 
+class IntroductionControlTest(unittest.TestCase):
+    """Expenditure sections that differ from the Introduction are disclosed; a new difference raises."""
+
+    def payload(self):
+        import json
+        data = json.loads((ROOT / "public/data/budget-ppb-expenditure-2024.json").read_text())
+        for node in data["nodes"]:
+            node.pop("controlDifference", None)
+            node.pop("note", None)
+        return data
+
+    def test_reviewed_differences_are_disclosed(self):
+        import budget_source_exceptions as exceptions
+        data = self.payload()
+        exceptions.disclose_introduction_expenditure_differences(data)
+        section = next(n for n in data["nodes"] if n["id"] == "section-30")
+        self.assertEqual(section["controlDifference"]["difference"], 219200)
+        self.assertEqual(
+            section["controlDifference"]["printedAmount"] - section["controlDifference"]["difference"],
+            section["values"]["regular_budget"],
+        )
+        self.assertIn("A/80/6 (Introduction)", section["note"])
+
+    def test_new_difference_raises(self):
+        import budget_source_exceptions as exceptions
+        data = self.payload()
+        section = next(n for n in data["nodes"] if n["id"] == "section-1")
+        section["values"]["regular_budget"] += 5000
+        with self.assertRaises(ValueError):
+            exceptions.disclose_introduction_expenditure_differences(data)
+
+
 if __name__ == "__main__":
     unittest.main()

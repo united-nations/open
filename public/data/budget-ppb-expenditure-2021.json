@@ -2465,9 +2465,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, column \"2021 expenditure\", p. 14) prints $3,017,842,300, $24,666,000 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 11862302371.36
+      },
+      "controlDifference": {
+        "control": "A/77/6 (Introduction), Table 2, column \"2021 expenditure\"",
+        "pdfPage": 14,
+        "printedAmount": 3017842300,
+        "difference": 24666000
       },
       "chf": {
         "amount": 97965500,
@@ -17617,9 +17623,15 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The main-fascicle entities are separately evidenced; special political missions remain a parallel programme.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, column \"2021 expenditure\", p. 11) prints $725,737,300, $3,600 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 820655000
+      },
+      "controlDifference": {
+        "control": "A/77/6 (Introduction), Table 2, column \"2021 expenditure\"",
+        "pdfPage": 11,
+        "printedAmount": 725737300,
+        "difference": -3600
       }
     },
     {
@@ -29391,12 +29403,13 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/77/6 (Introduction)) prints $74,552,400 for this section, $24,669,200 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/77/6 (Introduction), Table 2, column \"2021 expenditure\", p. 11) prints $74,552,400, $24,669,200 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 65640400
       },
       "controlDifference": {
-        "control": "A/77/6 (Introduction)",
+        "control": "A/77/6 (Introduction), Table 2, column \"2021 expenditure\"",
+        "pdfPage": 11,
         "printedAmount": 74552400,
         "difference": 24669200
       }

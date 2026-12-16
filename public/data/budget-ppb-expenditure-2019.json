@@ -2278,9 +2278,15 @@
           "tableTitle": "(2) Extrabudgetary"
         }
       },
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\", p. 65) prints $3,058,529,800, $8,710,400 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 11276133405.95
+      },
+      "controlDifference": {
+        "control": "A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\"",
+        "pdfPage": 65,
+        "printedAmount": 3058529800,
+        "difference": 8710400
       },
       "chf": {
         "amount": 91335200,
@@ -4037,9 +4043,15 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2028%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\", p. 64) prints $89,452,300, $1,200 less than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 98614200
+      },
+      "controlDifference": {
+        "control": "A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\"",
+        "pdfPage": 64,
+        "printedAmount": 89452300,
+        "difference": -1200
       }
     },
     {
@@ -27250,12 +27262,13 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/75/6 (Introduction)) prints $38,801,200 for this section, $8,710,000 more than the units shown. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure. Regular budget: the Introduction (A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\", p. 63) prints $38,801,200, $8,710,000 more than the amount shown here, which comes from the section fascicles. The fascicle schedules do not itemize the difference: the Introduction includes the subventions to the special courts in this section.",
       "metricAmounts": {
         "expenditure": 48418600
       },
       "controlDifference": {
-        "control": "A/75/6 (Introduction)",
+        "control": "A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\"",
+        "pdfPage": 63,
         "printedAmount": 38801200,
         "difference": 8710000
       }
@@ -72904,9 +72917,15 @@
       },
       "entityStatus": "shared_project_responsibility",
       "entityNote": "Capital-project responsibility varies by project type and duty station.",
-      "note": "The canonical historical snapshot does not publish this funding stream at this structural node.",
+      "note": "The canonical historical snapshot does not publish this funding stream at this structural node. Regular budget: the Introduction (A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\", p. 65) prints $102,036,600, $1,300 more than the amount shown here, which comes from the section fascicles.",
       "metricAmounts": {
         "expenditure": 102035300
+      },
+      "controlDifference": {
+        "control": "A/75/6 (Introduction), Schedule 2, column \"2019 expenditure\"",
+        "pdfPage": 65,
+        "printedAmount": 102036600,
+        "difference": 1300
       }
     },
     {
