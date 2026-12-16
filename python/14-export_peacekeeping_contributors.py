@@ -36,7 +36,7 @@ import pymupdf
 import requests
 from bs4 import BeautifulSoup, NavigableString
 
-from utils import MEMBER_STATE_NAMES, member_state_name
+from utils import MEMBER_STATE_NAMES, member_state_name, parse_accounting_amount
 
 OUT = Path("public/data")
 USER_AGENT = {"User-Agent": "UN Transparency Portal data pipeline"}
@@ -432,15 +432,10 @@ def group_words_by_line(page: pymupdf.Page) -> list[list[tuple]]:
 def parse_integer_words(words: list[tuple]) -> int | None:
     """Parse one visually separated integer, including accounting parentheses."""
     text = "".join(word[4] for word in sorted(words, key=lambda item: item[0]))
-    text = text.replace(",", "").replace(" ", "")
-    if not text or text in {"-", "–", "—"}:
+    if not text.strip():
         return None
-    negative = text.startswith("(") and text.endswith(")")
-    digits = re.sub(r"[^0-9]", "", text)
-    if not digits:
-        return None
-    value = int(digits)
-    return -value if negative else value
+    # Circular tables: a dash is no printed figure (credit rows omit zeros).
+    return parse_accounting_amount(text, dash="unknown")
 
 
 def parse_summary_totals(document: pymupdf.Document) -> dict[str, int] | None:
@@ -531,13 +526,10 @@ def parse_section_total(words: list[tuple]) -> dict | None:
 def parse_statement_amount(value: str) -> int | None:
     """Parse a monetary token in the compact Umoja statement layout."""
     token = value.strip()
-    if token in {"-", "–", "—"}:
-        return 0
-    if not re.fullmatch(r"\(?[\d,]+\)?", token):
-        return None
-    negative = token.startswith("(") and token.endswith(")")
-    amount = int(re.sub(r"[^0-9]", "", token))
-    return -amount if negative else amount
+    if token not in {"-", "–", "—"} and not re.fullmatch(r"\(?[\d,]+\)?", token):
+        return None  # Not an amount token (a name or a rate).
+    # Umoja statements print a dash for a nil amount.
+    return parse_accounting_amount(token, dash="zero")
 
 
 def parse_statement_member_row(words: list[tuple]) -> dict | None:

@@ -38,6 +38,8 @@ from urllib.parse import quote
 import pymupdf
 import requests
 
+from utils import parse_accounting_amount
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/data"
 RAW = ROOT / "data/regular-budget-outstanding/raw"
@@ -98,9 +100,10 @@ def merge_dates(row: list[tuple[float, str]]) -> list[tuple[float, str]]:
 
 
 def to_number(token: str) -> float | None:
-    if token in DASHES:
-        return None
-    return float(token.strip("()").replace(",", ""))
+    # Shared parser: parentheses are negative (they were dropped before, C-29);
+    # a dash in these presentations is no figure.
+    value = parse_accounting_amount(token, dash="unknown")
+    return None if value is None else float(value)
 
 
 def positioned_rows(page: pymupdf.Page, tolerance: float = 3.0

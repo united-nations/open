@@ -1,4 +1,5 @@
 import json
+import re
 import unicodedata
 from pathlib import Path
 
@@ -186,6 +187,29 @@ def canonical_country_name(name: str) -> str:
         return state
     iso3 = _UN_COUNTRY_KEYS.get(name_key(COUNTRY_NAME_OVERRIDES.get(name, name)))
     return UN_COUNTRY_NAMES_BY_ISO3[iso3] if iso3 else COUNTRY_NAME_OVERRIDES.get(name, name)
+
+AMOUNT_DASHES = frozenset({"-", "–", "—"})
+_ZERO_DASH = object()
+
+
+def parse_accounting_amount(token: str, *, dash: str):
+    """Parse a printed amount: thousands commas, accounting parentheses = negative.
+
+    dash says what a printed dash means in the caller's table: "zero" (an
+    explicit nil entry) or "unknown" (no figure). Any other text raises.
+    Returns an int for whole numbers, else a float; None for an unknown dash.
+    """
+    if dash not in {"zero", "unknown"}:
+        raise ValueError(f"Unknown dash policy: {dash!r}")
+    text = token.replace(",", "").replace(" ", "").strip()
+    if text in AMOUNT_DASHES:
+        return 0 if dash == "zero" else None
+    match = re.fullmatch(r"(\()?(-)?(\d+(?:\.\d+)?)(\))?", text)
+    if not match or bool(match[1]) != bool(match[4]):
+        raise ValueError(f"Not a printed amount: {token!r}")
+    value = float(match[3]) if "." in match[3] else int(match[3])
+    return -value if (match[1] or match[2]) else value
+
 
 def repair_mojibake(text: str) -> str:
     """Undo UTF-8 text that was decoded as Latin-1/cp1252 ("CÃ´te" -> "Côte").

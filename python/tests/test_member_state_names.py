@@ -118,3 +118,18 @@ class RevenueReconciliationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AccountingAmountTests(unittest.TestCase):
+    def test_shared_parser(self):
+        from utils import parse_accounting_amount
+        self.assertEqual(parse_accounting_amount("(1,234)", dash="zero"), -1234)
+        self.assertEqual(parse_accounting_amount("1,234.5", dash="zero"), 1234.5)
+        self.assertEqual(parse_accounting_amount("-12", dash="unknown"), -12)
+        self.assertEqual(parse_accounting_amount("–", dash="zero"), 0)
+        self.assertIsNone(parse_accounting_amount("-", dash="unknown"))
+        for bad in ("(12", "12a", ""):
+            with self.assertRaises(ValueError):
+                parse_accounting_amount(bad, dash="zero")
+        with self.assertRaises(ValueError):
+            parse_accounting_amount("1", dash="nil")
