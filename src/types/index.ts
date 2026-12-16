@@ -728,6 +728,8 @@ export interface BudgetNode {
   isRemainder?: boolean;
   /** What the release says about how this figure was arrived at. */
   note?: string;
+  /** Reviewed note on what this printed figure includes (e.g. commitment authority), with its source. */
+  basisNote?: { text: string; symbol: string; pdfPage: number };
   /** A printed control (e.g. the Introduction section total) that differs from the amount shown; difference = printed minus shown. */
   controlDifference?: { control: string; printedAmount: number; difference: number };
   /** A printed subtotal that differs from its printed rows; the node shows the sum of the rows. */

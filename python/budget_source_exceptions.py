@@ -178,7 +178,28 @@ def disclose_section8_introduction_difference(payload, metric):
     section['note'] = f"{section['note']} {note}" if section.get('note') else note
 
 
+# Reviewed basis notes on single figures: what the printed amount includes.
+# (metric, year, node id) -> (note, symbol, pdf page).
+REVIEWED_BASIS_NOTES = {
+    ('expenditure', 2025, 'section-1~resident-coordinator-system'): (
+        'Includes expenditure of $53 million under the commitment authority of General Assembly '
+        'resolution 79/258 A (commitments not exceeding $53 million for the resident coordinator '
+        'system in 2025), not under an appropriation.',
+        'A/81/6 (Sect. 1)', 137,
+    ),
+}
+
+
+def add_basis_notes(payload, metric):
+    for (target_metric, year, node_id), (text, symbol, page) in REVIEWED_BASIS_NOTES.items():
+        if (target_metric, year) != (metric, payload['meta']['year']):
+            continue
+        node = next(n for n in payload['nodes'] if n['id'] == node_id)
+        node['basisNote'] = {'text': text, 'symbol': symbol, 'pdfPage': page}
+
+
 def apply_annual_exceptions(payload, metric, financial, citation_source):
+    add_basis_notes(payload, metric)
     disclose_section8_introduction_difference(payload, metric)
     if metric == 'expenditure':
         return
