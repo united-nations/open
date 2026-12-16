@@ -115,6 +115,17 @@
     "sourceEdition": 2027,
     "sourcePublicationYear": 2026,
     "sourceDocument": "A/81/6",
+    "preliminarySources": [
+      {
+        "symbol": "A/81/6 (Sect. 1)",
+        "documentId": "ppb2027:A_81_6 (SECT. 1) PRELIMINARY",
+        "status": "preliminary",
+        "sectionIds": [
+          "section-1"
+        ],
+        "note": "The figures of this section come from a preliminary version of A/81/6 (Sect. 1), as the source release marks it. The final document can differ."
+      }
+    ],
     "publishedUsdTotal": 12085071200,
     "publishedChfTotal": 109410100,
     "currencyNote": "Charts, shares and totals use USD equivalents. ITC extrabudgetary expenditure printed in CHF is divided by the following year\u2019s published UN budget rate, following the ARWO rate-year convention. Original CHF amounts and rate citations remain in the details. These are budget-rate equivalents, not PPB-reported USD expenditure."
@@ -49828,7 +49839,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
-      "note": "The value is source-bound, but this gate does not certify a complete lower allocation. Its lineage may combine several printed source controls, but those are not the expandable lower rows shown on the page; the displayed-child sum is therefore left blank.",
+      "note": "The value is source-bound, but this gate does not certify a complete lower allocation. Its lineage may combine several printed source controls, but those are not the expandable lower rows shown on the page; the displayed-child sum is therefore left blank. The figures of this section come from a preliminary version of A/81/6 (Sect. 1), as the source release marks it. The final document can differ.",
       "metricAmounts": {
         "expenditure": 224719800
       }

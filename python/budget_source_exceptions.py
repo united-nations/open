@@ -424,6 +424,19 @@ def apply_edition_2020_controls(payload, metric):
         meta['scopeLabel'] = f"{meta['scopeLabel']} (incomplete)"
 
 
+def mark_schedule2_incomplete(payload):
+    """Sections drawn only in part, and the parts and whole above them or
+    above an omitted section, are 'incomplete', whatever their children add to."""
+    nodes = {n['id']: n for n in payload['nodes']}
+    starts = [item['id'] for item in payload['meta'].get('incompleteSections', [])]
+    starts += [item['parentId'] for item in payload['meta'].get('omitted', [])
+               if item['kind'] == 'section' and item.get('printedAmount')]
+    for node_id in starts:
+        while node_id:
+            nodes[node_id]['completeness'] = 'incomplete'
+            node_id = nodes[node_id]['parentId']
+
+
 def disclose_section8_introduction_difference(payload, metric):
     """Note on Section 8 where the Introduction total includes un-itemized subventions.
 
@@ -570,6 +583,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
     if metric == 'expenditure':
         disclose_introduction_expenditure_differences(payload)
         apply_edition_2020_controls(payload, metric)
+        mark_schedule2_incomplete(payload)
         return
     year = payload['meta']['year']
     nodes = {n['id']: n for n in payload['nodes']}
@@ -930,6 +944,7 @@ def apply_annual_exceptions(payload, metric, financial, citation_source):
         node['breakdowns'] = {'regular_budget': {'childAmount': total, 'difference': difference,
                               'outcome': outcome, 'completeness': 'complete' if complete else 'incomplete'}}
         node['completeness'] = 'complete' if complete else 'incomplete'
+    mark_schedule2_incomplete(payload)
     root = next(n for n in payload['nodes'] if n['parentId'] is None)
     payload['meta']['total'] = root['amount']
     payload['meta']['metrics'][metric]['total'] = root['amount']
