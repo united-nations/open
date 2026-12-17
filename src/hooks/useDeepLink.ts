@@ -145,7 +145,11 @@ function setPanelTrail(next: readonly PanelTrailEntry[]) {
 
 if (typeof window !== "undefined")
   // Back and Forward leave the panel chain.
-  window.addEventListener("popstate", () => setPanelTrail([]));
+  window.addEventListener("popstate", () => {
+    setPanelTrail([]);
+    // Back or Forward ends a panel switch: the next history entry decides.
+    releaseSidePanelSpace();
+  });
 
 /** Marks a row link that opens the panel with this hash (see focusPanelAfterStep). */
 export const PANEL_LINK_ATTRIBUTE = "data-panel-link";
@@ -291,11 +295,27 @@ export function openPanelOnPage(hash: string, navigate: () => void) {
 }
 
 /**
+ * After a route change to an address without a panel (a page link during a
+ * panel switch), give the page its full width at once.
+ */
+export function usePanelSpaceOnRoute(pathname: string) {
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (!isPanelHash(window.location.hash)) releaseSidePanelSpace();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+}
+
+/**
  * Show the open panel on its own page (the page of its chart): the trail
  * stays, as the panel stays the same, and its space too.
  */
-export function openPanelOnOwnPage(navigate: () => void) {
+export function openPanelOnOwnPage(hash: string, navigate: () => void) {
   endPanelLanding();
+  // The own page can spell the hash differently (an assessment view of an
+  // organization): the trail follows.
+  trailHash = hash;
   holdSidePanelSpace();
   focusPanelAfterStep(null);
   navigate();

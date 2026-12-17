@@ -172,14 +172,15 @@ export function useOwnPageLink(
     return null;
   const params = new URLSearchParams(carried);
   const query = params.size ? `?${params}` : "";
-  const path = `${route}/${query}${panelHash(DRAWERS[drawer].hash, value)}`;
+  const hash = panelHash(DRAWERS[drawer].hash, value);
+  const path = `${route}/${query}${hash}`;
   return {
     href: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`,
     page: pageLabel(route),
     onClick: (event) => {
       if (!plainClick(event)) return;
       event.preventDefault();
-      openPanelOnOwnPage(() => router.push(path));
+      openPanelOnOwnPage(hash, () => router.push(path));
     },
   };
 }

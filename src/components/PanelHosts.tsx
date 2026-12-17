@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
+import { releaseSidePanelSpace } from "@un-eosg/ui/components/detail-drawer";
 import { PanelNotFound } from "@/components/PanelNotFound";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
 import { CountrySidebar } from "@/components/CountrySidebar";
@@ -63,6 +64,8 @@ function useHostLink(kind: PanelKind) {
 }
 
 function LoadError({ what }: { what: string }) {
+  // No panel opens: a panel switch that waited for one ends.
+  useEffect(() => releaseSidePanelSpace(), []);
   return (
     <p
       role="alert"

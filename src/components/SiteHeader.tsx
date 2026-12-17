@@ -4,6 +4,7 @@ import { SiteHeader as UiSiteHeader } from "@un-eosg/ui/components/site-header";
 import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { usePanelSpaceOnRoute } from "@/hooks/useDeepLink";
 
 import { HeaderSearchButton } from "@/components/search/SearchTriggers";
 import { FEATURES } from "@/lib/featureFlags";
@@ -116,6 +117,7 @@ export function SiteHeader() {
     };
   }, []);
   const pathname = usePathname();
+  usePanelSpaceOnRoute(pathname);
   // The two data sections keep the year and stage the reader set.
   const carried = useCarriedQuery();
   const sectionHref = (href: string) =>

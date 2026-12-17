@@ -272,11 +272,14 @@ export function ContributorSidebar({
           </>
         }
       >
-        <PanelOwnPageLink
-          drawer={assessmentId ? "assessment" : "donor"}
-          value={assessmentId ?? title}
-          name={title}
-        />
+        {/* An assessment panel has its name once its data loads. */}
+        {(!assessmentId || revenueName) && (
+          <PanelOwnPageLink
+            drawer={assessmentId ? "assessment" : "donor"}
+            value={assessmentId ?? title}
+            name={title}
+          />
+        )}
         <div className="relative space-y-6">
           {!hasYearData && (
             <YearNotice
