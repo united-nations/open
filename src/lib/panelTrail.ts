@@ -35,6 +35,7 @@ export function nextPanelTrail(
     inPanel,
     title,
     path,
+    step,
   }: {
     current: string;
     next: string;
@@ -42,14 +43,28 @@ export function nextPanelTrail(
     inPanel: boolean;
     title: string;
     path: string;
+    /**
+     * "down": a step to a part of the open item (such as a subprogramme in a
+     * budget panel) is recorded although it keeps the panel kind.
+     * "up": a step to an item that holds the open item; it does not record
+     * the item that is left, and it cuts the trail back to that item if the
+     * reader came from there.
+     */
+    step?: "down" | "up";
   },
 ): readonly PanelTrailEntry[] {
   // A tile click on a chart, the site search or a deep link starts anew.
   if (!inPanel || !isPanelHash(current)) return [];
   if (current === next) return trail;
+  if (step === "up") {
+    const index = trail.findLastIndex(
+      (entry) => entry.hash === next && entry.path === path,
+    );
+    return index === -1 ? trail : trail.slice(0, index);
+  }
   // Steps inside one panel kind (such as the trust fund hierarchy, which has
   // its own back button) are not recorded.
-  if (prefixOf(current) === prefixOf(next)) return trail;
+  if (step !== "down" && prefixOf(current) === prefixOf(next)) return trail;
   const kept = trail.filter((entry) => entry.path === path);
   return [...kept, { hash: current, title, path }].slice(-PANEL_TRAIL_MAX);
 }
