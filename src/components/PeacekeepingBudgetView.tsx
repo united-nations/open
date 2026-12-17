@@ -248,52 +248,28 @@ interface MapPoint {
   data: MissionRow;
 }
 
+/**
+ * The short map tooltip, as on the Peace Operations map: category, code and
+ * name, location and the total. The breakdown and the sources are in the
+ * mission panel.
+ */
 function MissionTooltip({ mission }: { mission: MissionRow }) {
-  const color = KIND_COLOR[mission.kind];
-  const account = mission.account;
+  const account = mission.kind === "support_account";
   return (
     <FinancialTooltip
-      title={mission.name}
+      title={account ? "Support account" : `${mission.code} · ${mission.name}`}
       parents={
-        mission.kind === "support_account"
+        account
           ? []
           : [
-              { label: KIND_LABEL[mission.kind], color },
-              { label: mission.code },
+              {
+                label: KIND_LABEL[mission.kind],
+                color: KIND_COLOR[mission.kind],
+              },
             ]
       }
-      context={account?.note ?? missionLocationLabel(mission.location)}
+      context={account ? "No location" : missionLocationLabel(mission.location)}
       total={{ label: mission.metricLabel, value: formatBudget(mission.total) }}
-      rows={
-        account
-          ? account.breakdown.map(({ label, amount }) => ({
-              label,
-              value: formatBudget(amount),
-              color,
-            }))
-          : COST_CLASS_KEYS.map((key) => ({
-              label: COST_CLASS_LABELS[key] ?? key,
-              value:
-                mission.classes[key] === null
-                  ? "Not published"
-                  : formatBudget(mission.classes[key]!),
-              color,
-              share:
-                mission.classes[key] !== null &&
-                mission.classes[key]! >= 0 &&
-                mission.total > 0
-                  ? mission.classes[key]! / mission.total
-                  : undefined,
-            }))
-      }
-      notes={
-        <SourceReferenceLinks
-          references={[
-            ...mission.references,
-            ...Object.values(mission.classReferences).flat(),
-          ]}
-        />
-      }
       actionHint="Select to explore details"
     />
   );
@@ -406,9 +382,9 @@ function mapTooltipPosition({ x, y }: { x: number; y: number }) {
   );
   const roomAbove = y - gap - margin;
   const roomBelow = window.innerHeight - y - gap - margin;
-  return roomAbove >= 240 || roomAbove >= roomBelow
-    ? { left, bottom: window.innerHeight - y + gap, maxHeight: roomAbove }
-    : { left, top: y + gap, maxHeight: roomBelow };
+  return roomAbove >= 160 || roomAbove >= roomBelow
+    ? { left, bottom: window.innerHeight - y + gap }
+    : { left, top: y + gap };
 }
 
 export function PeacekeepingBudgetView() {
@@ -458,6 +434,8 @@ export function PeacekeepingBudgetView() {
   const keepMapTooltip = () => {
     if (tooltipCloseTimer.current) clearTimeout(tooltipCloseTimer.current);
   };
+  // A short delay, so that the tooltip does not flicker while the pointer
+  // moves from one bubble to the next.
   const closeMapTooltipSoon = () => {
     keepMapTooltip();
     tooltipCloseTimer.current = setTimeout(() => setMapTooltip(null), 180);
@@ -912,7 +890,6 @@ export function PeacekeepingBudgetView() {
                     return (
                       <Tooltip
                         content={<MissionTooltip mission={supportAccount} />}
-                        interactive
                         width={320}
                       >
                         <button
@@ -970,21 +947,9 @@ export function PeacekeepingBudgetView() {
         !selectedCode &&
         createPortal(
           <div
-            role="dialog"
-            aria-label={`${mapTooltip.mission.code} expenditure and sources`}
-            className="fixed z-[100] max-h-[min(32rem,80vh)] w-80 overflow-y-auto rounded-md border border-gray-200 bg-white p-3 shadow-lg"
+            role="tooltip"
+            className="pointer-events-none fixed z-[100] w-80 rounded-md border border-gray-200 bg-white p-3 shadow-lg"
             style={mapTooltipPosition(mapTooltip)}
-            onMouseEnter={keepMapTooltip}
-            onMouseLeave={closeMapTooltipSoon}
-            onFocusCapture={keepMapTooltip}
-            onBlurCapture={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget))
-                closeMapTooltipSoon();
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") setMapTooltip(null);
-            }}
-            onClick={(event) => event.stopPropagation()}
           >
             <MissionTooltip mission={mapTooltip.mission} />
           </div>,
