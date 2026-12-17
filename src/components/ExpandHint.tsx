@@ -28,7 +28,7 @@ export function ExpandHint({
           <ChevronRight aria-hidden="true" className="size-3" />
           <span className="sr-only">parts</span>
         </span>
-        to see {parts}
+        <span>to see {parts}</span>
       </span>
     ),
     info && (
@@ -37,7 +37,7 @@ export function ExpandHint({
           <Info aria-hidden="true" className="size-3" />
           <span className="sr-only">details</span>
         </span>
-        to see {info}
+        <span>to see {info}</span>
       </span>
     ),
   ].filter(Boolean);
@@ -47,14 +47,13 @@ export function ExpandHint({
       {open && <>Select a row to see {open}.</>}
       {buttons.length > 0 && (
         <>
-          {" "}
-          Use
+          <span>Use</span>
           {buttons.flatMap((button, index) =>
             index === 0
               ? [button]
               : [<span key={`and-${index}`}>and</span>, button],
           )}
-          here.
+          <span>here.</span>
         </>
       )}
     </p>
