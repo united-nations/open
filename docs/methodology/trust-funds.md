@@ -419,7 +419,7 @@ Totals retain negative amounts. The List view includes funds with zero or negati
 
 The Technology Bank trust fund’s 2024 current-asset lines sum to $5,297,950 against a printed subtotal of $5,301,546, a difference of $3,596. The UN Peace and Development Trust Fund’s 2022 assets less liabilities are $90,000 below its printed net assets. The financial position figures retain the statement totals in both cases.
 
-The Secretariat also manages trust funds for UNEP, UNODC, UN-Habitat and ITC. Their finances are reported separately and are not included in this view.
+The Secretariat also manages trust funds for UNEP, UNODC, UN-Habitat and ITC. Their finances are reported separately and are not in the Schedules of Individual Trust Funds. Without the `additionalTrustFunds` flag (`public` and `preview` profiles), the view excludes them in every year, and the public FAQ `unep-habitat-unodc-itc` does not say that the Extrabudgetary page shows them. With the flag (`full` profile), the view adds them as the separately labelled group Separately reported entities, for the years with extracted reports (2023 and 2024); other years have only the schedules.
 
 Separately reported entities covers UNEP, UNODC, UN-Habitat and ITC. Entity totals use reported expenditure excluding regular-budget expenses where available; ITC uses gross extrabudgetary programme delivery. Detail uses the source’s fund, account or programme segments. Gross detail can differ from the entity total after eliminations; both are identified in the sidebar.
 

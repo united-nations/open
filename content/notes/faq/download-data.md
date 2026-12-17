@@ -7,7 +7,7 @@ rank: 6
 question: "Can I download the data?"
 datasets: [site, ceb-finance]
 aliases: [download, CSV, Excel, JSON, data files, export]
-short: "Most data pages have a “Download data” button in “About the data”. The Pooled Funds and Peace Operations pages have none; they link to their sources."
+short: "Most data pages have a “Download data” button in “About the data”."
 sources:
   - { label: "CEB Financial Statistics", url: "https://unsceb.org/financial-statistics" }
 owner: open-data
