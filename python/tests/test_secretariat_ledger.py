@@ -42,7 +42,9 @@ class LedgerTests(unittest.TestCase):
         # expenses (no row at Total expenses less Other revenue).
         # Owner decision (base d51e353): ITC 2019 and 2020 as in the budget
         # document (CHF at the rate it applies to the same year's expenditure).
-        totals = ["14427965629", "14227483927", "14001301386", "15255190968", "14826376970", "14520146137", "13615977799.15"]
+        # Review r6c B1 (base 1bc51cc): UNEP 2025 extrabudgetary 802,620,000
+        # (A/81/5/Add.7, p. 82: 2025 total segment expenses less the RB column).
+        totals = ["14427965629", "14227483927", "14001301386", "15255190968", "14826376970", "14520146137", "13613167799.15"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))
