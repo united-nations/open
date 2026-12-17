@@ -109,7 +109,8 @@ export function usePanelLink(): (target: PanelLinkTarget) => PanelLinkProps {
         onOpen: (event) => {
           if (!plainClick(event)) return;
           event.preventDefault();
-          openPanelOnPage(hash, () => router.push(path, { scroll: false }));
+          // Another page opens at its top, as any page link does.
+          openPanelOnPage(hash, () => router.push(path));
         },
       };
     },

@@ -402,11 +402,7 @@ function MissionAssessmentRows({
     });
   return (
     <>
-      <ExpandHint
-        openDetail="the mission's budget"
-        detail="its amounts and sources"
-        toggle="details"
-      />
+      <ExpandHint open="the mission's budget" info="its amounts and sources" />
       <ul className="space-y-0.5">
         {missions.map((mission) => (
           <FinancialBreakdownRow
@@ -427,6 +423,7 @@ function MissionAssessmentRows({
             expanded={expanded.has(mission.code)}
             onToggle={() => toggle(mission.code)}
             toggleKind="details"
+            reserveToggle={false}
             // Only missions on the Peacekeeping budget page in this cycle
             // link there (a closed mission can still have assessments).
             {...(linkable?.has(mission.code)

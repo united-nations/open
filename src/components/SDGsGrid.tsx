@@ -245,7 +245,7 @@ export default function SDGsGrid({
   }, []);
 
   // The link as written, to say when it names no goal.
-  const [goalLink] = useDeepLink({ hashPrefix: "sdg" });
+  const [goalLink, setGoalLink] = useDeepLink({ hashPrefix: "sdg" });
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink<number | null>({
     hashPrefix: "sdg",
     transform: parseSDGNumber,
@@ -518,7 +518,10 @@ export default function SDGsGrid({
     <PanelNotFound
       value={goalLink!}
       what="goal"
-      onClose={() => clearSidebarHash()}
+      onClose={() => {
+        setGoalLink(null);
+        clearSidebarHash();
+      }}
     />
   ) : (
     selectedSDG && (

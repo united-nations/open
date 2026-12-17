@@ -155,7 +155,8 @@ export function ContributorsTreemap() {
         // The reader may have opened another panel meanwhile.
         if (panelHashValue(window.location.hash, "donor") !== name) return;
         const info = Object.hasOwn(data, name) ? data[name] : undefined;
-        if (info)
+        if (!info) setSelectedContributor(null);
+        else
           setSelectedContributor({
             ...info,
             name,

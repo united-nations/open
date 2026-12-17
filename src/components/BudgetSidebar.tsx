@@ -3,6 +3,7 @@ import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
 import { RowDetailsAmount } from "@/components/RowDetails";
 import { usePanelLink } from "@/hooks/usePanelLink";
+import { BreakdownParts } from "@/components/BreakdownParts";
 import { ExpandHint } from "@/components/ExpandHint";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
@@ -315,25 +316,13 @@ function BudgetHierarchy({
           })}
         >
           {isExpanded && (
-            <div
+            <BreakdownParts
               id={childListId}
-              className="relative"
-              style={{ "--depth": depth } as React.CSSProperties}
+              depth={depth}
+              label={partsCountLabel(descendants)}
             >
-              {/* A guide line from the centre of the open chevron down along
-                its parts. The chevron column is 2.5rem wide, 2rem from sm. */}
-              <span
-                aria-hidden="true"
-                className="absolute start-[calc(var(--depth)*0.75rem_+_1.25rem)] top-0 bottom-1 w-px bg-gray-200 sm:start-[calc(var(--depth)*0.75rem_+_1rem)]"
-              />
-              {/* In line with the labels of the parts. */}
-              <p className="ps-[calc(var(--depth)*0.75rem_+_3.625rem)] pt-0.5 text-xs text-gray-500 sm:ps-[calc(var(--depth)*0.75rem_+_3.125rem)]">
-                {partsCountLabel(descendants)}
-              </p>
-              <ul className="mt-0.5 space-y-0.5">
-                {rows(descendants, depth + 1, child.amount)}
-              </ul>
-            </div>
+              {rows(descendants, depth + 1, child.amount)}
+            </BreakdownParts>
           )}
         </FinancialBreakdownRow>
       );
@@ -935,14 +924,14 @@ function BudgetDetailSidebar({
                 {breakdownHeading}
               </FinancialPanelHeading>
               <ExpandHint
-                detail={
+                open="its funding and sources"
+                parts={
                   breakdownNodes.some(
                     (row) => budgetPartsOf(row, childrenByParent).length > 0,
                   )
                     ? "its parts"
-                    : null
+                    : undefined
                 }
-                openDetail="its funding and sources"
               />
               {childNodes.length > 0 && (
                 <>

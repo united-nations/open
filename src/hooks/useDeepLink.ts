@@ -224,9 +224,34 @@ export function usePanelTrailBack(): PanelTrailEntry | null {
  * returns to it. `navigate` goes there with the router (a client navigation
  * keeps the trail in memory).
  */
+/** The scroll position of each page that a panel link left, for Back. */
+const leftScroll = new Map<string, number>();
+
+/**
+ * Scroll to `y` once the page is tall enough (its data loads after the
+ * route changes), or after 3 s at the latest.
+ */
+function restoreScroll(y: number) {
+  const start = performance.now();
+  const step = () => {
+    const tall =
+      document.documentElement.scrollHeight >= y + window.innerHeight;
+    if (tall || performance.now() - start > 3000) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      return;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 export function openPanelOnPage(hash: string, navigate: () => void) {
   endPanelLanding();
   const left = window.location.hash;
+  leftScroll.set(
+    window.location.pathname + window.location.search,
+    window.scrollY,
+  );
   setPanelTrail(
     nextPanelTrail(currentTrail(), {
       current: left,
@@ -263,6 +288,8 @@ export function backToPreviousPanel(navigate: (href: string) => void) {
         ? entry.path.slice(base.length)
         : entry.path;
     navigate(`${path}${entry.search}${entry.hash}`);
+    const y = leftScroll.get(entry.path + entry.search);
+    if (y !== undefined) restoreScroll(y);
     return;
   }
   window.history.replaceState(

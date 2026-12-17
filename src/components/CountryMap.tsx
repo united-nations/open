@@ -149,7 +149,8 @@ export function CountryMap({
           // The reader may have opened another panel meanwhile.
           if (panelHashValue(window.location.hash, "country") !== iso3) return;
           const country = rows.find((row) => row.iso3 === iso3);
-          if (country)
+          if (!country) setSelectedCountry(null);
+          else
             setSelectedCountry({
               iso3: country.iso3,
               name: country.name,

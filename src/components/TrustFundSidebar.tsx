@@ -1,5 +1,6 @@
 "use client";
 import { fundStatementLine } from "@/lib/trustFundStatement";
+import { BreakdownParts, partsCount } from "@/components/BreakdownParts";
 import { ExpandHint } from "@/components/ExpandHint";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
@@ -293,6 +294,7 @@ function SourcedRow({
       tooltip={label}
       {...link}
       openLabel="open all its contributions"
+      reserveToggle={false}
       expanded={expanded}
       onToggle={() => setExpanded(!expanded)}
       toggleKind="details"
@@ -327,14 +329,39 @@ function TrustFundHierarchy({
   const panelLink = usePanelLink();
   const scale = maximum ?? Math.max(0, ...nodes.map((node) => node.amount));
   const anyParts = nodes.some((node) => childrenByParent[node.id]?.length);
-  return (
-    <ul className={depth === 0 ? "space-y-1" : "mt-1 space-y-1"}>
+  const anyGroupingFacts = nodes.some(
+    (node) => node.detailGrouping && !childrenByParent[node.id]?.length,
+  );
+  const partsId = (id: string) => `trust-fund-parts-${id.replace(/\s+/g, "_")}`;
+  // Parts sit in the list of BreakdownParts; the top level has its own list.
+  const items = (
+    <>
       {[...nodes]
         .sort((a, b) => b.amount - a.amount)
         .map((child) => {
           const descendants = childrenByParent[child.id] ?? [];
           const hasChildren = descendants.length > 0;
           const isExpanded = expanded.has(child.id);
+          // A printed grouping has no panel of its own: its facts show here,
+          // above its parts, or behind its info button without parts.
+          const grouping = Boolean(child.detailGrouping);
+          const facts = grouping && (
+            <>
+              <SourceReferenceLinks
+                references={child.supportingSources ?? []}
+              />
+              {child.financialPosition && (
+                <FundPosition position={child.financialPosition} />
+              )}
+            </>
+          );
+          const toggle = () =>
+            setExpanded((current) => {
+              const next = new Set(current);
+              if (next.has(child.id)) next.delete(child.id);
+              else next.add(child.id);
+              return next;
+            });
           return (
             <FinancialBreakdownRow
               key={child.id}
@@ -364,31 +391,57 @@ function TrustFundHierarchy({
                   }))}
               openLabel="open its amounts and sources"
               reserveToggle={depth > 0 || anyParts}
-              {...(hasChildren && {
-                expanded: isExpanded,
-                onToggle: () =>
-                  setExpanded((current) => {
-                    const next = new Set(current);
-                    if (next.has(child.id)) next.delete(child.id);
-                    else next.add(child.id);
-                    return next;
-                  }),
-              })}
+              reserveDetails={anyGroupingFacts}
+              {...(hasChildren
+                ? {
+                    expanded: isExpanded,
+                    controls: partsId(child.id),
+                    onToggle: toggle,
+                  }
+                : grouping && {
+                    expanded: isExpanded,
+                    controls: partsId(child.id),
+                    onToggle: toggle,
+                    toggleKind: "details" as const,
+                  })}
             >
+              {isExpanded && !hasChildren && grouping && (
+                <div id={partsId(child.id)}>
+                  <RowDetails depth={depth}>
+                    <RowDetailsAmount
+                      label={child.sourceMeasure}
+                      value={formatBudget(child.amount)}
+                    />
+                    {facts}
+                  </RowDetails>
+                </div>
+              )}
               {isExpanded && hasChildren && (
-                <TrustFundHierarchy
-                  nodes={descendants}
-                  childrenByParent={childrenByParent}
-                  hashPrefix={hashPrefix}
-                  depth={depth + 1}
-                  maximum={scale}
-                />
+                <BreakdownParts
+                  id={partsId(child.id)}
+                  depth={depth}
+                  label={
+                    <>
+                      {partsCount(descendants.length, "part", "parts")}
+                      {facts}
+                    </>
+                  }
+                >
+                  <TrustFundHierarchy
+                    nodes={descendants}
+                    childrenByParent={childrenByParent}
+                    hashPrefix={hashPrefix}
+                    depth={depth + 1}
+                    maximum={scale}
+                  />
+                </BreakdownParts>
               )}
             </FinancialBreakdownRow>
           );
         })}
-    </ul>
+    </>
   );
+  return depth === 0 ? <ul className="space-y-1">{items}</ul> : items;
 }
 
 export function TrustFundSidebar({
@@ -818,10 +871,7 @@ function TrustFundDetails({
                 </p>
               )}
               {isSeparate && (
-                <ExpandHint
-                  openDetail="its amounts and sources"
-                  detail="its parts"
-                />
+                <ExpandHint open="its amounts and sources" parts="its parts" />
               )}
               {isSeparate ? (
                 <TrustFundHierarchy
@@ -898,9 +948,8 @@ function TrustFundDetails({
               ) : (
                 <>
                   <ExpandHint
-                    openDetail="all its contributions"
-                    detail="its sources for this fund"
-                    toggle="details"
+                    open="all its contributions"
+                    info="its sources for this fund"
                   />
                   <ul className="space-y-1">
                     {(showAllContributors

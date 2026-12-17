@@ -76,21 +76,30 @@ function LoadError({ what }: { what: string }) {
 function EntityHost() {
   const { link, close } = useHostLink("entity");
   const name = link ?? "";
-  const load = useCallback(async () => {
+  const ranges = useYearRanges();
+  const latest = Math.max(...ranges.entitySpending.years);
+  // As on the Organizations page: an organization of the directory, or one
+  // with reported expenditure (latest year) outside it; else not in the data.
+  const load = useCallback(async (): Promise<Entity | null> => {
     const directory = await loadStaticData<Entity[]>("entities.json");
-    return normalizeEntityForDisplay(
-      directory.find(({ entity }) => entity === name) ??
-        createUncategorizedEntity(name),
+    const listed = directory.find(({ entity }) => entity === name);
+    if (listed) return normalizeEntityForDisplay(listed);
+    const expenditure = await loadYearData<{ entity: string }[]>(
+      "entity-spending",
+      latest,
     );
-  }, [name]);
-  const { value: entity, error } = useYearResource<Entity | null>(
-    name,
-    null,
-    !name,
-    load,
-    null,
-  );
+    return expenditure.some(({ entity }) => entity === name)
+      ? normalizeEntityForDisplay(createUncategorizedEntity(name))
+      : null;
+  }, [name, latest]);
+  const {
+    value: entity,
+    error,
+    loading,
+  } = useYearResource<Entity | null>(name, null, !name, load, null);
   if (error) return <LoadError what="Organization" />;
+  if (name && !loading && !entity)
+    return <PanelNotFound value={name} what="organization" onClose={close} />;
   if (!name || !entity) return null;
   return <EntitySidebar key={name} entity={entity} onClose={close} />;
 }

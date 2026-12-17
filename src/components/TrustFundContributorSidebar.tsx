@@ -5,6 +5,7 @@ import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
 import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
+import { BreakdownParts, partsCount } from "@/components/BreakdownParts";
 import { ExpandHint } from "@/components/ExpandHint";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
@@ -195,6 +196,8 @@ function TrustFundContributorDetails({
   const trendIncomplete =
     trend?.some((point) => !("contributions" in point)) ?? false;
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const partsId = (key: string) =>
+    `trust-fund-contributor-parts-${key.replace(/[^A-Za-z0-9_-]/g, "_")}`;
   const toggle = (key: string) =>
     setExpanded((current) => {
       const next = new Set(current);
@@ -357,8 +360,9 @@ function TrustFundContributorDetails({
           </FinancialPanelSection>
           <FinancialPanelSection heading="Offices and trust funds">
             <ExpandHint
-              openDetail="the office or fund on the Trust Funds page"
-              detail="its funds and sources"
+              open="the office or fund on the Trust Funds page"
+              parts="its funds"
+              info="the sources of a fund"
             />
             <ul className="space-y-1">
               {groups.map((group) => {
@@ -387,6 +391,8 @@ function TrustFundContributorDetails({
                     tooltip={group.entity_name}
                     expanded={expanded.has(key)}
                     onToggle={() => toggle(key)}
+                    controls={partsId(key)}
+                    reserveDetails
                     {...(group.entity_id && (!isUnitemized || canLinkToFunds)
                       ? panelLink({
                           drawer: "trustFund",
@@ -399,21 +405,11 @@ function TrustFundContributorDetails({
                         : "open the office's funds"
                     }
                   >
-                    <RowDetails>
-                      <p className="font-medium text-gray-900">
-                        {group.entity_name}
-                      </p>
-                      <RowDetailsAmount
-                        label="Contributions and transfers"
-                        value={currency(group.amount)}
-                      />
-                      <SourceReferenceLinks
-                        references={group.funds.flatMap(
-                          (fund) => fund.supportingSources ?? [],
-                        )}
-                      />
-                    </RowDetails>
-                    <ul className="mt-1 space-y-1">
+                    <BreakdownParts
+                      id={partsId(key)}
+                      depth={0}
+                      label={partsCount(group.funds.length, "fund", "funds")}
+                    >
                       {[...group.funds]
                         .sort((a, b) => b.amount_usd - a.amount_usd)
                         .map((fund) => {
@@ -455,7 +451,7 @@ function TrustFundContributorDetails({
                             </FinancialBreakdownRow>
                           );
                         })}
-                    </ul>
+                    </BreakdownParts>
                   </FinancialBreakdownRow>
                 );
               })}
