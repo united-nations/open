@@ -68,20 +68,45 @@ class PrintedControlTests(unittest.TestCase):
         rows = json.loads((ROOT / "public/data/entity-spending-2011.json").read_text())
         self.assertEqual(next(row["amount"] for row in rows if row["entity"] == "UNOPS"), 76042471.0)
 
-    def test_2015_local_currency_rows_get_the_printed_values(self):
+    def test_2015_local_currency_rows_are_converted(self):
+        import importlib
         import pandas as pd
         corrections = json.loads((ROOT / "data/ceb/reviewed-source-corrections.json").read_text())["corrections"]
         item = next(c for c in corrections if c["id"] == "local-currency-government-detail-2015")
-        corrected = [row for row in item["rows"] if row["corrected_amount"] is not None]
-        self.assertEqual((len(corrected), len(item["rows"])), (358, 391))
-        self.assertTrue(all(row["source"].startswith("A/71/583, Table 2A, page ") for row in corrected))
-        self.assertTrue(all(row["reason"] for row in item["rows"] if row["corrected_amount"] is None))
+        self.assertEqual(item["action"], "convert_currency_rows")
+        self.assertIn("A/71/583", item["source"])
+        self.assertIn("page 10", item["source"])
+        self.assertEqual({c: r["per_usd"] for c, r in item["rates"].items()},
+                         {"EUR": 0.914, "CAD": 1.385, "GBP": 0.675, "CHF": 0.991})
+        printed = [row for row in item["rows"] if row["printed_usd"] is not None]
+        self.assertEqual((len(printed), len(item["rows"])), (358, 391))
+        self.assertTrue(all(row["source"].startswith("A/71/583, Table 2A, page ") for row in printed))
+        self.assertTrue(all(row["reason"] for row in item["rows"] if row["printed_usd"] is None))
+        # Every printed row reproduces its printed value within the print rounding.
+        self.assertLessEqual(max(abs(row["corrected_amount"] - row["printed_usd"]) for row in printed), 500)
         donors = json.loads((ROOT / "public/data/donors-2015.json").read_text())
-        self.assertEqual(donors["United States of America"]["contributions"]["IAEA"]["Voluntary earmarked"], 89279000)
-        # Rows that cannot be matched one-to-one stay unknown (internal list only).
+        self.assertAlmostEqual(donors["United States of America"]["contributions"]["IAEA"]["Voluntary earmarked"],
+                               81601232 / 0.914, places=1)
         withheld = pd.read_csv(ROOT / "data/ceb/fused/withheld_contributions.csv")
-        self.assertEqual(withheld.groupby("correction_id").size().to_dict(),
-                         {"fao-2016-ecuador-extra-row": 1, "local-currency-government-detail-2015": 33})
+        self.assertEqual(withheld.groupby("correction_id").size().to_dict(), {"fao-2016-ecuador-extra-row": 1})
+        # The step fails if a rate, a converted amount or a raw row changes.
+        step = importlib.import_module("02-fetch_ceb_data")
+        raw = pd.read_csv(ROOT / "data/ceb/raw/revenue_government_donors.csv")
+        from ceb_data import normalize_frame
+        frame = normalize_frame(raw)
+        step.apply_reviewed_corrections("revenue_government_donors.csv", frame, [item])
+        changed_rate = json.loads(json.dumps(item))
+        changed_rate["rates"]["CHF"]["per_usd"] = 0.992
+        with self.assertRaisesRegex(ValueError, "CHF rate 0.992"):
+            step.apply_reviewed_corrections("revenue_government_donors.csv", frame, [changed_rate])
+        changed_row = json.loads(json.dumps(item))
+        changed_row["rows"][0]["corrected_amount"] += 1
+        with self.assertRaisesRegex(ValueError, "converts to"):
+            step.apply_reviewed_corrections("revenue_government_donors.csv", frame, [changed_row])
+        changed_raw = frame.copy()
+        changed_raw.loc[item["rows"][0]["source_row"] - 2, "amount"] += 1
+        with self.assertRaisesRegex(ValueError, "raw rows changed"):
+            step.apply_reviewed_corrections("revenue_government_donors.csv", changed_raw, [item])
 
     def test_printed_table_6_attributions_and_amounts(self):
         donors = {year: json.loads((ROOT / f"public/data/donors-{year}.json").read_text()) for year in (2016, 2018)}

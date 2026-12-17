@@ -482,19 +482,29 @@ that are withheld become unknown, not deleted, and are listed in
 
 - 2015 government contributions to IAEA, UNIDO, UN Tourism, ICAO, IMO, ITU,
   WIPO, WMO and WTO, other than assessed contributions (391 rows): the rows are
-  in the organization's own currency (EUR, CAD, GBP or CHF) although they are
-  labelled USD. A/71/583, Table 2A (pages 15–42), prints the USD value of each
-  earmarked contribution by country, in thousands. Each raw row equals its
-  printed value times one rate per organization (EUR about 0.914; CAD 1.385;
-  GBP 0.675; CHF about 0.991). The 358 rows that match one printed cell
-  one-to-one (raw amount divided by the rate within USD 1,000 or 1 per cent of
-  the printed value) get the printed USD value (action `set_amount_rows`; each
-  row has its page). The 2014 rows of the same organizations equal the 2014
-  cells of the same pages, which checks the table reading. 33 rows stay
-  unknown, each with its reason: 23 WMO un-earmarked rows (Table 2A prints
-  earmarked contributions only), 8 rows where the print has a dash (under
-  USD 500), and WTO from Sweden and Switzerland, where the printed value is
-  not the raw row at the WTO rate.
+  in the organization's own currency although they are labelled USD. A/71/583,
+  page 10, states that CEB converts the amounts of organizations that report in
+  another currency at the year-end UN operational rate of exchange, and names
+  the currency of each: euro (IAEA, UNIDO, UN Tourism), Canadian dollar (ICAO),
+  pound sterling (IMO) and Swiss franc (ITU, WIPO, WMO and WTO; also ILO and
+  UPU, whose 2015 rows are already in US dollars). In 2014 and 2016 the raw rows
+  of these organizations equal the printed Table 2A cells. All 391 rows are
+  converted (action `convert_currency_rows`): amount = raw amount / rate, with
+  one rate per currency in units per US dollar: EUR 0.914, CAD 1.385, GBP 0.675,
+  CHF 0.991. Each rate comes from the printed rows of A/71/583, Table 2A
+  (pages 15–42, thousands of US dollars): the rates at which every printed row
+  of the currency (cells of more than USD 500) is reproduced within USD 500
+  form a narrow interval, and the rate is the only value with three decimals,
+  the precision of the UN operational rates, in it. The 358 rows with a printed
+  cell then reproduce it within USD 500 (largest difference USD 499); each
+  keeps its page. 33 rows have no printed value and are converted at the same
+  rate, each with its reason: 23 WMO un-earmarked rows (Table 2A prints
+  earmarked contributions only; USD 6.51 million), 8 rows where the print has a
+  dash (each converts to less than USD 500), and WTO from Sweden and
+  Switzerland (USD 1.25 million), where the printed cells (page 38) have a
+  wider scope than the raw rows, as in 2014, when the raw rows are in US
+  dollars. Step 02 fails if the raw rows, a rate, a converted amount or a
+  printed value changes, or if a printed row is not reproduced.
 - FAO 2016, Ecuador: a second earmarked row of USD 130.9 million has no printed
   counterpart (A/73/460, Table 2A, page 21, prints USD 0.56 million, equal to the
   other row). It stays unknown.

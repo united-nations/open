@@ -266,10 +266,10 @@
     {
       "id": "local-currency-government-detail-2015",
       "file": "revenue_government_donors.csv",
-      "action": "set_amount_rows",
-      "rows": 33,
-      "source": "A/71/583 (Budgetary and financial situation of the organizations of the United Nations system, 2016), Table 2A (pages 15-42, thousands of US dollars). For these organizations the 2015 raw rows other than assessed contributions are the printed USD values times one rate per organization (EUR about 0.914 for IAEA, UNIDO and UN Tourism; CAD 1.385 for ICAO; GBP 0.675 for IMO; CHF about 0.991 for ITU, WIPO, WMO and WTO): they are in the organization's own currency although labelled USD. Each row that matches one printed cell one-to-one (the raw amount divided by the rate is the printed value within USD 1,000 or 1 per cent) gets the printed value in US dollars, with the page in its row. The other rows stay unknown (corrected_amount null), with the reason in their row.",
-      "correctedRows": 358
+      "action": "convert_currency_rows",
+      "rows": 391,
+      "source": "A/71/583 (Budgetary and financial situation of the organizations of the United Nations system, 2016), page 10, 'Calculation of United States dollar amounts': 'For organizations that report in a currency other than the United States dollar in their financial statements, their reported amounts were converted using the year-end United Nations operational rate of exchange.' It lists Euro accounts: IAEA, UNIDO, UNWTO (UN Tourism); Canadian dollar: ICAO; Pound sterling: IMO; Swiss franc: ILO, ITU, UPU, WIPO, WMO, WTO. For the nine organizations here, the 2015 raw rows other than assessed contributions are in that currency although labelled USD (in 2014 and 2016 the raw rows equal the printed Table 2A cells; ILO's 2015 rows are already in US dollars). Each row is converted: corrected_amount = raw_amount / rate of its currency (units per US dollar). The rates are those that reproduce Table 2A (thousands of US dollars, pages 15-42): see rates.",
+      "convertedRows": 391
     },
     {
       "id": "un-2016-austria-assessed",

@@ -2,6 +2,7 @@ import requests
 import hashlib
 import json
 import io
+import math
 import sys
 from pathlib import Path
 from datetime import datetime
@@ -61,6 +62,68 @@ def fetch_files():
 CORRECTIONS = ceb / "reviewed-source-corrections.json"
 
 
+PRINT_ROUNDING = 500  # printed cells are in thousands of US dollars
+
+
+def implied_rate_interval(rows: list[dict]) -> tuple[float, float]:
+    """Rates (units per USD) at which every printed row is reproduced within the print rounding."""
+    low, high = 0.0, float("inf")
+    for row in rows:
+        if abs(row["printed_usd"]) <= PRINT_ROUNDING:
+            continue  # a cell of USD 500 or less does not bound the rate
+        a, b = sorted((row["raw_amount"] / (row["printed_usd"] + PRINT_ROUNDING),
+                       row["raw_amount"] / (row["printed_usd"] - PRINT_ROUNDING)))
+        low, high = max(low, a), min(high, b)
+    if low > high:
+        raise ValueError("No single rate reproduces the printed rows")
+    return low, high
+
+
+def convert_currency_rows(item: dict, frame: pd.DataFrame, selected: pd.Series) -> None:
+    """Apply a reviewed currency conversion (in place); fail on any change of rows, rates or print."""
+    name = item["id"]
+    found = {entity: {"rows": int(len(rows)), "sum": round(float(rows.amount.sum()), 2)}
+             for entity, rows in frame[selected].groupby("entity")}
+    if found != item["expected"]:
+        raise ValueError(f"Reviewed correction {name}: raw rows changed: {found} != {item['expected']}")
+    if set(item["currencies"]) != set(item["expected"]) or set(item["currencies"].values()) != set(item["rates"]):
+        raise ValueError(f"Reviewed correction {name}: currencies and rates do not cover the scope")
+    for currency, spec in item["rates"].items():
+        printed = [row for row in item["rows"]
+                   if item["currencies"][row["entity"]] == currency and row["printed_usd"] is not None]
+        low, high = implied_rate_interval(printed)
+        three_decimals = [k / 1000 for k in range(math.ceil(low * 1000), math.floor(high * 1000) + 1)]
+        if (len(printed) != spec["printed_rows"] or [round(low, 6), round(high, 6)] != spec["consistent_interval"]
+                or three_decimals != [spec["per_usd"]]):
+            raise ValueError(f"Reviewed correction {name}: {currency} rate {spec['per_usd']} is not the only three-decimal "
+                             f"rate that reproduces the print ({len(printed)} rows, interval {low:.6f}-{high:.6f})")
+    listed = pd.Series(False, index=frame.index)
+    for row in item["rows"]:
+        hit = (selected & (frame.entity == row["entity"]) & (frame.government_donor == row["government_donor"])
+               & (frame.rev_type == row["rev_type"]) & ((frame.amount - row["raw_amount"]).abs() < 0.01))
+        if hit.sum() != 1 or int(frame.index[hit][0]) + 2 != row["source_row"]:
+            raise ValueError(f"Reviewed correction {name}: row {row['source_row']} matches {int(hit.sum())} rows")
+        if listed[hit].any():
+            raise ValueError(f"Reviewed correction {name}: row {row['source_row']} is listed twice")
+        listed |= hit
+        if row["currency"] != item["currencies"][row["entity"]]:
+            raise ValueError(f"Reviewed correction {name}: row {row['source_row']} has another currency")
+        converted = round(row["raw_amount"] / item["rates"][row["currency"]]["per_usd"], 2)
+        if abs(converted - row["corrected_amount"]) > 0.005:
+            raise ValueError(f"Reviewed correction {name}: row {row['source_row']} converts to {converted}, "
+                             f"not {row['corrected_amount']}")
+        if row["printed_usd"] is not None and abs(converted - row["printed_usd"]) > PRINT_ROUNDING:
+            raise ValueError(f"Reviewed correction {name}: row {row['source_row']} converts to {converted}, "
+                             f"printed {row['printed_usd']}")
+        if row.get("printed_dash") and abs(converted) >= PRINT_ROUNDING:
+            raise ValueError(f"Reviewed correction {name}: row {row['source_row']} converts to {converted}, printed dash")
+        if not row.get("source" if row["printed_usd"] is not None or row.get("printed_dash") else "reason"):
+            raise ValueError(f"Reviewed correction {name}: row {row['source_row']} has no citation or reason")
+        frame.loc[hit, "amount"] = converted
+    if (listed != selected).any():
+        raise ValueError(f"Reviewed correction {name}: {int((selected & ~listed).sum())} rows not listed")
+
+
 def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[dict]) -> tuple[pd.DataFrame, list[dict]]:
     """Apply the reviewed corrections of clear raw errors; fail on any mismatch.
 
@@ -74,6 +137,11 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
     (blank). Rows are not deleted, so source_row numbers stay those of the raw file.
     withhold_detail: the matched rows become unknown (blank), with the
     recorded row count and sum per entity, so a changed raw file fails here.
+    convert_currency_rows: every row in the scope is listed, with its raw amount
+    in the organization's currency; each gets raw / rate (units per US dollar).
+    The rates must be the only three-decimal rates that reproduce every printed
+    cell within USD 500, each converted amount must equal the recorded one, and
+    each printed row must reproduce its printed value.
     """
     applied = []
     frame = frame.copy()
@@ -122,6 +190,8 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
                 raise ValueError(f"Reviewed correction {item['id']}: {int((selected & ~listed).sum())} rows not listed")
             frame.loc[withheld, "amount"] = float("nan")
             selected = withheld
+        elif item["action"] == "convert_currency_rows":
+            convert_currency_rows(item, frame, selected)
         elif item["action"] == "withhold_detail":
             entity_column = "entity" if "entity" in frame else "agency"
             found = {entity: {"rows": int(len(rows)), "sum": round(float(rows.amount.sum()), 2)}
@@ -135,7 +205,9 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
                   "source": item["source"]}
         if item["action"] == "set_amount_rows":
             record["correctedRows"] = sum(row["corrected_amount"] is not None for row in item["rows"])
-        if item["action"] not in {"set_amount", "set_donor"}:
+        elif item["action"] == "convert_currency_rows":
+            record["convertedRows"] = int(selected.sum())
+        if item["action"] not in {"set_amount", "set_donor", "convert_currency_rows"}:
             # Withheld rows stay unknown, not deleted: later steps list them
             # (by raw CSV row) apart from source blanks.
             record["csvRows"] = [int(i) + 2 for i in frame.index[selected]]

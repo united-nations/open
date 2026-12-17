@@ -157,10 +157,10 @@ class CebRefreshTests(unittest.TestCase):
         # Austria/UNDP is blank in both government-detail presentations.
         self.assertEqual(sum(len(f['missingAmounts']) for f in read('ceb-source.json')['files']),5)
         # Raw source unknowns remain unknown, rather than ad hoc zero replacements;
-        # the reviewed withheld local-currency rows are unknown too.
+        # the reviewed withheld rows are unknown too.
         withheld = sum(item['rows'] for item in read('ceb-source.json')['reviewedCorrections']
                        if item['action'] in {'withhold_detail', 'withhold_row', 'set_amount_rows'})
-        self.assertEqual(withheld, 34)
+        self.assertEqual(withheld, 1)
         self.assertEqual(pd.read_csv(ROOT/'data/ceb/clean/revenue_government_donors.csv').amount.isna().sum(),1 + withheld)
 
 
