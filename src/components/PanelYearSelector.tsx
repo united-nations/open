@@ -5,6 +5,7 @@ import {
   FinancialPanelPeriodSelector,
   type FinancialPanelPeriodOption,
 } from "@un-eosg/ui/components/financial-panel-parts";
+import { YearPickerKeys } from "@/components/YearPickerKeys";
 import { yearLabel } from "@/components/GlobalYearSelector";
 import { cycleMonths, setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import { pageYears, type YearKind } from "@/lib/pageYears";
@@ -40,12 +41,14 @@ export function PanelYearSelector({
     };
   });
   return (
-    <FinancialPanelPeriodSelector
-      label="Year (changes the whole page)"
-      options={options}
-      selected={String(year)}
-      onChange={(value) => setGlobalYear(Number(value))}
-      variant="pill"
-    />
+    <YearPickerKeys>
+      <FinancialPanelPeriodSelector
+        label="Year (changes the whole page)"
+        options={options}
+        selected={String(year)}
+        onChange={(value) => setGlobalYear(Number(value))}
+        variant="pill"
+      />
+    </YearPickerKeys>
   );
 }

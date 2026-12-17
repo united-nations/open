@@ -5,12 +5,12 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
-  ResponsiveContainer,
   Scatter,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import {
   outstandingDate,

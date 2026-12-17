@@ -1,5 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
+import { useState, type SyntheticEvent } from "react";
 import { setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import { pageYears } from "@/lib/pageYears";
 
@@ -14,10 +15,20 @@ function pageYear(label: string): number | null {
   return cycle ? Number(cycle[1]) + 1 : null;
 }
 
+/** A tap on a touch screen, where the same tap also shows the tooltip. */
+function isTap(event: SyntheticEvent | undefined): boolean {
+  const native = event?.nativeEvent;
+  if (typeof PointerEvent !== "undefined" && native instanceof PointerEvent)
+    return native.pointerType === "touch";
+  return window.matchMedia("(hover: none)").matches;
+}
+
 /**
  * Year selection from a trend chart, on pages and in side panels: a click on
  * a year (the x value under the pointer) makes it the page year, as the year
- * selector does. Calendar years and July–June cycles count; other x values
+ * selector does. On touch screens a tap shows the tooltip first, and a
+ * second tap on the same year selects it, so that reading a value does not
+ * change the page. Calendar years and July–June cycles count; other x values
  * and years that the page does not have are left alone.
  */
 export function useTrendYearSelect(
@@ -25,6 +36,8 @@ export function useTrendYearSelect(
   years: readonly (string | number | null)[],
 ) {
   const globalYear = useGlobalYear();
+  // The year of the last tap on a touch screen, waiting for a second tap.
+  const [tapped, setTapped] = useState<string | null>(null);
   const page = pageYears(usePathname());
   const selectable = (label: string) => {
     const year = pageYear(label);
@@ -41,14 +54,26 @@ export function useTrendYearSelect(
     selected,
     className: active ? "cursor-pointer" : undefined,
     onClick: active
-      ? (state: { activeLabel?: string | number } | null) => {
-          const year = selectable(String(state?.activeLabel ?? ""));
-          if (year !== null && year !== globalYear) setGlobalYear(year);
+      ? (
+          state: { activeLabel?: string | number } | null,
+          event?: SyntheticEvent,
+        ) => {
+          const label = String(state?.activeLabel ?? "");
+          const year = selectable(label);
+          if (year === null || year === globalYear) return;
+          if (isTap(event) && tapped !== label) {
+            setTapped(label);
+            return;
+          }
+          setTapped(null);
+          setGlobalYear(year);
         }
       : undefined,
     hint: (label: string) =>
       active && selectable(label) !== null && label !== selected
-        ? `Click to show ${label} on this page`
+        ? tapped === label
+          ? `Tap again to show ${label} on this page`
+          : `Click to show ${label} on this page`
         : undefined,
   };
 }

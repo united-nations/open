@@ -23,7 +23,8 @@ const FORMATS = [
   },
   {
     key: "csv",
-    label: "CSV",
+    // The CSV tables and a README come in one ZIP file.
+    label: "CSV (ZIP)",
   },
   {
     key: "json",

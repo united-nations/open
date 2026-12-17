@@ -5,6 +5,7 @@ import { ChartHeading } from "@/components/ContentHeading";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { SourceAwareTrendTooltip } from "./charts/SourceAwareTrendTooltip";
 import type { ProgrammeBudgetTrendRow } from "@/lib/staticTrendData";
@@ -13,14 +14,8 @@ import { HierarchicalSingleSelect } from "@un-eosg/ui/components/hierarchical-si
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 
 import { useEffect, useMemo, useState, type ComponentProps } from "react";
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { PART_BAND_COLORS } from "@/lib/secretariatGroupings";
 import { budgetTrendSources } from "@/lib/budgetTrendSources";
 import { loadYearData } from "@/lib/data";
@@ -229,11 +224,7 @@ export function ProgrammeBudgetTrends({
                 axisLine={{ stroke: "#e5e7eb" }}
               />
               <YAxis
-                orientation="right"
-                width={1}
-                tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
-                tickLine={false}
-                axisLine={false}
+                {...trendYAxisProps()}
                 {...niceLineAxis(
                   points,
                   METRICS.filter(
@@ -241,7 +232,6 @@ export function ProgrammeBudgetTrends({
                   ).map((metric) => metric.key),
                 )}
                 tickFormatter={formatBudgetTick}
-                mirror
               />
               <SourceAwareTrendTooltip
                 key={`${selectedNode}-${hiddenMetrics.join("|")}`}

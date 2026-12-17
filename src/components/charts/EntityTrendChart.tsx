@@ -3,7 +3,10 @@ import { niceLineAxis, yearTicks } from "@/components/charts/niceTicks";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { useState } from "react";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
-import { TREND_CHART_MARGIN } from "@/components/charts/trendLayout";
+import {
+  TREND_CHART_MARGIN,
+  trendYAxisProps,
+} from "@/components/charts/trendLayout";
 import { FinancialChartTooltip } from "./FinancialChartTooltip";
 import { formatBudget } from "@un-eosg/ui/format-budget";
 import { isolatedDot } from "./isolatedDot";
@@ -17,8 +20,8 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip as RechartsTooltip,
-  ResponsiveContainer,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 
 export interface EntityTrendDataPoint {
   year: string;
@@ -101,19 +104,9 @@ export function EntityTrendChart({
                 axisLine={{ stroke: "#e5e7eb" }}
               />
               <YAxis
-                orientation="right"
-                width={1}
-                tick={{
-                  fontSize: compact ? 9 : 11,
-                  fill: "#6b7280",
-                  dx: -5,
-                  dy: -8,
-                }}
-                tickLine={false}
-                axisLine={false}
+                {...trendYAxisProps(compact ? 9 : 11)}
                 {...niceLineAxis(validData, ["revenue", "expenses"])}
                 tickFormatter={formatBudgetTick}
-                mirror
               />
               <RechartsTooltip
                 content={(props) => <FinancialChartTooltip {...props} />}

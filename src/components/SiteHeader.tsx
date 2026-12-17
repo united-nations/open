@@ -73,6 +73,18 @@ export function SiteHeader() {
       document.documentElement.style.removeProperty("--site-header-height");
     };
   }, []);
+  // On wide screens the shared header draws the emblem in the page margin as
+  // a second link home, before the lockup link. Keep it for the mouse, but
+  // give keyboard and screen-reader users one home link only.
+  useEffect(() => {
+    const links = wrapper.current?.querySelectorAll<HTMLAnchorElement>(
+      "header > :first-child > a",
+    );
+    if (!links || links.length < 2) return;
+    const emblem = links[0];
+    emblem.tabIndex = -1;
+    emblem.setAttribute("aria-hidden", "true");
+  }, []);
   // The main navigation shows in full only when all of it fits beside the
   // side panel. Otherwise the header uses its mobile menu (globals.css).
   const [collapsed, setCollapsed] = useState(false);
@@ -133,12 +145,6 @@ export function SiteHeader() {
       data-site-header
       data-nav-collapsed={collapsed || undefined}
     >
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-un-blue focus:ring-2 focus:ring-un-blue focus:outline-none"
-      >
-        Skip to main content
-      </a>
       <UiSiteHeader
         // One name, "Open UN" (owner decision; ported from 720e146). The
         // shared header hides the brand half on phones and keeps the
