@@ -6,16 +6,17 @@ import {
   CartesianGrid,
   Line,
   LineChart,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { FinancialChartTooltip } from "@/components/charts/FinancialChartTooltip";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import type { PersonnelTrendsResource } from "@/hooks/usePersonnelTrends";
 import { formatPeople, personnelTrendHeadcount } from "@/lib/personnel";
@@ -92,13 +93,7 @@ export function PersonnelTrendsPlot({
               <YAxis
                 {...niceLineAxis(rows, ["staff"])}
                 tickFormatter={(value) => formatPeople(Number(value))}
-                // Inside the plot on the right, as on the other trend charts.
-                orientation="right"
-                width={1}
-                tick={{ fill: "#6b7280", fontSize: 11, dx: -5, dy: -8 }}
-                tickLine={false}
-                axisLine={false}
-                mirror
+                {...trendYAxisProps()}
               />
               <Tooltip
                 position={{ x: 0, y: 0 }}

@@ -14,6 +14,7 @@ import { contributorFinancingPoint } from "@/lib/contributors";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
 
@@ -25,8 +26,8 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import {
   HierarchicalMultiSelect,
   HierarchicalGroup,
@@ -413,17 +414,12 @@ export function ContributorTrendsChart() {
                   axisLine={{ stroke: "#e5e7eb" }}
                 />
                 <YAxis
-                  orientation="right"
-                  width={1}
-                  tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
-                  tickLine={false}
-                  axisLine={false}
+                  {...trendYAxisProps()}
                   {...niceLineAxis(
                     chartData,
                     lines.map((line) => line.dataKey),
                   )}
                   tickFormatter={formatBudgetTick}
-                  mirror
                 />
                 <Tooltip
                   content={(props) => <FinancialChartTooltip {...props} />}

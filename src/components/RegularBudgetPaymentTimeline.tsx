@@ -4,6 +4,7 @@ import { formatPercent, formatBudgetTick } from "@un-eosg/ui/format-budget";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import {
@@ -17,11 +18,11 @@ import {
   AreaChart,
   CartesianGrid,
   ReferenceLine,
-  ResponsiveContainer,
   Tooltip as RechartsTooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import type { LabelProps } from "recharts";
 import type { RegularBudgetContributorsData } from "@/types";
 
@@ -54,7 +55,7 @@ function PaymentDeadlineLabel({ viewBox }: LabelProps) {
       textAnchor="start"
       dominantBaseline="middle"
     >
-      Payment deadline
+      End of 30-day due period
     </text>
   );
 }
@@ -176,8 +177,7 @@ export function RegularBudgetPaymentTimeline({
               tickLine={false}
             />
             <YAxis
-              orientation="right"
-              mirror
+              {...trendYAxisProps()}
               domain={[0, yTicks.at(-1) ?? 1]}
               ticks={yTicks}
               tickFormatter={(value: number) =>
@@ -185,10 +185,6 @@ export function RegularBudgetPaymentTimeline({
                   ? String(Math.round(value))
                   : formatBudgetTick(value)
               }
-              tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
-              axisLine={false}
-              tickLine={false}
-              width={1}
             />
             <RechartsTooltip
               labelFormatter={(value) => dateLabel(Number(value))}

@@ -49,7 +49,7 @@ export function RegularBudgetOutstandingSidebarHistory({
                 {money(amount)}
               </p>
               <p className="mt-1 text-sm text-gray-600">
-                At {date(snapshot.meta.as_of)}
+                Outstanding at {date(snapshot.meta.as_of)}
               </p>
               <dl className="mt-3 grid grid-cols-[1fr_auto] gap-2 text-sm">
                 {outstandingMetricRows(

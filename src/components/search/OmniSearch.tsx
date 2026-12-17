@@ -106,7 +106,17 @@ interface HitTarget {
 interface Hit {
   record: SearchRecord;
   targets: HitTarget[];
+  /**
+   * True if Enter shows the data views instead of opening the first: a
+   * country with both contributions and expenditure in the country. The two
+   * are different questions, so neither is a silent default, on any page.
+   */
+  choose: boolean;
 }
+
+/** Drawers of a country: money from it, and money used in it. */
+const CONTRIBUTOR_DRAWER = "donor";
+const LOCATION_DRAWER = "country";
 
 const GATES = {
   route: isRouteEnabled,
@@ -159,7 +169,30 @@ function hitOf(record: SearchRecord, year: number, route: string): Hit {
   }));
   // Stable: the index order stays within each group.
   targets.sort((a, b) => Number(b.onPage) - Number(a.onPage));
-  return { record, targets };
+  const drawerOf = (item: HitTarget) =>
+    "drawer" in item.target ? item.target.drawer : undefined;
+  const isMain = (item: HitTarget) =>
+    drawerOf(item) === CONTRIBUTOR_DRAWER || drawerOf(item) === LOCATION_DRAWER;
+  const choose =
+    targets.some((item) => drawerOf(item) === CONTRIBUTOR_DRAWER) &&
+    targets.some((item) => drawerOf(item) === LOCATION_DRAWER);
+  if (choose) {
+    // The two main views of a country first: contributions, then
+    // expenditure in the country; the other views keep their order.
+    const main = targets
+      .filter(isMain)
+      .sort(
+        (a, b) =>
+          Number(drawerOf(b) === CONTRIBUTOR_DRAWER) -
+          Number(drawerOf(a) === CONTRIBUTOR_DRAWER),
+      );
+    return {
+      record,
+      targets: [...main, ...targets.filter((item) => !isMain(item))],
+      choose,
+    };
+  }
+  return { record, targets, choose };
 }
 
 /** "No data for 2025 · opens 2023". */
@@ -187,6 +220,8 @@ export function OmniSearch() {
   const [allGroups, setAllGroups] = useState<Set<SearchType>>(new Set());
   const [index, setIndex] = useState<IndexState>({ status: "idle" });
   const opener = useRef<HTMLElement | null>(null);
+  /** A result was chosen: the opened page or panel keeps the focus. */
+  const chose = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const year = useGlobalYear();
   const route = (usePathname() ?? "/").replace(/\/+$/, "");
@@ -222,6 +257,7 @@ export function OmniSearch() {
         document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
+      chose.current = false;
       setQuery(initial);
       setExpanded(null);
       setAllGroups(new Set());
@@ -289,6 +325,7 @@ export function OmniSearch() {
         ? { ...target, year: otherYear }
         : target,
     );
+    chose.current = true;
     setOpen(false);
     const url = new URL(href, "http://x");
     // A budget year opens in a stage that has it (F5).
@@ -386,7 +423,10 @@ export function OmniSearch() {
       <DialogContent
         showCloseButton
         onCloseAutoFocus={(event) => {
-          if (opener.current?.isConnected) {
+          // After a choice, the panel (or the new page) takes the focus;
+          // the opener (e.g. the header Search button) must not take it back.
+          if (chose.current) event.preventDefault();
+          else if (opener.current?.isConnected) {
             event.preventDefault();
             opener.current.focus();
           }
@@ -477,7 +517,11 @@ export function OmniSearch() {
                     <div key={record.id} className="contents">
                       <CommandItem
                         value={`hit:${record.id}`}
-                        onSelect={() => go(single)}
+                        onSelect={() => {
+                          if (!hit.choose) return go(single);
+                          setExpanded(record.id);
+                          setValue(`sub:${record.id}:0`);
+                        }}
                         className="min-h-11 gap-3 px-3 py-2"
                       >
                         <Icon aria-hidden className="size-4" />
@@ -503,7 +547,9 @@ export function OmniSearch() {
                         </span>
                         {more && (
                           <span className="sr-only">
-                            {`Opens ${single.label}. Right arrow: ${hit.targets.length} data views.`}
+                            {hit.choose
+                              ? `${hit.targets.length} data views. Enter: choose one.`
+                              : `Opens ${single.label}. Right arrow: ${hit.targets.length} data views.`}
                           </span>
                         )}
                       </CommandItem>
@@ -556,7 +602,8 @@ export function OmniSearch() {
                                 </span>
                               )}
                             </span>
-                            {(item.onPage || position === 0) && (
+                            {(item.onPage ||
+                              (position === 0 && !hit.choose)) && (
                               <span className="text-xs text-muted-foreground">
                                 {item.onPage ? "this page" : "default"}
                               </span>

@@ -37,6 +37,7 @@ for (const budget of budgets) {
     budget,
     ...contributorsFor.filter((href) => href !== `${budget}/contributors`),
     contributors,
+    ...(budget === programme ? [assessments] : []),
   ];
 }
 
@@ -101,7 +102,7 @@ try {
     if (route === assessments)
       assert.match(
         await page.locator("[data-extraction-disclaimer]").innerText(),
-        /extracts some figures from source documents automatically/,
+        /figures are extracted from source documents automatically/,
       );
     assert.equal(
       await page

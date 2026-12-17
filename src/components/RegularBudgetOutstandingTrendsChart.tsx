@@ -9,11 +9,11 @@ import {
   Line,
   LineChart,
   CartesianGrid,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { TREND_CHART_HEIGHT } from "@/components/charts/trendLayout";
 import {

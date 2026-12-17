@@ -6,6 +6,7 @@ import {
   FinancialPanelPeriodSelector,
   type FinancialPanelPeriodOption,
 } from "@un-eosg/ui/components/financial-panel-parts";
+import { YearPickerKeys } from "@/components/YearPickerKeys";
 import {
   BUDGET_STAGES,
   STAGE_LABELS,
@@ -63,13 +64,15 @@ export function GlobalYearSelector() {
       <span className="hidden text-sm text-gray-600 sm:inline">
         {page.kind === "peacekeeping" ? "Financial year" : "Year"}
       </span>
-      <FinancialPanelPeriodSelector
-        label="Year of the data on all pages"
-        options={options}
-        selected={String(year)}
-        onChange={(value) => setGlobalYear(Number(value))}
-        variant="pill"
-      />
+      <YearPickerKeys>
+        <FinancialPanelPeriodSelector
+          label="Year of the data on all pages"
+          options={options}
+          selected={String(year)}
+          onChange={(value) => setGlobalYear(Number(value))}
+          variant="pill"
+        />
+      </YearPickerKeys>
     </div>
   );
 }

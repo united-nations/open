@@ -5,12 +5,12 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
-  ResponsiveContainer,
   Scatter,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import {
   outstandingDate,
@@ -36,12 +36,10 @@ export function CebAssessmentOutstandingPlot({
 }) {
   const { points, multiple } = outstandingTrend(history);
   const years = history.map(({ data }) => data.year);
+  const label = `${entity}: CEB-reported outstanding balances by reporting year`;
   return (
-    <div
-      role="img"
-      aria-label={`${entity}: CEB-reported outstanding balances by reporting year, in US dollars.`}
-    >
-      <ResponsiveContainer width="100%" height={height}>
+    <div>
+      <ResponsiveContainer width="100%" height={height} label={label}>
         <ComposedChart data={points} margin={TREND_CHART_MARGIN}>
           <CartesianGrid vertical={false} stroke="var(--color-gray-200)" />
           <XAxis
@@ -113,6 +111,35 @@ export function CebAssessmentOutstandingPlot({
           />
         </ComposedChart>
       </ResponsiveContainer>
+      <div className="sr-only focus-within:not-sr-only focus-within:mt-3 focus-within:max-w-full focus-within:overflow-x-auto">
+        <table className="w-full text-left text-xs">
+          <caption>{label}, nominal US dollars</caption>
+          <thead>
+            <tr>
+              <th>Reporting year</th>
+              {multiple && <th>Balance</th>}
+              <th>Reported outstanding</th>
+              <th>As at</th>
+            </tr>
+          </thead>
+          <tbody>
+            {points.map(({ year, record }, index) => (
+              <tr key={record?.key ?? `${year}:${index}`}>
+                <th scope="row">{year}</th>
+                {multiple && <td>{record?.label ?? "Not reported"}</td>}
+                <td>
+                  {record?.outstanding == null
+                    ? record
+                      ? "Unavailable"
+                      : "Not reported"
+                    : formatBudget(record.outstanding)}
+                </td>
+                <td>{record ? outstandingDate(record) : "Not reported"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
