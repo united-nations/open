@@ -162,8 +162,10 @@ export const CHARTS = {
   "pooled-funds": {
     title: "Pooled funds",
     dataset: "mptf",
-    basis: "Deposits, transfers and reported expenditure, by calendar year.",
-    covers: "Funds that the Multi-Partner Trust Fund Office administers.",
+    basis:
+      "Multi-Partner Trust Fund Office: deposits, transfers and reported expenditure, by calendar year. OCHA: paid contributions and outstanding pledges by fiscal year, allocations by allocation year.",
+    covers:
+      "Funds that the Multi-Partner Trust Fund Office administers, and the OCHA pooled funds: the Central Emergency Response Fund (CERF) and the country-based pooled funds (CBPFs).",
     notes: ["mptf-not-additive", "nominal-usd"],
   },
 } as const satisfies Record<string, ChartEntry>;

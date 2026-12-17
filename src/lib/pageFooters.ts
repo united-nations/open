@@ -201,7 +201,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "peacekeeping-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The UN Secretariat issues the peacekeeping assessment circulars, by mission and Member State. They are listed on the Committee on Contributions website.",
+      "The UN Secretariat issues the peacekeeping assessment circulars, by mission and Member State. For 2025/26, the UN Support Office in Haiti (UNSOH) has no circular; its amounts come from the Umoja assessment statements. The Committee on Contributions website lists both.",
     explore: [
       link(
         "peacekeepingAssessments",
@@ -209,7 +209,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
       ),
     ],
     bullets: [
-      "Amounts are the net assessments in the circulars.",
+      "Amounts are the net assessments in the circulars and, for UNSOH in 2025/26, in the Umoja statements.",
       "A mission can have several assessment periods in one year.",
     ],
   },
